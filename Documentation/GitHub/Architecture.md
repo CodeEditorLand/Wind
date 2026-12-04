@@ -3,13 +3,17 @@
 		<td colspan="1">
 			<h3 align="center">
 				<picture>
-					<source media="(prefers-color-scheme: dark)" srcset="https://editor.land/Dark/Image/GitHub/Land.svg">
-					<source media="(prefers-color-scheme: light)" srcset="https://editor.land/Image/GitHub/Land.svg">
-					<img width="28" alt="Land Logo" src="https://editor.land/Image/GitHub/Land.svg">
+					<source media="(prefers-color-scheme: dark)" srcset="https://editor.land/Dark/Image/GitHub/Land.svg" />
+					<source media="(prefers-color-scheme: light)" srcset="https://editor.land/Image/GitHub/Land.svg" />
+					<img width="28" alt="Land Logo" src="https://editor.land/Image/GitHub/Land.svg" />
 				</picture>
 			</h3>
 		</td>
-		<td colspan="3" valign="top"><h3 align="center">Wind</h3></td>
+		<td colspan="3" valign="top">
+			<h3 align="center">
+				Wind
+			</h3>
+		</td>
 	</tr>
 </table>
 
@@ -334,38 +338,38 @@ graph LR
 
 ### Core Infrastructure 🧩
 
-| Service       | Module                    | Purpose                                           |
-| ------------- | ------------------------- | ------------------------------------------------- |
-| `IPC`         | `Effect/IPC.ts`           | `Tauri` command invocation and event subscription |
+| Service         | Module                    | Purpose                                           |
+| --------------- | ------------------------- | ------------------------------------------------- |
+| `IPC`           | `Effect/IPC.ts`           | `Tauri` command invocation and event subscription |
 | `Configuration` | `Effect/Configuration.ts` | Read/write settings via `Mountain`                |
-| `Environment` | `Effect/Environment.ts`   | OS environment variables and paths                |
-| `Mountain`    | `Effect/Mountain.ts`      | `gRPC`-level communication with `Mountain`        |
+| `Environment`   | `Effect/Environment.ts`   | OS environment variables and paths                |
+| `Mountain`      | `Effect/Mountain.ts`      | `gRPC`-level communication with `Mountain`        |
 | `MountainSync`  | `Effect/MountainSync.ts`  | Synchronous state snapshot from `Mountain`        |
-| `Log`         | `Effect/Logging`          | Structured logging                                |
+| `Log`           | `Effect/Logging`          | Structured logging                                |
 
 ### Editor Services 🧩
 
-| Service           | Module                        | Purpose                                |
-| ----------------- | ----------------------------- | -------------------------------------- |
-| `Editor`          | `Effect/Editor.ts`            | Text editor creation, focus, layout    |
-| `Model`           | `Effect/Model.ts`             | Document text buffer creation and management |
-| `TextModelResolver` | `Effect/TextModelResolver.ts` | URI-to-text buffer resolution          |
-| `CodeEditor`      | `Effect/WorkbenchEditor/`     | Monaco editor widget                   |
-| `Decorations`     | `Effect/Decorations.ts`       | Editor decoration management           |
-| `History`         | `Effect/History.ts`           | Undo/redo stack management             |
+| Service             | Module                        | Purpose                                      |
+| ------------------- | ----------------------------- | -------------------------------------------- |
+| `Editor`            | `Effect/Editor.ts`            | Text editor creation, focus, layout          |
+| `Model`             | `Effect/Model.ts`             | Document text buffer creation and management |
+| `TextModelResolver` | `Effect/TextModelResolver.ts` | URI-to-text buffer resolution                |
+| `CodeEditor`        | `Effect/WorkbenchEditor/`     | Monaco editor widget                         |
+| `Decorations`       | `Effect/Decorations.ts`       | Editor decoration management                 |
+| `History`           | `Effect/History.ts`           | Undo/redo stack management                   |
 
 ### File System Services 🧩
 
-| Service     | Module                  | Purpose                             |
-| ----------- | ----------------------- | ----------------------------------- |
-| `Files`     | `Effect/Files.ts`       | File read/write via `Mountain`      |
+| Service       | Module                  | Purpose                             |
+| ------------- | ----------------------- | ----------------------------------- |
+| `Files`       | `Effect/Files.ts`       | File read/write via `Mountain`      |
 | `WorkingCopy` | `Effect/WorkingCopy.ts` | Dirty state and conflict management |
 | `Workspaces`  | `Effect/Workspaces.ts`  | Workspace root resolution           |
 
 ### Window and UI Services 🧩
 
-| Service      | Module                    | Purpose                                |
-| ------------ | ------------------------- | -------------------------------------- |
+| Service        | Module                    | Purpose                                |
+| -------------- | ------------------------- | -------------------------------------- |
 | `ActivityBar`  | `Effect/ActivityBar.ts`   | Activity bar state                     |
 | `Sidebar`      | `Effect/Sidebar.ts`       | Side bar visibility and view switching |
 | `StatusBar`    | `Effect/StatusBar.ts`     | Status bar items                       |
@@ -377,8 +381,8 @@ graph LR
 
 ### Clipboard, Terminal, and Extensions 🧩
 
-| Service    | Module                 | Purpose                             |
-| ---------- | ---------------------- | ----------------------------------- |
+| Service      | Module                 | Purpose                             |
+| ------------ | ---------------------- | ----------------------------------- |
 | `Clipboard`  | `Effect/Clipboard.ts`  | System clipboard via `Mountain`     |
 | `Terminal`   | `Effect/Terminal.ts`   | Integrated terminal management      |
 | `Extensions` | `Effect/Extensions.ts` | Extension install/uninstall/list    |
@@ -489,10 +493,10 @@ graph LR
 
 ## Shim Compatibility 🔬
 
-| Low-Level Shim             | Coverage Shim                  |
-| -------------------------- | ------------------------------ |
+| Low-Level Shim                | Coverage Shim                   |
+| ----------------------------- | ------------------------------- |
 | Tier: `TierShim=Own\|Preempt` | Tier: `TierShim=Proxy\|Replace` |
-| Engine prototype hooks     | Service routing + audit        |
+| Engine prototype hooks        | Service routing + audit         |
 
 > This Element supports the Land deep-shim interception system. Gated behind
 > `TierShim` env var (default: `None` - zero overhead).

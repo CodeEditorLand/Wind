@@ -17,7 +17,6 @@ import {
 } from "./Correlation.js";
 
 const _DevLogForward = (Tag: string, Message: string): void => {
-
 	try {
 		const Internals = (window as any).__TAURI_INTERNALS__;
 
@@ -52,7 +51,6 @@ export async function InvokeMountain(
 
 	Options: Cancellation = {},
 ): Promise<unknown> {
-
 	const Invoke =
 		(window as any).__TAURI__?.core?.invoke ??
 		(window as any).__TAURI__?.invoke;
@@ -65,8 +63,11 @@ export async function InvokeMountain(
 	try {
 		return await RequestWithCorrelation(
 			Invoke as InvokeFn,
+
 			Method,
+
 			Params,
+
 			Options,
 		);
 	} catch (Error) {
@@ -104,7 +105,6 @@ export async function InvokeViaNode(
 
 	Options: Cancellation = {},
 ): Promise<unknown> {
-
 	const Invoke =
 		(window as any).__TAURI__?.core?.invoke ??
 		(window as any).__TAURI__?.invoke;
@@ -114,8 +114,11 @@ export async function InvokeViaNode(
 	try {
 		return await RequestWithCorrelation(
 			Invoke as InvokeFn,
+
 			"cocoon:request",
+
 			[Method, Params.length === 1 ? Params[0] : Params],
+
 			Options,
 		);
 	} catch (Error) {

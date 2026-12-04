@@ -40,49 +40,35 @@ let Installed = false;
  * `typeof` guards the case where the define was never applied (SSR, tsc).
  */
 export const IsLeakTrackingEnabled = (): boolean => {
-
 	try {
-
 		return (
 			typeof __TRACK_DISPOSABLES__ !== "undefined" &&
 			__TRACK_DISPOSABLES__ === true
 		);
-
 	} catch {
-
 		return false;
-
 	}
 };
 
 /** Emit a warning through the installed logger, if any. Never throws. */
 const Warn = (Message: string): void => {
-
 	const Emit = Logger;
 
 	if (typeof Emit !== "function") return;
 
 	try {
-
 		Emit(Message);
-
 	} catch {}
-
 };
 
 /** Capture an allocation stack, or `null` if capture is unavailable. */
 const CaptureStack = (): string | null => {
-
 	try {
-
 		const Stack = new Error("Potentially leaked disposable").stack;
 
 		return typeof Stack === "string" && Stack.length > 0 ? Stack : null;
-
 	} catch {
-
 		return null;
-
 	}
 };
 
@@ -91,11 +77,9 @@ const CaptureStack = (): string | null => {
  * Returns the same value unchanged (tracking is transparent).
  */
 export const TrackDisposable = <T extends object>(Value: T): T => {
-
 	if (!Installed || !IsLeakTrackingEnabled() || Value === null) return Value;
 
 	try {
-
 		if (typeof Value !== "object" && typeof Value !== "function") {
 			return Value;
 		}
@@ -111,9 +95,7 @@ export const TrackDisposable = <T extends object>(Value: T): T => {
 		Tracked.add(Value);
 
 		setTimeout(() => {
-
 			try {
-
 				if (Registered && Registered.has(Value)) return;
 
 				const Name =
@@ -123,15 +105,11 @@ export const TrackDisposable = <T extends object>(Value: T): T => {
 				Warn(
 					`[DisposableLeakTracker] Potentially leaked disposable (${Name}) allocated at:\n${Stack}`,
 				);
-
 			} catch {}
-
 		}, ReportDelay);
-
 	} catch {}
 
 	return Value;
-
 };
 
 /**
@@ -139,17 +117,13 @@ export const TrackDisposable = <T extends object>(Value: T): T => {
  * suppressed. Mirrors upstream `markAsDisposed` / `setParent`.
  */
 export const RegisterDisposable = (Value: object): void => {
-
 	if (!Installed || !IsLeakTrackingEnabled() || Value === null) return;
 
 	try {
-
 		if (typeof Value !== "object" && typeof Value !== "function") return;
 
 		Registered?.add(Value);
-
 	} catch {}
-
 };
 
 /**
@@ -161,28 +135,20 @@ export const RegisterDisposable = (Value: object): void => {
 export const InstallDisposableLeakTracker = (
 	LoggerOverride?: WarnLogger | null,
 ): boolean => {
-
 	if (!IsLeakTrackingEnabled()) return false;
 
 	if (Installed) return true;
 
 	try {
-
 		if (typeof LoggerOverride === "function") {
-
 			Logger = LoggerOverride;
-
 		} else if (
 			typeof console !== "undefined" &&
 			typeof console.warn === "function"
 		) {
-
 			Logger = (Message: string): void => console.warn(Message);
-
 		} else {
-
 			Logger = null;
-
 		}
 
 		if (typeof WeakSet !== "function") return false;
@@ -196,23 +162,17 @@ export const InstallDisposableLeakTracker = (
 		// Publish the local seam so vendored workbench code can feed
 		// disposables in without a new lifecycle or a second install point.
 		try {
-
 			if (typeof window !== "undefined") {
-
 				(window as any).__WindDisposableLeakTracker = {
 					Track: TrackDisposable,
+
 					Register: RegisterDisposable,
 				};
-
 			}
-
 		} catch {}
 
 		return true;
-
 	} catch {
-
 		return false;
-
 	}
 };

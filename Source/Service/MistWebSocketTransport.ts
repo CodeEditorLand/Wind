@@ -22,14 +22,17 @@ const _methods = new Map<number, string>();
 
 // --- Rate-limited malformed-reply warnings (D16-I3) -------------------------
 const _ParseWarnWindowMs = 10_000;
+
 const _ParseWarnLimit = 5;
+
 let _ParseWarnStart = 0;
+
 let _ParseWarnCount = 0;
+
 let _ParseWarnSuppressed = 0;
 
 /** Best-effort id recovery from a raw frame that failed `JSON.parse`. */
 function _ExtractId(Raw: unknown): number | null {
-
 	if (typeof Raw !== "string") return null;
 
 	const Match = /"id"\s*:\s*(-?\d+)/.exec(Raw);
@@ -45,22 +48,28 @@ function _ExtractId(Raw: unknown): number | null {
  * Warn about a malformed reply, at most `_ParseWarnLimit` times per window.
  * Degrades silently if logging is unavailable; never throws or reconnects.
  */
-function _WarnMalformedReply(Raw: unknown, Method?: string, Id?: number | null): void {
+function _WarnMalformedReply(
+	Raw: unknown,
 
+	Method?: string,
+
+	Id?: number | null,
+): void {
 	const Now = Date.now();
 
 	if (Now - _ParseWarnStart >= _ParseWarnWindowMs) {
-
 		if (_ParseWarnSuppressed > 0) {
-
 			try {
-				console.warn(`[MistWS] suppressed ${_ParseWarnSuppressed} malformed reply warning(s)`);
+				console.warn(
+					`[MistWS] suppressed ${_ParseWarnSuppressed} malformed reply warning(s)`,
+				);
 			} catch (_LoggingError) {}
 
 			_ParseWarnSuppressed = 0;
 		}
 
 		_ParseWarnStart = Now;
+
 		_ParseWarnCount = 0;
 	}
 
@@ -68,6 +77,7 @@ function _WarnMalformedReply(Raw: unknown, Method?: string, Id?: number | null):
 
 	if (_ParseWarnCount > _ParseWarnLimit) {
 		_ParseWarnSuppressed++;
+
 		return;
 	}
 
@@ -75,10 +85,13 @@ function _WarnMalformedReply(Raw: unknown, Method?: string, Id?: number | null):
 
 	const IdLabel = Id === undefined || Id === null ? "unknown" : String(Id);
 
-	const Preview = typeof Raw === "string" ? Raw.slice(0, 256) : "<non-string frame>";
+	const Preview =
+		typeof Raw === "string" ? Raw.slice(0, 256) : "<non-string frame>";
 
 	try {
-		console.warn(`[MistWS] malformed reply dropped: method=${MethodLabel} id=${IdLabel} preview=${Preview}`);
+		console.warn(
+			`[MistWS] malformed reply dropped: method=${MethodLabel} id=${IdLabel} preview=${Preview}`,
+		);
 	} catch (_LoggingError) {}
 }
 
@@ -106,14 +119,12 @@ const MAX_TIMEOUT_MS = 15_000;
 const _BackoffSteps = [100, 200, 400, 1_000, 2_000, 5_000] as const;
 
 const _Trace = (Tag: string, Message: string): void => {
-
 	try {
 		performance.mark(`land:${Tag}:${Message}`);
 	} catch {}
 };
 
 function _BackoffMs(): number {
-
 	const Idx = Math.min(_reconnectAttempts, _BackoffSteps.length - 1);
 
 	return _BackoffSteps[Idx]!;
@@ -121,7 +132,6 @@ function _BackoffMs(): number {
 
 /** A per-call RPC deadline elapsed with no reply from the peer. */
 export class MistTimeoutError extends Error {
-
 	readonly Method: string;
 
 	readonly Id: number;
@@ -129,27 +139,40 @@ export class MistTimeoutError extends Error {
 	readonly TimeoutMs: number;
 
 	constructor(Method: string, Id: number, TimeoutMs: number) {
-		super(`MistWS: RPC '${Method}' (id ${Id}) timed out after ${TimeoutMs}ms`);
+		super(
+			`MistWS: RPC '${Method}' (id ${Id}) timed out after ${TimeoutMs}ms`,
+		);
+
 		this.name = "MistTimeoutError";
+
 		this.Method = Method;
+
 		this.Id = Id;
+
 		this.TimeoutMs = TimeoutMs;
 	}
 }
 
 /** Resolve the effective deadline, degrading invalid inputs to the documented default. */
 function _ResolveTimeoutMs(TimeoutMs: number | undefined): number {
-
 	if (TimeoutMs === undefined) return DEFAULT_TIMEOUT_MS;
 
-	if (typeof TimeoutMs !== "number" || !Number.isFinite(TimeoutMs) || TimeoutMs <= 0) {
-		console.warn(`[MistWS] invalid TimeoutMs (${String(TimeoutMs)}); using default ${DEFAULT_TIMEOUT_MS}ms`);
+	if (
+		typeof TimeoutMs !== "number" ||
+		!Number.isFinite(TimeoutMs) ||
+		TimeoutMs <= 0
+	) {
+		console.warn(
+			`[MistWS] invalid TimeoutMs (${String(TimeoutMs)}); using default ${DEFAULT_TIMEOUT_MS}ms`,
+		);
 
 		return DEFAULT_TIMEOUT_MS;
 	}
 
 	if (TimeoutMs > MAX_TIMEOUT_MS) {
-		console.warn(`[MistWS] TimeoutMs ${TimeoutMs}ms exceeds ceiling ${MAX_TIMEOUT_MS}ms; clamping`);
+		console.warn(
+			`[MistWS] TimeoutMs ${TimeoutMs}ms exceeds ceiling ${MAX_TIMEOUT_MS}ms; clamping`,
+		);
 
 		return MAX_TIMEOUT_MS;
 	}
@@ -159,7 +182,6 @@ function _ResolveTimeoutMs(TimeoutMs: number | undefined): number {
 
 /** Clear and forget the deadline handle for one request, if any. */
 function _ClearTimer(Id: number): void {
-
 	const Timer = _timers.get(Id);
 
 	if (Timer !== undefined) {
@@ -170,12 +192,12 @@ function _ClearTimer(Id: number): void {
 }
 
 function _DrainPending(Reason: string): void {
-
 	if (_pending.size > 0)
-		console.warn(`[MistWS] draining ${_pending.size} pending call(s): ${Reason}`);
+		console.warn(
+			`[MistWS] draining ${_pending.size} pending call(s): ${Reason}`,
+		);
 
 	for (const Id of [..._pending.keys()]) {
-
 		_ClearTimer(Id);
 
 		_methods.delete(Id);
@@ -187,7 +209,6 @@ function _DrainPending(Reason: string): void {
 }
 
 function _Connect(): void {
-
 	if (!_config || _dead) return;
 
 	const { port, secret } = _config;
@@ -206,26 +227,35 @@ function _Connect(): void {
 		};
 
 		Ws.onmessage = (Ev: MessageEvent<string>) => {
-
 			const Raw = Ev.data;
 
 			let Envelope: {
 				id?: number;
+
 				result?: unknown;
+
 				error?: string;
 			};
 
 			try {
 				Envelope = JSON.parse(Raw) as {
 					id?: number;
+
 					result?: unknown;
+
 					error?: string;
 				};
 			} catch (_ParseError) {
 				// Malformed reply: never silent, but rate-limited against a flood.
 				const Id = _ExtractId(Raw);
 
-				_WarnMalformedReply(Raw, Id === null ? undefined : _methods.get(Id), Id);
+				_WarnMalformedReply(
+					Raw,
+
+					Id === null ? undefined : _methods.get(Id),
+
+					Id,
+				);
 
 				return;
 			}
@@ -252,9 +282,7 @@ function _Connect(): void {
 				_ClearTimer(DispatchId);
 
 				if (Envelope.error !== undefined)
-
 					Fn(undefined, String(Envelope.error));
-
 				else Fn(Envelope.result ?? null);
 			} catch (_DispatchError) {
 				// A dispatch/callback fault keeps the socket alive; warn, no reconnect.
@@ -277,7 +305,6 @@ function _Connect(): void {
 }
 
 function _ScheduleReconnect(): void {
-
 	if (_dead || !_config) return;
 
 	if (_reconnectAttempts === 0) _reconnectStart = Date.now();
@@ -296,7 +323,6 @@ function _ScheduleReconnect(): void {
 }
 
 export function Initialize(port: number, secret: string): void {
-
 	if (_config) return;
 
 	_config = { port, secret };
@@ -309,7 +335,6 @@ export function Initialize(port: number, secret: string): void {
 }
 
 export function ResetTransport(): void {
-
 	if (!_config) return;
 
 	if (_reconnectTimer !== null) {
@@ -328,15 +353,21 @@ export function ResetTransport(): void {
 }
 
 export function IsAvailable(): boolean {
-
 	return !_dead && _ws !== null && _ws.readyState === WebSocket.OPEN;
 }
 
-export function invoke(method: string, params: unknown[], TimeoutMs?: number): Promise<unknown> {
+export function invoke(
+	method: string,
 
+	params: unknown[],
+
+	TimeoutMs?: number,
+): Promise<unknown> {
 	return new Promise((Resolve, Reject) => {
 		if (!IsAvailable() || !_ws) {
-			console.warn(`[MistWS] invoke dropped: not connected (method=${method})`);
+			console.warn(
+				`[MistWS] invoke dropped: not connected (method=${method})`,
+			);
 
 			Reject(new Error("MistWS: not connected"));
 
@@ -356,7 +387,9 @@ export function invoke(method: string, params: unknown[], TimeoutMs?: number): P
 
 			_timers.delete(Id);
 
-			console.warn(`[MistWS] RPC timed out: method=${method} id=${Id} timeoutMs=${EffectiveTimeoutMs}`);
+			console.warn(
+				`[MistWS] RPC timed out: method=${method} id=${Id} timeoutMs=${EffectiveTimeoutMs}`,
+			);
 
 			Reject(new MistTimeoutError(method, Id, EffectiveTimeoutMs));
 		}, EffectiveTimeoutMs);
@@ -365,7 +398,6 @@ export function invoke(method: string, params: unknown[], TimeoutMs?: number): P
 			_ClearTimer(Id);
 
 			if (Err !== undefined) Reject(new Error(Err));
-
 			else Resolve(Result);
 		});
 
@@ -388,7 +420,6 @@ export function invoke(method: string, params: unknown[], TimeoutMs?: number): P
 }
 
 export function notify(method: string, params: unknown[]): void {
-
 	if (!IsAvailable() || !_ws) return;
 
 	try {

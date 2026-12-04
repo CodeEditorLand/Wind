@@ -9,28 +9,22 @@
 
 import type { IMainWindowSandboxGlobals } from "@codeeditorland/output/Target/Microsoft/VSCode/vs/base/parts/sandbox/electron-browser/globals.js";
 
-import { CreateIPCRenderer } from "./CreateIPCRenderer.js";
-
-import { CreateProcess } from "./CreateProcess.js";
-
-import { Fallback } from "./Fallback.js";
-
-import { ResolveConfiguration } from "./ResolveConfiguration.js";
-
 import {
 	InstallDisposableLeakTracker,
 	IsLeakTrackingEnabled,
 } from "../../../Service/DisposableLeakTracker.js";
+import { CreateIPCRenderer } from "./CreateIPCRenderer.js";
+import { CreateProcess } from "./CreateProcess.js";
+import { Fallback } from "./Fallback.js";
+import { ResolveConfiguration } from "./ResolveConfiguration.js";
 
 const _Trace = (Message: string): void => {
-
 	try {
 		performance.mark(`land:install:${Message}`);
 	} catch {}
 };
 
 export default async function Install(): Promise<void> {
-
 	try {
 		if (typeof window === "undefined") return;
 
@@ -50,9 +44,7 @@ export default async function Install(): Promise<void> {
 		// Dev-only leak tracking: flag-gated install, a strict no-op in
 		// production (the flag is baked to false and this branch is dead).
 		if (IsLeakTrackingEnabled()) {
-
 			InstallDisposableLeakTracker();
-
 		}
 
 		const Configuration = await ResolveConfiguration();
