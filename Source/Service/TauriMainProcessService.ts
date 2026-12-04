@@ -22,6 +22,14 @@ import { SwallowMap } from "../Shim/SwallowMap.js";
 
 import * as MistWS from "./MistWebSocketTransport.js";
 
+import {
+	CancelledError,
+	RequestWithCorrelation,
+	type Cancellation,
+	type CancellationTokenLike,
+	type InvokeFn,
+} from "./Correlation.js";
+
 // Inline trace - performance.mark() collected by build-baked OTELBridge.
 const _Trace = (Tag: string, Message: string): void => {
 
@@ -1079,10 +1087,15 @@ function _ResolveTierForRoute(RoutePrefix: string | null): string {
 // bridge. Mountain relays the call over gRPC to Cocoon, which owns the
 // Node.js implementation (extension host namespaces, workspace state, etc.).
 // Returns undefined when the Tauri invoke channel is unavailable (non-Tauri env).
+//
+// The correlation id rides along so a cancel names this request; Cocoon does
+// not honour it yet. A cancellation is re-thrown, never folded into undefined.
 async function _InvokeViaNode(
 	Method: string,
 
 	Params: unknown[],
+
+	Options: Cancellation = {},
 ): Promise<unknown> {
 
 	const Invoke =
@@ -1095,11 +1108,15 @@ async function _InvokeViaNode(
 	const invoke = createInterceptedInvoke(Invoke);
 
 	try {
-		return await invoke("MountainIPCInvoke", {
-			method: "cocoon:request",
-			params: [Method, Params.length === 1 ? Params[0] : Params],
-		});
+		return await RequestWithCorrelation(
+			invoke as InvokeFn,
+			"cocoon:request",
+			[Method, Params.length === 1 ? Params[0] : Params],
+			Options,
+		);
 	} catch (Error) {
+		if (Error instanceof CancelledError) throw Error;
+
 		WarnFailure(`_InvokeViaNode ${Method}`, Error);
 
 		return undefined;
@@ -1114,6 +1131,8 @@ async function InvokeMountain(
 	Method: string,
 
 	Params: unknown[],
+
+	Options: Cancellation = {},
 ): Promise<unknown> {
 
 	const Invoke =
@@ -1147,11 +1166,17 @@ async function InvokeMountain(
 		typeof performance !== "undefined" ? performance.now() : Date.now();
 
 	try {
-		return await invoke("MountainIPCInvoke", {
-			method: Method,
-			params: Params,
-		});
+		return await RequestWithCorrelation(
+			invoke as InvokeFn,
+			Method,
+			Params,
+			Options,
+		);
 	} catch (Error) {
+		// A cancelled request is the caller's own doing; the dev-log sink must
+		// not receive one line per abandoned request.
+		if (Error instanceof CancelledError) throw Error;
+
 		const Elapsed =
 			(typeof performance !== "undefined"
 				? performance.now()
@@ -1184,9 +1209,17 @@ class TauriChannel implements IChannel {
 
 		Arg?: unknown,
 
-		_CancellationToken?: unknown,
+		CancellationToken?: unknown,
 	): Promise<T> {
 		_Trace("ipc", `${this.ChannelName}.${Command}`);
+
+		// The caller's abandonment source. `IChannel.call` hands over VS Code's
+		// CancellationToken; it stays typed `unknown` here so this file does not
+		// import the workbench for a shape it only forwards.
+		const Abandonment: Cancellation =
+			CancellationToken === undefined
+				? {}
+				: { Token: CancellationToken as CancellationTokenLike };
 
 		if (FireAndForgetChannels.has(this.ChannelName)) {
 			if (this.RoutePrefix) {
@@ -1260,8 +1293,15 @@ class TauriChannel implements IChannel {
 
 			if (_EffectiveTier === "Node") {
 				try {
-					return (await _InvokeViaNode(MountainMethod, Params)) as T;
+					return (await _InvokeViaNode(
+						MountainMethod,
+						Params,
+						Abandonment,
+					)) as T;
 				} catch (Error) {
+					// A cancelled request must reject, not degrade to undefined.
+					if (Error instanceof CancelledError) throw Error;
+
 					WarnFailure(`Node-tier ${MountainMethod}`, Error);
 
 					return undefined as T;
@@ -1270,7 +1310,7 @@ class TauriChannel implements IChannel {
 
 			try {
 				const Result = await _TimedTrace("ipc", MountainMethod, () =>
-					InvokeMountain(MountainMethod, Params),
+					InvokeMountain(MountainMethod, Params, Abandonment),
 				);
 
 				// NodeDeferred: Mountain answered but had no handler
@@ -1409,8 +1449,14 @@ class TauriChannel implements IChannel {
 				Arg !== undefined ? (Array.isArray(Arg) ? Arg : [Arg]) : [];
 
 			try {
-				return (await _InvokeViaNode(NodeMethod, NodeParams)) as T;
+				return (await _InvokeViaNode(
+					NodeMethod,
+					NodeParams,
+					Abandonment,
+				)) as T;
 			} catch (Error) {
+				if (Error instanceof CancelledError) throw Error;
+
 				WarnFailure(`Node-fallback ${NodeMethod}`, Error);
 
 				return undefined as T;
@@ -1513,7 +1559,11 @@ class TauriChannel implements IChannel {
 				Promise.all([
 					ResolveVSBuffer(),
 
-					InvokeMountain(`${this.RoutePrefix}:readFile`, Params),
+					InvokeMountain(
+						`${this.RoutePrefix}:readFile`,
+						Params,
+						Abandonment,
+					),
 				])
 					.then(([VSBuffer, Result]) => {
 						const Raw = Result as
