@@ -97,7 +97,7 @@ Or run the debug build:
 
 ```bash
 cd Application/CodeEditorLand/Land
-Element/Maintain/Target/release/Maintain build
+Element/Maintain/Target/release/Maintain Build
 ```
 
 ## Configuration
@@ -335,7 +335,7 @@ window.vscode;
 2. **Verify Preload Output**: Check that `Element/Wind/Configuration/Preload.js`
    exists
 
-3. **Test Tauri Integration**: Run `Maintain build` and check console logs
+3. **Test Tauri Integration**: Run `Maintain Build` and check console logs
 
 4. **Implement Backend Commands**: Add the required Rust commands in Mountain
 
