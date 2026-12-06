@@ -1213,7 +1213,11 @@ class TauriChannel implements IChannel {
 				InvokeMountain(
 					`${this.RoutePrefix}:${Command}`,
 
-					Argument !== undefined ? (Array.isArray(Argument) ? Argument : [Argument]) : [],
+					Argument !== undefined
+						? Array.isArray(Argument)
+							? Argument
+							: [Argument]
+						: [],
 				).catch(() => {});
 			}
 
@@ -1252,7 +1256,11 @@ class TauriChannel implements IChannel {
 			const MountainMethod = `${this.RoutePrefix}:${Command}`;
 
 			const Params =
-				Argument !== undefined ? (Array.isArray(Argument) ? Argument : [Argument]) : [];
+				Argument !== undefined
+					? Array.isArray(Argument)
+						? Argument
+						: [Argument]
+					: [];
 
 			// Per-subsystem Node track: bypass Mountain entirely and route
 			// straight to Cocoon. Triggered when either the global `_TierIPC`
@@ -1433,7 +1441,11 @@ class TauriChannel implements IChannel {
 			const NodeMethod = `${this.ChannelName}:${Command}`;
 
 			const NodeParams =
-				Argument !== undefined ? (Array.isArray(Argument) ? Argument : [Argument]) : [];
+				Argument !== undefined
+					? Array.isArray(Argument)
+						? Argument
+						: [Argument]
+					: [];
 
 			try {
 				return (await _InvokeViaNode(
@@ -1518,7 +1530,11 @@ class TauriChannel implements IChannel {
 		) {
 			return ((Listener: (DataOrErrorOrEnd: unknown) => void) => {
 				const Params =
-					Argument !== undefined ? (Array.isArray(Argument) ? Argument : [Argument]) : [];
+					Argument !== undefined
+						? Array.isArray(Argument)
+							? Argument
+							: [Argument]
+						: [];
 
 				// `DiskFileSystemProviderClient` discriminates data chunks
 				// from errors via `instanceof VSBuffer`, so the wrap MUST
