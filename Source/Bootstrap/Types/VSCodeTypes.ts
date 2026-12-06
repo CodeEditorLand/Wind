@@ -42,7 +42,7 @@ export type {
 
 // Common types
 export type {
-	ExtensionId,
+	ExtensionID,
 	MarketplaceExtension,
 } from "./VSCode/Type/VSCodeGenericType.js";
 
@@ -54,8 +54,8 @@ export type {
 
 // Provider types
 export type {
-	IResourceUriProvider,
-	IExternalUriResolver,
+	IResourceURIProvider,
+	IExternalURIResolver,
 	IRemoteResourceProvider,
 } from "./VSCode/Type/VSCodeProviderType.js";
 

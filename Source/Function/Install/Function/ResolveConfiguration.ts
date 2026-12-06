@@ -45,7 +45,7 @@ type LandProduct = {
 	embedderIdentifier?: string;
 };
 
-const LoadProductJson = async (): Promise<LandProduct> => {
+const LoadProductJSON = async (): Promise<LandProduct> => {
 	const Base: LandProduct = {
 		nameShort: "FIDDEE",
 
@@ -117,7 +117,7 @@ const LoadProductJson = async (): Promise<LandProduct> => {
 export async function ResolveConfiguration(): Promise<ISandboxConfiguration> {
 	// Atom I5: resolve product identity from /product.json so every
 	// consumer of this function gets the build-time-generated values.
-	const Product = await LoadProductJson();
+	const Product = await LoadProductJSON();
 
 	const FileRoot =
 		typeof (globalThis as Record<string, unknown>)._VSCODE_FILE_ROOT ===
@@ -276,7 +276,7 @@ export async function ResolveConfiguration(): Promise<ISandboxConfiguration> {
 
 		product: {
 			// Atom I5: every field below is sourced from /product.json
-			// (generated from .env.Land at build time). See LoadProductJson.
+			// (generated from .env.Land at build time). See LoadProductJSON.
 			nameShort: Product.nameShort,
 
 			nameLong: Product.nameLong,

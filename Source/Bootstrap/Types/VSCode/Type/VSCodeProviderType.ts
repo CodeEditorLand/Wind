@@ -10,14 +10,14 @@ import type { UriComponents } from "./VSCodeUtilityType.js";
 /**
  * Resource URI provider interface
  */
-export interface IResourceUriProvider {
+export interface IResourceURIProvider {
 	(uri: UriComponents): UriComponents;
 }
 
 /**
  * External URI resolver interface
  */
-export interface IExternalUriResolver {
+export interface IExternalURIResolver {
 	(uri: UriComponents): Promise<UriComponents>;
 }
 

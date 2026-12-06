@@ -8,7 +8,7 @@
 /**
  * Extension identifier type
  */
-export type ExtensionId = string;
+export type ExtensionID = string;
 
 /**
  * Marketplace extension type

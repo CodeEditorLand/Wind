@@ -83,7 +83,7 @@ function _WarnMalformedReply(
 
 	const MethodLabel = Method ?? "unknown";
 
-	const IdLabel = Id === undefined || Id === null ? "unknown" : String(Id);
+	const IDLabel = Id === undefined || Id === null ? "unknown" : String(Id);
 
 	const Preview =
 		typeof Raw === "string" ? Raw.slice(0, 256) : "<non-string frame>";
@@ -125,9 +125,9 @@ const _Trace = (Tag: string, Message: string): void => {
 };
 
 function _BackoffMs(): number {
-	const Idx = Math.min(_reconnectAttempts, _BackoffSteps.length - 1);
+	const Index = Math.min(_reconnectAttempts, _BackoffSteps.length - 1);
 
-	return _BackoffSteps[Idx]!;
+	return _BackoffSteps[Index]!;
 }
 
 /** A per-call RPC deadline elapsed with no reply from the peer. */
@@ -203,7 +203,7 @@ function _DrainPending(Reason: string): void {
 		_methods.delete(Id);
 	}
 
-	for (const Fn of _pending.values()) Fn(undefined, Reason);
+	for (const MethodName of _pending.values()) MethodName(undefined, Reason);
 
 	_pending.clear();
 }
@@ -213,10 +213,10 @@ function _Connect(): void {
 
 	const { port, secret } = _config;
 
-	const Url = `ws://127.0.0.1:${port}/?secret=${encodeURIComponent(secret)}`;
+	const URLString = `ws://127.0.0.1:${port}/?secret=${encodeURIComponent(secret)}`;
 
 	try {
-		const Ws = new WebSocket(Url, [secret]);
+		const Ws = new WebSocket(URLString, [secret]);
 
 		Ws.onopen = () => {
 			_ws = Ws;
@@ -260,33 +260,33 @@ function _Connect(): void {
 				return;
 			}
 
-			let DispatchId: number | null = null;
+			let DispatchID: number | null = null;
 
 			let DispatchMethod: string | undefined = undefined;
 
 			try {
-				DispatchId = Envelope.id ?? null;
+				DispatchID = Envelope.id ?? null;
 
-				if (DispatchId === null) return;
+				if (DispatchID === null) return;
 
-				const Fn = _pending.get(DispatchId);
+				const MethodName = _pending.get(DispatchID);
 
-				if (!Fn) return;
+				if (!MethodName) return;
 
-				DispatchMethod = _methods.get(DispatchId);
+				DispatchMethod = _methods.get(DispatchID);
 
-				_pending.delete(DispatchId);
+				_pending.delete(DispatchID);
 
-				_methods.delete(DispatchId);
+				_methods.delete(DispatchID);
 
-				_ClearTimer(DispatchId);
+				_ClearTimer(DispatchID);
 
 				if (Envelope.error !== undefined)
-					Fn(undefined, String(Envelope.error));
-				else Fn(Envelope.result ?? null);
+					MethodName(undefined, String(Envelope.error));
+				else MethodName(Envelope.result ?? null);
 			} catch (_DispatchError) {
 				// A dispatch/callback fault keeps the socket alive; warn, no reconnect.
-				_WarnMalformedReply(Raw, DispatchMethod, DispatchId);
+				_WarnMalformedReply(Raw, DispatchMethod, DispatchID);
 			}
 		};
 

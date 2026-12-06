@@ -57,7 +57,7 @@ export type {
 } from "./Type/VSCodeLoggerType.js";
 
 export type {
-	ExtensionId,
+	ExtensionID,
 	MarketplaceExtension,
 } from "./Type/VSCodeGenericType.js";
 
@@ -69,8 +69,8 @@ export type {
 } from "./Type/VSCodeNetworkType.js";
 
 export type {
-	IResourceUriProvider,
-	IExternalUriResolver,
+	IResourceURIProvider,
+	IExternalURIResolver,
 	IRemoteResourceProvider,
 } from "./Type/VSCodeProviderType.js";
 

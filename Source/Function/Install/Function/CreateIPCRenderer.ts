@@ -11,7 +11,7 @@
 
 import type {
 	IpcRenderer,
-	IpcRendererEvent,
+	IPCRendererEvent,
 } from "@codeeditorland/output/Target/Microsoft/VSCode/vs/base/parts/sandbox/electron-browser/electronTypes.js";
 
 import { ValidateIPCChannel } from "./ValidateIPCChannel.js";
@@ -36,7 +36,7 @@ export function CreateIPCRenderer(): IpcRenderer {
 		on: (
 			_Channel: string,
 
-			_Listener: (event: IpcRendererEvent) => void,
+			_Listener: (event: IPCRendererEvent) => void,
 		): IpcRenderer => {
 			return self;
 		},
@@ -44,7 +44,7 @@ export function CreateIPCRenderer(): IpcRenderer {
 		once: (
 			_Channel: string,
 
-			_Listener: (event: IpcRendererEvent) => void,
+			_Listener: (event: IPCRendererEvent) => void,
 		): IpcRenderer => {
 			return self;
 		},
@@ -52,7 +52,7 @@ export function CreateIPCRenderer(): IpcRenderer {
 		removeListener: (
 			_Channel: string,
 
-			_Listener: (event: IpcRendererEvent) => void,
+			_Listener: (event: IPCRendererEvent) => void,
 		): IpcRenderer => {
 			return self;
 		},

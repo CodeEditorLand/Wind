@@ -50,7 +50,7 @@ export const TimedTrace = async <T>(
 
 	Label: string,
 
-	Fn: () => Promise<T>,
+	MethodName: () => Promise<T>,
 ): Promise<T> => {
 	const MarkName = `land:${Tag}:${Label}`;
 
@@ -61,7 +61,7 @@ export const TimedTrace = async <T>(
 	} catch {}
 
 	try {
-		const Result = await Fn();
+		const Result = await MethodName();
 
 		try {
 			performance.measure(MarkName, StartMark);

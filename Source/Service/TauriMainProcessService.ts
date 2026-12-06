@@ -206,7 +206,7 @@ const _TimedTrace = async <T>(
 
 	Label: string,
 
-	Fn: () => Promise<T>,
+	MethodName: () => Promise<T>,
 ): Promise<T> => {
 	const MarkName = `land:${Tag}:${Label}`;
 
@@ -217,7 +217,7 @@ const _TimedTrace = async <T>(
 	} catch {}
 
 	try {
-		const Result = await Fn();
+		const Result = await MethodName();
 
 		try {
 			performance.measure(MarkName, StartMark);
@@ -1194,7 +1194,7 @@ class TauriChannel implements IChannel {
 	async call<T>(
 		Command: string,
 
-		Arg?: unknown,
+		Argument?: unknown,
 
 		CancellationToken?: unknown,
 	): Promise<T> {
@@ -1213,7 +1213,7 @@ class TauriChannel implements IChannel {
 				InvokeMountain(
 					`${this.RoutePrefix}:${Command}`,
 
-					Arg !== undefined ? (Array.isArray(Arg) ? Arg : [Arg]) : [],
+					Argument !== undefined ? (Array.isArray(Argument) ? Argument : [Argument]) : [],
 				).catch(() => {});
 			}
 
@@ -1252,7 +1252,7 @@ class TauriChannel implements IChannel {
 			const MountainMethod = `${this.RoutePrefix}:${Command}`;
 
 			const Params =
-				Arg !== undefined ? (Array.isArray(Arg) ? Arg : [Arg]) : [];
+				Argument !== undefined ? (Array.isArray(Argument) ? Argument : [Argument]) : [];
 
 			// Per-subsystem Node track: bypass Mountain entirely and route
 			// straight to Cocoon. Triggered when either the global `_TierIPC`
@@ -1433,7 +1433,7 @@ class TauriChannel implements IChannel {
 			const NodeMethod = `${this.ChannelName}:${Command}`;
 
 			const NodeParams =
-				Arg !== undefined ? (Array.isArray(Arg) ? Arg : [Arg]) : [];
+				Argument !== undefined ? (Array.isArray(Argument) ? Argument : [Argument]) : [];
 
 			try {
 				return (await _InvokeViaNode(
@@ -1463,7 +1463,7 @@ class TauriChannel implements IChannel {
 		return undefined as T;
 	}
 
-	listen<T>(Event: string, Arg?: unknown): VSCodeEvent<T> {
+	listen<T>(Event: string, Argument?: unknown): VSCodeEvent<T> {
 		_Trace("ipc", `listen:${this.ChannelName}.${Event}`);
 
 		// Channel-event subscriptions that route through Tauri's event
@@ -1518,7 +1518,7 @@ class TauriChannel implements IChannel {
 		) {
 			return ((Listener: (DataOrErrorOrEnd: unknown) => void) => {
 				const Params =
-					Arg !== undefined ? (Array.isArray(Arg) ? Arg : [Arg]) : [];
+					Argument !== undefined ? (Array.isArray(Argument) ? Argument : [Argument]) : [];
 
 				// `DiskFileSystemProviderClient` discriminates data chunks
 				// from errors via `instanceof VSBuffer`, so the wrap MUST

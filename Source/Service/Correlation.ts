@@ -116,7 +116,7 @@ const _Salt = ((): string => {
  * document. A counter - not a UUID - because Mountain's own registry is a set
  * keyed by this string and a monotonic id makes a log line readable.
  */
-export function NextCorrelationId(): string {
+export function NextCorrelationID(): string {
 	_Counter += 1;
 
 	return `${ID_PREFIX}-${_Salt}-${_Counter}`;
@@ -203,7 +203,7 @@ export async function RequestWithCorrelation<T>(
 
 	Options: Cancellation = {},
 ): Promise<T> {
-	const CorrelationId = NextCorrelationId();
+	const CorrelationId = NextCorrelationID();
 
 	let Settled = false;
 
