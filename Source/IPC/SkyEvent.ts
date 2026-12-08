@@ -4,11 +4,11 @@
 //
 // Mountain emits Tauri events on `sky://…` URIs to notify Wind of state
 // changes that don't originate from a Wind-initiated `invoke` call. Today
-// every Wind listener does `IPCService.events("sky://some/path")` with a
-// free-text string; drift between Mountain's emit and Wind's listen is
-// invisible until runtime (the listener simply never fires).
+// every Wind listener passes a free-text string to `IPCService.events`; drift
+// between Mountain's emit and Wind's listen is invisible until runtime (the
+// listener simply never fires).
 //
-// This registry is the single source of truth for the 95 event URIs
+// This registry is the single source of truth for the 103 event URIs
 // Mountain currently emits. Adding a new event:
 //   1. Add the entry here AND in `Element/Common/Source/IPC/SkyEvent.rs`.
 //   2. Emit from Mountain via `app_handle.emit(SkyEvent::TerminalData.AsStr(),
@@ -24,6 +24,8 @@ export default {
 	ConfigurationChanged: "sky://configuration/changed",
 
 	// --- Debug ---
+	DebugDapMessage: "sky://debug/dap-message",
+
 	DebugRegister: "sky://debug/register",
 
 	DebugStart: "sky://debug/start",
@@ -32,6 +34,9 @@ export default {
 
 	// --- Diagnostics ---
 	DiagnosticsChanged: "sky://diagnostics/changed",
+
+	// --- CustomEditor ---
+	CustomEditorSaved: "sky://customEditor/saved",
 
 	// --- Dialog ---
 	DialogOpen: "sky://dialog/open",
