@@ -24,21 +24,8 @@ const _Trace = (Message: string): void => {
 	} catch {}
 };
 
-export default async function Install(): Promise<void> {
+async function Run(): Promise<void> {
 	try {
-		if (typeof window === "undefined") return;
-
-		if (
-			(window as unknown as { polyfillInstalled?: boolean })
-				.polyfillInstalled
-		) {
-			return;
-		}
-
-		(
-			window as unknown as { polyfillInstalled: boolean }
-		).polyfillInstalled = true;
-
 		_Trace("start");
 
 		// Dev-only leak tracking: flag-gated install, a strict no-op in
@@ -133,5 +120,39 @@ export default async function Install(): Promise<void> {
 		} catch {}
 
 		Fallback();
+
+		// Re-throw so the single-flight wrapper can clear its pending promise and
+		// let a later caller retry. `Install` itself still never rejects.
+		throw error;
 	}
+}
+
+let Pending: Promise<void> | undefined;
+
+/**
+ * Install the Electron-shaped globals exactly once.
+ *
+ * `polyfillInstalled` used to be set before the first await, so a second caller
+ * saw "installed" while `ResolveConfiguration()` was still running and could
+ * read `window.vscode` before it existed. The promise is the barrier; the flag
+ * is set only once the globals are attached.
+ */
+export default function Install(): Promise<void> {
+	if (typeof window === "undefined") return Promise.resolve();
+
+	const Flag = window as unknown as { polyfillInstalled?: boolean };
+
+	if (Flag.polyfillInstalled) return Promise.resolve();
+
+	return (Pending ??= Run().then(
+		() => {
+			Flag.polyfillInstalled = true;
+		},
+
+		() => {
+			// `Run` already invoked `Fallback()`; clear the barrier so a later
+			// caller retries instead of inheriting a failed install.
+			Pending = undefined;
+		},
+	));
 }
