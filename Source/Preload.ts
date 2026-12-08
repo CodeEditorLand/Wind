@@ -19,8 +19,11 @@ import { emit, listen } from "@tauri-apps/api/event";
 
 type Subscription = {
 	Channel: string;
+
 	Listener: (event: unknown, ...args: unknown[]) => void;
+
 	Release: () => void;
+
 	Disposed: boolean;
 };
 
