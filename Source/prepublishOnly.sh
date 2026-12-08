@@ -31,10 +31,10 @@ Build "Source/Configuration/**/*.{ts,json}" \
 #      `target: node22`, and emits with an inline source map for
 #      readable stack traces on failure.
 #   2. `node` runs the bundle. Codegen walks
-#      `Dependency/Microsoft/Dependency/Editor/src/`, emits
-#      `Source/Effect/Generated/<…>` (service schemas, service
-#      catalog, command catalog) for Stage 2 to compile to
-#      `Target/`, and exits non-zero on any `CodegenProblem`.
+#      `Dependency/Microsoft/Dependency/Editor/src/`, emits the
+#      command catalogue under `Source/Effect/Generated/` for
+#      Stage 2 to compile to `Target/`, and exits non-zero on any
+#      `CodegenProblem`.
 #
 # `set -e` at the top of the script halts the build on a non-zero
 # exit so the workspace never publishes a stale Generated/ tree.

@@ -1,49 +1,31 @@
 /**
  * @module Codegen/RunCodegen
  * @description
- * Top-level orchestrator. Runs the codegen pipeline end-to-end:
+ * Top-level orchestrator. Runs the command-catalogue pipeline end-to-end:
  *
  *   1. Walk the VS Code source tree (`Dependency/Microsoft/
  *      Dependency/Editor/src/`) via `WalkSourceTree`.
- *   2. Stream files through `IterateServiceDecorators` to yield
- *      one `ServiceDecoratorRecord` per `createDecorator(...)` site.
- *      Cross-file resolution kicks in when the matching interface
- *      is imported from a sibling file rather than declared inline.
- *   3. For each record, emit `<Wind>/Source/Effect/Generated/
- *      <DecoratorName>/<DecoratorName>Upstream.ts` via
- *      `EmitServiceSchema`.
- *   4. After all schemas land, emit a single
- *      `Effect/Generated/ServiceCatalog.ts` index of every
- *      decorator with metadata.
- *   5. Run `EmitBridgeShapeBatch` over the curated manifest so
- *      every Wind workbench service gets a generated `Pick<…>`
- *      bridge shape grounded in real upstream source.
+ *   2. Stream files through `IterateCommandRegistrations` to yield
+ *      one `CommandRegistrationRecord` per registration site.
+ *   3. Emit `<Wind>/Source/Effect/Generated/CommandCatalog.ts` via
+ *      `EmitCommandCatalog`.
  *
- * The orchestrator is async-iterator-driven: records are emitted
- * as soon as their source file is parsed, no whole-tree buffering.
- * The catalog + bridge-shape passes hold the records in memory
- * (one row per decorator, ~500 entries - trivial).
+ * Service-schema and bridge-shape emission were removed: their consumers
+ * no longer exist in Wind, and the command catalogue is the only generated
+ * artifact with a live reader. Service identity knowledge belongs in
+ * Maintain, not in a per-Element generator.
  *
- * Invoked by `Wind/Source/prepublishOnly.sh` ahead of the TS
- * compile step so the Wind compile picks up the freshly generated
- * schemas + bridge shapes. The orchestrator never throws - every
- * error path returns a `CodegenProblem` so the caller can surface
- * a clean exit code.
+ * The orchestrator never throws - every error path returns a
+ * `CodegenProblem` so the caller can surface a clean exit code.
  * @category Orchestration
  */
 
 import { existsSync } from "node:fs";
 
-import { EmitBridgeShapeBatch } from "./Emit/EmitBridgeShapeBatch.js";
 import { EmitCommandCatalog } from "./Emit/EmitCommandCatalog.js";
-import { EmitServiceCatalog } from "./Emit/EmitServiceCatalog.js";
-import { EmitServiceSchema } from "./Emit/EmitServiceSchema.js";
 import { IterateCommandRegistrations } from "./Extract/IterateCommandRegistrations.js";
-import { IterateServiceDecorators } from "./Extract/IterateServiceDecorators.js";
-import { WorkbenchBridgeShapeManifest } from "./Manifest/WorkbenchBridgeShapeManifest.js";
 import type { CodegenProblem } from "./Type/CodegenProblem.js";
 import type { CommandRegistrationRecord } from "./Type/CommandRegistrationRecord.js";
-import type { ServiceDecoratorRecord } from "./Type/ServiceDecoratorRecord.js";
 import { WalkSourceTree } from "./Walk/SourceTreeWalker.js";
 
 export interface RunCodegenOptions {
@@ -55,14 +37,6 @@ export interface RunCodegenOptions {
 }
 
 export interface RunCodegenSummary {
-	readonly RecordsEmitted: number;
-
-	readonly CatalogPath: string;
-
-	readonly BridgeShapesEmitted: number;
-
-	readonly BridgeShapesSkipped: ReadonlyArray<string>;
-
 	readonly CommandCatalogPath: string;
 
 	readonly CommandsEmitted: number;
@@ -102,36 +76,17 @@ export const RunCodegen = async (
 		ExcludeSegments: [],
 	});
 
-	const Records: ServiceDecoratorRecord[] = [];
+	const Records: CommandRegistrationRecord[] = [];
 
 	const Failures: CodegenProblem[] = [];
 
-	for await (const Record of IterateServiceDecorators(Files)) {
+	for await (const Record of IterateCommandRegistrations(Files)) {
 		Records.push(Record);
-
-		const SchemaResult = await EmitServiceSchema({
-			Record,
-			OutputRoot: options.OutputRoot,
-		});
-
-		if ("_tag" in SchemaResult) {
-			Failures.push(SchemaResult);
-
-			Log(
-				`failed to emit schema for ${Record.DecoratorName}: ${SchemaResult._tag}`,
-			);
-
-			continue;
-		}
-
-		Log(
-			`emitted ${SchemaResult.OutputPath} (${SchemaResult.Members} members, ${SchemaResult.Bytes}B)`,
-		);
 	}
 
-	Log(`discovered ${Records.length} decorators`);
+	Log(`discovered ${Records.length} command registrations`);
 
-	const CatalogResult = await EmitServiceCatalog({
+	const CatalogResult = await EmitCommandCatalog({
 		Records,
 		OutputRoot: options.OutputRoot,
 	});
@@ -143,55 +98,7 @@ export const RunCodegen = async (
 	}
 
 	Log(
-		`catalog: ${CatalogResult.OutputPath} (${CatalogResult.Entries} entries, ${CatalogResult.Bytes}B)`,
-	);
-
-	const BridgeShapeOutcome = await EmitBridgeShapeBatch({
-		Records,
-		Manifest: WorkbenchBridgeShapeManifest,
-		OutputRoot: options.OutputRoot,
-	});
-
-	for (const Failure of BridgeShapeOutcome.Failures) {
-		Failures.push(Failure);
-	}
-
-	Log(
-		`bridge shapes: ${BridgeShapeOutcome.Emitted} emitted, ${BridgeShapeOutcome.Skipped.length} skipped`,
-	);
-
-	// Second walk for command-registration extraction. Sharing the
-	// first walk would require materialising every record before the
-	// service-catalog emit step kicks in - which would defeat the
-	// async-iterator memory contract. The walker is fast and stat-
-	// only; running it twice is cheaper than buffering all records.
-	const CommandFiles = WalkSourceTree({
-		Root: options.SourceRoot,
-		IncludeExtensions: [".ts"],
-		ExcludeSegments: [],
-	});
-
-	const CommandRecords: CommandRegistrationRecord[] = [];
-
-	for await (const Record of IterateCommandRegistrations(CommandFiles)) {
-		CommandRecords.push(Record);
-	}
-
-	Log(`discovered ${CommandRecords.length} command registrations`);
-
-	const CommandCatalogResult = await EmitCommandCatalog({
-		Records: CommandRecords,
-		OutputRoot: options.OutputRoot,
-	});
-
-	if ("_tag" in CommandCatalogResult) {
-		Failures.push(CommandCatalogResult);
-
-		return CommandCatalogResult;
-	}
-
-	Log(
-		`command catalog: ${CommandCatalogResult.OutputPath} (${CommandCatalogResult.Entries} entries, ${CommandCatalogResult.Bytes}B)`,
+		`command catalog: ${CatalogResult.OutputPath} (${CatalogResult.Entries} entries, ${CatalogResult.Bytes}B)`,
 	);
 
 	const Elapsed = Math.round(performance.now() - Started);
@@ -199,17 +106,9 @@ export const RunCodegen = async (
 	Log(`done in ${Elapsed}ms`);
 
 	return {
-		RecordsEmitted: Records.length,
+		CommandCatalogPath: CatalogResult.OutputPath,
 
-		CatalogPath: CatalogResult.OutputPath,
-
-		BridgeShapesEmitted: BridgeShapeOutcome.Emitted,
-
-		BridgeShapesSkipped: BridgeShapeOutcome.Skipped,
-
-		CommandCatalogPath: CommandCatalogResult.OutputPath,
-
-		CommandsEmitted: CommandCatalogResult.Entries,
+		CommandsEmitted: CatalogResult.Entries,
 
 		Failures,
 

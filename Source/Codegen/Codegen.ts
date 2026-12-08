@@ -2,8 +2,8 @@
  * @module Codegen/Codegen
  * @description
  * Default-export entry point. Resolves the source / output paths
- * from `process.cwd()` (Wind's package root) and runs the codegen
- * pipeline. Designed to be invoked by `prepublishOnly.sh` via
+ * from `process.cwd()` (Wind's package root) and runs the command
+ * catalogue pipeline. Designed to be invoked by `prepublishOnly.sh` via
  *
  *   node --import tsx Source/Codegen/Codegen.ts
  *
@@ -59,7 +59,7 @@ const Main = async (): Promise<void> => {
 
 	// eslint-disable-next-line no-console
 	console.log(
-		`[Wind/Codegen] OK - ${Result.RecordsEmitted} services + ${Result.CommandsEmitted} commands in ${Result.DurationMilliseconds}ms`,
+		`[Wind/Codegen] OK - ${Result.CommandsEmitted} commands in ${Result.DurationMilliseconds}ms`,
 	);
 };
 
