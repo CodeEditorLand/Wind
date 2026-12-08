@@ -9,10 +9,74 @@ import { invoke as tauriInvoke } from "@tauri-apps/api/core";
 import { emit, listen } from "@tauri-apps/api/event";
 
 // ============================================================================
-// Atom: Cleanup registry for event listeners
+// Atom: Subscription registry
 // ============================================================================
+//
+// One record per registration, keyed by identity rather than by channel. The
+// channel-keyed map this replaces lost every subscription but the last on a
+// channel, and `once()` never registered at all, so `removeListener` could not
+// reach it even in principle.
 
-const CleanupMap = new Map<string, () => void>();
+type Subscription = {
+	Channel: string;
+	Listener: (event: unknown, ...args: unknown[]) => void;
+	Release: () => void;
+	Disposed: boolean;
+};
+
+const Subscriptions = new Set<Subscription>();
+
+/// Dispose one subscription. Idempotent, and a disposal requested before
+/// registration resolves is honoured when it does.
+const Dispose = (Each: Subscription) => {
+	if (Each.Disposed) return;
+
+	Each.Disposed = true;
+
+	Subscriptions.delete(Each);
+
+	Each.Release();
+};
+
+/// Register one listener and return its subscription.
+///
+/// `Once` disposes the record before the listener runs, so a re-entrant emit
+/// cannot deliver twice and a listener that throws has already released its
+/// registration. An event that arrives before `listen` resolves is handled by
+/// the `Disposed` check in the promise: the late handle is released at once.
+const Register = (
+	Channel: string,
+
+	Listener: (event: unknown, ...args: unknown[]) => void,
+
+	Once: boolean,
+): Subscription => {
+	const Each: Subscription = {
+		Channel,
+
+		Listener,
+
+		Release: () => {},
+
+		Disposed: false,
+	};
+
+	Subscriptions.add(Each);
+
+	listen(Channel, ((Event: unknown) => {
+		if (Once) Dispose(Each);
+
+		const Payload = (Event as { payload?: unknown })?.payload;
+
+		Listener(Event, Once ? Payload || Event : Payload);
+	}) as any).then((Unlisten) => {
+		Each.Release = Unlisten;
+
+		if (Each.Disposed) Unlisten();
+	});
+
+	return Each;
+};
 
 // ============================================================================
 // Atom: Tauri Availability Check
@@ -46,52 +110,31 @@ const ipcRenderer = {
 		channel: string,
 
 		listener: (event: unknown, ...args: unknown[]) => void,
-	) => {
-		listen(channel, (event) => {
-			listener(event, event.payload);
-		}).then((unlisten) => {
-			const Cleanup = () => unlisten();
-
-			CleanupMap.set(channel, Cleanup);
-		});
-	},
+	) => Register(channel, listener, false),
 
 	once: (
 		channel: string,
 
 		listener: (event: unknown, ...args: unknown[]) => void,
-	) => {
-		const wrappedListener = (event: unknown) => {
-			listener(event, (event as any).payload || event);
-		};
-
-		listen(channel, wrappedListener as any).then((Unlisten) => {
-			// Remove after first call
-			setTimeout(() => Unlisten(), 0);
-		});
-	},
+	) => Register(channel, listener, true),
 
 	removeListener: (
 		channel: string,
 
-		_listener: (event: unknown, ...args: unknown[]) => void,
+		listener: (event: unknown, ...args: unknown[]) => void,
 	) => {
-		const Cleanup = CleanupMap.get(channel);
-
-		if (Cleanup) {
-			Cleanup();
-
-			CleanupMap.delete(channel);
+		for (const Each of Subscriptions) {
+			if (Each.Channel === channel && Each.Listener === listener) {
+				Dispose(Each);
+			}
 		}
 	},
 
 	removeAllListeners: (channel: string) => {
-		const Cleanup = CleanupMap.get(channel);
-
-		if (Cleanup) {
-			Cleanup();
-
-			CleanupMap.delete(channel);
+		for (const Each of Subscriptions) {
+			if (Each.Channel === channel) {
+				Dispose(Each);
+			}
 		}
 	},
 };

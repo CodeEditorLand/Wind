@@ -375,7 +375,6 @@ Wind/
 |   |   +-- TauriMainProcessService.ts # IPC channel router and event bridge
 |   |   +-- MountainInvoke.ts          # Mountain backend invocation
 |   |   +-- ChannelRouteMap.ts         # Channel routing configuration
-|   |   +-- StubChannels.ts            # Channel stubs for testing
 |   |   +-- MistWebSocketTransport.ts  # WebSocket message transport
 |   |   `-- Effect/                    # Effect-TS services (atomic structure)
 |   |       +-- index.ts               # Service module re-exports
