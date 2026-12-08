@@ -28,7 +28,7 @@ Build "Source/Configuration/**/*.{ts,json}" \
 #      Node-runnable ESM file at `Configuration/Codegen/Codegen.js`.
 #      `CodegenConfig` (sibling to `TargetConfig` / `CompileConfig`)
 #      sets `bundle: true`, `format: esm`, `platform: node`,
-#      `target: node22`, and emits with an inline source map for
+#      `target: "esnext"`, and emits with an inline source map for
 #      readable stack traces on failure.
 #   2. `node` runs the bundle. Codegen walks
 #      `Dependency/Microsoft/Dependency/Editor/src/`, emits the
