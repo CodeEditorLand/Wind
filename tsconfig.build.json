@@ -26,7 +26,6 @@
 		"Source/Polyfill",
 		"Source/Service",
 		"Source/Plugin",
-		"Source/Codegen",
 		"Source/Configuration",
 		"Source/Bootstrap",
 		"Source/Function/Install",

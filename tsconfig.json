@@ -70,7 +70,6 @@
 		"Source/Effect/Storage/Implementation",
 		"Source/Effect/WorkbenchActivity/Implementation",
 		"Source/Effect/Panel/Layer",
-		"Source/Codegen",
 		"Source/Effect/StatusBar/Layer",
 		"Source/Polyfill/Child/Process",
 		"Source/Effect/Sidebar/Layer",
