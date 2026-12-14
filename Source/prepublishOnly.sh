@@ -19,5 +19,31 @@ Build "Source/Configuration/**/*.{ts,json}" \
 	--ESBuild Source/ESBuild.ts
 
 # Stage 2: Build production sources to `Target/`.
-Build "Source/**/*.ts" \
-	--ESBuild Configuration/ESBuild/Target.js
+#
+# `Compiler=Rest` compiles them with Rest instead of esbuild. It is a knob, not
+# a replacement, because the two providers emit differently and the fold is only
+# real when the trees are byte-identical: the esbuild path stays the default
+# until that comparison has been made.
+case "${Compiler:-esbuild}" in
+Rest)
+	RestBinary="${RestBinary:-../../Target/debug/Rest}"
+
+	if [ ! -x "$RestBinary" ]; then
+		printf 'Compiler=Rest but no executable at %s (cargo build -p Rest)\n' "$RestBinary" >&2
+
+		exit 1
+	fi
+
+	"$RestBinary" compile \
+		--input Source \
+		--output Target \
+		--module esmodule \
+		--target esnext \
+		--Exclude "node_modules,.d.ts,/test/"
+	;;
+
+*)
+	Build "Source/**/*.ts" \
+		--ESBuild Configuration/ESBuild/Target.js
+	;;
+esac
