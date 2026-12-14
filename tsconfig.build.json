@@ -9,7 +9,7 @@
 		"baseUrl": ".",
 		"paths": {
 			"@Function/*": ["../Common/TypeScript/Function/*"],
-			"@codeeditorland/output/*": ["../Output/*"]
+			"@codeeditorland/rest/*": ["../Rest/*"]
 		}
 	},
 	"include": [

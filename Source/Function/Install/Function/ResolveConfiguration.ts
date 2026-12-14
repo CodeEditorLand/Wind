@@ -8,7 +8,7 @@
  * @category Function
  */
 
-import type { ISandboxConfiguration } from "@codeeditorland/output/Target/Microsoft/VSCode/vs/base/parts/sandbox/common/sandboxTypes.js";
+import type { ISandboxConfiguration } from "@codeeditorland/rest/Target/Microsoft/VSCode/vs/base/parts/sandbox/common/sandboxTypes.js";
 
 const DevLog = (Tag: string, ..._Args: unknown[]): void => {
 	try {

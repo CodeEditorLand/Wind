@@ -24,7 +24,7 @@
 		"type-check": "tsc --noEmit"
 	},
 	"dependencies": {
-		"@codeeditorland/output": "0.0.1",
+		"@codeeditorland/rest": "0.0.1",
 		"@tauri-apps/api": "2.13.0",
 		"typescript": "7.0.2"
 	},

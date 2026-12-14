@@ -12,7 +12,7 @@
 import type {
 	IpcRenderer,
 	IPCRendererEvent,
-} from "@codeeditorland/output/Target/Microsoft/VSCode/vs/base/parts/sandbox/electron-browser/electronTypes.js";
+} from "@codeeditorland/rest/Target/Microsoft/VSCode/vs/base/parts/sandbox/electron-browser/electronTypes.js";
 
 import { ValidateIPCChannel } from "./ValidateIPCChannel.js";
 
