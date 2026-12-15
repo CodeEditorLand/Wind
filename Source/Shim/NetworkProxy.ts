@@ -50,7 +50,7 @@ function isGalleryEndpoint(url: string): boolean {
 // URL extraction helpers
 // ──────────────────────────────────────
 
-function extractUrl(input: RequestInfo | URL): string {
+function extractURL(input: RequestInfo | URL): string {
 	if (typeof input === "string") return input;
 
 	if (input instanceof URL) return input.href;
@@ -131,7 +131,7 @@ function installXHRInterceptor(): void {
 		password?: string | null,
 	): void {
 		// Store the resolved URL for later use in send()
-		(this as unknown as Record<string, unknown>).__land_url = extractUrl(
+		(this as unknown as Record<string, unknown>).__land_url = extractURL(
 			typeof url === "string" ? url : url,
 		);
 
@@ -153,10 +153,10 @@ function installXHRInterceptor(): void {
 	OriginalXHR.prototype.send = function (
 		body?: Document | XMLHttpRequestBodyInit | null,
 	): void {
-		const storedUrl = (this as unknown as Record<string, unknown>)
+		const storedURL = (this as unknown as Record<string, unknown>)
 			.__land_url as string | undefined;
 
-		const url = storedUrl ?? "";
+		const url = storedURL ?? "";
 
 		// Discard telemetry
 		if (isTelemetryEndpoint(url)) {
@@ -183,7 +183,7 @@ function installFetchInterceptor(): void {
 
 		init?: RequestInit,
 	): Promise<Response> {
-		const url = extractUrl(input);
+		const url = extractURL(input);
 
 		// Discard Microsoft telemetry silently
 		if (isTelemetryEndpoint(url)) {

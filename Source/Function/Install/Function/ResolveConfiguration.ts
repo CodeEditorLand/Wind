@@ -197,7 +197,7 @@ export async function ResolveConfiguration(): Promise<ISandboxConfiguration> {
 	}
 
 	// Read ?folder= from URL (set by pickFolderAndOpen navigation
-	// + Mountain's `BuildInitialUrl` which sources from
+	// + Mountain's `BuildInitialURL` which sources from
 	// `~/.fiddee/workspaces/RecentlyOpened.json`'s top entry).
 	const FolderParamRaw = new URLSearchParams(window.location.search).get(
 		"folder",
@@ -205,7 +205,7 @@ export async function ResolveConfiguration(): Promise<ISandboxConfiguration> {
 
 	// Defensive normalisation. RecentlyOpened.json stores workspace
 	// URIs with a trailing slash (`file:///.../Mountain/`); after
-	// `BuildInitialUrl` strips the `file://` prefix and percent-
+	// `BuildInitialURL` strips the `file://` prefix and percent-
 	// encodes the path, the URL-decoded `?folder=` value still ends
 	// in `/`. Constructing `URI{scheme:"file", path: ".../Mountain/"}`
 	// produces `URI.fsPath === ".../Mountain/"` (with trailing slash)
@@ -221,7 +221,7 @@ export async function ResolveConfiguration(): Promise<ISandboxConfiguration> {
 		? FolderParamRaw.replace(/\/+$/, "") || "/"
 		: null;
 
-	const FolderUri = FolderParam
+	const FolderURI = FolderParam
 		? { scheme: "file", path: FolderParam, authority: "" }
 		: undefined;
 
@@ -229,7 +229,7 @@ export async function ResolveConfiguration(): Promise<ISandboxConfiguration> {
 	// The browser workbench reads `folderUri` but DesktopMain reads `workspace`.
 	// reviveIdentifier() in desktop.main.ts calls URI.revive() on workspace.uri.
 	const Workspace =
-		FolderUri && FolderParam
+		FolderURI && FolderParam
 			? {
 					id: Array.from(FolderParam)
 						.reduce(
@@ -242,13 +242,13 @@ export async function ResolveConfiguration(): Promise<ISandboxConfiguration> {
 						.toString(16)
 						.replace("-", ""),
 
-					uri: FolderUri,
+					uri: FolderURI,
 				}
 			: undefined;
 
 	DevLog("config", "url:", window.location.href);
 
-	DevLog("config", "folderUri:", JSON.stringify(FolderUri));
+	DevLog("config", "folderUri:", JSON.stringify(FolderURI));
 
 	DevLog("config", "workspace:", JSON.stringify(Workspace));
 
@@ -582,7 +582,7 @@ export async function ResolveConfiguration(): Promise<ISandboxConfiguration> {
 		//   `workspace` (ISingleFolderWorkspaceIdentifier). Pass workspace only.
 		// In browser (no Tauri): the browser workbench reads `folderUri`.
 		//   Pass folderUri only.
-		folderUri: IsTauri ? undefined : FolderUri,
+		folderUri: IsTauri ? undefined : FolderURI,
 
 		workspace: IsTauri ? Workspace : undefined,
 
