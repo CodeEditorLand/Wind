@@ -551,7 +551,13 @@ const StubChannels: Record<string, Record<string, unknown>> = {
 		// wrapping in { onDidTerminate } made it a non-thenable causing a
 		// silent hang in DiskFileSystemProvider, and a never-settling
 		// Promise hangs language-detection service init.
-		createWorker: Promise.resolve(undefined),
+		//
+		// It resolves with `{ reason }` because every caller does
+		// `onDidTerminate.then(({ reason }) => ...)`: a bare `undefined`
+		// throws `Cannot destructure property 'reason'` in watcherClient
+		// and utilityProcessWorkerWorkbenchService. There is no utility
+		// process to exit, so the reason is a normal exit with code 0.
+		createWorker: Promise.resolve({ reason: { code: 0 } }),
 
 		disposeWorker: undefined,
 	},
