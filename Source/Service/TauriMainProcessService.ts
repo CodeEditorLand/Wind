@@ -8,11 +8,11 @@
  * Build-baked OTEL bridge (OTELBridge.ts) collects marks automatically.
  */
 
-import type { Event as VSCodeEvent } from "@codeeditorland/rest/Target/Microsoft/VSCode/vs/base/common/event.js";
+import type { Event as VSCodeEvent } from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/common/event.js";
 import type {
 	IChannel,
 	IServerChannel,
-} from "@codeeditorland/rest/Target/Microsoft/VSCode/vs/base/parts/ipc/common/ipc.js";
+} from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/parts/ipc/common/ipc.js";
 
 // ── Shim imports ──
 import { createInterceptedInvoke } from "../Shim/IPCInterceptor.js";

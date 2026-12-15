@@ -8,8 +8,8 @@
  * @category Function
  */
 
-import type { ISandboxConfiguration } from "@codeeditorland/rest/Target/Microsoft/VSCode/vs/base/parts/sandbox/common/sandboxTypes.js";
-import type { ISandboxNodeProcess } from "@codeeditorland/rest/Target/Microsoft/VSCode/vs/base/parts/sandbox/electron-browser/globals.js";
+import type { ISandboxConfiguration } from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/parts/sandbox/common/sandboxTypes.js";
+import type { ISandboxNodeProcess } from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/parts/sandbox/electron-browser/globals.js";
 
 /**
  * Creates a sandbox node process interface

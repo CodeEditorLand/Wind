@@ -10,7 +10,7 @@
 // ============================================================================
 
 // IStat matches VS Code's IStat exactly - re-export directly.
-import type { IStat } from "@codeeditorland/rest/Target/Microsoft/VSCode/vs/platform/files/common/files.js";
+import type { IStat } from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/platform/files/common/files.js";
 
 import type { FileType } from "./FileType.js";
 import type { URI } from "./URI.js";

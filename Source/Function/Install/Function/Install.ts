@@ -7,7 +7,7 @@
  * Zero console.* output. Dev tracing via performance.mark().
  */
 
-import type { IMainWindowSandboxGlobals } from "@codeeditorland/rest/Target/Microsoft/VSCode/vs/base/parts/sandbox/electron-browser/globals.js";
+import type { IMainWindowSandboxGlobals } from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/parts/sandbox/electron-browser/globals.js";
 
 import {
 	InstallDisposableLeakTracker,

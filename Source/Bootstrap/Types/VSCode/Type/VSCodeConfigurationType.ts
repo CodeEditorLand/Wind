@@ -6,10 +6,10 @@
  * @category Type
  */
 
-import type { UriComponents } from "@codeeditorland/rest/Target/Microsoft/VSCode/vs/base/common/uri.js";
+import type { UriComponents } from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/common/uri.js";
 
 // ConfigurationTarget from the real VS Code source - prevents enum drift.
-export { ConfigurationTarget } from "@codeeditorland/rest/Target/Microsoft/VSCode/vs/workbench/api/common/extHostTypes.js";
+export { ConfigurationTarget } from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/workbench/api/common/extHostTypes.js";
 
 // Shared structural types - re-exported from VSCodeCommonType to avoid duplicates.
 export type { Event, IDisposable } from "./VSCodeCommonType.js";
