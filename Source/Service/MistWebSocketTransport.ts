@@ -90,7 +90,7 @@ function _WarnMalformedReply(
 
 	try {
 		console.warn(
-			`[MistWS] malformed reply dropped: method=${MethodLabel} id=${IdLabel} preview=${Preview}`,
+			`[MistWS] malformed reply dropped: method=${MethodLabel} id=${IDLabel} preview=${Preview}`,
 		);
 	} catch (_LoggingError) {}
 }
