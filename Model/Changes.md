@@ -3,10 +3,10 @@
 # Wind - Changes
 
 revision: `working-tree`
-digest: `94556273f3fdcba32b6157a7f7ffa668f6de768c61d802cc589d219daea79dcd`
+digest: `93f1ca0ca0a0581d483d9397cc5624a3e1a045784378080d19db370ee2ddcc02`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
-| `c566e7a7f37d` | `Element/Wind/Model/Changes.md` | SPIKE-PerElementChanges slice 1: Recipe::Changes filters Change rows by Element/<X>/ prefix; per-Element Model/Changes.md projected for Cocoon/Maintain/Mountain/Sky/Wind; Receipts recipe added (fixes Rest Receipts.md) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
-| `d40e80769c9a` | `Element/Wind/Model/Channels.md` | Tuple: Wind Model/Channels.md projection (Store::Model::Channels; store project Wind; wind_model_current gate) + REPL channel <id> lookup | `landed` | cargo test -p Build |
-| `9ce3bf6587b5` | `Element/Wind/Model/Services.md` | Tuple: Wind Model/Services.md projection (Store::Model::Services; store project Wind; wind_services_current gate) + REPL service <id> lookup | `landed` | cargo test -p Build |
+| `c566e7a7f37d` | `Element/Wind/Model/Changes.md` | SPIKE-PerElementChanges slice 1: Recipe::Changes filters Change rows by Element/&lt;X>/ prefix; per-Element Model/Changes.md projected for Cocoon/Maintain/Mountain/Sky/Wind; Receipts recipe added (fixes Rest Receipts.md) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
+| `d40e80769c9a` | `Element/Wind/Model/Channels.md` | Tuple: Wind Model/Channels.md projection (Store::Model::Channels; store project Wind; wind_model_current gate) + REPL channel &lt;id> lookup | `landed` | cargo test -p Build |
+| `9ce3bf6587b5` | `Element/Wind/Model/Services.md` | Tuple: Wind Model/Services.md projection (Store::Model::Services; store project Wind; wind_services_current gate) + REPL service &lt;id> lookup | `landed` | cargo test -p Build |
