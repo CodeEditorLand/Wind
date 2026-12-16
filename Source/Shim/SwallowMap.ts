@@ -4,10 +4,10 @@
  * Pattern-matching decision engine for the Land Shim. Given a method name
  * (e.g., "statusbar:set", "scm:createSourceControl"), decides whether to:
  *
- *   SWALLOW     — Land handles it, VS Code never sees it
- *   PASSTHROUGH — VS Code handles it normally, Land doesn't interfere
- *   MIXED       — Both handle it, Land gatekeeps the response
- *   DISCARD     — Silently dropped (e.g., Microsoft telemetry)
+ *   SWALLOW     - Land handles it, VS Code never sees it
+ *   PASSTHROUGH - VS Code handles it normally, Land doesn't interfere
+ *   MIXED       - Both handle it, Land gatekeeps the response
+ *   DISCARD     - Silently dropped (e.g., Microsoft telemetry)
  *
  * Rules are loaded from a built-in default set. They can be extended at
  * runtime via `load()` for per-environment customization.
@@ -37,6 +37,8 @@ class SwallowMap {
 		for (let i = 0; i < this.rules.length; i++) {
 			const rule = this.rules[i];
 
+			if (!rule) continue;
+
 			// Match: prefix check or regex
 			let matches = false;
 
@@ -50,14 +52,14 @@ class SwallowMap {
 					matches = method.startsWith(rule.pattern);
 				}
 			} catch {
-				// Invalid regex — skip this rule
+				// Invalid regex - skip this rule
 				continue;
 			}
 
 			if (matches) {
 				// Check optional runtime condition
 				if (rule.condition && !rule.condition(method, [])) {
-					continue; // condition failed — try next rule
+					continue; // condition failed - try next rule
 				}
 
 				return {
@@ -68,7 +70,7 @@ class SwallowMap {
 			}
 		}
 
-		// Default: pass through — let VS Code handle it
+		// Default: pass through - let VS Code handle it
 		return { action: "PASSTHROUGH", redirectTo: "None" };
 	}
 

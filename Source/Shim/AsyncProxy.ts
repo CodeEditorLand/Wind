@@ -13,7 +13,7 @@
  *   - requestAnimationFrame callbacks are aligned with Land's render cycle
  *   - requestIdleCallback delegates to Land's idle detection
  *
- * Gated behind TierShim — when TierShim=None, esbuild dead-code-eliminates
+ * Gated behind TierShim - when TierShim=None, esbuild dead-code-eliminates
  * this entire module.
  */
 
@@ -52,7 +52,7 @@ const Originals = {
 	cancelAnimationFrame: globalThis.cancelAnimationFrame?.bind(globalThis),
 
 	requestIdleCallback: (globalThis as Record<string, unknown>)
-		.requestIdleCallback
+		["requestIdleCallback"]
 		? (
 				globalThis as typeof globalThis & {
 					requestIdleCallback: typeof globalThis.requestIdleCallback;
@@ -61,7 +61,7 @@ const Originals = {
 		: undefined,
 
 	cancelIdleCallback: (globalThis as Record<string, unknown>)
-		.cancelIdleCallback
+		["cancelIdleCallback"]
 		? (
 				globalThis as typeof globalThis & {
 					cancelIdleCallback: typeof globalThis.cancelIdleCallback;
@@ -83,7 +83,7 @@ const PendingTimeouts: Array<{
 	handle: number;
 }> = [];
 
-/** Pending intervals (long-lived — tracked until cleared) */
+/** Pending intervals (long-lived - tracked until cleared) */
 const ActiveIntervals = new Map<number, ReturnType<typeof setInterval>>();
 
 /** Whether a batch flush is already scheduled */
@@ -107,7 +107,7 @@ function flushBatch(): void {
 		try {
 			entry.callback(...entry.args);
 		} catch {
-			// Swallow errors — Land's error boundary handles them at a higher level
+			// Swallow errors - Land's error boundary handles them at a higher level
 		}
 	}
 }
@@ -135,7 +135,7 @@ function createProxySetTimeout(): typeof Originals.setTimeout {
 		const handle = NextHandle++;
 
 		if (typeof callback === "string") {
-			// Eval-style setTimeout — convert to function for safety
+			// Eval-style setTimeout - convert to function for safety
 			const code = callback;
 
 			const fn: AnyCallback = () => {
@@ -156,7 +156,7 @@ function createProxySetTimeout(): typeof Originals.setTimeout {
 		if (!delay || delay <= 0) {
 			scheduleBatch();
 
-			// Synthetic handle — cast to environment-appropriate return type
+			// Synthetic handle - cast to environment-appropriate return type
 			return handle as unknown as ReturnType<typeof setTimeout>;
 		}
 

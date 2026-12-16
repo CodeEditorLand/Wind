@@ -5,7 +5,7 @@
  * Handlers register for method patterns; when a swallowed event arrives,
  * the first matching handler processes it.
  *
- * Handler registration is lazy — services register during their
+ * Handler registration is lazy - services register during their
  * bootstrap phase. If no handler matches, the event is forwarded
  * to the fallback (Mountain IPC passthrough).
  *
@@ -65,6 +65,8 @@ class RedirectBus {
 		for (let i = 0; i < this.handlers.length; i++) {
 			const handler = this.handlers[i];
 
+			if (!handler) continue;
+
 			let matches = false;
 
 			try {
@@ -83,10 +85,12 @@ class RedirectBus {
 			if (matches) {
 				const currentHandler = handler;
 
+				if (!currentHandler) continue;
+
 				try {
 					return await currentHandler.handle(method, params);
 				} catch (error) {
-					// Handler threw — log and re-throw
+					// Handler threw - log and re-throw
 					console.error(
 						`[Shim:RedirectBus] Handler for "${currentHandler.pattern}" threw on "${method}":`,
 
@@ -98,7 +102,7 @@ class RedirectBus {
 			}
 		}
 
-		// No handler matched — this shouldn't happen if SwallowMap is
+		// No handler matched - this shouldn't happen if SwallowMap is
 		// correctly configured, but is a safe fallback
 		console.warn(
 			`[Shim:RedirectBus] No handler for swallowed method: ${method}`,

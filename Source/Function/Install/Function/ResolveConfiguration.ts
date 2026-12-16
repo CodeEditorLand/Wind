@@ -8,7 +8,7 @@
  * @category Function
  */
 
-import type { ISandboxConfiguration } from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/parts/sandbox/common/sandboxTypes.js";
+import type { ISandboxConfiguration } from "./CreateProcess.js";
 
 const DevLog = (Tag: string, ..._Args: unknown[]): void => {
 	try {
@@ -120,10 +120,10 @@ export async function ResolveConfiguration(): Promise<ISandboxConfiguration> {
 	const Product = await LoadProductJSON();
 
 	const FileRoot =
-		typeof (globalThis as Record<string, unknown>)._VSCODE_FILE_ROOT ===
+		typeof (globalThis as Record<string, unknown>)["_VSCODE_FILE_ROOT"] ===
 		"string"
 			? ((globalThis as Record<string, unknown>)
-					._VSCODE_FILE_ROOT as string)
+					["_VSCODE_FILE_ROOT"] as string)
 			: "/Static/Application/";
 
 	// Strip origin from FileRoot for appRoot (workbench.js prepends vscode-file://)

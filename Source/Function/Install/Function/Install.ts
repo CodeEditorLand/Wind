@@ -7,8 +7,6 @@
  * Zero console.* output. Dev tracing via performance.mark().
  */
 
-import type { IMainWindowSandboxGlobals } from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/parts/sandbox/electron-browser/globals.js";
-
 import {
 	InstallDisposableLeakTracker,
 	IsLeakTrackingEnabled,
@@ -50,7 +48,7 @@ async function Run(): Promise<void> {
 
 		(window as any).preloadGlobals = preloadGlobals;
 
-		const Globals: IMainWindowSandboxGlobals = {
+		const Globals: Record<string, unknown> = {
 			ipcRenderer: IPCRenderer,
 
 			process: Process,

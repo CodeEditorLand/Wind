@@ -12,14 +12,14 @@
  *     → routed to Land's gallery service
  *   - Everything else → passthrough to original fetch/XHR
  *
- * Gated behind TierShim — when TierShim=None, esbuild dead-code-eliminates
+ * Gated behind TierShim - when TierShim=None, esbuild dead-code-eliminates
  * this entire module.
  */
 
 import { IsEnabled } from "./Gate.js";
 
 // ──────────────────────────────────────
-// Telemetry blackhole — endpoints to discard
+// Telemetry blackhole - endpoints to discard
 // ──────────────────────────────────────
 
 const TelemetryPatterns: readonly string[] = [
@@ -33,7 +33,7 @@ function isTelemetryEndpoint(url: string): boolean {
 }
 
 // ──────────────────────────────────────
-// Gallery patterns — extension marketplace
+// Gallery patterns - extension marketplace
 // ──────────────────────────────────────
 
 const GalleryPatterns: readonly string[] = [
@@ -63,7 +63,7 @@ function extractURL(input: RequestInfo | URL): string {
 // ──────────────────────────────────────
 
 async function handleVSCodeFileRequest(
-	url: string,
+	_url: string,
 
 	_init?: RequestInit,
 ): Promise<Response> {
@@ -77,7 +77,7 @@ async function handleVSCodeFileRequest(
 		return new Response(null, {
 			status: 501,
 			statusText:
-				"Not Implemented — vscode-file:// handler pending Mountain wire-up",
+				"Not Implemented - vscode-file:// handler pending Mountain wire-up",
 		});
 	} catch {
 		return new Response(null, { status: 500 });
@@ -89,7 +89,7 @@ async function handleVSCodeFileRequest(
 // ──────────────────────────────────────
 
 async function handleGalleryRequest(
-	url: string,
+	_url: string,
 
 	_init?: RequestInit,
 ): Promise<Response> {
@@ -101,7 +101,7 @@ async function handleGalleryRequest(
 		return new Response(null, {
 			status: 501,
 			statusText:
-				"Not Implemented — gallery handler pending Land GalleryService wire-up",
+				"Not Implemented - gallery handler pending Land GalleryService wire-up",
 		});
 	} catch {
 		return new Response(null, { status: 500 });
@@ -131,7 +131,7 @@ function installXHRInterceptor(): void {
 		password?: string | null,
 	): void {
 		// Store the resolved URL for later use in send()
-		(this as unknown as Record<string, unknown>).__land_url = extractURL(
+		(this as unknown as Record<string, unknown>)["__land_url"] = extractURL(
 			typeof url === "string" ? url : url,
 		);
 
@@ -154,13 +154,13 @@ function installXHRInterceptor(): void {
 		body?: Document | XMLHttpRequestBodyInit | null,
 	): void {
 		const storedURL = (this as unknown as Record<string, unknown>)
-			.__land_url as string | undefined;
+			["__land_url"] as string | undefined;
 
 		const url = storedURL ?? "";
 
 		// Discard telemetry
 		if (isTelemetryEndpoint(url)) {
-			// Abort silently — the caller gets an aborted XHR
+			// Abort silently - the caller gets an aborted XHR
 			this.abort();
 
 			return;

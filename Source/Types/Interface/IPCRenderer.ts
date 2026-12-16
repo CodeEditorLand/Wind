@@ -8,8 +8,6 @@
  * @category Interface
  */
 
-import type { IPCRendererEvent } from "../Type/IPCRendererEvent.js";
-
 /**
  * IPC Renderer interface
  * Matches VSCode's preload expectations

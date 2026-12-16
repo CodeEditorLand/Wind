@@ -30,6 +30,12 @@ import {
 
 const DEFAULT_POLL_INTERVAL = 100; // ms
 
+// The generated `uri.d.ts` declares `URI.parse` as returning the private
+// `Uri` subclass whose `toJSON` signature is incompatible with the base
+// class; the runtime object is a URI, so narrow it once here.
+const ParseURI = (Value: string): InstanceType<typeof URI> =>
+	URI.parse(Value) as unknown as InstanceType<typeof URI>;
+
 const DEFAULT_INIT_TIMEOUT = 30000; // 30 seconds
 
 // ============================================================================
@@ -411,11 +417,11 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 		// Note: VSCode passes string URIs, but our provider expects URI objects
 		// We'll convert strings to URI objects when calling the provider
 		const vscodeProvider: VSCodeFileSystemProvider = {
-			readFile: (uriStr: string) => provider.readFile(URI.parse(uriStr)),
+			readFile: (uriStr: string) => provider.readFile(ParseURI(uriStr)),
 
 			writeFile: (uriStr: string, content: Uint8Array, options) =>
 				provider.writeFile(
-					URI.parse(uriStr),
+					ParseURI(uriStr),
 
 					content,
 
@@ -427,32 +433,32 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 						: undefined,
 				),
 
-			delete: (uriStr: string) => provider.delete(URI.parse(uriStr)),
+			delete: (uriStr: string) => provider.delete(ParseURI(uriStr)),
 
 			copy: (sourceStr: string, destinationStr: string) =>
 				provider.copy(
-					URI.parse(sourceStr),
+					ParseURI(sourceStr),
 
-					URI.parse(destinationStr),
+					ParseURI(destinationStr),
 				),
 
 			move: (sourceStr: string, destinationStr: string) =>
 				provider.move(
-					URI.parse(sourceStr),
+					ParseURI(sourceStr),
 
-					URI.parse(destinationStr),
+					ParseURI(destinationStr),
 				),
 
-			readdir: (uriStr: string) => provider.readdir(URI.parse(uriStr)),
+			readdir: (uriStr: string) => provider.readdir(ParseURI(uriStr)),
 
 			mkdir: (uriStr: string, options) =>
-				provider.mkdir(URI.parse(uriStr), {
+				provider.mkdir(ParseURI(uriStr), {
 					recursive: options?.recursive ?? false,
 				}),
 
-			rmdir: (uriStr: string) => provider.rmdir(URI.parse(uriStr)),
+			rmdir: (uriStr: string) => provider.rmdir(ParseURI(uriStr)),
 
-			stat: (uriStr: string) => provider.stat(URI.parse(uriStr)),
+			stat: (uriStr: string) => provider.stat(ParseURI(uriStr)),
 		};
 
 		// Override VSCode's file operations by intercepting calls

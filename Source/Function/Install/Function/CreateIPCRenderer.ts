@@ -9,10 +9,32 @@
  * @category Function
  */
 
-import type {
-	IpcRenderer,
-	IPCRendererEvent,
-} from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/parts/sandbox/electron-browser/electronTypes.js";
+interface IPCRendererEvent {
+	senderId?: number;
+
+	[key: string]: unknown;
+}
+
+interface IpcRenderer {
+	send(Channel: string, ...Args: unknown[]): void;
+
+	invoke(Channel: string, ...Args: unknown[]): Promise<unknown>;
+
+	on(
+		Channel: string,
+		Listener: (Event: IPCRendererEvent, ...Args: unknown[]) => void,
+	): IpcRenderer;
+
+	once(
+		Channel: string,
+		Listener: (Event: IPCRendererEvent, ...Args: unknown[]) => void,
+	): IpcRenderer;
+
+	removeListener(
+		Channel: string,
+		Listener: (Event: IPCRendererEvent, ...Args: unknown[]) => void,
+	): IpcRenderer;
+}
 
 import { ValidateIPCChannel } from "./ValidateIPCChannel.js";
 

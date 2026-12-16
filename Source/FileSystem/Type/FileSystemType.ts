@@ -9,13 +9,23 @@
 // File Metadata Types
 // ============================================================================
 
-// IStat matches VS Code's IStat exactly - re-export directly.
-import type { IStat } from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/platform/files/common/files.js";
-
 import type { FileType } from "./FileType.js";
 import type { URI } from "./URI.js";
 
-export type { IStat };
+/** File metadata, matching VS Code's IStat shape. */
+export interface IStat {
+	type: FileType;
+
+	ctime: number;
+
+	mtime: number;
+
+	size: number;
+
+	readonly?: boolean;
+
+	permissions?: number;
+}
 
 // ============================================================================
 // File Write Options

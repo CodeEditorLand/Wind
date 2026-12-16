@@ -24,6 +24,12 @@ import { URI } from "../Type/URI";
 
 // ============================================================================
 // Mountain IPC Commands
+
+// The generated `uri.d.ts` declares `URI.parse` as returning the private
+// `Uri` subclass whose `toJSON` signature is incompatible with the base
+// class; the runtime object is a URI, so narrow it once here.
+const ParseURI = (Value: string): InstanceType<typeof URI> =>
+	URI.parse(Value) as unknown as InstanceType<typeof URI>;
 // ============================================================================
 
 /**
@@ -386,7 +392,7 @@ function buildFileSystemService(): FileSystemProviderService {
 
 		readFile: async (uri: string) => {
 			try {
-				return await provider.readFile(URI.parse(uri));
+				return await provider.readFile(ParseURI(uri));
 			} catch (error) {
 				throw toFileSystemProviderError(error, "readFile", uri);
 			}
@@ -394,7 +400,7 @@ function buildFileSystemService(): FileSystemProviderService {
 
 		writeFile: async (uri: string, content: Uint8Array, options = {}) => {
 			try {
-				await provider.writeFile(URI.parse(uri), content, {
+				await provider.writeFile(ParseURI(uri), content, {
 					create: options.create ?? true,
 					overwrite: options.overwrite ?? true,
 				} as IFileWriteOptions);
@@ -405,7 +411,7 @@ function buildFileSystemService(): FileSystemProviderService {
 
 		delete: async (uri: string) => {
 			try {
-				await provider.delete(URI.parse(uri));
+				await provider.delete(ParseURI(uri));
 			} catch (error) {
 				throw toFileSystemProviderError(error, "delete", uri);
 			}
@@ -413,7 +419,7 @@ function buildFileSystemService(): FileSystemProviderService {
 
 		copy: async (source: string, destination: string) => {
 			try {
-				await provider.copy(URI.parse(source), URI.parse(destination));
+				await provider.copy(ParseURI(source), ParseURI(destination));
 			} catch (error) {
 				throw toFileSystemProviderError(
 					error,
@@ -427,7 +433,7 @@ function buildFileSystemService(): FileSystemProviderService {
 
 		move: async (source: string, destination: string) => {
 			try {
-				await provider.move(URI.parse(source), URI.parse(destination));
+				await provider.move(ParseURI(source), ParseURI(destination));
 			} catch (error) {
 				throw toFileSystemProviderError(
 					error,
@@ -441,7 +447,7 @@ function buildFileSystemService(): FileSystemProviderService {
 
 		readdir: async (uri: string) => {
 			try {
-				const entries = await provider.readdir(URI.parse(uri));
+				const entries = await provider.readdir(ParseURI(uri));
 
 				return entries.map(
 					([name, type]) =>
@@ -454,7 +460,7 @@ function buildFileSystemService(): FileSystemProviderService {
 
 		mkdir: async (uri: string, options = {}) => {
 			try {
-				await provider.mkdir(URI.parse(uri), options);
+				await provider.mkdir(ParseURI(uri), options);
 			} catch (error) {
 				throw toFileSystemProviderError(error, "mkdir", uri);
 			}
@@ -462,7 +468,7 @@ function buildFileSystemService(): FileSystemProviderService {
 
 		rmdir: async (uri: string) => {
 			try {
-				await provider.rmdir(URI.parse(uri));
+				await provider.rmdir(ParseURI(uri));
 			} catch (error) {
 				throw toFileSystemProviderError(error, "rmdir", uri);
 			}
@@ -470,7 +476,7 @@ function buildFileSystemService(): FileSystemProviderService {
 
 		stat: async (uri: string) => {
 			try {
-				return await provider.stat(URI.parse(uri));
+				return await provider.stat(ParseURI(uri));
 			} catch (error) {
 				throw toFileSystemProviderError(error, "stat", uri);
 			}

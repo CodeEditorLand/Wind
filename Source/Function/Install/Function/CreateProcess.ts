@@ -8,8 +8,37 @@
  * @category Function
  */
 
-import type { ISandboxConfiguration } from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/parts/sandbox/common/sandboxTypes.js";
-import type { ISandboxNodeProcess } from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/parts/sandbox/electron-browser/globals.js";
+export interface ISandboxConfiguration {
+	userEnv?: Record<string, string>;
+
+	[key: string]: unknown;
+}
+
+export interface ISandboxNodeProcess {
+	platform: string;
+
+	arch: string;
+
+	type: string;
+
+	execPath: string;
+
+	env: Record<string, string>;
+
+	cwd: () => string;
+
+	versions: { node: string; chrome: string; electron: string };
+
+	on: (Type: string, Callback: (...Args: unknown[]) => void) => void;
+
+	getProcessMemoryInfo: () => Promise<{
+		private: number;
+		residentSet: number;
+		shared: number;
+	}>;
+
+	shellEnv: () => Promise<Record<string, string>>;
+}
 
 /**
  * Creates a sandbox node process interface

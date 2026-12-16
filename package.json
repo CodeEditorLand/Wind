@@ -2,7 +2,7 @@
 	"name": "@codeeditorland/wind",
 	"version": "0.0.1",
 	"type": "module",
-	"description": "Wind 🍃",
+	"description": "Wind 🍃",
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/CodeEditorLand/Wind.git"
@@ -12,7 +12,7 @@
 		"url": "https://GitHub.Com/CodeEditorLand/Wind/issues"
 	},
 	"author": {
-		"name": "Source 🖋️ Open👐🏻",
+		"name": "Source 🖋️ Open👐🏻",
 		"email": "Source/Open@Editor.Land",
 		"url": "https://Editor.Land"
 	},
@@ -22,7 +22,7 @@
 		"Run": "bash Source/Run.sh",
 		"prepublishOnly": "bash Source/prepublishOnly.sh",
 		"test": "vitest --run",
-		"type-check": "tsc --noEmit"
+		"type-check": "tsc --noEmit -p tsconfig.check.json"
 	},
 	"dependencies": {
 		"@codeeditorland/rest": "0.0.1",
