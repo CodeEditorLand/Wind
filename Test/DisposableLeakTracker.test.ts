@@ -6,7 +6,15 @@
  * disposable after the delay, and silence for a registered one.
  */
 
-import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+	afterEach,
+	beforeAll,
+	beforeEach,
+	describe,
+	expect,
+	it,
+	vi,
+} from "vitest";
 
 import {
 	InstallDisposableLeakTracker,
