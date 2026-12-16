@@ -72,7 +72,7 @@ export interface WorkbenchIntegrationService {
 	 * @param workspaceContext - Workspace configuration
 	 * @throws WorkbenchIntegrationError
 	 */
-	readonly configureWorkspace: (workspaceContext: WorkspaceContext) => void;
+	readonly configureWorkSpace: (workspaceContext: WorkspaceContext) => void;
 
 	/**
 	 * Get diagnostics about the current integration state.

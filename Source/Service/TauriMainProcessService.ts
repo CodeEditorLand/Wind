@@ -474,7 +474,7 @@ const ChannelEventBridge: Record<
 	// `{ added, removed, folders }` whenever the folder set mutates
 	// (BATCH-14 broadcast variant). Wind subscribes so the workbench's
 	// workspace service and recent-folders UI see the change the same
-	// tick that Cocoon sees its `$deltaWorkspaceFolders` notification.
+	// tick that Cocoon sees its `$deltaWorkSpaceFolders` notification.
 	workspaces: {
 		onDidChangeWorkspaceFolders: { Channel: "sky://workspaces/changed" },
 	},
@@ -652,7 +652,7 @@ const StubChannels: Record<string, Record<string, unknown>> = {
 
 		getOtherExecutableBasedTips: [],
 
-		getAllWorkspacesTips: [],
+		getAllWorkSpacesTips: [],
 
 		getConfigBasedTips: [],
 

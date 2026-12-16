@@ -62,7 +62,7 @@ function extractURL(input: RequestInfo | URL): string {
 // vscode-file:// handler
 // ──────────────────────────────────────
 
-async function handleVscodeFileRequest(
+async function handleVSCodeFileRequest(
 	url: string,
 
 	_init?: RequestInit,
@@ -192,7 +192,7 @@ function installFetchInterceptor(): void {
 
 		// Route vscode-file:// through Mountain scheme handler
 		if (url.startsWith("vscode-file://")) {
-			return handleVscodeFileRequest(url, init);
+			return handleVSCodeFileRequest(url, init);
 		}
 
 		// Route extension gallery queries to Land's gallery

@@ -263,7 +263,7 @@ export default {
 	WindowShowTextDocument: "sky://window/showTextDocument",
 
 	// --- Workspace ---
-	WorkspaceApplyEdit: "sky://workspace/applyEdit",
+	WorkSpaceApplyEdit: "sky://workspace/applyEdit",
 
-	WorkspacesChanged: "sky://workspaces/changed",
+	WorkSpacesChanged: "sky://workspaces/changed",
 } as const satisfies Readonly<Record<string, `sky://${string}`>>;

@@ -30,7 +30,7 @@ export enum WorkbenchState {
 	MountainProviderRegistered = "MountainProviderRegistered",
 
 	/** Workspace configuration set */
-	WorkspaceConfigured = "WorkspaceConfigured",
+	WorkSpaceConfigured = "WorkSpaceConfigured",
 
 	/** Integration complete */
 	IntegrationComplete = "IntegrationComplete",
@@ -201,13 +201,13 @@ export enum WorkbenchIntegrationErrorCode {
 	ProviderRegistrationFailed = "ProviderRegistrationFailed",
 
 	/** Workspace configuration failed */
-	WorkspaceConfigFailed = "WorkspaceConfigFailed",
+	WorkSpaceConfigFailed = "WorkSpaceConfigFailed",
 
 	/** File system provider not available */
 	FileSystemProviderUnavailable = "FileSystemProviderUnavailable",
 
 	/** Invalid workspace configuration */
-	InvalidWorkspaceConfig = "InvalidWorkspaceConfig",
+	InvalidWorkSpaceConfig = "InvalidWorkSpaceConfig",
 
 	/** Unknown error */
 	Unknown = "Unknown",

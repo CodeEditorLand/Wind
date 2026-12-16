@@ -48,13 +48,13 @@ interface VSCodeWorkspace {
 	/**
 	 * Get the workspace folders
 	 */
-	readonly workspaceFolders?: readonly VSCodeWorkspaceFolder[];
+	readonly workspaceFolders?: readonly VSCodeWorkSpaceFolder[];
 }
 
 /**
  * VSCode workspace folder interface
  */
-interface VSCodeWorkspaceFolder {
+interface VSCodeWorkSpaceFolder {
 	/** URI of the workspace folder */
 	readonly uri: string;
 
@@ -505,7 +505,7 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 		return result;
 	};
 
-	const configureWorkspace: WorkbenchIntegrationService["configureWorkspace"] =
+	const configureWorkSpace: WorkbenchIntegrationService["configureWorkSpace"] =
 		(workspaceContextValue) => {
 			const vscode = getVSCodeAPI();
 
@@ -524,7 +524,7 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 
 			workspaceContext = workspaceContextValue;
 
-			updateState(WorkbenchState.WorkspaceConfigured);
+			updateState(WorkbenchState.WorkSpaceConfigured);
 
 			addMessage(
 				"info",
@@ -562,7 +562,7 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 		}
 
 		// Configure workspace
-		configureWorkspace({
+		configureWorkSpace({
 			rootUri: config.workspaceRootUri,
 			name: "CodeEditorLand Workspace",
 			isDefault: true,
@@ -655,7 +655,7 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 
 		unregisterDefaultProviders,
 
-		configureWorkspace,
+		configureWorkSpace,
 
 		getDiagnostics,
 
