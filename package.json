@@ -21,6 +21,7 @@
 	"scripts": {
 		"Run": "bash Source/Run.sh",
 		"prepublishOnly": "bash Source/prepublishOnly.sh",
+		"test": "vitest --run",
 		"type-check": "tsc --noEmit"
 	},
 	"dependencies": {
