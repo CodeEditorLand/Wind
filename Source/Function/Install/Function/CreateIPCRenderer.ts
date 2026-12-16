@@ -1,3 +1,5 @@
+import { ValidateIPCChannel } from "./ValidateIPCChannel.js";
+
 /**
  * @module Function/Install/Function/CreateIPCRenderer
  * @description
@@ -22,21 +24,22 @@ interface IpcRenderer {
 
 	on(
 		Channel: string,
+
 		Listener: (Event: IPCRendererEvent, ...Args: unknown[]) => void,
 	): IpcRenderer;
 
 	once(
 		Channel: string,
+
 		Listener: (Event: IPCRendererEvent, ...Args: unknown[]) => void,
 	): IpcRenderer;
 
 	removeListener(
 		Channel: string,
+
 		Listener: (Event: IPCRendererEvent, ...Args: unknown[]) => void,
 	): IpcRenderer;
 }
-
-import { ValidateIPCChannel } from "./ValidateIPCChannel.js";
 
 /**
  * Creates an IPC renderer interface

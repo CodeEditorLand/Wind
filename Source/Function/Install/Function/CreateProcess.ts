@@ -33,7 +33,9 @@ export interface ISandboxNodeProcess {
 
 	getProcessMemoryInfo: () => Promise<{
 		private: number;
+
 		residentSet: number;
+
 		shared: number;
 	}>;
 

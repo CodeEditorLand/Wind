@@ -6,7 +6,5 @@
 		"noEmit": true,
 		"emitDeclarationOnly": false
 	},
-	"include": [
-		"Source"
-	]
+	"include": ["Source"]
 }

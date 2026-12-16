@@ -51,8 +51,9 @@ const Originals = {
 
 	cancelAnimationFrame: globalThis.cancelAnimationFrame?.bind(globalThis),
 
-	requestIdleCallback: (globalThis as Record<string, unknown>)
-		["requestIdleCallback"]
+	requestIdleCallback: (globalThis as Record<string, unknown>)[
+		"requestIdleCallback"
+	]
 		? (
 				globalThis as typeof globalThis & {
 					requestIdleCallback: typeof globalThis.requestIdleCallback;
@@ -60,8 +61,9 @@ const Originals = {
 			).requestIdleCallback.bind(globalThis)
 		: undefined,
 
-	cancelIdleCallback: (globalThis as Record<string, unknown>)
-		["cancelIdleCallback"]
+	cancelIdleCallback: (globalThis as Record<string, unknown>)[
+		"cancelIdleCallback"
+	]
 		? (
 				globalThis as typeof globalThis & {
 					cancelIdleCallback: typeof globalThis.cancelIdleCallback;

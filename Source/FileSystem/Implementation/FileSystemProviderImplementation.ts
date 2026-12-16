@@ -30,6 +30,7 @@ import { URI } from "../Type/URI";
 // class; the runtime object is a URI, so narrow it once here.
 const ParseURI = (Value: string): InstanceType<typeof URI> =>
 	URI.parse(Value) as unknown as InstanceType<typeof URI>;
+
 // ============================================================================
 
 /**

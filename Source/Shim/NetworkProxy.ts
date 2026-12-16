@@ -153,8 +153,9 @@ function installXHRInterceptor(): void {
 	OriginalXHR.prototype.send = function (
 		body?: Document | XMLHttpRequestBodyInit | null,
 	): void {
-		const storedURL = (this as unknown as Record<string, unknown>)
-			["__land_url"] as string | undefined;
+		const storedURL = (this as unknown as Record<string, unknown>)[
+			"__land_url"
+		] as string | undefined;
 
 		const url = storedURL ?? "";
 
