@@ -14,7 +14,7 @@
 //   const { default: Channels } = await import("./Channel.js");
 //   IPCService.invoke(Channels.ExtensionsInstall)([VsixPath]);
 //
-// The `as const satisfies …` tail ensures TypeScript surfaces literal string
+// The `as const satisfies ...` tail ensures TypeScript surfaces literal string
 // types (so a typo at the call site fails to compile) AND that every entry is
 // a valid wire string, without requiring a separate type export.
 

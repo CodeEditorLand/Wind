@@ -71,7 +71,7 @@ We built the renderer-side shape the bundled workbench needs to boot.
   imports first.
 - **`Source/Bootstrap/Types/`** - 30+ VS Code type mirror files:
   `BootstrapTypes.ts`, the `Type/` subtree (`BootstrapConfig`,
-  `EnvironmentData`, `Mode`, `Platform`, `StageResult`, …), and `VSCode/`
+  `EnvironmentData`, `Mode`, `Platform`, `StageResult`, ...), and `VSCode/`
   mirrors (`VSCodeConfigurationType`, `VSCodeLoggerType`,
   `VSCodeWorkbenchOptionsType`).
 
@@ -114,7 +114,7 @@ stood up the `Application/` layer that v1.2 would build out.
 
 - **`Source/Effect/`** directory - Effect-TS service composition.
 - **`Source/Application/`** directory - 50+ initial service modules (Dialog,
-  FileDialog, …) with Effect-TS-driven patterns.
+  FileDialog, ...) with Effect-TS-driven patterns.
 - **`Source/Configuration/ESBuild/`** - build-config restructure.
 - **Effect-TS dep set**: `effect`, `@effect/platform`, `@effect/experimental`,
   `@effect/language-service`.

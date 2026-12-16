@@ -2,7 +2,7 @@
 // Sky Event Registry - TS mirror of Element/Common/Source/IPC/SkyEvent.rs
 // ---------------------------------------------------------------------------
 //
-// Mountain emits Tauri events on `sky://…` URIs to notify Wind of state
+// Mountain emits Tauri events on `sky://...` URIs to notify Wind of state
 // changes that don't originate from a Wind-initiated `invoke` call. Today
 // every Wind listener passes a free-text string to `IPCService.events`; drift
 // between Mountain's emit and Wind's listen is invisible until runtime (the
@@ -237,7 +237,7 @@ export default {
 
 	// --- Webview ---
 	// Canonical form is kebab-case (`sky://webview/post-message`,
-	// `sky://webview/set-html`). The `…CamelCase` aliases existed because
+	// `sky://webview/set-html`). The `...CamelCase` aliases existed because
 	// Mountain's mod.rs emitted `sky://webview/postMessage` /
 	// `sky://webview/setHtml` inline; those emit sites have been migrated
 	// to the enum so Sky only ever sees the kebab-case form.
