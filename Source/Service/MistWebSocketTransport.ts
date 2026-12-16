@@ -32,7 +32,7 @@ let _ParseWarnCount = 0;
 let _ParseWarnSuppressed = 0;
 
 /** Best-effort id recovery from a raw frame that failed `JSON.parse`. */
-function _ExtractId(Raw: unknown): number | null {
+function _ExtractID(Raw: unknown): number | null {
 	if (typeof Raw !== "string") return null;
 
 	const Match = /"id"\s*:\s*(-?\d+)/.exec(Raw);
@@ -98,7 +98,7 @@ function _WarnMalformedReply(
 /** Per-call deadline handles, keyed by the same request id as `_pending`. */
 const _timers = new Map<number, ReturnType<typeof setTimeout>>();
 
-let _nextId = 1;
+let _nextID = 1;
 
 let _dead = false;
 
@@ -247,7 +247,7 @@ function _Connect(): void {
 				};
 			} catch (_ParseError) {
 				// Malformed reply: never silent, but rate-limited against a flood.
-				const Id = _ExtractId(Raw);
+				const Id = _ExtractID(Raw);
 
 				_WarnMalformedReply(
 					Raw,
@@ -374,7 +374,7 @@ export function invoke(
 			return;
 		}
 
-		const Id = _nextId++;
+		const Id = _nextID++;
 
 		const EffectiveTimeoutMs = _ResolveTimeoutMs(TimeoutMs);
 
