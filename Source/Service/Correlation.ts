@@ -75,6 +75,7 @@ export type InvokeFn = (
  * from the channel clients that pass a token.
  */
 export type CancellationTokenLike = {
+
 	readonly isCancellationRequested?: boolean;
 
 	onCancellationRequested?: (
@@ -84,6 +85,7 @@ export type CancellationTokenLike = {
 
 /** Where a caller's abandonment can come from. */
 export type Cancellation = {
+
 	readonly Signal?: AbortSignal;
 
 	readonly Token?: CancellationTokenLike;
@@ -117,6 +119,7 @@ const _Salt = ((): string => {
  * keyed by this string and a monotonic id makes a log line readable.
  */
 export function NextCorrelationID(): string {
+
 	_Counter += 1;
 
 	return `${ID_PREFIX}-${_Salt}-${_Counter}`;
@@ -124,6 +127,7 @@ export function NextCorrelationID(): string {
 
 /** The typed rejection a cancelled request produces. */
 export class CancelledError extends Error {
+
 	readonly CorrelationID: string;
 
 	readonly Reason: string;
@@ -155,6 +159,7 @@ export function EmitCancel(
 
 	Reason: string,
 ): void {
+
 	try {
 		void Invoke(CANCEL_COMMAND, {
 			message: {
@@ -203,6 +208,7 @@ export async function RequestWithCorrelation<T>(
 
 	Options: Cancellation = {},
 ): Promise<T> {
+
 	const CorrelationID = NextCorrelationID();
 
 	let Settled = false;

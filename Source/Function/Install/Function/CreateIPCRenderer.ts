@@ -12,12 +12,14 @@ import { ValidateIPCChannel } from "./ValidateIPCChannel.js";
  */
 
 interface IPCRendererEvent {
+
 	senderId?: number;
 
 	[key: string]: unknown;
 }
 
 interface IpcRenderer {
+
 	send(Channel: string, ...Args: unknown[]): void;
 
 	invoke(Channel: string, ...Args: unknown[]): Promise<unknown>;
@@ -45,6 +47,7 @@ interface IpcRenderer {
  * Creates an IPC renderer interface
  */
 export function CreateIPCRenderer(): IpcRenderer {
+
 	const self: IpcRenderer = {
 		send: (Channel: string): void => {
 			if (!ValidateIPCChannel(Channel)) return;

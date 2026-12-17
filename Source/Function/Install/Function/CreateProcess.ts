@@ -9,12 +9,14 @@
  */
 
 export interface ISandboxConfiguration {
+
 	userEnv?: Record<string, string>;
 
 	[key: string]: unknown;
 }
 
 export interface ISandboxNodeProcess {
+
 	platform: string;
 
 	arch: string;
@@ -48,6 +50,7 @@ export interface ISandboxNodeProcess {
 export function CreateProcess(
 	Configuration: ISandboxConfiguration,
 ): ISandboxNodeProcess {
+
 	return {
 		platform: "web",
 
