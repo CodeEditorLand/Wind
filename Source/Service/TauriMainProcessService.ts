@@ -766,10 +766,9 @@ const StubChannels: Record<string, Record<string, unknown>> = {
 	},
 
 	// extensionGalleryManifest: workbench seeds gallery metadata via
-	// `setExtensionGalleryManifest({...})` at boot. Output copy had the
-	// entry stubbed as `{}` before the key was named explicitly; adding
-	// to Wind for lockstep even though the Output bundle is the active
-	// runtime copy per the 2026-04 channel-stub forensic round.
+	// `setExtensionGalleryManifest({...})` at boot. The entry was once
+	// stubbed as `{}` before the key was named explicitly; the named
+	// stub below is the shape the channel map expects.
 	extensionGalleryManifest: {
 		setExtensionGalleryManifest: undefined,
 	},
@@ -1140,8 +1139,8 @@ async function InvokeMountain(
 	// share the same WebKit message channel as IPC replies on macOS)
 	// behind the log noise. Symptom: the user typed in the editor,
 	// nothing visible happened, then later switched focus and the
-	// queued keystrokes flushed into the new focused element. Mirror
-	// of the Output-side fix - drop the success-case forward; the
+	// queued keystrokes flushed into the new focused element. Fix: drop
+	// the success-case forward; the
 	// Rust-side `[DEV:IPC] done: <method> ok=true t_ns=...` line
 	// already carries the same data at ns precision and is
 	// filterable via `Trace=ipc`. Failures still forward (rare,
@@ -1222,8 +1221,7 @@ class TauriChannel implements IChannel {
 
 			// `_DevLogForward("channel-stub", "fire-and-forget ...")`
 			// dropped here for the same IPC-saturation reason as the
-			// success-case `tauri-invoke` forward above. Mirror of the
-			// Output-side fix.
+			// success-case `tauri-invoke` forward above.
 			return undefined as T;
 		}
 
