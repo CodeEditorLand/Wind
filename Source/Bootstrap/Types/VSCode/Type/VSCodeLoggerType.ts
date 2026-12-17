@@ -17,7 +17,6 @@ export { LogLevel } from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/pl
  * Logger options interface
  */
 export interface ILoggerOptions {
-
 	name?: string;
 
 	logLevel?: import("@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/platform/log/common/log.js").LogLevel;
@@ -27,7 +26,6 @@ export interface ILoggerOptions {
  * Logger interface matching VS Code's ILogger shape.
  */
 export interface ILogger {
-
 	trace(message: string, ...args: any[]): void;
 
 	debug(message: string, ...args: any[]): void;

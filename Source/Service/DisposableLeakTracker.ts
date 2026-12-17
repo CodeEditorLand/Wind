@@ -40,7 +40,6 @@ let Installed = false;
  * `typeof` guards the case where the define was never applied (SSR, tsc).
  */
 export const IsLeakTrackingEnabled = (): boolean => {
-
 	try {
 		return (
 			typeof __TRACK_DISPOSABLES__ !== "undefined" &&
@@ -53,7 +52,6 @@ export const IsLeakTrackingEnabled = (): boolean => {
 
 /** Emit a warning through the installed logger, if any. Never throws. */
 const Warn = (Message: string): void => {
-
 	const Emit = Logger;
 
 	if (typeof Emit !== "function") return;
@@ -65,7 +63,6 @@ const Warn = (Message: string): void => {
 
 /** Capture an allocation stack, or `null` if capture is unavailable. */
 const CaptureStack = (): string | null => {
-
 	try {
 		const Stack = new Error("Potentially leaked disposable").stack;
 
@@ -80,7 +77,6 @@ const CaptureStack = (): string | null => {
  * Returns the same value unchanged (tracking is transparent).
  */
 export const TrackDisposable = <T extends object>(Value: T): T => {
-
 	if (!Installed || !IsLeakTrackingEnabled() || Value === null) return Value;
 
 	try {
@@ -121,7 +117,6 @@ export const TrackDisposable = <T extends object>(Value: T): T => {
  * suppressed. Mirrors upstream `markAsDisposed` / `setParent`.
  */
 export const RegisterDisposable = (Value: object): void => {
-
 	if (!Installed || !IsLeakTrackingEnabled() || Value === null) return;
 
 	try {
@@ -140,7 +135,6 @@ export const RegisterDisposable = (Value: object): void => {
 export const InstallDisposableLeakTracker = (
 	LoggerOverride?: WarnLogger | null,
 ): boolean => {
-
 	if (!IsLeakTrackingEnabled()) return false;
 
 	if (Installed) return true;

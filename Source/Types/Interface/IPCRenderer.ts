@@ -13,7 +13,6 @@
  * Matches VSCode's preload expectations
  */
 export interface IPCRenderer {
-
 	readonly send: (channel: string, ...args: unknown[]) => void;
 
 	readonly invoke: (channel: string, ...args: unknown[]) => Promise<unknown>;

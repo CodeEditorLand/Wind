@@ -7,7 +7,6 @@
  */
 
 export enum FileType {
-
 	Unknown = 0,
 
 	File = 1,
