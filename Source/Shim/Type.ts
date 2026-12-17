@@ -15,8 +15,7 @@ export type ShimLevel = "None" | "Proxy" | "Replace" | "Own" | "Preempt";
 export type SwallowAction = "SWALLOW" | "PASSTHROUGH" | "MIXED" | "DISCARD";
 
 /** Where to route a swallowed event */
-export type RedirectTarget =
-	"Wind" | "Cocoon" | "Mountain" | "Sky" | "None";
+export type RedirectTarget = "Wind" | "Cocoon" | "Mountain" | "Sky" | "None";
 
 /** A single rule in the SwallowMap */
 export interface SwallowRule {

@@ -502,11 +502,11 @@ pnpm add @codeeditorland/wind
 
 ### Key Dependencies 📦
 
-| Package                  | Version  | Purpose                     |
-| ------------------------ | -------- | --------------------------- |
-| `@tauri-apps/api`        | `2.11.0` | `Tauri` JS bridge           |
-| `effect`                 | `3.21.2` | Structured concurrency & DI |
-| `typescript`             | `6.0.3`  | `TypeScript` compilation    |
+| Package           | Version  | Purpose                     |
+| ----------------- | -------- | --------------------------- |
+| `@tauri-apps/api` | `2.11.0` | `Tauri` JS bridge           |
+| `effect`          | `3.21.2` | Structured concurrency & DI |
+| `typescript`      | `6.0.3`  | `TypeScript` compilation    |
 
 ### Usage 📋
 
