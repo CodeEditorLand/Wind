@@ -1,7 +1,7 @@
 /**
  * @module Wind/Shim/Type
  * @description
- * Core types for the Land Shim system. Shared between Wind, Output, and
+ * Core types for the Land Shim system. Shared between Wind and
  * Cocoon. Gated behind TierShim env var.
  *
  * These types define the contract for the SwallowMap decision engine and
@@ -16,7 +16,7 @@ export type SwallowAction = "SWALLOW" | "PASSTHROUGH" | "MIXED" | "DISCARD";
 
 /** Where to route a swallowed event */
 export type RedirectTarget =
-	"Wind" | "Cocoon" | "Mountain" | "Output" | "Sky" | "None";
+	"Wind" | "Cocoon" | "Mountain" | "Sky" | "None";
 
 /** A single rule in the SwallowMap */
 export interface SwallowRule {

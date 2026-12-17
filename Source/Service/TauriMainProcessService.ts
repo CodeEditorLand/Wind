@@ -262,11 +262,7 @@ const ChannelRouteMap: Record<string, string> = {
 	extensions: "extensions",
 
 	// Route the Extensions-sidebar IPC channels into Mountain's
-	// existing `extensions:*` handlers. See the twin comment in
-	// `Element/Output/Source/Service/TauriMainProcessService.ts` -
-	// Wind and Output ship two copies of this service depending on
-	// workbench flavour, so the mapping has to be duplicated here to
-	// keep them aligned.
+	// existing `extensions:*` handlers.
 	extensionManagement: "extensions",
 
 	extensionGallery: "extensions",
@@ -366,9 +362,7 @@ const FireAndForgetChannels = new Set(["logger"]);
 // event the workbench subscribes to maps to a `sky://` Tauri event name
 // plus an optional `Map` function that reshapes the Tauri payload into
 // the shape the renderer-side service expects. Without an entry the
-// fallthrough in `listen()` returns a never-firing Event. Keep in
-// lockstep with the Output copy at
-// `Element/Output/Source/Service/Tauri/Main/Process/Service.ts`.
+// fallthrough in `listen()` returns a never-firing Event.
 type ChannelEventBridgeEntry = {
 	Channel: string;
 
@@ -593,9 +587,7 @@ const StubChannels: Record<string, Record<string, unknown>> = {
 	// this channel (electron-browser/windowIgnoreMenuShortcutsManager.ts)
 	// to disable native menu shortcuts while a webview has focus on
 	// macOS / native-titlebar Linux. Tauri's WKWebView has no electron
-	// menu to disable, so every call is a no-op. Mirror of the Output
-	// copy (`Element/Output/Source/Service/TauriMainProcessService.ts`)
-	// so the Wind/Output lockstep rule holds.
+	// menu to disable, so every call is a no-op.
 	webview: {
 		setIgnoreMenuShortcuts: undefined,
 
@@ -810,11 +802,8 @@ const StubChannels: Record<string, Record<string, unknown>> = {
 	},
 
 	// --- Batch 6: medium-priority channels stock VS Code exposes via the
-	// shared/main process that Land doesn't have. Mirror of the Output
-	// copy in `Element/Output/Source/Service/TauriMainProcessService.ts` -
-	// BOTH files must line-match per the Wind/Output lockstep rule
-	// (HANDOFF §-10 Trap 4). Shapes track the matching `I*Service`
-	// interface under VS Code's `vs/platform/**/common/*.ts`.
+	// shared/main process that Land doesn't have. Shapes track the matching
+	// `I*Service` interface under VS Code's `vs/platform/**/common/*.ts`.
 	test: {
 		getResults: [],
 
@@ -979,8 +968,7 @@ const _TierIPC: string =
 // Each subsystem can independently route to Mountain or Node. When the
 // resolved per-subsystem tier is "Node", the call bypasses Mountain even
 // when `_TierIPC === "Mountain"`. Falls back to `_TierIPC` for prefixes
-// without a per-subsystem tier mapping. Keep in lockstep with the Output
-// copy at `Element/Output/Source/Service/Tauri/Main/Process/Service.ts`.
+// without a per-subsystem tier mapping.
 function _ReadTier(Name: string): string | undefined {
 	const FromEnv = (import.meta as any).env?.[`Tier${Name}`] as
 		string | undefined;

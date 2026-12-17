@@ -505,7 +505,6 @@ pnpm add @codeeditorland/wind
 | Package                  | Version  | Purpose                     |
 | ------------------------ | -------- | --------------------------- |
 | `@tauri-apps/api`        | `2.11.0` | `Tauri` JS bridge           |
-| `@codeeditorland/output` | `0.0.1`  | Shared output utilities     |
 | `effect`                 | `3.21.2` | Structured concurrency & DI |
 | `typescript`             | `6.0.3`  | `TypeScript` compilation    |
 

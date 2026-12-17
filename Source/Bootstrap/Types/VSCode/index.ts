@@ -17,7 +17,7 @@ export type { IVSCodeConfigurationService } from "./Interface/VSCodeConfiguratio
 
 export type { IVSCodeLoggerService } from "./Interface/VSCodeLoggerService.js";
 
-// Supporting types - all sourced from @codeeditorland/output via VSCodeWorkbenchOptionsType.ts
+// Supporting types - all sourced from @codeeditorland/rest via VSCodeWorkbenchOptionsType.ts
 export type {
 	IDefaultLayout,
 	IWorkspaceProvider,

@@ -174,13 +174,13 @@ class SwallowMap {
 			{
 				pattern: "output:",
 				action: "SWALLOW",
-				redirectTo: "Output",
+				redirectTo: "Mountain",
 			},
 
 			{
 				pattern: "sky:output",
 				action: "SWALLOW",
-				redirectTo: "Output",
+				redirectTo: "Mountain",
 			},
 
 			// ── File System ──

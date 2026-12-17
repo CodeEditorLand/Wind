@@ -1,7 +1,7 @@
 /**
  * @module FileSystem/Type/URI
  * @description
- * Re-exports the real VS Code URI class from @codeeditorland/output.
+ * Re-exports the real VS Code URI class from @codeeditorland/rest.
  * The hand-written implementation has been removed: fsPath was a method
  * (wrong shape), and methods like with(), toJSON(), revive() were missing.
  */

@@ -3,7 +3,7 @@
  * @description
  * Supporting types for VSCode Workbench Construction Options.
  * All types are re-exported from their authoritative VS Code source locations
- * in @codeeditorland/output - no local re-declarations.
+ * in @codeeditorland/rest - no local re-declarations.
  */
 
 // Types directly exported by web.api.d.ts
