@@ -286,4 +286,14 @@ export default {
 
 	SecurityIncident: "sky://security/incident",
 
+	DebugAddBreakpoints: "sky://debug/addBreakpoints",
+
+	DebugRemoveBreakpoints: "sky://debug/removeBreakpoints",
+
+	DebugConsoleAppend: "sky://debug/consoleAppend",
+
+	DecorationCreateTextEditorDecorationType: "sky://decoration/createTextEditorDecorationType",
+
+	DecorationDisposeTextEditorDecorationType: "sky://decoration/disposeTextEditorDecorationType",
+
 } as const satisfies Readonly<Record<string, `sky://${string}`>>;
