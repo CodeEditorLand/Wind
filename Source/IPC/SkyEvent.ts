@@ -262,4 +262,22 @@ export default {
 
 	WorkspaceSaveAs: "sky://workspace/saveAs",
 
+	WebviewSetTitle: "sky://webview/setTitle",
+
+	WebviewSetIconPath: "sky://webview/setIconPath",
+
+	WebviewUpdateView: "sky://webview/updateView",
+
+	WebviewSetOptions: "sky://webview/setOptions",
+
+	WebviewRegisterView: "sky://webview/registerView",
+
+	WebviewUnregisterView: "sky://webview/unregisterView",
+
+	WebviewReveal: "sky://webview/reveal",
+
+	WebviewRegisterCustomEditor: "sky://webview/registerCustomEditor",
+
+	WebviewUnregisterCustomEditor: "sky://webview/unregisterCustomEditor",
+
 } as const satisfies Readonly<Record<string, `sky://${string}`>>;
