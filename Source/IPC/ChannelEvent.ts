@@ -20,7 +20,7 @@
 import SkyEvent from "./SkyEvent.js";
 
 /** One channel event and the Tauri event wire that feeds it. */
-export type ChannelEventBridgeEntry = {
+type ChannelEventBridgeEntry = {
 	Channel: string;
 
 	Map?: (Payload: unknown) => unknown;
