@@ -17,8 +17,6 @@ import {
 	RoutePredicatePrefixes,
 } from "./ChannelRouteMap.js";
 
-export { ChannelRouteAlias, RoutePredicatePrefixes };
-
 /** Wire prefixes declared by the generated `Channel` registry. */
 const RoutePrefixes: ReadonlySet<string> = new Set(
 	Object.values(Channel).map((Wire) => Wire.slice(0, Wire.indexOf(":"))),

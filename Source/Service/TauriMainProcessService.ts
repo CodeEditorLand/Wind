@@ -356,57 +356,32 @@ const _TierEncryption = _ReadTier("Encryption") ?? "Mountain";
 // `Element/Mountain/Source/IPC/WindServiceHandlers/mod.rs` so per-channel
 // routing stays bidirectional. RoutePrefix values come from
 // `ResolveRoute` (`../IPC/ChannelRoute.js`).
+/** Route prefix → the tier that serves it; unknown prefixes fall to `_TierIPC`. */
+const _RouteTier: Readonly<Record<string, string>> = {
+	terminal: _TierTerminal,
+	localPty: _TierTerminal,
+	git: _TierSCM,
+	extensionhostdebugservice: _TierDebug,
+	extensionHostStarter: _TierDebug,
+	language: _TierLanguageFeatures,
+	languages: _TierLanguageFeatures,
+	search: _TierSearch,
+	output: _TierOutputChannel,
+	nativeHost: _TierNativeHost,
+	tree: _TierTreeView,
+	storage: _TierStorage,
+	model: _TierModel,
+	textFile: _TierModel,
+	file: _TierModel,
+	tasks: _TierTasks,
+	auth: _TierAuth,
+	encryption: _TierEncryption,
+};
+
 function _ResolveTierForRoute(RoutePrefix: string | null): string {
 	if (!RoutePrefix) return _TierIPC;
 
-	switch (RoutePrefix) {
-		case "terminal":
-		case "localPty":
-			return _TierTerminal;
-
-		case "git":
-			return _TierSCM;
-
-		case "extensionhostdebugservice":
-		case "extensionHostStarter":
-			return _TierDebug;
-
-		case "language":
-		case "languages":
-			return _TierLanguageFeatures;
-
-		case "search":
-			return _TierSearch;
-
-		case "output":
-			return _TierOutputChannel;
-
-		case "nativeHost":
-			return _TierNativeHost;
-
-		case "tree":
-			return _TierTreeView;
-
-		case "storage":
-			return _TierStorage;
-
-		case "model":
-		case "textFile":
-		case "file":
-			return _TierModel;
-
-		case "tasks":
-			return _TierTasks;
-
-		case "auth":
-			return _TierAuth;
-
-		case "encryption":
-			return _TierEncryption;
-
-		default:
-			return _TierIPC;
-	}
+	return _RouteTier[RoutePrefix] ?? _TierIPC;
 }
 
 // Forward a call to Cocoon's Node.js runtime via Mountain's `cocoon:request`
