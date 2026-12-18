@@ -136,6 +136,8 @@ export default {
 
 	GitPull: "git:pull",
 
+	GitPush: "git:push",
+
 	GitRevListCount: "git:revListCount",
 
 	GitRevParse: "git:revParse",
