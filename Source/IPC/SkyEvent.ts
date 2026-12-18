@@ -280,4 +280,10 @@ export default {
 
 	WebviewUnregisterCustomEditor: "sky://webview/unregisterCustomEditor",
 
+	CommandUnregister: "sky://command/unregister",
+
+	SCMUnregister: "sky://scm/unregister",
+
+	SecurityIncident: "sky://security/incident",
+
 } as const satisfies Readonly<Record<string, `sky://${string}`>>;
