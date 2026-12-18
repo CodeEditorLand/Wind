@@ -16,6 +16,8 @@ import type {
 
 // ── Shim imports ──
 import { createInterceptedInvoke } from "../Shim/IPCInterceptor.js";
+
+import SkyEvent from "../IPC/SkyEvent.js";
 import { SwallowMap } from "../Shim/SwallowMap.js";
 import {
 	CancelledError,
@@ -380,7 +382,7 @@ const ChannelEventBridge: Record<
 		// `{ id, data }` from `Environment/TerminalProvider.rs::PTYReader`.
 		// Re-key `data` → `event` to match.
 		onProcessData: {
-			Channel: "sky://terminal/data",
+			Channel: SkyEvent.TerminalData,
 
 			Map: (P) => {
 				const Obj = P as { id?: number; data?: string } | undefined;
@@ -398,7 +400,7 @@ const ChannelEventBridge: Record<
 		// channel exists separately for extension-host PID notifications
 		// from Cocoon - not the same signal.
 		onProcessReady: {
-			Channel: "sky://terminal/create",
+			Channel: SkyEvent.TerminalCreate,
 
 			Map: (P) => {
 				const Obj = P as { id?: number; pid?: number } | undefined;
@@ -420,7 +422,7 @@ const ChannelEventBridge: Record<
 		},
 
 		onProcessExit: {
-			Channel: "sky://terminal/exit",
+			Channel: SkyEvent.TerminalExit,
 
 			Map: (P) => {
 				const Obj = P as { id?: number; code?: number } | undefined;
@@ -438,11 +440,11 @@ const ChannelEventBridge: Record<
 	// (the terminal panel, ITerminalInstanceService) learn about
 	// lifecycle transitions without polling.
 	terminal: {
-		onTerminalData: { Channel: "sky://terminal/data" },
+		onTerminalData: { Channel: SkyEvent.TerminalData },
 
-		onTerminalCreate: { Channel: "sky://terminal/create" },
+		onTerminalCreate: { Channel: SkyEvent.TerminalCreate },
 
-		onTerminalExit: { Channel: "sky://terminal/exit" },
+		onTerminalExit: { Channel: SkyEvent.TerminalExit },
 	},
 
 	// Mountain emits `sky://extensions/installed` with
@@ -451,17 +453,17 @@ const ChannelEventBridge: Record<
 	// with `{ identifier, location }` (ExtensionUninstall.rs) so the
 	// Extensions sidebar refreshes without polling `getInstalled`.
 	extensions: {
-		onDidInstallExtension: { Channel: "sky://extensions/installed" },
+		onDidInstallExtension: { Channel: SkyEvent.ExtensionsInstalled },
 
-		onDidUninstallExtension: { Channel: "sky://extensions/uninstalled" },
+		onDidUninstallExtension: { Channel: SkyEvent.ExtensionsUninstalled },
 	},
 
 	localFilesystem: {
-		fileChange: { Channel: "sky://vfs/fileChange" },
+		fileChange: { Channel: SkyEvent.VFSFileChange },
 	},
 
 	configuration: {
-		onDidChangeConfiguration: { Channel: "sky://configuration/changed" },
+		onDidChangeConfiguration: { Channel: SkyEvent.ConfigurationChanged },
 	},
 
 	// Mountain emits `sky://workspaces/changed` with
@@ -470,13 +472,13 @@ const ChannelEventBridge: Record<
 	// workspace service and recent-folders UI see the change the same
 	// tick that Cocoon sees its `$deltaWorkSpaceFolders` notification.
 	workspaces: {
-		onDidChangeWorkspaceFolders: { Channel: "sky://workspaces/changed" },
+		onDidChangeWorkspaceFolders: { Channel: SkyEvent.WorkSpacesChanged },
 	},
 
 	lifecycle: {
-		onWillShutdown: { Channel: "sky://lifecycle/willShutdown" },
+		onWillShutdown: { Channel: SkyEvent.LifecycleWillShutdown },
 
-		onDidChangePhase: { Channel: "sky://lifecycle/phaseChanged" },
+		onDidChangePhase: { Channel: SkyEvent.LifecyclePhaseChanged },
 	},
 };
 
