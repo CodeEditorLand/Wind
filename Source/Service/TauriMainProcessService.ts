@@ -987,5 +987,3 @@ export class TauriMainProcessService {
 export function InitializeWebSocket(port: number, secret: string): void {
 	MistWS.Initialize(port, secret);
 }
-
-export default TauriMainProcessService;
