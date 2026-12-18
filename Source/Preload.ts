@@ -377,14 +377,25 @@ const process = {
 
 	cwd: () => "/",
 
-	shellEnv: async () => ({}),
+	shellEnv: async () => process.env,
 
-	getProcessMemoryInfo: async () => ({
-		workingSetSize: 0,
-		peakWorkingSetSize: 0,
-		privateBytes: 0,
-		sharedBytes: 0,
-	}),
+	getProcessMemoryInfo: async () => {
+		try {
+			return await tauriInvoke<{
+				workingSetSize: number;
+				peakWorkingSetSize: number;
+				privateBytes: number;
+				sharedBytes: number;
+			}>("process_get_memory_info", {});
+		} catch {
+			return {
+				workingSetSize: 0,
+				peakWorkingSetSize: 0,
+				privateBytes: 0,
+				sharedBytes: 0,
+			};
+		}
+	},
 
 	on: (_type: string, _callback: (error: Error) => void) => {
 		// No-op in browser context
@@ -408,6 +419,10 @@ const AdoptConfiguration = (Config: any): void => {
 
 	if (typeof Config.arch === "string" && Config.arch) {
 		process.arch = Config.arch;
+	}
+
+	if (Config.userEnv && typeof Config.userEnv === "object") {
+		process.env = Config.userEnv as Record<string, string | undefined>;
 	}
 
 	if (Config.versions && typeof Config.versions === "object") {
