@@ -14,6 +14,7 @@ import type {
 	IServerChannel,
 } from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/parts/ipc/common/ipc.js";
 
+import { ResolveRoute } from "../IPC/ChannelRoute.js";
 import SkyEvent from "../IPC/SkyEvent.js";
 // ── Shim imports ──
 import { createInterceptedInvoke } from "../Shim/IPCInterceptor.js";
@@ -28,7 +29,6 @@ import {
 import {
 	FileStat,
 	LocalFileSystemChannel,
-	LocalFileSystemRoute,
 } from "./Generated/IPCStat.js";
 import * as MistWS from "./MistWebSocketTransport.js";
 
@@ -249,106 +249,9 @@ const _TimedTrace = async <T>(
 // Channel → Mountain Route Mapping
 // ============================================================================
 
-const ChannelRouteMap: Record<string, string> = {
-	...LocalFileSystemRoute,
-
-	storage: "storage",
-
-	logger: "logger",
-
-	configuration: "configuration",
-
-	textFile: "textFile",
-
-	extensions: "extensions",
-
-	// Route the Extensions-sidebar IPC channels into Mountain's
-	// existing `extensions:*` handlers.
-	extensionManagement: "extensions",
-
-	extensionGallery: "extensions",
-
-	commands: "commands",
-
-	terminal: "terminal",
-
-	output: "output",
-
-	notification: "notification",
-
-	progress: "progress",
-
-	quickInput: "quickInput",
-
-	workspaces: "workspaces",
-
-	themes: "themes",
-
-	search: "search",
-
-	environment: "environment",
-
-	decorations: "decorations",
-
-	workingCopy: "workingCopy",
-
-	keybinding: "keybinding",
-
-	lifecycle: "lifecycle",
-
-	label: "label",
-
-	model: "model",
-
-	nativeHost: "nativeHost",
-
-	localPty: "localPty",
-
-	update: "update",
-
-	url: "url",
-
-	menubar: "menubar",
-
-	encryption: "encryption",
-
-	extensionHostStarter: "extensionHostStarter",
-
-	extensionhostdebugservice: "extensionhostdebugservice",
-
-	// Git: the built-in `git` extension's `MainProcessService.getChannel("localGit")`
-	// path. Stock VS Code backs this with `ILocalGitService` in the shared
-	// process; Land routes every method (`exec`, `clone`, `pull`, `checkout`,
-	// `revParse`, `fetch`, `revListCount`, `cancel`, `isAvailable`) to
-	// Mountain's `git:*` subprocess handlers (see
-	// `Mountain/Source/IPC/WindServiceHandlers/Git.rs`).
-	localGit: "git",
-
-	scm: "scm",
-
-	debug: "debug",
-
-	tasks: "tasks",
-
-	auth: "auth",
-
-	language: "language",
-
-	languages: "languages",
-
-	process: "process",
-
-	browserViewGroup: "browserView",
-
-	// `watcher` is VS Code's `IFileWatcherService` channel; its
-	// `watch`/`unwatch` methods land on Mountain's `file:watch`/
-	// `file:unwatch` arms. `setVerboseLogging` stays stubbed below.
-	watcher: "file",
-
-	env: "env",
-
-	history: "history",
-};
+// The route prefix is resolved by `ResolveRoute` (`../IPC/ChannelRoute.js`)
+// from the generated `Channel` registry plus the alias table; there is no
+// hand-maintained channel list here.
 
 // `output` deliberately NOT fire-and-forget: Mountain's
 // `output:createOutputChannel`/`registerLogger` handlers return handles
@@ -600,8 +503,8 @@ const StubChannels: Record<string, Record<string, unknown>> = {
 	},
 
 	// `watcher` - `IFileWatcherService`. `watch`/`unwatch` route to
-	// Mountain through the `watcher: "file"` ChannelRouteMap entry;
-	// only the logging toggle is a no-op.
+	// Mountain's `file:*` arms (the `watcher` → `file` alias in
+	// `IPC/ChannelRoute.ts`); only the logging toggle is a no-op.
 	watcher: {
 		setVerboseLogging: undefined,
 	},
@@ -1012,7 +915,7 @@ const _TierEncryption = _ReadTier("Encryption") ?? "Mountain";
 // Map RoutePrefix → effective tier. Mirrors the Mountain-side dispatch in
 // `Element/Mountain/Source/IPC/WindServiceHandlers/mod.rs` so per-channel
 // routing stays bidirectional. RoutePrefix values come from
-// `ChannelRouteMap` above.
+// `ResolveRoute` (`../IPC/ChannelRoute.js`).
 function _ResolveTierForRoute(RoutePrefix: string | null): string {
 	if (!RoutePrefix) return _TierIPC;
 
@@ -1230,7 +1133,7 @@ class TauriChannel implements IChannel {
 
 		// A stub entry only answers for the commands it names explicitly.
 		// Commands absent from the stub object fall through to
-		// ChannelRouteMap routing (or the `miss` forward below), so a
+		// route-prefix dispatch (or the `miss` forward below), so a
 		// partially-stubbed channel like `process` still reaches
 		// Mountain's real handlers for its non-stubbed methods.
 		// Stub resolution precedes BOTH the per-route tier dispatch and
@@ -1628,7 +1531,7 @@ export class TauriMainProcessService {
 		let Channel = this.Channels.get(ChannelName);
 
 		if (!Channel) {
-			const RoutePrefix = ChannelRouteMap[ChannelName] ?? null;
+			const RoutePrefix = ResolveRoute(ChannelName);
 
 			Channel = new TauriChannel(ChannelName, RoutePrefix);
 
