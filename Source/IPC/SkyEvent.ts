@@ -208,4 +208,58 @@ export default {
 
 	WorkSpacesChanged: "sky://workspaces/changed",
 
+	CommandExecute: "sky://command/execute",
+
+	CommandRegister: "sky://command/register",
+
+	CommandsExecuted: "sky://commands/executed",
+
+	DebugBreakpointsChanged: "sky://debug/breakpointsChanged",
+
+	DebugSessionEnd: "sky://debug/sessionEnd",
+
+	DebugSessionStart: "sky://debug/sessionStart",
+
+	DebugStopped: "sky://debug/stopped",
+
+	EditorDiff: "sky://editor/diff",
+
+	LanguageServerStatus: "sky://language/server-status",
+
+	SCMRegisterGroup: "sky://scm/registerGroup",
+
+	StorageChanged: "sky://storage/changed",
+
+	TaskCompleted: "sky://task/completed",
+
+	TestPayload: "sky://test/payload",
+
+	TestsControllerCreated: "sky://tests/controller-created",
+
+	TestsResult: "sky://tests/result",
+
+	TestsRunEnded: "sky://tests/run-ended",
+
+	TestsRunStarted: "sky://tests/run-started",
+
+	WebviewConfigurationUpdate: "sky://webview/configuration-update",
+
+	WebviewKeybindingsUpdate: "sky://webview/keybindings-update",
+
+	WebviewReady: "sky://webview/ready",
+
+	WebviewThemeUpdate: "sky://webview/theme-update",
+
+	WindowCloseRequested: "sky://window/close-requested",
+
+	WindowMaximizeChanged: "sky://window/maximize-changed",
+
+	WorkspaceEnter: "sky://workspace/enter",
+
+	WorkspaceSave: "sky://workspace/save",
+
+	WorkspaceSaveAll: "sky://workspace/saveAll",
+
+	WorkspaceSaveAs: "sky://workspace/saveAs",
+
 } as const satisfies Readonly<Record<string, `sky://${string}`>>;

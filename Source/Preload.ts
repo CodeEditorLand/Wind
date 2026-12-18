@@ -383,15 +383,21 @@ const process = {
 		try {
 			return await tauriInvoke<{
 				workingSetSize: number;
+
 				peakWorkingSetSize: number;
+
 				privateBytes: number;
+
 				sharedBytes: number;
 			}>("process_get_memory_info", {});
 		} catch {
 			return {
 				workingSetSize: 0,
+
 				peakWorkingSetSize: 0,
+
 				privateBytes: 0,
+
 				sharedBytes: 0,
 			};
 		}
