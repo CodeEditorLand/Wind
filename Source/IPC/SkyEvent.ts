@@ -140,7 +140,7 @@ export default {
 
 	TerminalOpened: "sky://terminal/opened",
 
-	TerminalProcessID: "sky://terminal/processId",
+	TerminalProcessId: "sky://terminal/processId",
 
 	TerminalPropertyChanged: "sky://terminal/property-changed",
 
