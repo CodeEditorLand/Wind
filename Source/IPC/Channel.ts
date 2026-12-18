@@ -26,6 +26,8 @@ export default {
 
 	DiagnosticLog: "diagnostic:log",
 
+	DownloadDownload: "download:download",
+
 	EncryptionDecrypt: "encryption:decrypt",
 
 	EncryptionEncrypt: "encryption:encrypt",

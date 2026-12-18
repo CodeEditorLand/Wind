@@ -21,7 +21,6 @@ export const StubRows: ReadonlyArray<StubRow> = [
 	{ Channel: "webview", Methods: {"setIgnoreMenuShortcuts":{"__Stub":"Undefined"},"setContextMenuVisible":{"__Stub":"Undefined"},"hideReference":{"__Stub":"Undefined"},"showReference":{"__Stub":"Undefined"}} },
 	{ Channel: "watcher", Methods: {"setVerboseLogging":{"__Stub":"Undefined"}} },
 	{ Channel: "urlHandler", Methods: {"registerHandler":{"__Stub":"Undefined"},"open":false,"create":{"__Stub":"Undefined"}} },
-	{ Channel: "download", Methods: {"download":{"__Stub":"Undefined"}} },
 	{ Channel: "extensionTipsService", Methods: {"getImportantExecutableBasedTips":[],"getOtherExecutableBasedTips":[],"getAllWorkSpacesTips":[],"getConfigBasedTips":[],"getImportantExecutableBasedTipsForExecutable":[]} },
 	{ Channel: "mcpManagement", Methods: {"getInstalled":[],"install":{"__Stub":"Undefined"},"uninstall":{"__Stub":"Undefined"},"getGalleryServers":[],"getLatest":{"__Stub":"Undefined"}} },
 	{ Channel: "mcpWorkbenchManagement", Methods: {"getInstalled":[],"getLocalServers":[],"install":{"__Stub":"Undefined"},"uninstall":{"__Stub":"Undefined"}} },
