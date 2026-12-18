@@ -444,4 +444,78 @@ export default {
 
 	UserInterfaceShowSaveDialog: "UserInterface.ShowSaveDialog",
 
+	BrowserViewCloseDevTools: "browserView:closeDevTools",
+
+	BrowserViewGetBrowserViews: "browserView:getBrowserViews",
+
+	BrowserViewOpenDevTools: "browserView:openDevTools",
+
+	BrowserViewUpdateConfiguration: "browserView:updateConfiguration",
+
+	BrowserViewUpdateKeybindings: "browserView:updateKeybindings",
+
+	BrowserViewUpdateTheme: "browserView:updateTheme",
+
+	CommandsExecuteCommand: "commands:executeCommand",
+
+	CommandsGetCommands: "commands:getCommands",
+
+	CommandsOnDidExecuteCommand: "commands:onDidExecuteCommand",
+
+	CommandsOnDidRegisterCommand: "commands:onDidRegisterCommand",
+
+	CommandsRegisterCommand: "commands:registerCommand",
+
+	CommandsUnregisterCommand: "commands:unregisterCommand",
+
+	ConfigurationGetValue: "configuration:getValue",
+
+	ConfigurationOnDidChange: "configuration:onDidChange",
+
+	ConfigurationUpdateValue: "configuration:updateValue",
+
+	DiagnosticGetBootMarks: "diagnostic:getBootMarks",
+
+	EditorRevealRange: "editor:revealRange",
+
+	EnvAsExternalUri: "env:asExternalUri",
+
+	EnvResolveExternalUri: "env:resolveExternalUri",
+
+	LanguageCancelRequest: "language:cancelRequest",
+
+	LanguageGetLanguages: "language:getLanguages",
+
+	LanguagePrepareCallHierarchy: "language:prepareCallHierarchy",
+
+	LanguagePrepareTypeHierarchy: "language:prepareTypeHierarchy",
+
+	LanguageProvideCallHierarchyIncomingCalls: "language:provideCallHierarchyIncomingCalls",
+
+	LanguageProvideCallHierarchyOutgoingCalls: "language:provideCallHierarchyOutgoingCalls",
+
+	LanguageProvideLinkedEditingRanges: "language:provideLinkedEditingRanges",
+
+	LanguageProvideTypeHierarchySubtypes: "language:provideTypeHierarchySubtypes",
+
+	LanguageProvideTypeHierarchySupertypes: "language:provideTypeHierarchySupertypes",
+
+	ProcessGetArch: "process:getArch",
+
+	ProcessGetCpuInfo: "process:getCpuInfo",
+
+	ProcessGetExecPath: "process:getExecPath",
+
+	ProcessGetPid: "process:getPid",
+
+	ProcessGetPlatform: "process:getPlatform",
+
+	WindowGetActiveWindowCount: "window:getActiveWindowCount",
+
+	WindowRevealRange: "window:revealRange",
+
+	WindowSetTitle: "window:setTitle",
+
+	WorkspaceOpenTextDocument: "workspace:openTextDocument",
+
 } as const satisfies Readonly<Record<string, string>>;
