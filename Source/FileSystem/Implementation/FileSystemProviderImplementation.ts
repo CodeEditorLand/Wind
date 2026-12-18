@@ -16,8 +16,10 @@ import {
 } from "../Error/FileSystemProviderError";
 import type { FileSystemProviderService } from "../Interface/FileSystemProvider";
 import type {
+	IDisposable,
 	IFileSystemProvider,
 	IFileWriteOptions,
+	IWatchOptions,
 } from "../Type/FileSystemType";
 import { FileType } from "../Type/FileType";
 import { URI } from "../Type/URI";
@@ -55,6 +57,10 @@ const MountainCommands = {
 	COPY: "file:copy",
 
 	MOVE: "file:move",
+
+	WATCH: "file:watch",
+
+	UNWATCH: "file:unwatch",
 } as const;
 
 // ============================================================================
@@ -356,12 +362,35 @@ const createProvider = (
 			}
 		}
 
-		watch(_uri: URI, _options: unknown): { dispose: () => void } {
-			// File watching is not implemented in Mountain yet
-			// Return a no-op disposable
+		watch(uri: URI, options: IWatchOptions): IDisposable {
+			// Register the watcher with Mountain (`file:watch` returns the
+			// handle; `file:unwatch` cancels it). Mountain emits changes as
+			// `sky://vfs/fileChange` carrying that handle.
+			let Disposed = false;
+
+			let Handle: Promise<string> | null = null;
+
+			try {
+				Handle = invoke(MountainCommands.WATCH, uriToPath(uri), {
+					recursive: options?.recursive ?? true,
+
+					excludes: [],
+				}) as Promise<string>;
+			} catch {
+				Handle = null;
+			}
+
 			return {
 				dispose: () => {
-					// No-op for now
+					if (Disposed) return;
+
+					Disposed = true;
+
+					if (!Handle) return;
+
+					Handle.then((Token) =>
+						invoke(MountainCommands.UNWATCH, Token),
+					).catch(() => {});
 				},
 			};
 		}
