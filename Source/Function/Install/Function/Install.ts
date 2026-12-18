@@ -11,7 +11,6 @@ import {
 	InstallDisposableLeakTracker,
 	IsLeakTrackingEnabled,
 } from "../../../Service/DisposableLeakTracker.js";
-import { CreateIPCRenderer } from "./CreateIPCRenderer.js";
 import { CreateProcess } from "./CreateProcess.js";
 import { Fallback } from "./Fallback.js";
 import { ResolveConfiguration } from "./ResolveConfiguration.js";
@@ -34,12 +33,23 @@ async function Run(): Promise<void> {
 
 		const Configuration = await ResolveConfiguration();
 
-		const IPCRenderer = CreateIPCRenderer();
+		// The live `ipcRenderer` is installed by the workbench IPC shim
+		// (`Sky/Source/Function/Polyfill/IPC/Renderer/Shim.ts`) as
+		// `window.__IPC_RENDERER__` and `window.vscode.ipcRenderer`. The old
+		// stub factory returned `{}` from every `invoke` and was overwritten
+		// by that shim; it is retired. Forward to whichever instance is live.
+		let IPCRenderer: unknown;
 
 		const Process = CreateProcess(Configuration);
 
 		const preloadGlobals = {
-			ipcRenderer: IPCRenderer,
+			get ipcRenderer(): unknown {
+				return IPCRenderer ?? (window as any).__IPC_RENDERER__;
+			},
+
+			set ipcRenderer(Value: unknown) {
+				IPCRenderer = Value;
+			},
 
 			process: Process,
 
@@ -49,7 +59,13 @@ async function Run(): Promise<void> {
 		(window as any).preloadGlobals = preloadGlobals;
 
 		const Globals: Record<string, unknown> = {
-			ipcRenderer: IPCRenderer,
+			get ipcRenderer(): unknown {
+				return IPCRenderer ?? (window as any).__IPC_RENDERER__;
+			},
+
+			set ipcRenderer(Value: unknown) {
+				IPCRenderer = Value;
+			},
 
 			process: Process,
 
