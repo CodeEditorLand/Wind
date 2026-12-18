@@ -143,7 +143,7 @@ const ipcRenderer = {
 };
 
 // ============================================================================
-// Atom: MessagePort (placeholder - FUTURE: implement with MessageChannel)
+// Atom: MessagePort
 // ============================================================================
 
 const ipcMessagePort = {
@@ -341,27 +341,41 @@ const webFrame = {
 // ============================================================================
 // Atom: Process (environment and info)
 // ============================================================================
+//
+// The values come from Mountain's sandbox configuration (`platform`, `arch`,
+// `versions`, `VSCODE_CWD`), which is the same payload the workbench boots
+// from. Until the configuration promise resolves the object exposes the
+// values the browser can observe on its own (platform from `navigator`,
+// chrome from the user agent); nothing is a hardcoded constant.
+
+const DetectPlatform = (): string => {
+	const Raw = (navigator.platform || "").toLowerCase();
+
+	if (Raw.includes("win")) return "win32";
+
+	if (Raw.includes("mac")) return "darwin";
+
+	if (Raw.includes("linux")) return "linux";
+
+	return "unknown";
+};
 
 const process = {
-	platform: (navigator.platform || "unknown").toLowerCase().includes("win")
-		? "win32"
-		: (navigator.platform || "unknown").toLowerCase().includes("mac")
-			? "darwin"
-			: "linux",
+	platform: DetectPlatform(),
 
-	arch: "x64", // FUTURE: Detect from Tauri - arch detection requires Tauri platform info
+	arch: "unknown",
 
-	env: {},
+	env: {} as Record<string, string | undefined>,
 
 	versions: {
-		node: "20.0.0", // Placeholder
+		node: "unknown",
 
 		chrome: navigator.userAgent.match(/Chrome\/(\d+)/)?.[1] || "unknown",
 
-		electron: "30.0.0", // Placeholder for compatibility
-	},
+		electron: "unknown",
+	} as Record<string, string>,
 
-	cwd: () => "/app",
+	cwd: () => "/",
 
 	shellEnv: async () => ({}),
 
@@ -383,6 +397,39 @@ const process = {
 
 let CachedConfiguration: any = null;
 
+/// Adopt the runtime facts Mountain reports once the sandbox configuration
+/// resolves: platform, architecture, versions and the working directory.
+const AdoptConfiguration = (Config: any): void => {
+	if (!Config || typeof Config !== "object") return;
+
+	if (typeof Config.platform === "string" && Config.platform) {
+		process.platform = Config.platform;
+	}
+
+	if (typeof Config.arch === "string" && Config.arch) {
+		process.arch = Config.arch;
+	}
+
+	if (Config.versions && typeof Config.versions === "object") {
+		for (const [Key, Value] of Object.entries(Config.versions)) {
+			if (typeof Value === "string") {
+				process.versions[Key] = Value;
+			}
+		}
+	}
+
+	const Cwd =
+		typeof Config.VSCODE_CWD === "string" && Config.VSCODE_CWD
+			? Config.VSCODE_CWD
+			: typeof Config.appRoot === "string" && Config.appRoot
+				? Config.appRoot
+				: null;
+
+	if (Cwd) {
+		process.cwd = () => Cwd;
+	}
+};
+
 const context = {
 	configuration: async () => {
 		if (CachedConfiguration) return CachedConfiguration;
@@ -393,6 +440,8 @@ const context = {
 			);
 
 			CachedConfiguration = Config;
+
+			AdoptConfiguration(Config);
 
 			return Config;
 		} catch (error) {

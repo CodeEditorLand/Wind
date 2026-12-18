@@ -6,15 +6,18 @@
  * external endpoints.
  *
  * Interception targets:
- *   - vscode-file:// URIs → routed through Mountain's scheme handler
+ *   - vscode-file:// URIs → read through Mountain's `file:read` IPC
  *   - Microsoft telemetry endpoints → silently discarded (204)
  *   - Extension gallery queries (marketplace.visualstudio.com / open-vsx.org)
- *     → routed to Land's gallery service
+ *     → refused: Rest substitutes ExtensionGalleryService with the null
+ *     service, so the gallery is disabled by product decision
  *   - Everything else → passthrough to original fetch/XHR
  *
  * Gated behind TierShim - when TierShim=None, esbuild dead-code-eliminates
  * this entire module.
  */
+
+import { invoke as TauriInvoke } from "@tauri-apps/api/core";
 
 import { IsEnabled } from "./Gate.js";
 
@@ -62,25 +65,92 @@ function extractURL(input: RequestInfo | URL): string {
 // vscode-file:// handler
 // ──────────────────────────────────────
 
+// The application root Mountain boots the workbench with; the
+// `vscode-file://vscode-app/<path>` authority maps onto it, the same way the
+// native scheme handler in Mountain's `Entry.rs` resolves it.
+let CachedAppRoot: string | null = null;
+
+let AppRootPromise: Promise<string | null> | null = null;
+
+async function appRoot(): Promise<string | null> {
+	if (CachedAppRoot) return CachedAppRoot;
+
+	if (!AppRootPromise) {
+		AppRootPromise = TauriInvoke<{ appRoot?: string }>(
+			"mountain_get_workbench_configuration",
+		)
+			.then((Configuration) => {
+				const Root =
+					typeof Configuration?.appRoot === "string"
+						? Configuration.appRoot
+						: null;
+
+				CachedAppRoot = Root;
+
+				return Root;
+			})
+			.catch(() => null);
+	}
+
+	return AppRootPromise;
+}
+
 async function handleVSCodeFileRequest(
-	_url: string,
+	url: string,
 
 	_init?: RequestInit,
 ): Promise<Response> {
-	// Route vscode-file:// through Mountain's scheme handler.
-	// In Land's architecture, this means redirecting to the IPC layer
-	// which will resolve the virtual file system resource.
 	try {
-		// Placeholder: in production, this goes through Mountain IPC.
-		// For now, return a 501 indicating the handler exists but the
-		// underlying service needs wiring.
-		return new Response(null, {
-			status: 501,
-			statusText:
-				"Not Implemented - vscode-file:// handler pending Mountain wire-up",
+		const Parsed = new URL(url);
+
+		const Relative = decodeURIComponent(Parsed.pathname);
+
+		let Path: string;
+
+		if (Parsed.hostname === "vscode-app") {
+			const Root = await appRoot();
+
+			if (!Root) {
+				return new Response(null, {
+					status: 404,
+					statusText: "vscode-file: application root unavailable",
+				});
+			}
+
+			Path = Root.replace(/\/$/, "") + Relative;
+		} else {
+			Path = Relative;
+		}
+
+		const Result = await TauriInvoke<unknown>("MountainIPCInvoke", {
+			method: "file:read",
+			params: [Path],
 		});
-	} catch {
-		return new Response(null, { status: 500 });
+
+		if (typeof Result === "string") {
+			return new Response(Result, { status: 200 });
+		}
+
+		if (Result instanceof Uint8Array) {
+			return new Response(Result as BodyInit, { status: 200 });
+		}
+
+		if (Array.isArray(Result)) {
+			return new Response(new Uint8Array(Result as number[]) as BodyInit, {
+				status: 200,
+			});
+		}
+
+		return new Response(null, {
+			status: 404,
+			statusText: `vscode-file: unexpected result for ${Path}`,
+		});
+	} catch (Error) {
+		return new Response(null, {
+			status: 404,
+			statusText:
+				Error instanceof Error ? Error.message : "vscode-file read failed",
+		});
 	}
 }
 
@@ -93,19 +163,14 @@ async function handleGalleryRequest(
 
 	_init?: RequestInit,
 ): Promise<Response> {
-	// Route extension gallery queries to Land's gallery service.
-	// This prevents direct calls to Microsoft/OpenVSX and instead
-	// goes through Land's curated extension registry.
-	try {
-		// Placeholder: in production, this calls Land's GalleryService.
-		return new Response(null, {
-			status: 501,
-			statusText:
-				"Not Implemented - gallery handler pending Land GalleryService wire-up",
-		});
-	} catch {
-		return new Response(null, { status: 500 });
-	}
+	// Rest substitutes ExtensionGalleryService with the null service
+	// (Rest/Substitute/Contract.rs); Land does not talk to the marketplace,
+	// so gallery traffic is refused by product decision.
+	return new Response(null, {
+		status: 403,
+		statusText:
+			"extension gallery disabled (ExtensionGalleryService is the null substitution)",
+	});
 }
 
 // ──────────────────────────────────────
