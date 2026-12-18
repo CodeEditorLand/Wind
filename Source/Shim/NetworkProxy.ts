@@ -8,10 +8,11 @@
  * Interception targets:
  *   - vscode-file:// URIs → read through Mountain's `file:read` IPC
  *   - Microsoft telemetry endpoints → silently discarded (204)
- *   - Extension gallery queries (marketplace.visualstudio.com / open-vsx.org)
- *     → refused: Rest substitutes ExtensionGalleryService with the null
- *     service, so the gallery is disabled by product decision
  *   - Everything else → passthrough to original fetch/XHR
+ *
+ * Extension gallery traffic (open-vsx.org) is passthrough: the workbench's
+ * gallery service queries and downloads the registry over HTTP directly, so
+ * the proxy has no reason to stand between them.
  *
  * Gated behind TierShim - when TierShim=None, esbuild dead-code-eliminates
  * this entire module.
@@ -34,20 +35,6 @@ const TelemetryPatterns: readonly string[] = [
 
 function isTelemetryEndpoint(url: string): boolean {
 	return TelemetryPatterns.some((p) => url.includes(p));
-}
-
-// ──────────────────────────────────────
-// Gallery patterns - extension marketplace
-// ──────────────────────────────────────
-
-const GalleryPatterns: readonly string[] = [
-	"marketplace.visualstudio.com",
-
-	"open-vsx.org",
-];
-
-function isGalleryEndpoint(url: string): boolean {
-	return GalleryPatterns.some((p) => url.includes(p));
 }
 
 // ──────────────────────────────────────
@@ -162,25 +149,6 @@ async function handleVSCodeFileRequest(
 }
 
 // ──────────────────────────────────────
-// Gallery request handler
-// ──────────────────────────────────────
-
-async function handleGalleryRequest(
-	_url: string,
-
-	_init?: RequestInit,
-): Promise<Response> {
-	// Rest substitutes ExtensionGalleryService with the null service
-	// (Rest/Substitute/Contract.rs); Land does not talk to the marketplace,
-	// so gallery traffic is refused by product decision.
-	return new Response(null, {
-		status: 403,
-		statusText:
-			"extension gallery disabled (ExtensionGalleryService is the null substitution)",
-	});
-}
-
-// ──────────────────────────────────────
 // XMLHttpRequest interception
 // ──────────────────────────────────────
 
@@ -266,11 +234,6 @@ function installFetchInterceptor(): void {
 		// Route vscode-file:// through Mountain scheme handler
 		if (url.startsWith("vscode-file://")) {
 			return handleVSCodeFileRequest(url, init);
-		}
-
-		// Route extension gallery queries to Land's gallery
-		if (isGalleryEndpoint(url)) {
-			return handleGalleryRequest(url, init);
 		}
 
 		return originalFetch(input, init);
