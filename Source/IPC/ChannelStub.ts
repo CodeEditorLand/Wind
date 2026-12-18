@@ -17,5 +17,7 @@
 
 import { HydrateStub, StubRows } from "./ChannelStubMap.js";
 
-export const StubChannels: Record<string, Record<string, unknown>> =
-	HydrateStub(StubRows);
+export const StubChannels: Record<
+	string,
+	Record<string, unknown>
+> = HydrateStub(StubRows);

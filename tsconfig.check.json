@@ -8,7 +8,5 @@
 		"checkJs": false,
 		"rootDir": ".."
 	},
-	"include": [
-		"Source"
-	]
+	"include": ["Source"]
 }
