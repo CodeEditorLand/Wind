@@ -4,7 +4,11 @@
 		"composite": false,
 		"incremental": false,
 		"noEmit": true,
-		"emitDeclarationOnly": false
+		"emitDeclarationOnly": false,
+		"checkJs": false,
+		"rootDir": ".."
 	},
-	"include": ["Source"]
+	"include": [
+		"Source"
+	]
 }
