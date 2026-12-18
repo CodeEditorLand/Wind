@@ -16,33 +16,12 @@
  */
 
 import Channel from "./Channel.js";
+import {
+	ChannelRouteAlias,
+	RoutePredicatePrefixes,
+} from "./ChannelRouteMap.js";
 
-/** Channel ids whose Mountain wire prefix differs from the channel id. */
-export const ChannelRouteAlias: Readonly<Record<string, string>> = {
-	localFilesystem: "file",
-
-	localFileSystem: "file",
-
-	localGit: "git",
-
-	extensionManagement: "extensions",
-
-	extensionGallery: "extensions",
-
-	browserViewGroup: "browserView",
-
-	watcher: "file",
-};
-
-/**
- * Prefixes Mountain serves through a `starts_with("prefix:")` predicate
- * (`DispatchMatch.rs`) rather than a literal wire in the registry.
- */
-export const RoutePredicatePrefixes: readonly string[] = [
-	"extensionHostStarter",
-
-	"localPty",
-];
+export { ChannelRouteAlias, RoutePredicatePrefixes };
 
 /** Wire prefixes declared by the generated `Channel` registry. */
 const RoutePrefixes: ReadonlySet<string> = new Set(
