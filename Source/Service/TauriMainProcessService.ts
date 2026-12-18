@@ -1258,7 +1258,7 @@ class TauriChannel implements IChannel {
 		_Trace("ipc", `listen:${this.ChannelName}.${Event}`);
 
 		// Channel-event subscriptions that route through Tauri's event
-		// system - see `ChannelEventBridge` above. The `Disposed` flag
+		// system - see `../IPC/ChannelEvent.js`. The `Disposed` flag
 		// makes a dispose() issued BEFORE the async `listen()` resolves
 		// still unhook deterministically: the resolution callback checks
 		// the flag and immediately unlistens instead of leaking the
