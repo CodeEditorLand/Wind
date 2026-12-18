@@ -6,13 +6,9 @@
  * The prefix set is derived from the generated `Channel` registry (the
  * TypeScript mirror of
  * `Element/Common/Configuration/Source/IPC/Channel.rs`), so a channel routes
- * only when Mountain declares a wire for its prefix. `ChannelRouteAlias` is
- * the authored remainder: channels whose Mountain prefix differs from the
- * VS Code channel id.
- *
- * `RoutePredicatePrefixes` names the prefixes Mountain matches with a
- * `starts_with` predicate instead of a literal `prefix:method` wire, so they
- * are absent from the wire registry by construction.
+ * only when Mountain declares a wire for its prefix. The alias and predicate
+ * tables come from the generated `ChannelRouteMap` mirror of the same file's
+ * `Route` module — no routing data is authored here.
  */
 
 import Channel from "./Channel.js";
