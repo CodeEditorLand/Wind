@@ -205,6 +205,22 @@ export async function RequestWithCorrelation<T>(
 ): Promise<T> {
 	const CorrelationID = NextCorrelationID();
 
+	// No cancellation source: skip the abandonment promise and the race.
+	// Most requests carry neither a signal, a token, nor a timeout.
+	if (
+		Options.Signal === undefined &&
+		Options.Token === undefined &&
+		!(typeof Options.TimeoutMs === "number" && Options.TimeoutMs > 0)
+	) {
+		return (await Invoke(REQUEST_COMMAND, {
+			method: Method,
+
+			params: Params,
+
+			correlationId: CorrelationID,
+		})) as T;
+	}
+
 	let Settled = false;
 
 	let Detach: (() => void) | undefined;
