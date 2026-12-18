@@ -16,8 +16,8 @@
  * Default (no match): PASSTHROUGH to None.
  */
 
-import Channel from "../IPC/Channel.js";
 import { Rules as GeneratedRules } from "../Generated/SwallowRules.js";
+import Channel from "../IPC/Channel.js";
 import type { SwallowAction, SwallowDecision, SwallowRule } from "./Type.js";
 
 class SwallowMap {
