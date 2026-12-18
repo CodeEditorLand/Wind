@@ -137,7 +137,13 @@ export async function ResolveConfiguration(): Promise<ISandboxConfiguration> {
 	// can be undefined when this script first runs. Retry briefly with a
 	// short polling budget so a single race doesn't permanently collapse
 	// the workbench into degraded mode.
-	let Paths = { userDataDir: "", logsPath: "", homeDir: "/", tmpDir: "/tmp" };
+	let Paths = {
+		userDataDir: "",
+		logsPath: "",
+		homeDir: "/",
+		tmpDir: "/tmp",
+		builtinExtensionsPath: "",
+	};
 
 	const ResolveInvoke = (): unknown =>
 		(window as any).__TAURI_INTERNALS__?.invoke ??
@@ -568,9 +574,11 @@ export async function ResolveConfiguration(): Promise<ISandboxConfiguration> {
 		logsPath: LogsLocation || "/tmp/.fiddee/logs",
 
 		// Extension paths - tells VS Code's NativeExtensionsScannerService where
-		// to find built-in and user-installed extensions on disk.
-		// appRoot + /extensions = builtinExtensionsPath (VS Code convention)
-		builtinExtensionsPath: `${AppRoot}/extensions`,
+		// to find built-in and user-installed extensions on disk. Mountain
+		// resolves the built-in root from the scan-path configuration; the
+		// page-origin layout is only a fallback when it did not answer.
+		builtinExtensionsPath:
+			Paths.builtinExtensionsPath || `${AppRoot}/extensions`,
 
 		extensionsPath: `${Paths.userDataDir || "/tmp/.fiddee"}/extensions`,
 
