@@ -359,22 +359,39 @@ const _TierEncryption = _ReadTier("Encryption") ?? "Mountain";
 /** Route prefix → the tier that serves it; unknown prefixes fall to `_TierIPC`. */
 const _RouteTier: Readonly<Record<string, string>> = {
 	terminal: _TierTerminal,
+
 	localPty: _TierTerminal,
+
 	git: _TierSCM,
+
 	extensionhostdebugservice: _TierDebug,
+
 	extensionHostStarter: _TierDebug,
+
 	language: _TierLanguageFeatures,
+
 	languages: _TierLanguageFeatures,
+
 	search: _TierSearch,
+
 	output: _TierOutputChannel,
+
 	nativeHost: _TierNativeHost,
+
 	tree: _TierTreeView,
+
 	storage: _TierStorage,
+
 	model: _TierModel,
+
 	textFile: _TierModel,
+
 	file: _TierModel,
+
 	tasks: _TierTasks,
+
 	auth: _TierAuth,
+
 	encryption: _TierEncryption,
 };
 
