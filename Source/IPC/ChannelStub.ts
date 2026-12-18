@@ -447,5 +447,3 @@ export const StubChannels: Record<string, Record<string, unknown>> = {
 		},
 	},
 };
-
-export default StubChannels;

@@ -137,5 +137,3 @@ export const ChannelEventBridge: Record<
 		onDidChangePhase: { Channel: SkyEvent.LifecyclePhaseChanged },
 	},
 };
-
-export default ChannelEventBridge;
