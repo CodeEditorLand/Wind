@@ -93,6 +93,7 @@ const createInterceptedInvoke = (
 	if (!IsEnabled) {
 		return originalInvoke as (
 			command: string,
+
 			args?: Record<string, unknown>,
 		) => Promise<unknown>;
 	}
