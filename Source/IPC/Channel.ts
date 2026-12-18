@@ -232,6 +232,10 @@ export default {
 
 	NativeShowItemInFolder: "native:showItemInFolder",
 
+	NativeHostGetEnvironmentPaths: "nativeHost:getEnvironmentPaths",
+
+	NativeHostGetWebSocketConfig: "nativeHost:getWebSocketConfig",
+
 	NotificationEndProgress: "notification:endProgress",
 
 	NotificationShow: "notification:show",

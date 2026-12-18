@@ -16,6 +16,8 @@
  * Default (no match): PASSTHROUGH to None.
  */
 
+import Channel from "../IPC/Channel.js";
+
 import type { SwallowAction, SwallowDecision, SwallowRule } from "./Type.js";
 
 class SwallowMap {
@@ -185,37 +187,37 @@ class SwallowMap {
 
 			// ── File System ──
 			{
-				pattern: "file:read",
+				pattern: Channel.FileRead,
 				action: "SWALLOW",
 				redirectTo: "Mountain",
 			},
 
 			{
-				pattern: "file:write",
+				pattern: Channel.FileWrite,
 				action: "SWALLOW",
 				redirectTo: "Mountain",
 			},
 
 			{
-				pattern: "file:stat",
+				pattern: Channel.FileStat,
 				action: "SWALLOW",
 				redirectTo: "Mountain",
 			},
 
 			{
-				pattern: "file:delete",
+				pattern: Channel.FileDelete,
 				action: "SWALLOW",
 				redirectTo: "Mountain",
 			},
 
 			{
-				pattern: "file:mkdir",
+				pattern: Channel.FileMkdir,
 				action: "SWALLOW",
 				redirectTo: "Mountain",
 			},
 
 			{
-				pattern: "file:readdir",
+				pattern: Channel.FileReaddir,
 				action: "SWALLOW",
 				redirectTo: "Mountain",
 			},

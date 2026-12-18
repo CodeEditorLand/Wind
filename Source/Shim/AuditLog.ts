@@ -11,6 +11,8 @@
  * swallowed, how often they're accessed, and by whom.
  */
 
+import Channel from "../IPC/Channel.js";
+
 interface AuditEntry {
 	/** Performance.now() timestamp */
 	timestamp: number;
@@ -142,7 +144,7 @@ class AuditLog {
 				const summary = this.summary();
 
 				await invoke("MountainIPCInvoke", {
-					method: "diagnostic:log",
+					method: Channel.DiagnosticLog,
 					params: [
 						"shim-audit",
 						JSON.stringify({

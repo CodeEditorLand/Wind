@@ -10,6 +10,8 @@
 
 import type { ISandboxConfiguration } from "./CreateProcess.js";
 
+import Channel from "../../../IPC/Channel.js";
+
 const DevLog = (Tag: string, ..._Args: unknown[]): void => {
 	try {
 		performance.mark(`land:config:${Tag}`);
@@ -192,7 +194,7 @@ export async function ResolveConfiguration(): Promise<ISandboxConfiguration> {
 					args: Record<string, unknown>,
 				) => Promise<typeof Paths>
 			)("MountainIPCInvoke", {
-				method: "nativeHost:getEnvironmentPaths",
+				method: Channel.NativeHostGetEnvironmentPaths,
 				params: [],
 			});
 		}
