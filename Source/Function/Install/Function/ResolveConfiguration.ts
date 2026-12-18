@@ -139,9 +139,13 @@ export async function ResolveConfiguration(): Promise<ISandboxConfiguration> {
 	// the workbench into degraded mode.
 	let Paths = {
 		userDataDir: "",
+
 		logsPath: "",
+
 		homeDir: "/",
+
 		tmpDir: "/tmp",
+
 		builtinExtensionsPath: "",
 	};
 
