@@ -8,9 +8,8 @@
  * @category Function
  */
 
-import type { ISandboxConfiguration } from "./CreateProcess.js";
-
 import Channel from "../../../IPC/Channel.js";
+import type { ISandboxConfiguration } from "./CreateProcess.js";
 
 const DevLog = (Tag: string, ..._Args: unknown[]): void => {
 	try {

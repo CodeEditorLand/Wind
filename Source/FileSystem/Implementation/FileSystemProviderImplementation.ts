@@ -23,7 +23,6 @@ import type {
 } from "../Type/FileSystemType";
 import { FileType } from "../Type/FileType";
 import { URI } from "../Type/URI.js";
-
 import { MountainCommands } from "./MountainCommands.js";
 
 // ============================================================================

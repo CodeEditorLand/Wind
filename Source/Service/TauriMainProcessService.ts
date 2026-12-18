@@ -14,10 +14,9 @@ import type {
 	IServerChannel,
 } from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/parts/ipc/common/ipc.js";
 
+import SkyEvent from "../IPC/SkyEvent.js";
 // ── Shim imports ──
 import { createInterceptedInvoke } from "../Shim/IPCInterceptor.js";
-
-import SkyEvent from "../IPC/SkyEvent.js";
 import { SwallowMap } from "../Shim/SwallowMap.js";
 import {
 	CancelledError,

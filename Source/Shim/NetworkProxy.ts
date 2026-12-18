@@ -20,7 +20,6 @@
 import { invoke as TauriInvoke } from "@tauri-apps/api/core";
 
 import Channel from "../IPC/Channel.js";
-
 import { IsEnabled } from "./Gate.js";
 
 // ──────────────────────────────────────
@@ -138,9 +137,13 @@ async function handleVSCodeFileRequest(
 		}
 
 		if (Array.isArray(Result)) {
-			return new Response(new Uint8Array(Result as number[]) as BodyInit, {
-				status: 200,
-			});
+			return new Response(
+				new Uint8Array(Result as number[]) as BodyInit,
+
+				{
+					status: 200,
+				},
+			);
 		}
 
 		return new Response(null, {

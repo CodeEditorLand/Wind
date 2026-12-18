@@ -338,6 +338,8 @@ export default {
 
 	UpdateDownloadUpdate: "update:downloadUpdate",
 
+	UpdateGetInitialState: "update:_getInitialState",
+
 	UpdateIsLatestVersion: "update:isLatestVersion",
 
 	UpdateQuitAndInstall: "update:quitAndInstall",
