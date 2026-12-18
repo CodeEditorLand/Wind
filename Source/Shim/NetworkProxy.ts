@@ -145,11 +145,13 @@ async function handleVSCodeFileRequest(
 			status: 404,
 			statusText: `vscode-file: unexpected result for ${Path}`,
 		});
-	} catch (Error) {
+	} catch (Failure) {
 		return new Response(null, {
 			status: 404,
 			statusText:
-				Error instanceof Error ? Error.message : "vscode-file read failed",
+				Failure instanceof Error
+					? Failure.message
+					: "vscode-file read failed",
 		});
 	}
 }
