@@ -14,8 +14,8 @@ import type {
 	IServerChannel,
 } from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/parts/ipc/common/ipc.js";
 
-import { ResolveRoute } from "../IPC/ChannelRoute.js";
 import { ChannelEventBridge } from "../IPC/ChannelEvent.js";
+import { ResolveRoute } from "../IPC/ChannelRoute.js";
 import { StubChannels } from "../IPC/ChannelStub.js";
 // ── Shim imports ──
 import { createInterceptedInvoke } from "../Shim/IPCInterceptor.js";
@@ -27,10 +27,7 @@ import {
 	type CancellationTokenLike,
 	type InvokeFn,
 } from "./Correlation.js";
-import {
-	FileStat,
-	LocalFileSystemChannel,
-} from "./Generated/IPCStat.js";
+import { FileStat, LocalFileSystemChannel } from "./Generated/IPCStat.js";
 import * as MistWS from "./MistWebSocketTransport.js";
 
 // Inline trace - performance.mark() collected by build-baked OTELBridge.
