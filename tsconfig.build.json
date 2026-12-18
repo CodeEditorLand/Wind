@@ -28,7 +28,6 @@
 		"Source/Plugin",
 		"Source/Configuration",
 		"Source/Bootstrap",
-		"Source/Function/Install",
 		"Source/Workbench"
 	]
 }
