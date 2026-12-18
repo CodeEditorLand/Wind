@@ -73,6 +73,7 @@
 		"Source/Polyfill/Child/Process",
 		"Source/Effect/Sidebar/Layer",
 		"Source/Effect/WorkbenchDialog/Implementation",
+		"Source/Function/Install/Function/ResolveConfiguration.ts",
 		"Source/Effect/WorkbenchKeybinding/Implementation",
 		"Source/Effect/WorkbenchWorkspace/Implementation",
 		"Source/Effect/WorkbenchContextKey/Implementation",
