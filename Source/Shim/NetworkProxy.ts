@@ -19,6 +19,8 @@
 
 import { invoke as TauriInvoke } from "@tauri-apps/api/core";
 
+import Channel from "../IPC/Channel.js";
+
 import { IsEnabled } from "./Gate.js";
 
 // ──────────────────────────────────────
@@ -123,7 +125,7 @@ async function handleVSCodeFileRequest(
 		}
 
 		const Result = await TauriInvoke<unknown>("MountainIPCInvoke", {
-			method: "file:read",
+			method: Channel.FileRead,
 			params: [Path],
 		});
 

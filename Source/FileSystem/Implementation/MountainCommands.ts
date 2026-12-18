@@ -1,28 +1,35 @@
 /**
  * @module FileSystem/Implementation/MountainCommands
  *
- * Mountain IPC command names for file-system operations.
- * Must stay in lockstep with the dispatch table in:
- * Element/Mountain/Source/IPC/WindServiceHandlers/FileSystem/
+ * Mountain IPC command names for file-system operations. Every value is read
+ * from the generated `IPC/Channel.ts` mirror of
+ * `Element/Common/Configuration/Source/IPC/Channel.rs`; no wire string is
+ * spelled here.
  */
 
+import Channel from "../../IPC/Channel.js";
+
 export const MountainCommands = {
-	READ: "file:read",
+	READ: Channel.FileRead,
 
-	WRITE: "file:write",
+	WRITE: Channel.FileWrite,
 
-	STAT: "file:stat",
+	STAT: Channel.FileStat,
 
-	DELETE: "file:delete",
+	DELETE: Channel.FileDelete,
 
 	/** Mountain has no separate `rmdir`; delete handles both files and dirs. */
-	RMDIR: "file:delete",
+	RMDIR: Channel.FileDelete,
 
-	MKDIR: "file:mkdir",
+	MKDIR: Channel.FileMkdir,
 
-	READDIR: "file:readdir",
+	READDIR: Channel.FileReaddir,
 
-	COPY: "file:copy",
+	COPY: Channel.FileCopy,
 
-	MOVE: "file:move",
+	MOVE: Channel.FileMove,
+
+	WATCH: Channel.FileWatch,
+
+	UNWATCH: Channel.FileUnwatch,
 } as const;

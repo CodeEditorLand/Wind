@@ -22,7 +22,9 @@ import type {
 	IWatchOptions,
 } from "../Type/FileSystemType";
 import { FileType } from "../Type/FileType";
-import { URI } from "../Type/URI";
+import { URI } from "../Type/URI.js";
+
+import { MountainCommands } from "./MountainCommands.js";
 
 // ============================================================================
 // Mountain IPC Commands
@@ -35,33 +37,8 @@ const ParseURI = (Value: string): InstanceType<typeof URI> =>
 
 // ============================================================================
 
-/**
- * Mountain IPC command names for file system operations
- * These must match the commands defined in Element/Mountain/Source/IPC/WindServiceHandlers.rs
- */
-const MountainCommands = {
-	READ: "file:read",
-
-	WRITE: "file:write",
-
-	STAT: "file:stat",
-
-	DELETE: "file:delete",
-
-	MKDIR: "file:mkdir",
-
-	RMDIR: "file:delete", // Mountain doesn't have rmdir, uses delete
-
-	READDIR: "file:readdir",
-
-	COPY: "file:copy",
-
-	MOVE: "file:move",
-
-	WATCH: "file:watch",
-
-	UNWATCH: "file:unwatch",
-} as const;
+// Mountain IPC command names for file system operations come from
+// `MountainCommands.ts`, which reads the generated `IPC/Channel.ts` mirror.
 
 // ============================================================================
 // Utility Functions
