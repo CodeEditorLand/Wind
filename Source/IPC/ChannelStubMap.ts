@@ -48,14 +48,14 @@ export const StubRows: ReadonlyArray<StubRow> = [
 	{ Channel: "v8InspectProfiling", Methods: {"startProfiling":"","stopProfiling":{"nodes":[],"samples":[],"timeDeltas":[],"startTime":0,"endTime":0}} },
 ];
 
-/** Turn `{"__Stub":"Undefined"}` / `{"__Stub":"Resolved","Value":…}` back 
+/** Turn `{"__Stub":"Undefined"}` / `{"__Stub":"Resolved","Value":...}` back 
  * into `undefined` and a settled Promise. */
 function HydrateValue(Value: unknown): unknown {
 	if (Value === null || typeof Value !== "object") return Value;
 
 	if (Array.isArray(Value)) return Value.map(HydrateValue);
 
-	const Obj = Value as Record<string, unknown>;
+	const Obj: Record<string, unknown> = Value as Record<string, unknown>;
 
 	if (Obj["__Stub"] === "Undefined") return undefined;
 
