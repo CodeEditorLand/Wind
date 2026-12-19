@@ -6,7 +6,7 @@
  * ## Contract
  *
  * - Defines `__DEV__` as `"true"`, `__INCREMENT__` as `"test"` and `__TRACK_DISPOSABLES__` as `"true"` for every test.
- * - Includes only `Test/**/*.test.ts`.
+ * - Includes only `.test.ts` files under `Test/` recursively.
  *
  * ## Limits
  *
