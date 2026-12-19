@@ -1,9 +1,16 @@
 /**
+ * # Wind/Test/DisposableLeakTracker.test.ts: pins the dev-only disposable leak tracker
+ *
  * @module DisposableLeakTracker Tests
- * @description
- * Pins the dev-only disposable leak tracker: enabled under the build define,
- * idempotent install, transparent tracking, a warning for an unregistered
- * disposable after the delay, and silence for a registered one.
+ *
+ * ## Contract
+ *
+ * - Proves tracking is enabled under the `__TRACK_DISPOSABLES__` define, `InstallDisposableLeakTracker` is idempotent, `TrackDisposable` returns its argument unchanged, an unregistered disposable warns once after the 3000 ms delay, and a registered one stays silent.
+ *
+ * ## Limits
+ *
+ * - Fake timers only: the real delay and real `console.warn` path are not exercised.
+ * - `vitest.config.ts` defines `__TRACK_DISPOSABLES__` as `"true"`; production behaviour is not covered here.
  */
 
 import {
@@ -23,6 +30,7 @@ import {
 	TrackDisposable,
 } from "../Source/Service/DisposableLeakTracker.js";
 
+/** Logger handed to the tracker; cleared before each test. */
 const Warn = vi.fn();
 
 beforeAll(() => {
@@ -39,21 +47,26 @@ afterEach(() => {
 	vi.useRealTimers();
 });
 
+/** Suite proving the tracker's enable flag, idempotent install, transparent tracking and deferred warning. */
 describe("DisposableLeakTracker", () => {
+	/** Asserts tracking reports enabled when `__TRACK_DISPOSABLES__` is defined as `true`. */
 	it("is enabled when the dev flag is defined", () => {
 		expect(IsLeakTrackingEnabled()).toBe(true);
 	});
 
+	/** Asserts a repeat install returns `true` rather than reinstalling. */
 	it("installs idempotently", () => {
 		expect(InstallDisposableLeakTracker(Warn)).toBe(true);
 	});
 
+	/** Asserts `TrackDisposable` returns the same object reference it was given. */
 	it("returns the tracked value unchanged", () => {
 		const Value = { name: "Value" };
 
 		expect(TrackDisposable(Value)).toBe(Value);
 	});
 
+	/** Asserts one warning naming `Leaky` after 3000 ms when the value was never registered. */
 	it("warns about an unregistered disposable after the delay", () => {
 		class Leaky {}
 
@@ -68,6 +81,7 @@ describe("DisposableLeakTracker", () => {
 		);
 	});
 
+	/** Asserts no warning after 3000 ms once the value has been registered. */
 	it("stays silent for a registered disposable", () => {
 		const Value = {};
 

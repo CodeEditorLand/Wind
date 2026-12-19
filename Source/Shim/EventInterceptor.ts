@@ -1,58 +1,38 @@
 // @ts-nocheck
 /**
+ * # Wind/Source/Shim/EventInterceptor.ts: redirects swallowed DOM event listeners to Land's RedirectBus
+ *
  * @module Wind/Shim/EventInterceptor
- * @description
- * Intercepts DOM event listeners in Wind's renderer process by patching
- * `EventTarget.prototype.addEventListener`. Gated behind TierShim env var.
  *
- * When TierShim is "Own" or "Preempt", listeners for events that match
- * a SwallowMap rule are redirected to Land's RedirectBus instead of
- * being attached to the DOM element. This allows Land to control event
- * dispatch for specific event types (e.g., preventing VS Code from
- * capturing certain keybindings or mouse events).
+ * ## Contract
  *
- * Activation levels:
- *   None     — No interception (passthrough — entire module tree-shaken)
- *   Proxy    — No interception (audit-only layer)
- *   Replace  — No interception (works at service level, not DOM events)
- *   Own      — Swallow-matched events are redirected to RedirectBus
- *   Preempt  — Same as Own
+ * - `installEventInterceptor()`: when `TierShim` is `"Own"` or `"Preempt"`, replaces `EventTarget.prototype.addEventListener` so listeners for types matched by `SwallowMap.shouldSwallow` are registered on `RedirectBus` with the event type as pattern and are not attached to the DOM; every other type passes through to the original `addEventListener`.
+ * - `MUST` be called before any Wind UI component registers listeners; only call order enforces this.
+ * - `MUST NOT` patch anything for `None`, `Proxy` or `Replace`: those levels return immediately.
+ * - A `null` listener is never registered on the bus, and the event is still swallowed.
+ * - Bus handlers receive the event as `params[0]`; function listeners are called directly, object listeners through `handleEvent`.
  *
- * Must be installed BEFORE any Wind UI components register event
- * listeners. Install at the top of Wind's bootstrap entry.
+ * ## Limits
+ *
+ * - Only `addEventListener` is intercepted; `on*` properties, `removeEventListener` and events dispatched straight on the target are not redirected.
+ * - A listener redirected to the bus is never removed by `removeEventListener`.
+ * - No uninstall: the prototype patch lasts for the page lifetime.
  */
 
 import { RedirectBus } from "./RedirectBus.js";
 import { SwallowMap } from "./SwallowMap.js";
 import type { ShimLevel } from "./Type.js";
 
-/**
- * Resolve the current TierShim level at runtime.
- * In production builds, esbuild substitutes `__LandTier_Shim__`
- * via the define map. In dev, falls back to process.env.
- */
+/** Build-time define carrying the TierShim level; esbuild substitutes it, and it may be absent in dev. */
 declare const __LandTier_Shim__: string;
 
+/** Resolved TierShim level; prefers the `__LandTier_Shim__` define, falls back to `process.env.TierShim`, then `"None"`. */
 const TierShim: ShimLevel = ((typeof __LandTier_Shim__ === "string" &&
 __LandTier_Shim__.length > 0
 	? __LandTier_Shim__
 	: process.env["TierShim"]) || "None") as ShimLevel;
 
-/**
- * Install the DOM EventTarget.addEventListener interceptor.
- *
- * When TierShim is "Own" or "Preempt", patches
- * `EventTarget.prototype.addEventListener` so that events matching
- * SwallowMap rules are redirected to the RedirectBus instead of
- * being attached to the DOM element.
- *
- * The original `addEventListener` is preserved so that unpatched
- * event types still attach normally. Land-registered handlers
- * receive events through the RedirectBus rather than the DOM.
- *
- * IMPORTANT: Install before any UI component registers listeners.
- * Call this at the very top of Wind's bootstrap entry point.
- */
+/** Installs the DOM `EventTarget.addEventListener` interceptor for `Own` and `Preempt`; a no-op at other levels. */
 export default function installEventInterceptor(): void {
 	// Only activate for Own and Preempt levels
 	if (TierShim !== "Own" && TierShim !== "Preempt") {
