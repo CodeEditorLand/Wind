@@ -1,9 +1,24 @@
 /**
+ * # Wind/Source/Configuration/ESBuild/Config/TargetConfig.ts: Target-build ESBuild options merged over the base config.
+ *
  * @module Configuration/ESBuild/Config/TargetConfig
- * @description
- * ESBuild configuration for the Target build.
- * Extends base config with target-specific settings.
+ *
  * @category Config
+ *
+ * ## Contract
+ *
+ * - Default export `targetConfig(Current) -> Promise<BuildOptions>`: deep-merges `BaseConfig` with `outdir: "Target"`, `platform: "browser"`, `outbase: "Source"`, `treeShaking: !Environment.On`, `drop` (empty in dev, `["debugger", "console"]` otherwise) and `define: ResolveDefines(process.env)`.
+ * - `entryPoints` comes from `@playform/build/Target/Function/Entry.js` default export called with `(Current, ["Source/Configuration/*"])`.
+ * - When `Environment.Compile` is true, appends a `Compile` plugin whose `onEnd` runs the `Build` exec for every `.js` output with `--ESBuild Configuration/ESBuild/Target/Compile.js --TypeScript Configuration/tsconfig/Target/Compile.json`; otherwise `plugins` is `[]`.
+ * - `MUST` deep-merge `Current.plugins` into the compile plugin list so a caller's plugins survive.
+ *
+ * ## Limits
+ *
+ * - Does not await the `Build` exec started in `onEnd`; failures there are not observed.
+ * - Does not validate the `metafile` passed to `onEnd`: a build without a metafile iterates nothing.
+ * - Returns the merged object cast to `BuildOptions`, so the shape is not checked at compile time.
+ *
+ * Because: the define vocabulary comes from `Common/.../Build/Define.rs` (`ResolveDefines`) and is shared with Sky's astro config and Cocoon.
  */
 import { deepmerge } from "deepmerge-ts";
 import type { BuildOptions } from "esbuild";
@@ -13,7 +28,7 @@ import { ResolveDefines } from "../Defines.js";
 import BaseConfig from "./BaseConfig.js";
 
 /**
- * Target ESBuild configuration
+ * Merge the base config with Target-specific options, entry points and the optional `Compile` plugin.
  */
 export default async function targetConfig(
 	Current: BuildOptions,
