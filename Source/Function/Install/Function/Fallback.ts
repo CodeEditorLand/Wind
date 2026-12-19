@@ -20,21 +20,21 @@ export function Fallback(): void {
 
 	if (typeof (window as any).vscode === "undefined") {
 		(window as any).vscode = {
-			process: { platform: "web" },
-
 			ipcRenderer: {
-				send: () => {},
-
 				invoke: async () => ({}),
 
 				on: () => ({}),
 
 				once: () => ({}),
 
+				removeAllListeners: () => {},
+
 				removeListener: () => ({}),
 
-				removeAllListeners: () => {},
+				send: () => {},
 			},
+
+			process: { platform: "web" },
 		};
 	}
 }

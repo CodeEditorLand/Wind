@@ -309,9 +309,9 @@ const pollUntil = (
  */
 const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 	let currentState: WorkbenchInitState = {
-		state: WorkbenchState.NotInitialized,
-
 		lastUpdated: Date.now(),
+
+		state: WorkbenchState.NotInitialized,
 	};
 
 	const stateListeners = new Set<(state: WorkbenchInitState) => void>();
@@ -332,9 +332,9 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 
 	const updateState = (state: WorkbenchState): WorkbenchInitState => {
 		const newState: WorkbenchInitState = {
-			state,
-
 			lastUpdated: Date.now(),
+
+			state,
 		};
 
 		currentState = newState;
@@ -351,7 +351,7 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 
 		message: string,
 	): void => {
-		messages = [...messages, { type, message, timestamp: Date.now() }];
+		messages = [...messages, { message, timestamp: Date.now(), type }];
 	};
 
 	const isWorkbenchReady: WorkbenchIntegrationService["isWorkbenchReady"] =
@@ -417,7 +417,34 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 		// Note: VSCode passes string URIs, but our provider expects URI objects
 		// We'll convert strings to URI objects when calling the provider
 		const vscodeProvider: VSCodeFileSystemProvider = {
+			copy: (sourceStr: string, destinationStr: string) =>
+				provider.copy(
+					ParseURI(sourceStr),
+
+					ParseURI(destinationStr),
+				),
+
+			delete: (uriStr: string) => provider.delete(ParseURI(uriStr)),
+
+			mkdir: (uriStr: string, options) =>
+				provider.mkdir(ParseURI(uriStr), {
+					recursive: options?.recursive ?? false,
+				}),
+
+			move: (sourceStr: string, destinationStr: string) =>
+				provider.move(
+					ParseURI(sourceStr),
+
+					ParseURI(destinationStr),
+				),
+
 			readFile: (uriStr: string) => provider.readFile(ParseURI(uriStr)),
+
+			readdir: (uriStr: string) => provider.readdir(ParseURI(uriStr)),
+
+			rmdir: (uriStr: string) => provider.rmdir(ParseURI(uriStr)),
+
+			stat: (uriStr: string) => provider.stat(ParseURI(uriStr)),
 
 			writeFile: (uriStr: string, content: Uint8Array, options) =>
 				provider.writeFile(
@@ -432,33 +459,6 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 							}
 						: undefined,
 				),
-
-			delete: (uriStr: string) => provider.delete(ParseURI(uriStr)),
-
-			copy: (sourceStr: string, destinationStr: string) =>
-				provider.copy(
-					ParseURI(sourceStr),
-
-					ParseURI(destinationStr),
-				),
-
-			move: (sourceStr: string, destinationStr: string) =>
-				provider.move(
-					ParseURI(sourceStr),
-
-					ParseURI(destinationStr),
-				),
-
-			readdir: (uriStr: string) => provider.readdir(ParseURI(uriStr)),
-
-			mkdir: (uriStr: string, options) =>
-				provider.mkdir(ParseURI(uriStr), {
-					recursive: options?.recursive ?? false,
-				}),
-
-			rmdir: (uriStr: string) => provider.rmdir(ParseURI(uriStr)),
-
-			stat: (uriStr: string) => provider.stat(ParseURI(uriStr)),
 		};
 
 		// Override VSCode's file operations by intercepting calls
@@ -485,17 +485,17 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 		globalWindow["__MOUNTAIN_FS_SCHEME__"] = scheme;
 
 		const result: ProviderRegistrationResult = {
-			success: true,
-
-			providerName: "MountainFileSystemProvider",
-
-			scheme,
-
 			details: {
 				method: "API override (Option A)",
 
 				timestamp: Date.now(),
 			},
+
+			providerName: "MountainFileSystemProvider",
+
+			scheme,
+
+			success: true,
 		};
 
 		registrationResult = result;
@@ -569,15 +569,15 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 
 		// Configure workspace
 		configureWorkSpace({
-			rootUri: config.workspaceRootUri,
-			name: "CodeEditorLand Workspace",
-			isDefault: true,
 			folders: [
 				{
-					uri: config.workspaceRootUri,
 					name: "workspace",
+					uri: config.workspaceRootUri,
 				},
 			],
+			isDefault: true,
+			name: "CodeEditorLand Workspace",
+			rootUri: config.workspaceRootUri,
 		});
 
 		updateState(WorkbenchState.IntegrationComplete);
@@ -627,9 +627,9 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 
 	const reset: WorkbenchIntegrationService["reset"] = () => {
 		currentState = {
-			state: WorkbenchState.NotInitialized,
-
 			lastUpdated: Date.now(),
+
+			state: WorkbenchState.NotInitialized,
 		};
 
 		registrationResult = undefined;
@@ -651,25 +651,25 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 	};
 
 	return {
-		initialize,
+		configureWorkSpace,
+
+		getDiagnostics,
 
 		getState,
+
+		initialize,
+
+		isWorkbenchReady,
 
 		onStateChange,
 
 		registerProvider,
 
+		reset,
+
 		unregisterDefaultProviders,
 
-		configureWorkSpace,
-
-		getDiagnostics,
-
-		isWorkbenchReady,
-
 		waitForWorkbench,
-
-		reset,
 	} satisfies WorkbenchIntegrationService;
 };
 

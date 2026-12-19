@@ -10,26 +10,26 @@
 import Channel from "../../IPC/Channel.js";
 
 export const MountainCommands = {
-	READ: Channel.FileRead,
-
-	WRITE: Channel.FileWrite,
-
-	STAT: Channel.FileStat,
+	COPY: Channel.FileCopy,
 
 	DELETE: Channel.FileDelete,
 
-	/** Mountain has no separate `rmdir`; delete handles both files and dirs. */
-	RMDIR: Channel.FileDelete,
-
 	MKDIR: Channel.FileMkdir,
-
-	READDIR: Channel.FileReaddir,
-
-	COPY: Channel.FileCopy,
 
 	MOVE: Channel.FileMove,
 
-	WATCH: Channel.FileWatch,
+	/** Mountain has no separate `rmdir`; delete handles both files and dirs. */
+	READ: Channel.FileRead,
+
+	READDIR: Channel.FileReaddir,
+
+	RMDIR: Channel.FileDelete,
+
+	STAT: Channel.FileStat,
 
 	UNWATCH: Channel.FileUnwatch,
+
+	WATCH: Channel.FileWatch,
+
+	WRITE: Channel.FileWrite,
 } as const;

@@ -57,11 +57,11 @@ const Register = (
 	const Each: Subscription = {
 		Channel,
 
+		Disposed: false,
+
 		Listener,
 
 		Release: () => {},
-
-		Disposed: false,
 	};
 
 	Subscriptions.add(Each);
@@ -93,10 +93,6 @@ const IsTauri =
 // ============================================================================
 
 const ipcRenderer = {
-	send: (channel: string, ...args: unknown[]) => {
-		emit(channel, args.length === 1 ? args[0] : args);
-	},
-
 	invoke: async (channel: string, ...args: unknown[]): Promise<unknown> => {
 		return tauriInvoke(
 			channel,
@@ -121,6 +117,14 @@ const ipcRenderer = {
 		listener: (event: unknown, ...args: unknown[]) => void,
 	) => Register(channel, listener, true),
 
+	removeAllListeners: (channel: string) => {
+		for (const Each of Subscriptions) {
+			if (Each.Channel === channel) {
+				Dispose(Each);
+			}
+		}
+	},
+
 	removeListener: (
 		channel: string,
 
@@ -133,12 +137,8 @@ const ipcRenderer = {
 		}
 	},
 
-	removeAllListeners: (channel: string) => {
-		for (const Each of Subscriptions) {
-			if (Each.Channel === channel) {
-				Dispose(Each);
-			}
-		}
+	send: (channel: string, ...args: unknown[]) => {
+		emit(channel, args.length === 1 ? args[0] : args);
 	},
 };
 
@@ -361,23 +361,11 @@ const DetectPlatform = (): string => {
 };
 
 const process = {
-	platform: DetectPlatform(),
-
 	arch: "unknown",
-
-	env: {} as Record<string, string | undefined>,
-
-	versions: {
-		node: "unknown",
-
-		chrome: navigator.userAgent.match(/Chrome\/(\d+)/)?.[1] || "unknown",
-
-		electron: "unknown",
-	} as Record<string, string>,
 
 	cwd: () => "/",
 
-	shellEnv: async () => process.env,
+	env: {} as Record<string, string | undefined>,
 
 	getProcessMemoryInfo: async () => {
 		try {
@@ -392,13 +380,13 @@ const process = {
 			}>("process_get_memory_info", {});
 		} catch {
 			return {
-				workingSetSize: 0,
-
 				peakWorkingSetSize: 0,
 
 				privateBytes: 0,
 
 				sharedBytes: 0,
+
+				workingSetSize: 0,
 			};
 		}
 	},
@@ -406,6 +394,18 @@ const process = {
 	on: (_type: string, _callback: (error: Error) => void) => {
 		// No-op in browser context
 	},
+
+	platform: DetectPlatform(),
+
+	shellEnv: async () => process.env,
+
+	versions: {
+		chrome: navigator.userAgent.match(/Chrome\/(\d+)/)?.[1] || "unknown",
+
+		electron: "unknown",
+
+		node: "unknown",
+	} as Record<string, string>,
 };
 
 // ============================================================================
@@ -492,15 +492,15 @@ const webUtils = {
 // ============================================================================
 
 const Globals = {
-	ipcRenderer,
+	context,
 
 	ipcMessagePort,
 
-	webFrame,
+	ipcRenderer,
 
 	process,
 
-	context,
+	webFrame,
 
 	webUtils,
 };
@@ -527,10 +527,10 @@ const _PreloadShimLog = (Message: string): void => {
 		if (typeof Invoke !== "function") return;
 
 		Invoke("RenderDevLog", {
-			Tag: "preload-shim",
 			Message,
-			tag: "preload-shim",
+			Tag: "preload-shim",
 			message: Message,
+			tag: "preload-shim",
 		}).catch(() => {});
 	} catch {}
 };

@@ -99,13 +99,13 @@ function toIStat(stats: {
 	}
 
 	return {
-		type,
-
-		size: stats.size ?? 0,
-
 		ctime: stats.created ?? stats.modified ?? Date.now(),
 
 		mtime: stats.modified ?? Date.now(),
+
+		size: stats.size ?? 0,
+
+		type,
 	};
 }
 
@@ -348,9 +348,9 @@ const createProvider = (
 
 			try {
 				Handle = invoke(MountainCommands.WATCH, uriToPath(uri), {
-					recursive: options?.recursive ?? true,
-
 					excludes: [],
+
+					recursive: options?.recursive ?? true,
 				}) as Promise<string>;
 			} catch {
 				Handle = null;
@@ -394,35 +394,6 @@ function buildFileSystemService(): FileSystemProviderService {
 	);
 
 	return {
-		provider: provider as unknown as IFileSystemProvider,
-
-		readFile: async (uri: string) => {
-			try {
-				return await provider.readFile(ParseURI(uri));
-			} catch (error) {
-				throw toFileSystemProviderError(error, "readFile", uri);
-			}
-		},
-
-		writeFile: async (uri: string, content: Uint8Array, options = {}) => {
-			try {
-				await provider.writeFile(ParseURI(uri), content, {
-					create: options.create ?? true,
-					overwrite: options.overwrite ?? true,
-				} as IFileWriteOptions);
-			} catch (error) {
-				throw toFileSystemProviderError(error, "writeFile", uri);
-			}
-		},
-
-		delete: async (uri: string) => {
-			try {
-				await provider.delete(ParseURI(uri));
-			} catch (error) {
-				throw toFileSystemProviderError(error, "delete", uri);
-			}
-		},
-
 		copy: async (source: string, destination: string) => {
 			try {
 				await provider.copy(ParseURI(source), ParseURI(destination));
@@ -434,6 +405,22 @@ function buildFileSystemService(): FileSystemProviderService {
 
 					`${source} -> ${destination}`,
 				);
+			}
+		},
+
+		delete: async (uri: string) => {
+			try {
+				await provider.delete(ParseURI(uri));
+			} catch (error) {
+				throw toFileSystemProviderError(error, "delete", uri);
+			}
+		},
+
+		mkdir: async (uri: string, options = {}) => {
+			try {
+				await provider.mkdir(ParseURI(uri), options);
+			} catch (error) {
+				throw toFileSystemProviderError(error, "mkdir", uri);
 			}
 		},
 
@@ -451,6 +438,16 @@ function buildFileSystemService(): FileSystemProviderService {
 			}
 		},
 
+		provider: provider as unknown as IFileSystemProvider,
+
+		readFile: async (uri: string) => {
+			try {
+				return await provider.readFile(ParseURI(uri));
+			} catch (error) {
+				throw toFileSystemProviderError(error, "readFile", uri);
+			}
+		},
+
 		readdir: async (uri: string) => {
 			try {
 				const entries = await provider.readdir(ParseURI(uri));
@@ -461,14 +458,6 @@ function buildFileSystemService(): FileSystemProviderService {
 				);
 			} catch (error) {
 				throw toFileSystemProviderError(error, "readdir", uri);
-			}
-		},
-
-		mkdir: async (uri: string, options = {}) => {
-			try {
-				await provider.mkdir(ParseURI(uri), options);
-			} catch (error) {
-				throw toFileSystemProviderError(error, "mkdir", uri);
 			}
 		},
 
@@ -485,6 +474,17 @@ function buildFileSystemService(): FileSystemProviderService {
 				return await provider.stat(ParseURI(uri));
 			} catch (error) {
 				throw toFileSystemProviderError(error, "stat", uri);
+			}
+		},
+
+		writeFile: async (uri: string, content: Uint8Array, options = {}) => {
+			try {
+				await provider.writeFile(ParseURI(uri), content, {
+					create: options.create ?? true,
+					overwrite: options.overwrite ?? true,
+				} as IFileWriteOptions);
+			} catch (error) {
+				throw toFileSystemProviderError(error, "writeFile", uri);
 			}
 		},
 	} satisfies FileSystemProviderService;

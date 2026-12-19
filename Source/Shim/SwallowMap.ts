@@ -127,196 +127,196 @@ class SwallowMap {
 
 			// ── Status Bar ──
 			{
+				action: "SWALLOW",
 				pattern: "statusbar:",
-				action: "SWALLOW",
 				redirectTo: "Wind",
 			},
 
 			{
+				action: "SWALLOW",
 				pattern: "$setStatusBarMessage",
-				action: "SWALLOW",
 				redirectTo: "Wind",
 			},
 
 			{
-				pattern: "$disposeStatusBarMessage",
 				action: "SWALLOW",
+				pattern: "$disposeStatusBarMessage",
 				redirectTo: "Wind",
 			},
 
 			// ── SCM / Source Control ──
 			{
-				pattern: "scm:",
 				action: "SWALLOW",
+				pattern: "scm:",
 				redirectTo: "Cocoon",
 			},
 
 			{
-				pattern: "$scm:",
 				action: "SWALLOW",
+				pattern: "$scm:",
 				redirectTo: "Cocoon",
 			},
 
 			// ── Search ──
 			{
-				pattern: "search:",
 				action: "SWALLOW",
+				pattern: "search:",
 				redirectTo: "Mountain",
 			},
 
 			{
-				pattern: "workspace:find",
 				action: "SWALLOW",
+				pattern: "workspace:find",
 				redirectTo: "Mountain",
 			},
 
 			// ── Terminal ──
 			{
-				pattern: "terminal:",
 				action: "SWALLOW",
+				pattern: "terminal:",
 				redirectTo: "Mountain",
 			},
 
 			// ── Output ──
 			{
-				pattern: "output:",
 				action: "SWALLOW",
+				pattern: "output:",
 				redirectTo: "Mountain",
 			},
 
 			{
-				pattern: "sky:output",
 				action: "SWALLOW",
+				pattern: "sky:output",
 				redirectTo: "Mountain",
 			},
 
 			// ── File System ──
 			{
+				action: "SWALLOW",
 				pattern: Channel.FileRead,
-				action: "SWALLOW",
 				redirectTo: "Mountain",
 			},
 
 			{
+				action: "SWALLOW",
 				pattern: Channel.FileWrite,
-				action: "SWALLOW",
 				redirectTo: "Mountain",
 			},
 
 			{
+				action: "SWALLOW",
 				pattern: Channel.FileStat,
-				action: "SWALLOW",
 				redirectTo: "Mountain",
 			},
 
 			{
+				action: "SWALLOW",
 				pattern: Channel.FileDelete,
-				action: "SWALLOW",
 				redirectTo: "Mountain",
 			},
 
 			{
+				action: "SWALLOW",
 				pattern: Channel.FileMkdir,
-				action: "SWALLOW",
 				redirectTo: "Mountain",
 			},
 
 			{
-				pattern: Channel.FileReaddir,
 				action: "SWALLOW",
+				pattern: Channel.FileReaddir,
 				redirectTo: "Mountain",
 			},
 
 			// ── Notifications ──
 			{
-				pattern: "notification:",
 				action: "SWALLOW",
+				pattern: "notification:",
 				redirectTo: "Wind",
 			},
 
 			// ── Dialogs ──
 			{
+				action: "SWALLOW",
 				pattern: "dialog:",
-				action: "SWALLOW",
 				redirectTo: "Mountain",
 			},
 
 			{
+				action: "SWALLOW",
 				pattern: "showOpenDialog",
-				action: "SWALLOW",
 				redirectTo: "Mountain",
 			},
 
 			{
-				pattern: "showSaveDialog",
 				action: "SWALLOW",
+				pattern: "showSaveDialog",
 				redirectTo: "Mountain",
 			},
 
 			// ── Quick Input / Quick Pick ──
 			{
-				pattern: "quickInput:",
 				action: "SWALLOW",
+				pattern: "quickInput:",
 				redirectTo: "Wind",
 			},
 
 			{
-				pattern: "quickpick:",
 				action: "SWALLOW",
+				pattern: "quickpick:",
 				redirectTo: "Wind",
 			},
 
 			// ── Keybindings ──
 			{
-				pattern: "keybinding:",
 				action: "SWALLOW",
+				pattern: "keybinding:",
 				redirectTo: "Wind",
 			},
 
 			// ── Themes ──
 			{
-				pattern: "theme:",
 				action: "SWALLOW",
+				pattern: "theme:",
 				redirectTo: "Wind",
 			},
 
 			{
-				pattern: "workbenchTheme:",
 				action: "SWALLOW",
+				pattern: "workbenchTheme:",
 				redirectTo: "Wind",
 			},
 
 			// ── Configuration ──
 			{
-				pattern: "configuration:",
 				action: "SWALLOW",
+				pattern: "configuration:",
 				redirectTo: "Wind",
 			},
 
 			// ── Telemetry (Microsoft) ──
 			{
-				pattern: "telemetry:",
 				action: "DISCARD",
+				pattern: "telemetry:",
 				redirectTo: "None",
 			},
 
 			// ── Extension Gallery ──
 			{
-				pattern: "extensionsGallery:",
 				action: "SWALLOW",
+				pattern: "extensionsGallery:",
 				redirectTo: "Wind",
 			},
 
 			{
-				pattern: "extensionGallery:",
 				action: "SWALLOW",
+				pattern: "extensionGallery:",
 				redirectTo: "Wind",
 			},
 
 			// ── Product Identity ──
 			{
-				pattern: "product:",
 				action: "SWALLOW",
+				pattern: "product:",
 				redirectTo: "Mountain",
 			},
 		]);

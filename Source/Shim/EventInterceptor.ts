@@ -75,7 +75,6 @@ export default function installEventInterceptor(): void {
 			// the listener receives the event as the first parameter.
 			if (listener !== null) {
 				RedirectBus.register({
-					pattern: type,
 					handle: async (
 						_method: string,
 
@@ -99,6 +98,7 @@ export default function installEventInterceptor(): void {
 
 						return undefined;
 					},
+					pattern: type,
 				});
 			}
 

@@ -39,17 +39,23 @@ type AnyCallback = (...args: any[]) => void;
  * so the eager bind here has zero cost.
  */
 const Originals = {
-	setTimeout: globalThis.setTimeout.bind(globalThis),
+	cancelAnimationFrame: globalThis.cancelAnimationFrame?.bind(globalThis),
 
-	clearTimeout: globalThis.clearTimeout.bind(globalThis),
-
-	setInterval: globalThis.setInterval.bind(globalThis),
+	cancelIdleCallback: (globalThis as Record<string, unknown>)[
+		"cancelIdleCallback"
+	]
+		? (
+				globalThis as typeof globalThis & {
+					cancelIdleCallback: typeof globalThis.cancelIdleCallback;
+				}
+			).cancelIdleCallback.bind(globalThis)
+		: undefined,
 
 	clearInterval: globalThis.clearInterval.bind(globalThis),
 
-	requestAnimationFrame: globalThis.requestAnimationFrame?.bind(globalThis),
+	clearTimeout: globalThis.clearTimeout.bind(globalThis),
 
-	cancelAnimationFrame: globalThis.cancelAnimationFrame?.bind(globalThis),
+	requestAnimationFrame: globalThis.requestAnimationFrame?.bind(globalThis),
 
 	requestIdleCallback: (globalThis as Record<string, unknown>)[
 		"requestIdleCallback"
@@ -61,15 +67,9 @@ const Originals = {
 			).requestIdleCallback.bind(globalThis)
 		: undefined,
 
-	cancelIdleCallback: (globalThis as Record<string, unknown>)[
-		"cancelIdleCallback"
-	]
-		? (
-				globalThis as typeof globalThis & {
-					cancelIdleCallback: typeof globalThis.cancelIdleCallback;
-				}
-			).cancelIdleCallback.bind(globalThis)
-		: undefined,
+	setInterval: globalThis.setInterval.bind(globalThis),
+
+	setTimeout: globalThis.setTimeout.bind(globalThis),
 };
 
 // ──────────────────────────────────────
@@ -149,9 +149,9 @@ function createProxySetTimeout(): typeof Originals.setTimeout {
 				}
 			};
 
-			PendingTimeouts.push({ callback: fn, args, handle });
+			PendingTimeouts.push({ args, callback: fn, handle });
 		} else {
-			PendingTimeouts.push({ callback, args, handle });
+			PendingTimeouts.push({ args, callback, handle });
 		}
 
 		// If delay is 0 (or not specified), batch into next microtask

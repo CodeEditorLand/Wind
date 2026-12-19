@@ -49,27 +49,13 @@ export function CreateProcess(
 	Configuration: ISandboxConfiguration,
 ): ISandboxNodeProcess {
 	return {
-		platform: "web",
-
 		arch: "web",
-
-		type: "renderer",
-
-		execPath: "/",
-
-		env: Configuration.userEnv ?? {},
 
 		cwd: () => "/",
 
-		versions: {
-			node: "20.0.0",
+		env: Configuration.userEnv ?? {},
 
-			chrome: navigator.userAgent.match(/Chrome\/(\d+)/)?.[1] || "0",
-
-			electron: "0.0.0",
-		},
-
-		on: (_Type: string, _Callback: Function): void => {},
+		execPath: "/",
 
 		getProcessMemoryInfo: async () => ({
 			private: 0,
@@ -77,6 +63,20 @@ export function CreateProcess(
 			shared: 0,
 		}),
 
+		on: (_Type: string, _Callback: Function): void => {},
+
+		platform: "web",
+
 		shellEnv: async () => ({}),
+
+		type: "renderer",
+
+		versions: {
+			chrome: navigator.userAgent.match(/Chrome\/(\d+)/)?.[1] || "0",
+
+			electron: "0.0.0",
+
+			node: "20.0.0",
+		},
 	};
 }

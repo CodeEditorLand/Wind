@@ -84,9 +84,9 @@ const _DevLogFlush = (): void => {
 
 		if (Dropped > 0) {
 			Batch.push({
-				Tag: Batch[Batch.length - 1]?.Tag ?? "channel-stub",
-
 				Message: `(+${Dropped} entries dropped this flush window)`,
+
+				Tag: Batch[Batch.length - 1]?.Tag ?? "channel-stub",
 			});
 		}
 
@@ -103,10 +103,10 @@ const _DevLogFlush = (): void => {
 			const Message = Messages.join("\n");
 
 			Invoke("RenderDevLog", {
-				Tag,
 				Message,
-				tag: Tag,
+				Tag,
 				message: Message,
+				tag: Tag,
 			}).catch((Err: unknown) => {
 				_WarnDevLogSinkFailure("invoke", Err);
 			});
@@ -120,7 +120,7 @@ const _DevLogForward = (Tag: string, Message: string): void => {
 	if (_DevLogBuffer.length >= 20) {
 		_DevLogDropped += 1;
 	} else {
-		_DevLogBuffer.push({ Tag, Message });
+		_DevLogBuffer.push({ Message, Tag });
 	}
 
 	if (_DevLogFlushTimer === null) {
@@ -358,41 +358,41 @@ const _TierEncryption = _ReadTier("Encryption") ?? "Mountain";
 // `ResolveRoute` (`../IPC/ChannelRoute.js`).
 /** Route prefix → the tier that serves it; unknown prefixes fall to `_TierIPC`. */
 const _RouteTier: Readonly<Record<string, string>> = {
-	terminal: _TierTerminal,
+	auth: _TierAuth,
 
-	localPty: _TierTerminal,
+	encryption: _TierEncryption,
 
-	git: _TierSCM,
+	extensionHostStarter: _TierDebug,
 
 	extensionhostdebugservice: _TierDebug,
 
-	extensionHostStarter: _TierDebug,
+	file: _TierModel,
+
+	git: _TierSCM,
 
 	language: _TierLanguageFeatures,
 
 	languages: _TierLanguageFeatures,
 
-	search: _TierSearch,
-
-	output: _TierOutputChannel,
-
-	nativeHost: _TierNativeHost,
-
-	tree: _TierTreeView,
-
-	storage: _TierStorage,
+	localPty: _TierTerminal,
 
 	model: _TierModel,
 
-	textFile: _TierModel,
+	nativeHost: _TierNativeHost,
 
-	file: _TierModel,
+	output: _TierOutputChannel,
+
+	search: _TierSearch,
+
+	storage: _TierStorage,
 
 	tasks: _TierTasks,
 
-	auth: _TierAuth,
+	terminal: _TierTerminal,
 
-	encryption: _TierEncryption,
+	textFile: _TierModel,
+
+	tree: _TierTreeView,
 };
 
 function _ResolveTierForRoute(RoutePrefix: string | null): string {

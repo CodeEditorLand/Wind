@@ -48,21 +48,21 @@ type LandProduct = {
 
 const LoadProductJSON = async (): Promise<LandProduct> => {
 	const Base: LandProduct = {
-		nameShort: "FIDDEE",
-
-		nameLong: "FIDDEE",
-
 		applicationName: "fiddee",
-
-		dataFolderName: ".fiddee",
-
-		version: "1.118.0",
 
 		commit: "dev",
 
-		urlProtocol: "fiddee",
+		dataFolderName: ".fiddee",
+
+		nameLong: "FIDDEE",
+
+		nameShort: "FIDDEE",
 
 		serverApplicationName: "fiddee-server",
+
+		urlProtocol: "fiddee",
+
+		version: "1.118.0",
 	};
 
 	try {
@@ -75,22 +75,22 @@ const LoadProductJSON = async (): Promise<LandProduct> => {
 			// the incoming value is a non-empty string. Undefined
 			// assignments fail strict type-check.
 			const Result: LandProduct = {
-				nameShort: Body.nameShort ?? Base.nameShort,
-
-				nameLong: Body.nameLong ?? Base.nameLong,
-
 				applicationName: Body.applicationName ?? Base.applicationName,
-
-				dataFolderName: Body.dataFolderName ?? Base.dataFolderName,
-
-				version: Body.version ?? Base.version,
 
 				commit: Body.commit ?? Base.commit,
 
-				urlProtocol: Body.urlProtocol ?? Base.urlProtocol,
+				dataFolderName: Body.dataFolderName ?? Base.dataFolderName,
+
+				nameLong: Body.nameLong ?? Base.nameLong,
+
+				nameShort: Body.nameShort ?? Base.nameShort,
 
 				serverApplicationName:
 					Body.serverApplicationName ?? Base.serverApplicationName,
+
+				urlProtocol: Body.urlProtocol ?? Base.urlProtocol,
+
+				version: Body.version ?? Base.version,
 			};
 
 			if (typeof Body.quality === "string") Result.quality = Body.quality;
@@ -139,15 +139,15 @@ export async function ResolveConfiguration(): Promise<ISandboxConfiguration> {
 	// short polling budget so a single race doesn't permanently collapse
 	// the workbench into degraded mode.
 	let Paths = {
-		userDataDir: "",
-
-		logsPath: "",
+		builtinExtensionsPath: "",
 
 		homeDir: "/",
 
+		logsPath: "",
+
 		tmpDir: "/tmp",
 
-		builtinExtensionsPath: "",
+		userDataDir: "",
 	};
 
 	const ResolveInvoke = (): unknown =>
@@ -234,7 +234,7 @@ export async function ResolveConfiguration(): Promise<ISandboxConfiguration> {
 		: null;
 
 	const FolderURI = FolderParam
-		? { scheme: "file", path: FolderParam, authority: "" }
+		? { authority: "", path: FolderParam, scheme: "file" }
 		: undefined;
 
 	// ISingleFolderWorkspaceIdentifier for the Electron (desktop) workbench.
@@ -272,295 +272,29 @@ export async function ResolveConfiguration(): Promise<ISandboxConfiguration> {
 	const LogsLocation = Paths.logsPath || undefined;
 
 	return {
-		windowId: 1,
+		accessibilitySupport: false,
 
 		appRoot: AppRoot,
 
-		userEnv: {
-			PATH: "/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+		autoDetectColorScheme: false,
 
-			HOME: Paths.homeDir || "/",
+		autoDetectHighContrast: true,
 
-			VSCODE_DEV: "true",
+		backupPath: undefined,
 
-			USER: Paths.homeDir?.split("/").pop() || "user",
-		},
-
-		product: {
-			// Atom I5: every field below is sourced from /product.json
-			// (generated from .env.Land at build time). See LoadProductJSON.
-			nameShort: Product.nameShort,
-
-			nameLong: Product.nameLong,
-
-			applicationName: Product.applicationName,
-
-			version: Product.version,
-
-			commit: Product.commit,
-
-			date: new Date().toISOString(),
-
-			urlProtocol: Product.urlProtocol,
-
-			dataFolderName: Product.dataFolderName,
-
-			serverApplicationName: Product.serverApplicationName,
-
-			extensionProperties: {},
-
-			defaultChatAgent: {
-				extensionId: "vscode",
-
-				chatExtensionId: "vscode",
-
-				chatExtensionOutputId: "vscode",
-
-				documentationUrl: "https://code.visualstudio.com/docs",
-
-				skusDocumentationUrl: "https://code.visualstudio.com/docs",
-
-				publicCodeMatchesUrl: "https://code.visualstudio.com/docs",
-
-				manageSettingsUrl: "https://code.visualstudio.com/docs",
-
-				managePlanUrl: "https://code.visualstudio.com/docs",
-
-				manageOverageUrl: "https://code.visualstudio.com/docs",
-
-				upgradePlanUrl: "https://code.visualstudio.com/docs",
-
-				signUpUrl: "https://code.visualstudio.com/docs",
-
-				termsStatementUrl: "https://code.visualstudio.com/terms",
-
-				privacyStatementUrl: "https://privacy.microsoft.com",
-
-				provider: {
-					default: { id: "default", name: "Default" },
-
-					enterprise: { id: "enterprise", name: "Enterprise" },
-
-					google: { id: "google", name: "Google" },
-
-					apple: { id: "apple", name: "Apple" },
-				},
-
-				providerUriSetting: "ai.provider.uri",
-
-				providerScopes: [["read"], ["write"]],
-
-				entitlementUrl: "https://code.visualstudio.com/docs",
-
-				entitlementSignupLimitedUrl:
-					"https://code.visualstudio.com/docs",
-
-				tokenEntitlementUrl: "https://code.visualstudio.com/docs",
-
-				mcpRegistryDataUrl: "https://code.visualstudio.com/docs",
-
-				chatQuotaExceededContext: "",
-
-				completionsQuotaExceededContext: "",
-
-				walkthroughCommand: "",
-
-				completionsMenuCommand: "",
-
-				completionsRefreshTokenCommand: "",
-
-				chatRefreshTokenCommand: "",
-
-				generateCommitMessageCommand: "",
-
-				resolveMergeConflictsCommand: "",
-
-				completionsAdvancedSetting: "",
-
-				completionsEnablementSetting: "",
-
-				nextEditSuggestionsSetting: "",
-			},
-		},
-
-		zoomLevel: 0,
-
-		nls: { messages: [], language: "en" },
+		builtinExtensionsPath:
+			Paths.builtinExtensionsPath || `${AppRoot}/extensions`,
 
 		// Desktop-specific fields (INativeWindowConfiguration)
 		// These are read by DesktopMain.initServices() and must exist
 		// to prevent crashes on property access.
-		logLevel: undefined,
+		colorScheme: { dark: true, highContrast: false },
 
-		loggers: [],
+		extensionsPath: `${Paths.userDataDir || "/tmp/.fiddee"}/extensions`,
 
-		profiles: {
-			home: { scheme: "vscode-userdata", path: "/User" },
+		filesToDiff: undefined,
 
-			all: [
-				{
-					id: "__default__profile__",
-
-					name: "Default",
-
-					isDefault: true,
-
-					location: {
-						scheme: "vscode-userdata",
-
-						path: "/User/profiles/__default__profile__",
-					},
-
-					globalStorageHome: {
-						scheme: "vscode-userdata",
-
-						path: "/User/globalStorage",
-					},
-
-					settingsResource: {
-						scheme: "vscode-userdata",
-
-						path: "/User/settings.json",
-					},
-
-					keybindingsResource: {
-						scheme: "vscode-userdata",
-
-						path: "/User/keybindings.json",
-					},
-
-					tasksResource: {
-						scheme: "vscode-userdata",
-
-						path: "/User/tasks.json",
-					},
-
-					snippetsHome: {
-						scheme: "vscode-userdata",
-
-						path: "/User/snippets",
-					},
-
-					promptsHome: {
-						scheme: "vscode-userdata",
-
-						path: "/User/prompts",
-					},
-
-					extensionsResource: {
-						scheme: "vscode-userdata",
-
-						path: "/User/extensions.json",
-					},
-
-					mcpResource: {
-						scheme: "vscode-userdata",
-
-						path: "/User/mcp.json",
-					},
-
-					languageModelsResource: {
-						scheme: "vscode-userdata",
-
-						path: "/User/chatLanguageModels.json",
-					},
-
-					agentPluginsHome: {
-						scheme: "vscode-userdata",
-
-						path: "/User/agent-plugins",
-					},
-
-					cacheHome: {
-						scheme: "vscode-userdata",
-
-						path: "/User/caches",
-					},
-				},
-			],
-
-			profile: {
-				id: "__default__profile__",
-
-				name: "Default",
-
-				isDefault: true,
-
-				location: {
-					scheme: "vscode-userdata",
-
-					path: "/User/profiles/__default__profile__",
-				},
-
-				globalStorageHome: {
-					scheme: "vscode-userdata",
-
-					path: "/User/globalStorage",
-				},
-
-				settingsResource: {
-					scheme: "vscode-userdata",
-
-					path: "/User/settings.json",
-				},
-
-				keybindingsResource: {
-					scheme: "vscode-userdata",
-
-					path: "/User/keybindings.json",
-				},
-
-				tasksResource: {
-					scheme: "vscode-userdata",
-
-					path: "/User/tasks.json",
-				},
-
-				snippetsHome: {
-					scheme: "vscode-userdata",
-
-					path: "/User/snippets",
-				},
-
-				promptsHome: {
-					scheme: "vscode-userdata",
-
-					path: "/User/prompts",
-				},
-
-				extensionsResource: {
-					scheme: "vscode-userdata",
-
-					path: "/User/extensions.json",
-				},
-
-				mcpResource: {
-					scheme: "vscode-userdata",
-
-					path: "/User/mcp.json",
-				},
-
-				languageModelsResource: {
-					scheme: "vscode-userdata",
-
-					path: "/User/chatLanguageModels.json",
-				},
-
-				agentPluginsHome: {
-					scheme: "vscode-userdata",
-
-					path: "/User/agent-plugins",
-				},
-
-				cacheHome: {
-					scheme: "vscode-userdata",
-
-					path: "/User/caches",
-				},
-			},
-		},
-
-		os: { release: "24.0.0" },
+		filesToMerge: undefined,
 
 		// Real paths from Mountain (Tauri PathResolver).
 		// VS Code's AbstractNativeEnvironmentService wraps these with URI.file()
@@ -570,22 +304,21 @@ export async function ResolveConfiguration(): Promise<ISandboxConfiguration> {
 		// during workbench `open()`. Always emit a string fallback even when
 		// the Mountain IPC fails so the workbench still boots in degraded mode
 		// instead of hard-crashing in initServices.
-		homeDir: Paths.homeDir || "/",
+		filesToOpenOrCreate: undefined,
 
-		tmpDir: Paths.tmpDir || "/tmp",
+		filesToWait: undefined,
 
-		userDataDir: Paths.userDataDir || "/tmp/.fiddee",
+		folderUri: IsTauri ? undefined : FolderURI,
 
-		logsPath: LogsLocation || "/tmp/.fiddee/logs",
+		fullscreen: false,
 
 		// Extension paths - tells VS Code's NativeExtensionsScannerService where
 		// to find built-in and user-installed extensions on disk. Mountain
 		// resolves the built-in root from the scan-path configuration; the
 		// page-origin layout is only a fallback when it did not answer.
-		builtinExtensionsPath:
-			Paths.builtinExtensionsPath || `${AppRoot}/extensions`,
+		homeDir: Paths.homeDir || "/",
 
-		extensionsPath: `${Paths.userDataDir || "/tmp/.fiddee"}/extensions`,
+		isInitialStartup: !FolderParam,
 
 		// Workspace resolution: folderUri and workspace must be mutually exclusive.
 		// Both being set causes the workbench to open the same git repository
@@ -596,34 +329,301 @@ export async function ResolveConfiguration(): Promise<ISandboxConfiguration> {
 		//   `workspace` (ISingleFolderWorkspaceIdentifier). Pass workspace only.
 		// In browser (no Tauri): the browser workbench reads `folderUri`.
 		//   Pass folderUri only.
-		folderUri: IsTauri ? undefined : FolderURI,
+		logLevel: undefined,
 
-		workspace: IsTauri ? Workspace : undefined,
+		loggers: [],
 
-		backupPath: undefined,
+		logsPath: LogsLocation || "/tmp/.fiddee/logs",
 
-		fullscreen: false,
+		nls: { language: "en", messages: [] },
 
-		policiesData: undefined,
-
-		filesToOpenOrCreate: undefined,
-
-		filesToDiff: undefined,
-
-		filesToMerge: undefined,
-
-		filesToWait: undefined,
-
-		colorScheme: { dark: true, highContrast: false },
-
-		autoDetectHighContrast: true,
-
-		autoDetectColorScheme: false,
-
-		isInitialStartup: !FolderParam,
+		os: { release: "24.0.0" },
 
 		perfMarks: [],
 
-		accessibilitySupport: false,
+		policiesData: undefined,
+
+		product: {
+			// Atom I5: every field below is sourced from /product.json
+			// (generated from .env.Land at build time). See LoadProductJSON.
+			applicationName: Product.applicationName,
+
+			commit: Product.commit,
+
+			dataFolderName: Product.dataFolderName,
+
+			date: new Date().toISOString(),
+
+			defaultChatAgent: {
+				chatExtensionId: "vscode",
+
+				chatExtensionOutputId: "vscode",
+
+				chatQuotaExceededContext: "",
+
+				chatRefreshTokenCommand: "",
+
+				completionsAdvancedSetting: "",
+
+				completionsEnablementSetting: "",
+
+				completionsMenuCommand: "",
+
+				completionsQuotaExceededContext: "",
+
+				completionsRefreshTokenCommand: "",
+
+				documentationUrl: "https://code.visualstudio.com/docs",
+
+				entitlementSignupLimitedUrl:
+					"https://code.visualstudio.com/docs",
+
+				entitlementUrl: "https://code.visualstudio.com/docs",
+
+				extensionId: "vscode",
+
+				generateCommitMessageCommand: "",
+
+				manageOverageUrl: "https://code.visualstudio.com/docs",
+
+				managePlanUrl: "https://code.visualstudio.com/docs",
+
+				manageSettingsUrl: "https://code.visualstudio.com/docs",
+
+				mcpRegistryDataUrl: "https://code.visualstudio.com/docs",
+
+				nextEditSuggestionsSetting: "",
+
+				privacyStatementUrl: "https://privacy.microsoft.com",
+
+				provider: {
+					apple: { id: "apple", name: "Apple" },
+
+					default: { id: "default", name: "Default" },
+
+					enterprise: { id: "enterprise", name: "Enterprise" },
+
+					google: { id: "google", name: "Google" },
+				},
+
+				providerScopes: [["read"], ["write"]],
+
+				providerUriSetting: "ai.provider.uri",
+
+				publicCodeMatchesUrl: "https://code.visualstudio.com/docs",
+
+				resolveMergeConflictsCommand: "",
+
+				signUpUrl: "https://code.visualstudio.com/docs",
+
+				skusDocumentationUrl: "https://code.visualstudio.com/docs",
+
+				termsStatementUrl: "https://code.visualstudio.com/terms",
+
+				tokenEntitlementUrl: "https://code.visualstudio.com/docs",
+
+				upgradePlanUrl: "https://code.visualstudio.com/docs",
+
+				walkthroughCommand: "",
+			},
+
+			extensionProperties: {},
+
+			nameLong: Product.nameLong,
+
+			nameShort: Product.nameShort,
+
+			serverApplicationName: Product.serverApplicationName,
+
+			urlProtocol: Product.urlProtocol,
+
+			version: Product.version,
+		},
+
+		profiles: {
+			all: [
+				{
+					agentPluginsHome: {
+						path: "/User/agent-plugins",
+
+						scheme: "vscode-userdata",
+					},
+
+					cacheHome: {
+						path: "/User/caches",
+
+						scheme: "vscode-userdata",
+					},
+
+					extensionsResource: {
+						path: "/User/extensions.json",
+
+						scheme: "vscode-userdata",
+					},
+
+					globalStorageHome: {
+						path: "/User/globalStorage",
+
+						scheme: "vscode-userdata",
+					},
+
+					id: "__default__profile__",
+
+					isDefault: true,
+
+					keybindingsResource: {
+						path: "/User/keybindings.json",
+
+						scheme: "vscode-userdata",
+					},
+
+					languageModelsResource: {
+						path: "/User/chatLanguageModels.json",
+
+						scheme: "vscode-userdata",
+					},
+
+					location: {
+						path: "/User/profiles/__default__profile__",
+
+						scheme: "vscode-userdata",
+					},
+
+					mcpResource: {
+						path: "/User/mcp.json",
+
+						scheme: "vscode-userdata",
+					},
+
+					name: "Default",
+
+					promptsHome: {
+						path: "/User/prompts",
+
+						scheme: "vscode-userdata",
+					},
+
+					settingsResource: {
+						path: "/User/settings.json",
+
+						scheme: "vscode-userdata",
+					},
+
+					snippetsHome: {
+						path: "/User/snippets",
+
+						scheme: "vscode-userdata",
+					},
+
+					tasksResource: {
+						path: "/User/tasks.json",
+
+						scheme: "vscode-userdata",
+					},
+				},
+			],
+
+			home: { path: "/User", scheme: "vscode-userdata" },
+
+			profile: {
+				agentPluginsHome: {
+					path: "/User/agent-plugins",
+
+					scheme: "vscode-userdata",
+				},
+
+				cacheHome: {
+					path: "/User/caches",
+
+					scheme: "vscode-userdata",
+				},
+
+				extensionsResource: {
+					path: "/User/extensions.json",
+
+					scheme: "vscode-userdata",
+				},
+
+				globalStorageHome: {
+					path: "/User/globalStorage",
+
+					scheme: "vscode-userdata",
+				},
+
+				id: "__default__profile__",
+
+				isDefault: true,
+
+				keybindingsResource: {
+					path: "/User/keybindings.json",
+
+					scheme: "vscode-userdata",
+				},
+
+				languageModelsResource: {
+					path: "/User/chatLanguageModels.json",
+
+					scheme: "vscode-userdata",
+				},
+
+				location: {
+					path: "/User/profiles/__default__profile__",
+
+					scheme: "vscode-userdata",
+				},
+
+				mcpResource: {
+					path: "/User/mcp.json",
+
+					scheme: "vscode-userdata",
+				},
+
+				name: "Default",
+
+				promptsHome: {
+					path: "/User/prompts",
+
+					scheme: "vscode-userdata",
+				},
+
+				settingsResource: {
+					path: "/User/settings.json",
+
+					scheme: "vscode-userdata",
+				},
+
+				snippetsHome: {
+					path: "/User/snippets",
+
+					scheme: "vscode-userdata",
+				},
+
+				tasksResource: {
+					path: "/User/tasks.json",
+
+					scheme: "vscode-userdata",
+				},
+			},
+		},
+
+		tmpDir: Paths.tmpDir || "/tmp",
+
+		userDataDir: Paths.userDataDir || "/tmp/.fiddee",
+
+		userEnv: {
+			HOME: Paths.homeDir || "/",
+
+			PATH: "/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+
+			USER: Paths.homeDir?.split("/").pop() || "user",
+
+			VSCODE_DEV: "true",
+		},
+
+		windowId: 1,
+
+		workspace: IsTauri ? Workspace : undefined,
+
+		zoomLevel: 0,
 	} as unknown as ISandboxConfiguration & Record<string, unknown>;
 }

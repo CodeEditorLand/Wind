@@ -165,9 +165,9 @@ export function EmitCancel(
 
 					Kind: "Cancel",
 
-					Type: "cancel",
-
 					Reason,
+
+					Type: "cancel",
 				},
 
 				sender: CANCEL_CHANNEL,
@@ -213,11 +213,11 @@ export async function RequestWithCorrelation<T>(
 		!(typeof Options.TimeoutMs === "number" && Options.TimeoutMs > 0)
 	) {
 		return (await Invoke(REQUEST_COMMAND, {
+			correlationId: CorrelationID,
+
 			method: Method,
 
 			params: Params,
-
-			correlationId: CorrelationID,
 		})) as T;
 	}
 
@@ -240,8 +240,8 @@ export async function RequestWithCorrelation<T>(
 			EmitCancel(Invoke, CorrelationID, Reason);
 
 			Resolve({
-				Ok: false,
 				Error: new CancelledError(CorrelationID, Reason),
+				Ok: false,
 			});
 		};
 	});
@@ -301,15 +301,15 @@ export async function RequestWithCorrelation<T>(
 		// is untouched and the field is available to the Rust side as a fourth
 		// (optional) argument.
 		Pending = Invoke(REQUEST_COMMAND, {
+			correlationId: CorrelationID,
+
 			method: Method,
 
 			params: Params,
-
-			correlationId: CorrelationID,
 		}).then(
 			(Value) => ({ Ok: true as const, Value: Value as T }),
 
-			(Error: unknown) => ({ Ok: false as const, Error }),
+			(Error: unknown) => ({ Error, Ok: false as const }),
 		);
 	} catch (Error) {
 		Settled = true;

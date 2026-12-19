@@ -31,6 +31,36 @@ export const ChannelEventBridge: Record<
 	string,
 	Record<string, ChannelEventBridgeEntry>
 > = {
+	configuration: {
+		onDidChangeConfiguration: { Channel: SkyEvent.ConfigurationChanged },
+	},
+
+	// Mountain emits `sky://terminal/create` and `sky://terminal/exit`
+	// (BATCH-19 Part B). Exposing them on the `terminal` channel as
+	// `onTerminalCreate`/`onTerminalExit` lets workbench components
+	// (the terminal panel, ITerminalInstanceService) learn about
+	// lifecycle transitions without polling.
+	extensions: {
+		onDidInstallExtension: { Channel: SkyEvent.ExtensionsInstalled },
+
+		onDidUninstallExtension: { Channel: SkyEvent.ExtensionsUninstalled },
+	},
+
+	// Mountain emits `sky://extensions/installed` with
+	// `{ identifier, version, location }` (ExtensionInstall.rs +
+	// ScanAndPopulateExtensions.rs) and `sky://extensions/uninstalled`
+	// with `{ identifier, location }` (ExtensionUninstall.rs) so the
+	// Extensions sidebar refreshes without polling `getInstalled`.
+	lifecycle: {
+		onDidChangePhase: { Channel: SkyEvent.LifecyclePhaseChanged },
+
+		onWillShutdown: { Channel: SkyEvent.LifecycleWillShutdown },
+	},
+
+	localFilesystem: {
+		fileChange: { Channel: SkyEvent.VFSFileChange },
+	},
+
 	localPty: {
 		// VS Code's `IPtyService.onProcessData` expects
 		// `{ id: number, event: IProcessDataEvent | string }` per
@@ -45,7 +75,7 @@ export const ChannelEventBridge: Record<
 
 				if (!Obj || typeof Obj.id !== "number") return undefined;
 
-				return { id: Obj.id, event: Obj.data ?? "" };
+				return { event: Obj.data ?? "", id: Obj.id };
 			},
 		},
 
@@ -55,6 +85,18 @@ export const ChannelEventBridge: Record<
 		// MOUNT and start consuming `onProcessData`). The `processId`
 		// channel exists separately for extension-host PID notifications
 		// from Cocoon - not the same signal.
+		onProcessExit: {
+			Channel: SkyEvent.TerminalExit,
+
+			Map: (P) => {
+				const Obj = P as { id?: number; code?: number } | undefined;
+
+				if (!Obj || typeof Obj.id !== "number") return undefined;
+
+				return { event: Obj.code ?? 0, id: Obj.id };
+			},
+		},
+
 		onProcessReady: {
 			Channel: SkyEvent.TerminalCreate,
 
@@ -64,62 +106,18 @@ export const ChannelEventBridge: Record<
 				if (!Obj || typeof Obj.id !== "number") return undefined;
 
 				return {
-					id: Obj.id,
-
 					event: {
-						pid: Obj.pid ?? 0,
-
 						cwd: "",
+
+						pid: Obj.pid ?? 0,
 
 						windowsPty: undefined,
 					},
+
+					id: Obj.id,
 				};
 			},
 		},
-
-		onProcessExit: {
-			Channel: SkyEvent.TerminalExit,
-
-			Map: (P) => {
-				const Obj = P as { id?: number; code?: number } | undefined;
-
-				if (!Obj || typeof Obj.id !== "number") return undefined;
-
-				return { id: Obj.id, event: Obj.code ?? 0 };
-			},
-		},
-	},
-
-	// Mountain emits `sky://terminal/create` and `sky://terminal/exit`
-	// (BATCH-19 Part B). Exposing them on the `terminal` channel as
-	// `onTerminalCreate`/`onTerminalExit` lets workbench components
-	// (the terminal panel, ITerminalInstanceService) learn about
-	// lifecycle transitions without polling.
-	terminal: {
-		onTerminalData: { Channel: SkyEvent.TerminalData },
-
-		onTerminalCreate: { Channel: SkyEvent.TerminalCreate },
-
-		onTerminalExit: { Channel: SkyEvent.TerminalExit },
-	},
-
-	// Mountain emits `sky://extensions/installed` with
-	// `{ identifier, version, location }` (ExtensionInstall.rs +
-	// ScanAndPopulateExtensions.rs) and `sky://extensions/uninstalled`
-	// with `{ identifier, location }` (ExtensionUninstall.rs) so the
-	// Extensions sidebar refreshes without polling `getInstalled`.
-	extensions: {
-		onDidInstallExtension: { Channel: SkyEvent.ExtensionsInstalled },
-
-		onDidUninstallExtension: { Channel: SkyEvent.ExtensionsUninstalled },
-	},
-
-	localFilesystem: {
-		fileChange: { Channel: SkyEvent.VFSFileChange },
-	},
-
-	configuration: {
-		onDidChangeConfiguration: { Channel: SkyEvent.ConfigurationChanged },
 	},
 
 	// Mountain emits `sky://workspaces/changed` with
@@ -127,13 +125,15 @@ export const ChannelEventBridge: Record<
 	// (BATCH-14 broadcast variant). Wind subscribes so the workbench's
 	// workspace service and recent-folders UI see the change the same
 	// tick that Cocoon sees its `$deltaWorkSpaceFolders` notification.
-	workspaces: {
-		onDidChangeWorkspaceFolders: { Channel: SkyEvent.WorkSpacesChanged },
+	terminal: {
+		onTerminalCreate: { Channel: SkyEvent.TerminalCreate },
+
+		onTerminalData: { Channel: SkyEvent.TerminalData },
+
+		onTerminalExit: { Channel: SkyEvent.TerminalExit },
 	},
 
-	lifecycle: {
-		onWillShutdown: { Channel: SkyEvent.LifecycleWillShutdown },
-
-		onDidChangePhase: { Channel: SkyEvent.LifecyclePhaseChanged },
+	workspaces: {
+		onDidChangeWorkspaceFolders: { Channel: SkyEvent.WorkSpacesChanged },
 	},
 };

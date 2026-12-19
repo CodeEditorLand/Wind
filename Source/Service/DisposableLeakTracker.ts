@@ -164,9 +164,9 @@ export const InstallDisposableLeakTracker = (
 		try {
 			if (typeof window !== "undefined") {
 				(window as any).__WindDisposableLeakTracker = {
-					Track: TrackDisposable,
-
 					Register: RegisterDisposable,
+
+					Track: TrackDisposable,
 				};
 			}
 		} catch {}
