@@ -35,22 +35,17 @@ export const ChannelEventBridge: Record<
 		onDidChangeConfiguration: { Channel: SkyEvent.ConfigurationChanged },
 	},
 
-	// Mountain emits `sky://terminal/create` and `sky://terminal/exit`
-	// (BATCH-19 Part B). Exposing them on the `terminal` channel as
-	// `onTerminalCreate`/`onTerminalExit` lets workbench components
-	// (the terminal panel, ITerminalInstanceService) learn about
-	// lifecycle transitions without polling.
+	// Mountain emits `sky://extensions/installed` with
+	// `{ identifier, version, location }` (ExtensionInstall.rs +
+	// ScanAndPopulateExtensions.rs) and `sky://extensions/uninstalled`
+	// with `{ identifier, location }` (ExtensionUninstall.rs) so the
+	// Extensions sidebar refreshes without polling `getInstalled`.
 	extensions: {
 		onDidInstallExtension: { Channel: SkyEvent.ExtensionsInstalled },
 
 		onDidUninstallExtension: { Channel: SkyEvent.ExtensionsUninstalled },
 	},
 
-	// Mountain emits `sky://extensions/installed` with
-	// `{ identifier, version, location }` (ExtensionInstall.rs +
-	// ScanAndPopulateExtensions.rs) and `sky://extensions/uninstalled`
-	// with `{ identifier, location }` (ExtensionUninstall.rs) so the
-	// Extensions sidebar refreshes without polling `getInstalled`.
 	lifecycle: {
 		onDidChangePhase: { Channel: SkyEvent.LifecyclePhaseChanged },
 
@@ -79,12 +74,6 @@ export const ChannelEventBridge: Record<
 			},
 		},
 
-		// Listen on `sky://terminal/create` because that's when Mountain
-		// spawns the PTY (same moment the process is "ready" from the
-		// renderer's POV - the workbench uses this event to drive xterm
-		// MOUNT and start consuming `onProcessData`). The `processId`
-		// channel exists separately for extension-host PID notifications
-		// from Cocoon - not the same signal.
 		onProcessExit: {
 			Channel: SkyEvent.TerminalExit,
 
@@ -97,6 +86,12 @@ export const ChannelEventBridge: Record<
 			},
 		},
 
+		// Listen on `sky://terminal/create` because that's when Mountain
+		// spawns the PTY (same moment the process is "ready" from the
+		// renderer's POV - the workbench uses this event to drive xterm
+		// MOUNT and start consuming `onProcessData`). The `processId`
+		// channel exists separately for extension-host PID notifications
+		// from Cocoon - not the same signal.
 		onProcessReady: {
 			Channel: SkyEvent.TerminalCreate,
 
@@ -120,11 +115,11 @@ export const ChannelEventBridge: Record<
 		},
 	},
 
-	// Mountain emits `sky://workspaces/changed` with
-	// `{ added, removed, folders }` whenever the folder set mutates
-	// (BATCH-14 broadcast variant). Wind subscribes so the workbench's
-	// workspace service and recent-folders UI see the change the same
-	// tick that Cocoon sees its `$deltaWorkSpaceFolders` notification.
+	// Mountain emits `sky://terminal/create` and `sky://terminal/exit`
+	// (BATCH-19 Part B). Exposing them on the `terminal` channel as
+	// `onTerminalCreate`/`onTerminalExit` lets workbench components
+	// (the terminal panel, ITerminalInstanceService) learn about
+	// lifecycle transitions without polling.
 	terminal: {
 		onTerminalCreate: { Channel: SkyEvent.TerminalCreate },
 
@@ -133,6 +128,11 @@ export const ChannelEventBridge: Record<
 		onTerminalExit: { Channel: SkyEvent.TerminalExit },
 	},
 
+	// Mountain emits `sky://workspaces/changed` with
+	// `{ added, removed, folders }` whenever the folder set mutates
+	// (BATCH-14 broadcast variant). Wind subscribes so the workbench's
+	// workspace service and recent-folders UI see the change the same
+	// tick that Cocoon sees its `$deltaWorkSpaceFolders` notification.
 	workspaces: {
 		onDidChangeWorkspaceFolders: { Channel: SkyEvent.WorkSpacesChanged },
 	},

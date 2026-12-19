@@ -282,12 +282,13 @@ export async function ResolveConfiguration(): Promise<ISandboxConfiguration> {
 
 		backupPath: undefined,
 
+		// Extension paths - tells VS Code's NativeExtensionsScannerService where
+		// to find built-in and user-installed extensions on disk. Mountain
+		// resolves the built-in root from the scan-path configuration; the
+		// page-origin layout is only a fallback when it did not answer.
 		builtinExtensionsPath:
 			Paths.builtinExtensionsPath || `${AppRoot}/extensions`,
 
-		// Desktop-specific fields (INativeWindowConfiguration)
-		// These are read by DesktopMain.initServices() and must exist
-		// to prevent crashes on property access.
 		colorScheme: { dark: true, highContrast: false },
 
 		extensionsPath: `${Paths.userDataDir || "/tmp/.fiddee"}/extensions`,
@@ -296,29 +297,9 @@ export async function ResolveConfiguration(): Promise<ISandboxConfiguration> {
 
 		filesToMerge: undefined,
 
-		// Real paths from Mountain (Tauri PathResolver).
-		// VS Code's AbstractNativeEnvironmentService wraps these with URI.file()
-		// and `path.join(userDataDir, "User")`. If any of these is undefined,
-		// `path.posix.join(undefined, "User")` throws
-		// "The path argument must be of type string. Received type undefined"
-		// during workbench `open()`. Always emit a string fallback even when
-		// the Mountain IPC fails so the workbench still boots in degraded mode
-		// instead of hard-crashing in initServices.
 		filesToOpenOrCreate: undefined,
 
 		filesToWait: undefined,
-
-		folderUri: IsTauri ? undefined : FolderURI,
-
-		fullscreen: false,
-
-		// Extension paths - tells VS Code's NativeExtensionsScannerService where
-		// to find built-in and user-installed extensions on disk. Mountain
-		// resolves the built-in root from the scan-path configuration; the
-		// page-origin layout is only a fallback when it did not answer.
-		homeDir: Paths.homeDir || "/",
-
-		isInitialStartup: !FolderParam,
 
 		// Workspace resolution: folderUri and workspace must be mutually exclusive.
 		// Both being set causes the workbench to open the same git repository
@@ -329,6 +310,25 @@ export async function ResolveConfiguration(): Promise<ISandboxConfiguration> {
 		//   `workspace` (ISingleFolderWorkspaceIdentifier). Pass workspace only.
 		// In browser (no Tauri): the browser workbench reads `folderUri`.
 		//   Pass folderUri only.
+		folderUri: IsTauri ? undefined : FolderURI,
+
+		fullscreen: false,
+
+		// Real paths from Mountain (Tauri PathResolver).
+		// VS Code's AbstractNativeEnvironmentService wraps these with URI.file()
+		// and `path.join(userDataDir, "User")`. If any of these is undefined,
+		// `path.posix.join(undefined, "User")` throws
+		// "The path argument must be of type string. Received type undefined"
+		// during workbench `open()`. Always emit a string fallback even when
+		// the Mountain IPC fails so the workbench still boots in degraded mode
+		// instead of hard-crashing in initServices.
+		homeDir: Paths.homeDir || "/",
+
+		isInitialStartup: !FolderParam,
+
+		// Desktop-specific fields (INativeWindowConfiguration)
+		// These are read by DesktopMain.initServices() and must exist
+		// to prevent crashes on property access.
 		logLevel: undefined,
 
 		loggers: [],
