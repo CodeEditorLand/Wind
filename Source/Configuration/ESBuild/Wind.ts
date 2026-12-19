@@ -1,8 +1,15 @@
 /**
+ * # Wind/Source/Configuration/ESBuild/Wind.ts: ESBuild configuration entry point re-exporting environment flags and build configs.
+ *
  * @module Configuration/ESBuild/Wind
- * @description
- * ESBuild Wind configuration with all build targets.
- * This is the main configuration entry point.
+ *
+ * ## Contract
+ *
+ * - Re-exports all `EnvironmentConstant` bindings, `sep`/`posix` from `BoundConstant`, and the `BaseConfig`, `TargetConfig` and `CompileConfig` default exports.
+ *
+ * ## Limits
+ *
+ * - Barrel only; it defines no options of its own.
  */
 
 import BaseConfig from "./Config/BaseConfig.js";

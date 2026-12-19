@@ -26,8 +26,6 @@ export default {
 
 	DiagnosticLog: "diagnostic:log",
 
-	DownloadDownload: "download:download",
-
 	EncryptionDecrypt: "encryption:decrypt",
 
 	EncryptionEncrypt: "encryption:encrypt",
@@ -41,6 +39,12 @@ export default {
 	ExtensionHostDebugServiceReload: "extensionhostdebugservice:reload",
 
 	ExtensionHostDebugServiceTerminateSession: "extensionhostdebugservice:terminateSession",
+
+	ExtensionLockAcquire: "extensionLock:acquire",
+
+	ExtensionLockRelease: "extensionLock:release",
+
+	DownloadDownload: "download:download",
 
 	ExtensionsActivate: "extensions:activate",
 
@@ -123,6 +127,10 @@ export default {
 	FileWriteBinary: "file:writeBinary",
 
 	FileWriteFile: "file:writeFile",
+
+	FileManagedSettingsGetManagedSettings: "fileManagedSettings:getManagedSettings",
+
+	FileManagedSettingsGetRawManagedSettings: "fileManagedSettings:getRawManagedSettings",
 
 	GitCancel: "git:cancel",
 
@@ -239,6 +247,10 @@ export default {
 	NativeHostGetEnvironmentPaths: "nativeHost:getEnvironmentPaths",
 
 	NativeHostGetWebSocketConfig: "nativeHost:getWebSocketConfig",
+
+	NativeManagedSettingsGetManagedSettings: "nativeManagedSettings:getManagedSettings",
+
+	NativeManagedSettingsUpdatePolicyDefinitions: "nativeManagedSettings:updatePolicyDefinitions",
 
 	NotificationEndProgress: "notification:endProgress",
 

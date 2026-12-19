@@ -1,14 +1,17 @@
 /**
- * @module Wind/IPC/ChannelRoute
- * @description
- * Resolves a VS Code IPC channel id to the Mountain wire prefix.
+ * # Wind/Source/IPC/ChannelRoute.ts: resolves a VS Code IPC channel id to its Mountain wire prefix.
  *
- * The prefix set is derived from the generated `Channel` registry (the
- * TypeScript mirror of
- * `Element/Common/Configuration/Source/IPC/Channel.rs`), so a channel routes
- * only when Mountain declares a wire for its prefix. The alias and predicate
- * tables come from the generated `ChannelRouteMap` mirror of the same file's
- * `Route` module — no routing data is authored here.
+ * @module Wind/IPC/ChannelRoute
+ *
+ * ## Contract
+ *
+ * - `RoutePrefixes` is the set of prefixes before `:` in the generated `Channel` registry values.
+ * - `ResolveRoute(ChannelName) -> string | null`: returns the `ChannelRouteAlias` entry when present, else `ChannelName` when it is in `RoutePrefixes` or `RoutePredicatePrefixes`, else `null`.
+ * - `MUST` derive routing data from the generated `Channel` and `ChannelRouteMap` mirrors of `Element/Common/Configuration/Source/IPC/Channel.rs`; no routing data is authored here.
+ *
+ * ## Limits
+ *
+ * - Returns `null` for unknown channels so callers treat them as a miss rather than sending an unknown Mountain command.
  */
 
 import Channel from "./Channel.js";

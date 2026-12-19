@@ -1,15 +1,24 @@
 /**
+ * # Wind/Source/Types/Error/ConfigurationNotReadyError.ts: error thrown when the sandbox configuration has not been resolved.
+ *
  * @module Types/Error/ConfigurationNotReadyError
- * @description
- * Error thrown when sandbox configuration has not been resolved yet.
- * Occurs when attempting to access configuration before it's fetched from preload.
+ *
  * @category Error
+ *
+ * ## Contract
+ *
+ * - `ConfigurationNotReadyError` is an `Error` with `_tag` set to `"ConfigurationNotReadyError"` and the fixed message `Configuration not yet resolved from preload`.
+ *
+ * ## Limits
+ *
+ * - Carries no configuration source, retry hint or underlying cause.
  */
 
 /**
- * Configuration not ready error
+ * Error raised when configuration is read before the preload script resolves it.
  */
 export class ConfigurationNotReadyError extends Error {
+	/** Discriminant tag naming this error kind. */
 	readonly _tag = "ConfigurationNotReadyError";
 
 	constructor() {

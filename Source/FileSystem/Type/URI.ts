@@ -1,9 +1,17 @@
 /**
+ * # Wind/Source/FileSystem/Type/URI.ts: re-export of the VS Code `URI` class from `@codeeditorland/rest`.
+ *
  * @module FileSystem/Type/URI
- * @description
- * Re-exports the real VS Code URI class from @codeeditorland/rest.
- * The hand-written implementation has been removed: fsPath was a method
- * (wrong shape), and methods like with(), toJSON(), revive() were missing.
+ *
+ * ## Contract
+ *
+ * - Re-exports the `URI` class from `@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/common/uri.js`.
+ *
+ * ## Limits
+ *
+ * - Adds no wrapper; the exported shape is whatever the dependency ships.
+ *
+ * Because: the previous hand-written URI had `fsPath` as a method and lacked `with()`, `toJSON()` and `revive()`.
  */
 
 export { URI } from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/common/uri.js";

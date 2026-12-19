@@ -1,11 +1,19 @@
 /**
+ * # Wind/Source/FileSystem/Interface/FileSystemProvider.ts: service interface for FileSystemProvider operations.
+ *
  * @module FileSystem/Interface/FileSystemProvider
- * @description
- * Interface for the FileSystemProvider service.
- * All operations are plain async; failures throw `FileSystemProviderError`
- * subclasses (the error classes carry the VS Code `name` contract).
+ *
  * @see {@link FileSystem/Implementation/FileSystemProviderImplementation} Default implementation
  * @category Interface
+ *
+ * ## Contract
+ *
+ * - Every operation is plain async and takes URI strings; failures throw `FileSystemProviderError` subclasses whose `name` carries the VS Code error token.
+ * - `readdir` resolves to `[name, FileType]` tuples; `stat` resolves to `{ type, size, ctime, mtime, permissions? }`; `mkdir` defaults `recursive` to `true` in the implementation.
+ *
+ * ## Limits
+ *
+ * - Interface only; it defines no behaviour and does not expose watch/unwatch.
  */
 
 import type { IFileSystemProvider } from "../Type/FileSystemType.js";

@@ -1,19 +1,29 @@
 /**
+ * # Wind/Source/Function/Install/Function/CreateProcess.ts: factory for the sandbox `process` interface exposed to the installed workbench.
+ *
  * @module Function/Install/Function/CreateProcess
- * @description
- * Factory function that creates a sandbox node process interface compatible with VSCode.
- * Provides platform-specific environment information and process details.
  *
  * @see {@link Function/Install/Function/Install} Main installation function
  * @category Function
+ *
+ * ## Contract
+ *
+ * - `CreateProcess(Configuration) -> ISandboxNodeProcess`: returns a fixed web process with `platform: "web"`, `arch: "web"`, `type: "renderer"`, `execPath: "/"`, `cwd()` returning `"/"`, `env` equal to `Configuration.userEnv ?? {}`, and versions `node: "20.0.0"`, `electron: "0.0.0"`, `chrome` parsed from `navigator.userAgent`'s `Chrome/<n>` token or `"0"`.
+ * - `on` is a no-op; `getProcessMemoryInfo` resolves zeroed counters; `shellEnv` resolves `{}`.
+ *
+ * ## Limits
+ *
+ * - Does not register event listeners or report real memory; `chrome` falls back to `"0"` when the user agent has no Chrome token.
  */
 
+/** Configuration accepted by `CreateProcess`; `userEnv` seeds the sandbox environment. */
 export interface ISandboxConfiguration {
 	userEnv?: Record<string, string>;
 
 	[key: string]: unknown;
 }
 
+/** Minimal VSCode-compatible `process` surface backed by browser-safe values. */
 export interface ISandboxNodeProcess {
 	platform: string;
 
@@ -43,7 +53,7 @@ export interface ISandboxNodeProcess {
 }
 
 /**
- * Creates a sandbox node process interface
+ * Creates the sandbox node process interface with browser-safe constants and `Configuration.userEnv` as `env`.
  */
 export function CreateProcess(
 	Configuration: ISandboxConfiguration,

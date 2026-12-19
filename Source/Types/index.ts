@@ -1,7 +1,16 @@
 /**
+ * # Wind/Source/Types/index.ts: barrel re-exporting Wind's error classes, message types and sandbox interfaces.
+ *
  * @module Types
- * @description
- * Main re-export module for type definitions used throughout Wind.
+ *
+ * ## Contract
+ *
+ * - Re-exports the runtime error classes `SandboxNotReadyError`, `IPCChannelError` and `ConfigurationNotReadyError`.
+ * - Re-exports the type-only `IPCMessage`, `IPCRendererEvent`, `IPCRenderer`, `IPCMessagePort`, `WebFrame`, `ProcessEnvironment`, `SandboxNodeProcess`, `SandboxContext`, `ISandboxConfiguration`, `Workspace`, `WebUtils` and `SandboxGlobals`.
+ *
+ * ## Limits
+ *
+ * - Barrel only; it defines no behaviour.
  */
 
 // Error types (runtime classes) - each from their own file

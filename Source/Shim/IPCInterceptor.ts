@@ -1,19 +1,17 @@
 /**
+ * # Wind/Source/Shim/IPCInterceptor.ts: gates Tauri `MountainIPCInvoke` calls through the SwallowMap and RedirectBus.
+ *
  * @module Wind/Shim/IPCInterceptor
- * @description
- * Intercepts every Tauri IPC `invoke("MountainIPCInvoke", {method, params})`
- * call before it reaches Mountain's DispatchMatch. Gated behind TierShim.
  *
- * When TierShim is active and a method matches a SwallowMap rule:
- *   - SWALLOW: the event is routed to Land's RedirectBus, VS Code never
- *     sees it. The original invoke() is never called.
- *   - MIXED: Land handles the event AND forwards it to VS Code, but
- *     Land's result is returned (VS Code's result is fire-and-forget).
- *   - PASSTHROUGH: the original invoke() is called normally.
- *   - DISCARD: the event is silently dropped, null is returned.
+ * ## Contract
  *
- * When TierShim is None: this interceptor is a no-op passthrough
- * (esbuild tree-shakes the entire module when TierShim=None).
+ * - When `Gate.IsEnabled` is false, `createInterceptedInvoke` returns the original invoke unchanged and `Intercept` forwards to it.
+ * - Only `command === "MountainIPCInvoke"` with a non-empty `args.method` is intercepted; every other command passes through.
+ * - `SWALLOW` routes to `RedirectBus` and never calls the original; `MIXED` routes to `RedirectBus` and fires the original without awaiting it; `DISCARD` returns `null`; `PASSTHROUGH` and any unknown action call the original.
+ *
+ * ## Limits
+ *
+ * - Reads only `args.method` and `args.params`; all other invoke arguments are forwarded untouched.
  */
 
 import { IsEnabled } from "./Gate.js";

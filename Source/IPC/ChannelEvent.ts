@@ -1,28 +1,29 @@
 /**
+ * # Wind/Source/IPC/ChannelEvent.ts: maps channel events to `sky://` Tauri event wires and payload reshapers.
+ *
  * @module Wind/IPC/ChannelEvent
- * @description
- * Channel-event → `sky://` Tauri event mapping.
  *
- * Stock VS Code's `Channel.listen("foo")` returns a streaming `Event<T>`
- * fed by the channel server. We don't run a channel server - Tauri's
- * `app.emit("sky://X", payload)` is the wire substrate. Each channel
- * event the workbench subscribes to maps to a `sky://` Tauri event name
- * plus an optional `Map` function that reshapes the Tauri payload into
- * the shape the renderer-side service expects. Without an entry the
- * subscription has no wire and never fires.
+ * ## Contract
  *
- * One table, two readers: `Service/TauriMainProcessService.ts` and Sky's
- * `Polyfill/IPC/Renderer/Shim.ts` (the binary-IPC loopback the compiled
- * workbench actually talks to) both import it, so the channel-event surface
- * cannot drift between them.
+ * - `ChannelEventBridge` maps a channel name to its event methods, each holding a `SkyEvent` wire name and an optional `Map(Payload) -> unknown`.
+ * - Entries cover `configuration`, `extensions`, `lifecycle`, `localFilesystem`, `localPty`, `terminal` and `workspaces`.
+ * - `localPty` reshares Mountain payloads to VS Code shapes: `onProcessData` maps `{ id, data }` to `{ id, event: data ?? "" }`, `onProcessExit` maps `{ id, code }` to `{ id, event: code ?? 0 }`, and `onProcessReady` maps `{ id, pid }` to `{ id, event: { cwd: "", pid: pid ?? 0, windowsPty: undefined } }`.
+ * - Each `Map` returns `undefined` when the payload lacks a numeric `id`.
+ *
+ * ## Limits
+ *
+ * - Without an entry the subscription has no wire and never fires; no channel server exists, so Tauri `app.emit` events are the only substrate.
+ * - Shared by `Service/TauriMainProcessService.ts` and Sky's `Polyfill/IPC/Renderer/Shim.ts` so both see the same table.
  */
 
 import SkyEvent from "./SkyEvent.js";
 
 /** One channel event and the Tauri event wire that feeds it. */
 type ChannelEventBridgeEntry = {
+	/** `SkyEvent` wire name emitted by Mountain. */
 	Channel: string;
 
+	/** Optional payload reshaper from the Tauri payload to the renderer service shape. */
 	Map?: (Payload: unknown) => unknown;
 };
 
@@ -115,11 +116,8 @@ export const ChannelEventBridge: Record<
 		},
 	},
 
-	// Mountain emits `sky://terminal/create` and `sky://terminal/exit`
-	// (BATCH-19 Part B). Exposing them on the `terminal` channel as
-	// `onTerminalCreate`/`onTerminalExit` lets workbench components
-	// (the terminal panel, ITerminalInstanceService) learn about
-	// lifecycle transitions without polling.
+	// Mountain emits `sky://terminal/create` and `sky://terminal/exit`.
+	// Exposing them on the `terminal` channel as `onTerminalCreate`/`onTerminalExit` lets workbench components (the terminal panel, ITerminalInstanceService) learn about lifecycle transitions without polling.
 	terminal: {
 		onTerminalCreate: { Channel: SkyEvent.TerminalCreate },
 
@@ -129,10 +127,10 @@ export const ChannelEventBridge: Record<
 	},
 
 	// Mountain emits `sky://workspaces/changed` with
-	// `{ added, removed, folders }` whenever the folder set mutates
-	// (BATCH-14 broadcast variant). Wind subscribes so the workbench's
-	// workspace service and recent-folders UI see the change the same
-	// tick that Cocoon sees its `$deltaWorkSpaceFolders` notification.
+	// `{ added, removed, folders }` whenever the folder set mutates.
+	// Wind subscribes so the workbench's workspace service and
+	// recent-folders UI see the change the same tick that Cocoon sees
+	// its `$deltaWorkSpaceFolders` notification.
 	workspaces: {
 		onDidChangeWorkspaceFolders: { Channel: SkyEvent.WorkSpacesChanged },
 	},

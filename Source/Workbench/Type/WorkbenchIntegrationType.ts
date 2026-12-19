@@ -1,9 +1,19 @@
 /**
+ * # Wind/Source/Workbench/Type/WorkbenchIntegrationType.ts: state, configuration, result and error types for workbench integration.
+ *
  * @module Workbench/Type/WorkbenchIntegrationType
- * @description
- * Type definitions for VSCode browser workbench integration.
- * Defines the state, configuration, and error types for integrating Mountain file system provider.
+ *
  * @category Type
+ *
+ * ## Contract
+ *
+ * - `WorkbenchState` enumerates the integration stages from `NotInitialized` through `IntegrationComplete` or `Failed`.
+ * - `WorkbenchIntegrationConfig`, `ProviderRegistrationResult`, `WorkspaceContext`, `WorkbenchDiagnostics` and `WorkbenchInitState` describe the integration inputs and results.
+ * - `WorkbenchIntegrationError` carries a `code` from `WorkbenchIntegrationErrorCode`.
+ *
+ * ## Limits
+ *
+ * - Declaration-only module; it defines no behaviour.
  */
 
 // ============================================================================
@@ -120,8 +130,10 @@ export interface WorkspaceContext {
 
 	/** Additional workspace folders */
 	readonly folders: ReadonlyArray<{
+		/** URI of the additional folder. */
 		readonly uri: string;
 
+		/** Display name of the additional folder. */
 		readonly name: string;
 	}>;
 }
@@ -157,10 +169,13 @@ export interface WorkbenchDiagnostics {
 
 	/** Any warnings or informational messages */
 	readonly messages: ReadonlyArray<{
+		/** Severity of the message. */
 		readonly type: "info" | "warning" | "error";
 
+		/** Message text. */
 		readonly message: string;
 
+		/** Timestamp when the message was recorded. */
 		readonly timestamp: number;
 	}>;
 }
@@ -176,6 +191,7 @@ export class WorkbenchIntegrationError extends Error {
 	constructor(
 		message: string,
 
+		/** Machine-readable code naming the failed integration step. */
 		public readonly code: WorkbenchIntegrationErrorCode,
 	) {
 		super(message);

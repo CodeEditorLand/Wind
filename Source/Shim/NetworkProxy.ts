@@ -1,21 +1,21 @@
 /**
+ * # Wind/Source/Shim/NetworkProxy.ts: fetch and XMLHttpRequest interception for `vscode-file://` reads and telemetry blocking.
+ *
  * @module Wind/Shim/NetworkProxy
- * @description
- * Intercepts global fetch() and XMLHttpRequest to route network calls
- * through Land's service tree instead of letting them flow directly to
- * external endpoints.
  *
- * Interception targets:
- *   - vscode-file:// URIs → read through Mountain's `file:read` IPC
- *   - Microsoft telemetry endpoints → silently discarded (204)
- *   - Everything else → passthrough to original fetch/XHR
+ * ## Contract
  *
- * Extension gallery traffic (open-vsx.org) is passthrough: the workbench's
- * gallery service queries and downloads the registry over HTTP directly, so
- * the proxy has no reason to stand between them.
+ * - `installNetworkProxy()` returns immediately when `Gate.IsEnabled` is false; otherwise it replaces `globalThis.fetch` and `XMLHttpRequest.prototype.open`/`send` once.
+ * - `fetch` to a Microsoft telemetry host (`dc.services.visualstudio.com`, `vortex.data.microsoft.com`) resolves with a 204 response; `XMLHttpRequest` to the same hosts is aborted.
+ * - `fetch` to a `vscode-file://` URI is served through Mountain's `Channel.FileRead` IPC; a `vscode-app` host resolves under the configuration's `appRoot`, and failures resolve to a 404 response.
+ * - Every other URL passes through to the original `fetch` or `XMLHttpRequest`.
  *
- * Gated behind TierShim - when TierShim=None, esbuild dead-code-eliminates
- * this entire module.
+ * ## Limits
+ *
+ * - `XMLHttpRequest` is only checked for telemetry hosts; `vscode-file://` routing applies to `fetch` alone.
+ * - `handleVSCodeFileRequest` ignores the `RequestInit` argument.
+ *
+ * Because: the workbench reads packaged assets over the `vscode-file:` scheme, and the same module keeps Microsoft telemetry off the network.
  */
 
 import { invoke as TauriInvoke } from "@tauri-apps/api/core";
@@ -33,6 +33,7 @@ const TelemetryPatterns: readonly string[] = [
 	"vortex.data.microsoft.com",
 ];
 
+/** True when `url` contains one of the blocked telemetry host names. */
 function isTelemetryEndpoint(url: string): boolean {
 	return TelemetryPatterns.some((p) => url.includes(p));
 }
@@ -41,6 +42,7 @@ function isTelemetryEndpoint(url: string): boolean {
 // URL extraction helpers
 // ──────────────────────────────────────
 
+/** Read the request URL from a string, `URL` or `Request`. */
 function extractURL(input: RequestInfo | URL): string {
 	if (typeof input === "string") return input;
 
@@ -60,6 +62,7 @@ let CachedAppRoot: string | null = null;
 
 let AppRootPromise: Promise<string | null> | null = null;
 
+/** Resolve and cache the application root reported by `mountain_get_workbench_configuration`. */
 async function appRoot(): Promise<string | null> {
 	if (CachedAppRoot) return CachedAppRoot;
 
@@ -83,6 +86,7 @@ async function appRoot(): Promise<string | null> {
 	return AppRootPromise;
 }
 
+/** Serve one `vscode-file://` URL through `Channel.FileRead`, mapping failures to a 404 response. */
 async function handleVSCodeFileRequest(
 	url: string,
 
@@ -152,6 +156,7 @@ async function handleVSCodeFileRequest(
 // XMLHttpRequest interception
 // ──────────────────────────────────────
 
+/** Wrap `XMLHttpRequest.open`/`send` so telemetry requests are aborted. */
 function installXHRInterceptor(): void {
 	const OriginalXHR = globalThis.XMLHttpRequest;
 
@@ -215,6 +220,7 @@ function installXHRInterceptor(): void {
 // fetch() interception
 // ──────────────────────────────────────
 
+/** Replace `globalThis.fetch` with a wrapper that blocks telemetry and serves `vscode-file://`. */
 function installFetchInterceptor(): void {
 	const originalFetch: typeof globalThis.fetch =
 		globalThis.fetch.bind(globalThis);
@@ -245,8 +251,8 @@ function installFetchInterceptor(): void {
 // ──────────────────────────────────────
 
 /**
- * Install the network proxy layer. Must be called once at startup.
- * When TierShim=None, this is a no-op and esbuild removes the call site.
+ * Install the fetch and XHR interceptors once at startup.
+ * Returns immediately when the shim is disabled.
  */
 export default function installNetworkProxy(): void {
 	if (!IsEnabled) return;

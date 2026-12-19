@@ -1,12 +1,24 @@
 /**
+ * # Wind/Source/Workbench/Implementation/WorkbenchIntegrationImplementation.ts: builds the service that exposes Mountain's file system provider to the browser workbench.
+ *
  * @module Workbench/Implementation/WorkbenchIntegrationImplementation
- * @description
- * Implementation of VSCode browser workbench integration.
- * Integrates Mountain's file system provider with VSCode's browser workbench by
- * overriding the VSCode workspace API to route operations through Mountain.
- * All methods are plain sync/async and throw `WorkbenchIntegrationError` on failure.
+ *
  * @see {@link Workbench/Interface/WorkbenchIntegrationService} Service interface
  * @category Implementation
+ *
+ * ## Contract
+ *
+ * - `WorkbenchIntegration` is the single service instance built by `buildWorkbenchIntegrationService()` and is also the default export.
+ * - `initialize(config)` waits for `window.vscode` and `window.monaco` within `config.initTimeout` (default 30000 ms), optionally marks default providers overridden, installs the provider wrapper for `config.fileScheme ?? "file"`, configures the workspace from `config.workspaceRootUri` and reaches `IntegrationComplete`.
+ * - `registerProvider(scheme)` wraps `FileSystemProvider.provider` in a string-URI adapter and stores it on `window.__MOUNTAIN_FS_PROVIDER__` with `window.__MOUNTAIN_FS_SCHEME__ = scheme`.
+ * - `configureWorkSpace(context)` stores the context on `window.__WORKSPACE_CONTEXT__`; `reset()` removes all three globals and resets state without notifying listeners.
+ * - `pollUntil` rejects with `WorkbenchIntegrationErrorCode.InitTimeout` after `timeout` ms.
+ *
+ * ## Limits
+ *
+ * - The browser workbench exposes no provider registration or service collection; the provider is exposed only through the `window` globals, and `serviceCollectionAccessible` is always `false`.
+ * - `unregisterDefaultProviders` only records a message and a flag; it unregisters nothing.
+ * - `isWorkbenchReady` requires `window.vscode.workspace` and `window.monaco`, not a service collection.
  */
 
 import FileSystemProvider from "../../FileSystem/Implementation/FileSystemProviderImplementation.js";
@@ -28,14 +40,17 @@ import {
 // Constants
 // ============================================================================
 
+/** Poll cadence for `pollUntil`, in milliseconds. */
 const DEFAULT_POLL_INTERVAL = 100; // ms
 
 // The generated `uri.d.ts` declares `URI.parse` as returning the private
 // `Uri` subclass whose `toJSON` signature is incompatible with the base
 // class; the runtime object is a URI, so narrow it once here.
+/** Parse a URI string and narrow the result to the base `URI` instance type. */
 const ParseURI = (Value: string): InstanceType<typeof URI> =>
 	URI.parse(Value) as unknown as InstanceType<typeof URI>;
 
+/** Default timeout for `initialize`, in milliseconds. */
 const DEFAULT_INIT_TIMEOUT = 30000; // 30 seconds
 
 // ============================================================================
@@ -330,6 +345,7 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 
 	let defaultProvidersUnregistered = false;
 
+	/** Replace the current state and notify every registered listener. */
 	const updateState = (state: WorkbenchState): WorkbenchInitState => {
 		const newState: WorkbenchInitState = {
 			lastUpdated: Date.now(),
@@ -346,6 +362,7 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 		return newState;
 	};
 
+	/** Append one diagnostic message with the current timestamp. */
 	const addMessage = (
 		type: "info" | "warning" | "error",
 
@@ -673,6 +690,7 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 	} satisfies WorkbenchIntegrationService;
 };
 
+/** The singleton workbench integration service. */
 const WorkbenchIntegration = buildWorkbenchIntegrationService();
 
 // ============================================================================

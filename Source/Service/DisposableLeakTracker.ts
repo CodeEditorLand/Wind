@@ -1,21 +1,20 @@
 /**
+ * # Wind/Source/Service/DisposableLeakTracker.ts: dev-only disposable leak tracker behind the `__TRACK_DISPOSABLES__` define.
+ *
  * @module Service/DisposableLeakTracker
- * @description
- * Dev-only disposable leak tracker for Wind.
  *
- * Port of the lightweight `TRACK_DISPOSABLES` tracker in VS Code's
- * `vs/base/common/lifecycle.ts`: an allocation stack is captured when a
- * disposable is tracked, and a deferred check warns when that disposable
- * was never registered (disposed or parented) by the time the check runs.
+ * ## Contract
  *
- * The build-time flag `__TRACK_DISPOSABLES__` is injected by
- * `Configuration/ESBuild/Config/TargetConfig.ts` and is `false` in
- * production. When it is off every exported function is a strict no-op:
- * no timer is scheduled, no stack is captured and nothing is logged.
+ * - `IsLeakTrackingEnabled()` is true only when `__TRACK_DISPOSABLES__` is defined and strictly `true`.
+ * - `InstallDisposableLeakTracker(LoggerOverride?)` allocates the two `WeakSet`s once, publishes `window.__WindDisposableLeakTracker = { Register, Track }`, and returns `false` when the flag is off or `WeakSet` is unavailable.
+ * - `TrackDisposable(Value)` returns `Value` unchanged and, after `ReportDelay` (3000 ms), warns with the captured stack when `Value` was never passed to `RegisterDisposable`.
+ * - `RegisterDisposable(Value)` marks a value as disposed or parented so its deferred check stays silent.
  *
- * Defensive by design: a missing logger, a disabled flag, an unavailable
- * stack capture, an absent `WeakSet`/`setTimeout` and a repeated track or
- * report all degrade silently. Nothing on this path ever throws.
+ * ## Limits
+ *
+ * - Every exported function is a no-op until `InstallDisposableLeakTracker` has succeeded.
+ * - Warnings go only to the installed logger; a missing logger silences them.
+ * - Nothing on this path throws; capture, timer and logger failures degrade to no-ops.
  */
 
 declare const __TRACK_DISPOSABLES__: boolean | undefined;

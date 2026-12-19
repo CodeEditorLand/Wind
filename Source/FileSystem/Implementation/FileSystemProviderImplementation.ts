@@ -1,10 +1,23 @@
 /**
+ * # Wind/Source/FileSystem/Implementation/FileSystemProviderImplementation.ts: Tauri-IPC implementation of the FileSystemProvider service.
+ *
  * @module FileSystem/Implementation/FileSystemProviderImplementation
- * @description
- * Implementation of the FileSystemProvider service using Tauri IPC to communicate with Mountain.
- * All methods are plain async and throw typed `FileSystemProviderError` subclasses.
+ *
  * @see {@link FileSystem/Interface/FileSystemProviderService} Service interface
  * @category Implementation
+ *
+ * ## Contract
+ *
+ * - Default export `FileSystemProvider` is built by `buildFileSystemService()`: URI-string methods parse via `URI.parse`, call `MountainFileSystemProvider`, and rethrow failures through `toFileSystemProviderError`.
+ * - Every Mountain call goes through `TauriInvoke("MountainIPCInvoke", { method, params })`; `params` is the single argument when one is passed, otherwise the argument array.
+ * - `writeFile` decodes `Uint8Array` as text and sends a string; `mkdir` defaults `recursive` to `true`; `watch` registers via `WATCH` with `excludes: []` and `recursive: options?.recursive ?? true`, and `dispose()` sends `UNWATCH` once with the returned token.
+ * - `MountainCommands` is re-exported.
+ *
+ * ## Limits
+ *
+ * - `writeFile` ignores `IFileWriteOptions`; content is round-tripped through UTF-8 text.
+ * - `readFile` accepts a string, `Uint8Array` or number array from Mountain and throws `UnknownFileSystemError` for other shapes; `readdir` and `stat` validate only the top-level result shape.
+ * - `watch` swallows a synchronous `WATCH` failure by setting its handle to `null`; asynchronous watch errors are not surfaced.
  */
 
 import { invoke as TauriInvoke } from "@tauri-apps/api/core";
@@ -28,9 +41,9 @@ import { MountainCommands } from "./MountainCommands.js";
 // ============================================================================
 // Mountain IPC Commands
 
-// The generated `uri.d.ts` declares `URI.parse` as returning the private
-// `Uri` subclass whose `toJSON` signature is incompatible with the base
-// class; the runtime object is a URI, so narrow it once here.
+/**
+ * Narrows `URI.parse` to the base `URI` type because the generated `uri.d.ts` declares a private `Uri` subclass with an incompatible `toJSON` signature.
+ */
 const ParseURI = (Value: string): InstanceType<typeof URI> =>
 	URI.parse(Value) as unknown as InstanceType<typeof URI>;
 
@@ -142,9 +155,11 @@ function toDirectoryEntries(
 // Helper: Create provider with IPC access
 // ============================================================================
 
+/** Builds a `MountainFileSystemProvider` bound to the supplied invoke function. */
 const createProvider = (
 	invoke: (command: string, ...args: unknown[]) => Promise<unknown>,
 ) => {
+	/** URI-object file-system provider that maps operations onto Mountain IPC commands. */
 	class MountainFileSystemProvider implements IFileSystemProvider {
 		async readFile(uri: URI): Promise<Uint8Array> {
 			const path = uriToPath(uri);
@@ -490,6 +505,7 @@ function buildFileSystemService(): FileSystemProviderService {
 	} satisfies FileSystemProviderService;
 }
 
+/** Singleton FileSystemProvider service wired to Tauri IPC. */
 const FileSystemProvider = buildFileSystemService();
 
 // ============================================================================

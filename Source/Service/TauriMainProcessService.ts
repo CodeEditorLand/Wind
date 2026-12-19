@@ -1,11 +1,21 @@
 /**
+ * # Wind/Source/Service/TauriMainProcessService.ts: `IChannel` bridge from the workbench to Mountain, Cocoon and Mist.
+ *
  * @module TauriMainProcessService
  *
- * Drop-in replacement for VS Code's ElectronIPCMainProcessService.
- * Routes channel.call() through Tauri invoke to Mountain's WindServiceHandlers.
+ * ## Contract
  *
- * Zero console.* output. Tracing via performance.mark().
- * Build-baked OTEL bridge (OTELBridge.ts) collects marks automatically.
+ * - `TauriMainProcessService.getChannel(name)` returns one cached `IChannel` per name, resolving its route prefix with `ResolveRoute`.
+ * - `TauriChannel.call(command, argument, cancellationToken)` answers stub-listed commands from `StubChannels` first, then dispatches by the resolved tier: `Node` to Cocoon through `cocoon:request`, `WebSocket` to Mist when available, otherwise to `MountainIPCInvoke`; `NodeDeferred` falls back to Cocoon on `undefined` or on error.
+ * - Every Mountain and Cocoon request goes through `RequestWithCorrelation`, so an abort signal, cancellation token or timeout rejects with `CancelledError`.
+ * - Emits no `console.*` output; tracing uses `performance.mark`/`performance.measure` and the buffered `RenderDevLog` sink in dev builds.
+ * - `registerChannel` is a no-op; `dispose()` clears the channel cache; `InitializeWebSocket(port, secret)` delegates to `MistWebSocketTransport.Initialize`.
+ *
+ * ## Limits
+ *
+ * - Tier selection reads `import.meta.env.Tier*` or `globalThis.__LandTiers` once at module load and cannot change at runtime.
+ * - Cocoon receives the correlation id but does not honour cancellation yet.
+ * - `readFile` and `read` results on file-system channels are reshaped for the workbench; other channel results pass through unchanged.
  */
 
 import type { Event as VSCodeEvent } from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/common/event.js";
@@ -30,7 +40,7 @@ import {
 import { FileStat, LocalFileSystemChannel } from "./Generated/IPCStat.js";
 import * as MistWS from "./MistWebSocketTransport.js";
 
-// Inline trace - performance.mark() collected by build-baked OTELBridge.
+// Inline trace - performance.mark() collected by the build's trace bridge.
 const _Trace = (Tag: string, Message: string): void => {
 	try {
 		performance.mark(`land:${Tag}:${Message}`);
@@ -51,12 +61,16 @@ const _Trace = (Tag: string, Message: string): void => {
 // (`Tag`/`Message` + `tag`/`message`) so Tauri's param-case handling
 // doesn't require a guess - the Rust command coalesces whichever
 // arrived populated.
+/** Buffered dev-log entries awaiting the next flush. */
 const _DevLogBuffer: Array<{ Tag: string; Message: string }> = [];
 
+/** Entries dropped because the buffer was full in the current flush window. */
 let _DevLogDropped = 0;
 
+/** Pending flush timer, or `null` when no flush is scheduled. */
 let _DevLogFlushTimer: ReturnType<typeof setTimeout> | null = null;
 
+/** Flush buffered dev-log entries grouped by tag through `RenderDevLog`. */
 const _DevLogFlush = (): void => {
 	_DevLogFlushTimer = null;
 
@@ -116,6 +130,7 @@ const _DevLogFlush = (): void => {
 	}
 };
 
+/** Queue one dev-log line, dropping it when the buffer holds 20 entries, and schedule a flush. */
 const _DevLogForward = (Tag: string, Message: string): void => {
 	if (_DevLogBuffer.length >= 20) {
 		_DevLogDropped += 1;
@@ -136,8 +151,10 @@ const _DevLogForward = (Tag: string, Message: string): void => {
 // payloads. Every path is wrapped: a missing logger, a malformed error or
 // a re-entrant call degrades to a no-op rather than throwing into the IPC
 // path the warning is meant to observe.
+/** Channels already reported as stubbed, so each channel warns once. */
 const _WarnedStubChannels = new Set<string>();
 
+/** Convert an unknown thrown value to a string without throwing. */
 const _SafeError = (Value: unknown): string => {
 	try {
 		return String(Value);
@@ -146,6 +163,7 @@ const _SafeError = (Value: unknown): string => {
 	}
 };
 
+/** Report in dev builds, once per channel, that `Channel.Method` returned a static stub. */
 const WarnStub = (Channel: string, Method: string): void => {
 	try {
 		if (!import.meta.env.DEV) return;
@@ -162,6 +180,7 @@ const WarnStub = (Channel: string, Method: string): void => {
 	} catch {}
 };
 
+/** Report an IPC failure to the dev-log sink in dev builds. */
 const WarnFailure = (Operation: string, Error: unknown): void => {
 	try {
 		if (!import.meta.env.DEV) return;
@@ -181,8 +200,10 @@ const WarnFailure = (Operation: string, Error: unknown): void => {
 // persistently dead sink cannot flood the mark buffer. DEV-only and
 // non-throwing: a missing `performance`, an undefined error, a repeated
 // failure or a closed channel all degrade to no-ops.
+/** Count of dev-log sink failures seen so far. */
 let _DevLogSinkFailures = 0;
 
+/** Mark the first and every 100th dev-log sink failure on the tracing channel. */
 const _WarnDevLogSinkFailure = (Where: string, Err?: unknown): void => {
 	try {
 		if (!import.meta.env.DEV) return;
@@ -204,7 +225,8 @@ const _WarnDevLogSinkFailure = (Where: string, Err?: unknown): void => {
 };
 
 // Timed trace - wraps an async operation with start/end marks + measure.
-// OTELBridge picks up the measure as a span with real duration.
+// The build's trace bridge picks up the measure as a span with real duration.
+/** Mark the start and end of `MethodName` under `Tag`/`Label` and record a measure, rethrowing failures after marking them. */
 const _TimedTrace = async <T>(
 	Tag: string,
 
@@ -254,14 +276,17 @@ const _TimedTrace = async <T>(
 // `output` deliberately NOT fire-and-forget: Mountain's
 // `output:createOutputChannel`/`registerLogger` handlers return handles
 // the workbench callers consume, so those calls must round-trip.
+/** Channels whose `call` is fired without awaiting a reply. */
 const FireAndForgetChannels = new Set(["logger"]);
 
 // Channel-event → `sky://` Tauri event mapping lives in
 // `../IPC/ChannelEvent.js` so this service and Sky's binary-IPC loopback
 // read one table.
 
+/** Channels whose byte results are reshaped into `VSBuffer`-shaped objects for the workbench. */
 const FileSystemChannels = new Set([LocalFileSystemChannel]);
 
+/** File-system commands whose errors are wrapped with a VS Code `code` and `fileOperationResult`. */
 const FileSystemThrowCommands = new Set([
 	FileStat.Command,
 
@@ -300,6 +325,7 @@ const FileSystemThrowCommands = new Set([
 //   "Mountain"     (default) - all calls go to Mountain/Tauri IPC
 //   "NodeDeferred" - Mountain first; fall through to Cocoon on undefined/miss
 //   "Node"         - all calls go to Cocoon via cocoon:request (pure Node.js)
+/** Global IPC tier read from `import.meta.env.TierIPC` or `globalThis.__LandTiers`, defaulting to `"Mountain"`. */
 const _TierIPC: string =
 	(import.meta as any).env?.TierIPC ??
 	((globalThis as { __LandTiers?: Record<string, unknown> }).__LandTiers?.[
@@ -312,6 +338,7 @@ const _TierIPC: string =
 // resolved per-subsystem tier is "Node", the call bypasses Mountain even
 // when `_TierIPC === "Mountain"`. Falls back to `_TierIPC` for prefixes
 // without a per-subsystem tier mapping.
+/** Read `Tier<Name>` from `import.meta.env` or `globalThis.__LandTiers`, or `undefined` when unset. */
 function _ReadTier(Name: string): string | undefined {
 	const FromEnv = (import.meta as any).env?.[`Tier${Name}`] as
 		string | undefined;
@@ -395,6 +422,7 @@ const _RouteTier: Readonly<Record<string, string>> = {
 	tree: _TierTreeView,
 };
 
+/** Tier for `RoutePrefix`, falling back to `_TierIPC` when the prefix has no mapping. */
 function _ResolveTierForRoute(RoutePrefix: string | null): string {
 	if (!RoutePrefix) return _TierIPC;
 
@@ -408,6 +436,7 @@ function _ResolveTierForRoute(RoutePrefix: string | null): string {
 //
 // The correlation id rides along so a cancel names this request; Cocoon does
 // not honour it yet. A cancellation is re-thrown, never folded into undefined.
+/** Send `Method` to Cocoon through `cocoon:request`, returning `undefined` when Tauri invoke is unavailable or the call fails. */
 async function _InvokeViaNode(
 	Method: string,
 
@@ -447,6 +476,7 @@ async function _InvokeViaNode(
 // Tauri Invoke
 // ============================================================================
 
+/** Send `Method` to Mountain through the intercepted `MountainIPCInvoke`, reporting failures to the dev-log sink. */
 async function InvokeMountain(
 	Method: string,
 
@@ -518,6 +548,7 @@ async function InvokeMountain(
 // TauriChannel - implements IChannel
 // ============================================================================
 
+/** `IChannel` implementation dispatching one workbench channel through the tier and stub tables. */
 class TauriChannel implements IChannel {
 	constructor(
 		private readonly ChannelName: string,
@@ -525,6 +556,7 @@ class TauriChannel implements IChannel {
 		private readonly RoutePrefix: string | null,
 	) {}
 
+	/** Resolve `Command` through stubs, tiers or Mountain and adapt file-system results and errors. */
 	async call<T>(
 		Command: string,
 
@@ -808,6 +840,7 @@ class TauriChannel implements IChannel {
 		return undefined as T;
 	}
 
+	/** Subscribe to `Event`: bridged Tauri events, `readFileStream` reads, or a no-op disposable. */
 	listen<T>(Event: string, Argument?: unknown): VSCodeEvent<T> {
 		_Trace("ipc", `listen:${this.ChannelName}.${Event}`);
 
@@ -935,11 +968,14 @@ class TauriChannel implements IChannel {
 // TauriMainProcessService - implements IMainProcessService
 // ============================================================================
 
+/** Main-process channel service: caches one `TauriChannel` per requested name. */
 export class TauriMainProcessService {
 	declare readonly _serviceBrand: undefined;
 
+	/** Channels created by `getChannel`, keyed by name. */
 	private readonly Channels = new Map<string, TauriChannel>();
 
+	/** Trace the window id and, when `process.env.TierShim` is set and not `None`, load SwallowMap defaults and start the async shim modules. */
 	constructor(_WindowId: number) {
 		_Trace("ipc", `TauriMainProcessService:window=${_WindowId}`);
 
@@ -959,6 +995,7 @@ export class TauriMainProcessService {
 		}
 	}
 
+	/** Return the cached channel for `ChannelName`, creating it with `ResolveRoute`'s prefix on first use. */
 	getChannel(ChannelName: string): IChannel {
 		let Channel = this.Channels.get(ChannelName);
 
@@ -973,17 +1010,20 @@ export class TauriMainProcessService {
 		return Channel;
 	}
 
+	/** Accept a server channel registration; this service never dispatches to it. */
 	registerChannel(
 		_ChannelName: string,
 
 		_Channel: IServerChannel<string>,
 	): void {}
 
+	/** Drop every cached channel. */
 	dispose(): void {
 		this.Channels.clear();
 	}
 }
 
+/** Initialise the Mist WebSocket transport with `port` and `secret`. */
 export function InitializeWebSocket(port: number, secret: string): void {
 	MistWS.Initialize(port, secret);
 }

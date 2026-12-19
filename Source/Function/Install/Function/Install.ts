@@ -1,10 +1,18 @@
 /**
+ * # Wind/Source/Function/Install/Function/Install.ts: installs the Electron-shaped globals on `window.vscode` and `window.preloadGlobals`.
+ *
  * @module Function/Install/Function/Install
  *
- * Main entry point for Wind polyfill installation.
- * Creates and attaches Electron API shims to window.vscode.
+ * ## Contract
  *
- * Zero console.* output. Dev tracing via performance.mark().
+ * - `Install() -> Promise<void>`: returns resolved when `window` is undefined or `polyfillInstalled` is set; otherwise single-flights `Run()`, sets `polyfillInstalled = true` on success, clears `Pending` on failure so a later caller retries, and never rejects.
+ * - `Run()` resolves configuration via `ResolveConfiguration()`, installs `InstallDisposableLeakTracker()` when `IsLeakTrackingEnabled()`, assigns `window.preloadGlobals` and `window.vscode` (getter/setter `ipcRenderer` falling back to `window.__IPC_RENDERER__`, `process`, `context`, `webFrame`, `webUtils`, `ipcMessagePort.acquire`), then sets `window.__WIND_PRELOAD_READY__ = true`.
+ * - On error `Run()` marks `land:install:error`, calls `Fallback()`, and rethrows; `_Trace(Message)` records `performance.mark("land:install:<Message>")` and swallows mark failures.
+ *
+ * ## Limits
+ *
+ * - No `console.*` output; failures are observable only through performance marks, the fallback shim and a retry.
+ * - `webFrame.setZoomLevel` is a no-op and `webUtils.getPathForFile` returns `file.name`.
  */
 
 import {
@@ -15,12 +23,14 @@ import { CreateProcess } from "./CreateProcess.js";
 import { Fallback } from "./Fallback.js";
 import { ResolveConfiguration } from "./ResolveConfiguration.js";
 
+/** Records a `land:install:<Message>` performance mark, ignoring failures. */
 const _Trace = (Message: string): void => {
 	try {
 		performance.mark(`land:install:${Message}`);
 	} catch {}
 };
 
+/** Resolves configuration, attaches the globals, and falls back on failure before rethrowing. */
 async function Run(): Promise<void> {
 	try {
 		_Trace("start");
@@ -141,6 +151,7 @@ async function Run(): Promise<void> {
 	}
 }
 
+/** Single-flight promise for an in-progress install; cleared when `Run` fails. */
 let Pending: Promise<void> | undefined;
 
 /**

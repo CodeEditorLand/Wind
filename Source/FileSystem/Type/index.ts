@@ -1,8 +1,17 @@
 /**
+ * # Wind/Source/FileSystem/Type/index.ts: barrel for FileSystem value types and interfaces.
+ *
  * @module FileSystem/Type
- * @description
- * Type definitions for the FileSystem service.
+ *
  * @category Type
+ *
+ * ## Contract
+ *
+ * - Re-exports `FileType`, `URI`, the type-only `IStat`, `IFileWriteOptions`, `IWatchOptions`, `IDisposable`, `IFileSystemProvider` and `FileSystemError`, and the `FileSystemErrorCode` value from `FileSystemType.ts`.
+ *
+ * ## Limits
+ *
+ * - Barrel only; definitions live in `FileType.ts`, `URI.ts` and `FileSystemType.ts`.
  */
 
 export { FileType } from "./FileType.js";

@@ -1,19 +1,19 @@
 /**
+ * # Wind/Source/Shim/SwallowMap.ts: pattern-matching decision engine for intercepted IPC methods.
+ *
  * @module Wind/Shim/SwallowMap
- * @description
- * Pattern-matching decision engine for the Land Shim. Given a method name
- * (e.g., "statusbar:set", "scm:createSourceControl"), decides whether to:
  *
- *   SWALLOW     - Land handles it, VS Code never sees it
- *   PASSTHROUGH - VS Code handles it normally, Land doesn't interfere
- *   MIXED       - Both handle it, Land gatekeeps the response
- *   DISCARD     - Silently dropped (e.g., Microsoft telemetry)
+ * ## Contract
  *
- * Rules are loaded from a built-in default set. They can be extended at
- * runtime via `load()` for per-environment customization.
+ * - `SwallowMap.decide(method)` returns the action and redirect target of the first matching rule in insertion order, or `{ action: "PASSTHROUGH", redirectTo: "None" }` when none match.
+ * - `SwallowMap.load(rules)` replaces the ruleset; `loadDefaults()` prepends the generated provider rules and then the built-in status bar, SCM, search, terminal, output, file system, notification, dialog, quick input, keybinding, theme, configuration, telemetry, gallery and product rules.
+ * - `shouldSwallow` is true for `SWALLOW` and `DISCARD`; `redirectTarget` returns the rule's target for `SWALLOW` and `MIXED` and `"None"` otherwise.
+ * - A pattern starting with `^` or containing `.*` is compiled as a `RegExp`; any other pattern is a prefix match.
  *
- * Match order: rules are checked in insertion order. First match wins.
- * Default (no match): PASSTHROUGH to None.
+ * ## Limits
+ *
+ * - `decide` passes an empty `params` array to `rule.condition`, so conditions that inspect parameters never see them.
+ * - An invalid regular expression skips that rule silently.
  */
 
 import { Rules as GeneratedRules } from "../Generated/SwallowRules.js";

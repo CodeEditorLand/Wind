@@ -1,34 +1,49 @@
 /**
- * @module Service/MistWebSocketTransport
- * @description
- * Sky-side WebSocket transport for the Sky<->Cocoon direct path (B7-S6).
- * Replaces Mountain gRPC hop for extension-API traffic (~95% of IPC volume).
+ * # Wind/Source/Service/MistWebSocketTransport.ts: WebSocket RPC transport to Mist with per-call deadlines and reconnect backoff.
  *
- * Auth: secret as WebSocket subprotocol (new WebSocket(url, [secret])) or
- *       URL query param (?secret=<hex>).
- * Reconnect: exponential backoff 100ms->5s, dead after 30s.
- * RPC: every invoke() call has a per-call deadline (default 5s, hard ceiling
- *      15s); a silent peer rejects with MistTimeoutError and logs a warning.
+ * @module Service/MistWebSocketTransport
+ *
+ * ## Contract
+ *
+ * - `Initialize(port, secret)` connects once to `ws://127.0.0.1:<port>/?secret=<secret>` with `<secret>` also sent as the WebSocket subprotocol; later calls are ignored.
+ * - `IsAvailable()` is true only when the socket is open and the transport has not been declared dead.
+ * - `invoke(method, params, TimeoutMs?)` sends `{ id, method, params }` and rejects with `MistTimeoutError` when the reply misses the deadline; the deadline defaults to `DEFAULT_TIMEOUT_MS` (5000 ms), is clamped to `MAX_TIMEOUT_MS` (15000 ms), and an invalid value logs a warning and falls back to the default.
+ * - `notify(method, params)` sends `{ id: null, method, params }` and ignores send errors.
+ * - A closed socket drains pending calls with an error and reconnects after `_BackoffSteps` delays (100 ms to 5000 ms); after 30 s of failed attempts the transport is marked dead and pending calls are drained.
+ *
+ * ## Limits
+ *
+ * - A malformed reply frame is dropped and warned at most `_ParseWarnLimit` (5) times per `_ParseWarnWindowMs` (10 s); the waiting call still times out rather than failing immediately.
+ * - `invoke` rejects with a plain `Error` when the socket is not open.
+ * - A closed socket always reconnects until the 30 s dead threshold; `ResetTransport()` is the only way to restart after that.
  */
 
+/** Open socket, or `null` before connect and after close. */
 let _ws: WebSocket | null = null;
 
+/** Connection target captured by `Initialize`. */
 let _config: { port: number; secret: string } | null = null;
 
+/** Resolve/reject callbacks of in-flight requests, keyed by request id. */
 const _pending = new Map<number, (result: unknown, error?: string) => void>();
 
 /** Method name per in-flight id, so a malformed reply can name its own call. */
 const _methods = new Map<number, string>();
 
 // --- Rate-limited malformed-reply warnings (D16-I3) -------------------------
+/** Length of the malformed-reply warning window in milliseconds. */
 const _ParseWarnWindowMs = 10_000;
 
+/** Maximum malformed-reply warnings emitted per window. */
 const _ParseWarnLimit = 5;
 
+/** Start timestamp of the current warning window. */
 let _ParseWarnStart = 0;
 
+/** Warnings emitted in the current window. */
 let _ParseWarnCount = 0;
 
+/** Warnings suppressed since the last window reset. */
 let _ParseWarnSuppressed = 0;
 
 /** Best-effort id recovery from a raw frame that failed `JSON.parse`. */
@@ -98,16 +113,22 @@ function _WarnMalformedReply(
 /** Per-call deadline handles, keyed by the same request id as `_pending`. */
 const _timers = new Map<number, ReturnType<typeof setTimeout>>();
 
+/** Next request id handed to `invoke`. */
 let _nextID = 1;
 
+/** True once the transport has exhausted its 30 s reconnect window. */
 let _dead = false;
 
+/** Reconnect attempts made in the current window. */
 let _reconnectAttempts = 0;
 
+/** Start timestamp of the current reconnect window. */
 let _reconnectStart = 0;
 
+/** Pending reconnect timer, or `null` when none is scheduled. */
 let _reconnectTimer: ReturnType<typeof setTimeout> | null = null;
 
+/** Elapsed time after which a reconnect loop is declared dead. */
 const _DeadAfterMs = 30_000;
 
 /** Default per-call RPC deadline (ms) when `TimeoutMs` is omitted or invalid. */
@@ -116,14 +137,17 @@ const DEFAULT_TIMEOUT_MS = 5_000;
 /** Hard upper bound on any per-call RPC deadline (ms); mirrors Vine's DefaultRequestTimeoutMs. */
 const MAX_TIMEOUT_MS = 15_000;
 
+/** Reconnect delays in milliseconds, indexed by attempt count. */
 const _BackoffSteps = [100, 200, 400, 1_000, 2_000, 5_000] as const;
 
+/** Record a performance mark, ignoring hosts without `performance`. */
 const _Trace = (Tag: string, Message: string): void => {
 	try {
 		performance.mark(`land:${Tag}:${Message}`);
 	} catch {}
 };
 
+/** Backoff delay for the current reconnect attempt, clamped to the last step. */
 function _BackoffMs(): number {
 	const Index = Math.min(_reconnectAttempts, _BackoffSteps.length - 1);
 
@@ -132,10 +156,13 @@ function _BackoffMs(): number {
 
 /** A per-call RPC deadline elapsed with no reply from the peer. */
 export class MistTimeoutError extends Error {
+	/** Method name of the timed-out request. */
 	readonly Method: string;
 
+	/** Request id of the timed-out call. */
 	readonly Id: number;
 
+	/** Effective deadline that elapsed, in milliseconds. */
 	readonly TimeoutMs: number;
 
 	constructor(Method: string, Id: number, TimeoutMs: number) {
@@ -191,6 +218,7 @@ function _ClearTimer(Id: number): void {
 	}
 }
 
+/** Fail every pending call with `Reason`, clearing its timer and method record. */
 function _DrainPending(Reason: string): void {
 	if (_pending.size > 0)
 		console.warn(
@@ -208,6 +236,7 @@ function _DrainPending(Reason: string): void {
 	_pending.clear();
 }
 
+/** Open one WebSocket connection and wire its message, close and error handlers. */
 function _Connect(): void {
 	if (!_config || _dead) return;
 
@@ -304,6 +333,7 @@ function _Connect(): void {
 	}
 }
 
+/** Schedule the next reconnect, or mark the transport dead after `_DeadAfterMs`. */
 function _ScheduleReconnect(): void {
 	if (_dead || !_config) return;
 
@@ -322,6 +352,7 @@ function _ScheduleReconnect(): void {
 	_reconnectTimer = setTimeout(_Connect, _BackoffMs());
 }
 
+/** Set the connection target and open the first connection; ignored after the first call. */
 export function Initialize(port: number, secret: string): void {
 	if (_config) return;
 
@@ -334,6 +365,7 @@ export function Initialize(port: number, secret: string): void {
 	_Connect();
 }
 
+/** Clear the reconnect timer and dead flag, then reconnect to the configured target. */
 export function ResetTransport(): void {
 	if (!_config) return;
 
@@ -352,10 +384,12 @@ export function ResetTransport(): void {
 	_Connect();
 }
 
+/** True when the transport is not dead and its socket is open. */
 export function IsAvailable(): boolean {
 	return !_dead && _ws !== null && _ws.readyState === WebSocket.OPEN;
 }
 
+/** Send one RPC and resolve with the peer's reply, or reject on timeout or send failure. */
 export function invoke(
 	method: string,
 
@@ -419,6 +453,7 @@ export function invoke(
 	});
 }
 
+/** Send a notification with a `null` id and ignore send failures. */
 export function notify(method: string, params: unknown[]): void {
 	if (!IsAvailable() || !_ws) return;
 

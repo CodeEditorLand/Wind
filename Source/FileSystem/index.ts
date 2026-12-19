@@ -1,9 +1,18 @@
 /**
+ * # Wind/Source/FileSystem/index.ts: public barrel for the FileSystem service, types and errors.
+ *
  * @module FileSystem
- * @description
- * FileSystemProvider service for VSCode-like file system operations.
- * Provides access to Mountain's file system through Tauri IPC.
+ *
  * @category Service
+ *
+ * ## Contract
+ *
+ * - Re-exports the default `FileSystemProvider` and `MountainCommands` from `Implementation/FileSystemProviderImplementation.js`.
+ * - Re-exports the `FileSystemProviderService` interface type, the `FileSystemType.ts` types and `FileSystemErrorCode`, `FileType`, `URI`, and the error classes, guard functions and `toFileSystemProviderError` from `Error/FileSystemProviderError.js`.
+ *
+ * ## Limits
+ *
+ * - Barrel only; it defines no service logic.
  */
 
 // ============================================================================

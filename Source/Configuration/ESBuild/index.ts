@@ -1,7 +1,15 @@
 /**
+ * # Wind/Source/Configuration/ESBuild/index.ts: main barrel for ESBuild configuration constants and config objects.
+ *
  * @module Configuration/ESBuild
- * @description
- * Main re-export module for ESBuild configuration.
+ *
+ * ## Contract
+ *
+ * - Re-exports all `EnvironmentConstant` bindings, `sep`/`posix` from `PathConstant`, and the `BaseConfig`, `TargetConfig` and `CompileConfig` default exports.
+ *
+ * ## Limits
+ *
+ * - Barrel only; it defines no options of its own.
  */
 
 // Environment constants

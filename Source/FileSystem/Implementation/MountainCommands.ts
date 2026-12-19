@@ -1,14 +1,21 @@
 /**
+ * # Wind/Source/FileSystem/Implementation/MountainCommands.ts: Mountain IPC command names for file-system operations.
+ *
  * @module FileSystem/Implementation/MountainCommands
  *
- * Mountain IPC command names for file-system operations. Every value is read
- * from the generated `IPC/Channel.ts` mirror of
- * `Element/Common/Configuration/Source/IPC/Channel.rs`; no wire string is
- * spelled here.
+ * ## Contract
+ *
+ * - Maps each operation (`COPY`, `DELETE`, `MKDIR`, `MOVE`, `READ`, `READDIR`, `RMDIR`, `STAT`, `UNWATCH`, `WATCH`, `WRITE`) to a channel value read from the generated `IPC/Channel.ts` mirror of `Element/Common/Configuration/Source/IPC/Channel.rs`.
+ * - `RMDIR` aliases `Channel.FileDelete` because Mountain has no separate `rmdir`.
+ *
+ * ## Limits
+ *
+ * - No wire string is spelled here; values change with the generated channel registry.
  */
 
 import Channel from "../../IPC/Channel.js";
 
+/** Mountain IPC command names keyed by file-system operation. */
 export const MountainCommands = {
 	COPY: Channel.FileCopy,
 
@@ -18,11 +25,11 @@ export const MountainCommands = {
 
 	MOVE: Channel.FileMove,
 
-	/** Mountain has no separate `rmdir`; delete handles both files and dirs. */
 	READ: Channel.FileRead,
 
 	READDIR: Channel.FileReaddir,
 
+	/** Mountain has no separate `rmdir`; delete handles both files and dirs. */
 	RMDIR: Channel.FileDelete,
 
 	STAT: Channel.FileStat,

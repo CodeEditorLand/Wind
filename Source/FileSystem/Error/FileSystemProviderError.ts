@@ -1,8 +1,21 @@
 /**
+ * # Wind/Source/FileSystem/Error/FileSystemProviderError.ts: typed FileSystem errors whose `name` matches VS Code's provider-error token.
+ *
  * @module FileSystem/Error/FileSystemProviderError
- * @description
- * Error types for FileSystemProvider operations.
+ *
  * @category Error
+ *
+ * ## Contract
+ *
+ * - `FileSystemProviderError(message, code, cause?) -> FileSystemProviderError`: sets `name` to `${token} (FileSystemError)` via `VsCodeErrorCodeToken` (`FileNotFound -> EntryNotFound`, `FileExists -> EntryExists`, `NoPermissions -> NoPermissions`, others -> `Unknown`), plus `_tag` and `code`.
+ * - Each subclass (`FileNotFoundError`, `FileExistsError`, `PermissionError`, `InvalidPathError`, `NotSupportedError`, `UnknownFileSystemError`) fixes its message prefix, code and `_tag`.
+ * - `toFileSystemProviderError(error, context, contextValue?) -> FileSystemProviderError`: returns an existing `FileSystemProviderError` unchanged, otherwise infers a subclass from lowercase message tokens (`not found`/`no such`, `exists`, `permission`/`denied`, `invalid`/`malformed`) or wraps as `UnknownFileSystemError` with `${context} (${contextValue}): ${message}`.
+ * - `is*Error` guards check `instanceof` the matching class.
+ *
+ * ## Limits
+ *
+ * - Message-based inference can misclassify; only `FileSystemProviderError` instances are recognised without inspecting the message.
+ * - Original error details survive only as `cause`.
  */
 
 import { FileSystemErrorCode } from "../Type/FileSystemType.js";
@@ -48,8 +61,10 @@ const VsCodeErrorCodeToken: Record<FileSystemErrorCode, string> = {
  * `Unable to write file '.../output_<ts>/tasks.log' (Error: Failed to stat file ...)`.
  */
 export class FileSystemProviderError extends Error {
+	/** Discriminator naming the concrete error subclass. */
 	_tag: string;
 
+	/** Wind error code supplied at construction. */
 	readonly code: FileSystemErrorCode;
 
 	constructor(message: string, code: FileSystemErrorCode, cause?: unknown) {
@@ -225,7 +240,7 @@ export function isUnknownFileSystemError(
 // ============================================================================
 
 /**
- * Convert a generic error to a FileSystemProviderError
+ * Converts any thrown value into a `FileSystemProviderError`, returning an existing one unchanged and otherwise inferring the subclass from message keywords or falling back to `UnknownFileSystemError`.
  * @param error - Error to convert
  * @param context - Additional context (e.g., path, operation)
  * @param contextValue - Specific context value (e.g., actual path)

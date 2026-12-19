@@ -1,8 +1,20 @@
 /**
+ * # Wind/Source/FileSystem/Type/FileSystemType.ts: FileSystem interfaces, error class and error codes matching VS Code's provider shapes.
+ *
  * @module FileSystem/Type/FileSystemType
- * @description
- * Type definitions for file system operations matching VSCode's IFileSystemProvider interface.
+ *
  * @category Type
+ *
+ * ## Contract
+ *
+ * - Declares `IStat`, `IFileWriteOptions`, `IWatchOptions`, `IDisposable`, `IFileSystemProvider`, `FileSystemError` and `FileSystemErrorCode`.
+ * - `IFileSystemProvider` operates on `URI` objects; `watch` is optional; `stat` returns `IStat`; `mkdir` takes `{ recursive: boolean }` when options are supplied.
+ * - `FileSystemError` sets `name = "FileSystemError"` and exposes the supplied `FileSystemErrorCode` as `code`.
+ * - `FileSystemErrorCode` is a string enum: `FileNotFound`, `FileExists`, `NoPermissions`, `InvalidPath`, `NotSupported`, `Unknown`.
+ *
+ * ## Limits
+ *
+ * - Declarations only apart from the `FileSystemError` constructor; no operation behaviour is defined here.
  */
 
 // ============================================================================
@@ -14,16 +26,22 @@ import type { URI } from "./URI.js";
 
 /** File metadata, matching VS Code's IStat shape. */
 export interface IStat {
+	/** Entry kind from `FileType`. */
 	type: FileType;
 
+	/** Creation time in milliseconds since the epoch. */
 	ctime: number;
 
+	/** Last modification time in milliseconds since the epoch. */
 	mtime: number;
 
+	/** Size in bytes. */
 	size: number;
 
+	/** Whether the entry is read-only. */
 	readonly?: boolean;
 
+	/** Optional POSIX permission bits. */
 	permissions?: number;
 }
 

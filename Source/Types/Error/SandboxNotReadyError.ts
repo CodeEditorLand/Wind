@@ -1,15 +1,24 @@
 /**
+ * # Wind/Source/Types/Error/SandboxNotReadyError.ts: error thrown when the sandbox has not been initialized.
+ *
  * @module Types/Error/SandboxNotReadyError
- * @description
- * Error thrown when the sandbox has not been initialized.
- * Occurs when code attempts to access window.vscode before preload script executes.
+ *
  * @category Error
+ *
+ * ## Contract
+ *
+ * - `SandboxNotReadyError` is an `Error` with `_tag = "SandboxNotReadyError"` and the message `window.vscode is not initialized. Preload script not executed.`.
+ *
+ * ## Limits
+ *
+ * - Carries no host or timing information about the failed preload.
  */
 
 /**
- * Sandbox not ready error
+ * Error raised when `window.vscode` is accessed before the preload script runs.
  */
 export class SandboxNotReadyError extends Error {
+	/** Discriminant tag naming this error kind. */
 	readonly _tag = "SandboxNotReadyError";
 
 	constructor() {

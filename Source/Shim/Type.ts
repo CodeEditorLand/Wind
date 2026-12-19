@@ -1,14 +1,19 @@
 /**
- * @module Wind/Shim/Type
- * @description
- * Core types for the Land Shim system. Shared between Wind and
- * Cocoon. Gated behind TierShim env var.
+ * # Wind/Source/Shim/Type.ts: shared types for the Land Shim decision engine and redirect bus.
  *
- * These types define the contract for the SwallowMap decision engine and
- * the RedirectBus that routes swallowed events to Land services.
+ * @module Wind/Shim/Type
+ *
+ * ## Contract
+ *
+ * - `ShimLevel` enumerates the five build-time activation levels: `None`, `Proxy`, `Replace`, `Own`, `Preempt`.
+ * - `SwallowAction`, `RedirectTarget`, `SwallowRule`, `SwallowDecision`, `RedirectHandler`, `FlowDirection` and `ShimEvent` describe what the shim does with an intercepted IPC method.
+ *
+ * ## Limits
+ *
+ * - Declaration-only module; it defines no matching or routing logic.
  */
 
-/** Shim activation level — read from TierShim env var at build time */
+/** Shim activation level - read from TierShim env var at build time */
 export type ShimLevel = "None" | "Proxy" | "Replace" | "Own" | "Preempt";
 
 /** What to do with an intercepted event */
@@ -28,14 +33,16 @@ export interface SwallowRule {
 	/** Where to redirect swallowed events */
 	redirectTo: RedirectTarget;
 
-	/** Optional runtime condition — if present, must return true to swallow */
+	/** Optional runtime condition - if present, must return true to swallow */
 	condition?: (method: string, params: unknown[]) => boolean;
 }
 
 /** The decision produced by the SwallowMap for a given method */
 export interface SwallowDecision {
+	/** Action chosen by the first matching rule. */
 	action: SwallowAction;
 
+	/** Target the event is routed to when the action swallows it. */
 	redirectTo: RedirectTarget;
 }
 

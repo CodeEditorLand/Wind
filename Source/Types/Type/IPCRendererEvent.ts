@@ -1,11 +1,20 @@
 /**
+ * # Wind/Source/Types/Type/IPCRendererEvent.ts: placeholder type for IPC renderer event payloads.
+ *
  * @module Types/Type/IPCRendererEvent
- * @description
- * Type definition for IPC renderer event listener callbacks.
+ *
  * @category Type
+ *
+ * ## Contract
+ *
+ * - `IPCRendererEvent` is an alias for `unknown`; listeners must narrow the payload themselves.
+ *
+ * ## Limits
+ *
+ * - Type only; it carries no event shape.
  */
 
 /**
- * IPC Renderer event type
+ * Payload type passed to IPC renderer event listeners.
  */
 export type IPCRendererEvent = unknown;

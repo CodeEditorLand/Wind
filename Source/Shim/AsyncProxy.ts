@@ -1,20 +1,20 @@
 /**
+ * # Wind/Source/Shim/AsyncProxy.ts: wraps the eight global async primitives to batch zero-delay timeouts.
+ *
  * @module Wind/Shim/AsyncProxy
- * @description
- * Intercepts setTimeout, setInterval, requestAnimationFrame, and
- * requestIdleCallback to route async scheduling through Land's scheduler.
  *
- * When TierShim is active, Land's scheduler can batch, throttle, or
- * reorder async work for better performance and consistent ordering
- * with Land's service lifecycle.
+ * ## Contract
  *
- * Batching strategy:
- *   - Timers within the same microtask are coalesced into a single batch
- *   - requestAnimationFrame callbacks are aligned with Land's render cycle
- *   - requestIdleCallback delegates to Land's idle detection
+ * - `installAsyncProxy()` returns immediately when `Gate.IsEnabled` is false; otherwise it replaces `setTimeout`, `clearTimeout`, `setInterval`, `clearInterval`, `requestAnimationFrame`, `cancelAnimationFrame`, `requestIdleCallback` and `cancelIdleCallback` on `globalThis`.
+ * - A `setTimeout` with a missing or non-positive delay is queued and dispatched together in one batch scheduled with the captured original `setTimeout(flushBatch, 0)`.
+ * - A `setTimeout` with a positive delay, every `setInterval`, and the animation-frame and idle-callback pairs delegate to the captured originals.
+ * - String callbacks passed to `setTimeout` or `setInterval` are evaluated through indirect `eval`.
  *
- * Gated behind TierShim - when TierShim=None, esbuild dead-code-eliminates
- * this entire module.
+ * ## Limits
+ *
+ * - `requestAnimationFrame` and `requestIdleCallback` wrappers are pure passthrough; they add no scheduling or ordering.
+ * - `setInterval` and non-zero `setTimeout` return the original handle, not the synthetic counter; only zero-delay timeouts and intervals return synthetic handles, and clearing a synthetic interval handle maps back through `ActiveIntervals`.
+ * - Errors thrown by batched callbacks are swallowed.
  */
 
 import { IsEnabled } from "./Gate.js";
@@ -32,11 +32,8 @@ type AnyCallback = (...args: any[]) => void;
 
 /**
  * Real async primitives captured at module init.
- * Used as the fallthrough when TierShim is disabled and as the
- * underlying dispatch mechanism for non-zero-delay timers.
- *
- * When TierShim=None, esbuild dead-code-eliminates this entire module,
- * so the eager bind here has zero cost.
+ * Used as the underlying dispatch mechanism for non-zero-delay timers,
+ * intervals and the animation-frame/idle pairs.
  */
 const Originals = {
 	cancelAnimationFrame: globalThis.cancelAnimationFrame?.bind(globalThis),
@@ -98,6 +95,7 @@ let NextHandle = 1;
 // Batch flush logic
 // ──────────────────────────────────────
 
+/** Dispatch every queued zero-delay timeout and clear the queue. */
 function flushBatch(): void {
 	BatchScheduled = false;
 
@@ -114,12 +112,13 @@ function flushBatch(): void {
 	}
 }
 
+/** Schedule one `flushBatch` call on the next macrotask if none is pending. */
 function scheduleBatch(): void {
 	if (BatchScheduled) return;
 
 	BatchScheduled = true;
 
-	// Use a microtask to flush after current synchronous work completes
+	// Flush on the next macrotask with the captured original timer
 	Originals.setTimeout(flushBatch, 0);
 }
 
@@ -127,6 +126,7 @@ function scheduleBatch(): void {
 // setTimeout interception
 // ──────────────────────────────────────
 
+/** Build the replacement `setTimeout` that batches zero-delay callbacks. */
 function createProxySetTimeout(): typeof Originals.setTimeout {
 	return function proxySetTimeout(
 		callback: ((...args: any[]) => void) | string,
@@ -185,6 +185,7 @@ function createProxySetTimeout(): typeof Originals.setTimeout {
 // setInterval interception
 // ──────────────────────────────────────
 
+/** Build the replacement `setInterval` that tracks synthetic handles. */
 function createProxySetInterval(): typeof Originals.setInterval {
 	return function proxySetInterval(
 		callback: ((...args: any[]) => void) | string,
@@ -226,6 +227,7 @@ function createProxySetInterval(): typeof Originals.setInterval {
 // clearTimeout / clearInterval interception
 // ──────────────────────────────────────
 
+/** Build the replacement `clearTimeout` that drops a queued synthetic handle or forwards to the original. */
 function createProxyClearTimeout(): typeof Originals.clearTimeout {
 	return function proxyClearTimeout(handle?: number): void {
 		if (handle === undefined) return;
@@ -246,6 +248,7 @@ function createProxyClearTimeout(): typeof Originals.clearTimeout {
 	} as typeof Originals.clearTimeout;
 }
 
+/** Build the replacement `clearInterval` that maps synthetic handles back to real ones. */
 function createProxyClearInterval(): typeof Originals.clearInterval {
 	return function proxyClearInterval(handle?: number): void {
 		if (handle === undefined) return;
@@ -272,6 +275,7 @@ function createProxyClearInterval(): typeof Originals.clearInterval {
 // requestAnimationFrame interception
 // ──────────────────────────────────────
 
+/** Build a passthrough `requestAnimationFrame` wrapper, returning `0` when the host lacks one. */
 function createProxyRequestAnimationFrame(): typeof Originals.requestAnimationFrame {
 	return function proxyRequestAnimationFrame(
 		callback: FrameRequestCallback,
@@ -282,6 +286,7 @@ function createProxyRequestAnimationFrame(): typeof Originals.requestAnimationFr
 	} as typeof Originals.requestAnimationFrame;
 }
 
+/** Build a passthrough `cancelAnimationFrame` wrapper. */
 function createProxyCancelAnimationFrame(): typeof Originals.cancelAnimationFrame {
 	return function proxyCancelAnimationFrame(handle: number): void {
 		if (Originals.cancelAnimationFrame) {
@@ -294,6 +299,7 @@ function createProxyCancelAnimationFrame(): typeof Originals.cancelAnimationFram
 // requestIdleCallback interception
 // ──────────────────────────────────────
 
+/** Build a passthrough `requestIdleCallback` wrapper, returning `0` when the host lacks one. */
 function createProxyRequestIdleCallback(): typeof Originals.requestIdleCallback {
 	return function proxyRequestIdleCallback(
 		callback: IdleRequestCallback,
@@ -306,6 +312,7 @@ function createProxyRequestIdleCallback(): typeof Originals.requestIdleCallback 
 	} as typeof Originals.requestIdleCallback;
 }
 
+/** Build a passthrough `cancelIdleCallback` wrapper. */
 function createProxyCancelIdleCallback(): typeof Originals.cancelIdleCallback {
 	return function proxyCancelIdleCallback(handle: number): void {
 		if (Originals.cancelIdleCallback) {
@@ -319,11 +326,11 @@ function createProxyCancelIdleCallback(): typeof Originals.cancelIdleCallback {
 // ──────────────────────────────────────
 
 /**
- * Install async proxy interceptors. Captures originals and replaces
- * all 8 async primitives with Land-scheduler-aware wrappers.
+ * Install async proxy interceptors by replacing all eight global async
+ * primitives with the wrappers built here.
  *
  * Must be called once at startup before any application code runs.
- * When TierShim=None, this is a no-op.
+ * Returns immediately when the shim is disabled.
  */
 export default function installAsyncProxy(): void {
 	if (!IsEnabled) return;

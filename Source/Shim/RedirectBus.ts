@@ -1,16 +1,17 @@
 /**
+ * # Wind/Source/Shim/RedirectBus.ts: registration and routing of handlers for swallowed IPC events.
+ *
  * @module Wind/Shim/RedirectBus
- * @description
- * Event bus that routes swallowed events to the correct Land service.
- * Handlers register for method patterns; when a swallowed event arrives,
- * the first matching handler processes it.
  *
- * Handler registration is lazy - services register during their
- * bootstrap phase. If no handler matches, the event is forwarded
- * to the fallback (Mountain IPC passthrough).
+ * ## Contract
  *
- * This is the CENTRAL NERVOUS SYSTEM of the shim architecture.
- * Every swallowed event flows through here.
+ * - `RedirectBus.register(handler)` replaces an existing handler with the same `pattern` or appends it; `unregister(pattern)` removes it.
+ * - `RedirectBus.route(method, params)` invokes the first handler whose pattern matches `method` (regex when it starts with `^` or contains `.*`, prefix otherwise) and resolves with its result.
+ * - A handler that throws is logged and the error rethrown.
+ *
+ * ## Limits
+ *
+ * - With no matching handler, `route` logs a warning and resolves `undefined`; it does not forward the event anywhere.
  */
 
 import type { RedirectHandler } from "./Type.js";

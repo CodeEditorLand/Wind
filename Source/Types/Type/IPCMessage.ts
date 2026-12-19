@@ -1,17 +1,27 @@
 /**
+ * # Wind/Source/Types/Type/IPCMessage.ts: channel-and-arguments envelope carried over IPC.
+ *
  * @module Types/Type/IPCMessage
- * @description
- * IPC message envelope type.
- * Represents a message sent through the IPC channel.
+ *
  * @see {@link Types/Interface/IPCRenderer} Related IPC renderer interface
  * @category Type
+ *
+ * ## Contract
+ *
+ * - `IPCMessage` pairs the target `channel` with a readonly `args` list.
+ *
+ * ## Limits
+ *
+ * - Type only; it defines no serialisation or validation.
  */
 
 /**
- * IPC message interface
+ * Message envelope sent through the IPC channel.
  */
 export interface IPCMessage {
+	/** Channel the message is addressed to. */
 	readonly channel: string;
 
+	/** Positional arguments carried by the message. */
 	readonly args: ReadonlyArray<unknown>;
 }
