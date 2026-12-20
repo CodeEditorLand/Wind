@@ -1,16 +1,28 @@
 {
 	"$schema": "https://json.schemastore.org/tsconfig",
 	"compilerOptions": {
+		"allowArbitraryExtensions": true,
 		"allowImportingTsExtensions": false,
+		"allowJs": true,
 		"allowSyntheticDefaultImports": true,
+		"allowUmdGlobalAccess": false,
+		"allowUnreachableCode": false,
+		"allowUnusedLabels": false,
+		"alwaysStrict": true,
+		"assumeChangesOnlyAffectDirectDependencies": true,
+		"checkJs": true,
 		"declaration": true,
 		"declarationMap": true,
+		"disableReferencedProjectLoad": false,
 		"emitDeclarationOnly": true,
 		"emitDecoratorMetadata": true,
 		"esModuleInterop": true,
 		"exactOptionalPropertyTypes": true,
 		"experimentalDecorators": true,
 		"forceConsistentCasingInFileNames": true,
+		"ignoreDeprecations": "6.0",
+		"isolatedModules": true,
+		"jsx": "preserve",
 		"lib": ["ESNext", "DOM", "DOM.Iterable"],
 		"module": "ESNext",
 		"moduleResolution": "Bundler",
@@ -50,6 +62,7 @@
 				"transform": "@effect/language-service/transform"
 			}
 		],
+		"resolveJsonModule": true,
 		"rootDir": "./Source",
 		"skipLibCheck": true,
 		"strict": true,
@@ -58,7 +71,9 @@
 		"strictNullChecks": true,
 		"strictPropertyInitialization": true,
 		"target": "ESNext",
+		"types": ["node", "@types/node"],
 		"useDefineForClassFields": true,
+		"verbatimModuleSyntax": true,
 		"composite": true
 	},
 	"exclude": [
@@ -68,6 +83,5 @@
 		"node_modules",
 		"Target"
 	],
-	"extends": "@playform/build/tsconfig",
 	"include": ["Source"]
 }

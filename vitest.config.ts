@@ -7,6 +7,7 @@
  *
  * - Defines `__DEV__` as `"true"`, `__INCREMENT__` as `"test"` and `__TRACK_DISPOSABLES__` as `"true"` for every test.
  * - Includes only `.test.ts` files under `Test/` recursively.
+ * - Pins the transform tsconfig to `./tsconfig.check.json` so Vite's oxc transform reads the Wind project config (and its `Test` include) instead of discovering a workspace-level `jsconfig.json`.
  *
  * ## Limits
  *
@@ -28,4 +29,6 @@ export default defineConfig({
 	test: {
 		include: ["Test/**/*.test.ts"],
 	},
+
+	tsconfig: "./tsconfig.check.json",
 });
