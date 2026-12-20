@@ -34,11 +34,11 @@ Rest)
 		exit 1
 	fi
 
-	"$RestBinary" compile \
-		--input Source \
-		--output Target \
-		--module esmodule \
-		--target esnext \
+	"$RestBinary" Compile \
+		--Input Source \
+		--Output Target \
+		--Module esmodule \
+		--Target esnext \
 		--Exclude "node_modules,.d.ts,/test/"
 	;;
 
