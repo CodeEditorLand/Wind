@@ -1,0 +1,1178 @@
+/**
+ * # Wind/Source/Configuration/Route.ts: Wind's single reader of the Route/Variant manifest.
+ *
+ * @module Configuration/Route
+ *
+ * ## Contract
+ *
+ * - `Route` is the one record Wind consumes: `Name`, `Variant`, `Shell`,
+ *   `Workbench`, `ExtensionHost`, `Transport`, `Compile`, `ProductFlavor`,
+ *   `Flavor`, `Tiers` and `Digest`. Shell is `Tauri|Browser|Node|Electron`,
+ *   Workbench is `Server|Static|Bundled|Sky|RemoteWeb`, ExtensionHost is
+ *   `ServerNode|CocoonNode|GroveWasm|WebWorker|None`, Transport is
+ *   `ServerWS|TauriIPC|TauriChannel|TauriEvents|ElectronIPC|None`, Compile is
+ *   a list of `Server|Static|ExtensionHost|IPC`.
+ * - `ResolveRoute(Env?)` reads the flat manifest fields `LandRoute`, `LandShell`,
+ *   `LandWorkbench`, `LandExtensionHost`, `LandTransport`, `LandCompile`,
+ *   `LandVariant`, `LandProfile`, `LandFlavor` when present; otherwise it maps
+ *   the legacy build environment (`Variant`, `TierExtensionHost`,
+ *   `ProductFlavor`, `Tier*`) through `ShellVariants`, `Profiles` and `Overlays`.
+ *   Every existing profile, overlay and Sky shell variant is preserved as a
+ *   mapping; none is deleted.
+ * - `Tiers` comes from the generated `Utility/Tier.ts` defaults merged with any
+ *   `Tier*` keys in `Env`; `TierOf(Route, Name)` returns one tier value. No
+ *   Wind module reads `Tier*` from the environment directly.
+ * - `ValidateRoute(Route)` returns errors naming the offending field:
+ *   `Workbench=Server` needs `ExtensionHost=ServerNode`, `Transport=ServerWS`
+ *   and `Compile` including `Server`; `Transport=ServerWS` needs
+ *   `Workbench=Server|RemoteWeb`; `Transport=TauriIPC|TauriChannel|TauriEvents`
+ *   needs `Shell=Tauri`; `Shell=Electron` needs `Transport=ElectronIPC`;
+ *   `Shell!=Tauri` forbids `TauriIPC|TauriChannel|TauriEvents`; `ExtensionHost=None`
+ *   forbids `Compile` including `ExtensionHost`. `ResolveRoute` throws
+ *   `Route.Refused: ...` on any violation.
+ * - `SelectTransport(Route)` returns `{ Renderer, LegacyEvents }`: `TauriEvents`
+ *   selects the legacy `sky://` bridge (`LegacyEvents: true`); `TauriIPC` and
+ *   `TauriChannel` select the channel renderer (`TauriChannel`) with
+ *   `LegacyEvents` true only for the legacy `Sky` workbench and false for the
+ *   vanilla workbench routes (`Static`/`Bundled`), retiring the legacy bridge
+ *   there; `ServerWS` selects `ServerWS`; `ElectronIPC` selects `ElectronIPC`;
+ *   `None` selects `None`.
+ * - `ShimLevelOf(Route)` resolves `TierShim` once: the build-time
+ *   `__LandTier_Shim__` define when present, else `TierShim` from the resolved
+ *   tiers/environment, else `"None"`.
+ * - `MUST` keep `ResolveRoute` deterministic: the same `Env` yields the same
+ *   record and `Digest`.
+ *
+ * ## Limits
+ *
+ * - Does not validate invariants at build time (Maintain owns the build gate);
+ *   `ResolveRoute`/`ValidateRoute` are Wind's runtime consumption guard.
+ * - Does not resolve `.env.Land*` files: the build resolver hands Wind the
+ *   already-resolved environment; `Overlays` records each overlay's tier and
+ *   `ProductFlavor` delta for mapping and tests.
+ * - `Transport=None` means Wind's renderer bridge is not in the path (browser
+ *   polyfill, pure Node server, static page).
+ */
+
+import type { ShimLevel } from "../Shim/Type.js";
+import Tier from "../Utility/Tier.js";
+
+/** Shell dimension: who owns the window. */
+export type ShellValue = "Tauri" | "Browser" | "Node" | "Electron";
+
+/** Workbench dimension: how the UI is obtained. */
+export type WorkbenchValue =
+	| "Server"
+	| "Static"
+	| "Bundled"
+	| "Sky"
+	| "RemoteWeb";
+
+/** Extension-host dimension: where the extension host runs. */
+export type ExtensionHostValue =
+	| "ServerNode"
+	| "CocoonNode"
+	| "GroveWasm"
+	| "WebWorker"
+	| "None";
+
+/** Renderer transport dimension. */
+export type TransportValue =
+	| "ServerWS"
+	| "TauriIPC"
+	| "TauriChannel"
+	| "TauriEvents"
+	| "ElectronIPC"
+	| "None";
+
+/** Compile dimension: which Rest flavour/compile output the route needs. */
+export type CompileValue = "Server" | "Static" | "ExtensionHost" | "IPC";
+
+/** The single resolved route record Wind consumes. */
+export interface Route {
+	/** Route name (`Server`, `Sidecar`, `Static`, `IPC`, `Bundled`, `Remote`, `Legacy`, ...). */
+	readonly Name: string;
+
+	/** Sky shell variant name preserved from the manifest (`Mountain`, `Bundled/Workbench`, ...). */
+	readonly Variant: string;
+
+	readonly Shell: ShellValue;
+
+	readonly Workbench: WorkbenchValue;
+
+	readonly ExtensionHost: ExtensionHostValue;
+
+	readonly Transport: TransportValue;
+
+	readonly Compile: readonly CompileValue[];
+
+	/** Ten-char `ProductFlavor` code (e.g. `IWTNMMMMMM`). */
+	readonly ProductFlavor: string;
+
+	/** Overlay names applied to the route (e.g. `RustOnly`, `Shim`). */
+	readonly Flavor: readonly string[];
+
+	/** Resolved `Tier*` values keyed without the `Tier` prefix (`IPC`, `Terminal`, ...). */
+	readonly Tiers: Readonly<Record<string, string>>;
+
+	/** Stable digest of the canonical record. */
+	readonly Digest: string;
+}
+
+/** A partial route used by the profile/variant/overlay mapping tables. */
+type RouteShape = Pick<
+	Route,
+	| "Shell"
+	| "Workbench"
+	| "ExtensionHost"
+	| "Transport"
+	| "Compile"
+>;
+
+/** A mapping row: route shape plus optional overlay/tier/flavor deltas. */
+interface MappingRow extends Partial<RouteShape> {
+	readonly Name?: string;
+
+	readonly ProductFlavor?: string;
+
+	readonly Flavor?: readonly string[];
+
+	readonly Tiers?: Readonly<Record<string, string>>;
+}
+
+/** Existing and proposed route profiles, preserved as mappings. */
+export const Profiles: Readonly<Record<string, MappingRow>> = {
+	"bundler-preparation": {
+		Compile: ["Static"],
+
+		ExtensionHost: "None",
+
+		Shell: "Browser",
+
+		Transport: "None",
+
+		Workbench: "Static",
+	},
+
+	debug: {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Browser",
+
+		Transport: "None",
+
+		Workbench: "Sky",
+	},
+
+	"debug-electron": {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Electron",
+
+		Transport: "ElectronIPC",
+
+		Workbench: "Sky",
+	},
+
+	"debug-electron-bundled": {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Electron",
+
+		Transport: "ElectronIPC",
+
+		Workbench: "Bundled",
+	},
+
+	"debug-browser-bundled": {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Browser",
+
+		Transport: "None",
+
+		Workbench: "Bundled",
+	},
+
+	"debug-sessions-bundled": {
+		Compile: ["Static"],
+
+		ExtensionHost: "None",
+
+		Shell: "Browser",
+
+		Transport: "None",
+
+		Workbench: "Bundled",
+	},
+
+	"debug-workbench-bundled": {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Bundled",
+	},
+
+	"debug-bundled-all": {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Bundled",
+	},
+
+	"debug-mountain": {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Sky",
+	},
+
+	"debug-server": {
+		Compile: ["Server"],
+
+		ExtensionHost: "ServerNode",
+
+		Shell: "Tauri",
+
+		Transport: "ServerWS",
+
+		Workbench: "Server",
+	},
+
+	"debug-static": {
+		Compile: ["Static"],
+
+		ExtensionHost: "None",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Static",
+	},
+
+	"debug-sidecar": {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Static",
+	},
+
+	"debug-bundled": {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Bundled",
+	},
+
+	"debug-ipc": {
+		Compile: ["IPC"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Bundled",
+	},
+
+	"debug-remote": {
+		Compile: ["Static"],
+
+		ExtensionHost: "ServerNode",
+
+		Shell: "Tauri",
+
+		Transport: "ServerWS",
+
+		Workbench: "RemoteWeb",
+	},
+
+	"debug-worker": {
+		Compile: ["Static"],
+
+		ExtensionHost: "WebWorker",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Static",
+	},
+
+	"debug-headless": {
+		Compile: ["Server"],
+
+		ExtensionHost: "ServerNode",
+
+		Shell: "Node",
+
+		Transport: "ServerWS",
+
+		Workbench: "Server",
+	},
+
+	"debug-embedded": {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Bundled",
+	},
+
+	production: {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Sky",
+	},
+
+	release: {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Sky",
+	},
+
+	"production-server": {
+		Compile: ["Server"],
+
+		ExtensionHost: "ServerNode",
+
+		Shell: "Tauri",
+
+		Transport: "ServerWS",
+
+		Workbench: "Server",
+	},
+
+	"production-sidecar": {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Static",
+	},
+
+	"production-embedded": {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Bundled",
+	},
+
+	"production-ipc": {
+		Compile: ["IPC"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Bundled",
+	},
+
+	"production-minimal": {
+		Compile: ["Static"],
+
+		ExtensionHost: "None",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Bundled",
+	},
+
+	"release-server": {
+		Compile: ["Server"],
+
+		ExtensionHost: "ServerNode",
+
+		Shell: "Tauri",
+
+		Transport: "ServerWS",
+
+		Workbench: "Server",
+	},
+
+	"release-sidecar": {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Static",
+	},
+
+	"release-embedded": {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Bundled",
+	},
+
+	"release-ipc": {
+		Compile: ["IPC"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Bundled",
+	},
+
+	"release-minimal": {
+		Compile: ["Static"],
+
+		ExtensionHost: "None",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Bundled",
+	},
+
+	"web-browser": {
+		Compile: ["Server"],
+
+		ExtensionHost: "ServerNode",
+
+		Shell: "Browser",
+
+		Transport: "ServerWS",
+
+		Workbench: "Server",
+	},
+};
+
+/** The ten Sky shell variants, preserved as route mappings. */
+export const ShellVariants: Readonly<Record<string, MappingRow>> = {
+	Browser: {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Browser",
+
+		Transport: "None",
+
+		Workbench: "Sky",
+	},
+
+	BrowserProxy: {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Browser",
+
+		Transport: "None",
+
+		Workbench: "Sky",
+	},
+
+	Electron: {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Electron",
+
+		Transport: "ElectronIPC",
+
+		Workbench: "Sky",
+	},
+
+	Mountain: {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Sky",
+	},
+
+	Node: {
+		Compile: ["Static"],
+
+		ExtensionHost: "None",
+
+		Shell: "Node",
+
+		Transport: "None",
+
+		Workbench: "Sky",
+	},
+
+	"Bundled/Browser": {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Browser",
+
+		Transport: "None",
+
+		Workbench: "Bundled",
+	},
+
+	"Bundled/Electron": {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Electron",
+
+		Transport: "ElectronIPC",
+
+		Workbench: "Bundled",
+	},
+
+	"Bundled/Sessions": {
+		Compile: ["Static"],
+
+		ExtensionHost: "None",
+
+		Shell: "Browser",
+
+		Transport: "None",
+
+		Workbench: "Bundled",
+	},
+
+	"Bundled/Workbench": {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Bundled",
+	},
+
+	"Mountain/WebviewHost": {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Sky",
+	},
+};
+
+/** Named `LandRoute` presets (`Server`, `Sidecar`, `Static`, `IPC`, `Bundled`, `Remote`, `Legacy`). */
+export const RoutePresets: Readonly<Record<string, MappingRow>> = {
+	Server: {
+		Compile: ["Server"],
+
+		ExtensionHost: "ServerNode",
+
+		Shell: "Tauri",
+
+		Transport: "ServerWS",
+
+		Workbench: "Server",
+	},
+
+	Static: {
+		Compile: ["Static"],
+
+		ExtensionHost: "None",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Static",
+	},
+
+	Sidecar: {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Static",
+	},
+
+	Bundled: {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Bundled",
+	},
+
+	IPC: {
+		Compile: ["IPC"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Bundled",
+	},
+
+	Remote: {
+		Compile: ["Static"],
+
+		ExtensionHost: "ServerNode",
+
+		Shell: "Tauri",
+
+		Transport: "ServerWS",
+
+		Workbench: "RemoteWeb",
+	},
+
+	Legacy: {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "TauriEvents",
+
+		Workbench: "Sky",
+	},
+};
+
+/** Every existing flavor overlay, preserved with its tier/`ProductFlavor` delta. */
+export const Overlays: Readonly<Record<string, MappingRow>> = {
+	RustOnly: {
+		Flavor: ["RustOnly"],
+
+		ProductFlavor: "IWTAMMMMMM",
+
+		Tiers: { IPC: "Mountain" },
+	},
+
+	NodeFirst: {
+		Flavor: ["NodeFirst"],
+
+		ProductFlavor: "INTNNNNNNN",
+
+		Tiers: { IPC: "Node" },
+	},
+
+	Full: {
+		Flavor: ["Full"],
+
+		ProductFlavor: "IFTNMMMMMM",
+
+		Tiers: { IPC: "NodeDeferred" },
+	},
+
+	Bundled: { Flavor: ["Bundled"], Tiers: { Shim: "None" } },
+
+	Shim: {
+		Flavor: ["Shim"],
+
+		ProductFlavor: "IWTNMMMMMMS",
+
+		Tiers: { Shim: "Proxy" },
+	},
+
+	Diagnostics: { Flavor: ["Diagnostics"] },
+
+	Extensions: { Flavor: ["Extensions"] },
+
+	Node: { Flavor: ["Node"] },
+
+	PostHog: { Flavor: ["PostHog"] },
+
+	Production: { Flavor: ["Production"], Tiers: { IPC: "Mountain" } },
+
+	"Production.Bundled": { Flavor: ["Production.Bundled"] },
+
+	"Production.Diagnostics": { Flavor: ["Production.Diagnostics"] },
+
+	"Production.Extensions": { Flavor: ["Production.Extensions"] },
+
+	"Production.Node": { Flavor: ["Production.Node"] },
+
+	"Production.Telemetry": { Flavor: ["Production.Telemetry"] },
+};
+
+/** Default `ProductFlavor` when the environment does not set one. */
+const DefaultProductFlavor = "IWTNMMMMMM";
+
+/** Default Sky shell variant when the environment does not set `Variant`. */
+const DefaultVariant = "Mountain";
+
+declare const __LandTier_Shim__: string;
+
+function ProcessEnv(): Record<string, string | undefined> {
+	try {
+		return (globalThis as { process?: { env?: Record<string, string> } })
+			.process?.env ?? {};
+	} catch {
+		return {};
+	}
+}
+
+/** The environment `ResolveRoute` reads when no explicit `Env` is passed. */
+function CurrentEnv(): Record<string, string | undefined> {
+	const ImportMetaEnv =
+		(import.meta as unknown as { env?: Record<string, string | undefined> })
+			.env ?? {};
+
+	return { ...ProcessEnv(), ...ImportMetaEnv };
+}
+
+/** Map `TierExtensionHost` to the route's ExtensionHost value. */
+function ExtensionHostOf(TierExtensionHost: string | undefined): ExtensionHostValue {
+	if (TierExtensionHost === "WebWorker") return "WebWorker";
+
+	if (TierExtensionHost === "Disabled") return "None";
+
+	return "CocoonNode";
+}
+
+/** Parse a comma/plus separated compile list into canonical values. */
+function CompileOf(Value: string | undefined): CompileValue[] {
+	if (!Value) return [];
+
+	const Known: CompileValue[] = ["Server", "Static", "ExtensionHost", "IPC"];
+
+	return Value.split(/[,+]/)
+		.map((Each) => Each.trim())
+		.filter((Each): Each is CompileValue =>
+			(Known as string[]).includes(Each),
+		);
+}
+
+/** Merge injected tiers and `Tier*` keys from `Env` over the generated `Tier` defaults. */
+function TiersOf(Env: Record<string, string | undefined>): Record<string, string> {
+	const Out: Record<string, string> = { ...Tier };
+
+	// `globalThis.__LandTiers` is the runtime injection point used by tests and
+	// host shells; accept both `IPC` and legacy `TierIPC` spellings.
+	const Injected =
+		(globalThis as { __LandTiers?: Record<string, unknown> }).__LandTiers ??
+		{};
+
+	for (const [Key, Value] of Object.entries(Injected)) {
+		if (typeof Value !== "string" || Value.length === 0) continue;
+
+		const Name = Key.startsWith("Tier") && Key.length > 4 ? Key.slice(4) : Key;
+
+		Out[Name] = Value;
+	}
+
+	for (const [Key, Value] of Object.entries(Env)) {
+		if (
+			Key.startsWith("Tier") &&
+			Key.length > 4 &&
+			typeof Value === "string" &&
+			Value.length > 0
+		) {
+			Out[Key.slice(4)] = Value;
+		}
+	}
+
+	return Out;
+}
+
+/** FNV-1a 32-bit hex digest, deterministic across runtimes. */
+function DigestOf(Text: string): string {
+	let Hash = 0x811c9dc5;
+
+	for (let Index = 0; Index < Text.length; Index += 1) {
+		Hash ^= Text.charCodeAt(Index);
+
+		Hash = Math.imul(Hash, 0x01000193) >>> 0;
+	}
+
+	return Hash.toString(16).padStart(8, "0");
+}
+
+/**
+ * Validate a route record against the route invariants.
+ * Returns one message per violation, each naming the offending field.
+ */
+export function ValidateRoute(Route: Pick<
+	Route,
+	"Shell" | "Workbench" | "ExtensionHost" | "Transport" | "Compile"
+>): string[] {
+	const Errors: string[] = [];
+
+	if (Route.Workbench === "Server") {
+		if (Route.ExtensionHost !== "ServerNode") {
+			Errors.push(
+				`Workbench=Server requires ExtensionHost=ServerNode (got ${Route.ExtensionHost})`,
+			);
+		}
+
+		if (Route.Transport !== "ServerWS") {
+			Errors.push(
+				`Workbench=Server requires Transport=ServerWS (got ${Route.Transport})`,
+			);
+		}
+
+		if (!Route.Compile.includes("Server")) {
+			Errors.push("Workbench=Server requires Compile including Server");
+		}
+	}
+
+	if (
+		Route.Transport === "ServerWS" &&
+		Route.Workbench !== "Server" &&
+		Route.Workbench !== "RemoteWeb"
+	) {
+		Errors.push(
+			`Transport=ServerWS requires Workbench=Server|RemoteWeb (got ${Route.Workbench})`,
+		);
+	}
+
+	if (
+		(Route.Transport === "TauriIPC" ||
+			Route.Transport === "TauriChannel" ||
+			Route.Transport === "TauriEvents") &&
+		Route.Shell !== "Tauri"
+	) {
+		Errors.push(
+			`Transport=${Route.Transport} requires Shell=Tauri (got ${Route.Shell})`,
+		);
+	}
+
+	if (Route.Shell === "Electron" && Route.Transport !== "ElectronIPC") {
+		Errors.push(
+			`Shell=Electron requires Transport=ElectronIPC (got ${Route.Transport})`,
+		);
+	}
+
+	if (Route.Shell !== "Electron" && Route.Transport === "ElectronIPC") {
+		Errors.push(
+			`Transport=ElectronIPC requires Shell=Electron (got ${Route.Shell})`,
+		);
+	}
+
+	if (Route.ExtensionHost === "None" && Route.Compile.includes("ExtensionHost")) {
+		Errors.push(
+			"ExtensionHost=None forbids Compile including ExtensionHost",
+		);
+	}
+
+	if (
+		Route.Workbench !== "Server" &&
+		Route.Workbench !== "RemoteWeb" &&
+		Route.Compile.includes("Server")
+	) {
+		Errors.push(
+			`Workbench=${Route.Workbench} forbids Compile including Server`,
+		);
+	}
+
+	return Errors;
+}
+
+/**
+ * Resolve the single route record from the manifest fields or the legacy
+ * environment. Throws `Route.Refused: ...` when invariants fail.
+ */
+export function ResolveRoute(
+	Env: Record<string, string | undefined> = CurrentEnv(),
+): Route {
+	const Manifest =
+		Env["LandShell"] !== undefined ||
+		Env["LandWorkbench"] !== undefined ||
+		Env["LandExtensionHost"] !== undefined ||
+		Env["LandTransport"] !== undefined ||
+		Env["LandCompile"] !== undefined ||
+		Env["LandRoute"] !== undefined;
+
+	const Variant = Env["LandVariant"] ?? Env["Variant"] ?? DefaultVariant;
+
+	const Profile = Env["LandProfile"] ?? Env["Profile"];
+
+	const Preset = Env["LandRoute"] ? RoutePresets[Env["LandRoute"]!] : undefined;
+
+	if (Env["LandRoute"] && !Preset) {
+		throw new Error(
+			`Route.Refused: LandRoute '${Env["LandRoute"]}' is unknown (known: ${Object.keys(RoutePresets).join(", ")})`,
+		);
+	}
+
+	const NamedVariant = ShellVariants[Variant];
+
+	// A legacy `Variant` value that is not a shell name may be a flavor
+	// expression (`RustOnly+NodeFirst`): keep the default shell and record the
+	// overlays, mirroring Maintain's `Build::Variant::Resolve`.
+	const VariantFlavor =
+		NamedVariant !== undefined
+			? []
+			: Variant.split(/[+,]/)
+					.map((Each) => Each.trim())
+					.filter((Each) => Each.length > 0 && Overlays[Each] !== undefined);
+
+	const Base: MappingRow = Manifest
+		? {
+				...(Preset ?? {}),
+
+				...(Profile ? Profiles[Profile] ?? {} : {}),
+			}
+		: {
+				...(NamedVariant ?? ShellVariants[DefaultVariant]!),
+
+				...(Profile ? Profiles[Profile] ?? {} : {}),
+			};
+
+	const Flavor = (
+		Env["LandFlavor"] ??
+		Env["Flavor"] ??
+		VariantFlavor.join("+")
+	)
+		.split(/[+,]/)
+		.map((Each) => Each.trim())
+		.filter((Each) => Each.length > 0);
+
+	const Tiers = TiersOf(Env);
+
+	let ProductFlavor = Env["ProductFlavor"] ?? Base.ProductFlavor ?? DefaultProductFlavor;
+
+	for (const Name of Flavor) {
+		const Overlay = Overlays[Name];
+
+		if (!Overlay) continue;
+
+		if (Env["ProductFlavor"] === undefined && Overlay.ProductFlavor) {
+			ProductFlavor = Overlay.ProductFlavor;
+		}
+
+		for (const [Key, Value] of Object.entries(Overlay.Tiers ?? {})) {
+			if (Env[`Tier${Key}`] === undefined) Tiers[Key] = Value;
+		}
+	}
+
+	const Shell = (Env["LandShell"] ??
+		Base.Shell ??
+		"Tauri") as ShellValue;
+
+	const Workbench = (Env["LandWorkbench"] ??
+		Base.Workbench ??
+		"Sky") as WorkbenchValue;
+
+	const ExtensionHost = (Env["LandExtensionHost"] ??
+		(Env["TierExtensionHost"] !== undefined
+			? ExtensionHostOf(Env["TierExtensionHost"])
+			: Base.ExtensionHost ?? "CocoonNode")) as ExtensionHostValue;
+
+	const Transport = (Env["LandTransport"] ??
+		Base.Transport ??
+		"TauriChannel") as TransportValue;
+
+	const LegacyCompile = Base.Compile ?? ["Static"];
+
+	const Compile = Env["LandCompile"] !== undefined
+		? CompileOf(Env["LandCompile"])
+		: ExtensionHost === "None" && !Manifest
+			? LegacyCompile.filter((Each) => Each !== "ExtensionHost")
+			: LegacyCompile;
+
+	const Name =
+		Env["LandRoute"] ??
+		Base.Name ??
+		(Transport === "TauriEvents"
+			? "Legacy"
+			: Workbench === "Server" || Workbench === "RemoteWeb"
+				? "Server"
+				: Workbench === "Bundled"
+					? Compile.includes("IPC")
+						? "IPC"
+						: "Bundled"
+					: Workbench === "Static"
+						? ExtensionHost === "None"
+							? "Static"
+							: "Sidecar"
+						: "Sidecar");
+
+	const Record = {
+		Compile,
+
+		ExtensionHost,
+
+		Flavor,
+
+		Name,
+
+		ProductFlavor,
+
+		Shell,
+
+		Tiers,
+
+		Transport,
+
+		Variant,
+
+		Workbench,
+	};
+
+	const Errors = ValidateRoute(Record);
+
+	if (Errors.length > 0) {
+		throw new Error(`Route.Refused: ${Errors.join("; ")}`);
+	}
+
+	const Canonical = JSON.stringify(Record);
+
+	return { ...Record, Digest: DigestOf(Canonical) };
+}
+
+/** One renderer transport selection derived from the route. */
+export interface TransportSelection {
+	/** The renderer transport Wind uses (or `None` when Wind is not in the path). */
+	readonly Renderer:
+		| "TauriChannel"
+		| "TauriEvents"
+		| "ServerWS"
+		| "ElectronIPC"
+		| "None";
+
+	/** Whether the legacy `sky://` event bridge (`ChannelEventBridge`) is active. */
+	readonly LegacyEvents: boolean;
+}
+
+/**
+ * Select the renderer transport from the route. The legacy `sky://` bridge is
+ * active only for the legacy `Sky` workbench or an explicit `TauriEvents`
+ * route; vanilla workbench routes (`Static`/`Bundled`) retire it.
+ */
+export function SelectTransport(Route: Route): TransportSelection {
+	if (Route.Transport === "TauriEvents") {
+		return { LegacyEvents: true, Renderer: "TauriEvents" };
+	}
+
+	if (Route.Transport === "TauriIPC" || Route.Transport === "TauriChannel") {
+		return {
+			LegacyEvents: Route.Workbench === "Sky",
+
+			Renderer: "TauriChannel",
+		};
+	}
+
+	if (Route.Transport === "ServerWS") {
+		return { LegacyEvents: false, Renderer: "ServerWS" };
+	}
+
+	if (Route.Transport === "ElectronIPC") {
+		return { LegacyEvents: false, Renderer: "ElectronIPC" };
+	}
+
+	return { LegacyEvents: false, Renderer: "None" };
+}
+
+/** Return one tier value from the resolved route, or `undefined` when absent. */
+export function TierOf(Route: Route, Name: string): string | undefined {
+	return Route.Tiers[Name];
+}
+
+/**
+ * Resolve the shim level once: build-time `__LandTier_Shim__` define, then the
+ * resolved `TierShim` value, then `"None"`.
+ */
+export function ShimLevelOf(Route: Route): ShimLevel {
+	if (typeof __LandTier_Shim__ === "string" && __LandTier_Shim__.length > 0) {
+		return __LandTier_Shim__ as ShimLevel;
+	}
+
+	const FromRoute = Route.Tiers["Shim"];
+
+	if (typeof FromRoute === "string" && FromRoute.length > 0) {
+		return FromRoute as ShimLevel;
+	}
+
+	return "None";
+}
+
+/** The route Wind resolved from the current build/runtime environment. */
+export const WindRoute: Route = ResolveRoute();

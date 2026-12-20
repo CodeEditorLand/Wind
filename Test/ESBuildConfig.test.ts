@@ -213,6 +213,8 @@ describe("Wind ESBuild config", () => {
 
 		expect(Merged.define?.["__DEV__"]).toBe("false");
 
+		expect(Merged.define?.["__LandTier_Shim__"]).toBe('"None"');
+
 		expect(Merged.entryPoints).toEqual(["Source/Preload.ts"]);
 
 		expect((Merged.plugins ?? []).map((P: any) => P.name)).toEqual([
@@ -233,6 +235,18 @@ describe("Wind ESBuild config", () => {
 		expect(Dev.drop).toEqual([]);
 
 		expect(Dev.define?.["__DEV__"]).toBe("true");
+
+		process.env["TierShim"] = "Proxy";
+
+		vi.resetModules();
+
+		const { default: ShimTargetConfig } = await import(
+			"../Source/Configuration/ESBuild/Config/TargetConfig.js"
+		);
+
+		const Shimmed = await ShimTargetConfig(Current);
+
+		expect(Shimmed.define?.["__LandTier_Shim__"]).toBe('"Proxy"');
 	});
 
 	it("CompileConfig replaces arrays and adds the Compile options", async () => {

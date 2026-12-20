@@ -119,6 +119,10 @@ const Gates = [
 
 	"Test/ResolveConfiguration.test.ts",
 
+	"Test/Consumers.test.ts",
+
+	"Test/Route.test.ts",
+
 	"Test/GeneratedSurface.test.ts",
 
 	"Test/DisposableLeakTracker.test.ts",

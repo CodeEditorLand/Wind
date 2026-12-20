@@ -15,27 +15,15 @@
  * Because: the value is baked by esbuild's `define` substitution (`__LandTier_Shim__`), so a `None` build dead-code-eliminates the shim modules.
  */
 
+import { ShimLevelOf, WindRoute } from "../Configuration/Route.js";
 import type { ShimLevel } from "./Type.js";
 
 /**
- * esbuild `define` replaces this `declare const` with the baked value
- * from .env.Land. Every Tier* var follows this same pattern — see
- * `Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts` for the
- * full declare block.
+ * Resolved shim level from the single Route record: the build-time
+ * `__LandTier_Shim__` define when esbuild substituted it, else `TierShim` from
+ * the resolved route tiers/environment, else `"None"`. No env copy lives here.
  */
-declare const __LandTier_Shim__: string;
-
-/**
- * Resolved shim level: the build-time `__LandTier_Shim__` define when esbuild
- * substituted it, otherwise `"None"`. The `typeof` guard keeps an unbundled
- * import (node, vitest without the define, a stale build) from throwing
- * `ReferenceError` on the bare identifier.
- */
-const Level: ShimLevel = (
-	typeof __LandTier_Shim__ === "string" && __LandTier_Shim__.length > 0
-		? __LandTier_Shim__
-		: "None"
-) as ShimLevel;
+const Level: ShimLevel = ShimLevelOf(WindRoute);
 
 /** Master gate: true when ANY shim functionality is active */
 const IsEnabled: boolean = Level !== "None";

@@ -1,6 +1,11 @@
 import { ChannelEventBridge } from "../IPC/ChannelEvent.js";
 import { ResolveRoute } from "../IPC/ChannelRoute.js";
 import { StubChannels } from "../IPC/ChannelStub.js";
+import {
+	SelectTransport,
+	TierOf,
+	WindRoute,
+} from "../Configuration/Route.js";
 // ── Shim imports ──
 import { createInterceptedInvoke } from "../Shim/IPCInterceptor.js";
 import { SwallowMap } from "../Shim/SwallowMap.js";
@@ -26,10 +31,11 @@ import * as MistWS from "./MistWebSocketTransport.js";
  * - Every Mountain and Cocoon request goes through `RequestWithCorrelation`, so an abort signal, cancellation token or timeout rejects with `CancelledError`.
  * - Emits no `console.*` output; tracing uses `performance.mark`/`performance.measure` and the buffered `RenderDevLog` sink in dev builds.
  * - `registerChannel` is a no-op; `dispose()` clears the channel cache; `InitializeWebSocket(port, secret)` delegates to `MistWebSocketTransport.Initialize`.
+ * - Tiers and the renderer transport are read once from the single Route record (`../Configuration/Route.js`): `TierOf(WindRoute, Name)` supplies every `Tier*` value (generated `Utility/Tier.ts` defaults merged with the resolved manifest environment) and `SelectTransport(WindRoute)` decides whether the legacy `sky://` event bridge (`ChannelEventBridge`) is active; vanilla workbench routes retire it and `listen` traces `legacy-events-retired`.
  *
  * ## Limits
  *
- * - Tier selection reads `import.meta.env.Tier*` or `globalThis.__LandTiers` once at module load and cannot change at runtime.
+ * - Tier selection and transport selection read the Route record once at module load and cannot change at runtime.
  * - Cocoon receives the correlation id but does not honour cancellation yet.
  * - `readFile` and `read` results on file-system channels are reshaped for the workbench; other channel results pass through unchanged.
  */
@@ -338,31 +344,25 @@ const FileSystemThrowCommands = new Set([
 // `TierIPC` values (from .env.Land via turbo globalEnv):
 //   "Mountain"     (default) - all calls go to Mountain/Tauri IPC
 //   "NodeDeferred" - Mountain first; fall through to Cocoon on undefined/miss
-//   "Node"         - all calls go to Cocoon via cocoon:request (pure Node.js)
-/** Global IPC tier read from `import.meta.env.TierIPC` or `globalThis.__LandTiers`, defaulting to `"Mountain"`. */
-const _TierIPC: string =
-	(import.meta as any).env?.TierIPC ??
-	((globalThis as { __LandTiers?: Record<string, unknown> }).__LandTiers?.[
-		"TierIPC"
-	] as string | undefined) ??
-	"Mountain";
+//   "Node"         - all calls to Cocoon via cocoon:request (pure Node.js)
+//
+// The tiers and the renderer transport come from the single Route record
+// (`../Configuration/Route.js`), which merges the generated `Utility/Tier.ts`
+// defaults with the resolved manifest environment; no env copy lives here.
+/** Renderer transport selection for this route (legacy `sky://` bridge only when active). */
+const Transport = SelectTransport(WindRoute);
+
+/** Global IPC tier from the resolved Route, defaulting to `"Mountain"`. */
+const _TierIPC: string = TierOf(WindRoute, "IPC") ?? "Mountain";
 
 // Per-subsystem tier resolution (added 2026-05-25 - TIER-SYSTEM Step 4b).
 // Each subsystem can independently route to Mountain or Node. When the
 // resolved per-subsystem tier is "Node", the call bypasses Mountain even
 // when `_TierIPC === "Mountain"`. Falls back to `_TierIPC` for prefixes
 // without a per-subsystem tier mapping.
-/** Read `Tier<Name>` from `import.meta.env` or `globalThis.__LandTiers`, or `undefined` when unset. */
+/** Read `Tier<Name>` from the resolved Route tiers, or `undefined` when unset. */
 function _ReadTier(Name: string): string | undefined {
-	const FromEnv = (import.meta as any).env?.[`Tier${Name}`] as
-		string | undefined;
-
-	if (FromEnv !== undefined) return FromEnv;
-
-	const FromGlobal = (globalThis as { __LandTiers?: Record<string, unknown> })
-		.__LandTiers?.[`Tier${Name}`];
-
-	return typeof FromGlobal === "string" ? FromGlobal : undefined;
+	return TierOf(WindRoute, Name);
 }
 
 const _TierTerminal = _ReadTier("Terminal") ?? "Mountain";
@@ -887,6 +887,19 @@ class TauriChannel implements IChannel {
 		// the flag and immediately unlistens instead of leaking the
 		// subscription.
 		const SkyEventBridge = ChannelEventBridge[this.ChannelName]?.[Event];
+
+		// Legacy `sky://` bridge: active only when the resolved Route selects it
+		// (`SelectTransport(Route).LegacyEvents` - the legacy `Sky` workbench or an
+		// explicit `TauriEvents` route). Vanilla workbench routes (`Static`/`Bundled`)
+		// retire it; the miss is traced, never silent.
+		if (SkyEventBridge && !Transport.LegacyEvents) {
+			_Trace(
+				"ipc",
+				`legacy-events-retired:${this.ChannelName}.${Event}`,
+			);
+
+			return (() => ({ dispose: () => {} })) as unknown as VSCodeEvent<T>;
+		}
 
 		if (SkyEventBridge) {
 			return ((Listener: (Payload: unknown) => void) => {

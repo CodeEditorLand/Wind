@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * # Wind/Source/Shim/EventInterceptor.ts: redirects swallowed DOM event listeners to Land's RedirectBus
  *
@@ -19,18 +18,13 @@
  * - No uninstall: the prototype patch lasts for the page lifetime.
  */
 
+import { ShimLevelOf, WindRoute } from "../Configuration/Route.js";
 import { RedirectBus } from "./RedirectBus.js";
 import { SwallowMap } from "./SwallowMap.js";
 import type { ShimLevel } from "./Type.js";
 
-/** Build-time define carrying the TierShim level; esbuild substitutes it, and it may be absent in dev. */
-declare const __LandTier_Shim__: string;
-
-/** Resolved TierShim level; prefers the `__LandTier_Shim__` define, falls back to `process.env.TierShim`, then `"None"`. */
-const TierShim: ShimLevel = ((typeof __LandTier_Shim__ === "string" &&
-__LandTier_Shim__.length > 0
-	? __LandTier_Shim__
-	: process.env["TierShim"]) || "None") as ShimLevel;
+/** Resolved TierShim level from the single Route record (define, route tiers, `"None"`). */
+const TierShim: ShimLevel = ShimLevelOf(WindRoute);
 
 /** Installs the DOM `EventTarget.addEventListener` interceptor for `Own` and `Preempt`; a no-op at other levels. */
 export default function installEventInterceptor(): void {
