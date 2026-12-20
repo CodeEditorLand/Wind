@@ -16,7 +16,7 @@
  * ## Limits
  *
  * - `writeFile` ignores `IFileWriteOptions`; content is round-tripped through UTF-8 text.
- * - `readFile` accepts a string, `Uint8Array` or number array from Mountain and throws `UnknownFileSystemError` for other shapes; `readdir` and `stat` validate only the top-level result shape.
+ * - `readFile` accepts a base64 `{ buffer }` envelope (legacy string, `Uint8Array` or number array also accepted) and throws `UnknownFileSystemError` for other shapes; `readdir` and `stat` validate only the top-level result shape.
  * - `watch` swallows a synchronous `WATCH` failure by setting its handle to `null`; asynchronous watch errors are not surfaced.
  */
 
@@ -178,6 +178,22 @@ const createProvider = (
 
 				if (Array.isArray(result)) {
 					return new Uint8Array(result as number[]);
+				}
+
+				if (result !== null && typeof result === "object") {
+					const Raw = (result as { buffer?: unknown }).buffer;
+
+					if (typeof Raw === "string") {
+						return new Uint8Array(Buffer.from(Raw, "base64"));
+					}
+
+					if (Raw instanceof Uint8Array) {
+						return Raw;
+					}
+
+					if (Array.isArray(Raw)) {
+						return new Uint8Array(Raw as number[]);
+					}
 				}
 
 				throw new UnknownFileSystemError(

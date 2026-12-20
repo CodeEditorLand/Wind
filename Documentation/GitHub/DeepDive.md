@@ -21,23 +21,26 @@
 
 # **Wind**&#x2001;🍃&#x2001;Deep Dive & Architecture
 
-**Wind** provides the technical foundation for implementing VSCode UI services
-using Effect-TS within the Land project. **Wind** serves as the frontend service
-layer that provides VSCode API compatibility through Effect-TS native
-implementations and Tauri integration.
+**Wind** is the renderer-side `Electron` → `Tauri` compatibility layer of the
+Land Code Editor. It supplies the surface the compiled `VS Code` workbench
+assumes it is running against and translates that surface onto `Tauri`. It is
+not a `VS Code` service reimplementation: channel ids, routes and surface
+identities are generated from `Common` and `Water`; Wind owns the transport,
+the preload and the generated surface identity tree.
 
 ---
 
 ## Core Architecture Principles
 
-| Principle                           | Description                                                                                                                               | Key Components Involved                  |
-| :---------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------- |
-| **High-Fidelity Emulation**         | Provide comprehensive VSCode renderer environment emulation to maximize `Sky`'s reusability with minimal changes to VSCode UI components. | `Preload.ts`, `Platform/VSCode/*`        |
-| **Effect-TS Native Architecture**   | Build the entire application with Effect-TS, using `Layer` composition and declarative effects for maximum robustness and type safety.    | All `Effect`-based modules               |
-| **Anti-Corruption Layer**           | Create a clean abstraction layer over Tauri APIs, isolating platform specifics and simplifying usage within the application.              | `Integration/Tauri/Wrap/*`, `Preload.ts` |
-| **Declarative Service Composition** | Implement VSCode frontend services using Effect-TS patterns for clean dependency injection and composable service construction.           | `Application/*`, `AppLayer`              |
-| **Performance Optimization**        | Utilize efficient bundling strategies and optimized API shimming to minimize overhead while maintaining compatibility.                    | `Configuration/ESBuild/*`, `Preload.ts`  |
-| **Security Hardening**              | Implement comprehensive security measures for Tauri webview environment, including CSP and secure API boundaries.                         | `Preload.ts` security patterns           |
+| Principle                        | Description                                                                                                                                                                                                                                       | Key Components Involved                                            |
+| :------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :----------------------------------------------------------------- |
+| **VS Code Names the Channels**   | Channel ids come from the generated `Channel` registry (the `TypeScript` mirror of `Element/Common/Configuration/Source/IPC/Channel.rs`); aliases and predicate prefixes come from the generated `ChannelRouteMap`. No route is authored in Wind. | `Source/IPC/Channel.ts`, `ChannelRoute.ts`, `ChannelRouteMap.ts`   |
+| **Tauri Is the Only Wire**       | Requests are `MountainIPCInvoke`, envelopes (including `Cancel`) are `MountainIPCReceiveMessage`, and events are `sky://...` Tauri events. There is no side channel.                                                                              | `TauriMainProcessService.ts`, `ChannelEvent.ts`                    |
+| **Tier Is Data**                 | `TierIPC` and the per-subsystem `Tier*` values are read from `import.meta.env`, then `globalThis.__LandTiers`, then a default. A prefix with no mapping falls back to `TierIPC`.                                                                  | `TierIPC`, `Tier*`, `ResolveRoute`                                 |
+| **No Silent Drops**              | Unroutable channels miss, stub channels warn once, and cancellations reject with `CancelledError`. Nothing returns `undefined` to stand in for a failure that was swallowed.                                                                      | `StubChannels`, `Correlation`, `CancelledError`                    |
+| **Wind Owns the Surface Tree**   | `Configuration/Generated/{SurfaceTable.ts,Module.ts}` is emitted from Water's `FeatureSurface` data and lives only in Wind; Sky resolves it through `@codeeditorland/wind`.                                                                       | `Configuration/Generated/*`, `Configuration/Override/*`            |
+| **Shim Is Off by Default**       | `TierShim` defaults to `None`; `IPCInterceptor` is a passthrough and is dead-code-eliminated when it is.                                                                                                                                          | `Source/Shim/*`, `Source/Generated/SwallowRules.ts`                |
+| **Zero `console.*` in Services** | Services trace with `performance.mark()` and the buffered `RenderDevLog` sink, never `console.log`.                                                                                                                                               | `TauriMainProcessService.ts`                                       |
 
 ---
 
@@ -45,587 +48,229 @@ implementations and Tauri integration.
 
 ### 1. `Preload.ts` (The Environmental Foundation)
 
-- **Role:** This cornerstone script is executed in the Tauri webview _before_
-  `Sky`'s main application code loads, establishing a VSCode-like renderer
-  environment.
-- **Advanced Implementation:**
-    - **Global API Reconstruction:** Creates and populates the `window.vscode`
-      global object that serves as the critical entry point for workbench
-      services.
-    - **Sophisticated API Shimming:**
-        - `ipcRenderer`: Implements the complete `IpcRenderer` interface by
-          mapping calls to Tauri's event system (`TauriEmit`, `TauriListen`) and
-          `TauriInvoke` mechanism.
-        - `process`: Provides an `ISandboxNodeProcess`-like object with
-          comprehensive properties including `platform`, `arch`, `env`, and
-          `cwd()`.
-    - **Configuration Resolution:** Implements `context.resolveConfiguration()`
-      which dynamically reads `ISandboxConfiguration` from meta tags injected by
-      `Mountain`.
-    - **Security Hardening:** Implements Content Security Policy (CSP)
-      compliance and secure API boundary enforcement.
-
-### 2. `Integration/Tauri/*` (The Anti-Corruption Layer)
-
-- **Role:** Provides the direct interface to Tauri APIs with comprehensive type
-  conversions, all robustly wrapped within `Effect`s.
-- **Concrete Architecture:**
-    - **Effect Factories (`Wrap/*`):** Contains concrete Effect wrappers for all
-      Tauri APIs, converting promise-based APIs to Effect-based operations.
-    - **Type Converters (`Convert/*`):** Provides pure functions for converting
-      between VSCode types and Tauri-compatible formats.
-    - **Complex Resolvers (`Resolve/*`):** Implements multi-step operations with
-      comprehensive error handling and fallback logic.
-    - **Domain-Specific Errors (`Error/*`):** Defines precise error classes
-      enabling sophisticated error handling with `Effect.catchTag`.
-
-### 3. `Effect/Produce/*` (Effect Meta-Factories)
-
-- **Role:** Provides powerful "meta-factories" for creating `Effect`s from
-  existing promise-based functions in a standardized, type-safe manner.
-- **Concrete Patterns:**
-    - `FromAsync`: Higher-order function that transforms async functions into
-      Effect-producing functions with proper error typing.
-    - `OptionalFromAsync`: Variant for functions that return `null` or
-      `undefined`, correctly wrapping results in `Option<T>`.
-    - **Generic Type Inference:** Concrete type inference patterns that preserve
-      function signatures while adding Effect semantics.
-
-### 4. `Application/*` (Core Frontend Services)
-
-- **Role:** Houses high-fidelity, Effect-TS native implementations of VSCode's
-  core frontend services.
-- **Concrete Service Architecture:**
-    - **Tag-Based Dependency Injection:** Uses `Context.Tag` patterns for clean
-      service dependency management.
-    - **Orchestration Patterns:** Complex multi-step Effects that define the
-      core business logic of each service.
-    - **Layer Composition:** Concrete layer composition patterns that build
-      complete service implementations from individual components.
-    - **Error Transformation:** Comprehensive error transformation from
-      integration-level errors to application-level error types.
-
----
-
-## Concrete Technical Architecture
-
-### Core Architectural Components
-
-#### 1. VSCode Environment Emulation Architecture
-
-Wind's concrete environment emulation enables seamless VSCode compatibility:
-
-```mermaid
-graph TB
-    subgraph "Environment Emulation System"
-        Preload["Preload.ts<br/>Global API Reconstruction"]
-        VSCodeAPI["VSCode API Shim<br/>Service Implementations"]
-        TauriBridge["Tauri Bridge<br/>Native API Integration"]
-        SkyUI["Sky UI Components<br/>VSCode Compatibility"]
-
-        Preload --> VSCodeAPI
-        VSCodeAPI --> TauriBridge
-        TauriBridge --> SkyUI
-    end
-
-    subgraph "API Compatibility Layers"
-        ElectronShim["Electron API Shim"]
-        NodeJSShim["Node.js API Shim"]
-        VSCodeCore["VSCode Core Services"]
-        ExtensionAPI["Extension API Support"]
-
-        ElectronShim --> VSCodeCore
-        NodeJSShim --> VSCodeCore
-        VSCodeCore --> ExtensionAPI
-    end
-```
-
-**Concrete API Compatibility Guarantees**
-
-Wind's environment emulation provides high-fidelity VSCode API compatibility
-through:
-
-1. **Interface Matching:** All VSCode API interfaces are precisely matched in
-   TypeScript definitions
-2. **Behavior Preservation:** API behavior is preserved through sophisticated
-   shimming and event mapping
-3. **Error Handling Compatibility:** Error types and handling patterns match
-   VSCode expectations
-4. **Asynchronous Semantics:** Async operations maintain proper sequencing and
-   error propagation
-
-#### 2. Effect-TS Service Layer Architecture
-
-Wind implements concrete Effect-TS patterns for robust service composition:
-
-```mermaid
-sequenceDiagram
-    participant Sky as Sky UI Component
-    participant AppService as Application Service
-    participant Orchestrate as Orchestration Effect
-    participant Integration as Tauri Integration
-    participant Tauri as Tauri API
-
-    Sky->>AppService: Call Service Method
-    AppService->>Orchestrate: Execute Orchestration Effect
-    Orchestrate->>Integration: Call Integration Effect
-    Integration->>Tauri: Invoke Native API
-    Tauri->>Integration: Return Result
-    Integration->>Orchestrate: Transform Result
-    Orchestrate->>AppService: Return Orchestrated Result
-    AppService->>Sky: Resolve Service Call
-```
-
-#### 3. Security Architecture
-
-Wind implements comprehensive security measures for the Tauri webview
-environment:
-
-```mermaid
-graph LR
-    subgraph "Security Layers"
-        CSP["Content Security Policy<br/>Script Restrictions"]
-        APIBoundary["API Boundary<br/>Secure Communication"]
-        TypeSafety["Type Safety<br/>Compile-Time Validation"]
-        ErrorContainment["Error Containment<br/>Graceful Failure"]
-
-        CSP --> APIBoundary
-        APIBoundary --> TypeSafety
-        TypeSafety --> ErrorContainment
-    end
-
-    subgraph "Security Features"
-        Sandbox["Webview Sandbox"]
-        Validation["Input Validation"]
-        Auth["Authentication Support"]
-        Audit["Security Auditing"]
-
-        Sandbox --> Validation
-        Validation --> Auth
-        Auth --> Audit
-    end
-```
-
-### Concrete Technical Characteristics
-
-#### Performance Analysis: API Call Latency
-
-**Latency Breakdown:**
-
-- **VSCode API Shim:** ~0.02ms (interface matching overhead)
-- **Effect Orchestration:** ~0.05ms (Effect composition overhead)
-- **Tauri Integration:** ~0.03ms (API boundary crossing)
-- **Native Execution:** Variable (OS-dependent native operation)
-- **Total Latency:** ~0.10ms + native execution time
-
-**Benefits:**
-
-- **Type Safety:** Full TypeScript type checking throughout the call stack
-- **Error Handling:** Comprehensive error handling with proper typing
-- **Testability:** Mockable Effects for comprehensive unit testing
-- **Maintainability:** Clear separation of concerns between layers
-
-#### Security Implementation Characteristics
-
-Wind's security architecture prevents common webview security vulnerabilities
-through:
-
-1. **CSP Enforcement:** Strict Content Security Policy prevents script injection
-2. **API Boundary Security:** Secure communication channel between webview and
-   native code
-3. **Input Validation:** Comprehensive input validation at all API boundaries
-4. **Error Containment:** Errors are properly contained and logged without
-   information leakage
-
-### Ecosystem Integration Mapping
-
-```mermaid
-graph TD
-    subgraph "Wind Service Layer"
-        Preload["Preload.ts<br/>Environment Setup"]
-        AppLayer["AppLayer<br/>Service Composition"]
-        Integration["Tauri Integration<br/>Native Bridge"]
-        VSCodeServices["VSCode Services<br/>UI Integration"]
-    end
-
-    subgraph "Tauri Framework"
-        TauriCore["Tauri Core<br/>Webview Management"]
-        RustBackend["Rust Backend<br/>Native Operations"]
-        PluginSystem["Plugin System<br/>Extended Capabilities"]
-
-        Preload --> TauriCore
-        Integration --> RustBackend
-        Integration --> PluginSystem
-    end
-
-    subgraph "Mountain Backend"
-        Track["Track Dispatcher<br/>Request Routing"]
-        Environment["Environment Providers<br/>Capability Implementation"]
-        AppState["ApplicationState<br/>Shared State"]
-
-        Integration --> Track
-        Track --> Environment
-        Environment --> AppState
-    end
-```
-
-### Advanced Integration Patterns
-
-#### Real-time UI Operation Flow
-
-```mermaid
-sequenceDiagram
-    participant Sky as Sky UI
-    participant Wind as Wind Service
-    participant Mountain as Mountain Backend
-    participant Native as Native OS
-
-    Sky->>Wind: vscode.window.showOpenDialog()
-    Wind->>Mountain: Tauri invoke('show_open_dialog')
-    Mountain->>Native: Display native file dialog
-    Native->>Mountain: User selects file
-    Mountain->>Wind: Return selected path
-    Wind->>Sky: Resolve with URI array
-```
-
-#### Service Layer Composition Pattern
-
-```mermaid
-graph TB
-    subgraph "Service Composition"
-        ServiceTag["Service Tag<br/>Dependency Declaration"]
-        ServiceImpl["Service Implementation<br/>Concrete Logic"]
-        IntegrationLayer["Integration Layer<br/>Tauri API Bridge"]
-        AppLayer["AppLayer<br/>Master Composition"]
-
-        ServiceTag --> ServiceImpl
-        ServiceImpl --> IntegrationLayer
-        IntegrationLayer --> AppLayer
-    end
-```
-
----
-
-## Advanced Usage Patterns
-
-### TierIPC Routing
-
-`TauriMainProcessService.ts` supports three IPC routing modes controlled by the
-`TierIPC` environment variable:
-
-| Value          | Behavior                                                                                        |
-| :------------- | :---------------------------------------------------------------------------------------------- |
-| `Mountain`     | All `channel.call()` invocations go directly to Mountain via `@tauri-apps/api` invoke (default) |
-| `NodeDeferred` | Mountain first; if the result is `undefined` or `null`, falls back to `cocoon:request` bridge   |
-| `Node`         | All calls route to Cocoon via the `cocoon:request` bridge (pure Node.js path)                   |
-
-Per-subsystem defaults that override `TierIPC`:
-
-| Variable    | Default  | Routed to             |
-| :---------- | :------- | :-------------------- |
-| `TierIPC`   | Mountain | Main IPC default      |
-| `TierTasks` | Node     | Tasks route to Cocoon |
-| `TierAuth`  | Node     | Auth routes to Cocoon |
-
-All tier variables are mirrored into `import.meta.env.Tier*` at build time by
-`astro.config.ts` so Sky's `Utility/Tier.ts` resolves the same values without a
-runtime lookup.
-
----
-
-### ManagedRuntime
-
-`Source/Effect/LandWorkbench/LandWorkbenchRuntime.ts` provides the
-module-singleton `ManagedRuntime` for the Wind service layer:
-
-- **Eagerly initialized** via IIFE at module load time - Layer initialization
-  cost is paid once during Sky bundle evaluation, not on the first service
-  `Get()` call.
-- **Singleton via `globalThis.__CEL_WIND_RUNTIME__`** - two sibling Sky chunks
-  that import the module land on the same instance.
-- **Sub-5 ms service lookup** - the runtime is already warm by the time VS Code
-  workbench calls any service method.
-
-Services are composed with `Layer.succeed` (not `Layer.effect`) for services
-that do not need async initialization. This keeps the Layer graph synchronous
-and avoids unnecessary Effect scheduling overhead during startup.
-
----
-
-### Custom Service Implementation
-
-Wind enables sophisticated custom service implementations:
-
-```typescript
-// Advanced service implementation pattern
-import { Context, Effect, Layer } from "effect";
-
-import { DialogServiceTag } from "./Application/Dialog/Tag";
-
-// Custom service implementation
-class CustomDialogService {
-	async showCustomDialog(
-		options: CustomDialogOptions,
-	): Promise<URI[] | undefined> {
-		return Effect.runPromise(
-			Effect.flatMap(DialogServiceTag, (dialogService) =>
-				Effect.tryPromise(() =>
-					dialogService.showCustomDialog(options),
-				),
-			),
-		);
-	}
-}
-
-// Service layer composition - use Layer.succeed for sync init
-const CustomDialogLayer = Layer.succeed(
-	DialogServiceTag,
-	new CustomDialogService(),
-);
-```
-
-### Performance Monitoring Integration
-
-Wind supports comprehensive performance monitoring:
-
-```typescript
-// Performance monitoring integration
-import { Effect, Metric } from "effect";
-
-const apiCallTimer = Metric.timer("wind_api_call_duration");
-
-async function monitoredApiCall() {
-	return Effect.runPromise(
-		apiCallTimer(
-			Effect.flatMap(DialogServiceTag, (service) =>
-				Effect.tryPromise(() => service.showOpenDialog(options)),
-			),
-		),
-	);
-}
-```
-
-### Advanced Error Handling Patterns
-
-Sophisticated error handling with Effect-TS:
-
-```typescript
-// Comprehensive error handling pattern
-import { Effect, Either } from "effect";
-
-import { DialogProblem } from "./Application/Dialog/Error";
-
-async function robustDialogOperation() {
-	const result = await Effect.runPromise(
-		Effect.either(
-			Effect.flatMap(DialogServiceTag, (service) =>
-				Effect.tryPromise({
-					try: () => service.showOpenDialog(options),
-					catch: (error) => new DialogProblem({ cause: error }),
-				}),
-			),
-		),
-	);
-
-	return Either.match(result, {
-		onLeft: (error) => handleError(error),
-		onRight: (uris) => handleSuccess(uris),
+`Source/Preload.ts` runs in the `Tauri` webview before the workbench bundle
+loads:
+
+- **`window.vscode`** - built from `context`, `ipcMessagePort`, `ipcRenderer`,
+  `process`, `webFrame` and `webUtils`, and installed only under `IsTauri`.
+- **Subscriptions** - tracked in a `Set` keyed by identity (not by channel), so
+  `once()` disposes before the listener runs and a disposal requested before
+  `listen` resolves is honoured when it does.
+- **Handshake** - answers `ipcMessagePort.acquire` for the extension host.
+- **Readiness** - dispatches `land-preload-ready`.
+
+Workbench code that must wait for the preload listens once:
+
+```ts
+await new Promise<void>((Resolve) => {
+	if ((window as any).vscode) return Resolve();
+
+	window.addEventListener("land-preload-ready", () => Resolve(), {
+		once: true,
 	});
+});
+```
+
+### 2. `TauriMainProcessService` (The Transport)
+
+`TauriMainProcessService` is a drop-in replacement for `VS Code`'s
+`ElectronIPCMainProcessService`:
+
+- `channel.call()` → `invoke("MountainIPCInvoke", { method, params, correlationId })`.
+- `channel.listen()` → `ChannelEventBridge` → `sky://` Tauri events.
+- Tier gate → `ResolveRoute` → `StubChannels` when the channel is known but not
+  served yet.
+- `LocalFileSystemChannel` is built from the generated `Generated/IPCStat.ts`.
+
+### 3. `Correlation` and Cancellation
+
+Every outbound `MountainIPCInvoke` carries a `correlationId` beside `method` and
+`params`, never inside `params`, so a handler that reads the positional argument
+array never sees it. A caller that walks away (abort signal, cancellation token,
+timeout) sends a `MountainIPCReceiveMessage` envelope scoped by
+`(channel, correlationId)`:
+
+```jsonc
+// invoke args of the Tauri command `MountainIPCReceiveMessage`
+{
+	"message": {
+		"channel": "wind",
+		"data": {
+			"CorrelationId": "wind-1a2b3c4d-17",
+			"Kind": "Cancel",
+			"Type": "cancel",
+			"Reason": "aborted",
+		},
+		"sender": "wind",
+		"timestamp": 1700000000000,
+	},
 }
 ```
 
-## Performance Characteristics
+and is rejected with `CancelledError`.
 
-### Bundle Optimization
+### 4. `MistWebSocketTransport` (The Direct Cocoon Path)
 
-- **Tree Shaking:** Advanced tree shaking eliminates unused code from final
-  bundles
-- **Code Splitting:** Strategic code splitting for optimal loading performance
-- **Minification:** Comprehensive minification for minimal bundle size
-- **Compression:** Gzip/Brotli compression support
+`MistWebSocketTransport` carries `Sky` ↔ `Cocoon` extension-API traffic over a
+WebSocket instead of the Mountain gRPC hop:
 
-### Runtime Performance
+- Secret authentication as the WebSocket subprotocol (`new WebSocket(url, [secret])`)
+  or a `?secret=` query parameter.
+- Exponential backoff from 100 ms to 5 s (dead after 30 s).
+- A 5 s per-call deadline with a 15 s hard ceiling.
+- `MistTimeoutError` for a silent peer; malformed-reply warnings rate-limited to
+  5 per 10 s.
 
-- **Fast API Resolution:** Efficient service resolution through Effect-TS layers
-- **Minimal Overhead:** Optimized shimming with near-native performance
-- **Memory Efficiency:** Efficient memory usage through smart caching
-- **Startup Optimization:** Fast startup through optimized initialization
+### 5. `ChannelEventBridge` (The Event Table)
 
-### Security Performance
+`ChannelEventBridge` maps a channel and event name to a `sky://` event from
+`SkyEvent` (`sky://configuration/changed`, `sky://extensions/installed`,
+`sky://extensions/uninstalled`, `sky://debug/start`,
+`sky://decoration/set-ranges`, ...) plus an optional `Map` that reshapes the
+payload. One table, two readers: this service and Sky's renderer-side
+`Polyfill/IPC/Renderer/Shim.ts`.
 
-- **Low Security Overhead:** Security measures designed for minimal performance
-  impact
-- **Efficient Validation:** Fast input validation with comprehensive coverage
-- **Secure Communication:** Optimized secure communication channels
-- **Audit Performance:** Efficient security auditing without performance
-  degradation
+### 6. Generated Surface Tree and Overrides
 
-## Advanced Security Considerations
+`Configuration/Generated/{SurfaceTable.ts,Module.ts}` is the surface identity
+tree emitted from Water's `FeatureSurface` data:
 
-### Webview Security
+- **Wind is the sole owner of this tree.** No other Element keeps a local copy;
+  Sky resolves `@codeeditorland/wind/SurfaceTable.js`.
+- `SurfaceTable.ts` holds the `SurfaceID` registry (`FindSurface`,
+  `SURFACE_IDS`, `SURFACE_BY_ID`).
+- `Module.ts` holds the authored override scaffold (`FindOverride`,
+  `ResolveSurface`).
+- Generated files are tracked; regenerate them through `Water Emit`, never by
+  hand.
 
-Wind implements comprehensive webview security measures:
+### 7. `Shim` (The Optional Interception Layer)
 
-```mermaid
-graph TB
-    subgraph "Webview Security"
-        CSP["Content Security Policy<br/>Script Restrictions"]
-        Isolation["Process Isolation<br/>Separate Renderer"]
-        Validation["Input Validation<br/>Comprehensive Checking"]
-        Audit["Security Auditing<br/>Continuous Monitoring"]
+`Shim/Type.ts` defines the shared contract:
 
-        CSP --> Isolation
-        Isolation --> Validation
-        Validation --> Audit
-    end
+| Type             | Values                                                        |
+| ---------------- | ------------------------------------------------------------- |
+| `ShimLevel`      | `None`, `Proxy`, `Replace`, `Own`, `Preempt`                  |
+| `SwallowAction`  | `SWALLOW`, `PASSTHROUGH`, `MIXED`, `DISCARD`                  |
+| `RedirectTarget` | `Wind`, `Cocoon`, `Mountain`, `Sky`, `None`                   |
+
+`SwallowMap` evaluates the generated `Generated/SwallowRules.ts` provider rows,
+`RedirectBus` routes swallowed events to the owning service, and `IPCInterceptor`,
+`EventInterceptor`, `NetworkProxy`, `AsyncProxy` and `Gate` perform the
+interception. `TierShim` defaults to `None`.
+
+---
+
+## Tier Configuration
+
+`TierIPC` picks the default tier and `Tier*` overrides one subsystem:
+
+```bash
+TierIPC=Mountain        # Mountain (default) | NodeDeferred | Node
+TierTerminal=Node
+TierTasks=Node          # Tasks and Auth default to Node
+TierAuth=Node
+TierWebSocket=Disabled  # WebSocket tier defaults to Disabled
 ```
 
-### API Security Patterns
+Per-subsystem keys: `TierTerminal`, `TierSCM`, `TierDebug`,
+`TierLanguageFeatures`, `TierSearch`, `TierOutputChannel`, `TierNativeHost`,
+`TierTreeView`, `TierStorage`, `TierModel`, `TierTasks`, `TierAuth`,
+`TierWebSocket`, `TierEncryption`.
 
-Sophisticated API security patterns:
-
-```typescript
-// Secure API pattern implementation
-import { Effect } from "effect";
-
-class SecureAPIService {
-	async secureOperation(input: unknown): Promise<Result> {
-		return Effect.runPromise(
-			Effect.flatMap(ValidationServiceTag, (validator) =>
-				Effect.flatMap(validator.validateInput(input), (validated) =>
-					Effect.tryPromise(() =>
-						this.executeSecureOperation(validated),
-					),
-				),
-			),
-		);
-	}
-}
+```ts
+// Runtime override - consulted only when import.meta.env has no value
+globalThis.__LandTiers = { TierIPC: "NodeDeferred", TierTerminal: "Node" };
 ```
+
+---
+
+## Build, Telemetry and Diagnostics
+
+- **Build:** `Source/prepublishOnly.sh` is the only shell script. The build is
+  single-`Variant` (`Maintain Build --Variant <name> --Profile ...`), configured
+  at build time, producing precompiled JS/TS.
+- **Telemetry:** `PostHog` is decommissioned. Development-only, opt-in `OTLP`
+  spans are configured through `.env.Land.Telemetry` (`Pipe`, `Emit`, `Capture`,
+  `Trace`, `Record`); release builds ship with zero telemetry.
+- **Dev diagnostics:** `DisposableLeakTracker` is a port of `VS Code`'s
+  `TRACK_DISPOSABLES` tracker - an allocation stack per tracked disposable and a
+  3 s deferred check. It is compiled out unless `__TRACK_DISPOSABLES__` is
+  `true`, and every export is a strict no-op otherwise.
+- **`RenderDevLog`:** fire-and-forget sink with a 20-entry cap per 100 ms window.
+
+---
+
+## Security
+
+- **`window.vscode` is installed only under `Tauri`.** `Preload.ts` checks
+  `IsTauri` before touching `window`; the `else` branch stays empty.
+- **No channel reaches an undeclared command.** `ResolveRoute` returns `null`
+  when no prefix in the generated `Channel` registry owns the id.
+- **The correlation id never enters `params`.**
+- **WebSocket authentication is explicit** (subprotocol or `?secret=`), with
+  deadlines and backoff.
+- **The shim is off by default** (`TierShim=None`).
+- **Filesystem paths are not disclosed.** `webUtils.getPathForFile` returns a
+  pseudo-path (`file://<name>`) because `Tauri` does not expose real filesystem
+  paths to the renderer.
+- **Report a vulnerability** through the
+  [Security Policy](https://github.com/CodeEditorLand/Wind/security/policy).
+
+---
 
 ## Development Guidelines
 
-### Adding New Services
+### Adding a Channel Route
 
-When adding new services to Wind, follow these patterns:
+1. Add or confirm the channel id in `Element/Common/Configuration/Source/IPC/Channel.rs`.
+2. Regenerate `Source/IPC/Channel.ts`, `ChannelRouteMap.ts` and
+   `Source/Generated/SwallowRules.ts` through `Maintain Codegen Sync`.
+3. Mirror the route → tier map in Mountain's `WindServiceHandlers`.
+4. Add a stub row only when the channel is intentionally unimplemented.
 
-1. **Define Service Interface:** Create TypeScript interface matching VSCode
-   service
-2. **Implement Effect-TS Service:** Create Effect-TS based implementation
-3. **Create Integration Layer:** Implement Tauri integration with proper error
-   handling
-4. **Define Service Tag:** Create Context.Tag for dependency injection
-5. **Compose Service Layer:** Add service to main AppLayer composition
+### Adding a Surface Override
 
-### Performance Optimization
+1. Read the generated row in `Configuration/Generated/SurfaceTable.ts`.
+2. Add the authored override in `Configuration/Override/Module.ts`.
+3. Regenerate through `Water Emit`; never edit `Configuration/Generated/*`.
 
-- **Minimize Bundle Size:** Carefully manage dependencies and imports
-- **Optimize Effect Composition:** Use efficient Effect composition patterns
-- **Implement Caching:** Strategic caching for frequently used operations
-- **Monitor Performance:** Continuous performance monitoring and optimization
+### Testing
 
-### Security Best Practices
+```bash
+cd Element/Wind
 
-- **Validate All Inputs:** Comprehensive input validation at all boundaries
-- **Implement Proper Error Handling:** Secure error handling without information
-  leakage
-- **Follow Tauri Security Guidelines:** Adhere to Tauri security recommendations
-- **Regular Security Audits:** Continuous security auditing and improvement
+# Vitest suite (Test/DisposableLeakTracker.test.ts, Test/GeneratedSurface.test.ts)
+pnpm run test
 
-Wind represents a sophisticated integration layer that enables VSCode-based UI
-components to operate seamlessly within the Tauri framework, providing high
-performance, robust security, and comprehensive compatibility through advanced
-TypeScript and Effect-TS patterns.
+# Type-check against tsconfig.check.json
+pnpm run type-check
+```
+
+`vitest.config.ts` bakes `__DEV__=true`, `__TRACK_DISPOSABLES__=true` and
+`__INCREMENT__="test"`, so the dev-only tracker is live under test and dead in
+the production bundle.
 
 ---
 
-## Concrete VSCode Service Lifting Architecture
+## Related Documentation
 
-```mermaid
-graph TD
-    subgraph "Wind Service Layer"
-        Preload["Preload.ts<br/>Environment Setup"]
-        AppLayer["AppLayer<br/>Service Composition"]
-        Integration["Tauri Integration<br/>Native Bridge"]
-        VSCodeServices["VSCode Services<br/>UI Integration"]
+- [Wind README](https://github.com/CodeEditorLand/Wind/tree/Current/README.md) -
+  complete Element overview
+- [Architecture](https://github.com/CodeEditorLand/Wind/tree/Current/Documentation/GitHub/Architecture.md) -
+  preload, transport, routing and tier structure
+- [Model/Channels](https://github.com/CodeEditorLand/Wind/tree/Current/Model/Channels.md) -
+  channel inventory and wire prefixes
+- [Sky](https://github.com/CodeEditorLand/Sky/tree/Current/Documentation/GitHub/Architecture.md) -
+  UI component layer (`Wind` consumer)
+- [Cocoon](https://github.com/CodeEditorLand/Cocoon/tree/Current/Documentation/GitHub/Architecture.md) -
+  vanilla `VS Code` extension host (single-process)
+- [Mountain](https://github.com/CodeEditorLand/Mountain/tree/Current/Documentation/GitHub/Architecture.md) -
+  backend (IPC target)
 
-        Preload --> AppLayer
-        AppLayer --> Integration
-        Integration --> VSCodeServices
-    end
+---
 
-    subgraph "Communication Protocols"
-        Tauri["Tauri Events"]
-        Mountain["Mountain Backend"]
-        Sky["Sky UI Components"]
-
-        VSCodeServices --> Tauri
-        Tauri --> Mountain
-        VSCodeServices --> Sky
-    end
-
-    subgraph "VSCode Service Mapping"
-        VSCodeAPI["VSCode API"]
-        WindServices["Wind Services"]
-        EffectTS["Effect-TS Layer"]
-
-        VSCodeAPI --> WindServices
-        WindServices --> EffectTS
-    end
-```
-
-#### Service Implementation Table
-
-| VSCode Service      | Wind Service       | Effect-TS Layer  | Communication Protocol |
-| :------------------ | :----------------- | :--------------- | :--------------------- |
-| `vscode.window`     | `WindowService`    | `Effect.Service` | Tauri Events           |
-| `vscode.commands`   | `CommandService`   | `Effect.Service` | Tauri Events           |
-| `vscode.workspace`  | `WorkspaceService` | `Effect.Service` | Tauri Events           |
-| `vscode.extensions` | `ExtensionService` | `Effect.Service` | Tauri Events           |
-| `vscode.languages`  | `LanguageService`  | `Effect.Service` | Tauri Events           |
-
-### Component Block Map
-
-```mermaid
-graph TB
-    subgraph "Wind Architecture Blocks"
-        Preload["Preload.ts<br/>Environment Setup"]
-        AppLayer["AppLayer<br/>Service Composition"]
-        Integration["Tauri Integration<br/>Native Bridge"]
-        Services["VSCode Services<br/>Effect-TS Implementations"]
-    end
-
-    subgraph "External Dependencies"
-        EffectTS["Effect-TS Framework"]
-        Tauri["Tauri Framework"]
-        VSCode["VSCode API Definitions"]
-        Mountain["Mountain Backend"]
-    end
-
-    EffectTS --> AppLayer
-    Tauri --> Integration
-    VSCode --> Services
-    Mountain --> Integration
-
-    Preload --> AppLayer
-    AppLayer --> Services
-    Services --> Integration
-    Integration --> Tauri
-```
-
-### Service Communication Patterns
-
-```mermaid
-sequenceDiagram
-    participant Sky as Sky UI
-    participant Wind as Wind Service
-    participant Tauri as Tauri Bridge
-    participant Mountain as Mountain Backend
-
-    Sky->>Wind: vscode.window.showInformationMessage()
-    Wind->>Tauri: invoke('ShowInformationMessage')
-    Tauri->>Mountain: Execute native operation
-    Mountain->>Tauri: Return result
-    Tauri->>Wind: Resolve promise
-    Wind->>Sky: Show notification
-```
+**Project Maintainers:** Source Open
+([Source/Open@Editor.Land](mailto:Source/Open@Editor.Land)) |
+[GitHub Repository](https://github.com/CodeEditorLand/Wind) |
+[Report an Issue](https://github.com/CodeEditorLand/Wind/issues)

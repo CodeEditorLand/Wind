@@ -137,6 +137,34 @@ async function handleVSCodeFileRequest(
 			);
 		}
 
+		if (Result !== null && typeof Result === "object") {
+			const Raw = (Result as { buffer?: unknown }).buffer;
+
+			if (typeof Raw === "string") {
+				return new Response(
+					new Uint8Array(Buffer.from(Raw, "base64")) as BodyInit,
+
+					{
+						status: 200,
+					},
+				);
+			}
+
+			if (Raw instanceof Uint8Array) {
+				return new Response(Raw as BodyInit, { status: 200 });
+			}
+
+			if (Array.isArray(Raw)) {
+				return new Response(
+					new Uint8Array(Raw as number[]) as BodyInit,
+
+					{
+						status: 200,
+					},
+				);
+			}
+		}
+
 		return new Response(null, {
 			status: 404,
 			statusText: `vscode-file: unexpected result for ${Path}`,

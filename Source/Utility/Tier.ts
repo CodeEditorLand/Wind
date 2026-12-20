@@ -64,7 +64,7 @@ export type TierAuthValue = "Mountain" | "Node" | "WebSocket";
 
 export type TierEncryptionValue = "Mountain" | "Node";
 
-export type TierExtensionHostValue = "Process" | "WebWorker" | "Disabled";
+export type TierExtensionHostValue = "Process" | "Disabled";
 
 export type TierWebSocketValue = "Disabled" | "Mountain" | "Mist";
 

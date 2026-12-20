@@ -18,8 +18,12 @@
 	},
 	"license": "SEE LICENSE IN LICENSE",
 	"private": false,
+	"exports": {
+		"./Module.js": "./Configuration/Generated/Module.js",
+		"./SurfaceTable.js": "./Configuration/Generated/SurfaceTable.js",
+		"./*": "./*"
+	},
 	"scripts": {
-		"Run": "bash Source/Run.sh",
 		"prepublishOnly": "bash Source/prepublishOnly.sh",
 		"test": "vitest --run",
 		"type-check": "tsc --noEmit -p tsconfig.check.json"

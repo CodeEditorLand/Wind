@@ -21,520 +21,242 @@
 
 # **Wind** Architecture
 
-`Wind` is the `Effect-TS` service layer for the `VS Code` workbench.
+`Wind` is the renderer-side `Electron` → `Tauri` compatibility layer of the
+**Land** Code Editor. It supplies the surface the compiled `VS Code` workbench
+assumes it is running against, and translates that surface onto `Tauri`:
 
-- `Wind` enables the workbench to function inside a `Tauri` WebView.
-- It recreates the essential `VS Code` renderer environment.
-- It implements core services through `Effect-TS` typed error and dependency
-  injection patterns.
-- It connects the frontend to `Mountain`'s `Rust` backend through `Tauri`'s
-  `invoke()` and event system.
+- `Wind` makes the workbench believe it runs on `Electron`'s
+  `IMainProcessService`.
+- It installs `window.vscode` (`context`, `ipcMessagePort`, `ipcRenderer`,
+  `process`, `webFrame`, `webUtils`) only when the host is `Tauri`.
+- It routes channel ids to `Mountain`, `Cocoon` (through `Mountain`'s
+  `cocoon:request` relay) or a `WebSocket` peer.
+- It owns the generated surface identity tree (`SurfaceTable.ts` / `Module.ts`)
+  that `Sky` resolves through `@codeeditorland/wind`.
 
 ---
 
 ## Table of Contents 📖
 
 1. [Overview](#overview)
-2. [Architecture](#architecture)
-3. [Service Architecture](#service-architecture)
-4. [Layer Composition](#layer-composition)
-5. [Preload Shim Integration](#preload-shim-integration)
-6. [Service Catalog](#service-catalog)
-7. [Mountain IPC Service](#mountain-ipc-service)
-8. [Workbench Integration](#workbench-integration)
+2. [System Architecture](#system-architecture)
+3. [Preload Surface](#preload-surface)
+4. [Main Process Service](#main-process-service)
+5. [Channel Routing](#channel-routing)
+6. [Generated Surface Tree](#generated-surface-tree)
+7. [Shim Layer](#shim-layer)
+8. [Build and Telemetry](#build-and-telemetry)
 9. [Related Documentation](#related-documentation)
 
 ---
 
-```mermaid
-graph TB
-    subgraph Wind["Wind Frontend Service Layer"]
-        PRELOAD["Preload.ts<br/>window.vscode shim"]
-
-        subgraph SERVICES["Effect Services (~40)"]
-            CORE["Core<br/>IPC / Config /<br/>Environment / Log"]
-            EDITOR["Editor<br/>Editor / Text buffer /<br/>Decorations / History"]
-            FS["File System<br/>Files / WorkingCopy<br/>Workspaces"]
-            UI["Window / UI<br/>ActivityBar / Sidebar<br/>StatusBar / Panel<br/>Notification / Dialog"]
-            MISC["Misc<br/>Clipboard / Terminal<br/>Extensions / Themes<br/>Keybinding / Search"]
-        end
-
-        LAYERS["Layer Composition<br/>Function/Install.ts"]
-        TLT["TauriLiveLayer<br/>(production)"]
-        ELT["ElectronLiveLayer<br/>(compat)"]
-        TEST["TestLayer<br/>(mock)"]
-
-        PRELOAD --> SERVICES
-        CORE & EDITOR & FS & UI & MISC --> LAYERS
-        LAYERS --> TLT
-        LAYERS --> ELT
-        LAYERS --> TEST
-    end
-
-    MOUNTAIN["Mountain<br/>Rust backend"] <-->|"Tauri invoke + events"| CORE
-    SKY["Sky<br/>UI Components"] -->|"consumes Runtime"| TLT
-```
-
 ## Overview 📋
 
-`Wind` provides the `Effect-TS` native service layer that `Sky` consumes.
-
-- It replaces `VS Code`'s `Electron` IPC pipeline with typed `Tauri` commands.
-- These commands are routed to `Rust` handlers in `Mountain`.
-- This eliminates the untyped serialization layer.
-- It preserves full `VS Code` workbench compatibility.
-
-| Attribute    | Value                                                                     |
-| ------------ | ------------------------------------------------------------------------- |
-| Language     | `TypeScript` (`Effect-TS` v3.21)                                          |
-| Framework    | `Vite`                                                                    |
-| IPC          | `Tauri` `invoke()` + events                                               |
-| Dependencies | `@codeeditorland/output`, `@tauri-apps/api`, `effect`, `@effect/platform` |
-| Consumed by  | `Sky`                                                                     |
+| Attribute    | Value                                                                          |
+| ------------ | ------------------------------------------------------------------------------ |
+| Language     | `TypeScript`                                                                   |
+| Host         | `Tauri` v2 (`@tauri-apps/api` `invoke`, `emit`, `listen`)                      |
+| Wire         | `MountainIPCInvoke`, `MountainIPCReceiveMessage`, `sky://` Tauri events        |
+| Dependencies | `@codeeditorland/rest`, `@tauri-apps/api`                                      |
+| Consumed by  | `Sky`, `Mountain` (`WindServiceHandlers` mirrors Wind's tier map)              |
 
 ---
 
-## Architecture 🏗️
+## System Architecture 🏗️
 
-```text
-+------------------------------------------------------------------+
-|                         Wind                                      |
-|                                                                   |
-|  +------------------+  +------------------+  +------------------+ |
-|  | Preload.ts       |  | Effect/          |  | Function/        | |
-|  | window.vscode    |  | ~40 service      |  | Install.ts       | |
-|  | shim             |  | modules          |  | Layer composition| |
-|  +------------------+  +------------------+  +------------------+ |
-|                                                                   |
-|  +------------------+  +------------------+  +------------------+ |
-|  | Workbench/       |  | Telemetry/       |  | IPC/             | |
-|  | VS Code workbench|  | PostHog bridge   |  | Tauri event      | |
-|  | integration      |  | OTLP bridge      |  | channels         | |
-|  +------------------+  +------------------+  +------------------+ |
-|                                                                   |
-|  +------------------+  +------------------+                       |
-|  | Utility/         |  | Types/           |                       |
-|  | Tier.ts          |  | Error types,     |                       |
-|  | Configuration    |  | interfaces       |                       |
-|  +------------------+  +------------------+                       |
-+------------------------------------------------------------------+
+```mermaid
+graph TB
+    subgraph RENDERER["Renderer - Sky workbench page"]
+        WORKBENCH["Compiled VS Code workbench"]
+        PRELOAD["Preload.ts - window.vscode"]
+        SERVICE["TauriMainProcessService - IMainProcessService / IChannel"]
+        ROUTE["ChannelRoute - ResolveRoute"]
+        STUB["ChannelStub - StubChannels"]
+        EVENT["ChannelEventBridge - sky:// events"]
+        SHIM["Shim - SwallowMap / RedirectBus / Interceptors"]
+    end
+
+    subgraph HOST["Tauri host"]
+        INVOKE["invoke MountainIPCInvoke / MountainIPCReceiveMessage"]
+        EMIT["emit sky://..."]
+        DEVLOG["RenderDevLog sink"]
+    end
+
+    subgraph TIERS["Tiers"]
+        MOUNTAIN["Mountain - Rust main process"]
+        COCOON["Cocoon - extension host via cocoon:request"]
+        MIST["MistWebSocketTransport - direct WebSocket"]
+    end
+
+    WORKBENCH --> PRELOAD
+    PRELOAD --> SERVICE
+    SERVICE --> SHIM
+    SHIM --> ROUTE
+    ROUTE --> STUB
+    ROUTE --> INVOKE
+    INVOKE --> MOUNTAIN
+    INVOKE --> COCOON
+    SERVICE --> MIST
+    MIST --> COCOON
+    MOUNTAIN --> EMIT
+    EMIT --> EVENT
+    EVENT --> WORKBENCH
+    SERVICE --> DEVLOG
+
+    classDef renderer fill:#e0f0ff,stroke:#2471a3,stroke-width:1px,color:#001030;
+    classDef host fill:#fff3c0,stroke:#f39c12,stroke-width:1px,color:#5a3e00;
+    classDef tier fill:#d4f5d4,stroke:#27ae60,stroke-width:1px,color:#0a3a0a;
+    classDef shim fill:#f0d0ff,stroke:#9b59b6,stroke-width:1px,color:#2c0050;
 ```
 
 ### Module Map 🗺️
 
-| Path                                | Purpose                                                           |
-| ----------------------------------- | ----------------------------------------------------------------- |
-| `Source/Preload.ts`                 | `Electron`/`Node.js` API shim (see Polyfills)                     |
-| `Source/Effect/`                    | Service implementations (each domain as Define/Implement/Problem) |
-| `Source/Function/Install.ts`        | Layer composition and installation entry point                    |
-| `Source/Function/Install/`          | Layer composition details                                         |
-| `Source/Workbench/`                 | `VS Code` workbench integration                                   |
-| `Source/Telemetry/PostHogBridge.ts` | In-webview `PostHog` client                                       |
-| `Source/IPC/Channel.ts`             | `Tauri` event channel definitions                                 |
-| `Source/Utility/Tier.ts`            | Tier configuration reader                                         |
-| `Source/Types/`                     | `TypeScript` type definitions                                     |
-| `Source/Bootstrap/`                 | Bootstrap type definitions                                        |
+| Path                                                | Purpose                                                                                      |
+| --------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `Source/Preload.ts`                                 | `window.vscode` surface, subscription registry, `ipcMessagePort.acquire`, `land-preload-ready` |
+| `Source/Service/TauriMainProcessService.ts`         | `IMainProcessService` / `IChannel` over `MountainIPCInvoke`                                  |
+| `Source/Service/Correlation.ts`                     | `correlationId` minting, cancel envelope, `CancelledError`                                   |
+| `Source/Service/MistWebSocketTransport.ts`          | Direct `Sky` ↔ `Cocoon` WebSocket transport                                                  |
+| `Source/Service/DisposableLeakTracker.ts`           | Dev-only `__TRACK_DISPOSABLES__` tracker                                                     |
+| `Source/IPC/Channel.ts`, `ChannelRoute.ts`, `ChannelRouteMap.ts` | Channel ids, `ResolveRoute`, generated alias/predicate tables                    |
+| `Source/IPC/ChannelStub.ts`, `ChannelStubMap.ts`    | `StubChannels` warn-once table                                                               |
+| `Source/IPC/ChannelEvent.ts`, `SkyEvent.ts`         | Channel event → `sky://` name plus optional payload `Map`                                    |
+| `Source/FileSystem/`                                | `FileSystemProvider`, `MountainCommands`, `URI`, `FileStat`                                  |
+| `Source/Function/Install/Function/`                 | `Install`, `ResolveConfiguration`, `CreateProcess`, `Fallback`                               |
+| `Source/Shim/`, `Source/Generated/SwallowRules.ts`  | Interception contract and generated provider rules                                           |
+| `Configuration/Generated/{SurfaceTable.ts,Module.ts}` | The generated surface identity tree (Wind is the sole owner)                               |
+| `Configuration/Override/{README.md,Module.ts}`      | Authored override scaffold (`FindOverride`, `ResolveSurface`)                                |
+| `Source/Workbench/`                                 | `WorkbenchIntegrationService` interface and implementation                                   |
+| `Source/Types/`                                     | Sandbox interfaces, IPC message types, tagged errors                                         |
 
 ---
 
-## Service Architecture 🏗️
+## Preload Surface 🔌
 
-Each `Wind` service follows a consistent module structure using the
-Define/Implement/Problem pattern:
+`Source/Preload.ts` runs before the workbench bundle loads and builds
+`window.vscode` from `context`, `ipcMessagePort`, `ipcRenderer`, `process`,
+`webFrame` and `webUtils`. It installs the object only under `IsTauri`; the
+`else` branch stays empty so the `Astro` SSR pass never claims a preload it did
+not perform.
 
-```text
-Effect/<Service>/
-    +-- Define.ts       - The service Tag (Effect-TS service identifier)
-    +-- Implement.ts    - The service implementation (for TauriLiveLayer)
-    `-- Problem.ts      - Typed error effects
-```
+- Subscriptions are tracked in a `Set` keyed by identity (not by channel), so
+  `once()` disposes before the listener runs.
+- A disposal requested before `listen` resolves is honoured when it does.
+- `ipcMessagePort.acquire` completes the extension-host handshake.
+- `land-preload-ready` is dispatched once the surface exists.
 
-This pattern provides:
+---
 
-- **Define.ts**: Exports the `Effect-TS` `Tag` that identifies the service.
-  Functions that depend on the service use `Tag` for compile-time dependency
-  tracking.
-- **Implement.ts**: Exports the concrete `Layer` with the `Tauri`-backed
-  implementation. Uses `@tauri-apps/api/invoke` for `Mountain` communication.
-- **Problem.ts**: Exports typed error types as `Effect-TS` `Cause` subtypes,
-  enabling structured error handling.
+## Main Process Service 🌐
 
-```mermaid
-graph LR
-    DEFINE["Define.ts<br/>Effect-TS Tag"]
-    IMPLEMENT["Implement.ts<br/>Tauri-backed Layer"]
-    PROBLEM["Problem.ts<br/>typed error effects"]
-    LAYER["Composed Layer<br/>service instance"]
+`TauriMainProcessService` is a drop-in replacement for `VS Code`'s
+`ElectronIPCMainProcessService`:
 
-    DEFINE --> IMPLEMENT
-    IMPLEMENT --> PROBLEM
-    IMPLEMENT --> LAYER
-    PROBLEM --> LAYER
-```
+- `channel.call()` becomes a `MountainIPCInvoke` Tauri invoke.
+- `channel.listen()` resolves through `ChannelEventBridge` onto `sky://` Tauri
+  events.
+- `Correlation` mints a `correlationId` for every outbound invoke and places it
+  beside `method` / `params`, never inside `params`.
+- Cancellation sends a `MountainIPCReceiveMessage` envelope with
+  `Kind: "Cancel"`, `Type: "cancel"` and a `Reason`, and rejects the caller with
+  `CancelledError`.
+- Services trace with `performance.mark()` and the buffered `RenderDevLog` sink,
+  never `console.*`.
 
-### Example Service Structure 🔬
-
-```typescript
-// Effect/Clipboard/Define.ts
-export class Clipboard extends Context.Tag("Clipboard")<
-	Clipboard,
-	{ readonly readText: Effect<string, ClipboardProblem> }
->() {}
-
-// Effect/Clipboard/Implement.ts
-export const ClipboardLive = Layer.succeed(
-	Clipboard,
-	Clipboard.of({
-		readText: Effect.tryPromise({
-			try: () => invoke("get_clipboard", { format: "text" }),
-			catch: (e) => new ClipboardProblem({ message: String(e) }),
-		}),
-	}),
-);
-
-// Effect/Clipboard/Problem.ts
-export class ClipboardProblem extends Data.TaggedError("ClipboardProblem")<{
-	message: string;
-}> {}
+```jsonc
+// invoke args of the Tauri command `MountainIPCInvoke`
+{ "method": "search:findInFiles", "params": [ ... ], "correlationId": "wind-1a2b3c4d-17" }
 ```
 
 ---
 
-## Layer Composition 🧩
+## Channel Routing 🧭
 
-`Wind` services compose into three `Layer` stacks:
+Channel ids come from the generated `Channel` registry (the `TypeScript` mirror
+of `Element/Common/Configuration/Source/IPC/Channel.rs`); aliases and predicate
+prefixes come from the generated `ChannelRouteMap`. No route is authored in
+Wind.
 
-```typescript
-// TauriLiveLayer: All production services for Tauri WebView
-export const TauriLiveLayer: Layer<Clipboard | Configuration | Editor | ... > =
-    Layer.mergeAll(
-        ClipboardLayer,
-        ConfigurationLayer,
-        EditorLayer,
-        TerminalLayer,
-        DialogLayer,
-        FileServiceLayer,
-        WindowLayer,
-        // ... all ~40 services
-    );
-
-// ElectronLiveLayer: Electron-compatible implementations
-export const ElectronLiveLayer: Layer<...> = Layer.mergeAll(
-    ElectronClipboardLayer,
-    ElectronConfigurationLayer,
-    // ... Electron-specific implementations
-);
-
-// TestLayer: Mock implementations for extension test runner
-export const TestLayer: Layer<...> = Layer.mergeAll(
-    MockClipboardLayer,
-    MockConfigurationLayer,
-    // ... mock implementations
-);
-```
-
-```mermaid
-graph LR
-    COMPOSE["Wind Layer Composition"]
-    TLT["TauriLiveLayer<br/>production"]
-    ELT["ElectronLiveLayer<br/>compat"]
-    TEST["TestLayer<br/>mock"]
-    SKY["Sky<br/>consumes Runtime"]
-
-    COMPOSE --> TLT
-    COMPOSE --> ELT
-    COMPOSE --> TEST
-    TLT --> SKY
-```
-
-### Layer Resolution 🗺️
-
-```text
-Sky entry point (index.astro)
-    |
-    v
-Install.installLayer()
-    |
-    +---> Reads Tier configuration from import.meta.env
-    +---> Selects active Layer stack:
-    |       - TierWorkbench === "Electron" -> ElectronLiveLayer
-    |       - TierWorkbench === "Mountain" -> TauriLiveLayer (default)
-    |       - Test mode -> TestLayer
-    |
-    +---> Layer.toRuntime() converts to Effect-TS Runtime
-    +---> Provides Runtime to Sky UI components
-    |
-    v
-Wind services available to Sky via Effect.flatMap
-```
+- `ResolveRoute` returns `null` when no prefix in the generated `Channel`
+  registry owns the id; the caller treats that as a miss.
+- `StubChannels` answers channels Mountain does not serve yet without invoking
+  anything, and warns once per channel name.
+- `TierIPC` accepts `Mountain` (default), `NodeDeferred` and `Node`; per-subsystem
+  overrides exist for `Terminal`, `SCM`, `Debug`, `LanguageFeatures`, `Search`,
+  `OutputChannel`, `NativeHost`, `TreeView`, `Storage`, `Model`, `Tasks`, `Auth`,
+  `WebSocket` and `Encryption`. Unknown prefixes fall back to `TierIPC`.
+- Tier values are read from `import.meta.env`, then `globalThis.__LandTiers`,
+  then the default. `TierWebSocket` defaults to `Disabled`.
+- `ChannelEventBridge` maps a channel and event name to a `sky://` event plus an
+  optional payload `Map`; Sky's `Polyfill/IPC/Renderer/Shim.ts` reads the same
+  table.
 
 ---
 
-## Preload Shim Integration 🔌
+## Generated Surface Tree 🧬
 
-`Wind`'s `Preload.ts` (see `Polyfills.md` for full details) runs before the
-workbench bundle loads:
+`Configuration/Generated/{SurfaceTable.ts,Module.ts}` is the surface identity
+tree emitted from Water's `FeatureSurface` data. **Wind is the sole owner of
+this tree.** Sky has no local copy and resolves `SurfaceTable.ts` /
+`Module.ts` through its `@codeeditorland/wind` dependency
+(`@codeeditorland/wind/SurfaceTable.js`).
 
-```text
-1. Preload.ts executes (inline, synchronous)
-    |
-    +---> window.vscode = { ipcRenderer, process }
-    +---> window.MonacoEnvironment configured
-    +---> window.__CEL_LAND__.polyfills populated
-    +---> dispatchEvent("land-preload-ready")
-    |
-    v
-2. Workbench bundle loads from @codeeditorland/output
-    |
-    v
-3. Wind AppLayer created
-    +---> composeLayer() creates TauriLiveLayer
-    +---> Layer.toRuntime() converts to active Runtime
-    |
-    v
-4. Workbench class instantiated: new Workbench(...)
-    - Uses window.vscode for IPC
-    - Uses Wind services for state and data
-```
-
-```mermaid
-sequenceDiagram
-    participant PRE as Preload.ts
-    participant WB as Workbench bundle
-    participant APP as Wind AppLayer
-    participant SKY as Sky UI
-
-    PRE->>WB: window.vscode + polyfills ready
-    WB->>APP: load from @codeeditorland/output
-    APP->>APP: composeLayer() + Layer.toRuntime()
-    alt TierWorkbench is Mountain
-        APP->>SKY: provide TauriLiveLayer Runtime
-    else TierWorkbench is Electron
-        APP->>SKY: provide ElectronLiveLayer Runtime
-    else Test mode
-        APP->>SKY: provide TestLayer Runtime
-    end
-```
+- `SurfaceTable.ts` exposes the `SurfaceID` registry (`FindSurface`,
+  `SURFACE_IDS`, `SURFACE_BY_ID`).
+- `Module.ts` exposes the authored override scaffold (`FindOverride`,
+  `ResolveSurface`).
+- Generated files are tracked; regenerate them through `Water Emit`.
 
 ---
 
-## Service Catalog 🧩
+## Shim Layer 🔬
 
-```mermaid
-graph LR
-    CATALOG["Service Catalog"]
-    CORE["Core Infrastructure"]
-    EDITOR["Editor Services"]
-    FS["File System Services"]
-    UI["Window and UI Services"]
-    MISC["Clipboard, Terminal, Extensions"]
+`Source/Shim/Type.ts` defines the shared contract: `ShimLevel` (`None`, `Proxy`,
+`Replace`, `Own`, `Preempt`), `SwallowAction` (`SWALLOW`, `PASSTHROUGH`, `MIXED`,
+`DISCARD`) and `RedirectTarget` (`Wind`, `Cocoon`, `Mountain`, `Sky`, `None`).
 
-    CATALOG --> CORE
-    CATALOG --> EDITOR
-    CATALOG --> FS
-    CATALOG --> UI
-    CATALOG --> MISC
-```
+`SwallowMap` evaluates the generated `Generated/SwallowRules.ts` provider rows,
+`RedirectBus` routes swallowed events to the owning service, and `IPCInterceptor`,
+`EventInterceptor`, `NetworkProxy`, `AsyncProxy` and `Gate` perform the
+interception.
 
-### Core Infrastructure 🧩
-
-| Service         | Module                    | Purpose                                           |
-| --------------- | ------------------------- | ------------------------------------------------- |
-| `IPC`           | `Effect/IPC.ts`           | `Tauri` command invocation and event subscription |
-| `Configuration` | `Effect/Configuration.ts` | Read/write settings via `Mountain`                |
-| `Environment`   | `Effect/Environment.ts`   | OS environment variables and paths                |
-| `Mountain`      | `Effect/Mountain.ts`      | `gRPC`-level communication with `Mountain`        |
-| `MountainSync`  | `Effect/MountainSync.ts`  | Synchronous state snapshot from `Mountain`        |
-| `Log`           | `Effect/Logging`          | Structured logging                                |
-
-### Editor Services 🧩
-
-| Service             | Module                        | Purpose                                      |
-| ------------------- | ----------------------------- | -------------------------------------------- |
-| `Editor`            | `Effect/Editor.ts`            | Text editor creation, focus, layout          |
-| `Model`             | `Effect/Model.ts`             | Document text buffer creation and management |
-| `TextModelResolver` | `Effect/TextModelResolver.ts` | URI-to-text buffer resolution                |
-| `CodeEditor`        | `Effect/WorkbenchEditor/`     | Monaco editor widget                         |
-| `Decorations`       | `Effect/Decorations.ts`       | Editor decoration management                 |
-| `History`           | `Effect/History.ts`           | Undo/redo stack management                   |
-
-### File System Services 🧩
-
-| Service       | Module                  | Purpose                             |
-| ------------- | ----------------------- | ----------------------------------- |
-| `Files`       | `Effect/Files.ts`       | File read/write via `Mountain`      |
-| `WorkingCopy` | `Effect/WorkingCopy.ts` | Dirty state and conflict management |
-| `Workspaces`  | `Effect/Workspaces.ts`  | Workspace root resolution           |
-
-### Window and UI Services 🧩
-
-| Service        | Module                    | Purpose                                |
-| -------------- | ------------------------- | -------------------------------------- |
-| `ActivityBar`  | `Effect/ActivityBar.ts`   | Activity bar state                     |
-| `Sidebar`      | `Effect/Sidebar.ts`       | Side bar visibility and view switching |
-| `StatusBar`    | `Effect/StatusBar.ts`     | Status bar items                       |
-| `Panel`        | `Effect/Panel.ts`         | Bottom panel (terminal, output)        |
-| `Notification` | `Effect/Notification.ts`  | Toast notifications                    |
-| `Progress`     | `Effect/Progress.ts`      | Long-running operation progress        |
-| `Dialog`       | `Effect/WorkbenchDialog/` | Message boxes and input boxes          |
-| `QuickInput`   | `Effect/QuickInput.ts`    | Quick pick and input box               |
-
-### Clipboard, Terminal, and Extensions 🧩
-
-| Service      | Module                 | Purpose                             |
-| ------------ | ---------------------- | ----------------------------------- |
-| `Clipboard`  | `Effect/Clipboard.ts`  | System clipboard via `Mountain`     |
-| `Terminal`   | `Effect/Terminal.ts`   | Integrated terminal management      |
-| `Extensions` | `Effect/Extensions.ts` | Extension install/uninstall/list    |
-| `Language`   | `Effect/Language.ts`   | Language mode detection             |
-| `Themes`     | `Effect/Themes.ts`     | Color theme management              |
-| `Keybinding` | `Effect/Keybinding.ts` | Keyboard shortcut resolution        |
-| `Search`     | `Effect/Search.ts`     | File and text search via `Mountain` |
-| `Telemetry`  | `Effect/Telemetry.ts`  | Event telemetry                     |
-| `Storage`    | `Effect/Storage.ts`    | Key-value storage                   |
-| `Lifecycle`  | `Effect/Lifecycle.ts`  | Application lifecycle events        |
-| `Health`     | `Effect/Health.ts`     | Service health monitoring           |
+> `TierShim` defaults to `None` - zero overhead. The `IPCInterceptor` wrapper is
+> dead-code-eliminated when the shim is off.
 
 ---
 
-## Mountain IPC Service 🌐
+## Build and Telemetry ⚙️
 
-The `Mountain` service (`Effect/Mountain.ts`) maintains a runtime connection to
-the `Rust` backend:
-
-```typescript
-// Wind sends commands to Mountain via Tauri invoke
-const fileContent: Uint8Array = await invoke("read_file", {
-	path: workspaceFile.fsPath,
-});
-
-// Wind listens for Mountain events
-await listen("configuration-changed", (event) => {
-	syncConfiguration(event.payload);
-});
-```
-
-```mermaid
-sequenceDiagram
-    participant WIND as Wind Service
-    participant TAURI as Tauri Bridge
-    participant MOUNTAIN as Mountain Backend
-
-    WIND->>TAURI: invoke("read_file")
-    TAURI->>MOUNTAIN: dispatch to handler
-    MOUNTAIN-->>TAURI: Uint8Array content
-    TAURI-->>WIND: resolved content
-    loop configuration changes
-        MOUNTAIN-->>WIND: configuration-changed event
-        WIND->>WIND: syncConfiguration(event.payload)
-    end
-    alt backend unavailable
-        MOUNTAIN-->>WIND: tagged IPCError
-    end
-```
-
-### Command Mapping 📊
-
-| `Wind` Service    | `Tauri` Command     | `Mountain` Handler    |
-| ----------------- | ------------------- | --------------------- |
-| Files.read        | `read_file`         | FileSystemProvider    |
-| Files.write       | `write_file`        | FileSystemProvider    |
-| Configuration.get | `get_configuration` | ConfigurationProvider |
-| Configuration.set | `set_configuration` | ConfigurationProvider |
-| Terminal.create   | `create_terminal`   | TerminalProvider      |
-| Terminal.write    | `write_terminal`    | TerminalProvider      |
-| Dialog.open       | `open_dialog`       | UserInterfaceProvider |
-| Clipboard.read    | `get_clipboard`     | Clipboard             |
-| Clipboard.write   | `set_clipboard`     | Clipboard             |
-
----
-
-## Workbench Integration 🔌
-
-`Wind` integrates with the `VS Code` workbench by providing service
-implementations that satisfy the workbench's dependency injection container:
-
-```typescript
-// VS Code workbench expects IFileService
-// Wind provides FileService that implements the same interface
-const workbench = new Workbench({
-	fileService: Wind.FileService,
-	configurationService: Wind.Configuration,
-	editorService: Wind.Editor,
-	notificationService: Wind.Notification,
-	// ... all services the workbench expects
-});
-
-await workbench.startup();
-```
-
-```mermaid
-graph LR
-    WORKBENCH["VS Code Workbench<br/>DI container"]
-    WIND["Wind<br/>service implementations"]
-    FILE["FileService<br/>IFileService"]
-    CONFIG["Configuration<br/>IConfigurationService"]
-    EDITOR["Editor<br/>IEditorService"]
-    NOTIFY["Notification<br/>INotificationService"]
-    STARTUP["Workbench.startup()"]
-
-    WORKBENCH --> WIND
-    WIND --> FILE
-    WIND --> CONFIG
-    WIND --> EDITOR
-    WIND --> NOTIFY
-    FILE --> STARTUP
-    CONFIG --> STARTUP
-    EDITOR --> STARTUP
-    NOTIFY --> STARTUP
-```
-
----
-
-## Shim Compatibility 🔬
-
-| Low-Level Shim                | Coverage Shim                   |
-| ----------------------------- | ------------------------------- |
-| Tier: `TierShim=Own\|Preempt` | Tier: `TierShim=Proxy\|Replace` |
-| Engine prototype hooks        | Service routing + audit         |
-
-> This Element supports the Land deep-shim interception system. Gated behind
-> `TierShim` env var (default: `None` - zero overhead).
->
-> **`Wind` shim architecture:** `Source/Shim/` with 11 files - SwallowMap,
-> RedirectBus, IPCInterceptor, AuditLog, EventInterceptor, NetworkProxy,
-> AsyncProxy, etc. - the coverage hub.
-
-```mermaid
-graph LR
-    TIER["TierShim"]
-    OWN["Own<br/>prototype hooks"]
-    PREEMPT["Preempt<br/>prototype hooks"]
-    PROXY["Proxy<br/>service routing"]
-    REPLACE["Replace<br/>service routing + audit"]
-
-    TIER --> OWN
-    TIER --> PREEMPT
-    TIER --> PROXY
-    TIER --> REPLACE
-```
+- **Build:** `Source/prepublishOnly.sh` is the only shell script. The build is
+  single-`Variant` (`Maintain Build --Variant <name> --Profile ...`), configured
+  at build time, and produces precompiled JS/TS.
+- **Defines:** `Source/Configuration/Defines.ts` is generated from Common's
+  define table and consumed by the ESBuild target.
+- **Telemetry:** `PostHog` is decommissioned. `Wind` emits development-only,
+  opt-in `OTLP` spans through the shared `.env.Land.Telemetry` configuration
+  (`Pipe`, `Emit`, `Capture`, `Trace`, `Record`); release builds ship with zero
+  telemetry.
+- **Diagnostics:** `DisposableLeakTracker` is compiled out unless
+  `__TRACK_DISPOSABLES__` is `true`; every export is a strict no-op otherwise.
 
 ---
 
 ## Related Documentation 📖
 
+- [Wind README](https://github.com/CodeEditorLand/Wind/tree/Current/README.md) -
+  complete Element overview
+- [Deep Dive](https://github.com/CodeEditorLand/Wind/tree/Current/Documentation/GitHub/DeepDive.md) -
+  channel routing, events and the shim contract
 - [Sky](https://github.com/CodeEditorLand/Sky/tree/Current/Documentation/GitHub/Architecture.md) -
   UI component layer (`Wind` consumer)
 - [Cocoon](https://github.com/CodeEditorLand/Cocoon/tree/Current/Documentation/GitHub/Architecture.md) -
-  Extension host (parallel API surface)
+  vanilla `VS Code` extension host (single-process)
 - [Mountain](https://github.com/CodeEditorLand/Mountain/tree/Current/Documentation/GitHub/Architecture.md) -
-  Backend (IPC target)
-- [Output](https://github.com/CodeEditorLand/Output/tree/Current/Documentation/GitHub/Architecture.md) -
-  Compiled workbench consumer
+  backend (IPC target)
+- [Rest](https://github.com/CodeEditorLand/Rest/tree/Current/Documentation/GitHub/Architecture.md) -
+  compiled `VS Code` tree and bundler
 - [Polyfills](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/Polyfills.md) -
-  `Preload.ts` shim details
-- [EditorCore](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/EditorCore.md) -
-  Editor workbench adaptation
+  `Preload.ts` surface details
 
 ---
 

@@ -146,7 +146,7 @@ const _DevLogForward = (Tag: string, Message: string): void => {
 // ── Stub / failure observability ──────────────────────────────────────────
 // A deliberate static stub and a real IPC failure must be distinguishable
 // to a caller. Both warnings route through the dev-log sink above and are
-// gated to debug builds exactly like `Telemetry/PostHogBridge.ts` - Vite
+// gated to debug builds the same way as the telemetry bridges - Vite
 // folds `import.meta.env.DEV` to a literal, so production dead-codes the
 // payloads. Every path is wrapped: a missing logger, a malformed error or
 // a re-entrant call degrades to a no-op rather than throwing into the IPC
@@ -548,6 +548,22 @@ async function InvokeMountain(
 // TauriChannel - implements IChannel
 // ============================================================================
 
+/**
+ * Decode a base64 wire buffer. Legacy number arrays are still accepted so a
+ * mixed-version Mountain keeps working during rollout.
+ */
+function DecodeWireBytes(Value: unknown): Uint8Array | null {
+	if (Array.isArray(Value)) return new Uint8Array(Value as number[]);
+
+	if (typeof Value === "string") {
+		return new Uint8Array(Buffer.from(Value, "base64"));
+	}
+
+	if (Value instanceof Uint8Array) return Value;
+
+	return null;
+}
+
 /** `IChannel` implementation dispatching one workbench channel through the tier and stub tables. */
 class TauriChannel implements IChannel {
 	constructor(
@@ -689,19 +705,19 @@ class TauriChannel implements IChannel {
 					(Command === "readFile" || Command === "read")
 				) {
 					const Raw = Result as
-						| { buffer: number[]; bytesRead?: number }
+						| { buffer: string | number[]; bytesRead?: number }
 						| number[]
 						| null
 						| undefined;
 
 					if (Raw !== null && Raw !== undefined) {
-						const Arr = Array.isArray(Raw)
+						const Payload = Array.isArray(Raw)
 							? Raw
-							: (Raw as { buffer: number[] }).buffer;
+							: (Raw as { buffer?: unknown }).buffer;
 
-						if (Array.isArray(Arr)) {
-							const Bytes = new Uint8Array(Arr);
+						const Bytes = DecodeWireBytes(Payload);
 
+						if (Bytes !== null) {
 							// fd-based `read` (DiskFileSystemProviderClient.read)
 							// destructures a `[VSBuffer, bytesRead]` tuple and
 							// copies `bytes.buffer.slice(0, bytesRead)` into its
@@ -709,8 +725,9 @@ class TauriChannel implements IChannel {
 							if (Command === "read") {
 								const BytesRead =
 									!Array.isArray(Raw) &&
-									typeof Raw.bytesRead === "number"
-										? Raw.bytesRead
+									typeof (Raw as { bytesRead?: unknown }).bytesRead ===
+										"number"
+										? (Raw as { bytesRead: number }).bytesRead
 										: Bytes.byteLength;
 
 								return [
@@ -938,15 +955,20 @@ class TauriChannel implements IChannel {
 				])
 					.then(([VSBuffer, Result]) => {
 						const Raw = Result as
-							{ buffer: number[] } | number[] | null | undefined;
+							| { buffer: string | number[] }
+							| number[]
+							| null
+							| undefined;
 
 						if (Raw !== null && Raw !== undefined) {
-							const Arr = Array.isArray(Raw)
+							const Payload = Array.isArray(Raw)
 								? Raw
-								: (Raw as { buffer: number[] }).buffer;
+								: (Raw as { buffer?: unknown }).buffer;
 
-							if (Array.isArray(Arr)) {
-								Listener(VSBuffer.wrap(new Uint8Array(Arr)));
+							const Bytes = DecodeWireBytes(Payload);
+
+							if (Bytes !== null) {
+								Listener(VSBuffer.wrap(Bytes));
 							}
 						}
 

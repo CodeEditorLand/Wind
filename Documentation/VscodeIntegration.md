@@ -33,16 +33,15 @@ the Wind element.
 ```
 Element/Wind/
 ├── Source/
-│   ├── Preload.ts              # Preload script for Tauri
-│   ├── Bootstrap.ts            # VSCode workbench bootstrap
-│   ├── Archive/                # Legacy service implementations
-│   │   ├── Bridge.ts           # DEPRECATED: Will be removed in future refactor
-│   │   └── Application/        # Effect-TS service implementations
-│   └── Configuration/
-│       └── ESBuild/
-│           └── Wind.ts        # Build configuration
+│   ├── Preload.ts              # Preload script for Tauri (window.vscode surface)
+│   ├── Service/
+│   │   ├── TauriMainProcessService.ts  # IMainProcessService over MountainIPCInvoke
+│   │   └── Correlation.ts              # correlationId + cancel envelope
+│   ├── IPC/                    # Channel registry, routes, stubs, events
+│   ├── Shim/                   # Optional interception layer (TierShim=None default)
+│   └── Configuration/ESBuild/  # Build configuration
 └── Configuration/
-    └── Preload.js              # Compiled preload script
+    └── Generated/{SurfaceTable.ts,Module.ts}  # Generated surface identity tree
 ```
 
 ## Build Steps
@@ -50,55 +49,40 @@ Element/Wind/
 ### 1. Build Wind Preload Script
 
 ```bash
-cd Application/CodeEditorLand/Land/Element/Wind
+cd Element/Wind
 pnpm install
-NODE_ENV=development pnpm exec esbuild Source/Configuration/ESBuild/Wind.ts
+pnpm run prepublishOnly
 ```
 
-This will generate:
-
-- `Configuration/Preload.js` - The preload script for Tauri
-- `Configuration/Bootstrap.js` - The workbench bootstrap script
+`prepublishOnly.sh` is the only shell script and produces the preload bundle
+consumed by `Tauri`.
 
 ### 2. Build Sky (Frontend)
 
 ```bash
-cd Application/CodeEditorLand/Land/Element/Sky
+cd Element/Sky
 pnpm install
-pnpm run Run
+pnpm run prepublishOnly
 ```
 
-This builds the frontend and includes the Bootstrap script.
+This builds the `Variant` shell that consumes Wind's `Target/` output.
 
 ### 3. Build Mountain (Tauri Backend)
 
 ```bash
-cd Application/CodeEditorLand/Land/Element/Mountain
+cd Element/Mountain
 cargo build
 ```
 
 ### 4. Run the Application
 
 ```bash
-cd Application/CodeEditorLand/Land
-pnpm cross-env \
-	Browser=false \
-	Bundle=true \
-	Clean=true \
-	Compile=false \
-	Dependency=Microsoft/VSCode \
-	NODE_ENV=development \
-	NODE_VERSION=22 \
-	NODE_OPTIONS=--max-old-space-size=16384 \
-	./Target/release/Maintain -- pnpm tauri dev
+cd Element/..    # Land repository root
+Maintain Build --Variant Mountain --Profile Debug
 ```
 
-Or run the debug build:
-
-```bash
-cd Application/CodeEditorLand/Land
-Element/Maintain/Target/release/Maintain Build
-```
+The build is single-`Variant`, configured at build time, and produces one
+`.app`.
 
 ## Configuration
 
@@ -244,16 +228,14 @@ window.vscode;
 ###&#x2001;✅ Implemented
 
 1. **Preload Script** (`Source/Preload.ts`)
-    - IPC renderer shim with Tauri integration
-    - Process shim with platform detection
-    - Configuration resolution with fallback
-    - Event listener management
+    - `window.vscode` installed only under `IsTauri`
+    - `ipcRenderer` and `process` mapped onto `Tauri`
+    - `ipcMessagePort.acquire` handshake and `land-preload-ready` event
 
-2. **Bootstrap Script** (`Source/Bootstrap.ts`)
-    - Workbench initialization framework
-    - Configuration loading
-    - Service collection setup (placeholder)
-    - Debug UI status display
+2. **Main Process Service** (`Source/Service/TauriMainProcessService.ts`)
+    - `IMainProcessService` / `IChannel` over `MountainIPCInvoke`
+    - `ChannelEventBridge` mapping onto `sky://` Tauri events
+    - Tier routing and `StubChannels` for known-unimplemented channels
 
 3. **Build Configuration** (`Source/Configuration/ESBuild/Wind.ts`)
     - ESBuild configuration for both scripts
@@ -268,9 +250,8 @@ window.vscode;
 ###&#x2001;⚠️ DEPRECATED
 
 1. **Complete Service Layer Integration**
-    - Introduce Wind's Effect-TS services into Bootstrap.ts
-    - Register ILogService, IFileDialogService, etc.
-    - Connect to Mountain backend commands
+    - Connect remaining channel routes to Mountain handlers
+    - Mirror Wind's route → tier map in Mountain's `WindServiceHandlers`
 
 2. **Implement Rust Backend Commands**
     - `mountain_get_workbench_configuration`
@@ -284,7 +265,7 @@ window.vscode;
 
 4. **Testing & Validation**
     - Test with real VSCode source code
-    - Validate all Electron API shims
+    - Validate the Electron → Tauri compatibility surface
     - Performance optimization
 
 ## Troubleshooting
@@ -339,11 +320,11 @@ window.vscode;
 
 4. **Implement Backend Commands**: Add the required Rust commands in Mountain
 
-5. **Introduce Services**: Connect Wind's Effect-TS services to the workbench
+5. **Connect Routes**: Mirror Wind's route → tier map in Mountain's
+   `WindServiceHandlers`
 
 ## Resources
 
 - [VSCode Source Code](https://github.com/CodeEditorLand/Wind/tree/Current/Dependency/Microsoft/Dependency/Editor/src)
 - [Wind README](https://github.com/CodeEditorLand/Wind/tree/Current/README.md)
-- [Tauri Documentation](https://tauri.app/v1/guides/)
-- [Effect-TS Documentation](https://effect.website/)
+- [Tauri Documentation](https://tauri.app/guides/)
