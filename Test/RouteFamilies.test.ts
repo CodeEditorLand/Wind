@@ -1,0 +1,307 @@
+/**
+ * # Wind/Test/RouteFamilies.test.ts: R1-R43 route catalog and family renderer plans gate.
+ *
+ * @module Test/RouteFamilies
+ *
+ * ## Contract
+ *
+ * - `RouteCatalog preserves every route R1-R43`: ids `R1`..`R43` are all
+ *   present and unique, each entry has a `Title`, `Status` and `Notes` naming
+ *   the Mountain/Rest contract, and each entry's shape validates
+ *   (`ValidateRoute` empty with its axes).
+ * - `every catalogued route resolves through the single Route manifest`:
+ *   `ResolveRoute({ LandRoute: id })` returns the catalog `Shell`/`Workbench`/
+ *   `ExtensionHost`/`Transport`/`Compile`/`Axes` with `Name === id`.
+ * - `remote family selects ServerWS and no Wind renderer` (R12/R20/R28/R38):
+ *   `Renderer: "ServerWS"`, `Bridge: "ServerWS"`, `MainProcessService: "None"`,
+ *   `Remote: true`, `Headless: false`.
+ * - `embedded and minimal family selects the R5 TauriChannelClient` (R30/R31/
+ *   R39/R43): `Renderer: "TauriChannel"`, `Bridge: "TauriChannelClient"`,
+ *   `Embedded: true`.
+ * - `headless family has no window` (R33/R34): `Headless: true`,
+ *   `Renderer: "ServerWS"`, `Bridge: "ServerWS"`, `MainProcessService: "None"`.
+ * - `multi-window/workspace/host family carries its axis` (R35/R36/R37/R16):
+ *   `Windows`/`Workspace`/`Hosts` are `"Multi"`, `Bridge: "TauriChannelClient"`.
+ * - `offline/PWA family carries the Offline axis` (R40): `Offline: true`,
+ *   `Renderer: "None"`, `Bridge: "None"`, `Embedded: false`.
+ * - `WebSocketDirect family selects the direct WS renderer` (R15):
+ *   `Renderer: "WebSocketDirect"`, `Bridge: "WebSocketDirect"`.
+ * - `family presets resolve and validate`: `Embedded`, `Minimal`, `Headless`,
+ *   `Worker`, `Offline` presets resolve valid routes.
+ * - `axis invariants are refused naming the field`: Offline with a non
+ *   bundled/static workbench, Multi window/workspace with Shell Node, Multi
+ *   hosts with `ExtensionHost=None`, and `WebSocketDirect` with Shell Node.
+ * - `MUST` fail on any violation; no silent skip.
+ *
+ * ## Limits
+ *
+ * - Gates Wind's route manifest consumption and renderer plan; Mountain's
+ *   route branches and Rest flavours are recorded in catalog `Notes` and the
+ *   standard, not exercised here.
+ */
+
+import { describe, expect, it } from "vitest";
+
+import {
+	RendererPlan,
+	ResolveRoute,
+	RoutePresets,
+	ValidateRoute,
+} from "../Source/Configuration/Route.js";
+import { RouteCatalog } from "../Source/Configuration/RouteCatalog.js";
+
+const Ids = Array.from({ length: 43 }, (_, Index) => `R${Index + 1}`);
+
+const DefaultAxes = {
+	Hosts: "Single",
+
+	Offline: false,
+
+	Windows: "Single",
+
+	Workspace: "Single",
+} as const;
+
+function RouteOf(Id: string) {
+	return ResolveRoute({ LandRoute: Id });
+}
+
+describe("Wind R1-R43 route families", () => {
+	it("RouteCatalog preserves every route R1-R43", () => {
+		expect(Object.keys(RouteCatalog).sort()).toEqual(Ids.slice().sort());
+
+		const Seen = new Set<string>();
+
+		for (const Id of Ids) {
+			const Entry = RouteCatalog[Id]!;
+
+			expect(Entry.Id, Id).toBe(Id);
+
+			expect(Seen.has(Entry.Id), Id).toBe(false);
+
+			Seen.add(Entry.Id);
+
+			expect(Entry.Title.trim().length, Id).toBeGreaterThan(0);
+
+			expect(Entry.Notes.trim().length, Id).toBeGreaterThan(0);
+
+			expect(
+				["wired", "renderer", "declared", "legacy", "deprecated"],
+				Id,
+			).toContain(Entry.Status);
+
+			const Axes = { ...DefaultAxes, ...(Entry.Axes ?? {}) };
+
+			expect(ValidateRoute({ ...Entry.Shape, Axes }), Id).toEqual([]);
+		}
+	});
+
+	it("every catalogued route resolves through the single Route manifest", () => {
+		for (const Id of Ids) {
+			const Entry = RouteCatalog[Id]!;
+
+			const Route = RouteOf(Id);
+
+			expect(Route.Name, Id).toBe(Id);
+
+			expect(Route.Shell, Id).toBe(Entry.Shape.Shell);
+
+			expect(Route.Workbench, Id).toBe(Entry.Shape.Workbench);
+
+			expect(Route.ExtensionHost, Id).toBe(Entry.Shape.ExtensionHost);
+
+			expect(Route.Transport, Id).toBe(Entry.Shape.Transport);
+
+			expect(Route.Compile, Id).toEqual(Entry.Shape.Compile);
+
+			expect(Route.Axes, Id).toEqual({
+				...DefaultAxes,
+				...(Entry.Axes ?? {}),
+			});
+		}
+	});
+
+	it("remote family selects ServerWS and no Wind renderer", () => {
+		for (const Id of ["R12", "R20", "R28", "R38"]) {
+			const Plan = RendererPlan(RouteOf(Id));
+
+			expect(Plan.Renderer, Id).toBe("ServerWS");
+
+			expect(Plan.Bridge, Id).toBe("ServerWS");
+
+			expect(Plan.MainProcessService, Id).toBe("None");
+
+			expect(Plan.Remote, Id).toBe(true);
+
+			expect(Plan.Headless, Id).toBe(false);
+
+			expect(Plan.LegacyEvents, Id).toBe(false);
+		}
+	});
+
+	it("embedded and minimal family selects the R5 TauriChannelClient", () => {
+		for (const Id of ["R30", "R31", "R39", "R43"]) {
+			const Plan = RendererPlan(RouteOf(Id));
+
+			expect(Plan.Renderer, Id).toBe("TauriChannel");
+
+			expect(Plan.Bridge, Id).toBe("TauriChannelClient");
+
+			expect(Plan.Embedded, Id).toBe(true);
+
+			expect(Plan.Remote, Id).toBe(false);
+
+			expect(Plan.LegacyEvents, Id).toBe(false);
+		}
+	});
+
+	it("headless family has no window", () => {
+		for (const Id of ["R33", "R34"]) {
+			const Plan = RendererPlan(RouteOf(Id));
+
+			expect(Plan.Headless, Id).toBe(true);
+
+			expect(Plan.Renderer, Id).toBe("ServerWS");
+
+			expect(Plan.Bridge, Id).toBe("ServerWS");
+
+			expect(Plan.MainProcessService, Id).toBe("None");
+
+			expect(Plan.Windows, Id).toBe("Single");
+		}
+	});
+
+	it("multi-window/workspace/host family carries its axis", () => {
+		expect(RendererPlan(RouteOf("R35")).Windows).toBe("Multi");
+
+		expect(RendererPlan(RouteOf("R35")).Workspace).toBe("Single");
+
+		expect(RendererPlan(RouteOf("R36")).Workspace).toBe("Multi");
+
+		expect(RendererPlan(RouteOf("R36")).Windows).toBe("Single");
+
+		expect(RendererPlan(RouteOf("R37")).Hosts).toBe("Multi");
+
+		expect(RendererPlan(RouteOf("R16")).Hosts).toBe("Multi");
+
+		for (const Id of ["R16", "R35", "R36", "R37"]) {
+			const Plan = RendererPlan(RouteOf(Id));
+
+			expect(Plan.Bridge, Id).toBe("TauriChannelClient");
+
+			expect(Plan.Renderer, Id).toBe("TauriChannel");
+		}
+	});
+
+	it("offline/PWA family carries the Offline axis", () => {
+		const Plan = RendererPlan(RouteOf("R40"));
+
+		expect(Plan.Offline).toBe(true);
+
+		expect(Plan.Renderer).toBe("None");
+
+		expect(Plan.Bridge).toBe("None");
+
+		expect(Plan.Embedded).toBe(false);
+
+		expect(Plan.Headless).toBe(false);
+
+		expect(RouteOf("R40").Shell).toBe("Browser");
+
+		expect(RouteOf("R40").Workbench).toBe("Bundled");
+
+		expect(RendererPlan(RouteOf("R1")).Offline).toBe(false);
+	});
+
+	it("WebSocketDirect family selects the direct WS renderer", () => {
+		const Plan = RendererPlan(RouteOf("R15"));
+
+		expect(Plan.Renderer).toBe("WebSocketDirect");
+
+		expect(Plan.Bridge).toBe("WebSocketDirect");
+
+		expect(Plan.MainProcessService).toBe("None");
+
+		expect(Plan.LegacyEvents).toBe(false);
+
+		expect(RouteOf("R15").ExtensionHost).toBe("CocoonNode");
+
+		expect(RouteOf("R6").ExtensionHost).toBe("GroveWasm");
+
+		expect(RouteOf("R18").ExtensionHost).toBe("GroveWasm");
+	});
+
+	it("family presets resolve and validate", () => {
+		for (const Preset of [
+			"Embedded",
+			"Minimal",
+			"Headless",
+			"Worker",
+			"Offline",
+		]) {
+			expect(RoutePresets[Preset], Preset).toBeDefined();
+
+			expect(ValidateRoute(ResolveRoute({ LandRoute: Preset })), Preset).toEqual(
+				[],
+			);
+		}
+
+		expect(RendererPlan(ResolveRoute({ LandRoute: "Headless" })).Headless).toBe(
+			true,
+		);
+
+		expect(RendererPlan(ResolveRoute({ LandRoute: "Minimal" })).Embedded).toBe(
+			true,
+		);
+
+		expect(RendererPlan(ResolveRoute({ LandRoute: "Worker" })).Bridge).toBe(
+			"None",
+		);
+	});
+
+	it("axis invariants are refused naming the field", () => {
+		expect(() =>
+			ResolveRoute({ LandOffline: "true", LandRoute: "Server" }),
+		).toThrow(/Axes\.Offline requires Shell=Browser\|Tauri/);
+
+		expect(() =>
+			ResolveRoute({ LandRoute: "Headless", LandWindows: "Multi" }),
+		).toThrow(/Axes\.Windows=Multi requires a windowed Shell/);
+
+		expect(() =>
+			ResolveRoute({ LandRoute: "Headless", LandWorkspace: "Multi" }),
+		).toThrow(/Axes\.Workspace=Multi requires a windowed Shell/);
+
+		expect(() =>
+			ResolveRoute({ LandHosts: "Multi", LandRoute: "Minimal" }),
+		).toThrow(/Axes\.Hosts=Multi requires ExtensionHost != None/);
+
+		expect(() =>
+			ResolveRoute({
+				LandExtensionHost: "None",
+
+				LandShell: "Node",
+
+				LandTransport: "WebSocketDirect",
+
+				LandWorkbench: "Static",
+			}),
+		).toThrow(/Transport=WebSocketDirect requires Shell=Browser\|Tauri/);
+
+		expect(
+			ValidateRoute({
+				Axes: { Hosts: "Multi", Offline: true, Windows: "Single", Workspace: "Single" },
+
+				Compile: ["Static", "ExtensionHost"],
+
+				ExtensionHost: "CocoonNode",
+
+				Shell: "Tauri",
+
+				Transport: "TauriChannel",
+
+				Workbench: "Bundled",
+			}),
+		).toEqual([]);
+	});
+});

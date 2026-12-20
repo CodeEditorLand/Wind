@@ -56,6 +56,7 @@
 
 import type { ShimLevel } from "../Shim/Type.js";
 import Tier from "../Utility/Tier.js";
+import { RouteCatalog } from "./RouteCatalog.js";
 
 /** Shell dimension: who owns the window. */
 export type ShellValue = "Tauri" | "Browser" | "Node" | "Electron";
@@ -82,8 +83,33 @@ export type TransportValue =
 	| "TauriIPC"
 	| "TauriChannel"
 	| "TauriEvents"
+	| "WebSocketDirect"
 	| "ElectronIPC"
 	| "None";
+
+/** Single/multi window mode (R35). */
+export type WindowMode = "Single" | "Multi";
+
+/** Single/multi workspace mode (R36). */
+export type WorkspaceMode = "Single" | "Multi";
+
+/** Single/multi extension-host mode (R16/R37). */
+export type HostMode = "Single" | "Multi";
+
+/** Extra route axes beyond the five core dimensions. */
+export interface RouteAxes {
+	/** Window count mode: `Multi` = R35 multi-window. */
+	readonly Windows: WindowMode;
+
+	/** Workspace count mode: `Multi` = R36 multi-workspace. */
+	readonly Workspace: WorkspaceMode;
+
+	/** Extension-host count mode: `Multi` = R16/R37 multi-host. */
+	readonly Hosts: HostMode;
+
+	/** Offline/PWA route: `true` = R40 offline cache. */
+	readonly Offline: boolean;
+}
 
 /** Compile dimension: which Rest flavour/compile output the route needs. */
 export type CompileValue = "Server" | "Static" | "ExtensionHost" | "IPC";
@@ -105,6 +131,9 @@ export interface Route {
 	readonly Transport: TransportValue;
 
 	readonly Compile: readonly CompileValue[];
+
+	/** Extra route axes (window/workspace/host mode, offline). */
+	readonly Axes: RouteAxes;
 
 	/** Ten-char `ProductFlavor` code (e.g. `IWTNMMMMMM`). */
 	readonly ProductFlavor: string;
@@ -723,6 +752,66 @@ export const RoutePresets: Readonly<Record<string, MappingRow>> = {
 
 		Workbench: "Sky",
 	},
+
+	Embedded: {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Bundled",
+	},
+
+	Minimal: {
+		Compile: ["Static"],
+
+		ExtensionHost: "None",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Bundled",
+	},
+
+	Headless: {
+		Compile: ["Server"],
+
+		ExtensionHost: "ServerNode",
+
+		Shell: "Node",
+
+		Transport: "ServerWS",
+
+		Workbench: "Server",
+	},
+
+	Worker: {
+		Compile: ["Static"],
+
+		ExtensionHost: "WebWorker",
+
+		Shell: "Browser",
+
+		Transport: "None",
+
+		Workbench: "Bundled",
+	},
+
+	Offline: {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Browser",
+
+		Transport: "None",
+
+		Workbench: "Bundled",
+	},
 };
 
 /** Every existing flavor overlay, preserved with its tier/`ProductFlavor` delta. */
@@ -882,7 +971,9 @@ function DigestOf(Text: string): string {
 export function ValidateRoute(Route: Pick<
 	Route,
 	"Shell" | "Workbench" | "ExtensionHost" | "Transport" | "Compile"
->): string[] {
+> & {
+	readonly Axes?: RouteAxes;
+}): string[] {
 	const Errors: string[] = [];
 
 	if (Route.Workbench === "Server") {
@@ -952,6 +1043,47 @@ export function ValidateRoute(Route: Pick<
 		);
 	}
 
+	if (
+		Route.Transport === "WebSocketDirect" &&
+		Route.Shell !== "Browser" &&
+		Route.Shell !== "Tauri"
+	) {
+		Errors.push(
+			`Transport=WebSocketDirect requires Shell=Browser|Tauri (got ${Route.Shell})`,
+		);
+	}
+
+	const Axes = Route.Axes;
+
+	if (Axes !== undefined) {
+		if (Axes.Windows === "Multi" && Route.Shell === "Node") {
+			Errors.push("Axes.Windows=Multi requires a windowed Shell (got Node)");
+		}
+
+		if (Axes.Workspace === "Multi" && Route.Shell === "Node") {
+			Errors.push(
+				"Axes.Workspace=Multi requires a windowed Shell (got Node)",
+			);
+		}
+
+		if (Axes.Hosts === "Multi" && Route.ExtensionHost === "None") {
+			Errors.push(
+				"Axes.Hosts=Multi requires ExtensionHost != None (got None)",
+			);
+		}
+
+		if (
+			Axes.Offline &&
+			(Route.Shell === "Node" ||
+				Route.Shell === "Electron" ||
+				(Route.Workbench !== "Bundled" && Route.Workbench !== "Static"))
+		) {
+			Errors.push(
+				`Axes.Offline requires Shell=Browser|Tauri and Workbench=Bundled|Static (got Shell=${Route.Shell}, Workbench=${Route.Workbench})`,
+			);
+		}
+	}
+
 	return Errors;
 }
 
@@ -974,11 +1106,17 @@ export function ResolveRoute(
 
 	const Profile = Env["LandProfile"] ?? Env["Profile"];
 
-	const Preset = Env["LandRoute"] ? RoutePresets[Env["LandRoute"]!] : undefined;
+	const Preset = Env["LandRoute"]
+		? (RoutePresets[Env["LandRoute"]!] ?? RouteCatalog[Env["LandRoute"]!]?.Shape)
+		: undefined;
+
+	const CatalogEntry = Env["LandRoute"]
+		? RouteCatalog[Env["LandRoute"]!]
+		: undefined;
 
 	if (Env["LandRoute"] && !Preset) {
 		throw new Error(
-			`Route.Refused: LandRoute '${Env["LandRoute"]}' is unknown (known: ${Object.keys(RoutePresets).join(", ")})`,
+			`Route.Refused: LandRoute '${Env["LandRoute"]}' is unknown (known: ${Object.keys(RoutePresets).join(", ")}, ${Object.keys(RouteCatalog).join(", ")})`,
 		);
 	}
 
@@ -1058,6 +1196,37 @@ export function ResolveRoute(
 			? LegacyCompile.filter((Each) => Each !== "ExtensionHost")
 			: LegacyCompile;
 
+	const DefaultAxes: RouteAxes = {
+		Hosts: "Single",
+
+		Offline: false,
+
+		Windows: "Single",
+
+		Workspace: "Single",
+	};
+
+	const BaseAxes = CatalogEntry?.Axes ?? {};
+
+	const Axes: RouteAxes = {
+		Hosts: (Env["LandHosts"] ??
+			BaseAxes.Hosts ??
+			DefaultAxes.Hosts) as HostMode,
+
+		Offline:
+			Env["LandOffline"] !== undefined
+				? Env["LandOffline"] === "true" || Env["LandOffline"] === "1"
+				: BaseAxes.Offline ?? DefaultAxes.Offline,
+
+		Windows: (Env["LandWindows"] ??
+			BaseAxes.Windows ??
+			DefaultAxes.Windows) as WindowMode,
+
+		Workspace: (Env["LandWorkspace"] ??
+			BaseAxes.Workspace ??
+			DefaultAxes.Workspace) as WorkspaceMode,
+	};
+
 	const Name =
 		Env["LandRoute"] ??
 		Base.Name ??
@@ -1076,6 +1245,8 @@ export function ResolveRoute(
 						: "Sidecar");
 
 	const Record = {
+		Axes,
+
 		Compile,
 
 		ExtensionHost,
@@ -1115,6 +1286,7 @@ export interface TransportSelection {
 		| "TauriChannel"
 		| "TauriEvents"
 		| "ServerWS"
+		| "WebSocketDirect"
 		| "ElectronIPC"
 		| "None";
 
@@ -1176,6 +1348,16 @@ export function SelectTransport(Route: Route): TransportSelection {
 		};
 	}
 
+	if (Route.Transport === "WebSocketDirect") {
+		return {
+			LegacyEvents: false,
+
+			MainProcessService: "None",
+
+			Renderer: "WebSocketDirect",
+		};
+	}
+
 	if (Route.Transport === "ElectronIPC") {
 		return {
 			LegacyEvents: false,
@@ -1192,6 +1374,87 @@ export function SelectTransport(Route: Route): TransportSelection {
 		MainProcessService: "None",
 
 		Renderer: "None",
+	};
+}
+
+/** Renderer plan for a route: transport selection plus the family flags. */
+export interface RendererPlan {
+	/** The renderer transport selected by `SelectTransport`. */
+	readonly Renderer: TransportSelection["Renderer"];
+
+	/** Whether the legacy `sky://` bridge is active. */
+	readonly LegacyEvents: boolean;
+
+	/** Which `IMainProcessService` the renderer uses (`None` when not Wind's path). */
+	readonly MainProcessService: TransportSelection["MainProcessService"];
+
+	/** The bridge Wind runs (`TauriChannelClient`, `TauriMainProcessService`, or the non-Wind renderer). */
+	readonly Bridge:
+		| "TauriChannelClient"
+		| "TauriMainProcessService"
+		| "ServerWS"
+		| "WebSocketDirect"
+		| "ElectronIPC"
+		| "None";
+
+	/** `true` when the route has no window/renderer (Shell Node: R33/R34 headless). */
+	readonly Headless: boolean;
+
+	/** `true` for embedded bundled workbench routes (R30/R31/R39/R43: Tauri + Bundled). */
+	readonly Embedded: boolean;
+
+	/** `true` for remote workbench routes (R12/R20/R28/R38: Workbench RemoteWeb). */
+	readonly Remote: boolean;
+
+	/** `true` for offline/PWA routes (R40). */
+	readonly Offline: boolean;
+
+	/** Window mode (R35 multi-window). */
+	readonly Windows: WindowMode;
+
+	/** Workspace mode (R36 multi-workspace). */
+	readonly Workspace: WorkspaceMode;
+
+	/** Extension-host mode (R16/R37 multi-host). */
+	readonly Hosts: HostMode;
+}
+
+/**
+ * Build the renderer plan for a route: the transport selection plus the
+ * family flags (headless, embedded, remote, offline, multi-window/workspace/host)
+ * that route branches read instead of re-deriving them.
+ */
+export function RendererPlan(Route: Route): RendererPlan {
+	const Selection = SelectTransport(Route);
+
+	const Bridge: RendererPlan["Bridge"] =
+		Selection.Renderer === "TauriChannel" ||
+		Selection.Renderer === "TauriEvents"
+			? Selection.MainProcessService
+			: Selection.Renderer;
+
+	return {
+		Bridge,
+
+		Embedded: Route.Workbench === "Bundled" && Route.Shell === "Tauri",
+
+		Headless: Route.Shell === "Node",
+
+		Hosts: Route.Axes.Hosts,
+
+		LegacyEvents: Selection.LegacyEvents,
+
+		MainProcessService: Selection.MainProcessService,
+
+		Offline: Route.Axes.Offline,
+
+		Remote: Route.Workbench === "RemoteWeb",
+
+		Renderer: Selection.Renderer,
+
+		Windows: Route.Axes.Windows,
+
+		Workspace: Route.Axes.Workspace,
 	};
 }
 

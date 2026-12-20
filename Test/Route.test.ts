@@ -213,12 +213,17 @@ describe("Wind Route manifest consumption", () => {
 
 		expect(Object.keys(RoutePresets).sort()).toEqual([
 			"Bundled",
+			"Embedded",
+			"Headless",
 			"IPC",
 			"Legacy",
+			"Minimal",
+			"Offline",
 			"Remote",
 			"Server",
 			"Sidecar",
 			"Static",
+			"Worker",
 		]);
 	});
 
