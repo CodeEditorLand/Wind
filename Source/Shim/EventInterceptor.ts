@@ -5,7 +5,7 @@
  *
  * ## Contract
  *
- * - `installEventInterceptor()`: when `TierShim` is `"Own"` or `"Preempt"`, replaces `EventTarget.prototype.addEventListener` so listeners for types matched by `SwallowMap.shouldSwallow` are registered on `RedirectBus` with the event type as pattern and are not attached to the DOM; every other type passes through to the original `addEventListener`.
+ * - `installEventInterceptor()`: when the build-time `Gate.IsOwn` (`TierShim` `"Own"` or `"Preempt"`), replaces `EventTarget.prototype.addEventListener` so listeners for types matched by `SwallowMap.shouldSwallow` are registered on `RedirectBus` with the event type as pattern and are not attached to the DOM; every other type passes through to the original `addEventListener`.
  * - `MUST` be called before any Wind UI component registers listeners; only call order enforces this.
  * - `MUST NOT` patch anything for `None`, `Proxy` or `Replace`: those levels return immediately.
  * - A `null` listener is never registered on the bus, and the event is still swallowed.
@@ -18,18 +18,14 @@
  * - No uninstall: the prototype patch lasts for the page lifetime.
  */
 
-import { ShimLevelOf, WindRoute } from "../Configuration/Route.js";
+import { IsOwn } from "./Gate.js";
 import { RedirectBus } from "./RedirectBus.js";
 import { SwallowMap } from "./SwallowMap.js";
-import type { ShimLevel } from "./Type.js";
-
-/** Resolved TierShim level from the single Route record (define, route tiers, `"None"`). */
-const TierShim: ShimLevel = ShimLevelOf(WindRoute);
 
 /** Installs the DOM `EventTarget.addEventListener` interceptor for `Own` and `Preempt`; a no-op at other levels. */
 export default function installEventInterceptor(): void {
-	// Only activate for Own and Preempt levels
-	if (TierShim !== "Own" && TierShim !== "Preempt") {
+	// Only activate for Own and Preempt levels (build-time Gate)
+	if (!IsOwn) {
 		return;
 	}
 

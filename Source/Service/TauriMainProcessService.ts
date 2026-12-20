@@ -3,6 +3,7 @@ import { ChannelEventBridge } from "../IPC/ChannelEvent.js";
 import { ResolveRoute } from "../IPC/ChannelRoute.js";
 import { StubChannels } from "../IPC/ChannelStub.js";
 // ── Shim imports ──
+import { IsEnabled } from "../Shim/Gate.js";
 import { createInterceptedInvoke } from "../Shim/IPCInterceptor.js";
 import { SwallowMap } from "../Shim/SwallowMap.js";
 import {
@@ -1025,12 +1026,12 @@ export class TauriMainProcessService {
 	/** Channels created by `getChannel`, keyed by name. */
 	private readonly Channels = new Map<string, TauriChannel>();
 
-	/** Trace the window id and, when `process.env.TierShim` is set and not `None`, load SwallowMap defaults and start the async shim modules. */
+	/** Trace the window id and, when the build-time `Gate.IsEnabled` (`__LandTier_Shim__` define not `None`), load SwallowMap defaults and start the async shim modules. */
 	constructor(_WindowId: number) {
 		_Trace("ipc", `TauriMainProcessService:window=${_WindowId}`);
 
-		// ── Shim activation - gated behind TierShim ──
-		if (process.env["TierShim"] && process.env["TierShim"] !== "None") {
+		// ── Shim activation - gated at build time by the TierShim define ──
+		if (IsEnabled) {
 			// Load SwallowMap defaults synchronously - must precede
 			// any IPCInterceptor.decide() calls so rules are in place.
 			SwallowMap.loadDefaults();
