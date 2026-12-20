@@ -28,12 +28,12 @@
 
 import { describe, expect, it, vi } from "vitest";
 
+import { ResolveRoute } from "../Source/Configuration/Route.js";
 import {
 	CreateServerWebSocketClient,
 	CreateWebSocketSocketAdapter,
 	ServerWebSocketFactory,
 } from "../Source/Service/ServerWebSocketClient.js";
-import { ResolveRoute } from "../Source/Configuration/Route.js";
 
 class FakeWebSocket {
 	binaryType = "blob";
@@ -104,9 +104,9 @@ describe("Wind ServerWS renderer client", () => {
 
 		expect(Received.length).toBe(1);
 
-		expect(Adapter.write({ buffer: Uint8Array.from([4, 5]), byteLength: 2 })).toBe(
-			true,
-		);
+		expect(
+			Adapter.write({ buffer: Uint8Array.from([4, 5]), byteLength: 2 }),
+		).toBe(true);
 
 		expect(Array.from(Socket.sent[0]!)).toEqual([4, 5]);
 
@@ -124,17 +124,14 @@ describe("Wind ServerWS renderer client", () => {
 	});
 
 	it("CreateServerWebSocketClient round-trips open/read-file over the vanilla ipc.net wire", async () => {
-		const Ipc: any = await import(
-			"../../Rest/Target/Microsoft/VSCode/out/vs/base/parts/ipc/common/ipc.js"
-		);
+		const Ipc: any =
+			await import("../../Rest/Target/Microsoft/VSCode/out/vs/base/parts/ipc/common/ipc.js");
 
-		const IpcNet: any = await import(
-			"../../Rest/Target/Microsoft/VSCode/out/vs/base/parts/ipc/common/ipc.net.js"
-		);
+		const IpcNet: any =
+			await import("../../Rest/Target/Microsoft/VSCode/out/vs/base/parts/ipc/common/ipc.net.js");
 
-		const BufferModule: any = await import(
-			"../../Rest/Target/Microsoft/VSCode/out/vs/base/common/buffer.js"
-		);
+		const BufferModule: any =
+			await import("../../Rest/Target/Microsoft/VSCode/out/vs/base/common/buffer.js");
 
 		const VSBuffer = BufferModule.VSBuffer;
 
@@ -180,12 +177,17 @@ describe("Wind ServerWS renderer client", () => {
 			if (!ServerReady) {
 				ServerReady = true;
 
-				const Server = new Ipc.ChannelServer(ServerProtocol, "renderer");
+				const Server = new Ipc.ChannelServer(
+					ServerProtocol,
+					"renderer",
+				);
 
 				Server.registerChannel("file", {
 					call: async (
 						_Context: unknown,
+
 						Command: string,
+
 						Argument: unknown,
 					) => {
 						if (Command === "open") {
@@ -207,6 +209,7 @@ describe("Wind ServerWS renderer client", () => {
 		// Deliver client frames to the server protocol as they are sent.
 		const Client = await CreateServerWebSocketClient(
 			"ws://127.0.0.1:8129/",
+
 			{
 				WebSocket: TestWebSocket as any,
 			},
@@ -242,15 +245,26 @@ describe("Wind ServerWS renderer client", () => {
 	});
 
 	it("ServerWebSocketFactory selects ServerWebSocket only for ServerWS routes", () => {
-		for (const Id of ["R1", "R2", "R12", "R20", "R28", "R29", "R33", "R38"]) {
-			expect(ServerWebSocketFactory(ResolveRoute({ LandRoute: Id })), Id).toBe(
-				"ServerWebSocket",
-			);
+		for (const Id of [
+			"R1",
+			"R2",
+			"R12",
+			"R20",
+			"R28",
+			"R29",
+			"R33",
+			"R38",
+		]) {
+			expect(
+				ServerWebSocketFactory(ResolveRoute({ LandRoute: Id })),
+				Id,
+			).toBe("ServerWebSocket");
 		}
 
 		for (const Id of ["R5", "R7", "R15", "R30"]) {
 			expect(
 				ServerWebSocketFactory(ResolveRoute({ LandRoute: Id })),
+
 				Id,
 			).toBeNull();
 		}
@@ -266,7 +280,9 @@ describe("Wind ServerWS renderer client", () => {
 				CreateServerWebSocketClient("ws://127.0.0.1:8129/", {
 					WebSocket: undefined,
 				}),
-			).rejects.toThrow("ServerWS: no WebSocket implementation available");
+			).rejects.toThrow(
+				"ServerWS: no WebSocket implementation available",
+			);
 		} finally {
 			(globalThis as any).WebSocket = Previous;
 		}

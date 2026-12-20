@@ -52,6 +52,7 @@ import Channel from "../Source/IPC/Channel.js";
 const Invoke = vi.fn(
 	async (
 		Command: string,
+
 		Args?: Record<string, unknown>,
 	): Promise<unknown> => {
 		if (Command !== "MountainIPCInvoke") return undefined;

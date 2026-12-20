@@ -25,13 +25,16 @@
 
 import { describe, expect, it } from "vitest";
 
-import { ResolveVSCodeFilePath } from "../Source/Shim/NetworkProxy.js";
 import { RendererPlan, ResolveRoute } from "../Source/Configuration/Route.js";
+import { ResolveVSCodeFilePath } from "../Source/Shim/NetworkProxy.js";
 
 describe("Wind embedded vscode-file assets", () => {
 	it("ResolveVSCodeFilePath maps vscode-app URLs under AppRoot", () => {
 		expect(
-			ResolveVSCodeFilePath("vscode-file://vscode-app/static/a.js", "/App"),
+			ResolveVSCodeFilePath(
+				"vscode-file://vscode-app/static/a.js",
+				"/App",
+			),
 		).toEqual({
 			Host: "vscode-app",
 
@@ -41,18 +44,25 @@ describe("Wind embedded vscode-file assets", () => {
 		});
 
 		expect(
-			ResolveVSCodeFilePath("vscode-file://vscode-app/static/a.js", "/App/"),
+			ResolveVSCodeFilePath(
+				"vscode-file://vscode-app/static/a.js",
+				"/App/",
+			),
 		).toMatchObject({ Path: "/App/static/a.js" });
 
 		expect(
 			ResolveVSCodeFilePath(
 				"vscode-file://vscode-app/out/vs/workbench/Workbench%20Main.js",
+
 				"/App",
 			),
 		).toMatchObject({ Path: "/App/out/vs/workbench/Workbench Main.js" });
 
 		expect(
-			ResolveVSCodeFilePath("vscode-file://cdn.example/static/a.js", "/App"),
+			ResolveVSCodeFilePath(
+				"vscode-file://cdn.example/static/a.js",
+				"/App",
+			),
 		).toEqual({
 			Host: "cdn.example",
 
@@ -77,8 +87,12 @@ describe("Wind embedded vscode-file assets", () => {
 			expect(Plan.Renderer, Id).toBe("TauriChannel");
 		}
 
-		expect(RendererPlan(ResolveRoute({ LandRoute: "R40" })).Embedded).toBe(false);
+		expect(RendererPlan(ResolveRoute({ LandRoute: "R40" })).Embedded).toBe(
+			false,
+		);
 
-		expect(RendererPlan(ResolveRoute({ LandRoute: "R1" })).Embedded).toBe(false);
+		expect(RendererPlan(ResolveRoute({ LandRoute: "R1" })).Embedded).toBe(
+			false,
+		);
 	});
 });

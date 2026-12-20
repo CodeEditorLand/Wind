@@ -80,6 +80,7 @@ const Imports: { specifier: string; file: string }[] = [];
 for (const Consumer of Consumers) {
 	for (const File of Walk(path.join(ElementsRoot, Consumer, "Source"), [
 		".ts",
+
 		".astro",
 	])) {
 		const Text = fs.readFileSync(File, "utf8");
@@ -94,7 +95,9 @@ for (const Consumer of Consumers) {
 	}
 }
 
-const Unique = Array.from(new Set(Imports.map((Each) => Each.specifier))).sort();
+const Unique = Array.from(
+	new Set(Imports.map((Each) => Each.specifier)),
+).sort();
 
 function WindSubpath(Specifier: string): string {
 	return Specifier.slice("@codeeditorland/wind/".length);
@@ -178,15 +181,13 @@ describe("Wind downstream consumers", () => {
 
 		expect(Gate.IsEnabled).toBe(false);
 
-		const { TauriMainProcessService } = await import(
-			"../Target/Service/TauriMainProcessService.js"
-		);
+		const { TauriMainProcessService } =
+			await import("../Target/Service/TauriMainProcessService.js");
 
 		expect(typeof TauriMainProcessService).toBe("function");
 
-		const { default: Install } = await import(
-			"../Target/Function/Install/Function/Install.js"
-		);
+		const { default: Install } =
+			await import("../Target/Function/Install/Function/Install.js");
 
 		expect(typeof Install).toBe("function");
 	});

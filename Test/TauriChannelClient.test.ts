@@ -35,16 +35,16 @@
 import { describe, expect, it, vi } from "vitest";
 
 import {
+	ResolveRoute,
+	SelectTransport,
+} from "../Source/Configuration/Route.js";
+import {
 	ChannelFrameCommand,
 	ChannelFrameEvent,
 	CreateTauriChannelClient,
 	CreateTauriChannelProtocol,
 	MainProcessServiceFactory,
 } from "../Source/Service/TauriChannelClient.js";
-import {
-	ResolveRoute,
-	SelectTransport,
-} from "../Source/Configuration/Route.js";
 
 describe("Wind R5 TauriChannel renderer", () => {
 	it("CreateTauriChannelProtocol frames messages through MountainChannelFrame", async () => {
@@ -52,13 +52,17 @@ describe("Wind R5 TauriChannel renderer", () => {
 
 		const Handlers: {
 			Event: string;
+
 			Handler: (Event: { payload: unknown }) => void;
 		}[] = [];
 
 		const Unlisten = vi.fn();
 
 		const Listen = vi.fn(
-			async (Event: string, Handler: (Event: { payload: unknown }) => void) => {
+			async (
+				Event: string,
+				Handler: (Event: { payload: unknown }) => void,
+			) => {
 				Handlers.push({ Event, Handler });
 
 				return Unlisten;
@@ -132,13 +136,11 @@ describe("Wind R5 TauriChannel renderer", () => {
 	});
 
 	it("CreateTauriChannelClient round-trips open/read-file over the vanilla wire", async () => {
-		const Ipc: any = await import(
-			"../../Rest/Target/Microsoft/VSCode/out/vs/base/parts/ipc/common/ipc.js"
-		);
+		const Ipc: any =
+			await import("../../Rest/Target/Microsoft/VSCode/out/vs/base/parts/ipc/common/ipc.js");
 
-		const BufferModule: any = await import(
-			"../../Rest/Target/Microsoft/VSCode/out/vs/base/common/buffer.js"
-		);
+		const BufferModule: any =
+			await import("../../Rest/Target/Microsoft/VSCode/out/vs/base/common/buffer.js");
 
 		const VSBuffer = BufferModule.VSBuffer;
 
@@ -175,13 +177,16 @@ describe("Wind R5 TauriChannel renderer", () => {
 
 					const Server: any = new Ipc.ChannelServer(
 						ServerProtocol,
+
 						"renderer",
 					);
 
 					Server.registerChannel("file", {
 						call: async (
 							_Context: unknown,
+
 							Command: string,
+
 							Argument: unknown,
 						) => {
 							if (Command === "open") {
@@ -221,7 +226,6 @@ describe("Wind R5 TauriChannel renderer", () => {
 		const File = Client.getChannel("file");
 
 		const Opened = await File.call("open", "/work/a.txt");
-
 
 		expect(Opened).toEqual({ ok: true, path: "/work/a.txt" });
 

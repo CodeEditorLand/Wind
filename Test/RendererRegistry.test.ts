@@ -29,13 +29,8 @@
 
 import { describe, expect, it, vi } from "vitest";
 
-import {
-	CreateRendererRegistry,
-} from "../Source/Service/RendererRegistry.js";
-import {
-	ResolveRoute,
-	WindRoute,
-} from "../Source/Configuration/Route.js";
+import { ResolveRoute, WindRoute } from "../Source/Configuration/Route.js";
+import { CreateRendererRegistry } from "../Source/Service/RendererRegistry.js";
 import { TauriMainProcessService } from "../Source/Service/TauriMainProcessService.js";
 
 describe("Wind renderer registry", () => {
@@ -86,29 +81,42 @@ describe("Wind renderer registry", () => {
 
 		expect(Registry.ForHost("worker")).not.toBe(Host);
 
-		expect(Registry.ForHost("cocoon")).not.toBe(Registry.ForWindow("cocoon"));
+		expect(Registry.ForHost("cocoon")).not.toBe(
+			Registry.ForWindow("cocoon"),
+		);
 
 		expect(Registry.DisposeHost("cocoon")).toBe(true);
 
 		expect(Registry.DisposeHost("cocoon")).toBe(false);
 
-		expect(Registry.Keys().sort()).toEqual(["host:worker", "window:cocoon"]);
+		expect(Registry.Keys().sort()).toEqual([
+			"host:worker",
+			"window:cocoon",
+		]);
 	});
 
 	it("Multiplicity reports the route axes", () => {
 		expect(
-			CreateRendererRegistry(ResolveRoute({ LandRoute: "R35" })).Multiplicity,
+			CreateRendererRegistry(ResolveRoute({ LandRoute: "R35" }))
+				.Multiplicity,
 		).toEqual({ Hosts: "Single", Windows: "Multi", Workspace: "Single" });
 
 		expect(
-			CreateRendererRegistry(ResolveRoute({ LandRoute: "R36" })).Multiplicity,
+			CreateRendererRegistry(ResolveRoute({ LandRoute: "R36" }))
+				.Multiplicity,
 		).toEqual({ Hosts: "Single", Windows: "Single", Workspace: "Multi" });
 
 		for (const Id of ["R16", "R37"]) {
 			expect(
-				CreateRendererRegistry(ResolveRoute({ LandRoute: Id })).Multiplicity,
+				CreateRendererRegistry(ResolveRoute({ LandRoute: Id }))
+					.Multiplicity,
+
 				Id,
-			).toEqual({ Hosts: "Multi", Windows: "Single", Workspace: "Single" });
+			).toEqual({
+				Hosts: "Multi",
+				Windows: "Single",
+				Workspace: "Single",
+			});
 		}
 
 		expect(CreateRendererRegistry(WindRoute).Multiplicity).toEqual({
@@ -146,6 +154,7 @@ describe("Wind renderer registry", () => {
 
 		const Registry = CreateRendererRegistry(
 			ResolveRoute({ LandRoute: "R35" }),
+
 			Create as any,
 		);
 

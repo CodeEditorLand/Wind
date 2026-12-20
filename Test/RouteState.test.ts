@@ -181,7 +181,9 @@ const WaterPolicy: Map<string, any> = new Map(
 
 function Canonical(
 	Surface: string,
+
 	Namespace: string,
+
 	Name: string,
 ): string | undefined {
 	for (const Candidate of [

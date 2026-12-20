@@ -94,6 +94,7 @@ async function appRoot(): Promise<string | null> {
  */
 export function ResolveVSCodeFilePath(
 	Url: string,
+
 	AppRoot: string | null,
 ): { Host: string; Path: string | null; Relative: string } {
 	const Parsed = new URL(Url);
@@ -104,7 +105,8 @@ export function ResolveVSCodeFilePath(
 		return {
 			Host: Parsed.hostname,
 
-			Path: AppRoot === null ? null : AppRoot.replace(/\/$/, "") + Relative,
+			Path:
+				AppRoot === null ? null : AppRoot.replace(/\/$/, "") + Relative,
 
 			Relative,
 		};

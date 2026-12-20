@@ -52,12 +52,14 @@ export const ChannelFrameEvent = "MountainChannelFrame";
 /** Tauri invoke signature this module needs. */
 export type ChannelInvoke = (
 	Command: string,
+
 	Args?: Record<string, unknown>,
 ) => Promise<unknown>;
 
 /** Tauri event listen signature this module needs. */
 export type ChannelListen = (
 	Event: string,
+
 	Handler: (Event: { payload: unknown }) => void,
 ) => Promise<() => void>;
 
@@ -96,12 +98,15 @@ export interface TauriChannelProtocol {
 export interface TauriChannelHandle {
 	call<T>(
 		Command: string,
+
 		Argument?: unknown,
+
 		CancellationToken?: unknown,
 	): Promise<T>;
 
 	listen<T>(
 		Event: string,
+
 		Argument?: unknown,
 	): (Listener: (Event: T) => void) => { dispose(): void };
 }
@@ -176,7 +181,10 @@ export function CreateTauriChannelProtocol(
 	// Subscribe to server-pushed frames when a Tauri listen is reachable.
 	const Listen =
 		Options.Listen ??
-		(async (Event: string, Handler: (Event: { payload: unknown }) => void) => {
+		(async (
+			Event: string,
+			Handler: (Event: { payload: unknown }) => void,
+		) => {
 			const { listen } = await import("@tauri-apps/api/event");
 
 			return listen(Event, Handler as any);
@@ -192,7 +200,9 @@ export function CreateTauriChannelProtocol(
 				if (Disposed) Release();
 				else Unlisten = Release;
 			})
-			.catch((Failure) => Trace("channel-frame", `listen-error:${String(Failure)}`));
+			.catch((Failure) =>
+				Trace("channel-frame", `listen-error:${String(Failure)}`),
+			);
 	}
 
 	return {
@@ -208,7 +218,9 @@ export function CreateTauriChannelProtocol(
 			Listeners.clear();
 		},
 
-		onMessage(Listener: (Message: VSBufferLike) => void): { dispose(): void } {
+		onMessage(Listener: (Message: VSBufferLike) => void): {
+			dispose(): void;
+		} {
 			Listeners.add(Listener);
 
 			return {
@@ -231,7 +243,9 @@ export function CreateTauriChannelProtocol(
 
 			void Invoke(ChannelFrameCommand, { frame: Frame })
 				.then((Reply) => {
-					const Bytes = ToBytes((Reply as { frame?: unknown })?.frame);
+					const Bytes = ToBytes(
+						(Reply as { frame?: unknown })?.frame,
+					);
 
 					if (Bytes !== null && !Disposed) Deliver(Bytes);
 				})

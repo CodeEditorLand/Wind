@@ -1,11 +1,7 @@
+import { SelectTransport, TierOf, WindRoute } from "../Configuration/Route.js";
 import { ChannelEventBridge } from "../IPC/ChannelEvent.js";
 import { ResolveRoute } from "../IPC/ChannelRoute.js";
 import { StubChannels } from "../IPC/ChannelStub.js";
-import {
-	SelectTransport,
-	TierOf,
-	WindRoute,
-} from "../Configuration/Route.js";
 // ── Shim imports ──
 import { createInterceptedInvoke } from "../Shim/IPCInterceptor.js";
 import { SwallowMap } from "../Shim/SwallowMap.js";
@@ -895,6 +891,7 @@ class TauriChannel implements IChannel {
 		if (SkyEventBridge && !Transport.LegacyEvents) {
 			_Trace(
 				"ipc",
+
 				`legacy-events-retired:${this.ChannelName}.${Event}`,
 			);
 

@@ -35,10 +35,10 @@
  * - Only binary frames are handled; a text frame is ignored (traced).
  */
 
-import type { Route } from "../Configuration/Route.js";
 import {
 	RendererPlan,
 	SelectTransport,
+	type Route,
 } from "../Configuration/Route.js";
 
 /** Structural `VSBuffer` shape from Rest's compiled `buffer.js`. */
@@ -83,6 +83,7 @@ export interface WebSocketLike {
 /** Constructor signature for a WebSocket implementation. */
 export type WebSocketConstructor = new (
 	Url: string,
+
 	Protocols?: string | string[],
 ) => WebSocketLike;
 
@@ -98,12 +99,15 @@ export interface ServerWebSocketClient {
 	getChannel(ChannelName: string): {
 		call<T>(
 			Command: string,
+
 			Argument?: unknown,
+
 			CancellationToken?: unknown,
 		): Promise<T>;
 
 		listen<T>(
 			Event: string,
+
 			Argument?: unknown,
 		): (Listener: (Event: T) => void) => { dispose(): void };
 	};
@@ -141,6 +145,7 @@ function ToBytes(Data: unknown): Uint8Array | null {
  */
 export function CreateWebSocketSocketAdapter(
 	Socket: WebSocketLike,
+
 	Wrap: (Bytes: Uint8Array) => VSBufferLike,
 ): WebSocketSocketAdapter {
 	const DataListeners = new Set<(Data: VSBufferLike) => void>();
@@ -228,6 +233,7 @@ function DefaultWebSocket(): WebSocketConstructor | undefined {
  */
 export async function CreateServerWebSocketClient(
 	Url: string,
+
 	Options: ServerWebSocketOptions = {},
 ): Promise<ServerWebSocketClient> {
 	const { VSBuffer } = (await import(
@@ -251,7 +257,8 @@ export async function CreateServerWebSocketClient(
 	}
 
 	const Wrap =
-		Options.Wrap ?? ((Bytes: Uint8Array): VSBufferLike => VSBuffer.wrap(Bytes));
+		Options.Wrap ??
+		((Bytes: Uint8Array): VSBufferLike => VSBuffer.wrap(Bytes));
 
 	const Socket = new Ctor(Url);
 
@@ -276,7 +283,8 @@ export async function CreateServerWebSocketClient(
 			}
 		},
 
-		getChannel: (ChannelName: string) => ClientInstance.getChannel(ChannelName),
+		getChannel: (ChannelName: string) =>
+			ClientInstance.getChannel(ChannelName),
 
 		protocol: Wrapped,
 

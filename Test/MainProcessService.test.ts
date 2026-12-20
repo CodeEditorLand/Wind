@@ -52,6 +52,7 @@ vi.mock("@tauri-apps/api/event", () => ({
 	listen: vi.fn(
 		async (
 			Event: string,
+
 			Handler: (Event: { payload: unknown }) => void,
 		) => {
 			const Unlisten = vi.fn();
@@ -76,6 +77,7 @@ const Calls: {
 const Invoke = vi.fn(
 	async (
 		Command: string,
+
 		Args?: Record<string, unknown>,
 	): Promise<unknown> => {
 		Calls.push({ Args, Command });

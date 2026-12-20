@@ -87,7 +87,10 @@ class FakeSocket {
 }
 
 const Invoke = vi.fn(
-	async (Command: string, Args?: Record<string, unknown>): Promise<unknown> => {
+	async (
+		Command: string,
+		Args?: Record<string, unknown>,
+	): Promise<unknown> => {
 		if (Command !== "MountainIPCInvoke") return undefined;
 
 		if (Args?.["method"] === "tasks:run") return "mountain-result";
@@ -148,7 +151,9 @@ describe("Wind WebSocket/Mist tier", () => {
 
 		const Frame = JSON.parse(Socket.sent[0]!) as {
 			id: number;
+
 			method: string;
+
 			params: unknown[];
 		};
 

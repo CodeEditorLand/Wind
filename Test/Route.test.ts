@@ -139,7 +139,10 @@ describe("Wind Route manifest consumption", () => {
 		}
 
 		for (const [Profile, Row] of Object.entries(Profiles)) {
-			const Route = ResolveRoute({ LandProfile: Profile, LandVariant: "Mountain" });
+			const Route = ResolveRoute({
+				LandProfile: Profile,
+				LandVariant: "Mountain",
+			});
 
 			expect(Route.Compile, Profile).toEqual(
 				expect.arrayContaining([...(Row.Compile ?? [])]),
@@ -163,7 +166,9 @@ describe("Wind Route manifest consumption", () => {
 			"Mountain/WebviewHost",
 		];
 
-		expect(Object.keys(ShellVariants).sort()).toEqual(Variants.slice().sort());
+		expect(Object.keys(ShellVariants).sort()).toEqual(
+			Variants.slice().sort(),
+		);
 
 		for (const Variant of Variants) {
 			const Route = ResolveRoute({ Variant });
@@ -177,19 +182,33 @@ describe("Wind Route manifest consumption", () => {
 	it("Overlays preserves every flavor overlay and its delta", () => {
 		for (const Name of [
 			"RustOnly",
+
 			"NodeFirst",
+
 			"Full",
+
 			"Bundled",
+
 			"Shim",
+
 			"Diagnostics",
+
 			"Extensions",
+
 			"Node",
+
 			"PostHog",
+
 			"Production",
+
 			"Production.Bundled",
+
 			"Production.Diagnostics",
+
 			"Production.Extensions",
+
 			"Production.Node",
+
 			"Production.Telemetry",
 		]) {
 			expect(Overlays[Name], Name).toBeDefined();
@@ -213,16 +232,27 @@ describe("Wind Route manifest consumption", () => {
 
 		expect(Object.keys(RoutePresets).sort()).toEqual([
 			"Bundled",
+
 			"Embedded",
+
 			"Headless",
+
 			"IPC",
+
 			"Legacy",
+
 			"Minimal",
+
 			"Offline",
+
 			"Remote",
+
 			"Server",
+
 			"Sidecar",
+
 			"Static",
+
 			"Worker",
 		]);
 	});
@@ -252,7 +282,9 @@ describe("Wind Route manifest consumption", () => {
 
 		expect(TierOf(Default, "WebSocket")).toBe("Disabled");
 
-		const FlavorExpression = ResolveRoute({ Variant: "RustOnly+NodeFirst" });
+		const FlavorExpression = ResolveRoute({
+			Variant: "RustOnly+NodeFirst",
+		});
 
 		expect(FlavorExpression.Variant).toBe("RustOnly+NodeFirst");
 
@@ -449,12 +481,14 @@ describe("Wind Route manifest consumption", () => {
 						TierIPC,
 					});
 
-					expect(TierOf(Route, "IPC"), `${TierIPC}/${Transport}`).toBe(
-						TierIPC,
-					);
+					expect(
+						TierOf(Route, "IPC"),
+						`${TierIPC}/${Transport}`,
+					).toBe(TierIPC);
 
 					expect(
 						TierOf(Route, "ExtensionHost"),
+
 						`${TierIPC}/${Transport}/${TierExtensionHost}`,
 					).toBe(TierExtensionHost);
 
@@ -463,7 +497,9 @@ describe("Wind Route manifest consumption", () => {
 					const Selection = SelectTransport(Route);
 
 					expect(Selection.Renderer).toBe(
-						Transport === "TauriEvents" ? "TauriEvents" : "TauriChannel",
+						Transport === "TauriEvents"
+							? "TauriEvents"
+							: "TauriChannel",
 					);
 
 					expect(Selection.LegacyEvents).toBe(true);
@@ -605,9 +641,8 @@ describe("Wind Route manifest consumption", () => {
 			__TAURI__: { core: { invoke: Invoke } },
 		};
 
-		const { TauriMainProcessService } = await import(
-			"../Source/Service/TauriMainProcessService.js"
-		);
+		const { TauriMainProcessService } =
+			await import("../Source/Service/TauriMainProcessService.js");
 
 		const Service = new TauriMainProcessService(1);
 

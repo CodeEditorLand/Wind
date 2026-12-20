@@ -31,11 +31,11 @@
  *   shell disposes a window with `DisposeWindow`.
  */
 
-import type { Route } from "../Configuration/Route.js";
 import {
 	RendererPlan,
 	WindRoute,
 	type RendererPlan as RendererPlanType,
+	type Route,
 } from "../Configuration/Route.js";
 import { TauriMainProcessService } from "./TauriMainProcessService.js";
 
@@ -45,7 +45,9 @@ export type RendererScope = "Window" | "Host";
 /** Factory creating one renderer service for a scope key. */
 export type RendererFactory = (
 	Key: string,
+
 	Kind: RendererScope,
+
 	Id: number | string,
 ) => TauriMainProcessService;
 
@@ -81,7 +83,9 @@ export interface RendererRegistry {
 	/** Multiplicity axes of the route (`Windows`/`Workspace`/`Hosts`). */
 	readonly Multiplicity: {
 		readonly Windows: RendererPlanType["Windows"];
+
 		readonly Workspace: RendererPlanType["Workspace"];
+
 		readonly Hosts: RendererPlanType["Hosts"];
 	};
 }
@@ -96,8 +100,11 @@ const HostKey = (HostId: string): string => `host:${HostId}`;
  */
 export function CreateRendererRegistry(
 	Route: Route = WindRoute,
+
 	Create: RendererFactory = (_Key, _Kind, Id) =>
-		new TauriMainProcessService(typeof Id === "number" ? Id : Number(Id) || 0),
+		new TauriMainProcessService(
+			typeof Id === "number" ? Id : Number(Id) || 0,
+		),
 ): RendererRegistry {
 	const Plan = RendererPlan(Route);
 
@@ -105,7 +112,9 @@ export function CreateRendererRegistry(
 
 	const Resolve = (
 		Key: string,
+
 		Kind: RendererScope,
+
 		Id: number | string,
 	): TauriMainProcessService => {
 		if (Plan.Headless) {
@@ -140,7 +149,8 @@ export function CreateRendererRegistry(
 
 		DisposeHost: (HostId: string) => Dispose(HostKey(HostId)),
 
-		DisposeWindow: (WindowId: number | string) => Dispose(WindowKey(WindowId)),
+		DisposeWindow: (WindowId: number | string) =>
+			Dispose(WindowKey(WindowId)),
 
 		ForHost: (HostId: string) => Resolve(HostKey(HostId), "Host", HostId),
 

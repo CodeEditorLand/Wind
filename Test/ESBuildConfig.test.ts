@@ -44,9 +44,13 @@ beforeEach(() => {
 
 	for (const Key of [
 		"NODE_ENV",
+
 		"TAURI_ENV_DEBUG",
+
 		"Clean",
+
 		"Bundle",
+
 		"Compile",
 	]) {
 		delete process.env[Key];
@@ -248,9 +252,8 @@ describe("Wind ESBuild config", () => {
 
 		vi.resetModules();
 
-		const { default: ShimTargetConfig } = await import(
-			"../Source/Configuration/ESBuild/Config/TargetConfig.js"
-		);
+		const { default: ShimTargetConfig } =
+			await import("../Source/Configuration/ESBuild/Config/TargetConfig.js");
 
 		const Shimmed = await ShimTargetConfig(Current);
 

@@ -39,6 +39,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const TauriInvoke = vi.fn(
 	async (
 		Command: string,
+
 		Args?: Record<string, unknown>,
 	): Promise<unknown> => {
 		if (Command === "mountain_get_workbench_configuration") {
@@ -159,6 +160,7 @@ describe("Wind shim interceptors", () => {
 
 		(Xhr as any).open(
 			"GET",
+
 			"https://dc.services.visualstudio.com/v2/track",
 		);
 

@@ -87,6 +87,7 @@ describe("Wind R1-R43 route families", () => {
 
 			expect(
 				["wired", "renderer", "declared", "legacy", "deprecated"],
+
 				Id,
 			).toContain(Entry.Status);
 
@@ -234,25 +235,30 @@ describe("Wind R1-R43 route families", () => {
 	it("family presets resolve and validate", () => {
 		for (const Preset of [
 			"Embedded",
+
 			"Minimal",
+
 			"Headless",
+
 			"Worker",
+
 			"Offline",
 		]) {
 			expect(RoutePresets[Preset], Preset).toBeDefined();
 
-			expect(ValidateRoute(ResolveRoute({ LandRoute: Preset })), Preset).toEqual(
-				[],
-			);
+			expect(
+				ValidateRoute(ResolveRoute({ LandRoute: Preset })),
+				Preset,
+			).toEqual([]);
 		}
 
-		expect(RendererPlan(ResolveRoute({ LandRoute: "Headless" })).Headless).toBe(
-			true,
-		);
+		expect(
+			RendererPlan(ResolveRoute({ LandRoute: "Headless" })).Headless,
+		).toBe(true);
 
-		expect(RendererPlan(ResolveRoute({ LandRoute: "Minimal" })).Embedded).toBe(
-			true,
-		);
+		expect(
+			RendererPlan(ResolveRoute({ LandRoute: "Minimal" })).Embedded,
+		).toBe(true);
 
 		expect(RendererPlan(ResolveRoute({ LandRoute: "Worker" })).Bridge).toBe(
 			"None",
@@ -290,7 +296,12 @@ describe("Wind R1-R43 route families", () => {
 
 		expect(
 			ValidateRoute({
-				Axes: { Hosts: "Multi", Offline: true, Windows: "Single", Workspace: "Single" },
+				Axes: {
+					Hosts: "Multi",
+					Offline: true,
+					Windows: "Single",
+					Workspace: "Single",
+				},
 
 				Compile: ["Static", "ExtensionHost"],
 

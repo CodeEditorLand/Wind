@@ -28,8 +28,7 @@
  * - Does not unregister old caches; the page's service worker owns cleanup.
  */
 
-import type { Route } from "../Configuration/Route.js";
-import { RendererPlan, WindRoute } from "../Configuration/Route.js";
+import { RendererPlan, WindRoute, type Route } from "../Configuration/Route.js";
 
 declare const __INCREMENT__: string;
 
@@ -58,6 +57,7 @@ export function IsOffline(Route: Route = WindRoute): boolean {
 interface ServiceWorkerContainerLike {
 	register(
 		ScriptUrl: string,
+
 		Options?: { scope?: string },
 	): Promise<unknown>;
 }
@@ -69,12 +69,14 @@ interface ServiceWorkerContainerLike {
  */
 export async function RegisterServiceWorker(
 	Route: Route = WindRoute,
+
 	ScriptUrl = "/sw.js",
 ): Promise<unknown | null> {
 	if (!IsOffline(Route)) return null;
 
-	const Container = (globalThis as { navigator?: { serviceWorker?: unknown } })
-		.navigator?.serviceWorker as ServiceWorkerContainerLike | undefined;
+	const Container = (
+		globalThis as { navigator?: { serviceWorker?: unknown } }
+	).navigator?.serviceWorker as ServiceWorkerContainerLike | undefined;
 
 	if (Container === undefined || typeof Container.register !== "function") {
 		return null;
