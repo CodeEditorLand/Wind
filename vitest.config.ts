@@ -23,9 +23,9 @@ export default defineConfig({
 
 		__INCREMENT__: '"test"',
 
-		__TRACK_DISPOSABLES__: "true",
-
 		__LandTier_Shim__: '"None"',
+
+		__TRACK_DISPOSABLES__: "true",
 	},
 
 	test: {

@@ -179,7 +179,11 @@ const WaterPolicy: Map<string, any> = new Map(
 	(Policy.surfaces as any[]).map((Row) => [Row.Surface, Row]),
 );
 
-function Canonical(Surface: string, Namespace: string, Name: string): string | undefined {
+function Canonical(
+	Surface: string,
+	Namespace: string,
+	Name: string,
+): string | undefined {
 	for (const Candidate of [
 		Surface,
 
@@ -242,7 +246,9 @@ describe("RouteState boundary", () => {
 		expect(RouteState.counts.total).toBe(Rows.length);
 
 		for (const State of Object.keys(RouteState.states)) {
-			const Listed = (RouteState.states[State] as string[]).slice().sort();
+			const Listed = (RouteState.states[State] as string[])
+				.slice()
+				.sort();
 
 			const Actual = Rows.filter((Row) => Row.State === State)
 				.map((Row) => Row.Surface)
@@ -340,6 +346,7 @@ describe("RouteState boundary", () => {
 
 			expect(
 				String(PolicyRow.Reason ?? "").trim().length,
+
 				Surface,
 			).toBeGreaterThan(0);
 
@@ -432,6 +439,7 @@ describe("RouteState boundary", () => {
 
 		const AllPairs = Object.values(ShapeMethods).reduce(
 			(Total, Methods) => Total + Methods.length,
+
 			0,
 		);
 
@@ -442,6 +450,7 @@ describe("RouteState boundary", () => {
 		for (const Row of PROTOCOL_METHODS) {
 			expect(
 				ShapeMethods[String(Row.shape)] ?? [],
+
 				Row.shape,
 			).toContain(Row.method);
 
@@ -480,6 +489,7 @@ describe("RouteState boundary", () => {
 
 					surface: Row.surface,
 				},
+
 				Object.keys(Row).sort(),
 			),
 		).sort();
@@ -500,6 +510,7 @@ describe("RouteState boundary", () => {
 
 						title: Row.Title,
 					},
+
 					["command", "id", "kind", "title"],
 				),
 			)
@@ -516,6 +527,7 @@ describe("RouteState boundary", () => {
 
 					title: Row.title,
 				},
+
 				["command", "id", "kind", "title"],
 			),
 		).sort();
@@ -533,8 +545,9 @@ describe("RouteState boundary", () => {
 		);
 
 		const PolicyDrift =
-			ExpectedPolicySurfaces.filter((Surface) => !GeneratedPolicy.has(Surface))
-				.length +
+			ExpectedPolicySurfaces.filter(
+				(Surface) => !GeneratedPolicy.has(Surface),
+			).length +
 			Array.from(GeneratedPolicy).filter(
 				(Surface) => !ExpectedPolicySurfaces.includes(Surface),
 			).length;
@@ -558,7 +571,8 @@ describe("RouteState boundary", () => {
 
 			policyDrift: PolicyDrift,
 
-			policyNonProductRows: WaterPolicy.size - ExpectedPolicySurfaces.length,
+			policyNonProductRows:
+				WaterPolicy.size - ExpectedPolicySurfaces.length,
 
 			policyProductRows: ExpectedPolicySurfaces.length,
 
@@ -574,17 +588,8 @@ describe("RouteState boundary", () => {
 
 			routeObserved: (Coverage.route.observed as string[]).length,
 
-			routePolicyMissing: (Coverage.route.policyMissing as string[]).length,
-
-			routeSurfacesMapped: RoutedSurfaces.length,
-
-			routeSurfacesProductTile: RoutedSurfaces.filter(
-				(Surface) => Rows.get(Surface)?.State === "ProductTile",
-			).length,
-
-			routeSurfacesUnmapped: Unmapped.length,
-
-			routeUnmatched: (Coverage.unmatched as string[]).length,
+			routePolicyMissing: (Coverage.route.policyMissing as string[])
+				.length,
 
 			routeStateClassified: StateCount("Classified"),
 
@@ -604,8 +609,19 @@ describe("RouteState boundary", () => {
 
 			routeStateTotal: RouteState.counts.total,
 
-			surfaceTableDistinct: new Set(SURFACE_TABLE.map((Row) => Row.surface))
-				.size,
+			routeSurfacesMapped: RoutedSurfaces.length,
+
+			routeSurfacesProductTile: RoutedSurfaces.filter(
+				(Surface) => Rows.get(Surface)?.State === "ProductTile",
+			).length,
+
+			routeSurfacesUnmapped: Unmapped.length,
+
+			routeUnmatched: (Coverage.unmatched as string[]).length,
+
+			surfaceTableDistinct: new Set(
+				SURFACE_TABLE.map((Row) => Row.surface),
+			).size,
 
 			waterPolicyRows: WaterPolicy.size,
 		};
@@ -678,13 +694,17 @@ describe("RouteState boundary", () => {
 
 		fs.writeFileSync(CorroborationPath, CorroborationText);
 
-		expect(fs.readFileSync(CorroborationPath, "utf8")).toBe(CorroborationText);
+		expect(fs.readFileSync(CorroborationPath, "utf8")).toBe(
+			CorroborationText,
+		);
 
 		const Parsed = JSON.parse(CorroborationText) as any[];
 
 		expect(Parsed.length).toBe(RoutedSurfaces.length);
 
-		expect(new Set(Parsed.map((Row) => Row.Surface)).size).toBe(Parsed.length);
+		expect(new Set(Parsed.map((Row) => Row.Surface)).size).toBe(
+			Parsed.length,
+		);
 
 		for (const Row of Parsed) {
 			expect(Object.keys(Row).sort()).toEqual([
@@ -722,6 +742,8 @@ describe("RouteState boundary", () => {
 
 		expect(Counts.generatedPolicyRows).toBe(Counts.policyProductRows);
 
-		expect(Counts.routeSurfacesProductTile).toBe(Counts.routeSurfacesMapped);
+		expect(Counts.routeSurfacesProductTile).toBe(
+			Counts.routeSurfacesMapped,
+		);
 	});
 });

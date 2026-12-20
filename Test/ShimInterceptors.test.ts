@@ -37,12 +37,18 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const TauriInvoke = vi.fn(
-	async (Command: string, Args?: Record<string, unknown>): Promise<unknown> => {
+	async (
+		Command: string,
+		Args?: Record<string, unknown>,
+	): Promise<unknown> => {
 		if (Command === "mountain_get_workbench_configuration") {
 			return { appRoot: "/App" };
 		}
 
-		if (Command === "MountainIPCInvoke" && Args?.["method"] === "file:read") {
+		if (
+			Command === "MountainIPCInvoke" &&
+			Args?.["method"] === "file:read"
+		) {
 			return "content";
 		}
 
@@ -94,11 +100,11 @@ async function LoadEnabled(): Promise<{
 
 	vi.doMock("../Source/Shim/Gate.js", () => ({ IsEnabled: true }));
 
-	const { default: NetworkProxy } = await import(
-		"../Source/Shim/NetworkProxy.js"
-	);
+	const { default: NetworkProxy } =
+		await import("../Source/Shim/NetworkProxy.js");
 
-	const { default: AsyncProxy } = await import("../Source/Shim/AsyncProxy.js");
+	const { default: AsyncProxy } =
+		await import("../Source/Shim/AsyncProxy.js");
 
 	return { AsyncProxy, NetworkProxy };
 }
@@ -151,7 +157,10 @@ describe("Wind shim interceptors", () => {
 
 		const Xhr = new FakeXHR();
 
-		(Xhr as any).open("GET", "https://dc.services.visualstudio.com/v2/track");
+		(Xhr as any).open(
+			"GET",
+			"https://dc.services.visualstudio.com/v2/track",
+		);
 
 		(Xhr as any).send();
 
@@ -161,7 +170,9 @@ describe("Wind shim interceptors", () => {
 	});
 
 	it("installNetworkProxy serves vscode-file through Mountain", async () => {
-		globalThis.fetch = vi.fn(async () => new Response("orig")) as unknown as typeof fetch;
+		globalThis.fetch = vi.fn(
+			async () => new Response("orig"),
+		) as unknown as typeof fetch;
 
 		const { NetworkProxy } = await LoadEnabled();
 
@@ -191,7 +202,9 @@ describe("Wind shim interceptors", () => {
 	});
 
 	it("installNetworkProxy passes other URLs through", async () => {
-		const OriginalFetch = vi.fn(async () => new Response("orig", { status: 200 }));
+		const OriginalFetch = vi.fn(
+			async () => new Response("orig", { status: 200 }),
+		);
 
 		globalThis.fetch = OriginalFetch as unknown as typeof fetch;
 

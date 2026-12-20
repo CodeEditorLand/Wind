@@ -40,6 +40,8 @@ const CoreInvoke = vi.fn(
 	async (Command: string, _Args?: unknown): Promise<unknown> => {
 		if (Command === "mountain_get_workbench_configuration") {
 			return {
+				VSCODE_CWD: "/work",
+
 				arch: "arm64",
 
 				platform: "linux",
@@ -47,8 +49,6 @@ const CoreInvoke = vi.fn(
 				userEnv: { LAND: "1" },
 
 				versions: { node: "22.0.0" },
-
-				VSCODE_CWD: "/work",
 			};
 		}
 
@@ -58,7 +58,9 @@ const CoreInvoke = vi.fn(
 
 const ListenHandlers: {
 	channel: string;
+
 	handler: (Event: { payload: unknown }) => void;
+
 	unlisten: ReturnType<typeof vi.fn>;
 }[] = [];
 
@@ -72,6 +74,7 @@ vi.mock("@tauri-apps/api/event", () => ({
 	listen: vi.fn(
 		async (
 			Channel: string,
+
 			Handler: (Event: { payload: unknown }) => void,
 		) => {
 			const Unlisten = vi.fn();
@@ -225,6 +228,7 @@ describe("Wind preload", () => {
 
 		expect(OnceListener).toHaveBeenCalledWith(
 			{ payload: "once-payload" },
+
 			"once-payload",
 		);
 

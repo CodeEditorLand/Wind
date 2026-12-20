@@ -40,7 +40,13 @@ const OriginalEnv = { ...process.env };
 beforeEach(() => {
 	vi.resetModules();
 
-	for (const Key of ["NODE_ENV", "TAURI_ENV_DEBUG", "Clean", "Bundle", "Compile"]) {
+	for (const Key of [
+		"NODE_ENV",
+		"TAURI_ENV_DEBUG",
+		"Clean",
+		"Bundle",
+		"Compile",
+	]) {
 		delete process.env[Key];
 	}
 });
@@ -56,17 +62,14 @@ async function LoadBase(): Promise<{
 
 	Path: typeof import("../Source/Configuration/ESBuild/Constant/PathConstant.js");
 }> {
-	const Environment = await import(
-		"../Source/Configuration/ESBuild/Constant/EnvironmentConstant.js"
-	);
+	const Environment =
+		await import("../Source/Configuration/ESBuild/Constant/EnvironmentConstant.js");
 
-	const Path = await import(
-		"../Source/Configuration/ESBuild/Constant/PathConstant.js"
-	);
+	const Path =
+		await import("../Source/Configuration/ESBuild/Constant/PathConstant.js");
 
-	const { default: Base } = await import(
-		"../Source/Configuration/ESBuild/Config/BaseConfig.js"
-	);
+	const { default: Base } =
+		await import("../Source/Configuration/ESBuild/Config/BaseConfig.js");
 
 	return { Base, Environment, Path };
 }
@@ -183,9 +186,8 @@ describe("Wind ESBuild config", () => {
 	it("TargetConfig layers the target build options", async () => {
 		process.env["NODE_ENV"] = "production";
 
-		const { default: TargetConfig } = await import(
-			"../Source/Configuration/ESBuild/Config/TargetConfig.js"
-		);
+		const { default: TargetConfig } =
+			await import("../Source/Configuration/ESBuild/Config/TargetConfig.js");
 
 		const Current: any = {
 			entryPoints: [
@@ -221,9 +223,8 @@ describe("Wind ESBuild config", () => {
 
 		process.env["NODE_ENV"] = "development";
 
-		const { default: DevTargetConfig } = await import(
-			"../Source/Configuration/ESBuild/Config/TargetConfig.js"
-		);
+		const { default: DevTargetConfig } =
+			await import("../Source/Configuration/ESBuild/Config/TargetConfig.js");
 
 		const Dev = await DevTargetConfig(Current);
 
@@ -237,9 +238,8 @@ describe("Wind ESBuild config", () => {
 	it("CompileConfig replaces arrays and adds the Compile options", async () => {
 		process.env["NODE_ENV"] = "production";
 
-		const { default: CompileConfig } = await import(
-			"../Source/Configuration/ESBuild/Config/CompileConfig.js"
-		);
+		const { default: CompileConfig } =
+			await import("../Source/Configuration/ESBuild/Config/CompileConfig.js");
 
 		const Merged = await CompileConfig({
 			entryPoints: ["Source/Configuration/Defines.ts"],

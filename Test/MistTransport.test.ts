@@ -78,7 +78,9 @@ class FakeSocket {
 	}
 }
 
-async function LoadTransport(): Promise<typeof import("../Source/Service/MistWebSocketTransport.js")> {
+async function LoadTransport(): Promise<
+	typeof import("../Source/Service/MistWebSocketTransport.js")
+> {
 	vi.resetModules();
 
 	return import("../Source/Service/MistWebSocketTransport.js");
@@ -140,7 +142,9 @@ describe("Mist WebSocket transport", () => {
 
 		const Sent = JSON.parse(Socket.sent[0]!) as {
 			id: number;
+
 			method: string;
+
 			params: unknown[];
 		};
 

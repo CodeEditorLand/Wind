@@ -40,9 +40,7 @@
 
 import { beforeEach, describe, expect, it } from "vitest";
 
-import {
-	WorkbenchIntegration,
-} from "../Source/Workbench/Implementation/WorkbenchIntegrationImplementation.js";
+import { WorkbenchIntegration } from "../Source/Workbench/Implementation/WorkbenchIntegrationImplementation.js";
 import {
 	WorkbenchIntegrationError,
 	WorkbenchIntegrationErrorCode,
@@ -100,6 +98,7 @@ describe("Wind workbench integration", () => {
 		]) {
 			expect(
 				typeof GlobalWindow.__MOUNTAIN_FS_PROVIDER__[Method],
+
 				Method,
 			).toBe("function");
 		}
@@ -108,9 +107,9 @@ describe("Wind workbench integration", () => {
 			WorkbenchState.MountainProviderRegistered,
 		);
 
-		expect(WorkbenchIntegration.getDiagnostics().registrationResult).toEqual(
-			Result,
-		);
+		expect(
+			WorkbenchIntegration.getDiagnostics().registrationResult,
+		).toEqual(Result);
 	});
 
 	it("configureWorkSpace stores the context and state", () => {
@@ -126,7 +125,9 @@ describe("Wind workbench integration", () => {
 
 		WorkbenchIntegration.configureWorkSpace(Context);
 
-		expect((globalThis as any).window.__WORKSPACE_CONTEXT__).toEqual(Context);
+		expect((globalThis as any).window.__WORKSPACE_CONTEXT__).toEqual(
+			Context,
+		);
 
 		expect(WorkbenchIntegration.getState().state).toBe(
 			WorkbenchState.WorkSpaceConfigured,
@@ -168,7 +169,9 @@ describe("Wind workbench integration", () => {
 			WorkbenchState.NotInitialized,
 		);
 
-		expect(WorkbenchIntegration.getDiagnostics().registrationResult).toBeUndefined();
+		expect(
+			WorkbenchIntegration.getDiagnostics().registrationResult,
+		).toBeUndefined();
 
 		Disposable.dispose();
 	});

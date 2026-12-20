@@ -37,7 +37,14 @@ export default async function targetConfig(
 		outdir: "Target",
 		// The define vocabulary is generated from `Common/.../Build/Define.rs`
 		// (`ResolveDefines`), shared with Sky's astro config and Cocoon.
-		define: ResolveDefines(process.env),
+		define: {
+			...ResolveDefines(process.env),
+
+			// Build-time shim level (`TierShim`), read by `Shim/Gate.ts`.
+			// Defaults to `"None"`; `"Proxy" | "Replace" | "Own" | "Preempt"`
+			// enables the shim gate.
+			__LandTier_Shim__: JSON.stringify(process.env["TierShim"] ?? "None"),
+		},
 		treeShaking: !Environment.On,
 		entryPoints: (
 			await import("@playform/build/Target/Function/Entry.js")

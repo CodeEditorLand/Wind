@@ -101,6 +101,7 @@ describe("Wind bridge tiles", () => {
 
 			expect(
 				fs.existsSync(path.join(Root, Tile.Path)),
+
 				`${Tile.ID}:${Tile.Path}`,
 			).toBe(true);
 		}
@@ -139,6 +140,7 @@ describe("Wind bridge tiles", () => {
 			for (const Row of Rows) {
 				expect(
 					["Native", "Relay", "Discard", "Upstream"],
+
 					Row.ID,
 				).toContain(Row.Kind);
 			}
@@ -148,7 +150,9 @@ describe("Wind bridge tiles", () => {
 	it("relay surfaces name their transport", () => {
 		for (const Tile of WindTiles.filter((Row) => Row.Kind === "Relay")) {
 			expect(
-				/MountainIPCInvoke|cocoon:request|Mist|sky:\/\//.test(Tile.Evidence),
+				/MountainIPCInvoke|cocoon:request|Mist|sky:\/\//.test(
+					Tile.Evidence,
+				),
 				Tile.ID,
 			).toBe(true);
 		}

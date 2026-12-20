@@ -25,8 +25,17 @@ import type { ShimLevel } from "./Type.js";
  */
 declare const __LandTier_Shim__: string;
 
-/** Resolved at BUILD TIME — esbuild substitutes the string literal */
-const Level: ShimLevel = (__LandTier_Shim__ || "None") as ShimLevel;
+/**
+ * Resolved shim level: the build-time `__LandTier_Shim__` define when esbuild
+ * substituted it, otherwise `"None"`. The `typeof` guard keeps an unbundled
+ * import (node, vitest without the define, a stale build) from throwing
+ * `ReferenceError` on the bare identifier.
+ */
+const Level: ShimLevel = (
+	typeof __LandTier_Shim__ === "string" && __LandTier_Shim__.length > 0
+		? __LandTier_Shim__
+		: "None"
+) as ShimLevel;
 
 /** Master gate: true when ANY shim functionality is active */
 const IsEnabled: boolean = Level !== "None";

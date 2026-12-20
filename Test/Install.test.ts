@@ -34,14 +34,14 @@
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { CreateProcess } from "../Source/Function/Install/Function/CreateProcess.js";
+import { Fallback } from "../Source/Function/Install/Function/Fallback.js";
+
 const ResolveConfiguration = vi.fn();
 
 vi.mock("../Source/Function/Install/Function/ResolveConfiguration.js", () => ({
 	ResolveConfiguration: (...Args: unknown[]) => ResolveConfiguration(...Args),
 }));
-
-import { CreateProcess } from "../Source/Function/Install/Function/CreateProcess.js";
-import { Fallback } from "../Source/Function/Install/Function/Fallback.js";
 
 function FakeWindow(Extra: Record<string, unknown> = {}): any {
 	return {
@@ -153,9 +153,8 @@ describe("Wind install pipeline", () => {
 
 		(globalThis as any).window = Window;
 
-		const { default: Install } = await import(
-			"../Source/Function/Install/Function/Install.js"
-		);
+		const { default: Install } =
+			await import("../Source/Function/Install/Function/Install.js");
 
 		await Install();
 
@@ -213,9 +212,8 @@ describe("Wind install pipeline", () => {
 
 		(globalThis as any).window = Window;
 
-		const { default: Install } = await import(
-			"../Source/Function/Install/Function/Install.js"
-		);
+		const { default: Install } =
+			await import("../Source/Function/Install/Function/Install.js");
 
 		await expect(Install()).resolves.toBeUndefined();
 

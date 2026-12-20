@@ -1,3 +1,19 @@
+import { ChannelEventBridge } from "../IPC/ChannelEvent.js";
+import { ResolveRoute } from "../IPC/ChannelRoute.js";
+import { StubChannels } from "../IPC/ChannelStub.js";
+// ── Shim imports ──
+import { createInterceptedInvoke } from "../Shim/IPCInterceptor.js";
+import { SwallowMap } from "../Shim/SwallowMap.js";
+import {
+	CancelledError,
+	RequestWithCorrelation,
+	type Cancellation,
+	type CancellationTokenLike,
+	type InvokeFn,
+} from "./Correlation.js";
+import { FileStat, LocalFileSystemChannel } from "./Generated/IPCStat.js";
+import * as MistWS from "./MistWebSocketTransport.js";
+
 /**
  * # Wind/Source/Service/TauriMainProcessService.ts: `IChannel` bridge from the workbench to Mountain, Cocoon and Mist.
  *
@@ -27,28 +43,14 @@ interface VSCodeEvent<T> {
 interface IChannel {
 	call<T>(
 		Command: string,
+
 		Argument?: unknown,
+
 		CancellationToken?: unknown,
 	): Promise<T>;
 
 	listen<T>(Event: string, Argument?: unknown): VSCodeEvent<T>;
 }
-
-import { ChannelEventBridge } from "../IPC/ChannelEvent.js";
-import { ResolveRoute } from "../IPC/ChannelRoute.js";
-import { StubChannels } from "../IPC/ChannelStub.js";
-// ── Shim imports ──
-import { createInterceptedInvoke } from "../Shim/IPCInterceptor.js";
-import { SwallowMap } from "../Shim/SwallowMap.js";
-import {
-	CancelledError,
-	RequestWithCorrelation,
-	type Cancellation,
-	type CancellationTokenLike,
-	type InvokeFn,
-} from "./Correlation.js";
-import { FileStat, LocalFileSystemChannel } from "./Generated/IPCStat.js";
-import * as MistWS from "./MistWebSocketTransport.js";
 
 // Inline trace - performance.mark() collected by the build's trace bridge.
 const _Trace = (Tag: string, Message: string): void => {

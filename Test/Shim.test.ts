@@ -51,7 +51,9 @@ afterEach(() => {
 async function LoadEnabledShim(): Promise<{
 	Intercept: (
 		Method: string,
+
 		Params: unknown[],
+
 		Original: (Method: string, Params: unknown[]) => Promise<unknown>,
 	) => Promise<unknown>;
 
@@ -96,8 +98,11 @@ describe("Wind shim", () => {
 	});
 
 	it("Intercept decision branches with the shim enabled", async () => {
-		const { Intercept, RedirectBus: Bus, SwallowMap } =
-			await LoadEnabledShim();
+		const {
+			Intercept,
+			RedirectBus: Bus,
+			SwallowMap,
+		} = await LoadEnabledShim();
 
 		SwallowMap.load([]);
 
@@ -159,7 +164,9 @@ describe("Wind shim", () => {
 			"second",
 		);
 
-		await expect(RedirectBus.route("unmatched", [])).resolves.toBeUndefined();
+		await expect(
+			RedirectBus.route("unmatched", []),
+		).resolves.toBeUndefined();
 
 		RedirectBus.unregister("statusbar:");
 

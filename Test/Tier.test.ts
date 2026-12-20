@@ -46,9 +46,8 @@ async function LoadService(Tiers: Record<string, string>): Promise<{
 
 	vi.resetModules();
 
-	const { TauriMainProcessService } = await import(
-		"../Source/Service/TauriMainProcessService.js"
-	);
+	const { TauriMainProcessService } =
+		await import("../Source/Service/TauriMainProcessService.js");
 
 	return { TauriMainProcessService };
 }
@@ -169,7 +168,9 @@ describe("Wind tier routing", () => {
 
 		const Service = new TauriMainProcessService(1);
 
-		const Result = await Service.getChannel("localPty").call("start", ["x"]);
+		const Result = await Service.getChannel("localPty").call("start", [
+			"x",
+		]);
 
 		expect(Result).toBe("pty-result");
 
@@ -184,7 +185,8 @@ describe("Wind tier routing", () => {
 
 	it("TierWebSocket defaults to Disabled", async () => {
 		Invoke.mockImplementation(async (_Command: string, Args?: any) => {
-			if (Args?.["method"] === "commands:execute") return "mountain-result";
+			if (Args?.["method"] === "commands:execute")
+				return "mountain-result";
 
 			return undefined;
 		});

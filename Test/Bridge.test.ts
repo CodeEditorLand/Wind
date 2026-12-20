@@ -69,11 +69,13 @@ describe("Wind bridge surfaces", () => {
 		).toBe(SkyEvent.ConfigurationChanged);
 
 		expect(
-			ChannelEventBridge["extensions"]?.["onDidInstallExtension"]?.Channel,
+			ChannelEventBridge["extensions"]?.["onDidInstallExtension"]
+				?.Channel,
 		).toBe(SkyEvent.ExtensionsInstalled);
 
 		expect(
-			ChannelEventBridge["extensions"]?.["onDidUninstallExtension"]?.Channel,
+			ChannelEventBridge["extensions"]?.["onDidUninstallExtension"]
+				?.Channel,
 		).toBe(SkyEvent.ExtensionsUninstalled);
 
 		expect(ChannelEventBridge["no-such-channel"]).toBeUndefined();
@@ -86,9 +88,9 @@ describe("Wind bridge surfaces", () => {
 	it("StubChannels hydrates every stub row and never returns undefined for a listed method", () => {
 		expect(StubChannels["sign"]?.["sign"]).toBe("");
 
-		expect(StubChannels["keyboardLayout"]?.["getKeyboardLayoutData"]).toEqual(
-			expect.any(Object),
-		);
+		expect(
+			StubChannels["keyboardLayout"]?.["getKeyboardLayoutData"],
+		).toEqual(expect.any(Object));
 
 		expect(StubChannels["no-such-channel"]).toBeUndefined();
 	});
@@ -112,11 +114,13 @@ describe("Wind bridge surfaces", () => {
 	it("RequestWithCorrelation sends correlationId beside method and params", async () => {
 		const Calls: {
 			Command: string;
+
 			Args: Record<string, unknown> | undefined;
 		}[] = [];
 
 		const Invoke = async (
 			Command: string,
+
 			Args?: Record<string, unknown>,
 		): Promise<unknown> => {
 			Calls.push({ Args, Command });
@@ -126,7 +130,9 @@ describe("Wind bridge surfaces", () => {
 
 		const Result = await RequestWithCorrelation<string>(
 			Invoke,
+
 			"commands:execute",
+
 			["a", 1],
 		);
 
@@ -172,11 +178,13 @@ describe("Wind bridge surfaces", () => {
 	it("RequestWithCorrelation cancels an in-flight call and rejects CancelledError", async () => {
 		const Calls: {
 			Command: string;
+
 			Args: Record<string, unknown> | undefined;
 		}[] = [];
 
 		const Invoke = (
 			Command: string,
+
 			Args?: Record<string, unknown>,
 		): Promise<unknown> => {
 			Calls.push({ Args, Command });
@@ -224,9 +232,7 @@ describe("Wind bridge surfaces", () => {
 	it("RequestWithCorrelation times out with reason timeout", async () => {
 		const Calls: string[] = [];
 
-		const Invoke = (
-			Command: string,
-		): Promise<unknown> => {
+		const Invoke = (Command: string): Promise<unknown> => {
 			Calls.push(Command);
 
 			if (Command === "MountainIPCReceiveMessage") {
@@ -238,8 +244,11 @@ describe("Wind bridge surfaces", () => {
 
 		const Error = await RequestWithCorrelation(
 			Invoke,
+
 			"commands:execute",
+
 			[],
+
 			{ TimeoutMs: 10 },
 		).catch((Caught: unknown) => Caught);
 
@@ -254,7 +263,9 @@ describe("Wind bridge surfaces", () => {
 		expect(() =>
 			EmitCancel(
 				() => Promise.reject(new Error("no host")),
+
 				"wind-salt-1",
+
 				"aborted",
 			),
 		).not.toThrow();

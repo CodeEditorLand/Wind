@@ -33,8 +33,27 @@
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import {
+	FileExistsError,
+	FileNotFoundError,
+	FileSystemProviderError,
+	isFileNotFoundError,
+	isFileSystemProviderError,
+	PermissionError,
+	toFileSystemProviderError,
+	UnknownFileSystemError,
+} from "../Source/FileSystem/Error/FileSystemProviderError.js";
+import FileSystemProvider, {
+	MountainCommands,
+} from "../Source/FileSystem/Implementation/FileSystemProviderImplementation.js";
+import { FileType } from "../Source/FileSystem/Type/FileType.js";
+import Channel from "../Source/IPC/Channel.js";
+
 const Invoke = vi.fn(
-	async (Command: string, Args?: Record<string, unknown>): Promise<unknown> => {
+	async (
+		Command: string,
+		Args?: Record<string, unknown>,
+	): Promise<unknown> => {
 		if (Command !== "MountainIPCInvoke") return undefined;
 
 		const Method = String(Args?.["method"] ?? "");
@@ -71,22 +90,6 @@ vi.mock("@tauri-apps/api/core", () => ({
 	invoke: (Command: string, Args?: Record<string, unknown>) =>
 		Invoke(Command, Args),
 }));
-
-import Channel from "../Source/IPC/Channel.js";
-import FileSystemProvider, {
-	MountainCommands,
-} from "../Source/FileSystem/Implementation/FileSystemProviderImplementation.js";
-import {
-	FileExistsError,
-	FileNotFoundError,
-	FileSystemProviderError,
-	isFileNotFoundError,
-	isFileSystemProviderError,
-	PermissionError,
-	toFileSystemProviderError,
-	UnknownFileSystemError,
-} from "../Source/FileSystem/Error/FileSystemProviderError.js";
-import { FileType } from "../Source/FileSystem/Type/FileType.js";
 
 beforeEach(() => {
 	Invoke.mockClear();
@@ -190,9 +193,9 @@ describe("Wind file system provider", () => {
 	it("provider errors map to VS Code name tokens", async () => {
 		Invoke.mockRejectedValueOnce(new globalThis.Error("file not found"));
 
-		const Failure = await FileSystemProvider.readFile("file:///missing").catch(
-			(Error: unknown) => Error,
-		);
+		const Failure = await FileSystemProvider.readFile(
+			"file:///missing",
+		).catch((Error: unknown) => Error);
 
 		expect(Failure).toBeInstanceOf(FileSystemProviderError);
 
@@ -202,7 +205,9 @@ describe("Wind file system provider", () => {
 			"EntryNotFound (FileSystemError)",
 		);
 
-		expect((Failure as FileSystemProviderError)._tag).toBe("FileNotFoundError");
+		expect((Failure as FileSystemProviderError)._tag).toBe(
+			"FileNotFoundError",
+		);
 
 		expect(new FileNotFoundError("/x").name).toBe(
 			"EntryNotFound (FileSystemError)",
@@ -231,7 +236,9 @@ describe("Wind file system provider", () => {
 		expect(
 			toFileSystemProviderError(
 				new globalThis.Error("no such file"),
+
 				"readFile",
+
 				"/x",
 			),
 		).toBeInstanceOf(FileNotFoundError);

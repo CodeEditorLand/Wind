@@ -38,33 +38,46 @@
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { TauriMainProcessService } from "../Source/Service/TauriMainProcessService.js";
+
 const Listeners: {
 	event: string;
+
 	handler: (Event: { payload: unknown }) => void;
+
 	unlisten: ReturnType<typeof vi.fn>;
 }[] = [];
 
 vi.mock("@tauri-apps/api/event", () => ({
 	listen: vi.fn(
-		async (Event: string, Handler: (Event: { payload: unknown }) => void) => {
+		async (
+			Event: string,
+			Handler: (Event: { payload: unknown }) => void,
+		) => {
 			const Unlisten = vi.fn();
 
-			Listeners.push({ event: Event, handler: Handler, unlisten: Unlisten });
+			Listeners.push({
+				event: Event,
+				handler: Handler,
+				unlisten: Unlisten,
+			});
 
 			return Unlisten;
 		},
 	),
 }));
 
-import { TauriMainProcessService } from "../Source/Service/TauriMainProcessService.js";
-
 const Calls: {
 	Command: string;
+
 	Args: Record<string, unknown> | undefined;
 }[] = [];
 
 const Invoke = vi.fn(
-	async (Command: string, Args?: Record<string, unknown>): Promise<unknown> => {
+	async (
+		Command: string,
+		Args?: Record<string, unknown>,
+	): Promise<unknown> => {
 		Calls.push({ Args, Command });
 
 		if (Command === "MountainIPCInvoke") return "mountain-result";

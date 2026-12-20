@@ -43,10 +43,15 @@ beforeEach(() => {
 
 	for (const Key of [
 		"NODE_ENV",
+
 		"TAURI_ENV_DEBUG",
+
 		"Clean",
+
 		"Meta",
+
 		"Bundle",
+
 		"Compile",
 	]) {
 		delete process.env[Key];
@@ -157,7 +162,9 @@ describe("Wind ESBuild entry and barrels", () => {
 
 		const CleanPlugin = CleanMod.default.plugins[0];
 
-		const Dir = fs.mkdtempSync(path.join(os.tmpdir(), "wind-esbuild-clean-"));
+		const Dir = fs.mkdtempSync(
+			path.join(os.tmpdir(), "wind-esbuild-clean-"),
+		);
 
 		fs.writeFileSync(path.join(Dir, "a.txt"), "x");
 
@@ -179,21 +186,17 @@ describe("Wind ESBuild entry and barrels", () => {
 	it("ESBuild barrels re-export the same constants and configs", async () => {
 		process.env["NODE_ENV"] = "production";
 
-		const Direct: any = await import(
-			"../Source/Configuration/ESBuild/Config/BaseConfig.js"
-		);
+		const Direct: any =
+			await import("../Source/Configuration/ESBuild/Config/BaseConfig.js");
 
-		const Index: any = await import(
-			"../Source/Configuration/ESBuild/index.js"
-		);
+		const Index: any =
+			await import("../Source/Configuration/ESBuild/index.js");
 
-		const Wind: any = await import(
-			"../Source/Configuration/ESBuild/Wind.js"
-		);
+		const Wind: any =
+			await import("../Source/Configuration/ESBuild/Wind.js");
 
-		const Target: any = await import(
-			"../Source/Configuration/ESBuild/Target.js"
-		);
+		const Target: any =
+			await import("../Source/Configuration/ESBuild/Target.js");
 
 		for (const Barrel of [Index, Wind]) {
 			expect(typeof Barrel.On).toBe("boolean");

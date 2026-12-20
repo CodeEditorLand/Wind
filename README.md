@@ -1,10 +1,10 @@
 # **Wind**
 
-**Plane: Product** \ **Owner:** `Wind` \ **Standard:** `Wind-Bridge` - consumes observed/classified
-`RouteState` rows and generated contracts; never reads `Research/Keys`, driver
-crates or `Research/` artifacts; boundary audited by `Maintain::Boundary`
-(`MaintainBoundary` / `ElementBoundary` gates) and the local gates
-`Test/Boundary.test.ts` (10), `Test/RouteState.test.ts` (6),
+**Plane: Product** \ **Owner:** `Wind` \ **Standard:** `Wind-Bridge` - consumes
+observed/classified `RouteState` rows and generated contracts; never reads
+`Research/Keys`, driver crates or `Research/` artifacts; boundary audited by
+`Maintain::Boundary` (`MaintainBoundary` / `ElementBoundary` gates) and the
+local gates `Test/Boundary.test.ts` (10), `Test/RouteState.test.ts` (6),
 `Test/Tiles.test.ts` (5), `Test/Bridge.test.ts` (10),
 `Test/MainProcessService.test.ts` (6), `Test/Preload.test.ts` (6),
 `Test/Install.test.ts` (5), `Test/FileSystem.test.ts` (6),
@@ -12,8 +12,8 @@ crates or `Research/` artifacts; boundary audited by `Maintain::Boundary`
 `Test/Shim.test.ts` (4), `Test/ShimInterceptors.test.ts` (5),
 `Test/ESBuildConfig.test.ts` (4), `Test/ESBuildEntry.test.ts` (4),
 `Test/Types.test.ts` (4), `Test/Tier.test.ts` (5),
-`Test/ResolveConfiguration.test.ts` (3), `Test/GeneratedSurface.test.ts` (7)
-and `Test/DisposableLeakTracker.test.ts` (5).
+`Test/ResolveConfiguration.test.ts` (3), `Test/GeneratedSurface.test.ts` (7) and
+`Test/DisposableLeakTracker.test.ts` (5).
 
 <table>
 	<tr>

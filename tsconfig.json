@@ -76,11 +76,6 @@
 		"verbatimModuleSyntax": true,
 		"composite": true
 	},
-	"exclude": [
-		"Source/Configuration/ESBuild",
-		"Source/Function/Install/Function/ResolveConfiguration.ts",
-		"node_modules",
-		"Target"
-	],
+	"exclude": ["Source/Configuration/ESBuild", "node_modules", "Target"],
 	"include": ["Source"]
 }
