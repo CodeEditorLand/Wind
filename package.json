@@ -19,6 +19,10 @@
 	"license": "SEE LICENSE IN LICENSE",
 	"private": false,
 	"exports": {
+		"./Configuration/Defines.js": {
+			"types": "./Source/Configuration/Defines.ts",
+			"default": "./Configuration/Defines.js"
+		},
 		"./Module.js": "./Configuration/Generated/Module.js",
 		"./Policy.js": "./Configuration/Generated/Policy.js",
 		"./Protocol.js": "./Configuration/Generated/Protocol.js",

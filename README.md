@@ -1,9 +1,12 @@
 # **Wind**
 
-**Plane / Owner** - Product plane, owner `Wind`: consumes observed/classified
+**Plane: Product** \ **Owner:** `Wind` \ **Standard:** `Wind-Bridge` - consumes observed/classified
 `RouteState` rows and generated contracts; never reads `Research/Keys`, driver
 crates or `Research/` artifacts; boundary audited by `Maintain::Boundary`
-(`MaintainBoundary` / `ElementBoundary` gates).
+(`MaintainBoundary` / `ElementBoundary` gates) and the local gates
+`Test/Boundary.test.ts`, `Test/RouteState.test.ts`, `Test/Tiles.test.ts`,
+`Test/Bridge.test.ts`, `Test/GeneratedSurface.test.ts` and
+`Test/DisposableLeakTracker.test.ts`.
 
 <table>
 	<tr>

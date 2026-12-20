@@ -91,6 +91,8 @@ const Gates = [
 
 	"Test/Tiles.test.ts",
 
+	"Test/Bridge.test.ts",
+
 	"Test/GeneratedSurface.test.ts",
 
 	"Test/DisposableLeakTracker.test.ts",
@@ -234,6 +236,20 @@ describe("Wind product-plane boundary", () => {
 		}
 
 		expect(Hits).toEqual([]);
+	});
+
+	it("package exports Defines.js with its source declaration", () => {
+		const Manifest = JSON.parse(
+			fs.readFileSync(path.join(Root, "package.json"), "utf8"),
+		) as {
+			exports?: Record<string, unknown>;
+		};
+
+		expect(Manifest.exports?.["./Configuration/Defines.js"]).toEqual({
+			default: "./Configuration/Defines.js",
+
+			types: "./Source/Configuration/Defines.ts",
+		});
 	});
 
 	it("generated files in Source carry their generator header", () => {
