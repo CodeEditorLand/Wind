@@ -62,14 +62,12 @@ afterEach(() => {
 });
 
 async function LoadBase(): Promise<{
-
 	Base: any;
 
 	Environment: typeof import("../Source/Configuration/ESBuild/Constant/EnvironmentConstant.js");
 
 	Path: typeof import("../Source/Configuration/ESBuild/Constant/PathConstant.js");
 }> {
-
 	const Environment =
 		await import("../Source/Configuration/ESBuild/Constant/EnvironmentConstant.js");
 

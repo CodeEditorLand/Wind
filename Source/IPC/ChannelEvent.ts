@@ -20,7 +20,6 @@ import SkyEvent from "./SkyEvent.js";
 
 /** One channel event and the Tauri event wire that feeds it. */
 type ChannelEventBridgeEntry = {
-
 	/** `SkyEvent` wire name emitted by Mountain. */
 	Channel: string;
 
@@ -31,10 +30,8 @@ type ChannelEventBridgeEntry = {
 /** Channel name → event name → wire. */
 export const ChannelEventBridge: Record<
 	string,
-
 	Record<string, ChannelEventBridgeEntry>
 > = {
-
 	configuration: {
 		onDidChangeConfiguration: { Channel: SkyEvent.ConfigurationChanged },
 	},

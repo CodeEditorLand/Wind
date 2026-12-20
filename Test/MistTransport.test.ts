@@ -27,7 +27,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 class FakeSocket {
-
 	static readonly CONNECTING = 0;
 
 	static readonly OPEN = 1;
@@ -81,9 +80,7 @@ class FakeSocket {
 
 async function LoadTransport(): Promise<
 	typeof import("../Source/Service/MistWebSocketTransport.js")
-
 > {
-
 	vi.resetModules();
 
 	return import("../Source/Service/MistWebSocketTransport.js");

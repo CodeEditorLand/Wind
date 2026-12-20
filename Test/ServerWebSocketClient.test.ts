@@ -29,7 +29,6 @@
 import { describe, expect, it, vi } from "vitest";
 
 import { ResolveRoute } from "../Source/Configuration/Route.js";
-
 import {
 	CreateServerWebSocketClient,
 	CreateWebSocketSocketAdapter,
@@ -37,7 +36,6 @@ import {
 } from "../Source/Service/ServerWebSocketClient.js";
 
 class FakeWebSocket {
-
 	binaryType = "blob";
 
 	readyState = 0;
@@ -60,7 +58,6 @@ class FakeWebSocket {
 		const Bytes =
 			Data instanceof ArrayBuffer
 				? new Uint8Array(Data)
-
 				: new Uint8Array(Data.buffer, Data.byteOffset, Data.byteLength);
 
 		this.sent.push(Bytes);

@@ -10,11 +10,11 @@
  *   `dispose()` a fresh instance is returned.
  * - `registerChannel is a no-op`: it does not throw and does not create a
  *   cached channel.
- * - `call on a stub channel answers locally`: `sign/sign` returns `""` and
+ * - `call on a stub channel answers locally`: `mcpManagement/getInstalled` returns `[]` and
  *   never sends `MountainIPCInvoke`.
  * - `call on a stub channel warns once per channel through the dev-log sink`:
- *   repeated `sign/sign` calls flush one `RenderDevLog` invoke tagged
- *   `channel-stub` naming `channel=sign`; a later call on the same channel
+ *   repeated `mcpManagement/getInstalled` calls flush one `RenderDevLog` invoke tagged
+ *   `channel-stub` naming `channel=mcpManagement`; a later call on the same channel
  *   adds no further log line.
  * - `call on a routed channel forwards to MountainIPCInvoke`: `commands`
  *   `execute` invokes `MountainIPCInvoke` with `method: "commands:execute"`,
@@ -41,7 +41,6 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { TauriMainProcessService } from "../Source/Service/TauriMainProcessService.js";
 
 const Listeners: {
-
 	event: string;
 
 	handler: (Event: { payload: unknown }) => void;
@@ -70,7 +69,6 @@ vi.mock("@tauri-apps/api/event", () => ({
 }));
 
 const Calls: {
-
 	Command: string;
 
 	Args: Record<string, unknown> | undefined;
@@ -132,15 +130,17 @@ describe("TauriMainProcessService", () => {
 	it("call on a stub channel answers locally", async () => {
 		const Service = new TauriMainProcessService(1);
 
-		const Channel = Service.getChannel("sign");
+		const Channel = Service.getChannel("mcpManagement");
 
-		expect(await Channel.call("sign")).toBe("");
+		expect(await Channel.call("getInstalled")).toEqual([]);
 
 		expect(
 			Calls.filter(
 				(Call) =>
 					Call.Command === "MountainIPCInvoke" &&
-					String(Call.Args?.["method"] ?? "").startsWith("sign:"),
+					String(Call.Args?.["method"] ?? "").startsWith(
+						"mcpManagement:",
+					),
 			),
 		).toEqual([]);
 	});
@@ -148,11 +148,11 @@ describe("TauriMainProcessService", () => {
 	it("call on a stub channel warns once per channel through the dev-log sink", async () => {
 		const Service = new TauriMainProcessService(1);
 
-		const Channel = Service.getChannel("sign");
+		const Channel = Service.getChannel("mcpManagement");
 
-		await Channel.call("sign");
+		await Channel.call("getInstalled");
 
-		await Channel.call("sign");
+		await Channel.call("getInstalled");
 
 		await new Promise<void>((Resolve) => setTimeout(Resolve, 150));
 
@@ -166,10 +166,10 @@ describe("TauriMainProcessService", () => {
 		expect(StubLogs().length).toBe(1);
 
 		expect(String(StubLogs()[0]?.Args?.["Message"])).toContain(
-			"channel=sign",
+			"channel=mcpManagement",
 		);
 
-		await Channel.call("sign");
+		await Channel.call("getInstalled");
 
 		await new Promise<void>((Resolve) => setTimeout(Resolve, 150));
 

@@ -20,7 +20,6 @@
  */
 
 import { invoke as tauriInvoke } from "@tauri-apps/api/core";
-
 import { emit, listen } from "@tauri-apps/api/event";
 
 // ============================================================================
@@ -34,7 +33,6 @@ import { emit, listen } from "@tauri-apps/api/event";
 
 /** One registered listener, tracked by identity so disposal is exact. */
 type Subscription = {
-
 	Channel: string;
 
 	Listener: (event: unknown, ...args: unknown[]) => void;
@@ -50,7 +48,6 @@ const Subscriptions = new Set<Subscription>();
 /// Dispose one subscription. Idempotent, and a disposal requested before
 /// registration resolves is honoured when it does.
 const Dispose = (Each: Subscription) => {
-
 	if (Each.Disposed) return;
 
 	Each.Disposed = true;
@@ -73,7 +70,6 @@ const Register = (
 
 	Once: boolean,
 ): Subscription => {
-
 	const Each: Subscription = {
 		Channel,
 
@@ -115,7 +111,6 @@ const IsTauri =
 
 /** Channel-based IPC surface backed by Tauri's `invoke`, `emit` and `listen`. */
 const ipcRenderer = {
-
 	/** Forward one `invoke` to Tauri, passing zero, one or many positional arguments. */
 	invoke: async (channel: string, ...args: unknown[]): Promise<unknown> => {
 		return tauriInvoke(
@@ -177,7 +172,6 @@ const ipcRenderer = {
 
 /** MessagePort handshake used by the workbench's extension host bootstrap. */
 const ipcMessagePort = {
-
 	/** Create a port pair, post `port2` under `nonce`, and drive the Ready/Initialized handshake on `port1`. */
 	acquire: (responseChannel: string, nonce: string) => {
 		// Create an in-memory MessageChannel.
@@ -207,7 +201,6 @@ const ipcMessagePort = {
 				const Bytes =
 					Data instanceof Uint8Array
 						? Array.from(Data)
-
 						: Array.from(new Uint8Array(Data));
 
 				Invoke("MountainIPCInvoke", {
@@ -362,7 +355,6 @@ const ipcMessagePort = {
 
 /** Zoom control surface that writes the `--zoom-level` CSS custom property. */
 const webFrame = {
-
 	setZoomLevel: (level: number) => {
 		// Tauri doesn't have direct webFrame control, use CSS transform
 		document.documentElement.style.setProperty(
@@ -385,7 +377,6 @@ const webFrame = {
 
 /** Map `navigator.platform` to a Node platform name (`win32`, `darwin`, `linux` or `unknown`). */
 const DetectPlatform = (): string => {
-
 	const Raw = (navigator.platform || "").toLowerCase();
 
 	if (Raw.includes("win")) return "win32";
@@ -399,7 +390,6 @@ const DetectPlatform = (): string => {
 
 /** Process surface seeded from browser-observable values until the host configuration resolves. */
 const process = {
-
 	arch: "unknown",
 
 	cwd: () => "/",
@@ -457,7 +447,6 @@ let CachedConfiguration: any = null;
 /// Adopt the runtime facts Mountain reports once the sandbox configuration
 /// resolves: platform, architecture, versions and the working directory.
 const AdoptConfiguration = (Config: any): void => {
-
 	if (!Config || typeof Config !== "object") return;
 
 	if (typeof Config.platform === "string" && Config.platform) {
@@ -494,7 +483,6 @@ const AdoptConfiguration = (Config: any): void => {
 
 /** Configuration accessors backed by `mountain_get_workbench_configuration`. */
 const context = {
-
 	/** Fetch and cache the workbench configuration, adopting it into `process` on first success. */
 	configuration: async () => {
 		if (CachedConfiguration) return CachedConfiguration;
@@ -526,7 +514,6 @@ const context = {
 
 /** File helper surface that fabricates `file://<name>` paths. */
 const webUtils = {
-
 	getPathForFile: (file: File): string => {
 		// Tauri doesn't expose full paths for security
 		// Return a pseudo-path for compatibility
@@ -540,7 +527,6 @@ const webUtils = {
 
 /** The object installed on `window.vscode` when the Tauri host is present. */
 const Globals = {
-
 	context,
 
 	ipcMessagePort,
@@ -565,7 +551,6 @@ const Globals = {
 // emitting there would claim preload success in the Astro SSR pass where
 // `window` is a Node polyfill and the shim isn't really in effect.
 const _PreloadShimLog = (Message: string): void => {
-
 	try {
 		const Internals = (window as any).__TAURI_INTERNALS__;
 
@@ -586,7 +571,6 @@ const _PreloadShimLog = (Message: string): void => {
 };
 
 if (IsTauri) {
-
 	(window as any).vscode = Globals;
 
 	_PreloadShimLog(
@@ -596,7 +580,6 @@ if (IsTauri) {
 	// Dispatch ready event
 	window.dispatchEvent(new Event("land-preload-ready"));
 } else {
-
 	_PreloadShimLog("[Preload] skipped non-Tauri host");
 }
 

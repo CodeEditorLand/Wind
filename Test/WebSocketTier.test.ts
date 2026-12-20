@@ -31,7 +31,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 class FakeSocket {
-
 	static readonly CONNECTING = 0;
 
 	static readonly OPEN = 1;
@@ -104,7 +103,6 @@ const Invoke = vi.fn(
 async function LoadService(
 	Tiers: Record<string, string>,
 ): Promise<typeof import("../Source/Service/TauriMainProcessService.js")> {
-
 	(globalThis as any).__LandTiers = Tiers;
 
 	vi.resetModules();

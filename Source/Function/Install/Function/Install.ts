@@ -19,16 +19,12 @@ import {
 	InstallDisposableLeakTracker,
 	IsLeakTrackingEnabled,
 } from "../../../Service/DisposableLeakTracker.js";
-
 import { CreateProcess } from "./CreateProcess.js";
-
 import { Fallback } from "./Fallback.js";
-
 import { ResolveConfiguration } from "./ResolveConfiguration.js";
 
 /** Records a `land:install:<Message>` performance mark, ignoring failures. */
 const _Trace = (Message: string): void => {
-
 	try {
 		performance.mark(`land:install:${Message}`);
 	} catch {}
@@ -36,7 +32,6 @@ const _Trace = (Message: string): void => {
 
 /** Resolves configuration, attaches the globals, and falls back on failure before rethrowing. */
 async function Run(): Promise<void> {
-
 	try {
 		_Trace("start");
 
@@ -168,7 +163,6 @@ let Pending: Promise<void> | undefined;
  * is set only once the globals are attached.
  */
 export default function Install(): Promise<void> {
-
 	if (typeof window === "undefined") return Promise.resolve();
 
 	const Flag = window as unknown as { polyfillInstalled?: boolean };

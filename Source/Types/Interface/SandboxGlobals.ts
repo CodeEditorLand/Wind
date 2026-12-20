@@ -21,22 +21,16 @@
  */
 
 import type { IPCMessagePort } from "./IPCMessagePort.js";
-
 import type { IPCRenderer } from "./IPCRenderer.js";
-
 import type { SandboxContext } from "./SandboxContext.js";
-
 import type { SandboxNodeProcess } from "./SandboxNodeProcess.js";
-
 import type { WebFrame } from "./WebFrame.js";
-
 import type { WebUtils } from "./WebUtils.js";
 
 /**
  * Complete set of globals installed on `window.vscode`.
  */
 export interface SandboxGlobals {
-
 	/** Channel-based IPC surface. */
 	readonly ipcRenderer: IPCRenderer;
 

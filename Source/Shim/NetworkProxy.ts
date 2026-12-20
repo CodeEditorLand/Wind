@@ -21,7 +21,6 @@
 import { invoke as TauriInvoke } from "@tauri-apps/api/core";
 
 import Channel from "../IPC/Channel.js";
-
 import { IsEnabled } from "./Gate.js";
 
 // ──────────────────────────────────────
@@ -36,7 +35,6 @@ const TelemetryPatterns: readonly string[] = [
 
 /** True when `url` contains one of the blocked telemetry host names. */
 function isTelemetryEndpoint(url: string): boolean {
-
 	return TelemetryPatterns.some((p) => url.includes(p));
 }
 
@@ -46,7 +44,6 @@ function isTelemetryEndpoint(url: string): boolean {
 
 /** Read the request URL from a string, `URL` or `Request`. */
 function extractURL(input: RequestInfo | URL): string {
-
 	if (typeof input === "string") return input;
 
 	if (input instanceof URL) return input.href;
@@ -67,7 +64,6 @@ let AppRootPromise: Promise<string | null> | null = null;
 
 /** Resolve and cache the application root reported by `mountain_get_workbench_configuration`. */
 async function appRoot(): Promise<string | null> {
-
 	if (CachedAppRoot) return CachedAppRoot;
 
 	if (!AppRootPromise) {
@@ -101,7 +97,6 @@ export function ResolveVSCodeFilePath(
 
 	AppRoot: string | null,
 ): { Host: string; Path: string | null; Relative: string } {
-
 	const Parsed = new URL(Url);
 
 	const Relative = decodeURIComponent(Parsed.pathname);
@@ -126,7 +121,6 @@ async function handleVSCodeFileRequest(
 
 	_init?: RequestInit,
 ): Promise<Response> {
-
 	try {
 		const Parsed = new URL(url);
 
@@ -215,7 +209,6 @@ async function handleVSCodeFileRequest(
 
 /** Wrap `XMLHttpRequest.open`/`send` so telemetry requests are aborted. */
 function installXHRInterceptor(): void {
-
 	const OriginalXHR = globalThis.XMLHttpRequest;
 
 	const OriginalOpen = OriginalXHR.prototype.open;
@@ -280,7 +273,6 @@ function installXHRInterceptor(): void {
 
 /** Replace `globalThis.fetch` with a wrapper that blocks telemetry and serves `vscode-file://`. */
 function installFetchInterceptor(): void {
-
 	const originalFetch: typeof globalThis.fetch =
 		globalThis.fetch.bind(globalThis);
 
@@ -314,7 +306,6 @@ function installFetchInterceptor(): void {
  * Returns immediately when the shim is disabled.
  */
 export default function installNetworkProxy(): void {
-
 	if (!IsEnabled) return;
 
 	installFetchInterceptor();

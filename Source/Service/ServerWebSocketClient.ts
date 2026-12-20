@@ -43,7 +43,6 @@ import {
 
 /** Structural `VSBuffer` shape from Rest's compiled `buffer.js`. */
 export interface VSBufferLike {
-
 	readonly buffer: Uint8Array;
 
 	readonly byteLength: number;
@@ -51,7 +50,6 @@ export interface VSBufferLike {
 
 /** Structural `ISocket` shape expected by vanilla `ipc.net.js` `Protocol`. */
 export interface WebSocketSocketAdapter {
-
 	write(Buffer: VSBufferLike): boolean;
 
 	drain(): Promise<void>;
@@ -65,7 +63,6 @@ export interface WebSocketSocketAdapter {
 
 /** Minimal WebSocket surface the client needs. */
 export interface WebSocketLike {
-
 	binaryType: string;
 
 	readyState: number;
@@ -92,7 +89,6 @@ export type WebSocketConstructor = new (
 
 /** Options for the ServerWS client. */
 export interface ServerWebSocketOptions {
-
 	readonly WebSocket?: WebSocketConstructor | undefined;
 
 	readonly Wrap?: ((Bytes: Uint8Array) => VSBufferLike) | undefined;
@@ -100,7 +96,6 @@ export interface ServerWebSocketOptions {
 
 /** Renderer `IMainProcessService` over the ServerWS wire. */
 export interface ServerWebSocketClient {
-
 	getChannel(ChannelName: string): {
 		call<T>(
 			Command: string,
@@ -127,14 +122,12 @@ export interface ServerWebSocketClient {
 }
 
 function Trace(Tag: string, Message: string): void {
-
 	try {
 		performance.mark(`land:${Tag}:${Message}`);
 	} catch {}
 }
 
 function ToBytes(Data: unknown): Uint8Array | null {
-
 	if (Data instanceof ArrayBuffer) return new Uint8Array(Data);
 
 	if (Data instanceof Uint8Array) return Data;
@@ -155,7 +148,6 @@ export function CreateWebSocketSocketAdapter(
 
 	Wrap: (Bytes: Uint8Array) => VSBufferLike,
 ): WebSocketSocketAdapter {
-
 	const DataListeners = new Set<(Data: VSBufferLike) => void>();
 
 	const CloseListeners = new Set<() => void>();
@@ -230,7 +222,6 @@ export function CreateWebSocketSocketAdapter(
 }
 
 function DefaultWebSocket(): WebSocketConstructor | undefined {
-
 	const Ctor = (globalThis as { WebSocket?: WebSocketConstructor }).WebSocket;
 
 	return typeof Ctor === "function" ? Ctor : undefined;
@@ -245,7 +236,6 @@ export async function CreateServerWebSocketClient(
 
 	Options: ServerWebSocketOptions = {},
 ): Promise<ServerWebSocketClient> {
-
 	const { VSBuffer } = (await import(
 		/* @vite-ignore */
 		"../../../Rest/Target/Microsoft/VSCode/out/vs/base/common/buffer.js"
@@ -310,7 +300,6 @@ export async function CreateServerWebSocketClient(
  * when `RendererPlan(Route).Renderer === "ServerWS"`, otherwise `null`.
  */
 export function ServerWebSocketFactory(Route: Route): "ServerWebSocket" | null {
-
 	const Selection = SelectTransport(Route);
 
 	if (Selection.Renderer !== "ServerWS") return null;

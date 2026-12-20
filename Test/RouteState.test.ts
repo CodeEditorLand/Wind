@@ -65,27 +65,20 @@
  */
 
 import crypto from "node:crypto";
-
 import fs from "node:fs";
-
 import path from "node:path";
-
 import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
 import { POLICY_TABLE } from "../Configuration/Generated/Policy.js";
-
 import {
 	PROTOCOL_COUNTS,
 	PROTOCOL_METHODS,
 	PROTOCOL_SHAPES,
 } from "../Configuration/Generated/Protocol.js";
-
 import { SHORTCUT_TABLE } from "../Configuration/Generated/Shortcuts.js";
-
 import { SURFACE_TABLE } from "../Configuration/Generated/SurfaceTable.js";
-
 import { UI_COUNTS, UI_SCENARIOS } from "../Configuration/Generated/UI.js";
 
 const Here = path.dirname(fileURLToPath(import.meta.url));
@@ -93,7 +86,6 @@ const Here = path.dirname(fileURLToPath(import.meta.url));
 const Root = path.resolve(Here, "..");
 
 function WaterTarget(): string {
-
 	const Candidates = [
 		process.env["WATER_TARGET"],
 
@@ -147,7 +139,6 @@ const Events: any = JSON.parse(
 const ProductTile = new Set<string>(RouteState.states.ProductTile as string[]);
 
 const ProbeAliases: Readonly<Record<string, string>> = {
-
 	"ExtHostRPC/MainThreadChatAgents2": "ExtHostRPC/MainThreadChatAgentsShape2",
 
 	"ExtHostRPC/MainThreadChatSkills":
@@ -157,7 +148,6 @@ const ProbeAliases: Readonly<Record<string, string>> = {
 const ProbePorts = new Map<string, number>();
 
 for (const Event of Events.events as any[]) {
-
 	const Port = String(Event.Port ?? "");
 
 	if (Port.length === 0) continue;
@@ -196,7 +186,6 @@ function Canonical(
 
 	Name: string,
 ): string | undefined {
-
 	for (const Candidate of [
 		Surface,
 
@@ -215,7 +204,6 @@ function Canonical(
 }
 
 interface Routed {
-
 	readonly Row: (typeof SURFACE_TABLE)[number];
 
 	readonly Surface: string;
@@ -226,7 +214,6 @@ const Routed: Routed[] = [];
 const Unmapped: (typeof SURFACE_TABLE)[number][] = [];
 
 for (const Row of SURFACE_TABLE) {
-
 	const Surface = Canonical(Row.surface, Row.namespace, Row.name);
 
 	if (Surface === undefined) {

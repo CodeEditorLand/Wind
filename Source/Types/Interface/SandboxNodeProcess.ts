@@ -22,7 +22,6 @@ import type { ProcessEnvironment } from "./ProcessEnvironment.js";
  * Memory figures reported by `getProcessMemoryInfo()`.
  */
 export interface ProcessMemoryInfo {
-
 	/** Private bytes held by the process. */
 	readonly private: number;
 
@@ -37,7 +36,6 @@ export interface ProcessMemoryInfo {
  * Process surface mirroring `vs/base/parts/sandbox/electron-browser/globals.ts`.
  */
 export interface SandboxNodeProcess {
-
 	/** Host platform identifier. */
 	readonly platform: NodeJS.Platform;
 

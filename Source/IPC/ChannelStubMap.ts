@@ -4,10 +4,8 @@
 export type StubRow = { Channel: string; Methods: Record<string, unknown> };
 
 export const StubRows: ReadonlyArray<StubRow> = [
-	{ Channel: "sign", Methods: {"sign":"","createNewMessage":"","validate":true} },
 	{ Channel: "policy", Methods: {"serialize":{},"registerPolicyChange":{"__Stub":"Undefined"}} },
 	{ Channel: "userDataProfiles", Methods: {} },
-	{ Channel: "keyboardLayout", Methods: {"getKeyboardLayoutData":{"keyboardLayoutInfo":{"model":"pc105","layout":"us","variant":"","options":"","rules":""},"keyboardMapping":{}}} },
 	{ Channel: "sharedProcess", Methods: {} },
 	{ Channel: "utilityProcessWorker", Methods: {"createWorker":{"__Stub":"Resolved","Value":{"reason":{"code":0}}},"disposeWorker":{"__Stub":"Undefined"}} },
 	{ Channel: "meteredConnection", Methods: {} },
@@ -17,7 +15,6 @@ export const StubRows: ReadonlyArray<StubRow> = [
 	{ Channel: "sandboxHelper", Methods: {} },
 	{ Channel: "mcpGateway", Methods: {} },
 	{ Channel: "browserViewGroup", Methods: {"getBrowserViews":[]} },
-	{ Channel: "externalTerminal", Methods: {"getDefaultTerminalForPlatforms":{"windows":"cmd.exe","linux":"/usr/bin/x-terminal-emulator","osx":"Terminal.app"}} },
 	{ Channel: "webview", Methods: {"setIgnoreMenuShortcuts":{"__Stub":"Undefined"},"setContextMenuVisible":{"__Stub":"Undefined"},"hideReference":{"__Stub":"Undefined"},"showReference":{"__Stub":"Undefined"}} },
 	{ Channel: "watcher", Methods: {"setVerboseLogging":{"__Stub":"Undefined"}} },
 	{ Channel: "urlHandler", Methods: {"registerHandler":{"__Stub":"Undefined"},"open":false,"create":{"__Stub":"Undefined"}} },

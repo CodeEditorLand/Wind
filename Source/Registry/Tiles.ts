@@ -43,7 +43,6 @@ export type Kind = "Native" | "Relay" | "Discard" | "Upstream";
 
 /** One Wind bridge tile row. */
 export interface Tile {
-
 	readonly ID: string;
 
 	readonly Surface: string;
@@ -60,7 +59,6 @@ export interface Tile {
 /** All Wind bridge tile rows, one per surface. */
 export const WindTiles: readonly Tile[] = [
 	{
-
 		Evidence: "Preload.ts: IsTauri guard and window.vscode install",
 
 		ID: "WindBridge/Preload/window.vscode",
@@ -75,7 +73,6 @@ export const WindTiles: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence: "Preload.ts: ipcMessagePort.acquire handshake",
 
 		ID: "WindBridge/Preload/ipcMessagePort.acquire",
@@ -90,7 +87,6 @@ export const WindTiles: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence: "Preload.ts: land-preload-ready dispatch event",
 
 		ID: "WindBridge/Preload/land-preload-ready",
@@ -105,7 +101,6 @@ export const WindTiles: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence:
 			"TauriMainProcessService.ts: getChannel returns one cached IChannel per name",
 
@@ -121,7 +116,6 @@ export const WindTiles: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence:
 			"TauriMainProcessService.ts: registerChannel is an intentional no-op",
 
@@ -137,7 +131,6 @@ export const WindTiles: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence:
 			"TauriMainProcessService.ts: dispose clears the channel cache",
 
@@ -153,7 +146,6 @@ export const WindTiles: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence:
 			"TauriMainProcessService.ts: TauriChannel.call dispatches stub-first, then by tier (MountainIPCInvoke / cocoon:request / Mist)",
 
@@ -169,7 +161,6 @@ export const WindTiles: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence:
 			"TauriMainProcessService.ts: TauriChannel.listen maps subscriptions onto ChannelEventBridge sky:// events",
 
@@ -185,7 +176,6 @@ export const WindTiles: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence:
 			"ChannelEvent.ts: ChannelEventBridge maps channel + event name to sky:// event",
 
@@ -201,7 +191,6 @@ export const WindTiles: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence:
 			"ChannelRoute.ts: ResolveRoute maps channel id to wire prefix, null on miss",
 
@@ -217,7 +206,6 @@ export const WindTiles: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence:
 			"TauriMainProcessService.ts: TierIPC and Tier* read import.meta.env then globalThis.__LandTiers",
 
@@ -233,7 +221,6 @@ export const WindTiles: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence:
 			"ChannelStub.ts: StubChannels answers unimplemented channels with warn-once",
 
@@ -249,7 +236,6 @@ export const WindTiles: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence:
 			"Correlation.ts: RequestWithCorrelation mints correlationId and emits Cancel envelope on abort",
 
@@ -265,7 +251,6 @@ export const WindTiles: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence:
 			"MistWebSocketTransport.ts: Initialize/IsAvailable direct Sky-Cocoon WebSocket transport",
 
@@ -281,7 +266,6 @@ export const WindTiles: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence:
 			"SwallowMap.ts: SwallowMap evaluates generated swallow rules, default None",
 
@@ -297,7 +281,6 @@ export const WindTiles: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence:
 			"RedirectBus.ts: RedirectBus routes swallowed events to the owning service",
 
@@ -313,7 +296,6 @@ export const WindTiles: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence:
 			"FileSystemProviderImplementation.ts: buildFileSystemService provider instance",
 
@@ -329,7 +311,6 @@ export const WindTiles: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence:
 			"Install.ts: Install resolves configuration, installs globals, falls back on error",
 
@@ -345,7 +326,6 @@ export const WindTiles: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence:
 			"WorkbenchIntegrationImplementation.ts: WorkbenchIntegration service instance",
 
@@ -361,7 +341,6 @@ export const WindTiles: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence:
 			"DisposableLeakTracker.ts: dev-only tracker behind __TRACK_DISPOSABLES__",
 
@@ -377,7 +356,6 @@ export const WindTiles: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence:
 			"Configuration/Generated/SurfaceTable.ts: 592-row shared surface tree emitted by Water Emit::Wind",
 
@@ -399,7 +377,6 @@ const ByKey: ReadonlyMap<string, Tile> = new Map(
 
 /** Whether a `Surface` + `Method` pair has a Wind tile row. */
 export function Known(Surface: string, Method: string): boolean {
-
 	return ByKey.has(`${Surface}/${Method}`);
 }
 
@@ -409,19 +386,16 @@ export function Handle(
 
 	Method: string,
 ): Tile | undefined {
-
 	return ByKey.get(`${Surface}/${Method}`);
 }
 
 /** Returns the evidence witness of one tile row. */
 export function Evidence_Of(Tile: Tile): string {
-
 	return Tile.Evidence;
 }
 
 /** Returns every tile ID whose evidence is empty (must be empty). */
 export function Evidence_Errors(): string[] {
-
 	return WindTiles.filter((Tile) => Tile.Evidence.trim().length === 0).map(
 		(Tile) => Tile.ID,
 	);
@@ -429,7 +403,6 @@ export function Evidence_Errors(): string[] {
 
 /** Returns every malformed or duplicate tile ID or empty path (must be empty). */
 export function Path_Errors(): string[] {
-
 	const Errors: string[] = [];
 
 	const Seen = new Set<string>();

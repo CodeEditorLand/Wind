@@ -26,7 +26,6 @@
 import { describe, expect, it } from "vitest";
 
 import { RendererPlan, ResolveRoute } from "../Source/Configuration/Route.js";
-
 import { ResolveVSCodeFilePath } from "../Source/Shim/NetworkProxy.js";
 
 describe("Wind embedded vscode-file assets", () => {

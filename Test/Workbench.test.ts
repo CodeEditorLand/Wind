@@ -41,7 +41,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 
 import { WorkbenchIntegration } from "../Source/Workbench/Implementation/WorkbenchIntegrationImplementation.js";
-
 import {
 	WorkbenchIntegrationError,
 	WorkbenchIntegrationErrorCode,
@@ -49,7 +48,6 @@ import {
 } from "../Source/Workbench/Type/WorkbenchIntegrationType.js";
 
 function ReadyWindow(): any {
-
 	return {
 		monaco: {},
 

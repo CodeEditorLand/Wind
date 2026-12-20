@@ -13,7 +13,7 @@
  *   extension install/uninstall and lifecycle rows resolve to the `SkyEvent`
  *   wire names; an unknown channel or event returns `undefined`.
  * - `StubChannels hydrates every stub row and never returns undefined for a
- *   listed method`: `sign/sign` is `""`, `keyboardLayout/getKeyboardLayoutData`
+ *   listed method`: `mcpManagement/getInstalled` is `[]`, `urlHandler/open` is `false`,
  *   is a hydrated object, an unlisted channel is `undefined`.
  * - `NextCorrelationID mints monotonic salted ids`: `wind-<salt>-<n>` shape and
  *   strictly increasing counters.
@@ -40,20 +40,15 @@
 import { describe, expect, it } from "vitest";
 
 import { ChannelEventBridge } from "../Source/IPC/ChannelEvent.js";
-
 import { ResolveRoute } from "../Source/IPC/ChannelRoute.js";
-
 import { StubChannels } from "../Source/IPC/ChannelStub.js";
-
 import SkyEvent from "../Source/IPC/SkyEvent.js";
-
 import {
 	CancelledError,
 	EmitCancel,
 	NextCorrelationID,
 	RequestWithCorrelation,
 } from "../Source/Service/Correlation.js";
-
 import { SwallowMap } from "../Source/Shim/SwallowMap.js";
 
 describe("Wind bridge surfaces", () => {
@@ -91,11 +86,15 @@ describe("Wind bridge surfaces", () => {
 	});
 
 	it("StubChannels hydrates every stub row and never returns undefined for a listed method", () => {
-		expect(StubChannels["sign"]?.["sign"]).toBe("");
+		expect(StubChannels["mcpManagement"]?.["getInstalled"]).toEqual([]);
 
-		expect(
-			StubChannels["keyboardLayout"]?.["getKeyboardLayoutData"],
-		).toEqual(expect.any(Object));
+		expect(StubChannels["urlHandler"]?.["open"]).toBe(false);
+
+		expect(StubChannels["sign"]).toBeUndefined();
+
+		expect(StubChannels["keyboardLayout"]).toBeUndefined();
+
+		expect(StubChannels["externalTerminal"]).toBeUndefined();
 
 		expect(StubChannels["no-such-channel"]).toBeUndefined();
 	});

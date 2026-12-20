@@ -39,9 +39,7 @@
  */
 
 import fs from "node:fs";
-
 import path from "node:path";
-
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { describe, expect, it } from "vitest";
@@ -52,7 +50,6 @@ import {
 	RoutePresets,
 	ValidateRoute,
 } from "../Source/Configuration/Route.js";
-
 import { RouteCatalog } from "../Source/Configuration/RouteCatalog.js";
 
 const Here = path.dirname(fileURLToPath(import.meta.url));
@@ -74,7 +71,6 @@ const WaterRoutes = path.join(Element, "Water/Target/Routes.json");
 const LandConfig = path.join(Land, ".vscode/land-config.json");
 
 function Table(Source: string, Name: string): string[][] {
-
 	const Marker = `pub const ${Name}:`;
 
 	const At = Source.indexOf(Marker);

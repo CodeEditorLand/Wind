@@ -48,7 +48,6 @@ let _ParseWarnSuppressed = 0;
 
 /** Best-effort id recovery from a raw frame that failed `JSON.parse`. */
 function _ExtractID(Raw: unknown): number | null {
-
 	if (typeof Raw !== "string") return null;
 
 	const Match = /"id"\s*:\s*(-?\d+)/.exec(Raw);
@@ -71,7 +70,6 @@ function _WarnMalformedReply(
 
 	Id?: number | null,
 ): void {
-
 	const Now = Date.now();
 
 	if (Now - _ParseWarnStart >= _ParseWarnWindowMs) {
@@ -144,7 +142,6 @@ const _BackoffSteps = [100, 200, 400, 1_000, 2_000, 5_000] as const;
 
 /** Record a performance mark, ignoring hosts without `performance`. */
 const _Trace = (Tag: string, Message: string): void => {
-
 	try {
 		performance.mark(`land:${Tag}:${Message}`);
 	} catch {}
@@ -152,7 +149,6 @@ const _Trace = (Tag: string, Message: string): void => {
 
 /** Backoff delay for the current reconnect attempt, clamped to the last step. */
 function _BackoffMs(): number {
-
 	const Index = Math.min(_reconnectAttempts, _BackoffSteps.length - 1);
 
 	return _BackoffSteps[Index]!;
@@ -160,7 +156,6 @@ function _BackoffMs(): number {
 
 /** A per-call RPC deadline elapsed with no reply from the peer. */
 export class MistTimeoutError extends Error {
-
 	/** Method name of the timed-out request. */
 	readonly Method: string;
 
@@ -187,7 +182,6 @@ export class MistTimeoutError extends Error {
 
 /** Resolve the effective deadline, degrading invalid inputs to the documented default. */
 function _ResolveTimeoutMs(TimeoutMs: number | undefined): number {
-
 	if (TimeoutMs === undefined) return DEFAULT_TIMEOUT_MS;
 
 	if (
@@ -215,7 +209,6 @@ function _ResolveTimeoutMs(TimeoutMs: number | undefined): number {
 
 /** Clear and forget the deadline handle for one request, if any. */
 function _ClearTimer(Id: number): void {
-
 	const Timer = _timers.get(Id);
 
 	if (Timer !== undefined) {
@@ -227,9 +220,7 @@ function _ClearTimer(Id: number): void {
 
 /** Fail every pending call with `Reason`, clearing its timer and method record. */
 function _DrainPending(Reason: string): void {
-
 	if (_pending.size > 0)
-
 		console.warn(
 			`[MistWS] draining ${_pending.size} pending call(s): ${Reason}`,
 		);
@@ -247,7 +238,6 @@ function _DrainPending(Reason: string): void {
 
 /** Open one WebSocket connection and wire its message, close and error handlers. */
 function _Connect(): void {
-
 	if (!_config || _dead) return;
 
 	const { port, secret } = _config;
@@ -321,9 +311,7 @@ function _Connect(): void {
 				_ClearTimer(DispatchID);
 
 				if (Envelope.error !== undefined)
-
 					MethodName(undefined, String(Envelope.error));
-
 				else MethodName(Envelope.result ?? null);
 			} catch (_DispatchError) {
 				// A dispatch/callback fault keeps the socket alive; warn, no reconnect.
@@ -347,7 +335,6 @@ function _Connect(): void {
 
 /** Schedule the next reconnect, or mark the transport dead after `_DeadAfterMs`. */
 function _ScheduleReconnect(): void {
-
 	if (_dead || !_config) return;
 
 	if (_reconnectAttempts === 0) _reconnectStart = Date.now();
@@ -367,7 +354,6 @@ function _ScheduleReconnect(): void {
 
 /** Set the connection target and open the first connection; ignored after the first call. */
 export function Initialize(port: number, secret: string): void {
-
 	if (_config) return;
 
 	_config = { port, secret };
@@ -381,7 +367,6 @@ export function Initialize(port: number, secret: string): void {
 
 /** Clear the reconnect timer and dead flag, then reconnect to the configured target. */
 export function ResetTransport(): void {
-
 	if (!_config) return;
 
 	if (_reconnectTimer !== null) {
@@ -401,7 +386,6 @@ export function ResetTransport(): void {
 
 /** True when the transport is not dead and its socket is open. */
 export function IsAvailable(): boolean {
-
 	return !_dead && _ws !== null && _ws.readyState === WebSocket.OPEN;
 }
 
@@ -413,7 +397,6 @@ export function invoke(
 
 	TimeoutMs?: number,
 ): Promise<unknown> {
-
 	return new Promise((Resolve, Reject) => {
 		if (!IsAvailable() || !_ws) {
 			console.warn(
@@ -449,7 +432,6 @@ export function invoke(
 			_ClearTimer(Id);
 
 			if (Err !== undefined) Reject(new Error(Err));
-
 			else Resolve(Result);
 		});
 
@@ -473,7 +455,6 @@ export function invoke(
 
 /** Send a notification with a `null` id and ignore send failures. */
 export function notify(method: string, params: unknown[]): void {
-
 	if (!IsAvailable() || !_ws) return;
 
 	try {

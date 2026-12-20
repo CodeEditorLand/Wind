@@ -546,4 +546,14 @@ export default {
 
 	WorkspaceOpenTextDocument: "workspace:openTextDocument",
 
+	KeyboardLayoutGetData: "keyboardLayout:getKeyboardLayoutData",
+
+	ExternalTerminalGetDefaultForPlatforms: "externalTerminal:getDefaultTerminalForPlatforms",
+
+	SignSign: "sign:sign",
+
+	SignCreateNewMessage: "sign:createNewMessage",
+
+	SignValidate: "sign:validate",
+
 } as const satisfies Readonly<Record<string, string>>;

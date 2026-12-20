@@ -15,7 +15,6 @@
  */
 
 import Channel from "./Channel.js";
-
 import {
 	ChannelRouteAlias,
 	RoutePredicatePrefixes,
@@ -33,7 +32,6 @@ const RoutePrefixes: ReadonlySet<string> = new Set(
  * call as a miss instead of sending it to an unknown Mountain command.
  */
 export function ResolveRoute(ChannelName: string): string | null {
-
 	const Alias = ChannelRouteAlias[ChannelName];
 
 	if (Alias !== undefined) {
