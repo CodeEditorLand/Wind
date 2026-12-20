@@ -7,7 +7,7 @@
  *
  * - Proves the generated `Configuration/Generated/SurfaceTable.ts` registry
  *   indexes every shared row and the authored override scaffold resolves a
- *   generated id with `Passthrough`/`Generated` defaults.
+ *   generated ID with `Passthrough`/`Generated` defaults.
  *
  * ## Limits
  *
@@ -40,7 +40,7 @@ describe("GeneratedSurface", () => {
 		}
 	});
 
-	/** Asserts the override scaffold resolves a generated id with defaults. */
+	/** Asserts the override scaffold resolves a generated ID with defaults. */
 	it("resolves a generated surface with override defaults", () => {
 		const First = SURFACE_TABLE[0];
 
