@@ -23,10 +23,7 @@ import {
 	SURFACE_IDS,
 	SURFACE_TABLE,
 } from "../Configuration/Generated/SurfaceTable.js";
-import {
-	OVERRIDES,
-	ResolveSurface,
-} from "../Configuration/Override/Module.js";
+import { OVERRIDES, ResolveSurface } from "../Configuration/Override/Module.js";
 
 /** Suite proving the generated surface registry and override scaffold agree. */
 describe("GeneratedSurface", () => {
