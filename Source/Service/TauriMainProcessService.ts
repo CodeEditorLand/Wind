@@ -725,9 +725,10 @@ class TauriChannel implements IChannel {
 							if (Command === "read") {
 								const BytesRead =
 									!Array.isArray(Raw) &&
-									typeof (Raw as { bytesRead?: unknown }).bytesRead ===
-										"number"
-										? (Raw as { bytesRead: number }).bytesRead
+									typeof (Raw as { bytesRead?: unknown })
+										.bytesRead === "number"
+										? (Raw as { bytesRead: number })
+												.bytesRead
 										: Bytes.byteLength;
 
 								return [

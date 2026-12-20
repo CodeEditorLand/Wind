@@ -25,22 +25,22 @@
 Land Code Editor. It supplies the surface the compiled `VS Code` workbench
 assumes it is running against and translates that surface onto `Tauri`. It is
 not a `VS Code` service reimplementation: channel ids, routes and surface
-identities are generated from `Common` and `Water`; Wind owns the transport,
-the preload and the generated surface identity tree.
+identities are generated from `Common` and `Water`; Wind owns the transport, the
+preload and the generated surface identity tree.
 
 ---
 
 ## Core Architecture Principles
 
-| Principle                        | Description                                                                                                                                                                                                                                       | Key Components Involved                                            |
-| :------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :----------------------------------------------------------------- |
-| **VS Code Names the Channels**   | Channel ids come from the generated `Channel` registry (the `TypeScript` mirror of `Element/Common/Configuration/Source/IPC/Channel.rs`); aliases and predicate prefixes come from the generated `ChannelRouteMap`. No route is authored in Wind. | `Source/IPC/Channel.ts`, `ChannelRoute.ts`, `ChannelRouteMap.ts`   |
-| **Tauri Is the Only Wire**       | Requests are `MountainIPCInvoke`, envelopes (including `Cancel`) are `MountainIPCReceiveMessage`, and events are `sky://...` Tauri events. There is no side channel.                                                                              | `TauriMainProcessService.ts`, `ChannelEvent.ts`                    |
-| **Tier Is Data**                 | `TierIPC` and the per-subsystem `Tier*` values are read from `import.meta.env`, then `globalThis.__LandTiers`, then a default. A prefix with no mapping falls back to `TierIPC`.                                                                  | `TierIPC`, `Tier*`, `ResolveRoute`                                 |
-| **No Silent Drops**              | Unroutable channels miss, stub channels warn once, and cancellations reject with `CancelledError`. Nothing returns `undefined` to stand in for a failure that was swallowed.                                                                      | `StubChannels`, `Correlation`, `CancelledError`                    |
-| **Wind Owns the Surface Tree**   | `Configuration/Generated/{SurfaceTable.ts,Module.ts}` is emitted from Water's `FeatureSurface` data and lives only in Wind; Sky resolves it through `@codeeditorland/wind`.                                                                       | `Configuration/Generated/*`, `Configuration/Override/*`            |
-| **Shim Is Off by Default**       | `TierShim` defaults to `None`; `IPCInterceptor` is a passthrough and is dead-code-eliminated when it is.                                                                                                                                          | `Source/Shim/*`, `Source/Generated/SwallowRules.ts`                |
-| **Zero `console.*` in Services** | Services trace with `performance.mark()` and the buffered `RenderDevLog` sink, never `console.log`.                                                                                                                                               | `TauriMainProcessService.ts`                                       |
+| Principle                        | Description                                                                                                                                                                                                                                       | Key Components Involved                                          |
+| :------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :--------------------------------------------------------------- |
+| **VS Code Names the Channels**   | Channel ids come from the generated `Channel` registry (the `TypeScript` mirror of `Element/Common/Configuration/Source/IPC/Channel.rs`); aliases and predicate prefixes come from the generated `ChannelRouteMap`. No route is authored in Wind. | `Source/IPC/Channel.ts`, `ChannelRoute.ts`, `ChannelRouteMap.ts` |
+| **Tauri Is the Only Wire**       | Requests are `MountainIPCInvoke`, envelopes (including `Cancel`) are `MountainIPCReceiveMessage`, and events are `sky://...` Tauri events. There is no side channel.                                                                              | `TauriMainProcessService.ts`, `ChannelEvent.ts`                  |
+| **Tier Is Data**                 | `TierIPC` and the per-subsystem `Tier*` values are read from `import.meta.env`, then `globalThis.__LandTiers`, then a default. A prefix with no mapping falls back to `TierIPC`.                                                                  | `TierIPC`, `Tier*`, `ResolveRoute`                               |
+| **No Silent Drops**              | Unroutable channels miss, stub channels warn once, and cancellations reject with `CancelledError`. Nothing returns `undefined` to stand in for a failure that was swallowed.                                                                      | `StubChannels`, `Correlation`, `CancelledError`                  |
+| **Wind Owns the Surface Tree**   | `Configuration/Generated/{SurfaceTable.ts,Module.ts}` is emitted from Water's `FeatureSurface` data and lives only in Wind; Sky resolves it through `@codeeditorland/wind`.                                                                       | `Configuration/Generated/*`, `Configuration/Override/*`          |
+| **Shim Is Off by Default**       | `TierShim` defaults to `None`; `IPCInterceptor` is a passthrough and is dead-code-eliminated when it is.                                                                                                                                          | `Source/Shim/*`, `Source/Generated/SwallowRules.ts`              |
+| **Zero `console.*` in Services** | Services trace with `performance.mark()` and the buffered `RenderDevLog` sink, never `console.log`.                                                                                                                                               | `TauriMainProcessService.ts`                                     |
 
 ---
 
@@ -76,7 +76,8 @@ await new Promise<void>((Resolve) => {
 `TauriMainProcessService` is a drop-in replacement for `VS Code`'s
 `ElectronIPCMainProcessService`:
 
-- `channel.call()` → `invoke("MountainIPCInvoke", { method, params, correlationId })`.
+- `channel.call()` →
+  `invoke("MountainIPCInvoke", { method, params, correlationId })`.
 - `channel.listen()` → `ChannelEventBridge` → `sky://` Tauri events.
 - Tier gate → `ResolveRoute` → `StubChannels` when the channel is known but not
   served yet.
@@ -114,8 +115,8 @@ and is rejected with `CancelledError`.
 `MistWebSocketTransport` carries `Sky` ↔ `Cocoon` extension-API traffic over a
 WebSocket instead of the Mountain gRPC hop:
 
-- Secret authentication as the WebSocket subprotocol (`new WebSocket(url, [secret])`)
-  or a `?secret=` query parameter.
+- Secret authentication as the WebSocket subprotocol
+  (`new WebSocket(url, [secret])`) or a `?secret=` query parameter.
 - Exponential backoff from 100 ms to 5 s (dead after 30 s).
 - A 5 s per-call deadline with a 15 s hard ceiling.
 - `MistTimeoutError` for a silent peer; malformed-reply warnings rate-limited to
@@ -148,16 +149,16 @@ tree emitted from Water's `FeatureSurface` data:
 
 `Shim/Type.ts` defines the shared contract:
 
-| Type             | Values                                                        |
-| ---------------- | ------------------------------------------------------------- |
-| `ShimLevel`      | `None`, `Proxy`, `Replace`, `Own`, `Preempt`                  |
-| `SwallowAction`  | `SWALLOW`, `PASSTHROUGH`, `MIXED`, `DISCARD`                  |
-| `RedirectTarget` | `Wind`, `Cocoon`, `Mountain`, `Sky`, `None`                   |
+| Type             | Values                                       |
+| ---------------- | -------------------------------------------- |
+| `ShimLevel`      | `None`, `Proxy`, `Replace`, `Own`, `Preempt` |
+| `SwallowAction`  | `SWALLOW`, `PASSTHROUGH`, `MIXED`, `DISCARD` |
+| `RedirectTarget` | `Wind`, `Cocoon`, `Mountain`, `Sky`, `None`  |
 
 `SwallowMap` evaluates the generated `Generated/SwallowRules.ts` provider rows,
-`RedirectBus` routes swallowed events to the owning service, and `IPCInterceptor`,
-`EventInterceptor`, `NetworkProxy`, `AsyncProxy` and `Gate` perform the
-interception. `TierShim` defaults to `None`.
+`RedirectBus` routes swallowed events to the owning service, and
+`IPCInterceptor`, `EventInterceptor`, `NetworkProxy`, `AsyncProxy` and `Gate`
+perform the interception. `TierShim` defaults to `None`.
 
 ---
 
@@ -197,7 +198,8 @@ globalThis.__LandTiers = { TierIPC: "NodeDeferred", TierTerminal: "Node" };
   `TRACK_DISPOSABLES` tracker - an allocation stack per tracked disposable and a
   3 s deferred check. It is compiled out unless `__TRACK_DISPOSABLES__` is
   `true`, and every export is a strict no-op otherwise.
-- **`RenderDevLog`:** fire-and-forget sink with a 20-entry cap per 100 ms window.
+- **`RenderDevLog`:** fire-and-forget sink with a 20-entry cap per 100 ms
+  window.
 
 ---
 
@@ -223,7 +225,8 @@ globalThis.__LandTiers = { TierIPC: "NodeDeferred", TierTerminal: "Node" };
 
 ### Adding a Channel Route
 
-1. Add or confirm the channel id in `Element/Common/Configuration/Source/IPC/Channel.rs`.
+1. Add or confirm the channel id in
+   `Element/Common/Configuration/Source/IPC/Channel.rs`.
 2. Regenerate `Source/IPC/Channel.ts`, `ChannelRouteMap.ts` and
    `Source/Generated/SwallowRules.ts` through `Maintain Codegen Sync`.
 3. Mirror the route → tier map in Mountain's `WindServiceHandlers`.

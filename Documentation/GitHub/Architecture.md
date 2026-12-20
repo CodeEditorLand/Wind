@@ -52,13 +52,13 @@ assumes it is running against, and translates that surface onto `Tauri`:
 
 ## Overview 📋
 
-| Attribute    | Value                                                                          |
-| ------------ | ------------------------------------------------------------------------------ |
-| Language     | `TypeScript`                                                                   |
-| Host         | `Tauri` v2 (`@tauri-apps/api` `invoke`, `emit`, `listen`)                      |
-| Wire         | `MountainIPCInvoke`, `MountainIPCReceiveMessage`, `sky://` Tauri events        |
-| Dependencies | `@codeeditorland/rest`, `@tauri-apps/api`                                      |
-| Consumed by  | `Sky`, `Mountain` (`WindServiceHandlers` mirrors Wind's tier map)              |
+| Attribute    | Value                                                                   |
+| ------------ | ----------------------------------------------------------------------- |
+| Language     | `TypeScript`                                                            |
+| Host         | `Tauri` v2 (`@tauri-apps/api` `invoke`, `emit`, `listen`)               |
+| Wire         | `MountainIPCInvoke`, `MountainIPCReceiveMessage`, `sky://` Tauri events |
+| Dependencies | `@codeeditorland/rest`, `@tauri-apps/api`                               |
+| Consumed by  | `Sky`, `Mountain` (`WindServiceHandlers` mirrors Wind's tier map)       |
 
 ---
 
@@ -111,23 +111,23 @@ graph TB
 
 ### Module Map 🗺️
 
-| Path                                                | Purpose                                                                                      |
-| --------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `Source/Preload.ts`                                 | `window.vscode` surface, subscription registry, `ipcMessagePort.acquire`, `land-preload-ready` |
-| `Source/Service/TauriMainProcessService.ts`         | `IMainProcessService` / `IChannel` over `MountainIPCInvoke`                                  |
-| `Source/Service/Correlation.ts`                     | `correlationId` minting, cancel envelope, `CancelledError`                                   |
-| `Source/Service/MistWebSocketTransport.ts`          | Direct `Sky` ↔ `Cocoon` WebSocket transport                                                  |
-| `Source/Service/DisposableLeakTracker.ts`           | Dev-only `__TRACK_DISPOSABLES__` tracker                                                     |
-| `Source/IPC/Channel.ts`, `ChannelRoute.ts`, `ChannelRouteMap.ts` | Channel ids, `ResolveRoute`, generated alias/predicate tables                    |
-| `Source/IPC/ChannelStub.ts`, `ChannelStubMap.ts`    | `StubChannels` warn-once table                                                               |
-| `Source/IPC/ChannelEvent.ts`, `SkyEvent.ts`         | Channel event → `sky://` name plus optional payload `Map`                                    |
-| `Source/FileSystem/`                                | `FileSystemProvider`, `MountainCommands`, `URI`, `FileStat`                                  |
-| `Source/Function/Install/Function/`                 | `Install`, `ResolveConfiguration`, `CreateProcess`, `Fallback`                               |
-| `Source/Shim/`, `Source/Generated/SwallowRules.ts`  | Interception contract and generated provider rules                                           |
-| `Configuration/Generated/{SurfaceTable.ts,Module.ts}` | The generated surface identity tree (Wind is the sole owner)                               |
-| `Configuration/Override/{README.md,Module.ts}`      | Authored override scaffold (`FindOverride`, `ResolveSurface`)                                |
-| `Source/Workbench/`                                 | `WorkbenchIntegrationService` interface and implementation                                   |
-| `Source/Types/`                                     | Sandbox interfaces, IPC message types, tagged errors                                         |
+| Path                                                             | Purpose                                                                                        |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `Source/Preload.ts`                                              | `window.vscode` surface, subscription registry, `ipcMessagePort.acquire`, `land-preload-ready` |
+| `Source/Service/TauriMainProcessService.ts`                      | `IMainProcessService` / `IChannel` over `MountainIPCInvoke`                                    |
+| `Source/Service/Correlation.ts`                                  | `correlationId` minting, cancel envelope, `CancelledError`                                     |
+| `Source/Service/MistWebSocketTransport.ts`                       | Direct `Sky` ↔ `Cocoon` WebSocket transport                                                    |
+| `Source/Service/DisposableLeakTracker.ts`                        | Dev-only `__TRACK_DISPOSABLES__` tracker                                                       |
+| `Source/IPC/Channel.ts`, `ChannelRoute.ts`, `ChannelRouteMap.ts` | Channel ids, `ResolveRoute`, generated alias/predicate tables                                  |
+| `Source/IPC/ChannelStub.ts`, `ChannelStubMap.ts`                 | `StubChannels` warn-once table                                                                 |
+| `Source/IPC/ChannelEvent.ts`, `SkyEvent.ts`                      | Channel event → `sky://` name plus optional payload `Map`                                      |
+| `Source/FileSystem/`                                             | `FileSystemProvider`, `MountainCommands`, `URI`, `FileStat`                                    |
+| `Source/Function/Install/Function/`                              | `Install`, `ResolveConfiguration`, `CreateProcess`, `Fallback`                                 |
+| `Source/Shim/`, `Source/Generated/SwallowRules.ts`               | Interception contract and generated provider rules                                             |
+| `Configuration/Generated/{SurfaceTable.ts,Module.ts}`            | The generated surface identity tree (Wind is the sole owner)                                   |
+| `Configuration/Override/{README.md,Module.ts}`                   | Authored override scaffold (`FindOverride`, `ResolveSurface`)                                  |
+| `Source/Workbench/`                                              | `WorkbenchIntegrationService` interface and implementation                                     |
+| `Source/Types/`                                                  | Sandbox interfaces, IPC message types, tagged errors                                           |
 
 ---
 
@@ -181,10 +181,11 @@ Wind.
   registry owns the id; the caller treats that as a miss.
 - `StubChannels` answers channels Mountain does not serve yet without invoking
   anything, and warns once per channel name.
-- `TierIPC` accepts `Mountain` (default), `NodeDeferred` and `Node`; per-subsystem
-  overrides exist for `Terminal`, `SCM`, `Debug`, `LanguageFeatures`, `Search`,
-  `OutputChannel`, `NativeHost`, `TreeView`, `Storage`, `Model`, `Tasks`, `Auth`,
-  `WebSocket` and `Encryption`. Unknown prefixes fall back to `TierIPC`.
+- `TierIPC` accepts `Mountain` (default), `NodeDeferred` and `Node`;
+  per-subsystem overrides exist for `Terminal`, `SCM`, `Debug`,
+  `LanguageFeatures`, `Search`, `OutputChannel`, `NativeHost`, `TreeView`,
+  `Storage`, `Model`, `Tasks`, `Auth`, `WebSocket` and `Encryption`. Unknown
+  prefixes fall back to `TierIPC`.
 - Tier values are read from `import.meta.env`, then `globalThis.__LandTiers`,
   then the default. `TierWebSocket` defaults to `Disabled`.
 - `ChannelEventBridge` maps a channel and event name to a `sky://` event plus an
@@ -197,8 +198,8 @@ Wind.
 
 `Configuration/Generated/{SurfaceTable.ts,Module.ts}` is the surface identity
 tree emitted from Water's `FeatureSurface` data. **Wind is the sole owner of
-this tree.** Sky has no local copy and resolves `SurfaceTable.ts` /
-`Module.ts` through its `@codeeditorland/wind` dependency
+this tree.** Sky has no local copy and resolves `SurfaceTable.ts` / `Module.ts`
+through its `@codeeditorland/wind` dependency
 (`@codeeditorland/wind/SurfaceTable.js`).
 
 - `SurfaceTable.ts` exposes the `SurfaceID` registry (`FindSurface`,
@@ -212,13 +213,14 @@ this tree.** Sky has no local copy and resolves `SurfaceTable.ts` /
 ## Shim Layer 🔬
 
 `Source/Shim/Type.ts` defines the shared contract: `ShimLevel` (`None`, `Proxy`,
-`Replace`, `Own`, `Preempt`), `SwallowAction` (`SWALLOW`, `PASSTHROUGH`, `MIXED`,
-`DISCARD`) and `RedirectTarget` (`Wind`, `Cocoon`, `Mountain`, `Sky`, `None`).
+`Replace`, `Own`, `Preempt`), `SwallowAction` (`SWALLOW`, `PASSTHROUGH`,
+`MIXED`, `DISCARD`) and `RedirectTarget` (`Wind`, `Cocoon`, `Mountain`, `Sky`,
+`None`).
 
 `SwallowMap` evaluates the generated `Generated/SwallowRules.ts` provider rows,
-`RedirectBus` routes swallowed events to the owning service, and `IPCInterceptor`,
-`EventInterceptor`, `NetworkProxy`, `AsyncProxy` and `Gate` perform the
-interception.
+`RedirectBus` routes swallowed events to the owning service, and
+`IPCInterceptor`, `EventInterceptor`, `NetworkProxy`, `AsyncProxy` and `Gate`
+perform the interception.
 
 > `TierShim` defaults to `None` - zero overhead. The `IPCInterceptor` wrapper is
 > dead-code-eliminated when the shim is off.
