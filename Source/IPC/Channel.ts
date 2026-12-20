@@ -490,6 +490,8 @@ export default {
 
 	ConfigurationUpdateValue: "configuration:updateValue",
 
+	DiagnosticBootMarksResponse: "diagnostic:bootMarksResponse",
+
 	DiagnosticGetBootMarks: "diagnostic:getBootMarks",
 
 	EditorRevealRange: "editor:revealRange",
@@ -497,6 +499,8 @@ export default {
 	EnvAsExternalUri: "env:asExternalUri",
 
 	EnvResolveExternalUri: "env:resolveExternalUri",
+
+	FileRenameFileAtomic: "file:renameFileAtomic",
 
 	LanguageCancelRequest: "language:cancelRequest",
 
@@ -516,6 +520,8 @@ export default {
 
 	LanguageProvideTypeHierarchySupertypes: "language:provideTypeHierarchySupertypes",
 
+	LoggerSetLogLevel: "logger:setLogLevel",
+
 	ProcessGetArch: "process:getArch",
 
 	ProcessGetCpuInfo: "process:getCpuInfo",
@@ -525,6 +531,12 @@ export default {
 	ProcessGetPid: "process:getPid",
 
 	ProcessGetPlatform: "process:getPlatform",
+
+	UpdateApplySpecificUpdate: "update:_applySpecificUpdate",
+
+	UpdateSetEarlyStagingDefault: "update:setEarlyStagingDefault",
+
+	UpdateSetInternalOrg: "update:setInternalOrg",
 
 	WindowGetActiveWindowCount: "window:getActiveWindowCount",
 

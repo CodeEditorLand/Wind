@@ -222,11 +222,15 @@ export default {
 
 	DebugStopped: "sky://debug/stopped",
 
+	DiagnosticGetBootMarks: "sky://diagnostic/get-boot-marks",
+
 	EditorDiff: "sky://editor/diff",
 
 	LanguageServerStatus: "sky://language/server-status",
 
 	SCMRegisterGroup: "sky://scm/registerGroup",
+
+	SearchProgress: "sky://search/progress",
 
 	StorageChanged: "sky://storage/changed",
 
