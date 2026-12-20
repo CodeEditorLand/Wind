@@ -16,8 +16,8 @@
  *   row in `Mountain/.../Route.rs` (13) and every `.env.Land.*` file in `Land`
  *   (excluding `.Sample`) exists in Wind's `Overlays`; Wind's
  *   `Production.*` sibling overlays are preserved.
- * - `the 15 Mountain preset shapes match Wind RoutePresets`: for each
- *   `PRESETS` row in `Route.rs` (15), `RoutePresets[name]` has the identical
+ * - `the 17 Mountain preset shapes match Wind RoutePresets`: for each
+ *   `PRESETS` row in `Route.rs` (17), `RoutePresets[name]` has the identical
  *   `Shell`/`Workbench`/`ExtensionHost`/`Transport`/`Compile`; Wind's extras
  *   `Legacy`, `Offline` and the `IPC` alias of `Ipc` are preserved.
  * - `RouteCatalog R1-R43 mirrors Water Routes.json`: the 43 route ids and
@@ -242,10 +242,10 @@ describe("Wind Route parity", () => {
 		}
 	});
 
-	it("the 15 Mountain preset shapes match Wind RoutePresets", () => {
+	it("the 17 Mountain preset shapes match Wind RoutePresets", () => {
 		const Mountain = Table(fs.readFileSync(MountainRoute, "utf8"), "PRESETS");
 
-		expect(Mountain.length, "Mountain PRESETS").toBe(15);
+		expect(Mountain.length, "Mountain PRESETS").toBe(17);
 
 		for (const [Name, Shell, Workbench, ExtensionHost, Transport, Compile] of Mountain) {
 			const Preset = RoutePresets[Name!];

@@ -1009,6 +1009,31 @@ export const RoutePresets: Readonly<Record<string, MappingRow>> = {
 
 		Workbench: "Bundled",
 	},
+
+	Grove: {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "GroveWasm",
+
+		Shell: "Tauri",
+
+		Transport: "TauriIPC",
+
+		Workbench: "Static",
+	},
+
+	GroveWeb: {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "GroveWasm",
+
+		Shell: "Browser",
+
+		Transport: "WebSocketDirect",
+
+		Workbench: "Bundled",
+	},
+
 };
 
 /** Every existing flavor overlay, preserved with its tier/`ProductFlavor` delta. */

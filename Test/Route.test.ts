@@ -241,6 +241,10 @@ describe("Wind Route manifest consumption", () => {
 
 			"Embedded",
 
+			"Grove",
+
+			"GroveWeb",
+
 			"Headless",
 
 			"IPC",
