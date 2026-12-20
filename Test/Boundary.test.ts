@@ -127,6 +127,16 @@ const Gates = [
 
 	"Test/RouteFamilies.test.ts",
 
+	"Test/ServerWebSocketClient.test.ts",
+
+	"Test/WebSocketTier.test.ts",
+
+	"Test/EmbeddedAssets.test.ts",
+
+	"Test/OfflineCache.test.ts",
+
+	"Test/RendererRegistry.test.ts",
+
 	"Test/GeneratedSurface.test.ts",
 
 	"Test/DisposableLeakTracker.test.ts",

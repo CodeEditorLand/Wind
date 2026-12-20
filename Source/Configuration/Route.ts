@@ -167,6 +167,8 @@ interface MappingRow extends Partial<RouteShape> {
 	readonly Flavor?: readonly string[];
 
 	readonly Tiers?: Readonly<Record<string, string>>;
+
+	readonly Axes?: Partial<RouteAxes>;
 }
 
 /** Existing and proposed route profiles, preserved as mappings. */
@@ -802,6 +804,8 @@ export const RoutePresets: Readonly<Record<string, MappingRow>> = {
 	},
 
 	Offline: {
+		Axes: { Offline: true },
+
 		Compile: ["Static", "ExtensionHost"],
 
 		ExtensionHost: "CocoonNode",
@@ -1206,7 +1210,8 @@ export function ResolveRoute(
 		Workspace: "Single",
 	};
 
-	const BaseAxes = CatalogEntry?.Axes ?? {};
+	const BaseAxes =
+		CatalogEntry?.Axes ?? (Preset as MappingRow | undefined)?.Axes ?? {};
 
 	const Axes: RouteAxes = {
 		Hosts: (Env["LandHosts"] ??

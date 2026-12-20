@@ -14,8 +14,11 @@ local gates `Test/Boundary.test.ts` (10), `Test/RouteState.test.ts` (6),
 `Test/Types.test.ts` (4), `Test/Tier.test.ts` (5),
 `Test/ResolveConfiguration.test.ts` (3), `Test/Consumers.test.ts` (3),
 `Test/Route.test.ts` (10), `Test/TauriChannelClient.test.ts` (3),
-`Test/RouteFamilies.test.ts` (10), `Test/GeneratedSurface.test.ts` (7) and
-`Test/DisposableLeakTracker.test.ts` (5).
+`Test/RouteFamilies.test.ts` (10), `Test/ServerWebSocketClient.test.ts` (4),
+`Test/WebSocketTier.test.ts` (4), `Test/EmbeddedAssets.test.ts` (2),
+`Test/OfflineCache.test.ts` (4), `Test/RendererRegistry.test.ts` (5),
+`Test/GeneratedSurface.test.ts` (7) and `Test/DisposableLeakTracker.test.ts`
+(5).
 
 <table>
 	<tr>

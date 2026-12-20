@@ -86,6 +86,33 @@ async function appRoot(): Promise<string | null> {
 	return AppRootPromise;
 }
 
+/**
+ * Resolve one `vscode-file://` URL to a filesystem path: a `vscode-app` host
+ * joins `AppRoot` (trailing slash stripped) to the decoded pathname; any other
+ * host uses the decoded pathname; `Path` is `null` when `vscode-app` has no
+ * `AppRoot`.
+ */
+export function ResolveVSCodeFilePath(
+	Url: string,
+	AppRoot: string | null,
+): { Host: string; Path: string | null; Relative: string } {
+	const Parsed = new URL(Url);
+
+	const Relative = decodeURIComponent(Parsed.pathname);
+
+	if (Parsed.hostname === "vscode-app") {
+		return {
+			Host: Parsed.hostname,
+
+			Path: AppRoot === null ? null : AppRoot.replace(/\/$/, "") + Relative,
+
+			Relative,
+		};
+	}
+
+	return { Host: Parsed.hostname, Path: Relative, Relative };
+}
+
 /** Serve one `vscode-file://` URL through `Channel.FileRead`, mapping failures to a 404 response. */
 async function handleVSCodeFileRequest(
 	url: string,
@@ -95,24 +122,18 @@ async function handleVSCodeFileRequest(
 	try {
 		const Parsed = new URL(url);
 
-		const Relative = decodeURIComponent(Parsed.pathname);
+		const Root = Parsed.hostname === "vscode-app" ? await appRoot() : null;
 
-		let Path: string;
+		const Resolved = ResolveVSCodeFilePath(url, Root);
 
-		if (Parsed.hostname === "vscode-app") {
-			const Root = await appRoot();
-
-			if (!Root) {
-				return new Response(null, {
-					status: 404,
-					statusText: "vscode-file: application root unavailable",
-				});
-			}
-
-			Path = Root.replace(/\/$/, "") + Relative;
-		} else {
-			Path = Relative;
+		if (Resolved.Path === null) {
+			return new Response(null, {
+				status: 404,
+				statusText: "vscode-file: application root unavailable",
+			});
 		}
+
+		const Path = Resolved.Path;
 
 		const Result = await TauriInvoke<unknown>("MountainIPCInvoke", {
 			method: Channel.FileRead,

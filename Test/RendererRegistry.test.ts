@@ -1,0 +1,164 @@
+/**
+ * # Wind/Test/RendererRegistry.test.ts: multi-window / multi-host renderer registry gate.
+ *
+ * @module Test/RendererRegistry
+ *
+ * ## Contract
+ *
+ * - `ForWindow caches one service per window and isolates channel caches`:
+ *   `ForWindow(1)` returns the same instance twice; `ForWindow(2)` is a
+ *   different instance whose `getChannel("commands")` differs from window 1's
+ *   (no shared channel cache across windows); `Keys()`/`Size()` report both;
+ *   `DisposeWindow(2)` disposes and drops only window 2.
+ * - `ForHost caches one service per host` distinct from window services;
+ *   `DisposeHost` drops it and returns `true` only once.
+ * - `Multiplicity reports the route axes`: R35 `Windows: Multi`, R36
+ *   `Workspace: Multi`, R37 and R16 `Hosts: Multi`; the default Sky route is
+ *   single on every axis.
+ * - `a headless route refuses window/host renderers`: R33 `ForWindow`/`ForHost`
+ *   throw `RendererRegistry: headless route has no renderer` and create nothing.
+ * - `Create is called once per key`: a custom factory receives the scope key,
+ *   kind and id once per key.
+ * - `MUST` fail on any violation; no silent skip.
+ *
+ * ## Limits
+ *
+ * - Does not create webview windows or extension hosts (Mountain owns
+ *   multiplicity); this gate covers Wind's per-scope renderer instances.
+ */
+
+import { describe, expect, it, vi } from "vitest";
+
+import {
+	CreateRendererRegistry,
+} from "../Source/Service/RendererRegistry.js";
+import {
+	ResolveRoute,
+	WindRoute,
+} from "../Source/Configuration/Route.js";
+import { TauriMainProcessService } from "../Source/Service/TauriMainProcessService.js";
+
+describe("Wind renderer registry", () => {
+	it("ForWindow caches one service per window and isolates channel caches", () => {
+		const Registry = CreateRendererRegistry(
+			ResolveRoute({ LandRoute: "R35" }),
+		);
+
+		const First = Registry.ForWindow(1);
+
+		expect(Registry.ForWindow(1)).toBe(First);
+
+		const Second = Registry.ForWindow(2);
+
+		expect(Second).not.toBe(First);
+
+		expect(Second).toBeInstanceOf(TauriMainProcessService);
+
+		const ChannelOne = First.getChannel("commands");
+
+		const ChannelTwo = Second.getChannel("commands");
+
+		expect(ChannelTwo).not.toBe(ChannelOne);
+
+		expect(First.getChannel("commands")).toBe(ChannelOne);
+
+		expect(Registry.Keys().sort()).toEqual(["window:1", "window:2"]);
+
+		expect(Registry.Size()).toBe(2);
+
+		expect(Registry.DisposeWindow(2)).toBe(true);
+
+		expect(Registry.DisposeWindow(2)).toBe(false);
+
+		expect(Registry.Size()).toBe(1);
+
+		expect(Registry.ForWindow(2)).not.toBe(Second);
+	});
+
+	it("ForHost caches one service per host", () => {
+		const Registry = CreateRendererRegistry(
+			ResolveRoute({ LandRoute: "R37" }),
+		);
+
+		const Host = Registry.ForHost("cocoon");
+
+		expect(Registry.ForHost("cocoon")).toBe(Host);
+
+		expect(Registry.ForHost("worker")).not.toBe(Host);
+
+		expect(Registry.ForHost("cocoon")).not.toBe(Registry.ForWindow("cocoon"));
+
+		expect(Registry.DisposeHost("cocoon")).toBe(true);
+
+		expect(Registry.DisposeHost("cocoon")).toBe(false);
+
+		expect(Registry.Keys().sort()).toEqual(["host:worker", "window:cocoon"]);
+	});
+
+	it("Multiplicity reports the route axes", () => {
+		expect(
+			CreateRendererRegistry(ResolveRoute({ LandRoute: "R35" })).Multiplicity,
+		).toEqual({ Hosts: "Single", Windows: "Multi", Workspace: "Single" });
+
+		expect(
+			CreateRendererRegistry(ResolveRoute({ LandRoute: "R36" })).Multiplicity,
+		).toEqual({ Hosts: "Single", Windows: "Single", Workspace: "Multi" });
+
+		for (const Id of ["R16", "R37"]) {
+			expect(
+				CreateRendererRegistry(ResolveRoute({ LandRoute: Id })).Multiplicity,
+				Id,
+			).toEqual({ Hosts: "Multi", Windows: "Single", Workspace: "Single" });
+		}
+
+		expect(CreateRendererRegistry(WindRoute).Multiplicity).toEqual({
+			Hosts: "Single",
+
+			Windows: "Single",
+
+			Workspace: "Single",
+		});
+	});
+
+	it("a headless route refuses window/host renderers", () => {
+		const Registry = CreateRendererRegistry(
+			ResolveRoute({ LandRoute: "R33" }),
+		);
+
+		expect(Registry.Plan.Headless).toBe(true);
+
+		expect(() => Registry.ForWindow(1)).toThrow(
+			"RendererRegistry: headless route has no renderer",
+		);
+
+		expect(() => Registry.ForHost("cocoon")).toThrow(
+			"RendererRegistry: headless route has no renderer",
+		);
+
+		expect(Registry.Size()).toBe(0);
+	});
+
+	it("Create is called once per key", () => {
+		const Create = vi.fn(
+			(_Key: string, _Kind: string, Id: number | string) =>
+				new TauriMainProcessService(typeof Id === "number" ? Id : 0),
+		);
+
+		const Registry = CreateRendererRegistry(
+			ResolveRoute({ LandRoute: "R35" }),
+			Create as any,
+		);
+
+		Registry.ForWindow(3);
+
+		Registry.ForWindow(3);
+
+		Registry.ForHost("h1");
+
+		expect(Create).toHaveBeenCalledTimes(2);
+
+		expect(Create).toHaveBeenCalledWith("window:3", "Window", 3);
+
+		expect(Create).toHaveBeenCalledWith("host:h1", "Host", "h1");
+	});
+});
