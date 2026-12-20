@@ -22,6 +22,7 @@ import type { ProcessEnvironment } from "./ProcessEnvironment.js";
  * Descriptor for the workspace folder the host opened.
  */
 export interface Workspace {
+
 	/** Stable identifier of the workspace. */
 	id: string;
 
@@ -36,6 +37,7 @@ export interface Workspace {
  * Configuration payload the host hands to the sandbox.
  */
 export interface ISandboxConfiguration {
+
 	/** Whether the workspace is opened read-only. */
 	readonly readonly?: boolean;
 

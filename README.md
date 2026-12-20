@@ -259,13 +259,13 @@ graph TB
 
 **Connection paths:**
 
-| Path                         | Protocol / Mechanism                                     | Use Case                                               |
-| ---------------------------- | -------------------------------------------------------- | ------------------------------------------------------ |
+| Path                        | Protocol / Mechanism                                     | Use Case                                               |
+| --------------------------- | -------------------------------------------------------- | ------------------------------------------------------ |
 | Workbench 📄 → `Preload`     | `window.vscode` + `land-preload-ready`                   | Expose the preload globals before the workbench boots  |
 | `Preload` 🍃 → `Mountain` ⛰️ | Tauri `invoke("MountainIPCInvoke")`                      | Channel calls, configuration fetch                     |
-| `Mountain` ⛰️ → Workbench    | Tauri `emit("sky://...")` + `ChannelEventBridge`         | Configuration, extensions, debug and decoration events |
-| Service 🍃 → `Cocoon` 🦋     | `cocoon:request` relay (`Node` / `NodeDeferred` tiers)   | Extension-host namespaces and workspace state          |
-| Service 🍃 → `Cocoon` 🦋     | `MistWebSocketTransport` WebSocket                       | Direct Sky↔Cocoon extension-API traffic                |
+| `Mountain` ⛰️ → Workbench   | Tauri `emit("sky://...")` + `ChannelEventBridge`         | Configuration, extensions, debug and decoration events |
+| Service 🍃 → `Cocoon` 🦋      | `cocoon:request` relay (`Node` / `NodeDeferred` tiers)   | Extension-host namespaces and workspace state          |
+| Service 🍃 → `Cocoon` 🦋      | `MistWebSocketTransport` WebSocket                       | Direct Sky↔Cocoon extension-API traffic                |
 | Service 🍃 → `RenderDevLog`  | Tauri `invoke("RenderDevLog")`, 20 entries per 100 ms    | Dev-log sink for channel and preload diagnostics       |
 | Service 🍃 → `Cancel`        | `invoke("MountainIPCReceiveMessage")` + `Kind: "Cancel"` | Cancel an in-flight request by `correlationId`         |
 
@@ -369,11 +369,11 @@ host), **Sky** 🌌 (the workbench UI) and **Worker** 🍩 (the service work
 | Consumer        | How Wind is Used                                                                                                                                                                                                                                   |
 | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Mountain** ⛰️ | Serves `MountainIPCInvoke`, receives `MountainIPCReceiveMessage` envelopes, and mirrors Wind's route → tier map in `WindServiceHandlers`.                                                                                                          |
-| **Cocoon** 🦋   | Reached through Mountain's `cocoon:request` relay (`Node` / `NodeDeferred`) and directly over `MistWebSocketTransport`.                                                                                                                            |
-| **Sky** 🌌      | Consumes Wind's built `Target/` output, resolves Wind's generated `SurfaceTable.ts`/`Module.ts` through the `@codeeditorland/wind` dependency, imports the `ChannelEventBridge`/`ChannelRoute` tables, and mirrors `Correlation`'s wire constants. |
-| **Common** 🧩   | Owns the `Channel` registry (`Element/Common/Configuration/Source/IPC/Channel.rs`) that `Source/IPC/Channel.ts` mirrors.                                                                                                                           |
-| **Rest** 🌊     | Supplies the compiled `VS Code` `ipc` and `event` types Wind imports from `@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/...`.                                                                                                               |
-| **Worker** 🍩   | Caches the `/Static/Application/*` assets that carry the preload and workbench bundles into the page.                                                                                                                                              |
+| **Cocoon** 🦋    | Reached through Mountain's `cocoon:request` relay (`Node` / `NodeDeferred`) and directly over `MistWebSocketTransport`.                                                                                                                            |
+| **Sky** 🌌       | Consumes Wind's built `Target/` output, resolves Wind's generated `SurfaceTable.ts`/`Module.ts` through the `@codeeditorland/wind` dependency, imports the `ChannelEventBridge`/`ChannelRoute` tables, and mirrors `Correlation`'s wire constants. |
+| **Common** 🧩    | Owns the `Channel` registry (`Element/Common/Configuration/Source/IPC/Channel.rs`) that `Source/IPC/Channel.ts` mirrors.                                                                                                                           |
+| **Rest** 🌊      | Supplies the compiled `VS Code` `ipc` and `event` types Wind imports from `@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/...`.                                                                                                               |
+| **Worker** 🍩    | Caches the `/Static/Application/*` assets that carry the preload and workbench bundles into the page.                                                                                                                                              |
 | **Tauri** ⚙️    | Host: provides `@tauri-apps/api` `invoke`/`emit`/`listen` and `window.__TAURI_INTERNALS__`.                                                                                                                                                        |
 
 ---
@@ -535,10 +535,10 @@ Wind is designed to be compatible with:
 | Target          | Integration                                                                                                    |
 | --------------- | -------------------------------------------------------------------------------------------------------------- |
 | **Mountain** ⛰️ | Serves `MountainIPCInvoke` and `MountainIPCReceiveMessage`; its `WindServiceHandlers` mirrors Wind's tier map. |
-| **Cocoon** 🦋   | Extension host reached through `cocoon:request` or the direct `MistWebSocketTransport` WebSocket.              |
-| **Sky** 🌌      | Workbench UI that consumes Wind's `Target/` output and the shared route/event tables.                          |
-| **Common** 🧩   | Supplies the `Channel` registry and route metadata the generated tables mirror.                                |
-| **Rest** 🌊     | Provides the compiled `VS Code` `ipc` and `event` types and the build pipeline.                                |
+| **Cocoon** 🦋    | Extension host reached through `cocoon:request` or the direct `MistWebSocketTransport` WebSocket.              |
+| **Sky** 🌌       | Workbench UI that consumes Wind's `Target/` output and the shared route/event tables.                          |
+| **Common** 🧩    | Supplies the `Channel` registry and route metadata the generated tables mirror.                                |
+| **Rest** 🌊      | Provides the compiled `VS Code` `ipc` and `event` types and the build pipeline.                                |
 | **Tauri** ⚙️    | Host runtime (`@tauri-apps/api` v2.13.0); `window.vscode` is installed only when `IsTauri` is true.            |
 
 ---

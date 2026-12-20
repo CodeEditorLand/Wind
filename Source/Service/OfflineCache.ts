@@ -34,6 +34,7 @@ declare const __INCREMENT__: string;
 
 /** Build increment from the `__INCREMENT__` define, or `"Unversioned"`. */
 export function BuildIncrement(): string {
+
 	if (typeof __INCREMENT__ === "string" && __INCREMENT__.length > 0) {
 		return __INCREMENT__;
 	}
@@ -43,6 +44,7 @@ export function BuildIncrement(): string {
 
 /** Service-worker cache name named by the build increment. */
 export function CacheName(_Route: Route = WindRoute): string {
+
 	const Increment = BuildIncrement().replace(/[^A-Za-z0-9._-]/g, "-");
 
 	return `land-workbench-${Increment}`;
@@ -50,11 +52,13 @@ export function CacheName(_Route: Route = WindRoute): string {
 
 /** Whether the route is the offline/PWA route (`RendererPlan(Route).Offline`). */
 export function IsOffline(Route: Route = WindRoute): boolean {
+
 	return RendererPlan(Route).Offline;
 }
 
 /** Minimal `navigator.serviceWorker` shape the registration needs. */
 interface ServiceWorkerContainerLike {
+
 	register(
 		ScriptUrl: string,
 
@@ -72,6 +76,7 @@ export async function RegisterServiceWorker(
 
 	ScriptUrl = "/sw.js",
 ): Promise<unknown | null> {
+
 	if (!IsOffline(Route)) return null;
 
 	const Container = (

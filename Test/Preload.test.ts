@@ -57,6 +57,7 @@ const CoreInvoke = vi.fn(
 );
 
 const ListenHandlers: {
+
 	channel: string;
 
 	handler: (Event: { payload: unknown }) => void;
@@ -97,6 +98,7 @@ const PostMessage = vi.fn();
 const SetProperty = vi.fn();
 
 function InstallHost(Tauri: boolean): void {
+
 	(globalThis as any).window = {
 		...(Tauri ? { __TAURI__: { core: { invoke: CoreInvoke } } } : {}),
 
@@ -123,6 +125,7 @@ function InstallHost(Tauri: boolean): void {
 }
 
 async function LoadPreload(): Promise<void> {
+
 	vi.resetModules();
 
 	await import("../Source/Preload.js");

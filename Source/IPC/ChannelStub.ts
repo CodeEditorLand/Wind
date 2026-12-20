@@ -20,5 +20,6 @@ import { HydrateStub, StubRows } from "./ChannelStubMap.js";
 /** Hydrated stub records keyed by channel id and method name. */
 export const StubChannels: Record<
 	string,
+
 	Record<string, unknown>
 > = HydrateStub(StubRows);

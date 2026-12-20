@@ -40,15 +40,20 @@
 import { describe, expect, it } from "vitest";
 
 import { ChannelEventBridge } from "../Source/IPC/ChannelEvent.js";
+
 import { ResolveRoute } from "../Source/IPC/ChannelRoute.js";
+
 import { StubChannels } from "../Source/IPC/ChannelStub.js";
+
 import SkyEvent from "../Source/IPC/SkyEvent.js";
+
 import {
 	CancelledError,
 	EmitCancel,
 	NextCorrelationID,
 	RequestWithCorrelation,
 } from "../Source/Service/Correlation.js";
+
 import { SwallowMap } from "../Source/Shim/SwallowMap.js";
 
 describe("Wind bridge surfaces", () => {

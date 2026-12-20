@@ -19,8 +19,11 @@
  */
 
 import { ShimLevelOf, WindRoute } from "../Configuration/Route.js";
+
 import { RedirectBus } from "./RedirectBus.js";
+
 import { SwallowMap } from "./SwallowMap.js";
+
 import type { ShimLevel } from "./Type.js";
 
 /** Resolved TierShim level from the single Route record (define, route tiers, `"None"`). */
@@ -28,6 +31,7 @@ const TierShim: ShimLevel = ShimLevelOf(WindRoute);
 
 /** Installs the DOM `EventTarget.addEventListener` interceptor for `Own` and `Preempt`; a no-op at other levels. */
 export default function installEventInterceptor(): void {
+
 	// Only activate for Own and Preempt levels
 	if (TierShim !== "Own" && TierShim !== "Preempt") {
 		return;

@@ -38,6 +38,7 @@ const OriginalEnv = { ...process.env };
 const RealFetch = globalThis.fetch;
 
 function FastPerformance(): void {
+
 	let Calls = 0;
 
 	Object.defineProperty(globalThis, "performance", {
@@ -84,6 +85,7 @@ afterEach(() => {
 async function Load(): Promise<
 	typeof import("../Source/Function/Install/Function/ResolveConfiguration.js").ResolveConfiguration
 > {
+
 	const { ResolveConfiguration } =
 		await import("../Source/Function/Install/Function/ResolveConfiguration.js");
 

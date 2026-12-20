@@ -37,7 +37,9 @@ import {
 	IsProxy,
 	IsReplace,
 } from "../Source/Shim/Gate.js";
+
 import { createInterceptedInvoke } from "../Source/Shim/IPCInterceptor.js";
+
 import { RedirectBus } from "../Source/Shim/RedirectBus.js";
 
 afterEach(() => {
@@ -49,6 +51,7 @@ afterEach(() => {
 });
 
 async function LoadEnabledShim(): Promise<{
+
 	Intercept: (
 		Method: string,
 
@@ -61,6 +64,7 @@ async function LoadEnabledShim(): Promise<{
 
 	RedirectBus: typeof import("../Source/Shim/RedirectBus.js").RedirectBus;
 }> {
+
 	vi.resetModules();
 
 	vi.doMock("../Source/Shim/Gate.js", () => ({ IsEnabled: true }));

@@ -30,7 +30,9 @@
 import { describe, expect, it, vi } from "vitest";
 
 import { ResolveRoute, WindRoute } from "../Source/Configuration/Route.js";
+
 import { CreateRendererRegistry } from "../Source/Service/RendererRegistry.js";
+
 import { TauriMainProcessService } from "../Source/Service/TauriMainProcessService.js";
 
 describe("Wind renderer registry", () => {
