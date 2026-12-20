@@ -13,8 +13,9 @@ local gates `Test/Boundary.test.ts` (10), `Test/RouteState.test.ts` (6),
 `Test/ESBuildConfig.test.ts` (4), `Test/ESBuildEntry.test.ts` (4),
 `Test/Types.test.ts` (4), `Test/Tier.test.ts` (5),
 `Test/ResolveConfiguration.test.ts` (3), `Test/Consumers.test.ts` (3),
-`Test/Route.test.ts` (10), `Test/GeneratedSurface.test.ts` (7) and
-`Test/DisposableLeakTracker.test.ts` (5).
+`Test/Route.test.ts` (10), `Test/TauriChannelClient.test.ts` (3),
+`Test/GeneratedSurface.test.ts` (7) and `Test/DisposableLeakTracker.test.ts`
+(5).
 
 <table>
 	<tr>

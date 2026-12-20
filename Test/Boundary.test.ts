@@ -123,6 +123,8 @@ const Gates = [
 
 	"Test/Route.test.ts",
 
+	"Test/TauriChannelClient.test.ts",
+
 	"Test/GeneratedSurface.test.ts",
 
 	"Test/DisposableLeakTracker.test.ts",

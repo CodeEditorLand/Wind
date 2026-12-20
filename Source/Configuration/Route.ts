@@ -1120,35 +1120,79 @@ export interface TransportSelection {
 
 	/** Whether the legacy `sky://` event bridge (`ChannelEventBridge`) is active. */
 	readonly LegacyEvents: boolean;
+
+	/**
+	 * Which `IMainProcessService` implementation the renderer uses:
+	 * `TauriChannelClient` = the R5 renderer (vanilla `IPCClient`/`ChannelClient`
+	 * over Tauri IPC binary framing, `TauriChannelClient.ts`) for vanilla
+	 * workbench routes; `TauriMainProcessService` = Wind's channel bridge for the
+	 * legacy `Sky` workbench / `TauriEvents` route; `None` = not Wind's path.
+	 */
+	readonly MainProcessService:
+		| "TauriChannelClient"
+		| "TauriMainProcessService"
+		| "None";
 }
 
 /**
  * Select the renderer transport from the route. The legacy `sky://` bridge is
  * active only for the legacy `Sky` workbench or an explicit `TauriEvents`
- * route; vanilla workbench routes (`Static`/`Bundled`) retire it.
+ * route; vanilla workbench routes (`Static`/`Bundled`) retire it and use the
+ * R5 `TauriChannelClient` (`IMainProcessService`/`ChannelClient` over Tauri IPC
+ * binary framing).
  */
 export function SelectTransport(Route: Route): TransportSelection {
 	if (Route.Transport === "TauriEvents") {
-		return { LegacyEvents: true, Renderer: "TauriEvents" };
+		return {
+			LegacyEvents: true,
+
+			MainProcessService: "TauriMainProcessService",
+
+			Renderer: "TauriEvents",
+		};
 	}
 
 	if (Route.Transport === "TauriIPC" || Route.Transport === "TauriChannel") {
+		const Sky = Route.Workbench === "Sky";
+
 		return {
-			LegacyEvents: Route.Workbench === "Sky",
+			LegacyEvents: Sky,
+
+			MainProcessService: Sky
+				? "TauriMainProcessService"
+				: "TauriChannelClient",
 
 			Renderer: "TauriChannel",
 		};
 	}
 
 	if (Route.Transport === "ServerWS") {
-		return { LegacyEvents: false, Renderer: "ServerWS" };
+		return {
+			LegacyEvents: false,
+
+			MainProcessService: "None",
+
+			Renderer: "ServerWS",
+		};
 	}
 
 	if (Route.Transport === "ElectronIPC") {
-		return { LegacyEvents: false, Renderer: "ElectronIPC" };
+		return {
+			LegacyEvents: false,
+
+			MainProcessService: "None",
+
+			Renderer: "ElectronIPC",
+		};
 	}
 
-	return { LegacyEvents: false, Renderer: "None" };
+	return {
+		LegacyEvents: false,
+
+		MainProcessService: "None",
+
+		Renderer: "None",
+	};
 }
 
 /** Return one tier value from the resolved route, or `undefined` when absent. */

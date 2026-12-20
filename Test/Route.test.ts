@@ -463,6 +463,10 @@ describe("Wind Route manifest consumption", () => {
 
 					expect(Selection.LegacyEvents).toBe(true);
 
+					expect(Selection.MainProcessService).toBe(
+						"TauriMainProcessService",
+					);
+
 					Count += 1;
 				}
 			}
@@ -475,6 +479,8 @@ describe("Wind Route manifest consumption", () => {
 		expect(SelectTransport(Legacy())).toEqual({
 			LegacyEvents: true,
 
+			MainProcessService: "TauriMainProcessService",
+
 			Renderer: "TauriChannel",
 		});
 
@@ -482,6 +488,8 @@ describe("Wind Route manifest consumption", () => {
 
 		expect(SelectTransport(Static)).toEqual({
 			LegacyEvents: false,
+
+			MainProcessService: "TauriChannelClient",
 
 			Renderer: "TauriChannel",
 		});
@@ -491,11 +499,15 @@ describe("Wind Route manifest consumption", () => {
 		expect(SelectTransport(Bundled)).toEqual({
 			LegacyEvents: false,
 
+			MainProcessService: "TauriChannelClient",
+
 			Renderer: "TauriChannel",
 		});
 
 		expect(SelectTransport(ResolveRoute({ LandRoute: "Legacy" }))).toEqual({
 			LegacyEvents: true,
+
+			MainProcessService: "TauriMainProcessService",
 
 			Renderer: "TauriEvents",
 		});
@@ -503,15 +515,23 @@ describe("Wind Route manifest consumption", () => {
 		expect(SelectTransport(ResolveRoute({ LandRoute: "Server" }))).toEqual({
 			LegacyEvents: false,
 
+			MainProcessService: "None",
+
 			Renderer: "ServerWS",
 		});
 
-		expect(
-			SelectTransport(ResolveRoute({ Variant: "Electron" })),
-		).toEqual({ LegacyEvents: false, Renderer: "ElectronIPC" });
+		expect(SelectTransport(ResolveRoute({ Variant: "Electron" }))).toEqual({
+			LegacyEvents: false,
+
+			MainProcessService: "None",
+
+			Renderer: "ElectronIPC",
+		});
 
 		expect(SelectTransport(ResolveRoute({ Variant: "Browser" }))).toEqual({
 			LegacyEvents: false,
+
+			MainProcessService: "None",
 
 			Renderer: "None",
 		});
