@@ -289,16 +289,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"WebWorker extension host (`extensionHostWorker.js`, web extensions only, no Node APIs); renderer `TauriChannelClient`.",
 
 		Shape: {
-		Compile: ["Static", "ExtensionHostWorker"],
+			Compile: ["Static", "ExtensionHostWorker"],
 
-		ExtensionHost: "ExtensionHostWorker",
+			ExtensionHost: "WebWorker",
 
-		Shell: "Tauri",
+			Shell: "Tauri",
 
-		Transport: "TauriIPC",
+			Transport: "TauriIPC",
 
-		Workbench: "Static",
-	},
+			Workbench: "Static",
+		},
 
 		Status: "renderer",
 
@@ -546,7 +546,7 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 		Shape: {
 		Compile: ["Static", "ExtensionHostWorker"],
 
-		ExtensionHost: "ExtensionHostWorker",
+		ExtensionHost: "WebWorker",
 
 		Shell: "Tauri",
 
@@ -569,7 +569,7 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 		Shape: {
 		Compile: ["Static", "ExtensionHostWorker"],
 
-		ExtensionHost: "ExtensionHostWorker",
+		ExtensionHost: "WebWorker",
 
 		Shell: "Tauri",
 
@@ -592,7 +592,7 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 		Shape: {
 		Compile: ["Static", "ExtensionHostWorker"],
 
-		ExtensionHost: "ExtensionHostWorker",
+		ExtensionHost: "WebWorker",
 
 		Shell: "Browser",
 
@@ -845,7 +845,7 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 		Shape: {
 		Compile: ["ExtensionHostWorker"],
 
-		ExtensionHost: "ExtensionHostWorker",
+		ExtensionHost: "WebWorker",
 
 		Shell: "Node",
 
@@ -920,7 +920,7 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 		Shape: {
 		Compile: ["Static", "ExtensionHostWorker"],
 
-		ExtensionHost: "ExtensionHostWorker",
+		ExtensionHost: "WebWorker",
 
 		Shell: "Tauri",
 
@@ -991,7 +991,7 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 		Shape: {
 		Compile: ["Static", "ExtensionHostWorker"],
 
-		ExtensionHost: "ExtensionHostWorker",
+		ExtensionHost: "WebWorker",
 
 		Shell: "Browser",
 
