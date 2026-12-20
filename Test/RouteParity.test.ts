@@ -62,6 +62,7 @@ const Land = path.resolve(Element, "..");
 
 const MountainRoute = path.join(
 	Element,
+
 	"Mountain/Configuration/Source/Route.rs",
 );
 
@@ -90,8 +91,7 @@ function Table(Source: string, Name: string): string[][] {
 		End += 1;
 	}
 
-	const Body = Source
-		.slice(Start, End - 1)
+	const Body = Source.slice(Start, End - 1)
 		.split("\n")
 		.map((Line) => Line.replace(/\/\/.*$/, ""))
 		.join("\n");
@@ -169,7 +169,10 @@ function ShapeOf(Entry: {
 
 describe("Wind Route parity", () => {
 	it("profiles cover Water, Mountain and land-config", () => {
-		const Mountain = Table(fs.readFileSync(MountainRoute, "utf8"), "PROFILES");
+		const Mountain = Table(
+			fs.readFileSync(MountainRoute, "utf8"),
+			"PROFILES",
+		);
 
 		const WaterNames = Water()
 			.filter((Row) => Row.Kind === "Profile")
@@ -188,9 +191,10 @@ describe("Wind Route parity", () => {
 
 		expect(WaterNames.length, "Water profiles").toBeGreaterThanOrEqual(35);
 
-		expect(ConfigNames.length, "land-config profiles").toBeGreaterThanOrEqual(
-			9,
-		);
+		expect(
+			ConfigNames.length,
+			"land-config profiles",
+		).toBeGreaterThanOrEqual(9);
 
 		for (const Name of [
 			...Mountain.map((Row) => Row[0]!),
@@ -200,13 +204,20 @@ describe("Wind Route parity", () => {
 			expect(Profiles[Name], `profile ${Name}`).toBeDefined();
 		}
 
-		for (const Extra of ["release-server", "release-sidecar", "release-minimal"]) {
+		for (const Extra of [
+			"release-server",
+			"release-sidecar",
+			"release-minimal",
+		]) {
 			expect(Profiles[Extra], `extra profile ${Extra}`).toBeDefined();
 		}
 	});
 
 	it("overlays cover Water, Mountain and the overlay files", () => {
-		const Mountain = Table(fs.readFileSync(MountainRoute, "utf8"), "OVERLAYS");
+		const Mountain = Table(
+			fs.readFileSync(MountainRoute, "utf8"),
+			"OVERLAYS",
+		);
 
 		const WaterNames = Water()
 			.filter((Row) => Row.Kind === "Overlay")
@@ -234,20 +245,36 @@ describe("Wind Route parity", () => {
 
 		for (const Sibling of [
 			"Production.Bundled",
+
 			"Production.Diagnostics",
+
 			"Production.Extensions",
+
 			"Production.Telemetry",
 		]) {
-			expect(Overlays[Sibling], `sibling overlay ${Sibling}`).toBeDefined();
+			expect(
+				Overlays[Sibling],
+				`sibling overlay ${Sibling}`,
+			).toBeDefined();
 		}
 	});
 
 	it("the 17 Mountain preset shapes match Wind RoutePresets", () => {
-		const Mountain = Table(fs.readFileSync(MountainRoute, "utf8"), "PRESETS");
+		const Mountain = Table(
+			fs.readFileSync(MountainRoute, "utf8"),
+			"PRESETS",
+		);
 
 		expect(Mountain.length, "Mountain PRESETS").toBe(17);
 
-		for (const [Name, Shell, Workbench, ExtensionHost, Transport, Compile] of Mountain) {
+		for (const [
+			Name,
+			Shell,
+			Workbench,
+			ExtensionHost,
+			Transport,
+			Compile,
+		] of Mountain) {
 			const Preset = RoutePresets[Name!];
 
 			expect(Preset, `preset ${Name}`).toBeDefined();
@@ -269,7 +296,9 @@ describe("Wind Route parity", () => {
 			expect(RoutePresets[Extra], `extra preset ${Extra}`).toBeDefined();
 		}
 
-		expect(ShapeOf(RoutePresets["IPC"]!)).toEqual(ShapeOf(RoutePresets["Ipc"]!));
+		expect(ShapeOf(RoutePresets["IPC"]!)).toEqual(
+			ShapeOf(RoutePresets["Ipc"]!),
+		);
 
 		expect(RoutePresets["Offline"]?.Axes?.Offline).toBe(true);
 	});
@@ -315,9 +344,8 @@ describe("Wind Route parity", () => {
 	it("built Target/Configuration Route.js and RouteCatalog.js match the source", async () => {
 		const BuiltRoute: typeof import("../Source/Configuration/Route.js") =
 			await import(
-				pathToFileURL(
-					path.join(Wind, "Target/Configuration/Route.js"),
-				).href
+				pathToFileURL(path.join(Wind, "Target/Configuration/Route.js"))
+					.href
 			);
 
 		const BuiltCatalog: typeof import("../Source/Configuration/RouteCatalog.js") =
