@@ -13,39 +13,49 @@
  *   `Gate: true` and `From != "DriverCandidate"`; every other row has
  *   `Product: false`.
  * - `Water route partition is complete`: `Coverage.json` route partition
- *   `declared = observed union policySkipped union unobservable union control
- *   union gap` has `gap 0`, `unmatched 0`, `policyMissing 0`.
- * - `generated SurfaceTable equals the Water SurfaceTable ledger`: the rows
- *   imported from `Configuration/Generated/SurfaceTable.ts` equal
- *   `Target/SurfaceTable.json` `surfaces` exactly (same count, same fields).
- * - `every routed SurfaceTable row is classified with policy evidence`: every
- *   `SURFACE_TABLE` row that maps to a RouteState surface (by `surface`,
- *   `VSCodeAPI/<namespace>/<name>`, `<namespace>/<name>`,
- *   `ExtHostRPC/<name>` or `Node/<name>`) is in `Observed`/`Classified`/
- *   `Corroborated`/`ProductTile` (never `Gap`/`DriverCandidate`), has a
- *   non-null `Policy` and a Water `Policy.json` row with non-empty `Reason`,
- *   `Witness` and `Evidence`; the only unmapped rows are the
- *   `ILanguageFeaturesService` schema rows.
- * - `generated Policy table agrees with Water Policy`: every
+ *   `declared = observed union policySkipped union unobservable union gap` has
+ *   `gap 0`, `unmatched 0`, `policyMissing 0` (control stays outside
+ *   `declared`).
+ * - `generated SurfaceTable equals the Water SurfaceTable product rows`: the
+ *   rows imported from `Configuration/Generated/SurfaceTable.ts` equal the
+ *   Water `Target/SurfaceTable.json` `surfaces` whose `surface` is a
+ *   `ProductTile` row; no non-product row is emitted.
+ * - `every generated SurfaceTable row is a ProductTile surface with policy
+ *   evidence`: every `SURFACE_TABLE` row maps to a RouteState surface (by
+ *   `surface`, `VSCodeAPI/<namespace>/<name>`, `<namespace>/<name>`,
+ *   `ExtHostRPC/<name>` or `Node/<name>`), that row is `ProductTile` with
+ *   `Product: true`, a non-null `Policy` and a Water `Policy.json` row with a
+ *   non-empty `Reason` and either evidence rows (`Witness`/`Evidence`/
+ *   `Callees`) or a `Pure` local closure with empty `Channel`.
+ * - `generated Policy table equals Water Policy product rows`: every
  *   `POLICY_TABLE` row exists in Water `Policy.json` with the same
- *   effect/strategy/channel/skip, and every `VSCodeAPI/*` Water policy row is
- *   present; the current drift (`waterPolicyRows - policyRows`: 180 =
- *   173 `ExtHostRPC` + 7 `Node`) is reported, not hidden.
+ *   effect/strategy/channel/skip, every Water policy row whose surface is
+ *   `ProductTile` is present, and no non-product policy row is emitted.
+ * - `generated Protocol, Shortcuts and UI tables equal Water ledgers`:
+ *   `PROTOCOL_COUNTS` equals the Water `Protocol.json` counts, every
+ *   `PROTOCOL_SHAPES` row is a `shapeMethods` key with the exact method list
+ *   and `methodCount`, every `shapeNames` entry has a shape row, every
+ *   `PROTOCOL_METHODS` row is a unique `(shape, method)` pair declared by
+ *   `shapeMethods` and the pair total equals the summed `shapeMethods`
+ *   lengths; `SHORTCUT_TABLE` maps each Water
+ *   `Shortcuts.json` row (`Surface`, `Kind`, `Provider`, `Entries[0].Args`/
+ *   `Result`) one-to-one; `UI_SCENARIOS` maps each Water `UI.json` scenario
+ *   (`Id`, `Kind`, `Command`, `Title`) one-to-one and `UI_COUNTS` equals the
+ *   Water `UI.json` counts.
  * - `writes deterministic Wind and Corroboration receipts`: writes
  *   `Target/receipts/Wind.json` (schema `WindBridge/0.1.0`) with the counts
  *   above and a SHA-256 digest, and `Target/receipts/Corroboration.json` in
  *   Water's corroboration row schema (`{Surface, Sources, Independent, Agree,
- *   Witness}`) for every routed SurfaceTable surface (402); two writes are
+ *   Witness}`) for every generated SurfaceTable surface; two writes are
  *   byte-identical. `Independent` is `true` only when Water
- *   `Harness/Events.json` has a probe event on that surface (401 surfaces);
- *   the one `PolicySkipped` surface (`VSCodeAPI/env/openExternal`) has no
- *   probe event and is recorded `Independent: false` with its classification
- *   witness, so it stays `Classified` and is never claimed corroborated. The
- *   corroboration file lives under Wind `Target/` only and is never written
- *   into Water `Target/`.
+ *   `Harness/Events.json` has a probe event on that surface (shape port,
+ *   `<shape>/$method` port or the Water alias `MainThreadChatAgents2` ->
+ *   `MainThreadChatAgentsShape2`); every emitted product surface is probe
+ *   backed (`corroborationNotIndependent` 0). The corroboration file lives
+ *   under Wind `Target/` only and is never written into Water `Target/`.
  * - `MUST` fail with a clear message when Water's `RouteState.json`,
- *   `Coverage.json`, `Policy.json` or `SurfaceTable.json` is absent; no
- *   silent skip.
+ *   `Coverage.json`, `Policy.json`, `SurfaceTable.json` or
+ *   `Harness/Events.json` is absent; no silent skip.
  *
  * ## Limits
  *
@@ -61,10 +71,15 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
+import { POLICY_TABLE } from "../Configuration/Generated/Policy.js";
 import {
-	POLICY_TABLE,
-} from "../Configuration/Generated/Policy.js";
+	PROTOCOL_COUNTS,
+	PROTOCOL_METHODS,
+	PROTOCOL_SHAPES,
+} from "../Configuration/Generated/Protocol.js";
+import { SHORTCUT_TABLE } from "../Configuration/Generated/Shortcuts.js";
 import { SURFACE_TABLE } from "../Configuration/Generated/SurfaceTable.js";
+import { UI_COUNTS, UI_SCENARIOS } from "../Configuration/Generated/UI.js";
 
 const Here = path.dirname(fileURLToPath(import.meta.url));
 
@@ -111,9 +126,24 @@ const Policy = Read("Policy.json");
 
 const SurfaceLedger = Read("SurfaceTable.json");
 
+const ProtocolLedger = Read("Protocol.json");
+
+const ShortcutLedger = Read("Shortcuts.json");
+
+const UILedger = Read("UI.json");
+
 const Events: any = JSON.parse(
 	fs.readFileSync(path.join(Target, "Harness", "Events.json"), "utf8"),
 );
+
+const ProductTile = new Set<string>(RouteState.states.ProductTile as string[]);
+
+const ProbeAliases: Readonly<Record<string, string>> = {
+	"ExtHostRPC/MainThreadChatAgents2": "ExtHostRPC/MainThreadChatAgentsShape2",
+
+	"ExtHostRPC/MainThreadChatSkills":
+		"ExtHostRPC/MainThreadLanguageModelToolsShape",
+};
 
 const ProbePorts = new Map<string, number>();
 
@@ -122,7 +152,23 @@ for (const Event of Events.events as any[]) {
 
 	if (Port.length === 0) continue;
 
-	ProbePorts.set(Port, (ProbePorts.get(Port) ?? 0) + 1);
+	const Candidates = new Set<string>([Port]);
+
+	const MethodMatch = /^(ExtHostRPC\/[^/]+)\/\$/.exec(Port);
+
+	if (MethodMatch) {
+		const Base = MethodMatch[1]!;
+
+		Candidates.add(Base);
+
+		const Alias = ProbeAliases[Base];
+
+		if (Alias !== undefined) Candidates.add(Alias);
+	}
+
+	for (const Candidate of Candidates) {
+		ProbePorts.set(Candidate, (ProbePorts.get(Candidate) ?? 0) + 1);
+	}
 }
 
 const Rows: Map<string, any> = new Map(
@@ -132,16 +178,6 @@ const Rows: Map<string, any> = new Map(
 const WaterPolicy: Map<string, any> = new Map(
 	(Policy.surfaces as any[]).map((Row) => [Row.Surface, Row]),
 );
-
-const AllowedStates = [
-	"Observed",
-
-	"Classified",
-
-	"Corroborated",
-
-	"ProductTile",
-];
 
 function Canonical(Surface: string, Namespace: string, Name: string): string | undefined {
 	for (const Candidate of [
@@ -181,7 +217,17 @@ for (const Row of SURFACE_TABLE) {
 	}
 }
 
-const RoutedSurfaces = Array.from(new Set(Routed.map((Each) => Each.Surface))).sort();
+const RoutedSurfaces = Array.from(
+	new Set(Routed.map((Each) => Each.Surface)),
+).sort();
+
+const ExpectedSurfaceRows = (SurfaceLedger.surfaces as any[]).filter((Row) =>
+	ProductTile.has(Row.surface),
+);
+
+const ExpectedPolicySurfaces = Array.from(WaterPolicy.keys())
+	.filter((Surface) => ProductTile.has(Surface))
+	.sort();
 
 describe("RouteState boundary", () => {
 	it("RouteState ledger is valid and enforces the product boundary", () => {
@@ -256,27 +302,35 @@ describe("RouteState boundary", () => {
 		}
 	});
 
-	it("generated SurfaceTable equals the Water SurfaceTable ledger", () => {
-		const Ledger = SurfaceLedger.surfaces as any[];
+	it("generated SurfaceTable equals the Water SurfaceTable product rows", () => {
+		expect(ExpectedSurfaceRows.length).toBeGreaterThan(0);
 
-		expect(SURFACE_TABLE.length).toBe(Ledger.length);
+		expect(SURFACE_TABLE.length).toBe(ExpectedSurfaceRows.length);
 
-		expect(JSON.parse(JSON.stringify(SURFACE_TABLE))).toEqual(Ledger);
+		expect(JSON.parse(JSON.stringify(SURFACE_TABLE))).toEqual(
+			ExpectedSurfaceRows,
+		);
+
+		for (const Row of SURFACE_TABLE) {
+			expect(ProductTile.has(Row.surface), Row.surface).toBe(true);
+		}
 	});
 
-	it("every routed SurfaceTable row is classified with policy evidence", () => {
+	it("every generated SurfaceTable row is a ProductTile surface with policy evidence", () => {
 		expect(RoutedSurfaces.length).toBeGreaterThan(0);
 
-		for (const Row of Unmapped) {
-			expect(Row.namespace, Row.id).toBe("ILanguageFeaturesService");
-		}
+		expect(Unmapped.map((Row) => Row.id)).toEqual([]);
+
+		expect(RoutedSurfaces.length).toBe(SURFACE_TABLE.length);
 
 		for (const Surface of RoutedSurfaces) {
 			const State = Rows.get(Surface);
 
 			expect(State, Surface).toBeDefined();
 
-			expect(AllowedStates, Surface).toContain(State.State);
+			expect(State.State, Surface).toBe("ProductTile");
+
+			expect(State.Product, Surface).toBe(true);
 
 			expect(State.Policy, Surface).not.toBeNull();
 
@@ -284,7 +338,10 @@ describe("RouteState boundary", () => {
 
 			expect(PolicyRow, Surface).toBeDefined();
 
-			expect(String(PolicyRow.Reason ?? "").trim().length, Surface).toBeGreaterThan(0);
+			expect(
+				String(PolicyRow.Reason ?? "").trim().length,
+				Surface,
+			).toBeGreaterThan(0);
 
 			const EvidenceRows =
 				(PolicyRow.Witness ?? []).length +
@@ -295,14 +352,11 @@ describe("RouteState boundary", () => {
 				String(PolicyRow.Effect) === "Pure" &&
 				String(PolicyRow.Channel ?? "") === "";
 
-			expect(
-				EvidenceRows > 0 || PureLocal,
-				Surface,
-			).toBe(true);
+			expect(EvidenceRows > 0 || PureLocal, Surface).toBe(true);
 		}
 	});
 
-	it("generated Policy table agrees with Water Policy", () => {
+	it("generated Policy table equals Water Policy product rows", () => {
 		expect(POLICY_TABLE.length).toBeGreaterThan(0);
 
 		for (const Row of POLICY_TABLE) {
@@ -321,17 +375,152 @@ describe("RouteState boundary", () => {
 			expect(Row.channel, Row.surface).toBe(String(Ledger.Channel ?? ""));
 
 			expect(Row.skip, Row.surface).toBe(Boolean(Ledger.Skip));
+
+			expect(ProductTile.has(Row.surface), Row.surface).toBe(true);
 		}
 
 		const Generated = new Set<string>(
 			POLICY_TABLE.map((Row) => String(Row.surface)),
 		);
 
-		const MissingVSCodeAPI = Array.from(WaterPolicy.keys()).filter(
-			(Surface) => Surface.startsWith("VSCodeAPI/") && !Generated.has(Surface),
+		expect(Array.from(Generated).sort()).toEqual(ExpectedPolicySurfaces);
+	});
+
+	it("generated Protocol, Shortcuts and UI tables equal Water ledgers", () => {
+		const ShapeNames = ProtocolLedger.shapeNames as string[];
+
+		const ShapeMethods = ProtocolLedger.shapeMethods as Record<
+			string,
+			string[]
+		>;
+
+		expect(PROTOCOL_COUNTS).toEqual({
+			dollarMethods: ProtocolLedger.dollarMethods,
+
+			proxyIdentifiers: ProtocolLedger.proxyIdentifiers,
+
+			registerMethods: ProtocolLedger.registerMethods,
+
+			shapeMethods: Object.keys(ShapeMethods).length,
+
+			shapeNames: ShapeNames.length,
+
+			shapes: ProtocolLedger.shapes,
+		});
+
+		expect(PROTOCOL_SHAPES.length).toBe(Object.keys(ShapeMethods).length);
+
+		const ShapeRows = new Map<string, (typeof PROTOCOL_SHAPES)[number]>(
+			PROTOCOL_SHAPES.map((Row) => [String(Row.name), Row]),
 		);
 
-		expect(MissingVSCodeAPI).toEqual([]);
+		for (const Name of ShapeNames) {
+			expect(ShapeRows.has(Name), Name).toBe(true);
+		}
+
+		for (const Row of PROTOCOL_SHAPES) {
+			const Methods = ShapeMethods[String(Row.name)];
+
+			expect(Methods, Row.name).toBeDefined();
+
+			expect([...Row.methods].sort(), Row.name).toEqual(
+				[...Methods!].sort(),
+			);
+
+			expect(Row.methodCount, Row.name).toBe(Methods!.length);
+		}
+
+		const AllPairs = Object.values(ShapeMethods).reduce(
+			(Total, Methods) => Total + Methods.length,
+			0,
+		);
+
+		expect(PROTOCOL_METHODS.length).toBe(AllPairs);
+
+		const Pairs = new Set<string>();
+
+		for (const Row of PROTOCOL_METHODS) {
+			expect(
+				ShapeMethods[String(Row.shape)] ?? [],
+				Row.shape,
+			).toContain(Row.method);
+
+			const Pair = `${Row.shape}/${Row.method}`;
+
+			expect(Pairs.has(Pair), Pair).toBe(false);
+
+			Pairs.add(Pair);
+		}
+
+		const ExpectedShortcuts = (ShortcutLedger.shortcuts as any[])
+			.map((Row) => ({
+				args: Row.Entries[0].Args,
+
+				kind: String(Row.Kind).toLowerCase(),
+
+				provider: Row.Provider,
+
+				result: Row.Entries[0].Result,
+
+				surface: Row.Surface,
+			}))
+			.map((Row) => JSON.stringify(Row, Object.keys(Row).sort()))
+			.sort();
+
+		const ActualShortcuts = SHORTCUT_TABLE.map((Row) =>
+			JSON.stringify(
+				{
+					args: Row.args,
+
+					kind: Row.kind,
+
+					provider: Row.provider,
+
+					result: Row.result,
+
+					surface: Row.surface,
+				},
+				Object.keys(Row).sort(),
+			),
+		).sort();
+
+		expect(ActualShortcuts).toEqual(ExpectedShortcuts);
+
+		expect(UI_COUNTS).toEqual(UILedger.counts);
+
+		const ExpectedUI = (UILedger.scenarios as any[])
+			.map((Row) =>
+				JSON.stringify(
+					{
+						command: Row.Command,
+
+						id: Row.Id,
+
+						kind: Row.Kind,
+
+						title: Row.Title,
+					},
+					["command", "id", "kind", "title"],
+				),
+			)
+			.sort();
+
+		const ActualUI = UI_SCENARIOS.map((Row) =>
+			JSON.stringify(
+				{
+					command: Row.command,
+
+					id: Row.id,
+
+					kind: Row.kind,
+
+					title: Row.title,
+				},
+				["command", "id", "kind", "title"],
+			),
+		).sort();
+
+		expect(ActualUI).toEqual(ExpectedUI);
 	});
 
 	it("writes deterministic Wind and Corroboration receipts", () => {
@@ -343,45 +532,41 @@ describe("RouteState boundary", () => {
 			POLICY_TABLE.map((Row) => String(Row.surface)),
 		);
 
-		const MissingPolicy = Array.from(WaterPolicy.keys()).filter(
-			(Surface) => !GeneratedPolicy.has(Surface),
-		);
-
-		const MissingPolicyByPrefix: Record<string, number> = {};
-
-		for (const Surface of MissingPolicy) {
-			const Prefix = Surface.split("/")[0]!;
-
-			MissingPolicyByPrefix[Prefix] = (MissingPolicyByPrefix[Prefix] ?? 0) + 1;
-		}
+		const PolicyDrift =
+			ExpectedPolicySurfaces.filter((Surface) => !GeneratedPolicy.has(Surface))
+				.length +
+			Array.from(GeneratedPolicy).filter(
+				(Surface) => !ExpectedPolicySurfaces.includes(Surface),
+			).length;
 
 		const StateCount = (Name: string): number =>
 			(RouteState.states[Name] as string[]).length;
 
-		const Counts = {
-			corroborationIndependent: RoutedSurfaces.filter((Surface) =>
-				ProbePorts.has(Surface),
-			).length,
+		const ProbeBacked = RoutedSurfaces.filter((Surface) =>
+			ProbePorts.has(Surface),
+		);
 
-			corroborationNotIndependent: RoutedSurfaces.filter(
-				(Surface) => !ProbePorts.has(Surface),
-			).length,
+		const Counts = {
+			corroborationIndependent: ProbeBacked.length,
+
+			corroborationNotIndependent:
+				RoutedSurfaces.length - ProbeBacked.length,
 
 			generatedPolicyRows: POLICY_TABLE.length,
 
 			generatedSurfaceRows: SURFACE_TABLE.length,
 
-			policyDrift: MissingPolicy.length,
+			policyDrift: PolicyDrift,
 
-			policyDriftByPrefix: MissingPolicyByPrefix,
+			policyNonProductRows: WaterPolicy.size - ExpectedPolicySurfaces.length,
+
+			policyProductRows: ExpectedPolicySurfaces.length,
 
 			probeEvents: (Events.events as any[]).length,
 
 			probePorts: ProbePorts.size,
 
-			probeRoutedSurfaces: RoutedSurfaces.filter((Surface) =>
-				ProbePorts.has(Surface),
-			).length,
+			probeRoutedSurfaces: ProbeBacked.length,
 
 			routeDeclared: (Coverage.route.declared as string[]).length,
 
@@ -391,14 +576,10 @@ describe("RouteState boundary", () => {
 
 			routePolicyMissing: (Coverage.route.policyMissing as string[]).length,
 
-			routeSurfacesClassified: RoutedSurfaces.filter(
-				(Surface) => Rows.get(Surface)?.State === "Classified",
-			).length,
-
 			routeSurfacesMapped: RoutedSurfaces.length,
 
-			routeSurfacesObserved: RoutedSurfaces.filter(
-				(Surface) => Rows.get(Surface)?.State === "Observed",
+			routeSurfacesProductTile: RoutedSurfaces.filter(
+				(Surface) => Rows.get(Surface)?.State === "ProductTile",
 			).length,
 
 			routeSurfacesUnmapped: Unmapped.length,
@@ -409,7 +590,9 @@ describe("RouteState boundary", () => {
 
 			routeStateCorroborated: StateCount("Corroborated"),
 
-			routeStateCorroborationRows: Number(RouteState.counts.corroborationRows ?? 0),
+			routeStateCorroborationRows: Number(
+				RouteState.counts.corroborationRows ?? 0,
+			),
 
 			routeStateDriverCandidate: StateCount("DriverCandidate"),
 
@@ -421,7 +604,8 @@ describe("RouteState boundary", () => {
 
 			routeStateTotal: RouteState.counts.total,
 
-			surfaceTableDistinct: new Set(SURFACE_TABLE.map((Row) => Row.surface)).size,
+			surfaceTableDistinct: new Set(SURFACE_TABLE.map((Row) => Row.surface))
+				.size,
 
 			waterPolicyRows: WaterPolicy.size,
 		};
@@ -471,7 +655,7 @@ describe("RouteState boundary", () => {
 			const Witness =
 				ProbeCount > 0
 					? `probe observed ${ProbeCount} events on ${Surface}; SurfaceTable declares ${Surface}; Policy row present; RouteState state ${State.State}`
-					: `no probe event on ${Surface}; SurfaceTable declares ${Surface}; Policy row present; Coverage classifies it ${State.Classification} (${String(State.Witness ?? "").trim()}); stays ${State.State}, not corroborated`;
+					: `no probe event on ${Surface}; SurfaceTable declares ${Surface}; Policy row present; RouteState state ${State.State}, not corroborated`;
 
 			return {
 				Agree: true,
@@ -529,29 +713,15 @@ describe("RouteState boundary", () => {
 				expect(Row.Sources, Row.Surface).not.toContain(
 					"probe:Harness/Events.json",
 				);
-
-				expect(
-					Rows.get(Row.Surface)?.State,
-					Row.Surface,
-				).not.toBe("Corroborated");
-
-				expect(
-					Rows.get(Row.Surface)?.State,
-					Row.Surface,
-				).not.toBe("ProductTile");
 			}
 		}
 
-		expect(Counts.corroborationIndependent).toBe(
-			Counts.probeRoutedSurfaces,
-		);
+		expect(Counts.policyDrift).toBe(0);
 
-		expect(
-			Counts.corroborationIndependent + Counts.corroborationNotIndependent,
-		).toBe(Counts.routeSurfacesMapped);
+		expect(Counts.corroborationNotIndependent).toBe(0);
 
-		expect(Counts.policyDrift).toBe(
-			Counts.waterPolicyRows - Counts.generatedPolicyRows,
-		);
+		expect(Counts.generatedPolicyRows).toBe(Counts.policyProductRows);
+
+		expect(Counts.routeSurfacesProductTile).toBe(Counts.routeSurfacesMapped);
 	});
 });

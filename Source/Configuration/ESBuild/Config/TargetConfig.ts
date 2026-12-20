@@ -7,7 +7,7 @@
  *
  * ## Contract
  *
- * - Default export `targetConfig(Current) -> Promise<BuildOptions>`: deep-merges `BaseConfig` with `outdir: "Target"`, `platform: "browser"`, `outbase: "Source"`, `treeShaking: !Environment.On`, `drop` (empty in dev, `["debugger", "console"]` otherwise) and `define: ResolveDefines(process.env)`.
+ * - Default export `targetConfig(Current) -> Promise<BuildOptions>`: deep-merges `BaseConfig` with `outdir: "Target"`, `platform: "browser"`, `outbase: "Source"`, `treeShaking: !Environment.On` and `define: ResolveDefines(process.env)`; `drop` is inherited from `BaseConfig` (empty in dev, `["debugger", "console"]` otherwise) and not re-added, because `deepmerge` concatenates arrays.
  * - `entryPoints` comes from `@playform/build/Target/Function/Entry.js` default export called with `(Current, ["Source/Configuration/*"])`.
  * - When `Environment.Compile` is true, appends a `Compile` plugin whose `onEnd` runs the `Build` exec for every `.js` output with `--ESBuild Configuration/ESBuild/Target/Compile.js --TypeScript Configuration/tsconfig/Target/Compile.json`; otherwise `plugins` is `[]`.
  * - `MUST` deep-merge `Current.plugins` into the compile plugin list so a caller's plugins survive.
@@ -24,7 +24,7 @@ import { deepmerge } from "deepmerge-ts";
 import type { BuildOptions } from "esbuild";
 
 import * as Environment from "../Constant/EnvironmentConstant.js";
-import { ResolveDefines } from "../Defines.js";
+import { ResolveDefines } from "../../Defines.js";
 import BaseConfig from "./BaseConfig.js";
 
 /**
@@ -35,7 +35,6 @@ export default async function targetConfig(
 ): Promise<BuildOptions> {
 	const merged = deepmerge(BaseConfig, {
 		outdir: "Target",
-		drop: Environment.On ? [] : ["debugger", "console"],
 		// The define vocabulary is generated from `Common/.../Build/Define.rs`
 		// (`ResolveDefines`), shared with Sky's astro config and Cocoon.
 		define: ResolveDefines(process.env),

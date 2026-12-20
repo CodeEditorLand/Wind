@@ -5,7 +5,7 @@
  *
  * ## Contract
  *
- * - Defines `__DEV__` as `"true"`, `__INCREMENT__` as `"test"` and `__TRACK_DISPOSABLES__` as `"true"` for every test.
+ * - Defines `__DEV__` as `"true"`, `__INCREMENT__` as `"test"`, `__TRACK_DISPOSABLES__` as `"true"` and `__LandTier_Shim__` as `"None"` (the production default) for every test.
  * - Includes only `.test.ts` files under `Test/` recursively.
  * - Pins the transform tsconfig to `./tsconfig.check.json` so Vite's oxc transform reads the Wind project config (and its `Test` include) instead of discovering a workspace-level `jsconfig.json`.
  *
@@ -24,6 +24,8 @@ export default defineConfig({
 		__INCREMENT__: '"test"',
 
 		__TRACK_DISPOSABLES__: "true",
+
+		__LandTier_Shim__: '"None"',
 	},
 
 	test: {

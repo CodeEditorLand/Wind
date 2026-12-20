@@ -6,7 +6,7 @@
  * ## Contract
  *
  * - `TauriMainProcessService.getChannel(name)` returns one cached `IChannel` per name, resolving its route prefix with `ResolveRoute`.
- * - `TauriChannel.call(command, argument, cancellationToken)` answers stub-listed commands from `StubChannels` first, then dispatches by the resolved tier: `Node` to Cocoon through `cocoon:request`, `WebSocket` to Mist when available, otherwise to `MountainIPCInvoke`; `NodeDeferred` falls back to Cocoon on `undefined` or on error.
+ * - `TauriChannel.call(command, argument, cancellationToken)` answers stub-listed commands from `StubChannels` first, then dispatches by the resolved tier: `Node` to Cocoon through `cocoon:request`, `WebSocket` to Mist when `TierWebSocket` is not `Disabled` and Mist is available, otherwise to `MountainIPCInvoke`; `NodeDeferred` falls back to Cocoon on `undefined` or on error.
  * - Every Mountain and Cocoon request goes through `RequestWithCorrelation`, so an abort signal, cancellation token or timeout rejects with `CancelledError`.
  * - Emits no `console.*` output; tracing uses `performance.mark`/`performance.measure` and the buffered `RenderDevLog` sink in dev builds.
  * - `registerChannel` is a no-op; `dispose()` clears the channel cache; `InitializeWebSocket(port, secret)` delegates to `MistWebSocketTransport.Initialize`.
@@ -18,11 +18,21 @@
  * - `readFile` and `read` results on file-system channels are reshaped for the workbench; other channel results pass through unchanged.
  */
 
-import type { Event as VSCodeEvent } from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/common/event.js";
-import type {
-	IChannel,
-	IServerChannel,
-} from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/parts/ipc/common/ipc.js";
+/** Structural VS Code `Event` shape: subscribe, return a disposable. */
+interface VSCodeEvent<T> {
+	(Listener: (Event: T) => void): { dispose(): void };
+}
+
+/** Structural VS Code `IChannel` shape: call and listen. */
+interface IChannel {
+	call<T>(
+		Command: string,
+		Argument?: unknown,
+		CancellationToken?: unknown,
+	): Promise<T>;
+
+	listen<T>(Event: string, Argument?: unknown): VSCodeEvent<T>;
+}
 
 import { ChannelEventBridge } from "../IPC/ChannelEvent.js";
 import { ResolveRoute } from "../IPC/ChannelRoute.js";
@@ -166,7 +176,7 @@ const _SafeError = (Value: unknown): string => {
 /** Report in dev builds, once per channel, that `Channel.Method` returned a static stub. */
 const WarnStub = (Channel: string, Method: string): void => {
 	try {
-		if (!import.meta.env.DEV) return;
+		if (!(import.meta as any).env?.DEV) return;
 
 		if (_WarnedStubChannels.has(Channel)) return;
 
@@ -183,7 +193,7 @@ const WarnStub = (Channel: string, Method: string): void => {
 /** Report an IPC failure to the dev-log sink in dev builds. */
 const WarnFailure = (Operation: string, Error: unknown): void => {
 	try {
-		if (!import.meta.env.DEV) return;
+		if (!(import.meta as any).env?.DEV) return;
 
 		_DevLogForward(
 			"ipc-failure",
@@ -206,7 +216,7 @@ let _DevLogSinkFailures = 0;
 /** Mark the first and every 100th dev-log sink failure on the tracing channel. */
 const _WarnDevLogSinkFailure = (Where: string, Err?: unknown): void => {
 	try {
-		if (!import.meta.env.DEV) return;
+		if (!(import.meta as any).env?.DEV) return;
 
 		_DevLogSinkFailures += 1;
 
@@ -284,7 +294,9 @@ const FireAndForgetChannels = new Set(["logger"]);
 // read one table.
 
 /** Channels whose byte results are reshaped into `VSBuffer`-shaped objects for the workbench. */
-const FileSystemChannels = new Set([LocalFileSystemChannel]);
+const FileSystemChannels: ReadonlySet<string> = new Set([
+	LocalFileSystemChannel,
+]);
 
 /** File-system commands whose errors are wrapped with a VS Code `code` and `fileOperationResult`. */
 const FileSystemThrowCommands = new Set([
@@ -649,7 +661,11 @@ class TauriChannel implements IChannel {
 			// "Node" (TIER-SYSTEM Step 4b).
 			const _EffectiveTier = _ResolveTierForRoute(this.RoutePrefix);
 
-			if (_EffectiveTier === "WebSocket" && MistWS.IsAvailable()) {
+			if (
+				_EffectiveTier === "WebSocket" &&
+				_TierWebSocket !== "Disabled" &&
+				MistWS.IsAvailable()
+			) {
 				try {
 					return (await MistWS.invoke(MountainMethod, Params)) as T;
 				} catch (WSError) {
@@ -934,9 +950,8 @@ class TauriChannel implements IChannel {
 
 					if (Exposed?.wrap) return Exposed;
 
-					// @ts-expect-error - no type declarations for the runtime VS Code module
 					const Module =
-						(await import("../../../base/common/buffer.js")) as {
+						(await import("../../../Rest/Target/Microsoft/VSCode/out/vs/base/common/buffer.js")) as {
 							VSBuffer: { wrap(buffer: Uint8Array): unknown };
 						};
 
@@ -951,7 +966,7 @@ class TauriChannel implements IChannel {
 
 						Params,
 
-						Abandonment,
+						{},
 					),
 				])
 					.then(([VSBuffer, Result]) => {
@@ -1037,7 +1052,7 @@ export class TauriMainProcessService {
 	registerChannel(
 		_ChannelName: string,
 
-		_Channel: IServerChannel<string>,
+		_Channel: unknown,
 	): void {}
 
 	/** Drop every cached channel. */

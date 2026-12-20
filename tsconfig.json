@@ -79,7 +79,6 @@
 	"exclude": [
 		"Source/Configuration/ESBuild",
 		"Source/Function/Install/Function/ResolveConfiguration.ts",
-		"Source/Service/TauriMainProcessService.ts",
 		"node_modules",
 		"Target"
 	],
