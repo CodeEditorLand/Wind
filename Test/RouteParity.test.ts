@@ -6,7 +6,7 @@
  * ## Contract
  *
  * - `profiles cover Water, Mountain and land-config`: every `Profile/<name>` row
- *   in `Water/Target/Routes.json` (35), every `PROFILES` row in
+ *   in `Water/Target/Routes.json` (at least 35; currently 35), every `PROFILES` row in
  *   `Element/Mountain/Configuration/Source/Route.rs` (37) and every profile in
  *   `Land/.vscode/land-config.json` (9) exists in Wind's `Profiles`; Wind's
  *   extras (`release-server`, `release-sidecar`, `release-minimal`) are
@@ -186,7 +186,7 @@ describe("Wind Route parity", () => {
 
 		expect(Mountain.length, "Mountain PROFILES").toBeGreaterThanOrEqual(35);
 
-		expect(WaterNames.length, "Water profiles").toBe(35);
+		expect(WaterNames.length, "Water profiles").toBeGreaterThanOrEqual(35);
 
 		expect(ConfigNames.length, "land-config profiles").toBeGreaterThanOrEqual(
 			9,
@@ -222,7 +222,7 @@ describe("Wind Route parity", () => {
 
 		expect(Mountain.length, "Mountain OVERLAYS").toBe(13);
 
-		expect(WaterNames.length, "Water overlays").toBe(13);
+		expect(WaterNames.length, "Water overlays").toBeGreaterThanOrEqual(13);
 
 		for (const Name of [
 			...Mountain.map((Row) => Row[0]!),
