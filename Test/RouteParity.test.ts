@@ -193,6 +193,7 @@ describe("Wind Route parity", () => {
 
 		expect(
 			ConfigNames.length,
+
 			"land-config profiles",
 		).toBeGreaterThanOrEqual(9);
 
@@ -206,7 +207,9 @@ describe("Wind Route parity", () => {
 
 		for (const Extra of [
 			"release-server",
+
 			"release-sidecar",
+
 			"release-minimal",
 		]) {
 			expect(Profiles[Extra], `extra profile ${Extra}`).toBeDefined();
@@ -216,6 +219,7 @@ describe("Wind Route parity", () => {
 	it("overlays cover Water, Mountain and the overlay files", () => {
 		const Mountain = Table(
 			fs.readFileSync(MountainRoute, "utf8"),
+
 			"OVERLAYS",
 		);
 
@@ -254,6 +258,7 @@ describe("Wind Route parity", () => {
 		]) {
 			expect(
 				Overlays[Sibling],
+
 				`sibling overlay ${Sibling}`,
 			).toBeDefined();
 		}
@@ -262,6 +267,7 @@ describe("Wind Route parity", () => {
 	it("the 17 Mountain preset shapes match Wind RoutePresets", () => {
 		const Mountain = Table(
 			fs.readFileSync(MountainRoute, "utf8"),
+
 			"PRESETS",
 		);
 
@@ -269,10 +275,15 @@ describe("Wind Route parity", () => {
 
 		for (const [
 			Name,
+
 			Shell,
+
 			Workbench,
+
 			ExtensionHost,
+
 			Transport,
+
 			Compile,
 		] of Mountain) {
 			const Preset = RoutePresets[Name!];
