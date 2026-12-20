@@ -1,20 +1,12 @@
 {
 	"extends": "./tsconfig.json",
 	"compilerOptions": {
-		"composite": false,
-		"declaration": false,
-		"declarationMap": false,
+		"composite": true,
 		"incremental": true,
 		"noEmit": true,
 		"emitDeclarationOnly": false,
 		"checkJs": false,
-		"rootDir": "..",
-		"types": ["node"]
+		"rootDir": ".."
 	},
-	"include": [
-		"Source",
-		"Test",
-		"Configuration/Generated",
-		"Configuration/Override"
-	]
+	"include": ["Source", "Configuration/Generated", "Configuration/Override"]
 }
