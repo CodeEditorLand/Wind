@@ -8,7 +8,7 @@
  * ## Contract
  *
  * - Default export `targetConfig(Current) -> Promise<BuildOptions>`: deep-merges `BaseConfig` with `outdir: "Target"`, `platform: "browser"`, `outbase: "Source"`, `treeShaking: !Environment.On` and `define: ResolveDefines(process.env)`; `drop` is inherited from `BaseConfig` (empty in dev, `["debugger", "console"]` otherwise) and not re-added, because `deepmerge` concatenates arrays.
- * - `entryPoints` comes from `@playform/build/Target/Function/Entry.js` default export called with `(Current, ["Source/Configuration/*"])`.
+ * - `entryPoints` comes from `@playform/build/Target/Function/Entry.js` default export called with `(Current, ["Source/Configuration/ESBuild/*"])`: build-only ESBuild config scripts are excluded from the Target bundle, while runtime modules under `Source/Configuration` (`Route.ts`, `Defines.ts`) are compiled into `Target/Configuration/` because `Service/**`/`Shim/**` import them at runtime.
  * - When `Environment.Compile` is true, appends a `Compile` plugin whose `onEnd` runs the `Build` exec for every `.js` output with `--ESBuild Configuration/ESBuild/Target/Compile.js --TypeScript Configuration/tsconfig/Target/Compile.json`; otherwise `plugins` is `[]`.
  * - `MUST` deep-merge `Current.plugins` into the compile plugin list so a caller's plugins survive.
  *
@@ -48,7 +48,7 @@ export default async function targetConfig(
 		treeShaking: !Environment.On,
 		entryPoints: (
 			await import("@playform/build/Target/Function/Entry.js")
-		).default(Current, ["Source/Configuration/*"]),
+		).default(Current, ["Source/Configuration/ESBuild/*"]),
 		platform: "browser",
 		outbase: "Source",
 		plugins: Environment.Compile

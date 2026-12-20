@@ -18,9 +18,11 @@
  *   `ignoreAnnotations: true`; one `Target` plugin.
  * - `TargetConfig layers the target build options`: `outdir: "Target"`,
  *   `platform: "browser"`, `outbase: "Source"`, `treeShaking: !On`, `define`
- *   from `ResolveDefines` (`__DEV__` is `"false"` in production), prod `drop:
- *   ["debugger","console"]` / dev `drop: []`, `entryPoints` from
- *   `@playform/build`'s `Entry`, and no `Compile` plugin unless `Compile=true`.
+ *   from `ResolveDefines` (`__DEV__` `"true"`/`"false"`, `__LandTier_Shim__`
+ *   `"None"`/`TierShim`), prod `drop: ["debugger","console"]` / dev `drop: []`,
+ *   `entryPoints` from `@playform/build`'s `Entry` excluding
+ *   `Source/Configuration/ESBuild/*` (runtime `Source/Configuration/*.ts` such
+ *   as `Defines.ts` stay), and no `Compile` plugin unless `Compile=true`.
  * - `CompileConfig replaces arrays and adds the Compile options`: `bundle:
  *   true`, `outbase: "Target"`, `tsconfig:
  *   "Configuration/tsconfig/Target/Compile.json"`, `plugins: []`,
@@ -194,6 +196,8 @@ describe("Wind ESBuild config", () => {
 				"Source/Preload.ts",
 
 				"Source/Configuration/Defines.ts",
+
+				"Source/Configuration/ESBuild/Target.ts",
 			],
 
 			plugins: [],
@@ -215,7 +219,11 @@ describe("Wind ESBuild config", () => {
 
 		expect(Merged.define?.["__LandTier_Shim__"]).toBe('"None"');
 
-		expect(Merged.entryPoints).toEqual(["Source/Preload.ts"]);
+		expect(Merged.entryPoints).toEqual([
+			"Source/Preload.ts",
+
+			"Source/Configuration/Defines.ts",
+		]);
 
 		expect((Merged.plugins ?? []).map((P: any) => P.name)).toEqual([
 			"Target",

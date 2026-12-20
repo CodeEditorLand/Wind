@@ -43,7 +43,13 @@ Rest)
 	;;
 
 *)
+	# Stage 2 uses the target config function (`TargetConfig` default export):
+	# outdir Target, outbase Source, platform browser, `ResolveDefines` +
+	# `__LandTier_Shim__` defines, `Source/Configuration/*` excluded from the
+	# entries. `Configuration/ESBuild/Target.js` is a namespace barrel with no
+	# default export, so passing it here would fall back to the Build defaults
+	# (no defines).
 	Build "Source/**/*.ts" \
-		--ESBuild Configuration/ESBuild/Target.js
+		--ESBuild Configuration/ESBuild/Config/TargetConfig.js
 	;;
 esac

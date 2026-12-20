@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 
 Build "Source/Configuration/**/*.{ts,json}" \
-	--ESBuild Source/Configuration/ESBuild/Wind.ts
+	--ESBuild Source/ESBuild.ts
 
 Build "Source/**/*.ts" \
-	--ESBuild Configuration/ESBuild/Target.js \
+	--ESBuild Configuration/ESBuild/Config/TargetConfig.js \
 	--Watch
