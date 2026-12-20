@@ -247,6 +247,8 @@ describe("Wind Route manifest consumption", () => {
 
 			"Headless",
 
+			"HeadlessWorker",
+
 			"IPC",
 
 			"Ipc",

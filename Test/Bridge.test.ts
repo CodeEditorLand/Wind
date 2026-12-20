@@ -13,7 +13,9 @@
  *   extension install/uninstall and lifecycle rows resolve to the `SkyEvent`
  *   wire names; an unknown channel or event returns `undefined`.
  * - `StubChannels hydrates every stub row and never returns undefined for a
- *   listed method`: `mcpManagement/getInstalled` is `[]`, `urlHandler/open` is `false`,
+ *   listed method`: `v8InspectProfiling/startProfiling` is `""`, and the burned-
+ *   down channels (`sign`, `keyboardLayout`, `externalTerminal`,
+ *   `userDataProfiles`, `watcher`, `urlHandler`, `mcpManagement`) are absent;
  *   is a hydrated object, an unlisted channel is `undefined`.
  * - `NextCorrelationID mints monotonic salted ids`: `wind-<salt>-<n>` shape and
  *   strictly increasing counters.
@@ -86,15 +88,21 @@ describe("Wind bridge surfaces", () => {
 	});
 
 	it("StubChannels hydrates every stub row and never returns undefined for a listed method", () => {
-		expect(StubChannels["mcpManagement"]?.["getInstalled"]).toEqual([]);
-
-		expect(StubChannels["urlHandler"]?.["open"]).toBe(false);
+		expect(StubChannels["v8InspectProfiling"]?.["startProfiling"]).toBe("");
 
 		expect(StubChannels["sign"]).toBeUndefined();
 
 		expect(StubChannels["keyboardLayout"]).toBeUndefined();
 
 		expect(StubChannels["externalTerminal"]).toBeUndefined();
+
+		expect(StubChannels["userDataProfiles"]).toBeUndefined();
+
+		expect(StubChannels["watcher"]).toBeUndefined();
+
+		expect(StubChannels["urlHandler"]).toBeUndefined();
+
+		expect(StubChannels["mcpManagement"]).toBeUndefined();
 
 		expect(StubChannels["no-such-channel"]).toBeUndefined();
 	});

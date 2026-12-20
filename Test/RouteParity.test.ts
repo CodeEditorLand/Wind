@@ -16,7 +16,7 @@
  *   row in `Mountain/.../Route.rs` (13) and every `.env.Land.*` file in `Land`
  *   (excluding `.Sample`) exists in Wind's `Overlays`; Wind's
  *   `Production.*` sibling overlays are preserved.
- * - `the 17 Mountain preset shapes match Wind RoutePresets`: for each
+ * - `the 18 Mountain preset shapes match Wind RoutePresets`: for each
  *   `PRESETS` row in `Route.rs` (17), `RoutePresets[name]` has the identical
  *   `Shell`/`Workbench`/`ExtensionHost`/`Transport`/`Compile`; Wind's extras
  *   `Legacy`, `Offline` and the `IPC` alias of `Ipc` are preserved.
@@ -264,7 +264,7 @@ describe("Wind Route parity", () => {
 		}
 	});
 
-	it("the 17 Mountain preset shapes match Wind RoutePresets", () => {
+	it("the 18 Mountain preset shapes match Wind RoutePresets", () => {
 		const Mountain = Table(
 			fs.readFileSync(MountainRoute, "utf8"),
 
