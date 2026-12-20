@@ -175,14 +175,13 @@ describe("Wind Route parity", () => {
 			.filter((Row) => Row.Kind === "Profile")
 			.map((Row) => Row.ID.replace(/^Profile\//, ""));
 
-		const Config = fs
-			.readFileSync(LandConfig, "utf8")
-			.slice(
-				fs.readFileSync(LandConfig, "utf8").indexOf('"profiles"'),
-			);
+		const Config = fs.readFileSync(LandConfig, "utf8");
 
 		const ConfigNames = Array.from(
-			Config.matchAll(/^\t\t"([^"]+)": \{/gm),
+			Config.slice(
+				Config.indexOf('"profiles"'),
+				Config.indexOf('"templates"'),
+			).matchAll(/^		"([^"]+)": \{/gm),
 		).map((Match) => Match[1]!);
 
 		expect(Mountain.length, "Mountain PROFILES").toBeGreaterThanOrEqual(35);

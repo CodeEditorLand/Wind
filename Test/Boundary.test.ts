@@ -127,6 +127,8 @@ const Gates = [
 
 	"Test/RouteFamilies.test.ts",
 
+	"Test/RouteParity.test.ts",
+
 	"Test/ServerWebSocketClient.test.ts",
 
 	"Test/WebSocketTier.test.ts",
