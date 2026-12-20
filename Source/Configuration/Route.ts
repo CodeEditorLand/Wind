@@ -924,6 +924,18 @@ export const RoutePresets: Readonly<Record<string, MappingRow>> = {
 		Workbench: "None",
 	},
 
+	HeadlessWorker: {
+		Compile: ["Static", "ExtensionHostWorker"],
+
+		ExtensionHost: "WebWorker",
+
+		Shell: "Node",
+
+		Transport: "WebSocketDirect",
+
+		Workbench: "None",
+	},
+
 	Worker: {
 		Compile: ["Static", "ExtensionHostWorker"],
 

@@ -556,4 +556,38 @@ export default {
 
 	SignValidate: "sign:validate",
 
+	UserDataProfilesGetProfiles: "userDataProfiles:getProfiles",
+
+	WatcherSetVerboseLogging: "watcher:setVerboseLogging",
+
+	UrlHandlerRegisterHandler: "urlHandler:registerHandler",
+
+	UrlHandlerOpen: "urlHandler:open",
+
+	UrlHandlerCreate: "urlHandler:create",
+
+	McpManagementGetInstalled: "mcpManagement:getInstalled",
+
+	McpManagementInstall: "mcpManagement:install",
+
+	McpManagementUninstall: "mcpManagement:uninstall",
+
+	McpManagementGetGalleryServers: "mcpManagement:getGalleryServers",
+
+	McpManagementGetLatest: "mcpManagement:getLatest",
+
+	McpWorkbenchManagementGetInstalled: "mcpWorkbenchManagement:getInstalled",
+
+	McpWorkbenchManagementGetLocalServers: "mcpWorkbenchManagement:getLocalServers",
+
+	McpWorkbenchManagementInstall: "mcpWorkbenchManagement:install",
+
+	McpWorkbenchManagementUninstall: "mcpWorkbenchManagement:uninstall",
+
+	McpGalleryManifestGet: "mcpGalleryManifest:getMcpGalleryManifest",
+
+	McpGalleryManifestSet: "mcpGalleryManifest:setMcpGalleryManifest",
+
+	NativeMcpDiscoveryHelperLoad: "NativeMcpDiscoveryHelper:load",
+
 } as const satisfies Readonly<Record<string, string>>;

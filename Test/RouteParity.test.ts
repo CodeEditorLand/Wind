@@ -271,7 +271,7 @@ describe("Wind Route parity", () => {
 			"PRESETS",
 		);
 
-		expect(Mountain.length, "Mountain PRESETS").toBe(17);
+		expect(Mountain.length, "Mountain PRESETS").toBe(18);
 
 		for (const [
 			Name,
