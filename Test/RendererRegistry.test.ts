@@ -91,6 +91,7 @@ describe("Wind renderer registry", () => {
 
 		expect(Registry.Keys().sort()).toEqual([
 			"host:worker",
+
 			"window:cocoon",
 		]);
 	});

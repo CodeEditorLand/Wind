@@ -209,7 +209,11 @@ describe("Wind Route manifest consumption", () => {
 
 			"Production.Node",
 
+			"Production.Shim",
+
 			"Production.Telemetry",
+
+			"Telemetry",
 		]) {
 			expect(Overlays[Name], Name).toBeDefined();
 		}
@@ -233,11 +237,15 @@ describe("Wind Route manifest consumption", () => {
 		expect(Object.keys(RoutePresets).sort()).toEqual([
 			"Bundled",
 
+			"Electron",
+
 			"Embedded",
 
 			"Headless",
 
 			"IPC",
+
+			"Ipc",
 
 			"Legacy",
 
@@ -249,11 +257,19 @@ describe("Wind Route manifest consumption", () => {
 
 			"Server",
 
+			"ServerBrowser",
+
+			"ServerNode",
+
 			"Sidecar",
+
+			"Sky",
 
 			"Static",
 
 			"Worker",
+
+			"WorkerBrowser",
 		]);
 	});
 
@@ -327,7 +343,7 @@ describe("Wind Route manifest consumption", () => {
 
 			ExtensionHost: "None",
 
-			Transport: "TauriChannel",
+			Transport: "TauriIPC",
 
 			Workbench: "Static",
 		});
@@ -483,6 +499,7 @@ describe("Wind Route manifest consumption", () => {
 
 					expect(
 						TierOf(Route, "IPC"),
+
 						`${TierIPC}/${Transport}`,
 					).toBe(TierIPC);
 

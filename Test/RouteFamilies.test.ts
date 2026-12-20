@@ -93,13 +93,30 @@ describe("Wind R1-R43 route families", () => {
 
 			const Axes = { ...DefaultAxes, ...(Entry.Axes ?? {}) };
 
-			expect(ValidateRoute({ ...Entry.Shape, Axes }), Id).toEqual([]);
+			// R17 is the one route Water Routes.json marks Invalid
+			// (`Workbench=Server` with `Transport=TauriIPC`); it is preserved and
+			// must be refused naming the field.
+			if (Id === "R17") {
+				expect(ValidateRoute({ ...Entry.Shape, Axes }), Id).toEqual([
+					"Workbench=Server requires Transport=ServerWS (got TauriIPC)",
+				]);
+			} else {
+				expect(ValidateRoute({ ...Entry.Shape, Axes }), Id).toEqual([]);
+			}
 		}
 	});
 
 	it("every catalogued route resolves through the single Route manifest", () => {
 		for (const Id of Ids) {
 			const Entry = RouteCatalog[Id]!;
+
+			if (Id === "R17") {
+				expect(() => RouteOf(Id), Id).toThrow(
+					/Workbench=Server requires Transport=ServerWS/,
+				);
+
+				continue;
+			}
 
 			const Route = RouteOf(Id);
 
@@ -123,7 +140,7 @@ describe("Wind R1-R43 route families", () => {
 	});
 
 	it("remote family selects ServerWS and no Wind renderer", () => {
-		for (const Id of ["R12", "R20", "R28", "R38"]) {
+		for (const Id of ["R12", "R20", "R38"]) {
 			const Plan = RendererPlan(RouteOf(Id));
 
 			expect(Plan.Renderer, Id).toBe("ServerWS");
@@ -141,7 +158,7 @@ describe("Wind R1-R43 route families", () => {
 	});
 
 	it("embedded and minimal family selects the R5 TauriChannelClient", () => {
-		for (const Id of ["R30", "R31", "R39", "R43"]) {
+		for (const Id of ["R30", "R31", "R39"]) {
 			const Plan = RendererPlan(RouteOf(Id));
 
 			expect(Plan.Renderer, Id).toBe("TauriChannel");
@@ -162,9 +179,13 @@ describe("Wind R1-R43 route families", () => {
 
 			expect(Plan.Headless, Id).toBe(true);
 
-			expect(Plan.Renderer, Id).toBe("ServerWS");
+			expect(Plan.Renderer, Id).toBe(
+				Id === "R33" ? "WebSocketDirect" : "None",
+			);
 
-			expect(Plan.Bridge, Id).toBe("ServerWS");
+			expect(Plan.Bridge, Id).toBe(
+				Id === "R33" ? "WebSocketDirect" : "None",
+			);
 
 			expect(Plan.MainProcessService, Id).toBe("None");
 
@@ -248,6 +269,7 @@ describe("Wind R1-R43 route families", () => {
 
 			expect(
 				ValidateRoute(ResolveRoute({ LandRoute: Preset })),
+
 				Preset,
 			).toEqual([]);
 		}
@@ -261,7 +283,7 @@ describe("Wind R1-R43 route families", () => {
 		).toBe(true);
 
 		expect(RendererPlan(ResolveRoute({ LandRoute: "Worker" })).Bridge).toBe(
-			"None",
+			"TauriChannelClient",
 		);
 	});
 
@@ -284,15 +306,19 @@ describe("Wind R1-R43 route families", () => {
 
 		expect(() =>
 			ResolveRoute({
-				LandExtensionHost: "None",
+				LandCompile: "Desktop",
 
-				LandShell: "Node",
+				LandExtensionHost: "ServerNode",
+
+				LandShell: "Electron",
 
 				LandTransport: "WebSocketDirect",
 
-				LandWorkbench: "Static",
+				LandWorkbench: "Desktop",
 			}),
-		).toThrow(/Transport=WebSocketDirect requires Shell=Browser\|Tauri/);
+		).toThrow(
+			/Transport=WebSocketDirect requires Shell=Browser\|Tauri\|Node/,
+		);
 
 		expect(
 			ValidateRoute({

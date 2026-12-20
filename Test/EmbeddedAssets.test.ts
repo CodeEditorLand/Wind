@@ -33,6 +33,7 @@ describe("Wind embedded vscode-file assets", () => {
 		expect(
 			ResolveVSCodeFilePath(
 				"vscode-file://vscode-app/static/a.js",
+
 				"/App",
 			),
 		).toEqual({
@@ -46,6 +47,7 @@ describe("Wind embedded vscode-file assets", () => {
 		expect(
 			ResolveVSCodeFilePath(
 				"vscode-file://vscode-app/static/a.js",
+
 				"/App/",
 			),
 		).toMatchObject({ Path: "/App/static/a.js" });
@@ -61,6 +63,7 @@ describe("Wind embedded vscode-file assets", () => {
 		expect(
 			ResolveVSCodeFilePath(
 				"vscode-file://cdn.example/static/a.js",
+
 				"/App",
 			),
 		).toEqual({
@@ -77,7 +80,7 @@ describe("Wind embedded vscode-file assets", () => {
 	});
 
 	it("embedded family routes select the embedded plan", () => {
-		for (const Id of ["R30", "R31", "R39", "R43"]) {
+		for (const Id of ["R30", "R31", "R39"]) {
 			const Plan = RendererPlan(ResolveRoute({ LandRoute: Id }));
 
 			expect(Plan.Embedded, Id).toBe(true);

@@ -61,6 +61,7 @@ describe("Wind R5 TauriChannel renderer", () => {
 		const Listen = vi.fn(
 			async (
 				Event: string,
+
 				Handler: (Event: { payload: unknown }) => void,
 			) => {
 				Handlers.push({ Event, Handler });

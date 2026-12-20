@@ -183,6 +183,7 @@ export function CreateTauriChannelProtocol(
 		Options.Listen ??
 		(async (
 			Event: string,
+
 			Handler: (Event: { payload: unknown }) => void,
 		) => {
 			const { listen } = await import("@tauri-apps/api/event");

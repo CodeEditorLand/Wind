@@ -82,16 +82,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"Pure Node server: Rest Flavor::Server; `serve.js --start-server` serves workbench + vanilla extension host; no Wind renderer.",
 
 		Shape: {
-			Compile: ["Server"],
+		Compile: ["Server"],
 
-			ExtensionHost: "ServerNode",
+		ExtensionHost: "ServerNode",
 
-			Shell: "Browser",
+		Shell: "Browser",
 
-			Transport: "ServerWS",
+		Transport: "ServerWS",
 
-			Workbench: "Server",
-		},
+		Workbench: "Server",
+	},
 
 		Status: "wired",
 
@@ -105,16 +105,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"Tauri shell + vanilla server: Mountain spawns SideCar Node `serve.js` and points the webview at the server URL; no Cocoon/Wind bridge.",
 
 		Shape: {
-			Compile: ["Server"],
+		Compile: ["Server"],
 
-			ExtensionHost: "ServerNode",
+		ExtensionHost: "ServerNode",
 
-			Shell: "Tauri",
+		Shell: "Tauri",
 
-			Transport: "ServerWS",
+		Transport: "ServerWS",
 
-			Workbench: "Server",
-		},
+		Workbench: "Server",
+	},
 
 		Status: "declared",
 
@@ -128,16 +128,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"Sidecar: Mountain serves the static tree and spawns Cocoon (vanilla extensionHostProcess.js); renderer uses TauriMainProcessService for the Sky workbench.",
 
 		Shape: {
-			Compile: ["Static", "ExtensionHost"],
+		Compile: ["Static", "ExtensionHost"],
 
-			ExtensionHost: "CocoonNode",
+		ExtensionHost: "CocoonNode",
 
-			Shell: "Tauri",
+		Shell: "Tauri",
 
-			Transport: "TauriChannel",
+		Transport: "TauriIPC",
 
-			Workbench: "Static",
-		},
+		Workbench: "Static",
+	},
 
 		Status: "wired",
 
@@ -151,16 +151,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"Static workbench, no extension host: Mountain localhost static tree, no Cocoon spawn; Wind renderer `TauriChannelClient`.",
 
 		Shape: {
-			Compile: ["Static"],
+		Compile: ["Static"],
 
-			ExtensionHost: "None",
+		ExtensionHost: "None",
 
-			Shell: "Tauri",
+		Shell: "Tauri",
 
-			Transport: "TauriChannel",
+		Transport: "TauriIPC",
 
-			Workbench: "Static",
-		},
+		Workbench: "Static",
+	},
 
 		Status: "renderer",
 
@@ -174,16 +174,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"R5 IPC: Wind renderer `TauriChannelClient` (`MountainChannelFrame` binary framing) + Cocoon node ext host; Mountain R5 branch (`MountainChannelFrame` command/event, generated MainContext handlers) pending.",
 
 		Shape: {
-			Compile: ["IPC"],
+		Compile: ["IPC"],
 
-			ExtensionHost: "CocoonNode",
+		ExtensionHost: "CocoonNode",
 
-			Shell: "Tauri",
+		Shell: "Tauri",
 
-			Transport: "TauriChannel",
+		Transport: "TauriIPC",
 
-			Workbench: "Bundled",
-		},
+		Workbench: "Static",
+	},
 
 		Status: "renderer",
 
@@ -197,16 +197,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"Grove WASM extension host (API parity unfinished); Wind renderer `TauriChannelClient` for the vanilla workbench.",
 
 		Shape: {
-			Compile: ["Static", "ExtensionHost"],
+		Compile: ["Static", "ExtensionHost"],
 
-			ExtensionHost: "GroveWasm",
+		ExtensionHost: "GroveWasm",
 
-			Shell: "Tauri",
+		Shell: "Tauri",
 
-			Transport: "TauriChannel",
+		Transport: "TauriIPC",
 
-			Workbench: "Static",
-		},
+		Workbench: "Static",
+	},
 
 		Status: "declared",
 
@@ -220,16 +220,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"Legacy Electron/Sky Electron workbench (`debug-electron`); not a target; preserved as a mapping.",
 
 		Shape: {
-			Compile: ["Static", "ExtensionHost"],
+		Compile: ["Desktop"],
 
-			ExtensionHost: "CocoonNode",
+		ExtensionHost: "ServerNode",
 
-			Shell: "Electron",
+		Shell: "Electron",
 
-			Transport: "ElectronIPC",
+		Transport: "ElectronIPC",
 
-			Workbench: "Sky",
-		},
+		Workbench: "Desktop",
+	},
 
 		Status: "deprecated",
 
@@ -243,16 +243,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"Browser with Sky shell (Browser/BrowserProxy); browser polyfill IPC, no Tauri renderer.",
 
 		Shape: {
-			Compile: ["Static", "ExtensionHost"],
+		Compile: ["Static"],
 
-			ExtensionHost: "CocoonNode",
+		ExtensionHost: "None",
 
-			Shell: "Browser",
+		Shell: "Browser",
 
-			Transport: "None",
+		Transport: "None",
 
-			Workbench: "Sky",
-		},
+		Workbench: "Sky",
+	},
 
 		Status: "wired",
 
@@ -266,16 +266,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"Cocoon in-process (shim imports vanilla extension host in the same Node process); renderer `TauriChannelClient`.",
 
 		Shape: {
-			Compile: ["Static", "ExtensionHost"],
+		Compile: ["Static", "ExtensionHost"],
 
-			ExtensionHost: "CocoonNode",
+		ExtensionHost: "CocoonInProcess",
 
-			Shell: "Tauri",
+		Shell: "Tauri",
 
-			Transport: "TauriChannel",
+		Transport: "TauriIPC",
 
-			Workbench: "Static",
-		},
+		Workbench: "Static",
+	},
 
 		Status: "renderer",
 
@@ -289,16 +289,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"WebWorker extension host (`extensionHostWorker.js`, web extensions only, no Node APIs); renderer `TauriChannelClient`.",
 
 		Shape: {
-			Compile: ["Static"],
+		Compile: ["Static", "ExtensionHostWorker"],
 
-			ExtensionHost: "WebWorker",
+		ExtensionHost: "ExtensionHostWorker",
 
-			Shell: "Tauri",
+		Shell: "Tauri",
 
-			Transport: "TauriChannel",
+		Transport: "TauriIPC",
 
-			Workbench: "Static",
-		},
+		Workbench: "Static",
+	},
 
 		Status: "renderer",
 
@@ -312,16 +312,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"Tauri + local server workbench proxied through Mountain (reverse proxy; still ServerWS/ServerNode).",
 
 		Shape: {
-			Compile: ["Server"],
+		Compile: ["Server"],
 
-			ExtensionHost: "ServerNode",
+		ExtensionHost: "ServerNode",
 
-			Shell: "Tauri",
+		Shell: "Tauri",
 
-			Transport: "ServerWS",
+		Transport: "ServerWS",
 
-			Workbench: "Server",
-		},
+		Workbench: "Server",
+	},
 
 		Status: "declared",
 
@@ -335,16 +335,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"Tauri + static workbench + remote vscode-server over WebSocket/tunnel; vanilla workbench owns the ServerWS channel client; Wind renderer not in the path.",
 
 		Shape: {
-			Compile: ["Static"],
+		Compile: ["Static"],
 
-			ExtensionHost: "ServerNode",
+		ExtensionHost: "ServerNode",
 
-			Shell: "Tauri",
+		Shell: "Tauri",
 
-			Transport: "ServerWS",
+		Transport: "ServerWS",
 
-			Workbench: "RemoteWeb",
-		},
+		Workbench: "RemoteWeb",
+	},
 
 		Status: "declared",
 
@@ -358,16 +358,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"Node server + Sky shell served statically loading the workbench from the server URL (hybrid dev route).",
 
 		Shape: {
-			Compile: ["Static"],
+		Compile: ["Static", "ExtensionHost"],
 
-			ExtensionHost: "None",
+		ExtensionHost: "CocoonNode",
 
-			Shell: "Node",
+		Shell: "Node",
 
-			Transport: "None",
+		Transport: "WebSocketDirect",
 
-			Workbench: "Sky",
-		},
+		Workbench: "Sky",
+	},
 
 		Status: "declared",
 
@@ -381,16 +381,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"Tauri + bundled workbench + Cocoon child + TauriChannel + IPC compile (no HTTP server); Wind renderer `TauriChannelClient`.",
 
 		Shape: {
-			Compile: ["IPC"],
+		Compile: ["IPC"],
 
-			ExtensionHost: "CocoonNode",
+		ExtensionHost: "CocoonNode",
 
-			Shell: "Tauri",
+		Shell: "Tauri",
 
-			Transport: "TauriChannel",
+		Transport: "TauriIPC",
 
-			Workbench: "Bundled",
-		},
+		Workbench: "Bundled",
+	},
 
 		Status: "renderer",
 
@@ -404,16 +404,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"Browser + standalone Cocoon over WebSocket (Mist/B7-S6 direct path); Wind transport `WebSocketDirect` is the `MistWebSocketTransport` tier, browser owns the renderer client.",
 
 		Shape: {
-			Compile: ["Static", "ExtensionHost"],
+		Compile: ["Static", "ExtensionHost"],
 
-			ExtensionHost: "CocoonNode",
+		ExtensionHost: "CocoonNode",
 
-			Shell: "Browser",
+		Shell: "Browser",
 
-			Transport: "WebSocketDirect",
+		Transport: "WebSocketDirect",
 
-			Workbench: "Static",
-		},
+		Workbench: "Static",
+	},
 
 		Status: "legacy",
 
@@ -429,16 +429,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"Multi-host: N extension hosts share one main-thread peer; Mountain routes by host kind; Wind renderer `TauriChannelClient`.",
 
 		Shape: {
-			Compile: ["Static", "ExtensionHost"],
+		Compile: ["Static", "ExtensionHost"],
 
-			ExtensionHost: "CocoonNode",
+		ExtensionHost: "CocoonNode",
 
-			Shell: "Tauri",
+		Shell: "Tauri",
 
-			Transport: "TauriChannel",
+		Transport: "TauriIPC",
 
-			Workbench: "Static",
-		},
+		Workbench: "Static",
+	},
 
 		Status: "renderer",
 
@@ -452,16 +452,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"Server extension host + Tauri renderer transport (hybrid): modeled as Static workbench + ServerNode ext host + TauriChannel; ServerWS invariant unchanged.",
 
 		Shape: {
-			Compile: ["Static", "ExtensionHost"],
+		Compile: ["Server"],
 
-			ExtensionHost: "ServerNode",
+		ExtensionHost: "ServerNode",
 
-			Shell: "Tauri",
+		Shell: "Tauri",
 
-			Transport: "TauriChannel",
+		Transport: "TauriIPC",
 
-			Workbench: "Static",
-		},
+		Workbench: "Server",
+	},
 
 		Status: "renderer",
 
@@ -475,16 +475,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"Grove WASM in webview/worker (no Node sidecar; WASM extensions only); browser polyfill renderer.",
 
 		Shape: {
-			Compile: ["Static", "ExtensionHost"],
+		Compile: ["Static", "ExtensionHost"],
 
-			ExtensionHost: "GroveWasm",
+		ExtensionHost: "GroveWasm",
 
-			Shell: "Browser",
+		Shell: "Tauri",
 
-			Transport: "None",
+		Transport: "TauriIPC",
 
-			Workbench: "Bundled",
-		},
+		Workbench: "Static",
+	},
 
 		Status: "declared",
 
@@ -498,16 +498,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"Static workbench, no extension host, no server (docs/preview/disabled mode); browser polyfill renderer.",
 
 		Shape: {
-			Compile: ["Static"],
+		Compile: ["Static"],
 
-			ExtensionHost: "None",
+		ExtensionHost: "None",
 
-			Shell: "Browser",
+		Shell: "Tauri",
 
-			Transport: "None",
+		Transport: "TauriIPC",
 
-			Workbench: "Static",
-		},
+		Workbench: "Static",
+	},
 
 		Status: "declared",
 
@@ -521,16 +521,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"Remote/tunnel: vanilla remote server + browser/Tauri shell; remote extension host; vanilla workbench owns ServerWS; Wind renderer not in the path.",
 
 		Shape: {
-			Compile: ["Static"],
+		Compile: ["Static"],
 
-			ExtensionHost: "ServerNode",
+		ExtensionHost: "ServerNode",
 
-			Shell: "Tauri",
+		Shell: "Tauri",
 
-			Transport: "ServerWS",
+		Transport: "ServerWS",
 
-			Workbench: "RemoteWeb",
-		},
+		Workbench: "RemoteWeb",
+	},
 
 		Status: "declared",
 
@@ -544,16 +544,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"Browser workbench + WebWorker extension host (web extensions only); browser polyfill renderer.",
 
 		Shape: {
-			Compile: ["Static"],
+		Compile: ["Static", "ExtensionHostWorker"],
 
-			ExtensionHost: "WebWorker",
+		ExtensionHost: "ExtensionHostWorker",
 
-			Shell: "Browser",
+		Shell: "Tauri",
 
-			Transport: "None",
+		Transport: "TauriIPC",
 
-			Workbench: "Static",
-		},
+		Workbench: "Static",
+	},
 
 		Status: "declared",
 
@@ -567,16 +567,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"Bundled workbench + WebWorker extension host; browser polyfill renderer.",
 
 		Shape: {
-			Compile: ["Static"],
+		Compile: ["Static", "ExtensionHostWorker"],
 
-			ExtensionHost: "WebWorker",
+		ExtensionHost: "ExtensionHostWorker",
 
-			Shell: "Browser",
+		Shell: "Tauri",
 
-			Transport: "None",
+		Transport: "TauriIPC",
 
-			Workbench: "Bundled",
-		},
+		Workbench: "Bundled",
+	},
 
 		Status: "declared",
 
@@ -590,16 +590,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"Tauri + bundled workbench + WebWorker extension host; Wind renderer `TauriChannelClient`.",
 
 		Shape: {
-			Compile: ["Static"],
+		Compile: ["Static", "ExtensionHostWorker"],
 
-			ExtensionHost: "WebWorker",
+		ExtensionHost: "ExtensionHostWorker",
 
-			Shell: "Tauri",
+		Shell: "Browser",
 
-			Transport: "TauriChannel",
+		Transport: "None",
 
-			Workbench: "Bundled",
-		},
+		Workbench: "Bundled",
+	},
 
 		Status: "renderer",
 
@@ -613,16 +613,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"NodeBridge vs Rust parent for the Cocoon hop: NodeBridge = Cocoon Node shim forwarding MainContext to Mountain; Rust parent pending. Wind renderer `TauriChannelClient`.",
 
 		Shape: {
-			Compile: ["Static", "ExtensionHost"],
+		Compile: ["Static", "ExtensionHost"],
 
-			ExtensionHost: "CocoonNode",
+		ExtensionHost: "CocoonNode",
 
-			Shell: "Tauri",
+		Shell: "Tauri",
 
-			Transport: "TauriChannel",
+		Transport: "TauriIPC",
 
-			Workbench: "Static",
-		},
+		Workbench: "Static",
+	},
 
 		Status: "renderer",
 
@@ -636,16 +636,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"TauriEvents legacy `sky://` event bridge only (legacy Sky workbench); retired for vanilla workbench routes.",
 
 		Shape: {
-			Compile: ["Static", "ExtensionHost"],
+		Compile: ["Static", "ExtensionHost"],
 
-			ExtensionHost: "CocoonNode",
+		ExtensionHost: "CocoonNode",
 
-			Shell: "Tauri",
+		Shell: "Tauri",
 
-			Transport: "TauriEvents",
+		Transport: "TauriEvents",
 
-			Workbench: "Sky",
-		},
+		Workbench: "Sky",
+	},
 
 		Status: "legacy",
 
@@ -659,16 +659,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"TauriChannel renderer: Wind `TauriMainProcessService` (Sky) or `TauriChannelClient` (vanilla workbench) over Tauri IPC.",
 
 		Shape: {
-			Compile: ["Static", "ExtensionHost"],
+		Compile: ["IPC"],
 
-			ExtensionHost: "CocoonNode",
+		ExtensionHost: "CocoonNode",
 
-			Shell: "Tauri",
+		Shell: "Tauri",
 
-			Transport: "TauriChannel",
+		Transport: "TauriChannel",
 
-			Workbench: "Static",
-		},
+		Workbench: "Static",
+	},
 
 		Status: "wired",
 
@@ -682,16 +682,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"Server proxied through Mountain (still ServerWS/ServerNode); vanilla workbench owns the channel client.",
 
 		Shape: {
-			Compile: ["Server"],
+		Compile: ["Server"],
 
-			ExtensionHost: "ServerNode",
+		ExtensionHost: "ServerNode",
 
-			Shell: "Tauri",
+		Shell: "Tauri",
 
-			Transport: "ServerWS",
+		Transport: "ServerWS",
 
-			Workbench: "Server",
-		},
+		Workbench: "Server",
+	},
 
 		Status: "declared",
 
@@ -705,16 +705,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"Remote extension host over WebSocket/tunnel; vanilla workbench owns ServerWS; Wind renderer not in the path.",
 
 		Shape: {
-			Compile: ["Static"],
+		Compile: ["Server"],
 
-			ExtensionHost: "ServerNode",
+		ExtensionHost: "ServerNode",
 
-			Shell: "Tauri",
+		Shell: "Tauri",
 
-			Transport: "ServerWS",
+		Transport: "ServerWS",
 
-			Workbench: "RemoteWeb",
-		},
+		Workbench: "Server",
+	},
 
 		Status: "declared",
 
@@ -728,16 +728,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"Server + external browser (pure Node server, browser tab); no Wind renderer.",
 
 		Shape: {
-			Compile: ["Server"],
+		Compile: ["Server"],
 
-			ExtensionHost: "ServerNode",
+		ExtensionHost: "ServerNode",
 
-			Shell: "Browser",
+		Shell: "Tauri",
 
-			Transport: "ServerWS",
+		Transport: "ServerWS",
 
-			Workbench: "Server",
-		},
+		Workbench: "Server",
+	},
 
 		Status: "wired",
 
@@ -751,16 +751,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"Embedded workbench: Mountain embeds the bundled workbench assets (Tauri asset/embed protocol) and the webview loads them; Wind renderer `TauriChannelClient`; `vscode-file://` reads route through Mountain `Channel.FileRead` (NetworkProxy).",
 
 		Shape: {
-			Compile: ["Static", "ExtensionHost"],
+		Compile: ["Static", "ExtensionHost"],
 
-			ExtensionHost: "CocoonNode",
+		ExtensionHost: "CocoonNode",
 
-			Shell: "Tauri",
+		Shell: "Tauri",
 
-			Transport: "TauriChannel",
+		Transport: "TauriIPC",
 
-			Workbench: "Bundled",
-		},
+		Workbench: "Embedded",
+	},
 
 		Status: "renderer",
 
@@ -774,16 +774,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"Minimal embedded: embedded bundled workbench with no extension host; Wind renderer `TauriChannelClient`.",
 
 		Shape: {
-			Compile: ["Static"],
+		Compile: ["Static"],
 
-			ExtensionHost: "None",
+		ExtensionHost: "None",
 
-			Shell: "Tauri",
+		Shell: "Tauri",
 
-			Transport: "TauriChannel",
+		Transport: "TauriIPC",
 
-			Workbench: "Bundled",
-		},
+		Workbench: "Embedded",
+	},
 
 		Status: "renderer",
 
@@ -797,16 +797,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"Cocoon in-process (no child isolation); Wind renderer `TauriChannelClient`.",
 
 		Shape: {
-			Compile: ["Static", "ExtensionHost"],
+		Compile: ["Static", "ExtensionHost"],
 
-			ExtensionHost: "CocoonNode",
+		ExtensionHost: "CocoonInProcess",
 
-			Shell: "Tauri",
+		Shell: "Tauri",
 
-			Transport: "TauriChannel",
+		Transport: "TauriIPC",
 
-			Workbench: "Static",
-		},
+		Workbench: "Bundled",
+	},
 
 		Status: "renderer",
 
@@ -820,16 +820,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"Headless extension host: Shell Node, vanilla server, no window/renderer; Wind renderer plan `Headless: true`, `MainProcessService: None`.",
 
 		Shape: {
-			Compile: ["Server"],
+		Compile: ["ExtensionHost"],
 
-			ExtensionHost: "ServerNode",
+		ExtensionHost: "CocoonNode",
 
-			Shell: "Node",
+		Shell: "Node",
 
-			Transport: "ServerWS",
+		Transport: "WebSocketDirect",
 
-			Workbench: "Server",
-		},
+		Workbench: "None",
+	},
 
 		Status: "declared",
 
@@ -843,16 +843,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"Headless WebWorker extension host: mapped to the R33 headless shape until the Workbench=Server invariant admits `ExtensionHost=WebWorker`; preserved as a mapping.",
 
 		Shape: {
-			Compile: ["Server"],
+		Compile: ["ExtensionHostWorker"],
 
-			ExtensionHost: "ServerNode",
+		ExtensionHost: "ExtensionHostWorker",
 
-			Shell: "Node",
+		Shell: "Node",
 
-			Transport: "ServerWS",
+		Transport: "None",
 
-			Workbench: "Server",
-		},
+		Workbench: "None",
+	},
 
 		Status: "declared",
 
@@ -868,16 +868,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"Multi-window: Mountain opens N webview windows over one main-thread peer; Wind renderer `TauriChannelClient` per window.",
 
 		Shape: {
-			Compile: ["Static", "ExtensionHost"],
+		Compile: ["Static", "ExtensionHost"],
 
-			ExtensionHost: "CocoonNode",
+		ExtensionHost: "CocoonNode",
 
-			Shell: "Tauri",
+		Shell: "Tauri",
 
-			Transport: "TauriChannel",
+		Transport: "TauriIPC",
 
-			Workbench: "Static",
-		},
+		Workbench: "Static",
+	},
 
 		Status: "renderer",
 
@@ -893,16 +893,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"Multi-workspace: several workspaces in one window; Mountain routes workspace channels; Wind renderer `TauriChannelClient`.",
 
 		Shape: {
-			Compile: ["Static", "ExtensionHost"],
+		Compile: ["Static", "ExtensionHost"],
 
-			ExtensionHost: "CocoonNode",
+		ExtensionHost: "CocoonNode",
 
-			Shell: "Tauri",
+		Shell: "Tauri",
 
-			Transport: "TauriChannel",
+		Transport: "TauriIPC",
 
-			Workbench: "Static",
-		},
+		Workbench: "Static",
+	},
 
 		Status: "renderer",
 
@@ -918,16 +918,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"Multi-host: per-workspace/extension/worker/remote hosts; Mountain routes by host kind; Wind renderer `TauriChannelClient`.",
 
 		Shape: {
-			Compile: ["Static", "ExtensionHost"],
+		Compile: ["Static", "ExtensionHostWorker"],
 
-			ExtensionHost: "CocoonNode",
+		ExtensionHost: "ExtensionHostWorker",
 
-			Shell: "Tauri",
+		Shell: "Tauri",
 
-			Transport: "TauriChannel",
+		Transport: "TauriIPC",
 
-			Workbench: "Static",
-		},
+		Workbench: "Static",
+	},
 
 		Status: "renderer",
 
@@ -941,16 +941,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"Remote tunnel: vanilla remote server/tunnel over WebSocket; vanilla workbench owns ServerWS; Wind renderer not in the path.",
 
 		Shape: {
-			Compile: ["Static"],
+		Compile: ["Static"],
 
-			ExtensionHost: "ServerNode",
+		ExtensionHost: "ServerNode",
 
-			Shell: "Tauri",
+		Shell: "Tauri",
 
-			Transport: "ServerWS",
+		Transport: "ServerWS",
 
-			Workbench: "RemoteWeb",
-		},
+		Workbench: "RemoteWeb",
+	},
 
 		Status: "declared",
 
@@ -964,16 +964,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"Portable single-file: bundled workbench in a single-file shell; Wind renderer `TauriChannelClient`.",
 
 		Shape: {
-			Compile: ["Static", "ExtensionHost"],
+		Compile: ["Static", "ExtensionHost"],
 
-			ExtensionHost: "CocoonNode",
+		ExtensionHost: "CocoonNode",
 
-			Shell: "Tauri",
+		Shell: "Tauri",
 
-			Transport: "TauriChannel",
+		Transport: "TauriIPC",
 
-			Workbench: "Bundled",
-		},
+		Workbench: "Embedded",
+	},
 
 		Status: "renderer",
 
@@ -989,16 +989,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"Offline/PWA: browser shell with bundled workbench and offline cache (service worker cache named by Wind's `__INCREMENT__` build id from Defines.ts); no Tauri renderer.",
 
 		Shape: {
-			Compile: ["Static", "ExtensionHost"],
+		Compile: ["Static", "ExtensionHostWorker"],
 
-			ExtensionHost: "CocoonNode",
+		ExtensionHost: "ExtensionHostWorker",
 
-			Shell: "Browser",
+		Shell: "Browser",
 
-			Transport: "None",
+		Transport: "None",
 
-			Workbench: "Bundled",
-		},
+		Workbench: "Bundled",
+	},
 
 		Status: "declared",
 
@@ -1012,16 +1012,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"Dev hot reload: browser Sky shell against the dev server; browser polyfill renderer.",
 
 		Shape: {
-			Compile: ["Static", "ExtensionHost"],
+		Compile: ["Static", "ExtensionHost"],
 
-			ExtensionHost: "CocoonNode",
+		ExtensionHost: "CocoonNode",
 
-			Shell: "Browser",
+		Shell: "Tauri",
 
-			Transport: "None",
+		Transport: "TauriIPC",
 
-			Workbench: "Sky",
-		},
+		Workbench: "Static",
+	},
 
 		Status: "declared",
 
@@ -1035,16 +1035,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"Test/smoke: bundled workbench in the Tauri shell; Wind renderer `TauriChannelClient`.",
 
 		Shape: {
-			Compile: ["Static", "ExtensionHost"],
+		Compile: ["Static", "ExtensionHost"],
 
-			ExtensionHost: "CocoonNode",
+		ExtensionHost: "CocoonNode",
 
-			Shell: "Tauri",
+		Shell: "Tauri",
 
-			Transport: "TauriChannel",
+		Transport: "TauriIPC",
 
-			Workbench: "Bundled",
-		},
+		Workbench: "Static",
+	},
 
 		Status: "renderer",
 
@@ -1058,16 +1058,16 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 			"Minimal shell: bundled workbench with no extension host; Wind renderer `TauriChannelClient`.",
 
 		Shape: {
-			Compile: ["Static"],
+		Compile: ["Static"],
 
-			ExtensionHost: "None",
+		ExtensionHost: "None",
 
-			Shell: "Tauri",
+		Shell: "Tauri",
 
-			Transport: "TauriChannel",
+		Transport: "TauriIPC",
 
-			Workbench: "Bundled",
-		},
+		Workbench: "Static",
+	},
 
 		Status: "renderer",
 

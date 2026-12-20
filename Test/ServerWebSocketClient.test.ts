@@ -179,6 +179,7 @@ describe("Wind ServerWS renderer client", () => {
 
 				const Server = new Ipc.ChannelServer(
 					ServerProtocol,
+
 					"renderer",
 				);
 
@@ -247,21 +248,31 @@ describe("Wind ServerWS renderer client", () => {
 	it("ServerWebSocketFactory selects ServerWebSocket only for ServerWS routes", () => {
 		for (const Id of [
 			"R1",
+
 			"R2",
+
+			"R11",
+
 			"R12",
+
 			"R20",
+
+			"R27",
+
 			"R28",
+
 			"R29",
-			"R33",
+
 			"R38",
 		]) {
 			expect(
 				ServerWebSocketFactory(ResolveRoute({ LandRoute: Id })),
+
 				Id,
 			).toBe("ServerWebSocket");
 		}
 
-		for (const Id of ["R5", "R7", "R15", "R30"]) {
+		for (const Id of ["R5", "R7", "R15", "R30", "R33"]) {
 			expect(
 				ServerWebSocketFactory(ResolveRoute({ LandRoute: Id })),
 
