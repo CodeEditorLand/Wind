@@ -61,11 +61,13 @@ describe("ChannelRouteTier environment", () => {
 		for (const [Prefix, Capability] of Object.entries(ChannelRouteTier)) {
 			expect(
 				Object.prototype.hasOwnProperty.call(Tiers, Capability),
+
 				`prefix ${Prefix} names unknown capability ${Capability}`,
 			).toBe(true);
 
 			expect(
 				typeof Tiers[Capability],
+
 				`capability ${Capability} resolves to a string tier value`,
 			).toBe("string");
 		}
@@ -77,6 +79,7 @@ describe("ChannelRouteTier environment", () => {
 		for (const Prefix of Object.keys(ChannelRouteTier)) {
 			expect(
 				Reachable.has(Prefix),
+
 				`tier prefix ${Prefix} is not a wire namespace, alias target or predicate prefix`,
 			).toBe(true);
 		}
