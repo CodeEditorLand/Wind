@@ -82,6 +82,7 @@ describe("Wind shim", () => {
 
 				Original: (
 					Method: string,
+
 					Params: unknown[],
 				) => Promise<unknown>,
 			) => Promise<unknown>;

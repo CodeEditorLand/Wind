@@ -134,8 +134,11 @@ describe("Wind downstream consumers", () => {
 					return [
 						path.join(
 							Root,
+
 							"Source",
+
 							"Configuration",
+
 							"Defines.ts",
 						),
 					];

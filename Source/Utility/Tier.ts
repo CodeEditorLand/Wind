@@ -2,6 +2,7 @@
 // Source: Element/Maintain/Configuration/Source/Codegen/Tier.rs
 
 // Allowed values per capability.
+
 export type TierRemoteProcedureCallValue = "gRPC" | "SharedMemory";
 
 export type TierHTTPProxyValue = "HandRolled" | "Hyper";
@@ -69,11 +70,9 @@ export type TierExtensionHostValue = "Process" | "Disabled";
 export type TierWebSocketValue = "Disabled" | "Mountain" | "Mist";
 
 // Resolution: injected tiers first, then the environment, then the default.
-const EnvMeta = ((import.meta as unknown as { env?: Record<string, string> })
-	.env ?? {}) as Record<string, string | undefined>;
+const EnvMeta = ((import.meta as unknown as { env?: Record<string, string> }).env ?? {}) as Record<string, string | undefined>;
 
-const Injected =
-	(globalThis as { __LandTiers?: Record<string, unknown> }).__LandTiers ?? {};
+const Injected = (globalThis as { __LandTiers?: Record<string, unknown> }).__LandTiers ?? {};
 
 const Pick = <T extends string>(Capability: string, Fallback: T): T => {
 	const FromInjected = Injected[Capability];

@@ -208,6 +208,7 @@ function createProxySetInterval(): typeof Originals.setInterval {
 
 			ActiveIntervals.set(
 				handle,
+
 				Originals.setInterval(fn, delay, ...args),
 			);
 
@@ -217,6 +218,7 @@ function createProxySetInterval(): typeof Originals.setInterval {
 
 		ActiveIntervals.set(
 			handle,
+
 			Originals.setInterval(callback, delay, ...args),
 		);
 

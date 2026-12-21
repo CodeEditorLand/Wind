@@ -371,6 +371,7 @@ const _TierWebSocket: string = _ReadTier("WebSocket") ?? "Disabled";
 const _RouteTier: Readonly<Record<string, string>> = Object.fromEntries(
 	Object.entries(ChannelRouteTier).map(([Prefix, Capability]) => [
 		Prefix,
+
 		_ReadTier(Capability) ?? "Mountain",
 	]),
 );

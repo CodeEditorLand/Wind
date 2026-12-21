@@ -194,6 +194,7 @@ describe("Wind preload", () => {
 
 		await (globalThis as any).window.vscode.ipcRenderer.invoke(
 			"MountainIPCInvoke",
+
 			{ method: "m" },
 		);
 
