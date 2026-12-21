@@ -600,4 +600,14 @@ export default {
 
 	ProfileStorageListenerOnDidChange: "profileStorageListener:onDidChange",
 
+	ChecksumChecksum: "checksum:checksum",
+
+	TelemetryAppenderLog: "telemetryAppender:log",
+
+	TelemetryAppenderFlush: "telemetryAppender:flush",
+
+	CustomEndpointTelemetryPublicLog: "customEndpointTelemetry:publicLog",
+
+	CustomEndpointTelemetryPublicLogError: "customEndpointTelemetry:publicLogError",
+
 } as const satisfies Readonly<Record<string, string>>;
