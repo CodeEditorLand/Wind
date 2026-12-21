@@ -9,14 +9,14 @@ local gates `Test/Boundary.test.ts` (10), `Test/Tiles.test.ts` (5),
 `Test/Preload.test.ts` (6), `Test/Install.test.ts` (5),
 `Test/FileSystem.test.ts` (6), `Test/Workbench.test.ts` (7),
 `Test/MistTransport.test.ts` (8), `Test/Shim.test.ts` (4),
-`Test/ShimInterceptors.test.ts` (5), `Test/Types.test.ts` (4), `Test/Tier.test.ts`
-(5), `Test/ResolveConfiguration.test.ts` (3), `Test/Consumers.test.ts` (3),
-`Test/Route.test.ts` (10), `Test/TauriChannelClient.test.ts` (3),
-`Test/RouteFamilies.test.ts` (10), `Test/RouteParity.test.ts` (5),
-`Test/ServerWebSocketClient.test.ts` (4), `Test/WebSocketTier.test.ts` (4),
-`Test/EmbeddedAssets.test.ts` (2), `Test/OfflineCache.test.ts` (4),
-`Test/RendererRegistry.test.ts` (5) and `Test/DisposableLeakTracker.test.ts`
-(5).
+`Test/ShimInterceptors.test.ts` (5), `Test/Types.test.ts` (4),
+`Test/Tier.test.ts` (5), `Test/ResolveConfiguration.test.ts` (3),
+`Test/Consumers.test.ts` (3), `Test/Route.test.ts` (10),
+`Test/TauriChannelClient.test.ts` (3), `Test/RouteFamilies.test.ts` (10),
+`Test/RouteParity.test.ts` (5), `Test/ServerWebSocketClient.test.ts` (4),
+`Test/WebSocketTier.test.ts` (4), `Test/EmbeddedAssets.test.ts` (2),
+`Test/OfflineCache.test.ts` (4), `Test/RendererRegistry.test.ts` (5) and
+`Test/DisposableLeakTracker.test.ts` (5).
 
 <table>
 	<tr>
@@ -275,7 +275,7 @@ graph TB
 | Component               | Path                                                                       | Description                                                                                                                                                                                                                                                                                       |
 | ----------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Preload                 | `Source/Preload.ts`                                                        | Atomic preload script: `window.vscode` (`context`, `ipcMessagePort`, `ipcRenderer`, `process`, `webFrame`, `webUtils`), subscription registry, `ipcMessagePort.acquire` handshake, `land-preload-ready`.                                                                                          |
-| Defines                 | `Source/Configuration/Defines.ts`                                          | Generated build-time defines consumed by the Rest compile (`--Define`).                                                                                                                                                                                                                            |
+| Defines                 | `Source/Configuration/Defines.ts`                                          | Generated build-time defines consumed by the Rest compile (`--Define`).                                                                                                                                                                                                                           |
 | tsconfig                | `Source/Configuration/tsconfig/Target/Compile.json`, `tsconfig.check.json` | Compile target and the type-check project used by `pnpm run type-check`.                                                                                                                                                                                                                          |
 | Main Process Service    | `Source/Service/TauriMainProcessService.ts`                                | `IMainProcessService`/`IChannel` over `MountainIPCInvoke`; tier gate, stub channels, `ChannelEventBridge`, `LocalFileSystemChannel` from `Generated/IPCStat.ts`, `performance.mark()` traces.                                                                                                     |
 | Correlation             | `Source/Service/Correlation.ts`                                            | Sender half of cancellation: `RequestWithCorrelation`, `Cancel` envelope, `CancelledError`, `CancellationTokenLike`.                                                                                                                                                                              |

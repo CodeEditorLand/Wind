@@ -1,8 +1,8 @@
 import { SelectTransport, TierOf, WindRoute } from "../Configuration/Route.js";
 import { ChannelEventBridge } from "../IPC/ChannelEvent.js";
 import { ResolveRoute } from "../IPC/ChannelRoute.js";
-import { MarkFileSystemError } from "../IPC/FileSystemError.js";
 import { StubChannels } from "../IPC/ChannelStub.js";
+import { MarkFileSystemError } from "../IPC/FileSystemError.js";
 // ── Shim imports ──
 import { IsEnabled } from "../Shim/Gate.js";
 import { createInterceptedInvoke } from "../Shim/IPCInterceptor.js";

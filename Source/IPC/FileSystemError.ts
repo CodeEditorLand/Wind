@@ -45,31 +45,31 @@ export function ClassifyFileSystemError(
 		Message.includes("not found")
 	) {
 		return {
-			name: "EntryNotFound (FileSystemError)",
-
 			code: "FileNotFound",
 
 			fileOperationResult: 1,
+
+			name: "EntryNotFound (FileSystemError)",
 		};
 	}
 
 	if (Message.includes("Permission denied") || Message.includes("EACCES")) {
 		return {
-			name: "NoPermissions (FileSystemError)",
-
 			code: "NoPermissions",
 
 			fileOperationResult: 6,
+
+			name: "NoPermissions (FileSystemError)",
 		};
 	}
 
 	if (Message.includes("File exists") || Message.includes("EEXIST")) {
 		return {
-			name: "EntryExists (FileSystemError)",
-
 			code: "FileExists",
 
 			fileOperationResult: 4,
+
+			name: "EntryExists (FileSystemError)",
 		};
 	}
 
@@ -91,8 +91,7 @@ export function MarkFileSystemError<T>(Cause: T): T {
 		return Cause;
 	}
 
-	const Wrapped: any =
-		Cause instanceof Error ? Cause : new Error(Message);
+	const Wrapped: any = Cause instanceof Error ? Cause : new Error(Message);
 
 	Wrapped.name = Mark.name;
 
