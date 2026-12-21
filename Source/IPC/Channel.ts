@@ -616,4 +616,12 @@ export default {
 
 	TestClearResults: "test:clearResults",
 
+	BrowserViewGroupGetBrowserViews: "browserViewGroup:getBrowserViews",
+
+	ExtensionGalleryManifestSet: "extensionGalleryManifest:setExtensionGalleryManifest",
+
+	V8InspectProfilingStart: "v8InspectProfiling:startProfiling",
+
+	V8InspectProfilingStop: "v8InspectProfiling:stopProfiling",
+
 } as const satisfies Readonly<Record<string, string>>;

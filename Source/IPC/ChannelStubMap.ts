@@ -12,14 +12,12 @@ export const StubRows: ReadonlyArray<StubRow> = [
 	{ Channel: "browserElements", Methods: {} },
 	{ Channel: "sandboxHelper", Methods: {} },
 	{ Channel: "mcpGateway", Methods: {} },
-	{ Channel: "browserViewGroup", Methods: {"getBrowserViews":[]} },
 	{ Channel: "extensionTipsService", Methods: {"getImportantExecutableBasedTips":[],"getOtherExecutableBasedTips":[],"getAllWorkSpacesTips":[],"getConfigBasedTips":[],"getImportantExecutableBasedTipsForExecutable":[]} },
 	{ Channel: "userDataSync", Methods: {"_getInitialData":[0,[],null],"accept":{"__Stub":"Undefined"},"resolveContent":null,"replace":{"__Stub":"Undefined"},"reset":{"__Stub":"Undefined"},"stop":{"__Stub":"Undefined"},"pull":{"__Stub":"Undefined"},"hasPreviouslySynced":false,"hasLocalData":false,"turnOn":{"__Stub":"Undefined"},"turnOff":{"__Stub":"Undefined"}} },
 	{ Channel: "userDataSyncAccount", Methods: {"_getInitialData":{"__Stub":"Undefined"},"getAccount":{"__Stub":"Undefined"}} },
 	{ Channel: "userDataSyncStoreManagement", Methods: {"_getInitialData":null} },
 	{ Channel: "userDataAutoSync", Methods: {"triggerSync":{"__Stub":"Undefined"},"turnOn":{"__Stub":"Undefined"},"turnOff":{"__Stub":"Undefined"}} },
 	{ Channel: "languageDetection", Methods: {"detectLanguage":null,"provideLanguageDetectionHints":{"fileExtensions":{"extensions":[]}}} },
-	{ Channel: "extensionGalleryManifest", Methods: {"setExtensionGalleryManifest":{"__Stub":"Undefined"}} },
 	{ Channel: "diagnostics", Methods: {"getWorkspaceFileExtensions":{"extensions":[]},"getDiagnostics":[],"getSystemInfo":{},"getPerformanceInfo":{},"reportWorkspaceStats":{"configFiles":[],"fileTypes":[],"launchConfigFiles":[]}} },
 	{ Channel: "languagePacks", Methods: {"getAvailableLanguages":[],"getInstalledLanguages":[],"getBuiltInExtensionTranslationsUri":{"__Stub":"Undefined"}} },
 	{ Channel: "userDataSyncUtil", Methods: {"resolveDefaultIgnoredSettings":[],"resolveUserKeybindings":{},"resolveFormattingOptions":{"eol":"\n","insertSpaces":true,"tabSize":4}} },
@@ -29,7 +27,6 @@ export const StubRows: ReadonlyArray<StubRow> = [
 	{ Channel: "remoteTunnel", Methods: {"getTunnelStatus":{"type":"disconnected"},"getMode":{"active":false},"initialize":{"type":"disconnected"},"startTunnel":{"type":"disconnected"},"stopTunnel":{"__Stub":"Undefined"},"getTunnelName":null,"getAccount":null,"getSessionToken":null} },
 	{ Channel: "sharedWebContentExtractor", Methods: {"readImage":{"__Stub":"Undefined"}} },
 	{ Channel: "playwright", Methods: {"__initialize":{"__Stub":"Undefined"},"click":{"__Stub":"Undefined"},"hover":{"__Stub":"Undefined"},"drag":{"__Stub":"Undefined"},"fill":{"__Stub":"Undefined"},"select":{"__Stub":"Undefined"},"screenshot":null,"snapshot":null,"evaluate":null} },
-	{ Channel: "v8InspectProfiling", Methods: {"startProfiling":"","stopProfiling":{"nodes":[],"samples":[],"timeDeltas":[],"startTime":0,"endTime":0}} },
 ];
 
 /** Turn `{"__Stub":"Undefined"}` / `{"__Stub":"Resolved","Value":...}` back 

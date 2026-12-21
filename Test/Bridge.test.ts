@@ -13,7 +13,7 @@
  *   extension install/uninstall and lifecycle rows resolve to the `SkyEvent`
  *   wire names; an unknown channel or event returns `undefined`.
  * - `StubChannels hydrates every stub row and never returns undefined for a
- *   listed method`: `v8InspectProfiling/startProfiling` is `""`, and the burned-
+ *   listed method`: `userDataSyncUtil/resolveDefaultIgnoredSettings` is `[]`, and the burned-
  *   down channels (`sign`, `keyboardLayout`, `externalTerminal`,
  *   `userDataProfiles`, `watcher`, `urlHandler`, `mcpManagement`) are absent;
  *   is a hydrated object, an unlisted channel is `undefined`.
@@ -88,7 +88,13 @@ describe("Wind bridge surfaces", () => {
 	});
 
 	it("StubChannels hydrates every stub row and never returns undefined for a listed method", () => {
-		expect(StubChannels["v8InspectProfiling"]?.["startProfiling"]).toBe("");
+		expect(StubChannels["userDataSyncUtil"]?.["resolveDefaultIgnoredSettings"]).toEqual([]);
+
+		expect(StubChannels["browserViewGroup"]).toBeUndefined();
+
+		expect(StubChannels["extensionGalleryManifest"]).toBeUndefined();
+
+		expect(StubChannels["v8InspectProfiling"]).toBeUndefined();
 
 		expect(StubChannels["sign"]).toBeUndefined();
 
