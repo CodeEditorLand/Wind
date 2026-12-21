@@ -288,11 +288,24 @@ export async function ResolveConfiguration(): Promise<ISandboxConfiguration> {
 		backupPath: undefined,
 
 		// Extension paths - tells VS Code's NativeExtensionsScannerService where
-		// to find built-in and user-installed extensions on disk. Mountain
-		// resolves the built-in root from the scan-path configuration; the
-		// page-origin layout is only a fallback when it did not answer.
+		// to find built-in and user-installed extensions on disk. On the
+		// embedded Tauri page the builtin extensions live in the served
+		// frontend tree at `/Static/extensions` (`AppRoot` is
+		// `/Static/Application/`, one level below `/Static`): Mountain's
+		// filesystem `builtinExtensionsPath` points at an empty
+		// `Contents/Resources/Static/Application/extensions` directory in the
+		// embedded bundle, so the page-relative path is used there. Non-Tauri
+		// hosts keep Mountain's resolved path, with the page layout as fallback.
 		builtinExtensionsPath:
-			Paths.builtinExtensionsPath || `${AppRoot}/extensions`,
+			IsTauri && AppRoot
+				? new URL(
+						"../extensions",
+
+						/^[a-z][a-z0-9+.-]*:\/\//i.test(AppRoot)
+							? AppRoot
+							: `http://local${AppRoot.startsWith("/") ? "" : "/"}${AppRoot}`,
+					).pathname
+				: Paths.builtinExtensionsPath || `${AppRoot}/extensions`,
 
 		colorScheme: { dark: true, highContrast: false },
 

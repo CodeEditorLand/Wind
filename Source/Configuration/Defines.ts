@@ -4,11 +4,15 @@
 export type DefineKind = "Dev" | "Build" | "Env";
 
 export const DefineTable: ReadonlyArray<{
+
 	Define: string;
+
 	Env: string;
+
 	Default: string;
+
 	Kind: DefineKind;
-}> = [/* 
+}> = [
 	{ Define: "__DEV__", Env: "NODE_ENV", Default: "production", Kind: "Dev" },
 	{ Define: "__INCREMENT__", Env: "NODE_ENV", Default: "production", Kind: "Build" },
 	{ Define: "__TRACK_DISPOSABLES__", Env: "NODE_ENV", Default: "production", Kind: "Dev" },
@@ -20,12 +24,13 @@ export const DefineTable: ReadonlyArray<{
 	{ Define: "import.meta.env.Render", Env: "Render", Default: "true", Kind: "Env" },
 	{ Define: "import.meta.env.Smoke", Env: "Smoke", Default: "", Kind: "Env" },
 	{ Define: "import.meta.env.Trace", Env: "Trace", Default: "all", Kind: "Env" },
- */];
+];
 
 /** Resolve the define vocabulary to esbuild/Vite `define` values. */
 export function ResolveDefines(
 	Env: Readonly<Record<string, string | undefined>>,
 ): Record<string, string> {
+
 	const Out: Record<string, string> = {};
 
 	for (const Row of DefineTable) {
