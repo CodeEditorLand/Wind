@@ -167,11 +167,7 @@ export interface Route {
 /** A partial route used by the profile/variant/overlay mapping tables. */
 type RouteShape = Pick<
 	Route,
-	| "Shell"
-	| "Workbench"
-	| "ExtensionHost"
-	| "Transport"
-	| "Compile"
+	"Shell" | "Workbench" | "ExtensionHost" | "Transport" | "Compile"
 >;
 
 /** A mapping row: route shape plus optional overlay/tier/flavor deltas. */
@@ -213,6 +209,42 @@ export const Profiles: Readonly<Record<string, MappingRow>> = {
 		Workbench: "Sky",
 	},
 
+	"debug-browser-bundled": {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Browser",
+
+		Transport: "None",
+
+		Workbench: "Bundled",
+	},
+
+	"debug-bundled": {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Bundled",
+	},
+
+	"debug-bundled-all": {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Bundled",
+	},
+
 	"debug-electron": {
 		Compile: ["Static", "ExtensionHost"],
 
@@ -237,31 +269,7 @@ export const Profiles: Readonly<Record<string, MappingRow>> = {
 		Workbench: "Bundled",
 	},
 
-	"debug-browser-bundled": {
-		Compile: ["Static", "ExtensionHost"],
-
-		ExtensionHost: "CocoonNode",
-
-		Shell: "Browser",
-
-		Transport: "None",
-
-		Workbench: "Bundled",
-	},
-
-	"debug-sessions-bundled": {
-		Compile: ["Static"],
-
-		ExtensionHost: "None",
-
-		Shell: "Browser",
-
-		Transport: "None",
-
-		Workbench: "Bundled",
-	},
-
-	"debug-workbench-bundled": {
+	"debug-embedded": {
 		Compile: ["Static", "ExtensionHost"],
 
 		ExtensionHost: "CocoonNode",
@@ -271,114 +279,6 @@ export const Profiles: Readonly<Record<string, MappingRow>> = {
 		Transport: "TauriChannel",
 
 		Workbench: "Bundled",
-	},
-
-	"debug-bundled-all": {
-		Compile: ["Static", "ExtensionHost"],
-
-		ExtensionHost: "CocoonNode",
-
-		Shell: "Tauri",
-
-		Transport: "TauriChannel",
-
-		Workbench: "Bundled",
-	},
-
-	"debug-mountain": {
-		Compile: ["Static", "ExtensionHost"],
-
-		ExtensionHost: "CocoonNode",
-
-		Shell: "Tauri",
-
-		Transport: "TauriChannel",
-
-		Workbench: "Sky",
-	},
-
-	"debug-server": {
-		Compile: ["Server"],
-
-		ExtensionHost: "ServerNode",
-
-		Shell: "Tauri",
-
-		Transport: "ServerWS",
-
-		Workbench: "Server",
-	},
-
-	"debug-static": {
-		Compile: ["Static"],
-
-		ExtensionHost: "None",
-
-		Shell: "Tauri",
-
-		Transport: "TauriChannel",
-
-		Workbench: "Static",
-	},
-
-	"debug-sidecar": {
-		Compile: ["Static", "ExtensionHost"],
-
-		ExtensionHost: "CocoonNode",
-
-		Shell: "Tauri",
-
-		Transport: "TauriChannel",
-
-		Workbench: "Static",
-	},
-
-	"debug-bundled": {
-		Compile: ["Static", "ExtensionHost"],
-
-		ExtensionHost: "CocoonNode",
-
-		Shell: "Tauri",
-
-		Transport: "TauriChannel",
-
-		Workbench: "Bundled",
-	},
-
-	"debug-ipc": {
-		Compile: ["IPC"],
-
-		ExtensionHost: "CocoonNode",
-
-		Shell: "Tauri",
-
-		Transport: "TauriChannel",
-
-		Workbench: "Bundled",
-	},
-
-	"debug-remote": {
-		Compile: ["Static"],
-
-		ExtensionHost: "ServerNode",
-
-		Shell: "Tauri",
-
-		Transport: "ServerWS",
-
-		Workbench: "RemoteWeb",
-	},
-
-	"debug-worker": {
-		Compile: ["Static"],
-
-		ExtensionHost: "WebWorker",
-
-		Shell: "Tauri",
-
-		Transport: "TauriChannel",
-
-		Workbench: "Static",
 	},
 
 	"debug-headless": {
@@ -393,7 +293,31 @@ export const Profiles: Readonly<Record<string, MappingRow>> = {
 		Workbench: "Server",
 	},
 
-	"debug-embedded": {
+	"debug-ipc": {
+		Compile: ["IPC"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Bundled",
+	},
+
+	"debug-minimal": {
+		Compile: ["Static"],
+
+		ExtensionHost: "None",
+
+		Shell: "Tauri",
+
+		Transport: "TauriIPC",
+
+		Workbench: "Embedded",
+	},
+
+	"debug-mountain": {
 		Compile: ["Static", "ExtensionHost"],
 
 		ExtensionHost: "CocoonNode",
@@ -401,6 +325,114 @@ export const Profiles: Readonly<Record<string, MappingRow>> = {
 		Shell: "Tauri",
 
 		Transport: "TauriChannel",
+
+		Workbench: "Sky",
+	},
+
+	"debug-remote": {
+		Compile: ["Static"],
+
+		ExtensionHost: "ServerNode",
+
+		Shell: "Tauri",
+
+		Transport: "ServerWS",
+
+		Workbench: "RemoteWeb",
+	},
+
+	"debug-server": {
+		Compile: ["Server"],
+
+		ExtensionHost: "ServerNode",
+
+		Shell: "Tauri",
+
+		Transport: "ServerWS",
+
+		Workbench: "Server",
+	},
+
+	"debug-sessions-bundled": {
+		Compile: ["Static"],
+
+		ExtensionHost: "None",
+
+		Shell: "Browser",
+
+		Transport: "None",
+
+		Workbench: "Bundled",
+	},
+
+	"debug-sidecar": {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Static",
+	},
+
+	"debug-sky": {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "TauriIPC",
+
+		Workbench: "Sky",
+	},
+
+	"debug-static": {
+		Compile: ["Static"],
+
+		ExtensionHost: "None",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Static",
+	},
+
+	"debug-workbench-bundled": {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Bundled",
+	},
+
+	"debug-worker": {
+		Compile: ["Static"],
+
+		ExtensionHost: "WebWorker",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Static",
+	},
+
+	"oxc-bundle": {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "TauriIPC",
 
 		Workbench: "Bundled",
 	},
@@ -417,40 +449,16 @@ export const Profiles: Readonly<Record<string, MappingRow>> = {
 		Workbench: "Sky",
 	},
 
-	release: {
+	"production-bundled": {
 		Compile: ["Static", "ExtensionHost"],
 
 		ExtensionHost: "CocoonNode",
 
 		Shell: "Tauri",
 
-		Transport: "TauriChannel",
+		Transport: "TauriIPC",
 
-		Workbench: "Sky",
-	},
-
-	"production-server": {
-		Compile: ["Server"],
-
-		ExtensionHost: "ServerNode",
-
-		Shell: "Tauri",
-
-		Transport: "ServerWS",
-
-		Workbench: "Server",
-	},
-
-	"production-sidecar": {
-		Compile: ["Static", "ExtensionHost"],
-
-		ExtensionHost: "CocoonNode",
-
-		Shell: "Tauri",
-
-		Transport: "TauriChannel",
-
-		Workbench: "Static",
+		Workbench: "Bundled",
 	},
 
 	"production-embedded": {
@@ -463,6 +471,18 @@ export const Profiles: Readonly<Record<string, MappingRow>> = {
 		Transport: "TauriChannel",
 
 		Workbench: "Bundled",
+	},
+
+	"production-headless": {
+		Compile: ["ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Node",
+
+		Transport: "WebSocketDirect",
+
+		Workbench: "None",
 	},
 
 	"production-ipc": {
@@ -489,7 +509,19 @@ export const Profiles: Readonly<Record<string, MappingRow>> = {
 		Workbench: "Bundled",
 	},
 
-	"release-server": {
+	"production-remote": {
+		Compile: ["Static"],
+
+		ExtensionHost: "ServerNode",
+
+		Shell: "Tauri",
+
+		Transport: "ServerWS",
+
+		Workbench: "RemoteWeb",
+	},
+
+	"production-server": {
 		Compile: ["Server"],
 
 		ExtensionHost: "ServerNode",
@@ -501,7 +533,7 @@ export const Profiles: Readonly<Record<string, MappingRow>> = {
 		Workbench: "Server",
 	},
 
-	"release-sidecar": {
+	"production-sidecar": {
 		Compile: ["Static", "ExtensionHost"],
 
 		ExtensionHost: "CocoonNode",
@@ -511,6 +543,42 @@ export const Profiles: Readonly<Record<string, MappingRow>> = {
 		Transport: "TauriChannel",
 
 		Workbench: "Static",
+	},
+
+	"production-sky": {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "TauriIPC",
+
+		Workbench: "Sky",
+	},
+
+	"production-worker": {
+		Compile: ["Static", "ExtensionHostWorker"],
+
+		ExtensionHost: "WebWorker",
+
+		Shell: "Tauri",
+
+		Transport: "TauriIPC",
+
+		Workbench: "Static",
+	},
+
+	release: {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Sky",
 	},
 
 	"release-embedded": {
@@ -549,28 +617,28 @@ export const Profiles: Readonly<Record<string, MappingRow>> = {
 		Workbench: "Bundled",
 	},
 
-	"web-browser": {
+	"release-server": {
 		Compile: ["Server"],
 
 		ExtensionHost: "ServerNode",
 
-		Shell: "Browser",
+		Shell: "Tauri",
 
 		Transport: "ServerWS",
 
 		Workbench: "Server",
 	},
 
-	"oxc-bundle": {
+	"release-sidecar": {
 		Compile: ["Static", "ExtensionHost"],
 
 		ExtensionHost: "CocoonNode",
 
 		Shell: "Tauri",
 
-		Transport: "TauriIPC",
+		Transport: "TauriChannel",
 
-		Workbench: "Bundled",
+		Workbench: "Static",
 	},
 
 	"swc-bundle": {
@@ -585,88 +653,16 @@ export const Profiles: Readonly<Record<string, MappingRow>> = {
 		Workbench: "Bundled",
 	},
 
-	"debug-minimal": {
-		Compile: ["Static"],
-
-		ExtensionHost: "None",
-
-		Shell: "Tauri",
-
-		Transport: "TauriIPC",
-
-		Workbench: "Embedded",
-	},
-
-	"debug-sky": {
-		Compile: ["Static", "ExtensionHost"],
-
-		ExtensionHost: "CocoonNode",
-
-		Shell: "Tauri",
-
-		Transport: "TauriIPC",
-
-		Workbench: "Sky",
-	},
-
-	"production-bundled": {
-		Compile: ["Static", "ExtensionHost"],
-
-		ExtensionHost: "CocoonNode",
-
-		Shell: "Tauri",
-
-		Transport: "TauriIPC",
-
-		Workbench: "Bundled",
-	},
-
-	"production-headless": {
-		Compile: ["ExtensionHost"],
-
-		ExtensionHost: "CocoonNode",
-
-		Shell: "Node",
-
-		Transport: "WebSocketDirect",
-
-		Workbench: "None",
-	},
-
-	"production-remote": {
-		Compile: ["Static"],
+	"web-browser": {
+		Compile: ["Server"],
 
 		ExtensionHost: "ServerNode",
 
-		Shell: "Tauri",
+		Shell: "Browser",
 
 		Transport: "ServerWS",
 
-		Workbench: "RemoteWeb",
-	},
-
-	"production-sky": {
-		Compile: ["Static", "ExtensionHost"],
-
-		ExtensionHost: "CocoonNode",
-
-		Shell: "Tauri",
-
-		Transport: "TauriIPC",
-
-		Workbench: "Sky",
-	},
-
-	"production-worker": {
-		Compile: ["Static", "ExtensionHostWorker"],
-
-		ExtensionHost: "WebWorker",
-
-		Shell: "Tauri",
-
-		Transport: "TauriIPC",
-
-		Workbench: "Static",
+		Workbench: "Server",
 	},
 };
 
@@ -710,6 +706,8 @@ export const ProfileRoutes: Readonly<Record<string, string>> = {
 
 	"production-server": "R2",
 
+	"production-sidecar": "R3",
+
 	"production-worker": "R10",
 
 	"release-embedded": "R30",
@@ -721,8 +719,6 @@ export const ProfileRoutes: Readonly<Record<string, string>> = {
 	"release-server": "R2",
 
 	"release-sidecar": "R3",
-
-	"production-sidecar": "R3",
 };
 
 /** The ten Sky shell variants, preserved as route mappings. */
@@ -745,42 +741,6 @@ export const ShellVariants: Readonly<Record<string, MappingRow>> = {
 		ExtensionHost: "CocoonNode",
 
 		Shell: "Browser",
-
-		Transport: "None",
-
-		Workbench: "Sky",
-	},
-
-	Electron: {
-		Compile: ["Static", "ExtensionHost"],
-
-		ExtensionHost: "CocoonNode",
-
-		Shell: "Electron",
-
-		Transport: "ElectronIPC",
-
-		Workbench: "Sky",
-	},
-
-	Mountain: {
-		Compile: ["Static", "ExtensionHost"],
-
-		ExtensionHost: "CocoonNode",
-
-		Shell: "Tauri",
-
-		Transport: "TauriChannel",
-
-		Workbench: "Sky",
-	},
-
-	Node: {
-		Compile: ["Static"],
-
-		ExtensionHost: "None",
-
-		Shell: "Node",
 
 		Transport: "None",
 
@@ -835,6 +795,30 @@ export const ShellVariants: Readonly<Record<string, MappingRow>> = {
 		Workbench: "Bundled",
 	},
 
+	Electron: {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Electron",
+
+		Transport: "ElectronIPC",
+
+		Workbench: "Sky",
+	},
+
+	Mountain: {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Sky",
+	},
+
 	"Mountain/WebviewHost": {
 		Compile: ["Static", "ExtensionHost"],
 
@@ -846,46 +830,22 @@ export const ShellVariants: Readonly<Record<string, MappingRow>> = {
 
 		Workbench: "Sky",
 	},
-};
 
-/** Named `LandRoute` presets (`Server`, `Sidecar`, `Static`, `IPC`, `Bundled`, `Remote`, `Legacy`). */
-export const RoutePresets: Readonly<Record<string, MappingRow>> = {
-	Server: {
-		Compile: ["Server"],
-
-		ExtensionHost: "ServerNode",
-
-		Shell: "Tauri",
-
-		Transport: "ServerWS",
-
-		Workbench: "Server",
-	},
-
-	Static: {
+	Node: {
 		Compile: ["Static"],
 
 		ExtensionHost: "None",
 
-		Shell: "Tauri",
+		Shell: "Node",
 
-		Transport: "TauriIPC",
+		Transport: "None",
 
-		Workbench: "Static",
+		Workbench: "Sky",
 	},
+};
 
-	Sidecar: {
-		Compile: ["Static", "ExtensionHost"],
-
-		ExtensionHost: "CocoonNode",
-
-		Shell: "Tauri",
-
-		Transport: "TauriIPC",
-
-		Workbench: "Static",
-	},
-
+/** Named `LandRoute` presets (`Server`, `Sidecar`, `Static`, `IPC`, `Bundled`, `Remote`, `Legacy`). */
+export const RoutePresets: Readonly<Record<string, MappingRow>> = {
 	Bundled: {
 		Compile: ["Static", "ExtensionHost"],
 
@@ -896,116 +856,6 @@ export const RoutePresets: Readonly<Record<string, MappingRow>> = {
 		Transport: "TauriIPC",
 
 		Workbench: "Bundled",
-	},
-
-	Ipc: {
-		Compile: ["IPC"],
-
-		ExtensionHost: "CocoonNode",
-
-		Shell: "Tauri",
-
-		Transport: "TauriChannel",
-
-		Workbench: "Bundled",
-	},
-
-	IPC: {
-		Compile: ["IPC"],
-
-		ExtensionHost: "CocoonNode",
-
-		Shell: "Tauri",
-
-		Transport: "TauriChannel",
-
-		Workbench: "Bundled",
-
-		// Alias of `Ipc` (Wind legacy spelling).
-	},
-
-	Remote: {
-		Compile: ["Static"],
-
-		ExtensionHost: "ServerNode",
-
-		Shell: "Tauri",
-
-		Transport: "ServerWS",
-
-		Workbench: "RemoteWeb",
-	},
-
-	Legacy: {
-		Compile: ["Static", "ExtensionHost"],
-
-		ExtensionHost: "CocoonNode",
-
-		Shell: "Tauri",
-
-		Transport: "TauriEvents",
-
-		Workbench: "Sky",
-	},
-
-	Embedded: {
-		Compile: ["Static", "ExtensionHost"],
-
-		ExtensionHost: "CocoonNode",
-
-		Shell: "Tauri",
-
-		Transport: "TauriIPC",
-
-		Workbench: "Embedded",
-	},
-
-	Minimal: {
-		Compile: ["Static"],
-
-		ExtensionHost: "None",
-
-		Shell: "Tauri",
-
-		Transport: "TauriIPC",
-
-		Workbench: "Embedded",
-	},
-
-	Headless: {
-		Compile: ["ExtensionHost"],
-
-		ExtensionHost: "CocoonNode",
-
-		Shell: "Node",
-
-		Transport: "WebSocketDirect",
-
-		Workbench: "None",
-	},
-
-	HeadlessWorker: {
-		Compile: ["Static", "ExtensionHostWorker"],
-
-		ExtensionHost: "WebWorker",
-
-		Shell: "Node",
-
-		Transport: "WebSocketDirect",
-
-		Workbench: "None",
-	},
-
-	Worker: {
-		Compile: ["Static", "ExtensionHostWorker"],
-
-		ExtensionHost: "WebWorker",
-
-		Shell: "Tauri",
-
-		Transport: "TauriIPC",
-
-		Workbench: "Static",
 	},
 
 	Electron: {
@@ -1020,31 +870,7 @@ export const RoutePresets: Readonly<Record<string, MappingRow>> = {
 		Workbench: "Desktop",
 	},
 
-	ServerBrowser: {
-		Compile: ["Server"],
-
-		ExtensionHost: "ServerNode",
-
-		Shell: "Browser",
-
-		Transport: "ServerWS",
-
-		Workbench: "Server",
-	},
-
-	ServerNode: {
-		Compile: ["Server"],
-
-		ExtensionHost: "ServerNode",
-
-		Shell: "Node",
-
-		Transport: "ServerWS",
-
-		Workbench: "Server",
-	},
-
-	Sky: {
+	Embedded: {
 		Compile: ["Static", "ExtensionHost"],
 
 		ExtensionHost: "CocoonNode",
@@ -1053,33 +879,7 @@ export const RoutePresets: Readonly<Record<string, MappingRow>> = {
 
 		Transport: "TauriIPC",
 
-		Workbench: "Sky",
-	},
-
-	WorkerBrowser: {
-		Compile: ["Static", "ExtensionHostWorker"],
-
-		ExtensionHost: "WebWorker",
-
-		Shell: "Browser",
-
-		Transport: "WebSocketDirect",
-
-		Workbench: "Bundled",
-	},
-
-	Offline: {
-		Axes: { Offline: true },
-
-		Compile: ["Static", "ExtensionHost"],
-
-		ExtensionHost: "CocoonNode",
-
-		Shell: "Browser",
-
-		Transport: "None",
-
-		Workbench: "Bundled",
+		Workbench: "Embedded",
 	},
 
 	Grove: {
@@ -1106,25 +906,210 @@ export const RoutePresets: Readonly<Record<string, MappingRow>> = {
 		Workbench: "Bundled",
 	},
 
+	Headless: {
+		Compile: ["ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Node",
+
+		Transport: "WebSocketDirect",
+
+		Workbench: "None",
+	},
+
+	HeadlessWorker: {
+		Compile: ["Static", "ExtensionHostWorker"],
+
+		ExtensionHost: "WebWorker",
+
+		Shell: "Node",
+
+		Transport: "WebSocketDirect",
+
+		Workbench: "None",
+	},
+
+	IPC: {
+		Compile: ["IPC"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Bundled",
+
+		// Alias of `Ipc` (Wind legacy spelling).
+	},
+
+	Ipc: {
+		Compile: ["IPC"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "TauriChannel",
+
+		Workbench: "Bundled",
+	},
+
+	Legacy: {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "TauriEvents",
+
+		Workbench: "Sky",
+	},
+
+	Minimal: {
+		Compile: ["Static"],
+
+		ExtensionHost: "None",
+
+		Shell: "Tauri",
+
+		Transport: "TauriIPC",
+
+		Workbench: "Embedded",
+	},
+
+	Offline: {
+		Axes: { Offline: true },
+
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Browser",
+
+		Transport: "None",
+
+		Workbench: "Bundled",
+	},
+
+	Remote: {
+		Compile: ["Static"],
+
+		ExtensionHost: "ServerNode",
+
+		Shell: "Tauri",
+
+		Transport: "ServerWS",
+
+		Workbench: "RemoteWeb",
+	},
+
+	Server: {
+		Compile: ["Server"],
+
+		ExtensionHost: "ServerNode",
+
+		Shell: "Tauri",
+
+		Transport: "ServerWS",
+
+		Workbench: "Server",
+	},
+
+	ServerBrowser: {
+		Compile: ["Server"],
+
+		ExtensionHost: "ServerNode",
+
+		Shell: "Browser",
+
+		Transport: "ServerWS",
+
+		Workbench: "Server",
+	},
+
+	ServerNode: {
+		Compile: ["Server"],
+
+		ExtensionHost: "ServerNode",
+
+		Shell: "Node",
+
+		Transport: "ServerWS",
+
+		Workbench: "Server",
+	},
+
+	Sidecar: {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "TauriIPC",
+
+		Workbench: "Static",
+	},
+
+	Sky: {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "TauriIPC",
+
+		Workbench: "Sky",
+	},
+
+	Static: {
+		Compile: ["Static"],
+
+		ExtensionHost: "None",
+
+		Shell: "Tauri",
+
+		Transport: "TauriIPC",
+
+		Workbench: "Static",
+	},
+
+	Worker: {
+		Compile: ["Static", "ExtensionHostWorker"],
+
+		ExtensionHost: "WebWorker",
+
+		Shell: "Tauri",
+
+		Transport: "TauriIPC",
+
+		Workbench: "Static",
+	},
+
+	WorkerBrowser: {
+		Compile: ["Static", "ExtensionHostWorker"],
+
+		ExtensionHost: "WebWorker",
+
+		Shell: "Browser",
+
+		Transport: "WebSocketDirect",
+
+		Workbench: "Bundled",
+	},
 };
 
 /** Every existing flavor overlay, preserved with its tier/`ProductFlavor` delta. */
 export const Overlays: Readonly<Record<string, MappingRow>> = {
-	RustOnly: {
-		Flavor: ["RustOnly"],
+	Bundled: { Flavor: ["Bundled"], Tiers: { Shim: "None" } },
 
-		ProductFlavor: "IWTAMMMMMM",
+	Diagnostics: { Flavor: ["Diagnostics"] },
 
-		Tiers: { IPC: "Mountain" },
-	},
-
-	NodeFirst: {
-		Flavor: ["NodeFirst"],
-
-		ProductFlavor: "INTNNNNNNN",
-
-		Tiers: { IPC: "Node" },
-	},
+	Extensions: { Flavor: ["Extensions"] },
 
 	Full: {
 		Flavor: ["Full"],
@@ -1134,21 +1119,15 @@ export const Overlays: Readonly<Record<string, MappingRow>> = {
 		Tiers: { IPC: "NodeDeferred" },
 	},
 
-	Bundled: { Flavor: ["Bundled"], Tiers: { Shim: "None" } },
-
-	Shim: {
-		Flavor: ["Shim"],
-
-		ProductFlavor: "IWTNMMMMMMS",
-
-		Tiers: { Shim: "Proxy" },
-	},
-
-	Diagnostics: { Flavor: ["Diagnostics"] },
-
-	Extensions: { Flavor: ["Extensions"] },
-
 	Node: { Flavor: ["Node"] },
+
+	NodeFirst: {
+		Flavor: ["NodeFirst"],
+
+		ProductFlavor: "INTNNNNNNN",
+
+		Tiers: { IPC: "Node" },
+	},
 
 	PostHog: { Flavor: ["PostHog"] },
 
@@ -1162,15 +1141,31 @@ export const Overlays: Readonly<Record<string, MappingRow>> = {
 
 	"Production.Node": { Flavor: ["Production.Node"] },
 
-	"Production.Telemetry": { Flavor: ["Production.Telemetry"] },
-
-	Telemetry: { Flavor: ["Telemetry"] },
-
 	"Production.Shim": {
 		Flavor: ["Production.Shim"],
 
 		Tiers: { Shim: "Proxy" },
 	},
+
+	"Production.Telemetry": { Flavor: ["Production.Telemetry"] },
+
+	RustOnly: {
+		Flavor: ["RustOnly"],
+
+		ProductFlavor: "IWTAMMMMMM",
+
+		Tiers: { IPC: "Mountain" },
+	},
+
+	Shim: {
+		Flavor: ["Shim"],
+
+		ProductFlavor: "IWTNMMMMMMS",
+
+		Tiers: { Shim: "Proxy" },
+	},
+
+	Telemetry: { Flavor: ["Telemetry"] },
 };
 
 /** Default `ProductFlavor` when the environment does not set one. */
@@ -1183,8 +1178,10 @@ declare const __LandTier_Shim__: string;
 
 function ProcessEnv(): Record<string, string | undefined> {
 	try {
-		return (globalThis as { process?: { env?: Record<string, string> } })
-			.process?.env ?? {};
+		return (
+			(globalThis as { process?: { env?: Record<string, string> } })
+				.process?.env ?? {}
+		);
 	} catch {
 		return {};
 	}
@@ -1200,7 +1197,9 @@ function CurrentEnv(): Record<string, string | undefined> {
 }
 
 /** Map `TierExtensionHost` to the route's ExtensionHost value. */
-function ExtensionHostOf(TierExtensionHost: string | undefined): ExtensionHostValue {
+function ExtensionHostOf(
+	TierExtensionHost: string | undefined,
+): ExtensionHostValue {
 	if (TierExtensionHost === "WebWorker") return "WebWorker";
 
 	if (TierExtensionHost === "Disabled") return "None";
@@ -1214,10 +1213,15 @@ function CompileOf(Value: string | undefined): CompileValue[] {
 
 	const Known: CompileValue[] = [
 		"Server",
+
 		"Static",
+
 		"ExtensionHost",
+
 		"ExtensionHostWorker",
+
 		"IPC",
+
 		"Desktop",
 	];
 
@@ -1229,7 +1233,9 @@ function CompileOf(Value: string | undefined): CompileValue[] {
 }
 
 /** Merge injected tiers and `Tier*` keys from `Env` over the generated `Tier` defaults. */
-function TiersOf(Env: Record<string, string | undefined>): Record<string, string> {
+function TiersOf(
+	Env: Record<string, string | undefined>,
+): Record<string, string> {
 	const Out: Record<string, string> = { ...Tier };
 
 	// `globalThis.__LandTiers` is the runtime injection point used by tests and
@@ -1241,7 +1247,8 @@ function TiersOf(Env: Record<string, string | undefined>): Record<string, string
 	for (const [Key, Value] of Object.entries(Injected)) {
 		if (typeof Value !== "string" || Value.length === 0) continue;
 
-		const Name = Key.startsWith("Tier") && Key.length > 4 ? Key.slice(4) : Key;
+		const Name =
+			Key.startsWith("Tier") && Key.length > 4 ? Key.slice(4) : Key;
 
 		Out[Name] = Value;
 	}
@@ -1277,12 +1284,14 @@ function DigestOf(Text: string): string {
  * Validate a route record against the route invariants.
  * Returns one message per violation, each naming the offending field.
  */
-export function ValidateRoute(Route: Pick<
-	Route,
-	"Shell" | "Workbench" | "ExtensionHost" | "Transport" | "Compile"
-> & {
-	readonly Axes?: RouteAxes;
-}): string[] {
+export function ValidateRoute(
+	Route: Pick<
+		Route,
+		"Shell" | "Workbench" | "ExtensionHost" | "Transport" | "Compile"
+	> & {
+		readonly Axes?: RouteAxes;
+	},
+): string[] {
 	const Errors: string[] = [];
 
 	if (Route.Workbench === "Server") {
@@ -1371,7 +1380,9 @@ export function ValidateRoute(Route: Pick<
 
 	if (Axes !== undefined) {
 		if (Axes.Windows === "Multi" && Route.Shell === "Node") {
-			Errors.push("Axes.Windows=Multi requires a windowed Shell (got Node)");
+			Errors.push(
+				"Axes.Windows=Multi requires a windowed Shell (got Node)",
+			);
 		}
 
 		if (Axes.Workspace === "Multi" && Route.Shell === "Node") {
@@ -1421,7 +1432,8 @@ export function ResolveRoute(
 	const Profile = Env["LandProfile"] ?? Env["Profile"];
 
 	const Preset = Env["LandRoute"]
-		? (RoutePresets[Env["LandRoute"]!] ?? RouteCatalog[Env["LandRoute"]!]?.Shape)
+		? (RoutePresets[Env["LandRoute"]!] ??
+			RouteCatalog[Env["LandRoute"]!]?.Shape)
 		: undefined;
 
 	const CatalogEntry = Env["LandRoute"]
@@ -1444,18 +1456,21 @@ export function ResolveRoute(
 			? []
 			: Variant.split(/[+,]/)
 					.map((Each) => Each.trim())
-					.filter((Each) => Each.length > 0 && Overlays[Each] !== undefined);
+					.filter(
+						(Each) =>
+							Each.length > 0 && Overlays[Each] !== undefined,
+					);
 
 	const Base: MappingRow = Manifest
 		? {
 				...(Preset ?? {}),
 
-				...(Profile ? Profiles[Profile] ?? {} : {}),
+				...(Profile ? (Profiles[Profile] ?? {}) : {}),
 			}
 		: {
 				...(NamedVariant ?? ShellVariants[DefaultVariant]!),
 
-				...(Profile ? Profiles[Profile] ?? {} : {}),
+				...(Profile ? (Profiles[Profile] ?? {}) : {}),
 			};
 
 	const Flavor = (
@@ -1469,7 +1484,8 @@ export function ResolveRoute(
 
 	const Tiers = TiersOf(Env);
 
-	let ProductFlavor = Env["ProductFlavor"] ?? Base.ProductFlavor ?? DefaultProductFlavor;
+	let ProductFlavor =
+		Env["ProductFlavor"] ?? Base.ProductFlavor ?? DefaultProductFlavor;
 
 	for (const Name of Flavor) {
 		const Overlay = Overlays[Name];
@@ -1485,9 +1501,7 @@ export function ResolveRoute(
 		}
 	}
 
-	const Shell = (Env["LandShell"] ??
-		Base.Shell ??
-		"Tauri") as ShellValue;
+	const Shell = (Env["LandShell"] ?? Base.Shell ?? "Tauri") as ShellValue;
 
 	const Workbench = (Env["LandWorkbench"] ??
 		Base.Workbench ??
@@ -1496,7 +1510,7 @@ export function ResolveRoute(
 	const ExtensionHost = (Env["LandExtensionHost"] ??
 		(Env["TierExtensionHost"] !== undefined
 			? ExtensionHostOf(Env["TierExtensionHost"])
-			: Base.ExtensionHost ?? "CocoonNode")) as ExtensionHostValue;
+			: (Base.ExtensionHost ?? "CocoonNode"))) as ExtensionHostValue;
 
 	const Transport = (Env["LandTransport"] ??
 		Base.Transport ??
@@ -1504,11 +1518,12 @@ export function ResolveRoute(
 
 	const LegacyCompile = Base.Compile ?? ["Static"];
 
-	const Compile = Env["LandCompile"] !== undefined
-		? CompileOf(Env["LandCompile"])
-		: ExtensionHost === "None" && !Manifest
-			? LegacyCompile.filter((Each) => Each !== "ExtensionHost")
-			: LegacyCompile;
+	const Compile =
+		Env["LandCompile"] !== undefined
+			? CompileOf(Env["LandCompile"])
+			: ExtensionHost === "None" && !Manifest
+				? LegacyCompile.filter((Each) => Each !== "ExtensionHost")
+				: LegacyCompile;
 
 	// Route-inherent ExtensionHost tier: a route without an extension host
 	// reports `Disabled`, every hosted route reports `Process`. An explicit
@@ -1553,7 +1568,7 @@ export function ResolveRoute(
 		Offline:
 			Env["LandOffline"] !== undefined
 				? Env["LandOffline"] === "true" || Env["LandOffline"] === "1"
-				: BaseAxes.Offline ?? DefaultAxes.Offline,
+				: (BaseAxes.Offline ?? DefaultAxes.Offline),
 
 		Windows: (Env["LandWindows"] ??
 			BaseAxes.Windows ??
@@ -1639,9 +1654,7 @@ export interface TransportSelection {
 	 * legacy `Sky` workbench / `TauriEvents` route; `None` = not Wind's path.
 	 */
 	readonly MainProcessService:
-		| "TauriChannelClient"
-		| "TauriMainProcessService"
-		| "None";
+		"TauriChannelClient" | "TauriMainProcessService" | "None";
 }
 
 /**

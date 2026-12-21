@@ -23,8 +23,8 @@
 import { deepmerge } from "deepmerge-ts";
 import type { BuildOptions } from "esbuild";
 
-import * as Environment from "../Constant/EnvironmentConstant.js";
 import { ResolveDefines } from "../../Defines.js";
+import * as Environment from "../Constant/EnvironmentConstant.js";
 import BaseConfig from "./BaseConfig.js";
 
 /**
@@ -34,7 +34,6 @@ export default async function targetConfig(
 	Current: BuildOptions,
 ): Promise<BuildOptions> {
 	const merged = deepmerge(BaseConfig, {
-		outdir: "Target",
 		// The define vocabulary is generated from `Common/.../Build/Define.rs`
 		// (`ResolveDefines`), shared with Sky's astro config and Cocoon.
 		define: {
@@ -43,9 +42,10 @@ export default async function targetConfig(
 			// Build-time shim level (`TierShim`), read by `Shim/Gate.ts`.
 			// Defaults to `"None"`; `"Proxy" | "Replace" | "Own" | "Preempt"`
 			// enables the shim gate.
-			__LandTier_Shim__: JSON.stringify(process.env["TierShim"] ?? "None"),
+			__LandTier_Shim__: JSON.stringify(
+				process.env["TierShim"] ?? "None",
+			),
 		},
-		treeShaking: !Environment.On,
 		entryPoints: (
 			await import("@playform/build/Target/Function/Entry.js")
 		).default(Current, [
@@ -55,8 +55,9 @@ export default async function targetConfig(
 
 			"Source/Configuration/Defines.ts",
 		]),
-		platform: "browser",
 		outbase: "Source",
+		outdir: "Target",
+		platform: "browser",
 		plugins: Environment.Compile
 			? deepmerge(Current.plugins || [], [
 					{
@@ -89,6 +90,7 @@ export default async function targetConfig(
 					},
 				])
 			: [],
+		treeShaking: !Environment.On,
 	});
 
 	return merged as unknown as BuildOptions;

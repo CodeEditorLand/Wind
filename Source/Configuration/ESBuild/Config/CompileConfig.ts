@@ -29,9 +29,9 @@ const Merge = (await import("deepmerge-ts")).deepmergeCustom({
  */
 export default async (Current: BuildOptions): Promise<BuildOptions> =>
 	(await Merge(await TargetConfig(Current), {
+		allowOverwrite: true,
 		bundle: true,
 		outbase: "Target",
-		tsconfig: "Configuration/tsconfig/Target/Compile.json",
 		plugins: [],
-		allowOverwrite: true,
+		tsconfig: "Configuration/tsconfig/Target/Compile.json",
 	} as any)) as BuildOptions;
