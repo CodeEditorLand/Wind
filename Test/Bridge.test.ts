@@ -310,6 +310,21 @@ describe("Wind bridge surfaces", () => {
 			redirectTo: "Wind",
 		});
 
+		expect(SwallowMap.decide("MountainIPCInvoke")).toEqual({
+			action: "SWALLOW",
+			redirectTo: "Mountain",
+		});
+
+		expect(SwallowMap.decide("telemetry:*")).toEqual({
+			action: "DISCARD",
+			redirectTo: "None",
+		});
+
+		expect(SwallowMap.decide("telemetry:event")).toEqual({
+			action: "DISCARD",
+			redirectTo: "None",
+		});
+
 		expect(SwallowMap.decide("product:get")).toEqual({
 			action: "SWALLOW",
 			redirectTo: "Mountain",

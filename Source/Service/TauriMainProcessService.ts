@@ -392,9 +392,18 @@ const _TierWebSocket: string = _ReadTier("WebSocket") ?? "Disabled";
 const _TierEncryption = _ReadTier("Encryption") ?? "Mountain";
 
 // Map RoutePrefix → effective tier. Mirrors the Mountain-side dispatch in
-// `Element/Mountain/Source/IPC/WindServiceHandlers/mod.rs` so per-channel
-// routing stays bidirectional. RoutePrefix values come from
+// `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch.rs`
+// so per-channel routing stays bidirectional. RoutePrefix values come from
 // `ResolveRoute` (`../IPC/ChannelRoute.js`).
+//
+// Generator gap: no generated table carries the prefix → tier mapping.
+// `Utility/Tier.ts` carries only the per-capability allowed values/defaults
+// and `IPC/ChannelRouteMap.ts` carries only aliases and predicate prefixes.
+// Until Maintain Codegen emits a prefix → tier-capability mirror from a single
+// Rust registry (for example a `Route::Tier` table in
+// `Element/Common/Configuration/Source/IPC/Channel.rs` projected like
+// `ChannelRouteMap`), this map stays hand-authored and must be kept in sync
+// with Mountain's dispatch.
 /** Route prefix → the tier that serves it; unknown prefixes fall to `_TierIPC`. */
 const _RouteTier: Readonly<Record<string, string>> = {
 	auth: _TierAuth,
