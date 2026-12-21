@@ -32,15 +32,11 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import Channel from "../Source/IPC/Channel.js";
-
 import { ResolveRoute } from "../Source/IPC/ChannelRoute.js";
-
 import { StubChannels } from "../Source/IPC/ChannelStub.js";
-
 import { TauriMainProcessService } from "../Source/Service/TauriMainProcessService.js";
 
 const Calls: {
-
 	Command: string;
 
 	Args: Record<string, unknown> | undefined;
@@ -102,23 +98,25 @@ describe("NoopChannels", () => {
 			StubChannels[ChannelName] !== undefined &&
 			Object.prototype.hasOwnProperty.call(
 				StubChannels[ChannelName],
+
 				Command,
 			);
 
 		expect(
 			Shadowed(
 				"meteredConnection",
+
 				"SetIsBrowserConnectionMetered",
 			),
 		).toBe(false);
 
-		expect(
-			Shadowed("browserView", "updateWindowConfiguration"),
-		).toBe(false);
+		expect(Shadowed("browserView", "updateWindowConfiguration")).toBe(
+			false,
+		);
 
-		expect(
-			Shadowed("keyboardLayout", "setWaylandKeymapDefault"),
-		).toBe(false);
+		expect(Shadowed("keyboardLayout", "setWaylandKeymapDefault")).toBe(
+			false,
+		);
 	});
 
 	it("no-op calls forward to Mountain and preserve the null result", async () => {
@@ -154,7 +152,9 @@ describe("NoopChannels", () => {
 
 		expect(Methods).toEqual([
 			"meteredConnection:SetIsBrowserConnectionMetered",
+
 			"browserView:updateWindowConfiguration",
+
 			"keyboardLayout:setWaylandKeymapDefault",
 		]);
 

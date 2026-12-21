@@ -42,195 +42,255 @@ const SupplementRules: readonly SwallowRule[] = [
 	// ── Status Bar ──
 	{
 		action: "SWALLOW",
+
 		pattern: "statusbar:",
+
 		redirectTo: "Wind",
 	},
 
 	{
 		action: "SWALLOW",
+
 		pattern: "$setStatusBarMessage",
+
 		redirectTo: "Wind",
 	},
 
 	{
 		action: "SWALLOW",
+
 		pattern: "$disposeStatusBarMessage",
+
 		redirectTo: "Wind",
 	},
 
 	// ── SCM / Source Control ──
 	{
 		action: "SWALLOW",
+
 		pattern: "scm:",
+
 		redirectTo: "Cocoon",
 	},
 
 	{
 		action: "SWALLOW",
+
 		pattern: "$scm:",
+
 		redirectTo: "Cocoon",
 	},
 
 	// ── Search ──
 	{
 		action: "SWALLOW",
+
 		pattern: "search:",
+
 		redirectTo: "Mountain",
 	},
 
 	{
 		action: "SWALLOW",
+
 		pattern: "workspace:find",
+
 		redirectTo: "Mountain",
 	},
 
 	// ── Terminal ──
 	{
 		action: "SWALLOW",
+
 		pattern: "terminal:",
+
 		redirectTo: "Mountain",
 	},
 
 	// ── Output ──
 	{
 		action: "SWALLOW",
+
 		pattern: "output:",
+
 		redirectTo: "Mountain",
 	},
 
 	{
 		action: "SWALLOW",
+
 		pattern: "sky:output",
+
 		redirectTo: "Mountain",
 	},
 
 	// ── File System ──
 	{
 		action: "SWALLOW",
+
 		pattern: Channel.FileRead,
+
 		redirectTo: "Mountain",
 	},
 
 	{
 		action: "SWALLOW",
+
 		pattern: Channel.FileWrite,
+
 		redirectTo: "Mountain",
 	},
 
 	{
 		action: "SWALLOW",
+
 		pattern: Channel.FileStat,
+
 		redirectTo: "Mountain",
 	},
 
 	{
 		action: "SWALLOW",
+
 		pattern: Channel.FileDelete,
+
 		redirectTo: "Mountain",
 	},
 
 	{
 		action: "SWALLOW",
+
 		pattern: Channel.FileMkdir,
+
 		redirectTo: "Mountain",
 	},
 
 	{
 		action: "SWALLOW",
+
 		pattern: Channel.FileReaddir,
+
 		redirectTo: "Mountain",
 	},
 
 	// ── Notifications ──
 	{
 		action: "SWALLOW",
+
 		pattern: "notification:",
+
 		redirectTo: "Wind",
 	},
 
 	// ── Dialogs ──
 	{
 		action: "SWALLOW",
+
 		pattern: "dialog:",
+
 		redirectTo: "Mountain",
 	},
 
 	{
 		action: "SWALLOW",
+
 		pattern: "showOpenDialog",
+
 		redirectTo: "Mountain",
 	},
 
 	{
 		action: "SWALLOW",
+
 		pattern: "showSaveDialog",
+
 		redirectTo: "Mountain",
 	},
 
 	// ── Quick Input / Quick Pick ──
 	{
 		action: "SWALLOW",
+
 		pattern: "quickInput:",
+
 		redirectTo: "Wind",
 	},
 
 	{
 		action: "SWALLOW",
+
 		pattern: "quickpick:",
+
 		redirectTo: "Wind",
 	},
 
 	// ── Keybindings ──
 	{
 		action: "SWALLOW",
+
 		pattern: "keybinding:",
+
 		redirectTo: "Wind",
 	},
 
 	// ── Themes ──
 	{
 		action: "SWALLOW",
+
 		pattern: "theme:",
+
 		redirectTo: "Wind",
 	},
 
 	{
 		action: "SWALLOW",
+
 		pattern: "workbenchTheme:",
+
 		redirectTo: "Wind",
 	},
 
 	// ── Configuration ──
 	{
 		action: "SWALLOW",
+
 		pattern: "configuration:",
+
 		redirectTo: "Wind",
 	},
 
 	// ── Telemetry (Microsoft) ──
 	{
 		action: "DISCARD",
+
 		pattern: "telemetry:",
+
 		redirectTo: "None",
 	},
 
 	// ── Extension Gallery ──
 	{
 		action: "SWALLOW",
+
 		pattern: "extensionsGallery:",
+
 		redirectTo: "Wind",
 	},
 
 	{
 		action: "SWALLOW",
+
 		pattern: "extensionGallery:",
+
 		redirectTo: "Wind",
 	},
 
 	// ── Product Identity ──
 	{
 		action: "SWALLOW",
+
 		pattern: "product:",
+
 		redirectTo: "Mountain",
 	},
 ];
