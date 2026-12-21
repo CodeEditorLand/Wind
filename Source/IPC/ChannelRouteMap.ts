@@ -2,17 +2,17 @@
 // TS mirror of the `Route` module in Element/Common/Configuration/Source/IPC/Channel.rs (single source of truth; add entries there, never here).
 
 export const ChannelRouteAlias: Readonly<Record<string, string>> = {
-	localFilesystem: "file",
-
-	localFileSystem: "file",
-
-	localGit: "git",
-
-	extensionManagement: "extensions",
+	browserViewGroup: "browserView",
 
 	extensionGallery: "extensions",
 
-	browserViewGroup: "browserView",
+	extensionManagement: "extensions",
+
+	localFileSystem: "file",
+
+	localFilesystem: "file",
+
+	localGit: "git",
 
 	watcher: "file",
 

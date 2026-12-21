@@ -2,21 +2,49 @@
 // TS mirror of Element/Common/Configuration/Source/IPC/SkyEvent.rs (single source of truth; add entries there, never here).
 
 export default {
+	CommandExecute: "sky://command/execute",
+
+	CommandRegister: "sky://command/register",
+
+	CommandUnregister: "sky://command/unregister",
+
+	CommandsExecuted: "sky://commands/executed",
+
 	ConfigurationChanged: "sky://configuration/changed",
+
+	CustomEditorSaved: "sky://customEditor/saved",
+
+	DebugAddBreakpoints: "sky://debug/addBreakpoints",
+
+	DebugBreakpointsChanged: "sky://debug/breakpointsChanged",
+
+	DebugConsoleAppend: "sky://debug/consoleAppend",
 
 	DebugDapMessage: "sky://debug/dap-message",
 
 	DebugRegister: "sky://debug/register",
 
+	DebugRemoveBreakpoints: "sky://debug/removeBreakpoints",
+
+	DebugSessionEnd: "sky://debug/sessionEnd",
+
+	DebugSessionStart: "sky://debug/sessionStart",
+
 	DebugStart: "sky://debug/start",
 
 	DebugStop: "sky://debug/stop",
 
+	DebugStopped: "sky://debug/stopped",
+
+	DecorationCreateTextEditorDecorationType: "sky://decoration/createTextEditorDecorationType",
+
+	DecorationDisposeTextEditorDecorationType: "sky://decoration/disposeTextEditorDecorationType",
+
 	DecorationSetRanges: "sky://decoration/set-ranges",
 
-	DiagnosticsChanged: "sky://diagnostics/changed",
+	DiagnosticGetBootMarks: "sky://diagnostic/get-boot-marks",
 
-	CustomEditorSaved: "sky://customEditor/saved",
+	DiagnosticsChanged: "sky://diagnostics/changed",
 
 	DialogOpen: "sky://dialog/open",
 
@@ -28,19 +56,21 @@ export default {
 
 	DocumentsSaved: "sky://documents/saved",
 
-	EditorApplyEdits: "sky://editor/applyEdits",
+	EditorActiveChanged: "sky://editor/active-changed",
 
 	EditorApplyTextEdits: "sky://editor/apply-text-edits",
 
-	EditorSelectionChanged: "sky://editor/selection-changed",
+	EditorApplyEdits: "sky://editor/applyEdits",
+
+	EditorDiff: "sky://editor/diff",
 
 	EditorOpenDocument: "sky://editor/openDocument",
 
+	EditorRevealRange: "sky://editor/revealRange",
+
 	EditorSaveAll: "sky://editor/saveAll",
 
-	EditorActiveChanged: "sky://editor/active-changed",
-
-	EditorRevealRange: "sky://editor/revealRange",
+	EditorSelectionChanged: "sky://editor/selection-changed",
 
 	ExtensionsInstalled: "sky://extensions/installed",
 
@@ -53,6 +83,8 @@ export default {
 	InputBoxShow: "sky://input-box/show",
 
 	LanguageConfigure: "sky://language/configure",
+
+	LanguageServerStatus: "sky://language/server-status",
 
 	LanguagesSetDocumentLanguage: "sky://languages/setDocumentLanguage",
 
@@ -108,7 +140,15 @@ export default {
 
 	SCMRegister: "sky://scm/register",
 
+	SCMRegisterGroup: "sky://scm/registerGroup",
+
+	SCMUnregister: "sky://scm/unregister",
+
 	SCMUpdateGroup: "sky://scm/updateGroup",
+
+	SearchProgress: "sky://search/progress",
+
+	SecurityIncident: "sky://security/incident",
 
 	StatusBarCreate: "sky://statusbar/create",
 
@@ -123,6 +163,10 @@ export default {
 	StatusBarSetMessage: "sky://statusbar/set-message",
 
 	StatusBarUpdate: "sky://statusbar/update",
+
+	StorageChanged: "sky://storage/changed",
+
+	TaskCompleted: "sky://task/completed",
 
 	TaskExecute: "sky://task/execute",
 
@@ -148,11 +192,21 @@ export default {
 
 	TerminalShow: "sky://terminal/show",
 
+	TestPayload: "sky://test/payload",
+
 	TestRegistered: "sky://test/registered",
 
 	TestRunStarted: "sky://test/run-started",
 
 	TestRunStatusChanged: "sky://test/run-status-changed",
+
+	TestsControllerCreated: "sky://tests/controller-created",
+
+	TestsResult: "sky://tests/result",
+
+	TestsRunEnded: "sky://tests/run-ended",
+
+	TestsRunStarted: "sky://tests/run-started",
 
 	ThemeChange: "sky://theme/change",
 
@@ -184,6 +238,8 @@ export default {
 
 	VFSFileChange: "sky://vfs/fileChange",
 
+	WebviewConfigurationUpdate: "sky://webview/configuration-update",
+
 	WebviewCreate: "sky://webview/create",
 
 	WebviewCreated: "sky://webview/created",
@@ -192,75 +248,51 @@ export default {
 
 	WebviewDisposed: "sky://webview/disposed",
 
+	WebviewFindInFrame: "sky://webview/findInFrame",
+
+	WebviewKeybindingsUpdate: "sky://webview/keybindings-update",
+
 	WebviewMessage: "sky://webview/message",
 
 	WebviewOptionsChanged: "sky://webview/options-changed",
 
 	WebviewPostMessage: "sky://webview/post-message",
 
+	WebviewReady: "sky://webview/ready",
+
+	WebviewRegisterCustomEditor: "sky://webview/registerCustomEditor",
+
+	WebviewRegisterView: "sky://webview/registerView",
+
+	WebviewReveal: "sky://webview/reveal",
+
 	WebviewRevealed: "sky://webview/revealed",
 
 	WebviewSetHTML: "sky://webview/set-html",
 
-	WebviewFindInFrame: "sky://webview/findInFrame",
+	WebviewSetIconPath: "sky://webview/setIconPath",
+
+	WebviewSetOptions: "sky://webview/setOptions",
+
+	WebviewSetTitle: "sky://webview/setTitle",
 
 	WebviewStopFindInFrame: "sky://webview/stopFindInFrame",
 
-	WindowShowTextDocument: "sky://window/showTextDocument",
-
-	WorkSpaceApplyEdit: "sky://workspace/applyEdit",
-
-	WorkSpacesChanged: "sky://workspaces/changed",
-
-	CommandExecute: "sky://command/execute",
-
-	CommandRegister: "sky://command/register",
-
-	CommandsExecuted: "sky://commands/executed",
-
-	DebugBreakpointsChanged: "sky://debug/breakpointsChanged",
-
-	DebugSessionEnd: "sky://debug/sessionEnd",
-
-	DebugSessionStart: "sky://debug/sessionStart",
-
-	DebugStopped: "sky://debug/stopped",
-
-	DiagnosticGetBootMarks: "sky://diagnostic/get-boot-marks",
-
-	EditorDiff: "sky://editor/diff",
-
-	LanguageServerStatus: "sky://language/server-status",
-
-	SCMRegisterGroup: "sky://scm/registerGroup",
-
-	SearchProgress: "sky://search/progress",
-
-	StorageChanged: "sky://storage/changed",
-
-	TaskCompleted: "sky://task/completed",
-
-	TestPayload: "sky://test/payload",
-
-	TestsControllerCreated: "sky://tests/controller-created",
-
-	TestsResult: "sky://tests/result",
-
-	TestsRunEnded: "sky://tests/run-ended",
-
-	TestsRunStarted: "sky://tests/run-started",
-
-	WebviewConfigurationUpdate: "sky://webview/configuration-update",
-
-	WebviewKeybindingsUpdate: "sky://webview/keybindings-update",
-
-	WebviewReady: "sky://webview/ready",
-
 	WebviewThemeUpdate: "sky://webview/theme-update",
+
+	WebviewUnregisterCustomEditor: "sky://webview/unregisterCustomEditor",
+
+	WebviewUnregisterView: "sky://webview/unregisterView",
+
+	WebviewUpdateView: "sky://webview/updateView",
 
 	WindowCloseRequested: "sky://window/close-requested",
 
 	WindowMaximizeChanged: "sky://window/maximize-changed",
+
+	WindowShowTextDocument: "sky://window/showTextDocument",
+
+	WorkSpaceApplyEdit: "sky://workspace/applyEdit",
 
 	WorkspaceEnter: "sky://workspace/enter",
 
@@ -270,38 +302,6 @@ export default {
 
 	WorkspaceSaveAs: "sky://workspace/saveAs",
 
-	WebviewSetTitle: "sky://webview/setTitle",
-
-	WebviewSetIconPath: "sky://webview/setIconPath",
-
-	WebviewUpdateView: "sky://webview/updateView",
-
-	WebviewSetOptions: "sky://webview/setOptions",
-
-	WebviewRegisterView: "sky://webview/registerView",
-
-	WebviewUnregisterView: "sky://webview/unregisterView",
-
-	WebviewReveal: "sky://webview/reveal",
-
-	WebviewRegisterCustomEditor: "sky://webview/registerCustomEditor",
-
-	WebviewUnregisterCustomEditor: "sky://webview/unregisterCustomEditor",
-
-	CommandUnregister: "sky://command/unregister",
-
-	SCMUnregister: "sky://scm/unregister",
-
-	SecurityIncident: "sky://security/incident",
-
-	DebugAddBreakpoints: "sky://debug/addBreakpoints",
-
-	DebugRemoveBreakpoints: "sky://debug/removeBreakpoints",
-
-	DebugConsoleAppend: "sky://debug/consoleAppend",
-
-	DecorationCreateTextEditorDecorationType: "sky://decoration/createTextEditorDecorationType",
-
-	DecorationDisposeTextEditorDecorationType: "sky://decoration/disposeTextEditorDecorationType",
+	WorkSpacesChanged: "sky://workspaces/changed",
 
 } as const satisfies Readonly<Record<string, `sky://${string}`>>;

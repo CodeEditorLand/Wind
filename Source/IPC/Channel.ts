@@ -2,19 +2,85 @@
 // TS mirror of Element/Common/Configuration/Source/IPC/Channel.rs (single source of truth; add entries there, never here).
 
 export default {
+	IUserDataSyncResourceProviderGetProfiles: "IUserDataSyncResourceProviderService:getRemoteSyncedProfiles",
+
+	NativeMCPDiscoveryHelperLoad: "NativeMcpDiscoveryHelper:load",
+
+	UserInterfaceShowOpenDialog: "UserInterface.ShowOpenDialog",
+
+	UserInterfaceShowSaveDialog: "UserInterface.ShowSaveDialog",
+
+	AuthCreateSession: "auth:createSession",
+
+	AuthGetSessions: "auth:getSessions",
+
+	AuthRemoveSession: "auth:removeSession",
+
+	AuthValidateToken: "auth:validateToken",
+
+	BrowserViewCloseDevTools: "browserView:closeDevTools",
+
+	BrowserViewGetBrowserViews: "browserView:getBrowserViews",
+
+	BrowserViewOpenDevTools: "browserView:openDevTools",
+
+	BrowserViewUpdateConfiguration: "browserView:updateConfiguration",
+
+	BrowserViewUpdateKeybindings: "browserView:updateKeybindings",
+
+	BrowserViewUpdateTheme: "browserView:updateTheme",
+
+	BrowserViewGroupGetBrowserViews: "browserViewGroup:getBrowserViews",
+
+	ChecksumChecksum: "checksum:checksum",
+
 	CocoonExtensionHostMessage: "cocoon:extensionHostMessage",
 
 	CommandsExecute: "commands:execute",
 
+	CommandsExecuteCommand: "commands:executeCommand",
+
 	CommandsGetAll: "commands:getAll",
 
+	CommandsGetCommands: "commands:getCommands",
+
+	CommandsOnDidExecuteCommand: "commands:onDidExecuteCommand",
+
+	CommandsOnDidRegisterCommand: "commands:onDidRegisterCommand",
+
+	CommandsRegisterCommand: "commands:registerCommand",
+
+	CommandsUnregisterCommand: "commands:unregisterCommand",
+
 	ConfigurationGet: "configuration:get",
+
+	ConfigurationGetValue: "configuration:getValue",
 
 	ConfigurationInspect: "configuration:inspect",
 
 	ConfigurationLookup: "configuration:lookup",
 
+	ConfigurationOnDidChange: "configuration:onDidChange",
+
 	ConfigurationUpdate: "configuration:update",
+
+	ConfigurationUpdateValue: "configuration:updateValue",
+
+	CustomEndpointTelemetryPublicLog: "customEndpointTelemetry:publicLog",
+
+	CustomEndpointTelemetryPublicLogError: "customEndpointTelemetry:publicLogError",
+
+	DebugAddBreakpoints: "debug:addBreakpoints",
+
+	DebugGetBreakpoints: "debug:getBreakpoints",
+
+	DebugGetSessions: "debug:getSessions",
+
+	DebugRemoveBreakpoints: "debug:removeBreakpoints",
+
+	DebugStartDebugging: "debug:startDebugging",
+
+	DebugStopDebugging: "debug:stopDebugging",
 
 	DecorationsClear: "decorations:clear",
 
@@ -24,13 +90,51 @@ export default {
 
 	DecorationsSet: "decorations:set",
 
+	DiagnosticBootMarksResponse: "diagnostic:bootMarksResponse",
+
+	DiagnosticGetBootMarks: "diagnostic:getBootMarks",
+
 	DiagnosticLog: "diagnostic:log",
+
+	DiagnosticsGetDiagnostics: "diagnostics:getDiagnostics",
+
+	DiagnosticsGetPerformanceInfo: "diagnostics:getPerformanceInfo",
+
+	DiagnosticsGetSystemInfo: "diagnostics:getSystemInfo",
+
+	DiagnosticsGetWorkspaceFileExtensions: "diagnostics:getWorkspaceFileExtensions",
+
+	DiagnosticsReportWorkspaceStats: "diagnostics:reportWorkspaceStats",
+
+	DownloadDownload: "download:download",
+
+	EditorRevealRange: "editor:revealRange",
 
 	EncryptionDecrypt: "encryption:decrypt",
 
 	EncryptionEncrypt: "encryption:encrypt",
 
+	EnvAsExternalURI: "env:asExternalUri",
+
+	EnvResolveExternalURI: "env:resolveExternalUri",
+
 	EnvironmentGet: "environment:get",
+
+	ExtensionGalleryManifestSet: "extensionGalleryManifest:setExtensionGalleryManifest",
+
+	ExtensionLockAcquire: "extensionLock:acquire",
+
+	ExtensionLockRelease: "extensionLock:release",
+
+	ExtensionTipsServiceWorkspaces: "extensionTipsService:getAllWorkSpacesTips",
+
+	ExtensionTipsServiceConfig: "extensionTipsService:getConfigBasedTips",
+
+	ExtensionTipsServiceImportant: "extensionTipsService:getImportantExecutableBasedTips",
+
+	ExtensionTipsServiceForExecutable: "extensionTipsService:getImportantExecutableBasedTipsForExecutable",
+
+	ExtensionTipsServiceOther: "extensionTipsService:getOtherExecutableBasedTips",
 
 	ExtensionHostDebugServiceAttachSession: "extensionhostdebugservice:attachSession",
 
@@ -40,12 +144,6 @@ export default {
 
 	ExtensionHostDebugServiceTerminateSession: "extensionhostdebugservice:terminateSession",
 
-	ExtensionLockAcquire: "extensionLock:acquire",
-
-	ExtensionLockRelease: "extensionLock:release",
-
-	DownloadDownload: "download:download",
-
 	ExtensionsActivate: "extensions:activate",
 
 	ExtensionsDownload: "extensions:download",
@@ -54,23 +152,21 @@ export default {
 
 	ExtensionsGetAll: "extensions:getAll",
 
+	ExtensionsGetCoreTranslation: "extensions:getCoreTranslation",
+
 	ExtensionsGetExtensions: "extensions:getExtensions",
 
 	ExtensionsGetExtensionsControlManifest: "extensions:getExtensionsControlManifest",
 
 	ExtensionsGetInstalled: "extensions:getInstalled",
 
-	ExtensionsGetCoreTranslation: "extensions:getCoreTranslation",
+	ExtensionsGetManifest: "extensions:getManifest",
 
 	ExtensionsGetRecommendations: "extensions:getRecommendations",
 
 	ExtensionsGetUninstalled: "extensions:getUninstalled",
 
-	ExtensionsGetManifest: "extensions:getManifest",
-
 	ExtensionsInstall: "extensions:install",
-
-	ExtensionsSearch: "extensions:search",
 
 	ExtensionsIsActive: "extensions:isActive",
 
@@ -84,9 +180,13 @@ export default {
 
 	ExtensionsScanUserExtensions: "extensions:scanUserExtensions",
 
+	ExtensionsSearch: "extensions:search",
+
 	ExtensionsUninstall: "extensions:uninstall",
 
 	ExtensionsUpdateMetadata: "extensions:updateMetadata",
+
+	ExternalTerminalGetDefaultForPlatforms: "externalTerminal:getDefaultTerminalForPlatforms",
 
 	FileCloneFile: "file:cloneFile",
 
@@ -108,13 +208,15 @@ export default {
 
 	FileReadBinary: "file:readBinary",
 
-	FileReaddir: "file:readdir",
-
 	FileReadFile: "file:readFile",
+
+	FileReaddir: "file:readdir",
 
 	FileRealpath: "file:realpath",
 
 	FileRename: "file:rename",
+
+	FileRenameFileAtomic: "file:renameFileAtomic",
 
 	FileStat: "file:stat",
 
@@ -178,11 +280,49 @@ export default {
 
 	KeybindingResolve: "keybinding:resolve",
 
+	KeyboardLayoutGetData: "keyboardLayout:getKeyboardLayoutData",
+
 	LabelGetBase: "label:getBase",
 
 	LabelGetURI: "label:getUri",
 
 	LabelGetWorkSpace: "label:getWorkspace",
+
+	LanguageCancelRequest: "language:cancelRequest",
+
+	LanguageGetLanguages: "language:getLanguages",
+
+	LanguagePrepareCallHierarchy: "language:prepareCallHierarchy",
+
+	LanguagePrepareTypeHierarchy: "language:prepareTypeHierarchy",
+
+	LanguageProvideCallHierarchyIncomingCalls: "language:provideCallHierarchyIncomingCalls",
+
+	LanguageProvideCallHierarchyOutgoingCalls: "language:provideCallHierarchyOutgoingCalls",
+
+	LanguageProvideInlineCompletions: "language:provideInlineCompletions",
+
+	LanguageProvideLinkedEditingRanges: "language:provideLinkedEditingRanges",
+
+	LanguageProvideTypeHierarchySubtypes: "language:provideTypeHierarchySubtypes",
+
+	LanguageProvideTypeHierarchySupertypes: "language:provideTypeHierarchySupertypes",
+
+	LanguageDetectionDetect: "languageDetection:detectLanguage",
+
+	LanguageDetectionHints: "languageDetection:provideLanguageDetectionHints",
+
+	LanguagePacksGetAvailable: "languagePacks:getAvailableLanguages",
+
+	LanguagePacksGetTranslationsURI: "languagePacks:getBuiltInExtensionTranslationsUri",
+
+	LanguagePacksGetInstalled: "languagePacks:getInstalledLanguages",
+
+	LanguagesGetAll: "languages:getAll",
+
+	LanguagesGetEncodedLanguageId: "languages:getEncodedLanguageId",
+
+	LanguagesGetLanguages: "languages:getLanguages",
 
 	LifecycleAdvancePhase: "lifecycle:advancePhase",
 
@@ -222,13 +362,39 @@ export default {
 
 	LoggerSetLevel: "logger:setLevel",
 
+	LoggerSetLogLevel: "logger:setLogLevel",
+
 	LoggerSetVisibility: "logger:setVisibility",
 
 	LoggerTrace: "logger:trace",
 
 	LoggerWarn: "logger:warn",
 
+	MCPGalleryManifestGet: "mcpGalleryManifest:getMcpGalleryManifest",
+
+	MCPGalleryManifestSet: "mcpGalleryManifest:setMcpGalleryManifest",
+
+	MCPManagementGetGalleryServers: "mcpManagement:getGalleryServers",
+
+	MCPManagementGetInstalled: "mcpManagement:getInstalled",
+
+	MCPManagementGetLatest: "mcpManagement:getLatest",
+
+	MCPManagementInstall: "mcpManagement:install",
+
+	MCPManagementUninstall: "mcpManagement:uninstall",
+
+	MCPWorkbenchManagementGetInstalled: "mcpWorkbenchManagement:getInstalled",
+
+	MCPWorkbenchManagementGetLocalServers: "mcpWorkbenchManagement:getLocalServers",
+
+	MCPWorkbenchManagementInstall: "mcpWorkbenchManagement:install",
+
+	MCPWorkbenchManagementUninstall: "mcpWorkbenchManagement:uninstall",
+
 	MenubarUpdateMenubar: "menubar:updateMenubar",
+
+	MeteredConnectionSetIsBrowserConnectionMetered: "meteredConnection:SetIsBrowserConnectionMetered",
 
 	ModelClose: "model:close",
 
@@ -239,6 +405,8 @@ export default {
 	ModelOpen: "model:open",
 
 	ModelUpdateContent: "model:updateContent",
+
+	MountainGetStatus: "mountain_get_status",
 
 	NativeOpenExternal: "native:openExternal",
 
@@ -274,7 +442,31 @@ export default {
 
 	OutputShow: "output:show",
 
+	PlaywrightInitialize: "playwright:__initialize",
+
+	PlaywrightScreenshot: "playwright:screenshot",
+
+	PolicyRegisterPolicyChange: "policy:registerPolicyChange",
+
+	PolicySerialize: "policy:serialize",
+
+	ProcessCreateTunnel: "process:createTunnel",
+
+	ProcessGetArch: "process:getArch",
+
+	ProcessGetCPUInfo: "process:getCpuInfo",
+
+	ProcessGetExecPath: "process:getExecPath",
+
 	ProcessGetMemoryInfo: "process:getMemoryInfo",
+
+	ProcessGetPid: "process:getPid",
+
+	ProcessGetPlatform: "process:getPlatform",
+
+	ProcessStartTunnel: "process:startTunnel",
+
+	ProfileStorageListenerOnDidChange: "profileStorageListener:onDidChange",
 
 	ProgressBegin: "progress:begin",
 
@@ -282,13 +474,35 @@ export default {
 
 	ProgressReport: "progress:report",
 
-	SearchFindFiles: "search:findFiles",
+	QuickInputShowInputBox: "quickInput:showInputBox",
 
-	SearchFindInFiles: "search:findInFiles",
+	QuickInputShowQuickPick: "quickInput:showQuickPick",
+
+	RemoteTunnelGetMode: "remoteTunnel:getMode",
+
+	RemoteTunnelGetStatus: "remoteTunnel:getTunnelStatus",
+
+	SCMCreateSourceControl: "scm:createSourceControl",
+
+	SCMGetSourceControls: "scm:getSourceControls",
+
+	SCMSetActiveProvider: "scm:setActiveProvider",
 
 	SearchCancel: "search:cancel",
 
 	SearchClearCache: "search:clearCache",
+
+	SearchFindFiles: "search:findFiles",
+
+	SearchFindInFiles: "search:findInFiles",
+
+	SharedWebContentExtractorReadImage: "sharedWebContentExtractor:readImage",
+
+	SignCreateNewMessage: "sign:createNewMessage",
+
+	SignSign: "sign:sign",
+
+	SignValidate: "sign:validate",
 
 	StorageClose: "storage:close",
 
@@ -302,33 +516,25 @@ export default {
 
 	StorageKeys: "storage:keys",
 
+	StorageLogStorage: "storage:logStorage",
+
+	StorageOnDidChangeItems: "storage:onDidChangeItems",
+
 	StorageOptimize: "storage:optimize",
 
 	StorageSet: "storage:set",
 
 	StorageUpdateItems: "storage:updateItems",
 
-	StorageOnDidChangeItems: "storage:onDidChangeItems",
+	TasksExecuteTask: "tasks:executeTask",
 
-	StorageLogStorage: "storage:logStorage",
+	TasksGetTaskExecution: "tasks:getTaskExecution",
 
-	QuickInputShowInputBox: "quickInput:showInputBox",
+	TasksGetTasks: "tasks:getTasks",
 
-	QuickInputShowQuickPick: "quickInput:showQuickPick",
+	TelemetryAppenderFlush: "telemetryAppender:flush",
 
-	TextFileRead: "textFile:read",
-
-	TextFileWrite: "textFile:write",
-
-	TextFileSave: "textFile:save",
-
-	WorkingCopyGetAllDirty: "workingCopy:getAllDirty",
-
-	WorkingCopyGetDirtyCount: "workingCopy:getDirtyCount",
-
-	WorkingCopyIsDirty: "workingCopy:isDirty",
-
-	WorkingCopySetDirty: "workingCopy:setDirty",
+	TelemetryAppenderLog: "telemetryAppender:log",
 
 	TerminalCreate: "terminal:create",
 
@@ -340,6 +546,18 @@ export default {
 
 	TerminalShow: "terminal:show",
 
+	TestAddResult: "test:addResult",
+
+	TestClearResults: "test:clearResults",
+
+	TestGetResults: "test:getResults",
+
+	TextFileRead: "textFile:read",
+
+	TextFileSave: "textFile:save",
+
+	TextFileWrite: "textFile:write",
+
 	ThemesGetActive: "themes:getActive",
 
 	ThemesGetColorTheme: "themes:getColorTheme",
@@ -348,25 +566,103 @@ export default {
 
 	ThemesSet: "themes:set",
 
+	TreeCollapseElement: "tree:collapseElement",
+
+	TreeExpandElement: "tree:expandElement",
+
+	TreeGetChildren: "tree:getChildren",
+
+	TreeReveal: "tree:reveal",
+
+	TreeSelectionChanged: "tree:selectionChanged",
+
+	TreeVisibilityChanged: "tree:visibilityChanged",
+
+	UpdateApplySpecificUpdate: "update:_applySpecificUpdate",
+
+	UpdateGetInitialState: "update:_getInitialState",
+
 	UpdateApplyUpdate: "update:applyUpdate",
 
 	UpdateCheckForUpdates: "update:checkForUpdates",
 
 	UpdateDownloadUpdate: "update:downloadUpdate",
 
-	UpdateGetInitialState: "update:_getInitialState",
-
 	UpdateIsLatestVersion: "update:isLatestVersion",
 
 	UpdateQuitAndInstall: "update:quitAndInstall",
 
+	UpdateSetEarlyStagingDefault: "update:setEarlyStagingDefault",
+
+	UpdateSetInternalOrg: "update:setInternalOrg",
+
 	URLRegisterExternalURIOpener: "url:registerExternalUriOpener",
 
+	URLHandlerCreate: "urlHandler:create",
+
+	URLHandlerOpen: "urlHandler:open",
+
+	URLHandlerRegisterHandler: "urlHandler:registerHandler",
+
+	UserDataAutoSyncTriggerSync: "userDataAutoSync:triggerSync",
+
+	UserDataProfilesGetProfiles: "userDataProfiles:getProfiles",
+
+	UserDataSyncGetInitialData: "userDataSync:_getInitialData",
+
+	UserDataSyncAccountGetAccount: "userDataSyncAccount:getAccount",
+
+	UserDataSyncMachinesGetMachines: "userDataSyncMachines:getMachines",
+
+	UserDataSyncStoreManagementGetInitialData: "userDataSyncStoreManagement:_getInitialData",
+
+	UserDataSyncUtilIgnoredSettings: "userDataSyncUtil:resolveDefaultIgnoredSettings",
+
+	UserDataSyncUtilFormatting: "userDataSyncUtil:resolveFormattingOptions",
+
+	UserDataSyncUtilKeybindings: "userDataSyncUtil:resolveUserKeybindings",
+
+	UtilityProcessWorkerCreate: "utilityProcessWorker:createWorker",
+
+	UtilityProcessWorkerDispose: "utilityProcessWorker:disposeWorker",
+
+	V8InspectProfilingStart: "v8InspectProfiling:startProfiling",
+
+	V8InspectProfilingStop: "v8InspectProfiling:stopProfiling",
+
+	WatcherSetVerboseLogging: "watcher:setVerboseLogging",
+
+	WebviewHideReference: "webview:hideReference",
+
+	WebviewSetContextMenuVisible: "webview:setContextMenuVisible",
+
+	WebviewSetIgnoreMenuShortcuts: "webview:setIgnoreMenuShortcuts",
+
+	WebviewShowReference: "webview:showReference",
+
+	WindowGetActiveWindowCount: "window:getActiveWindowCount",
+
+	WindowRevealRange: "window:revealRange",
+
+	WindowSetTitle: "window:setTitle",
+
 	WorkbenchGetConfiguration: "workbench:getConfiguration",
+
+	WorkingCopyGetAllDirty: "workingCopy:getAllDirty",
+
+	WorkingCopyGetDirtyCount: "workingCopy:getDirtyCount",
+
+	WorkingCopyIsDirty: "workingCopy:isDirty",
+
+	WorkingCopySetDirty: "workingCopy:setDirty",
+
+	WorkspaceOpenTextDocument: "workspace:openTextDocument",
 
 	WorkSpacesAddFolder: "workspaces:addFolder",
 
 	WorkSpacesAddRecentlyOpened: "workspaces:addRecentlyOpened",
+
+	WorkSpacesAddWorkSpaceFolders: "workspaces:addWorkSpaceFolders",
 
 	WorkSpacesClearRecentlyOpened: "workspaces:clearRecentlyOpened",
 
@@ -384,316 +680,20 @@ export default {
 
 	WorkSpacesGetRecentlyOpened: "workspaces:getRecentlyOpened",
 
+	WorkSpacesGetWorkSpace: "workspaces:getWorkspace",
+
+	WorkSpacesGetWorkSpaceFolders: "workspaces:getWorkspaceFolders",
+
 	WorkSpacesGetWorkSpaceIdentifier: "workspaces:getWorkspaceIdentifier",
-
-	WorkSpacesRemoveFolder: "workspaces:removeFolder",
-
-	WorkSpacesRemoveRecentlyOpened: "workspaces:removeRecentlyOpened",
 
 	WorkSpacesOnDidChangeWorkSpaceFolders: "workspaces:onDidChangeWorkspaceFolders",
 
 	WorkSpacesOnDidChangeWorkSpaceName: "workspaces:onDidChangeWorkspaceName",
 
-	WorkSpacesGetWorkSpace: "workspaces:getWorkspace",
+	WorkSpacesRemoveFolder: "workspaces:removeFolder",
 
-	WorkSpacesGetWorkSpaceFolders: "workspaces:getWorkspaceFolders",
-
-	WorkSpacesAddWorkSpaceFolders: "workspaces:addWorkSpaceFolders",
+	WorkSpacesRemoveRecentlyOpened: "workspaces:removeRecentlyOpened",
 
 	WorkSpacesRemoveWorkSpaceFolders: "workspaces:removeWorkSpaceFolders",
-
-	LanguagesGetAll: "languages:getAll",
-
-	LanguagesGetLanguages: "languages:getLanguages",
-
-	LanguagesGetEncodedLanguageId: "languages:getEncodedLanguageId",
-
-	LanguageProvideInlineCompletions: "language:provideInlineCompletions",
-
-	TreeGetChildren: "tree:getChildren",
-
-	TreeReveal: "tree:reveal",
-
-	TreeSelectionChanged: "tree:selectionChanged",
-
-	TreeCollapseElement: "tree:collapseElement",
-
-	TreeExpandElement: "tree:expandElement",
-
-	TreeVisibilityChanged: "tree:visibilityChanged",
-
-	SCMCreateSourceControl: "scm:createSourceControl",
-
-	SCMGetSourceControls: "scm:getSourceControls",
-
-	SCMSetActiveProvider: "scm:setActiveProvider",
-
-	DebugStartDebugging: "debug:startDebugging",
-
-	DebugStopDebugging: "debug:stopDebugging",
-
-	DebugGetSessions: "debug:getSessions",
-
-	DebugGetBreakpoints: "debug:getBreakpoints",
-
-	DebugAddBreakpoints: "debug:addBreakpoints",
-
-	DebugRemoveBreakpoints: "debug:removeBreakpoints",
-
-	TasksExecuteTask: "tasks:executeTask",
-
-	TasksGetTasks: "tasks:getTasks",
-
-	TasksGetTaskExecution: "tasks:getTaskExecution",
-
-	AuthGetSessions: "auth:getSessions",
-
-	AuthCreateSession: "auth:createSession",
-
-	AuthRemoveSession: "auth:removeSession",
-
-	AuthValidateToken: "auth:validateToken",
-
-	MountainGetStatus: "mountain_get_status",
-
-	UserInterfaceShowOpenDialog: "UserInterface.ShowOpenDialog",
-
-	UserInterfaceShowSaveDialog: "UserInterface.ShowSaveDialog",
-
-	BrowserViewCloseDevTools: "browserView:closeDevTools",
-
-	BrowserViewGetBrowserViews: "browserView:getBrowserViews",
-
-	BrowserViewOpenDevTools: "browserView:openDevTools",
-
-	BrowserViewUpdateConfiguration: "browserView:updateConfiguration",
-
-	BrowserViewUpdateKeybindings: "browserView:updateKeybindings",
-
-	BrowserViewUpdateTheme: "browserView:updateTheme",
-
-	MeteredConnectionSetIsBrowserConnectionMetered: "meteredConnection:SetIsBrowserConnectionMetered",
-
-	CommandsExecuteCommand: "commands:executeCommand",
-
-	CommandsGetCommands: "commands:getCommands",
-
-	CommandsOnDidExecuteCommand: "commands:onDidExecuteCommand",
-
-	CommandsOnDidRegisterCommand: "commands:onDidRegisterCommand",
-
-	CommandsRegisterCommand: "commands:registerCommand",
-
-	CommandsUnregisterCommand: "commands:unregisterCommand",
-
-	ConfigurationGetValue: "configuration:getValue",
-
-	ConfigurationOnDidChange: "configuration:onDidChange",
-
-	ConfigurationUpdateValue: "configuration:updateValue",
-
-	DiagnosticBootMarksResponse: "diagnostic:bootMarksResponse",
-
-	DiagnosticGetBootMarks: "diagnostic:getBootMarks",
-
-	EditorRevealRange: "editor:revealRange",
-
-	EnvAsExternalURI: "env:asExternalUri",
-
-	EnvResolveExternalURI: "env:resolveExternalUri",
-
-	FileRenameFileAtomic: "file:renameFileAtomic",
-
-	LanguageCancelRequest: "language:cancelRequest",
-
-	LanguageGetLanguages: "language:getLanguages",
-
-	LanguagePrepareCallHierarchy: "language:prepareCallHierarchy",
-
-	LanguagePrepareTypeHierarchy: "language:prepareTypeHierarchy",
-
-	LanguageProvideCallHierarchyIncomingCalls: "language:provideCallHierarchyIncomingCalls",
-
-	LanguageProvideCallHierarchyOutgoingCalls: "language:provideCallHierarchyOutgoingCalls",
-
-	LanguageProvideLinkedEditingRanges: "language:provideLinkedEditingRanges",
-
-	LanguageProvideTypeHierarchySubtypes: "language:provideTypeHierarchySubtypes",
-
-	LanguageProvideTypeHierarchySupertypes: "language:provideTypeHierarchySupertypes",
-
-	LoggerSetLogLevel: "logger:setLogLevel",
-
-	ProcessGetArch: "process:getArch",
-
-	ProcessGetCPUInfo: "process:getCpuInfo",
-
-	ProcessGetExecPath: "process:getExecPath",
-
-	ProcessGetPid: "process:getPid",
-
-	ProcessGetPlatform: "process:getPlatform",
-
-	UpdateApplySpecificUpdate: "update:_applySpecificUpdate",
-
-	UpdateSetEarlyStagingDefault: "update:setEarlyStagingDefault",
-
-	UpdateSetInternalOrg: "update:setInternalOrg",
-
-	WindowGetActiveWindowCount: "window:getActiveWindowCount",
-
-	WindowRevealRange: "window:revealRange",
-
-	WindowSetTitle: "window:setTitle",
-
-	WorkspaceOpenTextDocument: "workspace:openTextDocument",
-
-	KeyboardLayoutGetData: "keyboardLayout:getKeyboardLayoutData",
-
-	ExternalTerminalGetDefaultForPlatforms: "externalTerminal:getDefaultTerminalForPlatforms",
-
-	SignSign: "sign:sign",
-
-	SignCreateNewMessage: "sign:createNewMessage",
-
-	SignValidate: "sign:validate",
-
-	UserDataProfilesGetProfiles: "userDataProfiles:getProfiles",
-
-	WatcherSetVerboseLogging: "watcher:setVerboseLogging",
-
-	URLHandlerRegisterHandler: "urlHandler:registerHandler",
-
-	URLHandlerOpen: "urlHandler:open",
-
-	URLHandlerCreate: "urlHandler:create",
-
-	MCPManagementGetInstalled: "mcpManagement:getInstalled",
-
-	MCPManagementInstall: "mcpManagement:install",
-
-	MCPManagementUninstall: "mcpManagement:uninstall",
-
-	MCPManagementGetGalleryServers: "mcpManagement:getGalleryServers",
-
-	MCPManagementGetLatest: "mcpManagement:getLatest",
-
-	MCPWorkbenchManagementGetInstalled: "mcpWorkbenchManagement:getInstalled",
-
-	MCPWorkbenchManagementGetLocalServers: "mcpWorkbenchManagement:getLocalServers",
-
-	MCPWorkbenchManagementInstall: "mcpWorkbenchManagement:install",
-
-	MCPWorkbenchManagementUninstall: "mcpWorkbenchManagement:uninstall",
-
-	MCPGalleryManifestGet: "mcpGalleryManifest:getMcpGalleryManifest",
-
-	MCPGalleryManifestSet: "mcpGalleryManifest:setMcpGalleryManifest",
-
-	NativeMCPDiscoveryHelperLoad: "NativeMcpDiscoveryHelper:load",
-
-	WebviewSetIgnoreMenuShortcuts: "webview:setIgnoreMenuShortcuts",
-
-	WebviewSetContextMenuVisible: "webview:setContextMenuVisible",
-
-	WebviewHideReference: "webview:hideReference",
-
-	WebviewShowReference: "webview:showReference",
-
-	ProfileStorageListenerOnDidChange: "profileStorageListener:onDidChange",
-
-	ChecksumChecksum: "checksum:checksum",
-
-	TelemetryAppenderLog: "telemetryAppender:log",
-
-	TelemetryAppenderFlush: "telemetryAppender:flush",
-
-	CustomEndpointTelemetryPublicLog: "customEndpointTelemetry:publicLog",
-
-	CustomEndpointTelemetryPublicLogError: "customEndpointTelemetry:publicLogError",
-
-	TestGetResults: "test:getResults",
-
-	TestAddResult: "test:addResult",
-
-	TestClearResults: "test:clearResults",
-
-	BrowserViewGroupGetBrowserViews: "browserViewGroup:getBrowserViews",
-
-	ExtensionGalleryManifestSet: "extensionGalleryManifest:setExtensionGalleryManifest",
-
-	V8InspectProfilingStart: "v8InspectProfiling:startProfiling",
-
-	V8InspectProfilingStop: "v8InspectProfiling:stopProfiling",
-
-	DiagnosticsGetSystemInfo: "diagnostics:getSystemInfo",
-
-	DiagnosticsGetPerformanceInfo: "diagnostics:getPerformanceInfo",
-
-	DiagnosticsGetDiagnostics: "diagnostics:getDiagnostics",
-
-	DiagnosticsGetWorkspaceFileExtensions: "diagnostics:getWorkspaceFileExtensions",
-
-	DiagnosticsReportWorkspaceStats: "diagnostics:reportWorkspaceStats",
-
-	LanguagePacksGetAvailable: "languagePacks:getAvailableLanguages",
-
-	LanguagePacksGetInstalled: "languagePacks:getInstalledLanguages",
-
-	LanguagePacksGetTranslationsURI: "languagePacks:getBuiltInExtensionTranslationsUri",
-
-	ExtensionTipsServiceImportant: "extensionTipsService:getImportantExecutableBasedTips",
-
-	ExtensionTipsServiceOther: "extensionTipsService:getOtherExecutableBasedTips",
-
-	ExtensionTipsServiceWorkspaces: "extensionTipsService:getAllWorkSpacesTips",
-
-	ExtensionTipsServiceConfig: "extensionTipsService:getConfigBasedTips",
-
-	ExtensionTipsServiceForExecutable: "extensionTipsService:getImportantExecutableBasedTipsForExecutable",
-
-	LanguageDetectionDetect: "languageDetection:detectLanguage",
-
-	LanguageDetectionHints: "languageDetection:provideLanguageDetectionHints",
-
-	UserDataSyncUtilIgnoredSettings: "userDataSyncUtil:resolveDefaultIgnoredSettings",
-
-	UserDataSyncUtilKeybindings: "userDataSyncUtil:resolveUserKeybindings",
-
-	UserDataSyncUtilFormatting: "userDataSyncUtil:resolveFormattingOptions",
-
-	SharedWebContentExtractorReadImage: "sharedWebContentExtractor:readImage",
-
-	UserDataSyncGetInitialData: "userDataSync:_getInitialData",
-
-	UserDataSyncAccountGetAccount: "userDataSyncAccount:getAccount",
-
-	UserDataSyncStoreManagementGetInitialData: "userDataSyncStoreManagement:_getInitialData",
-
-	UserDataAutoSyncTriggerSync: "userDataAutoSync:triggerSync",
-
-	UserDataSyncMachinesGetMachines: "userDataSyncMachines:getMachines",
-
-	IUserDataSyncResourceProviderGetProfiles: "IUserDataSyncResourceProviderService:getRemoteSyncedProfiles",
-
-	UtilityProcessWorkerCreate: "utilityProcessWorker:createWorker",
-
-	UtilityProcessWorkerDispose: "utilityProcessWorker:disposeWorker",
-
-	ProcessCreateTunnel: "process:createTunnel",
-
-	ProcessStartTunnel: "process:startTunnel",
-
-	RemoteTunnelGetStatus: "remoteTunnel:getTunnelStatus",
-
-	RemoteTunnelGetMode: "remoteTunnel:getMode",
-
-	PlaywrightInitialize: "playwright:__initialize",
-
-	PlaywrightScreenshot: "playwright:screenshot",
-
-	PolicySerialize: "policy:serialize",
-
-	PolicyRegisterPolicyChange: "policy:registerPolicyChange",
 
 } as const satisfies Readonly<Record<string, string>>;
