@@ -354,7 +354,6 @@ export const WindTiles: readonly Tile[] = [
 
 		Surface: "WindBridge/Diagnostics",
 	},
-
 ];
 
 const ByKey: ReadonlyMap<string, Tile> = new Map(

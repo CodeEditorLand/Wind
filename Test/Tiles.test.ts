@@ -57,7 +57,6 @@ const Surfaces = [
 
 	"WindBridge/FileSystem",
 
-
 	"WindBridge/Install",
 
 	"WindBridge/MainProcessService",
