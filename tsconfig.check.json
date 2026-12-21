@@ -8,5 +8,5 @@
 		"checkJs": false,
 		"rootDir": ".."
 	},
-	"include": ["Source", "Configuration/Generated", "Configuration/Override"]
+	"include": ["Source"]
 }

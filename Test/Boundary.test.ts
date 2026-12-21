@@ -85,8 +85,6 @@ const ForbiddenFiles = [
 const Gates = [
 	"Test/Boundary.test.ts",
 
-	"Test/RouteState.test.ts",
-
 	"Test/Tiles.test.ts",
 
 	"Test/Bridge.test.ts",
@@ -136,8 +134,6 @@ const Gates = [
 	"Test/OfflineCache.test.ts",
 
 	"Test/RendererRegistry.test.ts",
-
-	"Test/GeneratedSurface.test.ts",
 
 	"Test/DisposableLeakTracker.test.ts",
 ];

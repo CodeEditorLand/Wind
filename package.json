@@ -23,12 +23,6 @@
 			"types": "./Source/Configuration/Defines.ts",
 			"default": "./Configuration/Defines.js"
 		},
-		"./Module.js": "./Configuration/Generated/Module.js",
-		"./Policy.js": "./Configuration/Generated/Policy.js",
-		"./Protocol.js": "./Configuration/Generated/Protocol.js",
-		"./Shortcuts.js": "./Configuration/Generated/Shortcuts.js",
-		"./SurfaceTable.js": "./Configuration/Generated/SurfaceTable.js",
-		"./UI.js": "./Configuration/Generated/UI.js",
 		"./*": "./*"
 	},
 	"scripts": {

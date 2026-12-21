@@ -16,7 +16,7 @@
  *   distinct `Surface` values equal the documented Wind bridge modules
  *   (`Preload`, `MainProcessService`, `Channel`, `Route`, `Tier`, `Stub`,
  *   `Correlation`, `Mist`, `Shim`, `FileSystem`, `Install`, `Workbench`,
- *   `Diagnostics`, `Generated`), and each surface is classified.
+ *   `Diagnostics`), and each surface is classified.
  * - `relay surfaces name their transport`: every `Relay` row's evidence names
  *   `MountainIPCInvoke`, `cocoon:request`, `Mist` or `sky://`.
  * - `discard rows carry a reason`: every `Discard` row's evidence contains
@@ -25,8 +25,8 @@
  *
  * ## Limits
  *
- * - Gates Wind's authored tile rows only; Water's `RouteState.json` promotion
- *   is gated by `Test/RouteState.test.ts`.
+ * - Gates Wind's authored tile rows only; route catalog coverage is gated by
+ *   `Test/RouteFamilies.test.ts`.
  */
 
 import fs from "node:fs";

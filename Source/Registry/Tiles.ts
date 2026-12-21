@@ -32,8 +32,8 @@
  * ## Limits
  *
  * - Does not enumerate the 592 generated shared surface rows; those are owned
- *   by the Water Emit tree (`Configuration/Generated/SurfaceTable.ts`) and
- *   gated by `Test/RouteState.test.ts`.
+ *   by Wind's route catalog (`Source/Configuration/RouteCatalog.ts` through
+ *   `Source/Configuration/Route.ts`) and gated by `Test/RouteFamilies.test.ts`.
  * - `Kind` is product intent, not a Water classification; promotion to
  *   `ProductTile` is Water's `RouteState` decision.
  */
