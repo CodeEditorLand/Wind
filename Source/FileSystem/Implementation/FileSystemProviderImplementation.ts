@@ -144,13 +144,12 @@ function toIStat(stats: {
  * @param entries - Mountain directory entries
  * @returns Array of [name, FileType] tuples
  */
-function toDirectoryEntries(
-	entries: Array<
-		| [string, number]
-		| { name: string; is_file?: boolean; is_directory?: boolean }
-	>,
-): [string, FileType][] {
-	return entries.map((entry) => {
+function toDirectoryEntries(entries: unknown[]): [string, FileType][] {
+	return entries.map((raw) => {
+		const entry = raw as
+			| [string, number]
+			| { name: string; is_file?: boolean; is_directory?: boolean };
+
 		// Mountain's `file:readdir` answers VS Code's `[name, FileType]`
 		// tuples; legacy providers answered `{name, is_file, is_directory}`.
 		if (Array.isArray(entry)) {

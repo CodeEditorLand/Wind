@@ -1,6 +1,7 @@
 import { SelectTransport, TierOf, WindRoute } from "../Configuration/Route.js";
 import { ChannelEventBridge } from "../IPC/ChannelEvent.js";
 import { ResolveRoute } from "../IPC/ChannelRoute.js";
+import { MarkFileSystemError } from "../IPC/FileSystemError.js";
 import { StubChannels } from "../IPC/ChannelStub.js";
 // ── Shim imports ──
 import { IsEnabled } from "../Shim/Gate.js";
@@ -772,35 +773,10 @@ class TauriChannel implements IChannel {
 					FileSystemChannels.has(this.ChannelName) &&
 					FileSystemThrowCommands.has(Command)
 				) {
-					const ErrorMsg = String(RawError);
-
-					const WrappedError = new Error(ErrorMsg) as any;
-
-					if (
-						ErrorMsg.includes("No such file or directory") ||
-						ErrorMsg.includes("ENOENT") ||
-						ErrorMsg.includes("not found")
-					) {
-						WrappedError.code = "FileNotFound";
-
-						WrappedError.fileOperationResult = 1;
-					} else if (
-						ErrorMsg.includes("Permission denied") ||
-						ErrorMsg.includes("EACCES")
-					) {
-						WrappedError.code = "NoPermissions";
-
-						WrappedError.fileOperationResult = 6;
-					} else if (
-						ErrorMsg.includes("File exists") ||
-						ErrorMsg.includes("EEXIST")
-					) {
-						WrappedError.code = "FileExists";
-
-						WrappedError.fileOperationResult = 4;
-					}
-
-					throw WrappedError;
+					// One classifier (`IPC/FileSystemError`) owns the VS Code
+					// `FileSystemProviderError` token names so `mkdirp` /
+					// `validateWriteFile` recognise a missing path.
+					throw MarkFileSystemError(RawError);
 				}
 
 				_Trace("ipc", `error:${this.ChannelName}.${Command}`);
