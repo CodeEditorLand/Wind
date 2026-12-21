@@ -44,12 +44,11 @@ import {
 // ms
 const DEFAULT_POLL_INTERVAL = 100;
 
-// The generated `uri.d.ts` declares `URI.parse` as returning the private
-// `Uri` subclass whose `toJSON` signature is incompatible with the base
-// class; the runtime object is a URI, so narrow it once here.
-/** Parse a URI string and narrow the result to the base `URI` instance type. */
-const ParseURI = (Value: string): InstanceType<typeof URI> =>
-	URI.parse(Value) as unknown as InstanceType<typeof URI>;
+// `URI.parse` returns the base `URI` type of the derived declaration
+// (`Source/Types/Rest/Generated/base/common/uri.d.ts`, emitted from the
+// pinned VS Code `uri.ts`).
+/** Parse a URI string. */
+const ParseURI = (Value: string): URI => URI.parse(Value);
 
 /** Default timeout for `initialize`, in milliseconds. */
 // 30 seconds

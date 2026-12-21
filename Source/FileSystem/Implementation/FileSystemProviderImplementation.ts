@@ -42,10 +42,11 @@ import { MountainCommands } from "./MountainCommands.js";
 // Mountain IPC Commands
 
 /**
- * Narrows `URI.parse` to the base `URI` type because the generated `uri.d.ts` declares a private `Uri` subclass with an incompatible `toJSON` signature.
+ * `URI.parse` returns the base `URI` type of the derived declaration
+ * (`Source/Types/Rest/Generated/base/common/uri.d.ts`, emitted from the
+ * pinned VS Code `uri.ts`).
  */
-const ParseURI = (Value: string): InstanceType<typeof URI> =>
-	URI.parse(Value) as unknown as InstanceType<typeof URI>;
+const ParseURI = (Value: string): URI => URI.parse(Value);
 
 // ============================================================================
 
