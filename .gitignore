@@ -1,33 +1,56 @@
-# Wind Package - Ephemeral build artifacts
-/Target/*
-!/Target/debug
-!/Target/release
+# =============================================================================
+# Git Ignore Configuration for Wind
+# =============================================================================
 
-# Build outputs
-Configuration/*
-!Configuration/Generated/
-!Configuration/Override/
-Source/Configuration/
-.node_modules/
+# Build output
+/Target/
+Cargo.lock
+.turbo/
 
-# Generated code — rebuilt on every build, never committed
-Source/**/Generated/
-Source/**/*Generated.ts
-Source/ESBuild.js
-Source/**/*.d.ts
-Source/**/*.d.ts.map
-Target/**/Generated/
+# Rust formatter backup files
+*.rs.bk
+
+# Backup files
+*.backup
+
+# Documentation build output (Documentation/Rust cargo target directory)
+Documentation/Rust/debug
+Documentation/Rust/release
+Documentation/Rust/.rustc_info.json
+Documentation/Rust/.rustdoc_fingerprint.json
+Documentation/Rust/CACHEDIR.TAG
+
+# Node.js / TypeScript
+node_modules/
+tsconfig.tsbuildinfo
 
 # Environment files
 .env
 .env.local
+.env.*.local
 
 # Logs
 *.log
+npm-debug.log*
 
 # IDE
 .vscode/
 .idea/
+*.iml
+*.swp
+*.swo
+*~
 
-# TypeScript incremental build cache
-tsconfig.tsbuildinfo
+# OS
+.DS_Store
+Thumbs.db
+
+# Compiled build configuration (generated from Source/Configuration)
+Configuration/
+
+# Generated sources
+Source/Configuration/Defines.ts
+Source/Configuration/ESBuild/Wind.js
+Source/ESBuild.js
+Source/**/Generated/
+Source/**/*Generated.ts
