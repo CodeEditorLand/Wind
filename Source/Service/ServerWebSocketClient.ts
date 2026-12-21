@@ -221,12 +221,6 @@ export function CreateWebSocketSocketAdapter(
 	};
 }
 
-function DefaultWebSocket(): WebSocketConstructor | undefined {
-	const Ctor = (globalThis as { WebSocket?: WebSocketConstructor }).WebSocket;
-
-	return typeof Ctor === "function" ? Ctor : undefined;
-}
-
 /**
  * Build the renderer `IMainProcessService`/`ChannelClient` over a WebSocket to
  * the Node server using vanilla `ipc.net.js` `Protocol` + `Client`.
@@ -250,7 +244,11 @@ export async function CreateServerWebSocketClient(
 		Client: new (Protocol: unknown, ID: string) => any;
 	};
 
-	const Ctor = Options.WebSocket ?? DefaultWebSocket();
+	const Ctor = Options.WebSocket ?? ((): WebSocketConstructor | undefined => {
+	const Ctor = (globalThis as { WebSocket?: WebSocketConstructor }).WebSocket;
+
+	return typeof Ctor === "function" ? Ctor : undefined;
+})();
 
 	if (Ctor === undefined) {
 		throw new Error("ServerWS: no WebSocket implementation available");
@@ -262,9 +260,7 @@ export async function CreateServerWebSocketClient(
 
 	const Socket = new Ctor(URL);
 
-	const Adapter = CreateWebSocketSocketAdapter(Socket, Wrap);
-
-	const Wrapped = new Protocol(Adapter);
+	const Wrapped = new Protocol(CreateWebSocketSocketAdapter(Socket, Wrap));
 
 	const ClientInstance = new Client(Wrapped, "renderer");
 
@@ -300,9 +296,7 @@ export async function CreateServerWebSocketClient(
  * when `RendererPlan(Route).Renderer === "ServerWS"`, otherwise `null`.
  */
 export function ServerWebSocketFactory(Route: Route): "ServerWebSocket" | null {
-	const Selection = SelectTransport(Route);
-
-	if (Selection.Renderer !== "ServerWS") return null;
+	if (SelectTransport(Route).Renderer !== "ServerWS") return null;
 
 	return RendererPlan(Route).Bridge === "ServerWS" ? "ServerWebSocket" : null;
 }

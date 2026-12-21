@@ -126,16 +126,13 @@ export async function ResolveConfiguration(): Promise<ISandboxConfiguration> {
 	// Resolve product identity from /product.json so every consumer gets the build-time-generated values.
 	const Product = await LoadProductJSON();
 
-	const FileRoot =
-		typeof (globalThis as Record<string, unknown>)["_VSCODE_FILE_ROOT"] ===
+	// Strip origin from FileRoot for appRoot (workbench.js prepends vscode-file://)
+	const AppRoot = (typeof (globalThis as Record<string, unknown>)["_VSCODE_FILE_ROOT"] ===
 		"string"
 			? ((globalThis as Record<string, unknown>)[
 					"_VSCODE_FILE_ROOT"
 				] as string)
-			: "/Static/Application/";
-
-	// Strip origin from FileRoot for appRoot (workbench.js prepends vscode-file://)
-	const AppRoot = FileRoot.replace(/^https?:\/\/[^/]+/, "");
+			: "/Static/Application/").replace(/^https?:\/\/[^/]+/, "");
 
 	// Fetch real Tauri paths from Mountain. The Tauri runtime injects
 	// `__TAURI_INTERNALS__` / `__TAURI__` via a content-script that races

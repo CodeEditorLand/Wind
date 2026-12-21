@@ -55,12 +55,9 @@ class FakeWebSocket {
 	constructor(readonly url: string) {}
 
 	send(Data: ArrayBufferView | ArrayBuffer): void {
-		const Bytes =
-			Data instanceof ArrayBuffer
+		this.sent.push(Data instanceof ArrayBuffer
 				? new Uint8Array(Data)
-				: new Uint8Array(Data.buffer, Data.byteOffset, Data.byteLength);
-
-		this.sent.push(Bytes);
+				: new Uint8Array(Data.buffer, Data.byteOffset, Data.byteLength));
 	}
 
 	close(): void {
@@ -130,10 +127,7 @@ describe("Wind ServerWS renderer client", () => {
 		const IPCNet: any =
 			await import("../../Rest/Target/Microsoft/VSCode/out/vs/base/parts/ipc/common/ipc.net.js");
 
-		const BufferModule: any =
-			await import("../../Rest/Target/Microsoft/VSCode/out/vs/base/common/buffer.js");
-
-		const VSBuffer = BufferModule.VSBuffer;
+		const VSBuffer = (await import("../../Rest/Target/Microsoft/VSCode/out/vs/base/common/buffer.js") satisfies any).VSBuffer;
 
 		let ClientSocket: FakeWebSocket | undefined;
 
@@ -149,7 +143,7 @@ describe("Wind ServerWS renderer client", () => {
 		// Protocol framing (13-byte ProtocolMessage header + VQL payload).
 		const ServerDataListeners = new Set<(Data: any) => void>();
 
-		const ServerProtocolSocket = {
+		const ServerProtocol = new IPCNet.Protocol({
 			drain: async () => {},
 
 			onClose: () => ({ dispose: () => {} }),
@@ -167,9 +161,7 @@ describe("Wind ServerWS renderer client", () => {
 
 				return true;
 			},
-		};
-
-		const ServerProtocol = new IPCNet.Protocol(ServerProtocolSocket);
+		});
 
 		let ServerReady = false;
 
@@ -177,13 +169,11 @@ describe("Wind ServerWS renderer client", () => {
 			if (!ServerReady) {
 				ServerReady = true;
 
-				const Server = new IPC.ChannelServer(
+				new IPC.ChannelServer(
 					ServerProtocol,
 
 					"renderer",
-				);
-
-				Server.registerChannel("file", {
+				).registerChannel("file", {
 					call: async (
 						_Context: unknown,
 
@@ -230,13 +220,9 @@ describe("Wind ServerWS renderer client", () => {
 
 		const File = Client.getChannel("file");
 
-		const Opened = await File.call("open", "/work/a.txt");
+		expect(await File.call("open", "/work/a.txt")).toEqual({ ok: true, path: "/work/a.txt" });
 
-		expect(Opened).toEqual({ ok: true, path: "/work/a.txt" });
-
-		const Content = await File.call("read", "/work/a.txt");
-
-		expect(Content).toBe("hello from server");
+		expect(await File.call("read", "/work/a.txt")).toBe("hello from server");
 
 		clearInterval(Pump);
 

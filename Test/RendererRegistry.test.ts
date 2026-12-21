@@ -51,9 +51,7 @@ describe("Wind renderer registry", () => {
 
 		const ChannelOne = First.getChannel("commands");
 
-		const ChannelTwo = Second.getChannel("commands");
-
-		expect(ChannelTwo).not.toBe(ChannelOne);
+		expect(Second.getChannel("commands")).not.toBe(ChannelOne);
 
 		expect(First.getChannel("commands")).toBe(ChannelOne);
 

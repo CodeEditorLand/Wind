@@ -47,16 +47,14 @@ import {
 	WorkbenchState,
 } from "../Source/Workbench/Type/WorkbenchIntegrationType.js";
 
-function ReadyWindow(): any {
+beforeEach(() => {
+	(globalThis as any).window = ((): any => {
 	return {
 		monaco: {},
 
 		vscode: { workspace: {} },
 	};
-}
-
-beforeEach(() => {
-	(globalThis as any).window = ReadyWindow();
+})();
 
 	WorkbenchIntegration.reset();
 });
@@ -151,9 +149,7 @@ describe("Wind workbench integration", () => {
 			rootUri: "land://workspace",
 		});
 
-		const Listener = () => {};
-
-		const Disposable = WorkbenchIntegration.onStateChange(Listener);
+		const Disposable = WorkbenchIntegration.onStateChange(() => {});
 
 		WorkbenchIntegration.reset();
 

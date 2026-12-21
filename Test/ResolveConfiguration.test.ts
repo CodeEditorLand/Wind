@@ -37,7 +37,12 @@ const OriginalEnv = { ...process.env };
 
 const RealFetch = globalThis.fetch;
 
-function FastPerformance(): void {
+beforeEach(() => {
+	vi.resetModules();
+
+	delete (globalThis as any)._VSCODE_FILE_ROOT;
+
+	((): void => {
 	let Calls = 0;
 
 	Object.defineProperty(globalThis, "performance", {
@@ -53,14 +58,7 @@ function FastPerformance(): void {
 
 		writable: true,
 	});
-}
-
-beforeEach(() => {
-	vi.resetModules();
-
-	delete (globalThis as any)._VSCODE_FILE_ROOT;
-
-	FastPerformance();
+})();
 });
 
 afterEach(() => {
@@ -139,9 +137,7 @@ describe("Wind ResolveConfiguration", () => {
 			},
 		};
 
-		const ResolveConfiguration = await Load();
-
-		const Config: any = await ResolveConfiguration();
+		const Config: any = await (await Load())();
 
 		expect(Invoke).toHaveBeenCalledWith("MountainIPCInvoke", {
 			method: expect.stringMatching(/^nativeHost:/),
@@ -195,9 +191,7 @@ describe("Wind ResolveConfiguration", () => {
 			},
 		};
 
-		const ResolveConfiguration = await Load();
-
-		const Config: any = await ResolveConfiguration();
+		const Config: any = await (await Load())();
 
 		expect(Config.folderUri).toMatchObject({
 			path: "/work/proj",
@@ -234,9 +228,7 @@ describe("Wind ResolveConfiguration", () => {
 			location: { href: "http://localhost/", search: "" },
 		};
 
-		const ResolveConfiguration = await Load();
-
-		const Config: any = await ResolveConfiguration();
+		const Config: any = await (await Load())();
 
 		expect(Config.appRoot).toBe("/custom/");
 

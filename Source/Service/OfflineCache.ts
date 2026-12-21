@@ -43,9 +43,7 @@ export function BuildIncrement(): string {
 
 /** Service-worker cache name named by the build increment. */
 export function CacheName(_Route: Route = WindRoute): string {
-	const Increment = BuildIncrement().replace(/[^A-Za-z0-9._-]/g, "-");
-
-	return `land-workbench-${Increment}`;
+	return `land-workbench-${BuildIncrement().replace(/[^A-Za-z0-9._-]/g, "-")}`;
 }
 
 /** Whether the route is the offline/PWA route (`RendererPlan(Route).Offline`). */

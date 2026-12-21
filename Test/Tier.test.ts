@@ -33,12 +33,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const Invoke = vi.fn();
 
-function InstallHost(): void {
-	(globalThis as any).window = {
-		__TAURI__: { core: { invoke: Invoke } },
-	};
-}
-
 async function LoadService(Tiers: Record<string, string>): Promise<{
 	TauriMainProcessService: typeof import("../Source/Service/TauriMainProcessService.js").TauriMainProcessService;
 }> {
@@ -55,7 +49,11 @@ async function LoadService(Tiers: Record<string, string>): Promise<{
 beforeEach(() => {
 	Invoke.mockReset();
 
-	InstallHost();
+	((): void => {
+	(globalThis as any).window = {
+		__TAURI__: { core: { invoke: Invoke } },
+	};
+})();
 });
 
 afterEach(() => {
@@ -76,13 +74,9 @@ describe("Wind tier routing", () => {
 			TierIPC: "Node",
 		});
 
-		const Service = new TauriMainProcessService(1);
-
-		const Result = await Service.getChannel("commands").call("execute", [
+		expect(await new TauriMainProcessService(1).getChannel("commands").call("execute", [
 			"arg",
-		]);
-
-		expect(Result).toBe("node-result");
+		])).toBe("node-result");
 
 		expect(Invoke).toHaveBeenCalledWith("MountainIPCInvoke", {
 			correlationId: expect.any(String),
@@ -110,19 +104,13 @@ describe("Wind tier routing", () => {
 			TierIPC: "NodeDeferred",
 		});
 
-		const Service = new TauriMainProcessService(1);
-
-		const Result = await Service.getChannel("commands").call("execute", [
+		expect(await new TauriMainProcessService(1).getChannel("commands").call("execute", [
 			"arg",
-		]);
+		])).toBe("deferred-result");
 
-		expect(Result).toBe("deferred-result");
-
-		const Methods = Invoke.mock.calls.map(
+		expect(Invoke.mock.calls.map(
 			([, Args]: any[]) => Args?.["method"],
-		);
-
-		expect(Methods).toEqual(["commands:execute", "cocoon:request"]);
+		)).toEqual(["commands:execute", "cocoon:request"]);
 
 		expect(Invoke.mock.calls[1]?.[1]).toEqual({
 			correlationId: expect.any(String),
@@ -140,13 +128,9 @@ describe("Wind tier routing", () => {
 			TierIPC: "NodeDeferred",
 		});
 
-		const Service = new TauriMainProcessService(1);
-
-		const Result = await Service.getChannel("commands").call("execute", [
+		expect(await new TauriMainProcessService(1).getChannel("commands").call("execute", [
 			"arg",
-		]);
-
-		expect(Result).toBeNull();
+		])).toBeNull();
 
 		expect(Invoke.mock.calls.length).toBe(1);
 
@@ -166,13 +150,9 @@ describe("Wind tier routing", () => {
 			TierTerminal: "Node",
 		});
 
-		const Service = new TauriMainProcessService(1);
-
-		const Result = await Service.getChannel("localPty").call("start", [
+		expect(await new TauriMainProcessService(1).getChannel("localPty").call("start", [
 			"x",
-		]);
-
-		expect(Result).toBe("pty-result");
+		])).toBe("pty-result");
 
 		expect(Invoke).toHaveBeenCalledWith("MountainIPCInvoke", {
 			correlationId: expect.any(String),
@@ -195,13 +175,9 @@ describe("Wind tier routing", () => {
 			TierIPC: "WebSocket",
 		});
 
-		const Service = new TauriMainProcessService(1);
-
-		const Result = await Service.getChannel("commands").call("execute", [
+		expect(await new TauriMainProcessService(1).getChannel("commands").call("execute", [
 			"arg",
-		]);
-
-		expect(Result).toBe("mountain-result");
+		])).toBe("mountain-result");
 
 		expect(Invoke.mock.calls[0]?.[1]?.["method"]).toBe("commands:execute");
 

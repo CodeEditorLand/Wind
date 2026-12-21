@@ -546,9 +546,7 @@ describe("Wind Route manifest consumption", () => {
 			Renderer: "TauriChannel",
 		});
 
-		const Static = ResolveRoute({ LandRoute: "Static" });
-
-		expect(SelectTransport(Static)).toEqual({
+		expect(SelectTransport(ResolveRoute({ LandRoute: "Static" }))).toEqual({
 			LegacyEvents: false,
 
 			MainProcessService: "TauriChannelClient",
@@ -556,9 +554,7 @@ describe("Wind Route manifest consumption", () => {
 			Renderer: "TauriChannel",
 		});
 
-		const Bundled = ResolveRoute({ LandRoute: "Bundled" });
-
-		expect(SelectTransport(Bundled)).toEqual({
+		expect(SelectTransport(ResolveRoute({ LandRoute: "Bundled" }))).toEqual({
 			LegacyEvents: false,
 
 			MainProcessService: "TauriChannelClient",
@@ -624,9 +620,7 @@ describe("Wind Route manifest consumption", () => {
 	});
 
 	it("ShimLevelOf prefers the build-time define", () => {
-		const Route = Legacy({ TierShim: "Proxy" });
-
-		expect(ShimLevelOf(Route)).toBe("None");
+		expect(ShimLevelOf(Legacy({ TierShim: "Proxy" }))).toBe("None");
 
 		expect(Overlays["Shim"]?.Tiers?.["Shim"]).toBe("Proxy");
 	});
@@ -656,24 +650,14 @@ describe("Wind Route manifest consumption", () => {
 			}),
 		}));
 
-		const Invoke = vi.fn(async () => undefined);
-
 		(globalThis as any).window = {
-			__TAURI__: { core: { invoke: Invoke } },
+			__TAURI__: { core: { invoke: vi.fn(async () => undefined) } },
 		};
 
 		const { TauriMainProcessService } =
 			await import("../Source/Service/TauriMainProcessService.js");
 
-		const Service = new TauriMainProcessService(1);
-
-		const Channel = Service.getChannel("configuration");
-
-		const Event = Channel.listen("onDidChangeConfiguration");
-
-		const Disposable = Event(() => {});
-
-		Disposable.dispose();
+		new TauriMainProcessService(1).getChannel("configuration").listen("onDidChangeConfiguration")(() => {}).dispose();
 
 		await new Promise<void>((Resolve) => setTimeout(Resolve, 20));
 

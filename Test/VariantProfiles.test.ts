@@ -358,24 +358,14 @@ describe("Wind non-debug-mountain profile variants", () => {
 			}),
 		}));
 
-		const Invoke = vi.fn(async () => undefined);
-
 		(globalThis as any).window = {
-			__TAURI__: { core: { invoke: Invoke } },
+			__TAURI__: { core: { invoke: vi.fn(async () => undefined) } },
 		};
 
 		const { TauriMainProcessService } =
 			await import("../Source/Service/TauriMainProcessService.js");
 
-		const Service = new TauriMainProcessService(1);
-
-		const Channel = Service.getChannel("configuration");
-
-		const Event = Channel.listen("onDidChangeConfiguration");
-
-		const Disposable = Event(() => {});
-
-		Disposable.dispose();
+		new TauriMainProcessService(1).getChannel("configuration").listen("onDidChangeConfiguration")(() => {}).dispose();
 
 		await new Promise<void>((Resolve) => setTimeout(Resolve, 20));
 

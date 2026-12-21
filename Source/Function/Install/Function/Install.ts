@@ -111,14 +111,11 @@ async function Run(): Promise<void> {
 
 							const Data = Event.data;
 
-							const Length =
-								Data instanceof ArrayBuffer
+							if ((Data instanceof ArrayBuffer
 									? Data.byteLength
 									: Data instanceof Uint8Array
 										? Data.byteLength
-										: 0;
-
-							if (Length > 1) {
+										: 0) > 1) {
 								Done = true;
 
 								port1.postMessage(new Uint8Array([1]));

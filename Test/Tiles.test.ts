@@ -124,11 +124,9 @@ describe("Wind bridge tiles", () => {
 	});
 
 	it("every Wind bridge surface has exactly one classification row", () => {
-		const Actual = Array.from(
+		expect(Array.from(
 			new Set(WindTiles.map((Tile) => Tile.Surface)),
-		).sort();
-
-		expect(Actual).toEqual(Surfaces);
+		).sort()).toEqual(Surfaces);
 
 		for (const Surface of Surfaces) {
 			const Rows = WindTiles.filter((Tile) => Tile.Surface === Surface);

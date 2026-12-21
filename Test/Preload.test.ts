@@ -192,9 +192,7 @@ describe("Wind preload", () => {
 	it("ipcRenderer.invoke forwards to Tauri invoke", async () => {
 		await LoadPreload();
 
-		const VSCode = (globalThis as any).window.vscode;
-
-		await VSCode.ipcRenderer.invoke("MountainIPCInvoke", { method: "m" });
+		await (globalThis as any).window.vscode.ipcRenderer.invoke("MountainIPCInvoke", { method: "m" });
 
 		expect(CoreInvoke).toHaveBeenCalledWith("MountainIPCInvoke", {
 			method: "m",
@@ -264,9 +262,7 @@ describe("Wind preload", () => {
 
 		const VSCode = (globalThis as any).window.vscode;
 
-		const Config = await VSCode.context.configuration();
-
-		expect(Config.platform).toBe("linux");
+		expect((await VSCode.context.configuration()).platform).toBe("linux");
 
 		expect(VSCode.process.platform).toBe("linux");
 

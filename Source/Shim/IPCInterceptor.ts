@@ -39,9 +39,7 @@ const Intercept = async (
 		return originalInvoke(method, params);
 	}
 
-	const decision: SwallowDecision = SwallowMap.decide(method);
-
-	switch (decision.action) {
+	switch ((SwallowMap.decide(method) satisfies SwallowDecision).action) {
 		case "SWALLOW":
 			// Land handles it. VS Code NEVER sees this event.
 			return RedirectBus.route(method, params);

@@ -128,17 +128,6 @@ function Trace(Tag: string, Message: string): void {
 	} catch {}
 }
 
-function DefaultInvoke(): ChannelInvoke | undefined {
-	const Internals = (globalThis as any).window?.__TAURI_INTERNALS__;
-
-	const Invoke =
-		(globalThis as any).window?.__TAURI__?.core?.invoke ??
-		(globalThis as any).window?.__TAURI__?.invoke ??
-		Internals?.invoke;
-
-	return typeof Invoke === "function" ? Invoke : undefined;
-}
-
 /** Convert a frame payload (`number[]`) to a `Uint8Array`, or `null` when malformed. */
 function ToBytes(Frame: unknown): Uint8Array | null {
 	if (!Array.isArray(Frame)) return null;
@@ -176,7 +165,16 @@ export function CreateTauriChannelProtocol(
 		for (const Listener of Listeners) Listener(Message);
 	};
 
-	const Invoke = Options.Invoke ?? DefaultInvoke();
+	const Invoke = Options.Invoke ?? ((): ChannelInvoke | undefined => {
+	const Internals = (globalThis as any).window?.__TAURI_INTERNALS__;
+
+	const Invoke =
+		(globalThis as any).window?.__TAURI__?.core?.invoke ??
+		(globalThis as any).window?.__TAURI__?.invoke ??
+		Internals?.invoke;
+
+	return typeof Invoke === "function" ? Invoke : undefined;
+})();
 
 	// Subscribe to server-pushed frames when a Tauri listen is reachable.
 	const Listen =
@@ -240,9 +238,7 @@ export function CreateTauriChannelProtocol(
 				return;
 			}
 
-			const Frame = Array.from(Message.buffer);
-
-			void Invoke(ChannelFrameCommand, { frame: Frame })
+			void Invoke(ChannelFrameCommand, { frame: Array.from(Message.buffer) })
 				.then((Reply) => {
 					const Bytes = ToBytes(
 						(Reply as { frame?: unknown })?.frame,

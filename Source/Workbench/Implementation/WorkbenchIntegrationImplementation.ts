@@ -485,9 +485,7 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 		// we override the global window object's file-related methods
 		// This is Option A from the integration approach
 
-		const vscode = getVSCodeAPI();
-
-		if (!vscode) {
+		if (!getVSCodeAPI()) {
 			throw new WorkbenchIntegrationError(
 				"VSCode API not available for provider registration",
 
@@ -532,9 +530,7 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 
 	const configureWorkSpace: WorkbenchIntegrationService["configureWorkSpace"] =
 		(workspaceContextValue) => {
-			const vscode = getVSCodeAPI();
-
-			if (!vscode) {
+			if (!getVSCodeAPI()) {
 				throw new WorkbenchIntegrationError(
 					"VSCode API not available for workspace configuration",
 
@@ -563,10 +559,8 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 	) => {
 		updateState(WorkbenchState.NotInitialized);
 
-		const timeout = config.initTimeout ?? DEFAULT_INIT_TIMEOUT;
-
 		// Wait for workbench to be ready
-		await waitForWorkbench(timeout);
+		await waitForWorkbench(config.initTimeout ?? DEFAULT_INIT_TIMEOUT);
 
 		// Unregister default providers if requested
 		if (config.overrideDefaultProviders ?? false) {
@@ -621,7 +615,7 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 
 	const getDiagnostics: WorkbenchIntegrationService["getDiagnostics"] =
 		() => {
-			const diagnostics: WorkbenchDiagnostics = {
+			return ({
 				state: currentState,
 
 				vscodeAvailable: isVSCodeAvailable(),
@@ -639,9 +633,7 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 				...(workspaceContext !== undefined && { workspaceContext }),
 
 				messages,
-			};
-
-			return diagnostics;
+			} satisfies WorkbenchDiagnostics);
 		};
 
 	const reset: WorkbenchIntegrationService["reset"] = () => {

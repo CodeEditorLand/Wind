@@ -48,32 +48,6 @@ afterEach(() => {
 	vi.restoreAllMocks();
 });
 
-async function LoadEnabledShim(): Promise<{
-	Intercept: (
-		Method: string,
-
-		Params: unknown[],
-
-		Original: (Method: string, Params: unknown[]) => Promise<unknown>,
-	) => Promise<unknown>;
-
-	SwallowMap: typeof import("../Source/Shim/SwallowMap.js").SwallowMap;
-
-	RedirectBus: typeof import("../Source/Shim/RedirectBus.js").RedirectBus;
-}> {
-	vi.resetModules();
-
-	vi.doMock("../Source/Shim/Gate.js", () => ({ IsEnabled: true }));
-
-	const { Intercept } = await import("../Source/Shim/IPCInterceptor.js");
-
-	const { SwallowMap } = await import("../Source/Shim/SwallowMap.js");
-
-	const { RedirectBus } = await import("../Source/Shim/RedirectBus.js");
-
-	return { Intercept, RedirectBus, SwallowMap };
-}
-
 describe("Wind shim", () => {
 	it("Gate defaults to None", () => {
 		expect(CurrentLevel).toBe("None");
@@ -92,9 +66,7 @@ describe("Wind shim", () => {
 	it("createInterceptedInvoke returns the original invoke when disabled", () => {
 		const Original = vi.fn(async () => "value");
 
-		const Wrapped = createInterceptedInvoke(Original as any);
-
-		expect(Wrapped).toBe(Original);
+		expect(createInterceptedInvoke(Original as any)).toBe(Original);
 	});
 
 	it("Intercept decision branches with the shim enabled", async () => {
@@ -102,7 +74,31 @@ describe("Wind shim", () => {
 			Intercept,
 			RedirectBus: Bus,
 			SwallowMap,
-		} = await LoadEnabledShim();
+		} = await (async (): Promise<{
+	Intercept: (
+		Method: string,
+
+		Params: unknown[],
+
+		Original: (Method: string, Params: unknown[]) => Promise<unknown>,
+	) => Promise<unknown>;
+
+	SwallowMap: typeof import("../Source/Shim/SwallowMap.js").SwallowMap;
+
+	RedirectBus: typeof import("../Source/Shim/RedirectBus.js").RedirectBus;
+}> => {
+	vi.resetModules();
+
+	vi.doMock("../Source/Shim/Gate.js", () => ({ IsEnabled: true }));
+
+	const { Intercept } = await import("../Source/Shim/IPCInterceptor.js");
+
+	const { SwallowMap } = await import("../Source/Shim/SwallowMap.js");
+
+	const { RedirectBus } = await import("../Source/Shim/RedirectBus.js");
+
+	return { Intercept, RedirectBus, SwallowMap };
+})();
 
 		SwallowMap.load([]);
 

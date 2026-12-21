@@ -130,9 +130,7 @@ describe("Wind bridge surfaces", () => {
 
 		const FirstCounter = Number(First.slice(First.lastIndexOf("-") + 1));
 
-		const SecondCounter = Number(Second.slice(Second.lastIndexOf("-") + 1));
-
-		expect(SecondCounter).toBeGreaterThan(FirstCounter);
+		expect(Number(Second.slice(Second.lastIndexOf("-") + 1))).toBeGreaterThan(FirstCounter);
 	});
 
 	it("RequestWithCorrelation sends correlationId beside method and params", async () => {
@@ -142,7 +140,8 @@ describe("Wind bridge surfaces", () => {
 			Args: Record<string, unknown> | undefined;
 		}[] = [];
 
-		const Invoke = async (
+		expect(await RequestWithCorrelation<string>(
+			async (
 			Command: string,
 
 			Args?: Record<string, unknown>,
@@ -150,17 +149,12 @@ describe("Wind bridge surfaces", () => {
 			Calls.push({ Args, Command });
 
 			return "ok";
-		};
-
-		const Result = await RequestWithCorrelation<string>(
-			Invoke,
+		},
 
 			"commands:execute",
 
 			["a", 1],
-		);
-
-		expect(Result).toBe("ok");
+		)).toBe("ok");
 
 		expect(Calls.length).toBe(1);
 
@@ -256,7 +250,8 @@ describe("Wind bridge surfaces", () => {
 	it("RequestWithCorrelation times out with reason timeout", async () => {
 		const Calls: string[] = [];
 
-		const Invoke = (Command: string): Promise<unknown> => {
+		const Error = await RequestWithCorrelation(
+			(Command: string): Promise<unknown> => {
 			Calls.push(Command);
 
 			if (Command === "MountainIPCReceiveMessage") {
@@ -264,10 +259,7 @@ describe("Wind bridge surfaces", () => {
 			}
 
 			return new Promise<unknown>(() => {});
-		};
-
-		const Error = await RequestWithCorrelation(
-			Invoke,
+		},
 
 			"commands:execute",
 

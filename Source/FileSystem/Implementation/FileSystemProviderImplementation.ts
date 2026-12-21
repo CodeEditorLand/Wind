@@ -492,9 +492,7 @@ function buildFileSystemService(): FileSystemProviderService {
 
 		readdir: async (uri: string) => {
 			try {
-				const entries = await provider.readdir(ParseURI(uri));
-
-				return entries.map(
+				return (await provider.readdir(ParseURI(uri))).map(
 					([name, type]) =>
 						[name, type as number] as [string, number],
 				);

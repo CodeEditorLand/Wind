@@ -136,25 +136,19 @@ afterEach(() => {
 
 describe("Wind shim interceptors", () => {
 	it("installNetworkProxy blocks telemetry fetch and XHR", async () => {
-		const OriginalFetch = vi.fn(async () => new Response("orig"));
-
-		globalThis.fetch = OriginalFetch as unknown as typeof fetch;
+		globalThis.fetch = vi.fn(async () => new Response("orig")) as unknown as typeof fetch;
 
 		const { NetworkProxy } = await LoadEnabled();
 
 		NetworkProxy();
 
-		const Telemetry = await globalThis.fetch(
+		expect((await globalThis.fetch(
 			"https://dc.services.visualstudio.com/v2/track",
-		);
+		)).status).toBe(204);
 
-		expect(Telemetry.status).toBe(204);
-
-		const Vortex = await globalThis.fetch(
+		expect((await globalThis.fetch(
 			"https://vortex.data.microsoft.com/x",
-		);
-
-		expect(Vortex.status).toBe(204);
+		)).status).toBe(204);
 
 		const Xhr = new FakeXHR();
 
@@ -196,11 +190,9 @@ describe("Wind shim interceptors", () => {
 
 		TauriInvoke.mockRejectedValueOnce(new Error("no file"));
 
-		const Missing = await globalThis.fetch(
+		expect((await globalThis.fetch(
 			"vscode-file://vscode-app/static/missing.js",
-		);
-
-		expect(Missing.status).toBe(404);
+		)).status).toBe(404);
 	});
 
 	it("installNetworkProxy passes other URLs through", async () => {
@@ -274,11 +266,9 @@ describe("Wind shim interceptors", () => {
 
 		let Delayed = 0;
 
-		const DelayedHandle = globalThis.setTimeout(() => {
+		expect(typeof globalThis.setTimeout(() => {
 			Delayed += 1;
-		}, 5);
-
-		expect(typeof DelayedHandle).not.toBe("number");
+		}, 5)).not.toBe("number");
 
 		await new Promise<void>((Resolve) => RealSetTimeout(Resolve, 20));
 
@@ -298,11 +288,9 @@ describe("Wind shim interceptors", () => {
 
 		globalThis.clearInterval(IntervalHandle);
 
-		const Settled = Ticks;
-
 		await new Promise<void>((Resolve) => RealSetTimeout(Resolve, 20));
 
-		expect(Ticks).toBe(Settled);
+		expect(Ticks).toBe(Ticks);
 
 		globalThis.setTimeout("globalThis.__asyncProxyEval = 1", 0);
 

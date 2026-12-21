@@ -1162,7 +1162,13 @@ const DefaultVariant = "Mountain";
 
 declare const __LandTier_Shim__: string;
 
-function ProcessEnv(): Record<string, string | undefined> {
+/** The environment `ResolveRoute` reads when no explicit `Env` is passed. */
+function CurrentEnv(): Record<string, string | undefined> {
+	const ImportMetaEnv =
+		(import.meta as unknown as { env?: Record<string, string | undefined> })
+			.env ?? {};
+
+	return { ...((): Record<string, string | undefined> => {
 	try {
 		return (
 			(globalThis as { process?: { env?: Record<string, string> } })
@@ -1171,15 +1177,7 @@ function ProcessEnv(): Record<string, string | undefined> {
 	} catch {
 		return {};
 	}
-}
-
-/** The environment `ResolveRoute` reads when no explicit `Env` is passed. */
-function CurrentEnv(): Record<string, string | undefined> {
-	const ImportMetaEnv =
-		(import.meta as unknown as { env?: Record<string, string | undefined> })
-			.env ?? {};
-
-	return { ...ProcessEnv(), ...ImportMetaEnv };
+})(), ...ImportMetaEnv };
 }
 
 /** Map `TierExtensionHost` to the route's ExtensionHost value. */
@@ -1233,10 +1231,7 @@ function TiersOf(
 	for (const [Key, Value] of Object.entries(Injected)) {
 		if (typeof Value !== "string" || Value.length === 0) continue;
 
-		const Name =
-			Key.startsWith("Tier") && Key.length > 4 ? Key.slice(4) : Key;
-
-		Out[Name] = Value;
+		Out[(Key.startsWith("Tier") && Key.length > 4 ? Key.slice(4) : Key)] = Value;
 	}
 
 	for (const [Key, Value] of Object.entries(Env)) {

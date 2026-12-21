@@ -124,9 +124,7 @@ describe("Wind file system provider", () => {
 	});
 
 	it("readFile forwards file:read with one path param and decodes a string", async () => {
-		const Bytes = await FileSystemProvider.readFile("file:///a/b.txt");
-
-		expect(Array.from(Bytes)).toEqual(
+		expect(Array.from(await FileSystemProvider.readFile("file:///a/b.txt"))).toEqual(
 			Array.from(new TextEncoder().encode("hello")),
 		);
 
@@ -162,9 +160,7 @@ describe("Wind file system provider", () => {
 
 		expect(Stat.mtime).toBe(20);
 
-		const Entries = await FileSystemProvider.readdir("file:///a");
-
-		expect(Entries).toEqual([
+		expect(await FileSystemProvider.readdir("file:///a")).toEqual([
 			["a.txt", FileType.File],
 
 			["dir", FileType.Directory],

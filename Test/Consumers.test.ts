@@ -44,8 +44,6 @@ const ElementsRoot = path.resolve(Root, "..");
 
 const Consumers = ["Sky", "Common", "Worker", "Cocoon"];
 
-const Specifier = /["'](@codeeditorland\/wind\/[^"']+)["']/g;
-
 function Walk(Dir: string, Extensions: string[]): string[] {
 	if (!fs.existsSync(Dir)) return [];
 
@@ -84,7 +82,7 @@ for (const Consumer of Consumers) {
 	])) {
 		const Text = fs.readFileSync(File, "utf8");
 
-		for (const Match of Text.matchAll(Specifier)) {
+		for (const Match of Text.matchAll(/["'](@codeeditorland\/wind\/[^"']+)["']/g)) {
 			Imports.push({
 				file: path.relative(ElementsRoot, File),
 
@@ -100,26 +98,6 @@ const Unique = Array.from(
 
 function WindSubpath(Specifier: string): string {
 	return Specifier.slice("@codeeditorland/wind/".length);
-}
-
-function SourceCandidates(Subpath: string): string[] {
-	if (Subpath === "Configuration/Defines.js") {
-		return [path.join(Root, "Source", "Configuration", "Defines.ts")];
-	}
-
-	const Relative = Subpath.startsWith("Target/")
-		? Subpath.slice("Target/".length)
-		: Subpath.startsWith("Configuration/")
-			? Subpath
-			: Subpath;
-
-	const WithoutExtension = Relative.replace(/\.js$/, "");
-
-	return [
-		path.join(Root, "Source", `${WithoutExtension}.ts`),
-
-		path.join(Root, "Source", `${WithoutExtension}.js`),
-	];
 }
 
 function TargetCandidates(Subpath: string): { js: string; dts: string } {
@@ -149,7 +127,23 @@ describe("Wind downstream consumers", () => {
 		const Missing: string[] = [];
 
 		for (const Specifier of Unique) {
-			const Candidates = SourceCandidates(WindSubpath(Specifier));
+			const Candidates = ((Subpath: string): string[] => {
+	if (Subpath === "Configuration/Defines.js") {
+		return [path.join(Root, "Source", "Configuration", "Defines.ts")];
+	}
+
+	const WithoutExtension = (Subpath.startsWith("Target/")
+		? Subpath.slice("Target/".length)
+		: Subpath.startsWith("Configuration/")
+			? Subpath
+			: Subpath).replace(/\.js$/, "");
+
+	return [
+		path.join(Root, "Source", `${WithoutExtension}.ts`),
+
+		path.join(Root, "Source", `${WithoutExtension}.js`),
+	];
+})(WindSubpath(Specifier));
 
 			if (!Candidates.some((Candidate) => fs.existsSync(Candidate))) {
 				Missing.push(

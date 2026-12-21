@@ -71,9 +71,7 @@ const WaterRoutes = path.join(Element, "Water/Target/Routes.json");
 const LandConfig = path.join(Land, ".vscode/land-config.json");
 
 function Table(Source: string, Name: string): string[][] {
-	const Marker = `pub const ${Name}:`;
-
-	const At = Source.indexOf(Marker);
+	const At = Source.indexOf(`pub const ${Name}:`);
 
 	expect(At, `table ${Name}`).toBeGreaterThanOrEqual(0);
 

@@ -96,16 +96,9 @@ function _WarnMalformedReply(
 		return;
 	}
 
-	const MethodLabel = Method ?? "unknown";
-
-	const IDLabel = ID === undefined || ID === null ? "unknown" : String(ID);
-
-	const Preview =
-		typeof Raw === "string" ? Raw.slice(0, 256) : "<non-string frame>";
-
 	try {
 		console.warn(
-			`[MistWS] malformed reply dropped: method=${MethodLabel} id=${IDLabel} preview=${Preview}`,
+			`[MistWS] malformed reply dropped: method=${Method ?? "unknown"} id=${ID === undefined || ID === null ? "unknown" : String(ID)} preview=${typeof Raw === "string" ? Raw.slice(0, 256) : "<non-string frame>"}`,
 		);
 	} catch (_LoggingError) {}
 }
@@ -242,10 +235,8 @@ function _Connect(): void {
 
 	const { port, secret } = _config;
 
-	const URLString = `ws://127.0.0.1:${port}/?secret=${encodeURIComponent(secret)}`;
-
 	try {
-		const Ws = new WebSocket(URLString, [secret]);
+		const Ws = new WebSocket(`ws://127.0.0.1:${port}/?secret=${encodeURIComponent(secret)}`, [secret]);
 
 		Ws.onopen = () => {
 			_ws = Ws;
