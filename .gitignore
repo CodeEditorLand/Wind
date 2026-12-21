@@ -52,9 +52,10 @@ Thumbs.db
 # not build output (protect it from a global Target/ ignore)
 !Source/Configuration/tsconfig/Target/
 
-# Generated sources
-Source/Configuration/Defines.ts
+# Compiled build configuration (generated from Source/ESBuild.ts and
+# Source/Configuration/ESBuild/Wind.ts). The Maintain Codegen mirrors
+# (Source/Configuration/Defines.ts, Source/Generated/SwallowRules.ts,
+# Source/Service/Generated/IPCStat.ts) are tracked source: the tree's imports
+# and the Boundary gate need them without a store to regenerate from.
 Source/Configuration/ESBuild/Wind.js
 Source/ESBuild.js
-Source/**/Generated/
-Source/**/*Generated.ts
