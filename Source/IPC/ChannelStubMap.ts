@@ -16,12 +16,10 @@ export const StubRows: ReadonlyArray<StubRow> = [
 	{ Channel: "userDataSyncAccount", Methods: {"_getInitialData":{"__Stub":"Undefined"},"getAccount":{"__Stub":"Undefined"}} },
 	{ Channel: "userDataSyncStoreManagement", Methods: {"_getInitialData":null} },
 	{ Channel: "userDataAutoSync", Methods: {"triggerSync":{"__Stub":"Undefined"},"turnOn":{"__Stub":"Undefined"},"turnOff":{"__Stub":"Undefined"}} },
-	{ Channel: "userDataSyncUtil", Methods: {"resolveDefaultIgnoredSettings":[],"resolveUserKeybindings":{},"resolveFormattingOptions":{"eol":"\n","insertSpaces":true,"tabSize":4}} },
 	{ Channel: "userDataSyncMachines", Methods: {"getMachines":[],"addCurrentMachine":{"__Stub":"Undefined"},"removeCurrentMachine":{"__Stub":"Undefined"},"renameMachine":{"__Stub":"Undefined"},"setEnablements":{"__Stub":"Undefined"}} },
 	{ Channel: "IUserDataSyncResourceProviderService", Methods: {"getRemoteSyncedProfiles":[],"getLocalSyncedProfiles":[],"getRemoteSyncResourceHandles":[],"getLocalSyncResourceHandles":[],"getAssociatedResources":[],"getMachineId":{"__Stub":"Undefined"},"getLocalSyncedMachines":[],"resolveContent":null} },
 	{ Channel: "process", Methods: {"createTunnel":{"id":""},"startTunnel":{},"setAddress":{"__Stub":"Undefined"},"setTunnelInUse":{"__Stub":"Undefined"},"destroyTunnel":{"__Stub":"Undefined"}} },
 	{ Channel: "remoteTunnel", Methods: {"getTunnelStatus":{"type":"disconnected"},"getMode":{"active":false},"initialize":{"type":"disconnected"},"startTunnel":{"type":"disconnected"},"stopTunnel":{"__Stub":"Undefined"},"getTunnelName":null,"getAccount":null,"getSessionToken":null} },
-	{ Channel: "sharedWebContentExtractor", Methods: {"readImage":{"__Stub":"Undefined"}} },
 	{ Channel: "playwright", Methods: {"__initialize":{"__Stub":"Undefined"},"click":{"__Stub":"Undefined"},"hover":{"__Stub":"Undefined"},"drag":{"__Stub":"Undefined"},"fill":{"__Stub":"Undefined"},"select":{"__Stub":"Undefined"},"screenshot":null,"snapshot":null,"evaluate":null} },
 ];
 

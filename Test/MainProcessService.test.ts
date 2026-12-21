@@ -10,11 +10,11 @@
  *   `dispose()` a fresh instance is returned.
  * - `registerChannel is a no-op`: it does not throw and does not create a
  *   cached channel.
- * - `call on a stub channel answers locally`: `userDataSyncUtil/resolveDefaultIgnoredSettings` returns `[]` and
+ * - `call on a stub channel answers locally`: `userDataSyncMachines/getMachines` returns `[]` and
  *   never sends `MountainIPCInvoke`.
  * - `call on a stub channel warns once per channel through the dev-log sink`:
- *   repeated `userDataSyncUtil/resolveDefaultIgnoredSettings` calls flush one `RenderDevLog` invoke tagged
- *   `channel-stub` naming `channel=userDataSyncUtil`; a later call on the same channel
+ *   repeated `userDataSyncMachines/getMachines` calls flush one `RenderDevLog` invoke tagged
+ *   `channel-stub` naming `channel=userDataSyncMachines`; a later call on the same channel
  *   adds no further log line.
  * - `call on a routed channel forwards to MountainIPCInvoke`: `commands`
  *   `execute` invokes `MountainIPCInvoke` with `method: "commands:execute"`,
@@ -130,16 +130,16 @@ describe("TauriMainProcessService", () => {
 	it("call on a stub channel answers locally", async () => {
 		const Service = new TauriMainProcessService(1);
 
-		const Channel = Service.getChannel("userDataSyncUtil");
+		const Channel = Service.getChannel("userDataSyncMachines");
 
-		expect(await Channel.call("resolveDefaultIgnoredSettings")).toEqual([]);
+		expect(await Channel.call("getMachines")).toEqual([]);
 
 		expect(
 			Calls.filter(
 				(Call) =>
 					Call.Command === "MountainIPCInvoke" &&
 					String(Call.Args?.["method"] ?? "").startsWith(
-						"userDataSyncUtil:",
+						"userDataSyncMachines:",
 					),
 			),
 		).toEqual([]);
@@ -148,11 +148,11 @@ describe("TauriMainProcessService", () => {
 	it("call on a stub channel warns once per channel through the dev-log sink", async () => {
 		const Service = new TauriMainProcessService(1);
 
-		const Channel = Service.getChannel("userDataSyncUtil");
+		const Channel = Service.getChannel("userDataSyncMachines");
 
-		await Channel.call("resolveDefaultIgnoredSettings");
+		await Channel.call("getMachines");
 
-		await Channel.call("resolveDefaultIgnoredSettings");
+		await Channel.call("getMachines");
 
 		await new Promise<void>((Resolve) => setTimeout(Resolve, 150));
 
@@ -166,10 +166,10 @@ describe("TauriMainProcessService", () => {
 		expect(StubLogs().length).toBe(1);
 
 		expect(String(StubLogs()[0]?.Args?.["Message"])).toContain(
-			"channel=userDataSyncUtil",
+			"channel=userDataSyncMachines",
 		);
 
-		await Channel.call("resolveDefaultIgnoredSettings");
+		await Channel.call("getMachines");
 
 		await new Promise<void>((Resolve) => setTimeout(Resolve, 150));
 
