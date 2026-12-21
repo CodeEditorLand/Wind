@@ -24,6 +24,9 @@
  *   module under `LandProfile=debug-remote` yields `WindRoute.Name === "R12"`
  *   with `Remote: true`; under `LandProfile=debug-headless` yields
  *   `WindRoute.Name === "R33"` with `Headless: true`.
+ * - `runtime bridge retires legacy sky:// events for a vanilla profile`: under
+ *   `LandProfile=debug-ipc`, `TauriMainProcessService` `listen` returns a
+ *   no-op disposable and registers no Tauri listener.
  * - `MUST` fail on any violation; no silent skip.
  *
  * ## Limits
@@ -51,6 +54,10 @@ afterEach(() => {
 	process.env = { ...OriginalEnv };
 
 	delete (globalThis as any).__LandTiers;
+
+	delete (globalThis as any).window;
+
+	vi.restoreAllMocks();
 
 	vi.resetModules();
 });
@@ -300,5 +307,48 @@ describe("Wind non-debug-mountain profile variants", () => {
 		expect(Headless.WindRoute.Name).toBe("R33");
 
 		expect(Headless.RendererPlan(Headless.WindRoute).Headless).toBe(true);
+	});
+
+	it("runtime bridge retires legacy sky:// events for a vanilla profile", async () => {
+		process.env["LandProfile"] = "debug-ipc";
+
+		process.env["LandVariant"] = "Mountain";
+
+		delete process.env["LandRoute"];
+
+		const Listeners: string[] = [];
+
+		vi.resetModules();
+
+		vi.doMock("@tauri-apps/api/event", () => ({
+			listen: vi.fn(async (Event: string) => {
+				Listeners.push(Event);
+
+				return vi.fn();
+			}),
+		}));
+
+		const Invoke = vi.fn(async () => undefined);
+
+		(globalThis as any).window = {
+			__TAURI__: { core: { invoke: Invoke } },
+		};
+
+		const { TauriMainProcessService } =
+			await import("../Source/Service/TauriMainProcessService.js");
+
+		const Service = new TauriMainProcessService(1);
+
+		const Channel = Service.getChannel("configuration");
+
+		const Event = Channel.listen("onDidChangeConfiguration");
+
+		const Disposable = Event(() => {});
+
+		Disposable.dispose();
+
+		await new Promise<void>((Resolve) => setTimeout(Resolve, 20));
+
+		expect(Listeners).toEqual([]);
 	});
 });
