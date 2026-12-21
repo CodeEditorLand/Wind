@@ -41,7 +41,8 @@ import {
 // ============================================================================
 
 /** Poll cadence for `pollUntil`, in milliseconds. */
-const DEFAULT_POLL_INTERVAL = 100; // ms
+// ms
+const DEFAULT_POLL_INTERVAL = 100;
 
 // The generated `uri.d.ts` declares `URI.parse` as returning the private
 // `Uri` subclass whose `toJSON` signature is incompatible with the base
@@ -51,7 +52,8 @@ const ParseURI = (Value: string): InstanceType<typeof URI> =>
 	URI.parse(Value) as unknown as InstanceType<typeof URI>;
 
 /** Default timeout for `initialize`, in milliseconds. */
-const DEFAULT_INIT_TIMEOUT = 30000; // 30 seconds
+// 30 seconds
+const DEFAULT_INIT_TIMEOUT = 30000;
 
 // ============================================================================
 // Types for VSCode API (Browser Workbench)

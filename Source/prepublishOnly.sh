@@ -11,48 +11,57 @@ if [ ! -f Source/Service/Generated/IPCStat.ts ]; then
 	exit 1
 fi
 
-# Stage 1: Build configuration files - use self-contained ESBuild.ts to
-# avoid circular dependency. Compiles every `Source/Configuration/**/*`
-# down to `Configuration/`, ready for Stage 2 to consume via
-# `--ESBuild Configuration/ESBuild/<...>.js`.
-Build "Source/Configuration/**/*.{ts,json}" \
-	--ESBuild Source/ESBuild.ts
+# Wind is compiled by Rest: the OXC compiler, not esbuild.
+RestBinary="${RestBinary:-../../Target/debug/Rest}"
 
-# Stage 2: Build production sources to `Target/`.
-#
-# `Compiler=Rest` compiles them with Rest instead of esbuild. It is a knob, not
-# a replacement, because the two providers emit differently and the fold is only
-# real when the trees are byte-identical: the esbuild path stays the default
-# until that comparison has been made.
-case "${Compiler:-esbuild}" in
-Rest)
-	RestBinary="${RestBinary:-../../Target/debug/Rest}"
+if [ ! -x "$RestBinary" ]; then
+	printf 'no executable at %s (cargo build -p Rest)\n' "$RestBinary" >&2
 
-	if [ ! -x "$RestBinary" ]; then
-		printf 'Compiler=Rest but no executable at %s (cargo build -p Rest)\n' "$RestBinary" >&2
+	exit 1
+fi
 
-		exit 1
-	fi
+On=false
 
-	"$RestBinary" Compile \
-		--Input Source \
-		--Output Target \
-		--Module esmodule \
-		--Target esnext \
-		--Exclude "node_modules,.d.ts,/test/"
-	;;
+if [ "${NODE_ENV:-}" != "production" ] || [ "${TAURI_ENV_DEBUG:-}" = "true" ]; then
+	On=true
+fi
 
-*)
-	# Stage 2 uses the target config function (`TargetConfig` default export):
-	# outdir Target, outbase Source, platform browser, `ResolveDefines` +
-	# `__LandTier_Shim__` defines, `Source/Configuration/*` excluded from the
-	# entries. `Configuration/ESBuild/Target.js` is a namespace barrel with no
-	# default export, so passing it here would fall back to the Build defaults
-	# (no defines).
-	Build "Source/**/*.ts" \
-		--ESBuild Configuration/ESBuild/Config/TargetConfig.js
-	;;
-esac
+if [ "${NODE_ENV:-}" = "production" ]; then
+	Increment="PRODUCTION-${Increment:-Unversioned}"
+else
+	Increment="DEVELOPMENT-${Increment:-Unversioned}"
+fi
+
+# Stage 1: configuration modules (`Source/Configuration/**` -> `Configuration/`).
+"$RestBinary" Compile \
+	--Input Source/Configuration \
+	--Output Configuration \
+	--Module esmodule \
+	--Target esnext \
+	--Exclude "node_modules,.d.ts"
+
+# Stage 2: production sources (`Source/**` -> `Target/`), minus the build-only
+# configuration files. The define vocabulary mirrors `ResolveDefines` in
+# `Source/Configuration/Defines.ts` (Common `Build::Define::Table`), plus
+# `__LandTier_Shim__`.
+"$RestBinary" Compile \
+	--Input Source \
+	--Output Target \
+	--Module esmodule \
+	--Target esnext \
+	--Exclude "node_modules,.d.ts,/test/,ESBuild,ESBuild.ts,Defines.ts" \
+	--Define "__DEV__=$On" \
+	--Define "__TRACK_DISPOSABLES__=$On" \
+	--Define "__INCREMENT__=\"$Increment\"" \
+	--Define "import.meta.env.Render=\"${Render:-true}\"" \
+	--Define "import.meta.env.Capture=\"${Capture:-true}\"" \
+	--Define "import.meta.env.Pipe=\"${Pipe:-http://127.0.0.1:4318}\"" \
+	--Define "import.meta.env.Emit=\"${Emit:-true}\"" \
+	--Define "import.meta.env.Trace=\"${Trace:-all}\"" \
+	--Define "import.meta.env.Smoke=\"${Smoke:-}\"" \
+	--Define "import.meta.env.Disable=\"${Disable:-}\"" \
+	--Define "import.meta.env.DisableUIFixes=\"${DisableUIFixes:-}\"" \
+	--Define "__LandTier_Shim__=\"${TierShim:-None}\""
 
 # Stage 3: Emit declaration files into Target for consumers (Sky resolves
 # `@codeeditorland/wind/Target/Configuration/Route.js` types from these).
