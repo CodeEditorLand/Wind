@@ -142,9 +142,10 @@ for `Terminal`, `SCM`, `Debug`, `LanguageFeatures`, `Search`, `OutputChannel`,
 `NativeHost`, `TreeView`, `Storage`, `Model`, `Tasks`, `Auth`, `WebSocket` and
 `Encryption`. Unknown prefixes fall back to `TierIPC`.
 
-**Channel Stubs** - `StubChannels` (`IPC/ChannelStub.ts`) answers channels that
-Mountain does not serve yet without invoking anything, and warns once per
-channel name so an activation storm cannot flood the log.
+**Channel Stubs** - `StubChannels` (`IPC/ChannelStub.ts`) is **empty after the
+StubRows burn-down** (`StubRows = []`, 42 -> 0 rows): every IPC channel is
+served by a Mountain handler or an explicit error. The hydration path stays for
+a future intentional stub, warning once per channel name if a row is ever added.
 
 **Channel Events** - `ChannelEventBridge` maps a channel and event name to a
 `sky://` event (from `SkyEvent`: `sky://configuration/changed`,
@@ -504,8 +505,9 @@ await new Promise<void>((Resolve) => {
   preload it did not perform.
 - **No channel reaches an undeclared command.** `ResolveRoute` returns `null`
   when no prefix in the generated `Channel` registry owns the id, and the caller
-  treats that as a miss. `StubChannels` answers known-unimplemented channels
-  locally, warning once per channel, instead of invoking.
+  treats that as a miss. `StubChannels` is empty after the StubRows burn-down
+  (`StubRows = []`); every channel is served by a Mountain handler or an
+  explicit error (Mountain `Method not found`, Sky `__IPC_ERROR__` PromiseError).
 - **The correlation id never enters `params`.** It sits next to `method` and
   `params`, so a handler that reads the positional argument array never sees it;
   the cancel envelope is a separate `MountainIPCReceiveMessage` command scoped
