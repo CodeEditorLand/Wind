@@ -634,4 +634,24 @@ export default {
 
 	DiagnosticsReportWorkspaceStats: "diagnostics:reportWorkspaceStats",
 
+	LanguagePacksGetAvailable: "languagePacks:getAvailableLanguages",
+
+	LanguagePacksGetInstalled: "languagePacks:getInstalledLanguages",
+
+	LanguagePacksGetTranslationsUri: "languagePacks:getBuiltInExtensionTranslationsUri",
+
+	ExtensionTipsServiceImportant: "extensionTipsService:getImportantExecutableBasedTips",
+
+	ExtensionTipsServiceOther: "extensionTipsService:getOtherExecutableBasedTips",
+
+	ExtensionTipsServiceWorkspaces: "extensionTipsService:getAllWorkSpacesTips",
+
+	ExtensionTipsServiceConfig: "extensionTipsService:getConfigBasedTips",
+
+	ExtensionTipsServiceForExecutable: "extensionTipsService:getImportantExecutableBasedTipsForExecutable",
+
+	LanguageDetectionDetect: "languageDetection:detectLanguage",
+
+	LanguageDetectionHints: "languageDetection:provideLanguageDetectionHints",
+
 } as const satisfies Readonly<Record<string, string>>;
