@@ -5,9 +5,9 @@
  *
  * ## Contract
  *
- * - `ChannelEventBridge` maps a channel name to its event methods, each holding a `SkyEvent` wire name and an optional `Map(Payload) -> unknown`.
- * - Entries cover `configuration`, `extensions`, `lifecycle`, `localFilesystem`, `localPty`, `terminal` and `workspaces`.
- * - `localPty` reshares Mountain payloads to VS Code shapes: `onProcessData` maps `{ id, data }` to `{ id, event: data ?? "" }`, `onProcessExit` maps `{ id, code }` to `{ id, event: code ?? 0 }`, and `onProcessReady` maps `{ id, pid }` to `{ id, event: { cwd: "", pid: pid ?? 0, windowsPty: undefined } }`.
+ * - `ChannelEventBridge` maps a channel name to its event methods, each holding a `sky://` wire name and an optional `Map(Payload) -> unknown`.
+ * - The channel → event → wire rows come from `Generated/ChannelEvent.ts` (`ChannelEventRows`), derived by `Maintain Codegen Sync` from `SkyEvent.rs`, `Channel.rs` and the Mountain `sky://` emit sites.
+ * - Only payload reshapers are authored here (`Reshapers`): `localPty` maps Mountain payloads to VS Code shapes: `onProcessData` maps `{ id, data }` to `{ id, event: data ?? "" }`, `onProcessExit` maps `{ id, code }` to `{ id, event: code ?? 0 }`, and `onProcessReady` maps `{ id, pid }` to `{ id, event: { cwd: "", pid: pid ?? 0, windowsPty: undefined } }`.
  * - Each `Map` returns `undefined` when the payload lacks a numeric `id`.
  *
  * ## Limits
@@ -16,75 +16,42 @@
  * - Shared by `Service/TauriMainProcessService.ts` and Sky's `Polyfill/IPC/Renderer/Shim.ts` so both see the same table.
  */
 
-import SkyEvent from "./SkyEvent.js";
+import { ChannelEventRows } from "./Generated/ChannelEvent.js";
 
 /** One channel event and the Tauri event wire that feeds it. */
 type ChannelEventBridgeEntry = {
-	/** `SkyEvent` wire name emitted by Mountain. */
+	/** `sky://` wire name emitted by Mountain. */
 	Channel: string;
 
 	/** Optional payload reshaper from the Tauri payload to the renderer service shape. */
 	Map?: (Payload: unknown) => unknown;
 };
 
-/** Channel name → event name → wire. */
-export const ChannelEventBridge: Record<
+/** Authored payload reshapers keyed by channel → event method. */
+const Reshapers: Record<
 	string,
-	Record<string, ChannelEventBridgeEntry>
+	Record<string, (Payload: unknown) => unknown>
 > = {
-	configuration: {
-		onDidChangeConfiguration: { Channel: SkyEvent.ConfigurationChanged },
-	},
-
-	// Mountain emits `sky://extensions/installed` with
-	// `{ identifier, version, location }` (ExtensionInstall.rs +
-	// ScanAndPopulateExtensions.rs) and `sky://extensions/uninstalled`
-	// with `{ identifier, location }` (ExtensionUninstall.rs) so the
-	// Extensions sidebar refreshes without polling `getInstalled`.
-	extensions: {
-		onDidInstallExtension: { Channel: SkyEvent.ExtensionsInstalled },
-
-		onDidUninstallExtension: { Channel: SkyEvent.ExtensionsUninstalled },
-	},
-
-	lifecycle: {
-		onDidChangePhase: { Channel: SkyEvent.LifecyclePhaseChanged },
-
-		onWillShutdown: { Channel: SkyEvent.LifecycleWillShutdown },
-	},
-
-	localFilesystem: {
-		fileChange: { Channel: SkyEvent.VFSFileChange },
-	},
-
 	localPty: {
 		// VS Code's `IPtyService.onProcessData` expects
 		// `{ id: number, event: IProcessDataEvent | string }` per
 		// `vs/platform/terminal/common/terminal.ts`. Mountain emits
 		// `{ id, data }` from `Environment/TerminalProvider.rs::PTYReader`.
 		// Re-key `data` → `event` to match.
-		onProcessData: {
-			Channel: SkyEvent.TerminalData,
+		onProcessData: (P) => {
+			const Obj = P as { id?: number; data?: string } | undefined;
 
-			Map: (P) => {
-				const Obj = P as { id?: number; data?: string } | undefined;
+			if (!Obj || typeof Obj.id !== "number") return undefined;
 
-				if (!Obj || typeof Obj.id !== "number") return undefined;
-
-				return { event: Obj.data ?? "", id: Obj.id };
-			},
+			return { event: Obj.data ?? "", id: Obj.id };
 		},
 
-		onProcessExit: {
-			Channel: SkyEvent.TerminalExit,
+		onProcessExit: (P) => {
+			const Obj = P as { id?: number; code?: number } | undefined;
 
-			Map: (P) => {
-				const Obj = P as { id?: number; code?: number } | undefined;
+			if (!Obj || typeof Obj.id !== "number") return undefined;
 
-				if (!Obj || typeof Obj.id !== "number") return undefined;
-
-				return { event: Obj.code ?? 0, id: Obj.id };
-			},
+			return { event: Obj.code ?? 0, id: Obj.id };
 		},
 
 		// Listen on `sky://terminal/create` because that's when Mountain
@@ -93,45 +60,44 @@ export const ChannelEventBridge: Record<
 		// MOUNT and start consuming `onProcessData`). The `processId`
 		// channel exists separately for extension-host PID notifications
 		// from Cocoon - not the same signal.
-		onProcessReady: {
-			Channel: SkyEvent.TerminalCreate,
+		onProcessReady: (P) => {
+			const Obj = P as { id?: number; pid?: number } | undefined;
 
-			Map: (P) => {
-				const Obj = P as { id?: number; pid?: number } | undefined;
+			if (!Obj || typeof Obj.id !== "number") return undefined;
 
-				if (!Obj || typeof Obj.id !== "number") return undefined;
+			return {
+				event: {
+					cwd: "",
 
-				return {
-					event: {
-						cwd: "",
+					pid: Obj.pid ?? 0,
 
-						pid: Obj.pid ?? 0,
+					windowsPty: undefined,
+				},
 
-						windowsPty: undefined,
-					},
-
-					id: Obj.id,
-				};
-			},
+				id: Obj.id,
+			};
 		},
 	},
-
-	// Mountain emits `sky://terminal/create` and `sky://terminal/exit`.
-	// Exposing them on the `terminal` channel as `onTerminalCreate`/`onTerminalExit` lets workbench components (the terminal panel, ITerminalInstanceService) learn about lifecycle transitions without polling.
-	terminal: {
-		onTerminalCreate: { Channel: SkyEvent.TerminalCreate },
-
-		onTerminalData: { Channel: SkyEvent.TerminalData },
-
-		onTerminalExit: { Channel: SkyEvent.TerminalExit },
-	},
-
-	// Mountain emits `sky://workspaces/changed` with
-	// `{ added, removed, folders }` whenever the folder set mutates.
-	// Wind subscribes so the workbench's workspace service and
-	// recent-folders UI see the change the same tick that Cocoon sees
-	// its `$deltaWorkSpaceFolders` notification.
-	workspaces: {
-		onDidChangeWorkspaceFolders: { Channel: SkyEvent.WorkSpacesChanged },
-	},
 };
+
+/** Channel name → event name → wire, joined from the generated rows and authored reshapers. */
+const Bridge: Record<string, Record<string, ChannelEventBridgeEntry>> = {};
+
+for (const [Channel, Events] of Object.entries(ChannelEventRows)) {
+	const Out: Record<string, ChannelEventBridgeEntry> = {};
+
+	for (const [Event, Row] of Object.entries(Events)) {
+		const Map = Reshapers[Channel]?.[Event];
+
+		Out[Event] = Map
+			? { Channel: Row.Channel, Map }
+			: { Channel: Row.Channel };
+	}
+
+	Bridge[Channel] = Out;
+}
+
+export const ChannelEventBridge: Record<
+	string,
+	Record<string, ChannelEventBridgeEntry>
+> = Bridge;
