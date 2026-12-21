@@ -2,21 +2,21 @@
 	"name": "@codeeditorland/wind",
 	"version": "0.0.1",
 	"type": "module",
-	"description": "Wind 🍃",
+	"description": "Wind 🍃 - The process bridge and IPC layer between Sky and Mountain.",
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/CodeEditorLand/Wind.git"
 	},
-	"homepage": "https://GitHub.Com/CodeEditorLand/Wind?tab=readme-ov-file",
+	"homepage": "https://github.com/CodeEditorLand/Wind?tab=readme-ov-file",
 	"bugs": {
-		"url": "https://GitHub.Com/CodeEditorLand/Wind/issues"
+		"url": "https://github.com/CodeEditorLand/Wind/issues"
 	},
 	"author": {
 		"name": "Source 🖋️ Open 👐🏻",
 		"email": "Source/Open@Editor.Land",
 		"url": "https://Editor.Land"
 	},
-	"license": "SEE LICENSE IN LICENSE",
+	"license": "CC0-1.0",
 	"private": false,
 	"exports": {
 		"./Configuration/Defines.js": {
