@@ -12,11 +12,10 @@
  * - `ChannelEventBridge maps channel events to sky:// wires`: configuration,
  *   extension install/uninstall and lifecycle rows resolve to the `SkyEvent`
  *   wire names; an unknown channel or event returns `undefined`.
- * - `StubChannels hydrates every stub row and never returns undefined for a
- *   listed method`: `policy/serialize` is `{}`, and the burned-
- *   down channels (`sign`, `keyboardLayout`, `externalTerminal`,
- *   `userDataProfiles`, `watcher`, `urlHandler`, `mcpManagement`) are absent;
- *   is a hydrated object, an unlisted channel is `undefined`.
+ * - `StubChannels is empty after the burn-down and HydrateStub still hydrates a
+ *   row`: no stub rows remain (`StubChannels` has no keys, `policy`/`sign`
+ *   undefined) while `HydrateStub` still turns a synthetic row into values,
+ *   `undefined` sentinels and settled promises.
  * - `NextCorrelationID mints monotonic salted ids`: `wind-<salt>-<n>` shape and
  *   strictly increasing counters.
  * - `RequestWithCorrelation sends correlationId beside method and params`:
@@ -44,6 +43,7 @@ import { describe, expect, it } from "vitest";
 import { ChannelEventBridge } from "../Source/IPC/ChannelEvent.js";
 import { ResolveRoute } from "../Source/IPC/ChannelRoute.js";
 import { StubChannels } from "../Source/IPC/ChannelStub.js";
+import { HydrateStub } from "../Source/IPC/ChannelStubMap.js";
 import SkyEvent from "../Source/IPC/SkyEvent.js";
 import {
 	CancelledError,
@@ -87,30 +87,34 @@ describe("Wind bridge surfaces", () => {
 		).toBeUndefined();
 	});
 
-	it("StubChannels hydrates every stub row and never returns undefined for a listed method", () => {
-		expect(StubChannels["policy"]?.["serialize"]).toEqual({});
+	it("StubChannels is empty after the burn-down and HydrateStub still hydrates a row", async () => {
+		expect(Object.keys(StubChannels)).toEqual([]);
 
-		expect(StubChannels["browserViewGroup"]).toBeUndefined();
-
-		expect(StubChannels["extensionGalleryManifest"]).toBeUndefined();
-
-		expect(StubChannels["v8InspectProfiling"]).toBeUndefined();
+		expect(StubChannels["policy"]).toBeUndefined();
 
 		expect(StubChannels["sign"]).toBeUndefined();
 
-		expect(StubChannels["keyboardLayout"]).toBeUndefined();
-
-		expect(StubChannels["externalTerminal"]).toBeUndefined();
-
-		expect(StubChannels["userDataProfiles"]).toBeUndefined();
-
-		expect(StubChannels["watcher"]).toBeUndefined();
-
-		expect(StubChannels["urlHandler"]).toBeUndefined();
-
-		expect(StubChannels["mcpManagement"]).toBeUndefined();
-
 		expect(StubChannels["no-such-channel"]).toBeUndefined();
+
+		const Rows = HydrateStub([
+			{
+				Channel: "synthetic",
+
+				Methods: {
+					ping: "pong",
+
+					empty: { __Stub: "Undefined" },
+
+					settled: { __Stub: "Resolved", Value: 7 },
+				},
+			},
+		]);
+
+		expect(Rows["synthetic"]?.["ping"]).toBe("pong");
+
+		expect(Rows["synthetic"]?.["empty"]).toBeUndefined();
+
+		expect(await (Rows["synthetic"]?.["settled"] as Promise<unknown>)).toBe(7);
 	});
 
 	it("NextCorrelationID mints monotonic salted ids", () => {

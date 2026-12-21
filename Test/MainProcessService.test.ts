@@ -10,11 +10,11 @@
  *   `dispose()` a fresh instance is returned.
  * - `registerChannel is a no-op`: it does not throw and does not create a
  *   cached channel.
- * - `call on a stub channel answers locally`: `policy/serialize` returns `{}` and
+ * - `call on a stub channel answers locally`: the mocked `teststub/ping` returns `"pong"` and
  *   never sends `MountainIPCInvoke`.
  * - `call on a stub channel warns once per channel through the dev-log sink`:
- *   repeated `policy/serialize` calls flush one `RenderDevLog` invoke tagged
- *   `channel-stub` naming `channel=policy`; a later call on the same channel
+ *   repeated `teststub/ping` calls flush one `RenderDevLog` invoke tagged
+ *   `channel-stub` naming `channel=teststub`; a later call on the same channel
  *   adds no further log line.
  * - `call on a routed channel forwards to MountainIPCInvoke`: `commands`
  *   `execute` invokes `MountainIPCInvoke` with `method: "commands:execute"`,
@@ -47,6 +47,10 @@ const Listeners: {
 
 	unlisten: ReturnType<typeof vi.fn>;
 }[] = [];
+
+vi.mock("../Source/IPC/ChannelStub.js", () => ({
+	StubChannels: { teststub: { ping: "pong" } },
+}));
 
 vi.mock("@tauri-apps/api/event", () => ({
 	listen: vi.fn(
@@ -130,17 +134,15 @@ describe("TauriMainProcessService", () => {
 	it("call on a stub channel answers locally", async () => {
 		const Service = new TauriMainProcessService(1);
 
-		const Channel = Service.getChannel("policy");
+		const Channel = Service.getChannel("teststub");
 
-		expect(await Channel.call("serialize")).toEqual({});
+		expect(await Channel.call("ping")).toBe("pong");
 
 		expect(
 			Calls.filter(
 				(Call) =>
 					Call.Command === "MountainIPCInvoke" &&
-					String(Call.Args?.["method"] ?? "").startsWith(
-						"policy:",
-					),
+					String(Call.Args?.["method"] ?? "").startsWith("teststub:"),
 			),
 		).toEqual([]);
 	});
@@ -148,11 +150,11 @@ describe("TauriMainProcessService", () => {
 	it("call on a stub channel warns once per channel through the dev-log sink", async () => {
 		const Service = new TauriMainProcessService(1);
 
-		const Channel = Service.getChannel("policy");
+		const Channel = Service.getChannel("teststub");
 
-		await Channel.call("serialize");
+		await Channel.call("ping");
 
-		await Channel.call("serialize");
+		await Channel.call("ping");
 
 		await new Promise<void>((Resolve) => setTimeout(Resolve, 150));
 
@@ -166,10 +168,10 @@ describe("TauriMainProcessService", () => {
 		expect(StubLogs().length).toBe(1);
 
 		expect(String(StubLogs()[0]?.Args?.["Message"])).toContain(
-			"channel=policy",
+			"channel=teststub",
 		);
 
-		await Channel.call("serialize");
+		await Channel.call("ping");
 
 		await new Promise<void>((Resolve) => setTimeout(Resolve, 150));
 

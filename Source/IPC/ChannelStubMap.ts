@@ -3,15 +3,7 @@
 
 export type StubRow = { Channel: string; Methods: Record<string, unknown> };
 
-export const StubRows: ReadonlyArray<StubRow> = [
-	{ Channel: "policy", Methods: {"serialize":{},"registerPolicyChange":{"__Stub":"Undefined"}} },
-	{ Channel: "sharedProcess", Methods: {} },
-	{ Channel: "meteredConnection", Methods: {} },
-	{ Channel: "webContentExtractor", Methods: {} },
-	{ Channel: "browserElements", Methods: {} },
-	{ Channel: "sandboxHelper", Methods: {} },
-	{ Channel: "mcpGateway", Methods: {} },
-];
+export const StubRows: ReadonlyArray<StubRow> = [];
 
 /** Turn `{"__Stub":"Undefined"}` / `{"__Stub":"Resolved","Value":...}` back 
  * into `undefined` and a settled Promise. */

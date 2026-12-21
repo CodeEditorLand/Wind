@@ -690,4 +690,8 @@ export default {
 
 	PlaywrightScreenshot: "playwright:screenshot",
 
+	PolicySerialize: "policy:serialize",
+
+	PolicyRegisterPolicyChange: "policy:registerPolicyChange",
+
 } as const satisfies Readonly<Record<string, string>>;
