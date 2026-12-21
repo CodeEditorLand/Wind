@@ -662,4 +662,16 @@ export default {
 
 	SharedWebContentExtractorReadImage: "sharedWebContentExtractor:readImage",
 
+	UserDataSyncGetInitialData: "userDataSync:_getInitialData",
+
+	UserDataSyncAccountGetAccount: "userDataSyncAccount:getAccount",
+
+	UserDataSyncStoreManagementGetInitialData: "userDataSyncStoreManagement:_getInitialData",
+
+	UserDataAutoSyncTriggerSync: "userDataAutoSync:triggerSync",
+
+	UserDataSyncMachinesGetMachines: "userDataSyncMachines:getMachines",
+
+	IUserDataSyncResourceProviderGetProfiles: "IUserDataSyncResourceProviderService:getRemoteSyncedProfiles",
+
 } as const satisfies Readonly<Record<string, string>>;
