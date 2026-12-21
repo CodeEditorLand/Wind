@@ -1,6 +1,7 @@
 import { SelectTransport, TierOf, WindRoute } from "../Configuration/Route.js";
 import { ChannelEventBridge } from "../IPC/ChannelEvent.js";
 import { ResolveRoute } from "../IPC/ChannelRoute.js";
+import { ChannelRouteTier } from "../IPC/ChannelRouteMap.js";
 import { StubChannels } from "../IPC/ChannelStub.js";
 import { MarkFileSystemError } from "../IPC/FileSystemError.js";
 // ── Shim imports ──
@@ -29,7 +30,7 @@ import * as MistWS from "./MistWebSocketTransport.js";
  * - Every Mountain and Cocoon request goes through `RequestWithCorrelation`, so an abort signal, cancellation token or timeout rejects with `CancelledError`.
  * - Emits no `console.*` output; tracing uses `performance.mark`/`performance.measure` and the buffered `RenderDevLog` sink in dev builds.
  * - `registerChannel` is a no-op; `dispose()` clears the channel cache; `InitializeWebSocket(port, secret)` delegates to `MistWebSocketTransport.Initialize`.
- * - Tiers and the renderer transport are read once from the single Route record (`../Configuration/Route.js`): `TierOf(WindRoute, Name)` supplies every `Tier*` value (generated `Utility/Tier.ts` defaults merged with the resolved manifest environment) and `SelectTransport(WindRoute)` decides whether the legacy `sky://` event bridge (`ChannelEventBridge`) is active; vanilla workbench routes retire it and `listen` traces `legacy-events-retired`.
+ * - Tiers and the renderer transport are read once from the single Route record (`../Configuration/Route.js`): `TierOf(WindRoute, Name)` supplies every `Tier*` value (generated `Utility/Tier.ts` defaults merged with the resolved manifest environment), the route prefix → tier capability table is the generated `ChannelRouteTier` mirror (`../IPC/ChannelRouteMap.js`, projected from Common's `Route::Tier`), and `SelectTransport(WindRoute)` decides whether the legacy `sky://` event bridge (`ChannelEventBridge`) is active; vanilla workbench routes retire it and `listen` traces `legacy-events-retired`.
  *
  * ## Limits
  *
@@ -353,93 +354,26 @@ const Transport = SelectTransport(WindRoute);
 /** Global IPC tier from the resolved Route, defaulting to `"Mountain"`. */
 const _TierIPC: string = TierOf(WindRoute, "IPC") ?? "Mountain";
 
-// Per-subsystem tier resolution (added 2026-05-25 - TIER-SYSTEM Step 4b).
-// Each subsystem can independently route to Mountain or Node. When the
-// resolved per-subsystem tier is "Node", the call bypasses Mountain even
-// when `_TierIPC === "Mountain"`. Falls back to `_TierIPC` for prefixes
-// without a per-subsystem tier mapping.
+// Per-subsystem tier resolution (TIER-SYSTEM Step 4b): each route prefix's
+// tier capability comes from the generated `ChannelRouteTier` mirror
+// (`../IPC/ChannelRouteMap.js`, projected from `Route::Tier` in Common's
+// `Channel.rs` - the same rows Mountain's dispatcher gates on). A prefix
+// whose capability resolves to "Node" bypasses Mountain even when
+// `_TierIPC === "Mountain"`; prefixes with no mapping fall to `_TierIPC`.
 /** Read `Tier<Name>` from the resolved Route tiers, or `undefined` when unset. */
 function _ReadTier(Name: string): string | undefined {
 	return TierOf(WindRoute, Name);
 }
 
-const _TierTerminal = _ReadTier("Terminal") ?? "Mountain";
-
-const _TierSCM = _ReadTier("SCM") ?? "Mountain";
-
-const _TierDebug = _ReadTier("Debug") ?? "Mountain";
-
-const _TierLanguageFeatures = _ReadTier("LanguageFeatures") ?? "Mountain";
-
-const _TierSearch = _ReadTier("Search") ?? "Mountain";
-
-const _TierOutputChannel = _ReadTier("OutputChannel") ?? "Mountain";
-
-const _TierNativeHost = _ReadTier("NativeHost") ?? "Mountain";
-
-const _TierTreeView = _ReadTier("TreeView") ?? "Mountain";
-
-const _TierStorage = _ReadTier("Storage") ?? "Mountain";
-
-const _TierModel = _ReadTier("Model") ?? "Mountain";
-
-const _TierTasks = _ReadTier("Tasks") ?? "Node";
-
-const _TierAuth = _ReadTier("Auth") ?? "Node";
-
 const _TierWebSocket: string = _ReadTier("WebSocket") ?? "Disabled";
 
-// Map RoutePrefix → effective tier. Mirrors the Mountain-side dispatch in
-// `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch.rs`
-// so per-channel routing stays bidirectional. RoutePrefix values come from
-// `ResolveRoute` (`../IPC/ChannelRoute.js`).
-//
-// Generator gap: no generated table carries the prefix → tier mapping.
-// `Utility/Tier.ts` carries only the per-capability allowed values/defaults
-// and `IPC/ChannelRouteMap.ts` carries only aliases and predicate prefixes.
-// Until Maintain Codegen emits a prefix → tier-capability mirror from a single
-// Rust registry (for example a `Route::Tier` table in
-// `Element/Common/Configuration/Source/IPC/Channel.rs` projected like
-// `ChannelRouteMap`), this map stays hand-authored and must be kept in sync
-// with Mountain's dispatch.
 /** Route prefix → the tier that serves it; unknown prefixes fall to `_TierIPC`. */
-const _RouteTier: Readonly<Record<string, string>> = {
-	auth: _TierAuth,
-
-	encryption: _ReadTier("Encryption") ?? "Mountain",
-
-	extensionHostStarter: _TierDebug,
-
-	extensionhostdebugservice: _TierDebug,
-
-	file: _TierModel,
-
-	git: _TierSCM,
-
-	language: _TierLanguageFeatures,
-
-	languages: _TierLanguageFeatures,
-
-	localPty: _TierTerminal,
-
-	model: _TierModel,
-
-	nativeHost: _TierNativeHost,
-
-	output: _TierOutputChannel,
-
-	search: _TierSearch,
-
-	storage: _TierStorage,
-
-	tasks: _TierTasks,
-
-	terminal: _TierTerminal,
-
-	textFile: _TierModel,
-
-	tree: _TierTreeView,
-};
+const _RouteTier: Readonly<Record<string, string>> = Object.fromEntries(
+	Object.entries(ChannelRouteTier).map(([Prefix, Capability]) => [
+		Prefix,
+		_ReadTier(Capability) ?? "Mountain",
+	]),
+);
 
 /** Tier for `RoutePrefix`, falling back to `_TierIPC` when the prefix has no mapping. */
 function _ResolveTierForRoute(RoutePrefix: string | null): string {
