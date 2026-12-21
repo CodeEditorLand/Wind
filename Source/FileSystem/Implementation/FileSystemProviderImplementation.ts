@@ -78,11 +78,17 @@ function uriToPath(uri: URI): string {
  * @returns Formatted IStats
  */
 function toIStat(stats: {
+	type?: number;
+
 	is_file?: boolean;
 
 	is_directory?: boolean;
 
 	size?: number;
+
+	ctime?: number;
+
+	mtime?: number;
 
 	created?: number;
 
@@ -100,10 +106,16 @@ function toIStat(stats: {
 
 	permissions?: number;
 } {
-	// Determine file type
+	// Mountain's `file:stat` answers VS Code's `IStat` shape
+	// (`{type, size, ctime, mtime}`); legacy providers answered
+	// `{is_file, is_directory, ...}`. Accept both so a directory never
+	// collapses to `FileType.Unknown` ("already exists but is not a
+	// directory").
 	let type: FileType;
 
-	if (stats.is_directory) {
+	if (typeof stats.type === "number") {
+		type = stats.type as FileType;
+	} else if (stats.is_directory) {
 		type = FileType.Directory;
 	} else if (stats.is_file) {
 		type = FileType.File;
@@ -112,9 +124,14 @@ function toIStat(stats: {
 	}
 
 	return {
-		ctime: stats.created ?? stats.modified ?? Date.now(),
+		ctime:
+			stats.ctime ??
+			stats.created ??
+			stats.mtime ??
+			stats.modified ??
+			Date.now(),
 
-		mtime: stats.modified ?? Date.now(),
+		mtime: stats.mtime ?? stats.modified ?? Date.now(),
 
 		size: stats.size ?? 0,
 
@@ -128,15 +145,18 @@ function toIStat(stats: {
  * @returns Array of [name, FileType] tuples
  */
 function toDirectoryEntries(
-	entries: Array<{
-		name: string;
-
-		is_file?: boolean;
-
-		is_directory?: boolean;
-	}>,
+	entries: Array<
+		| [string, number]
+		| { name: string; is_file?: boolean; is_directory?: boolean }
+	>,
 ): [string, FileType][] {
 	return entries.map((entry) => {
+		// Mountain's `file:readdir` answers VS Code's `[name, FileType]`
+		// tuples; legacy providers answered `{name, is_file, is_directory}`.
+		if (Array.isArray(entry)) {
+			return [entry[0], entry[1] as FileType];
+		}
+
 		let type: FileType;
 
 		if (entry.is_directory) {
@@ -282,15 +302,7 @@ const createProvider = (
 					);
 				}
 
-				return toDirectoryEntries(
-					result as unknown as Array<{
-						name: string;
-
-						is_file?: boolean;
-
-						is_directory?: boolean;
-					}>,
-				);
+				return toDirectoryEntries(result as unknown[]);
 			} catch (error) {
 				throw toFileSystemProviderError(error, "readdir", path);
 			}
