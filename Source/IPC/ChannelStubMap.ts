@@ -7,6 +7,7 @@ export const StubRows: ReadonlyArray<StubRow> = [];
 
 /** Turn `{"__Stub":"Undefined"}` / `{"__Stub":"Resolved","Value":...}` back 
  * into `undefined` and a settled Promise. */
+
 function HydrateValue(Value: unknown): unknown {
 	if (Value === null || typeof Value !== "object") return Value;
 

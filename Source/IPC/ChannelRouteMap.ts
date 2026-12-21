@@ -24,3 +24,44 @@ export const RoutePredicatePrefixes: readonly string[] = [
 	"localPty",
 
 ];
+
+export const ChannelRouteTier: Readonly<Record<string, string>> = {
+	auth: "Auth",
+
+	debug: "Debug",
+
+	encryption: "Encryption",
+
+	extensionHostStarter: "Debug",
+
+	extensionhostdebugservice: "Debug",
+
+	file: "FileSystem",
+
+	git: "SCM",
+
+	language: "LanguageFeatures",
+
+	languages: "LanguageFeatures",
+
+	localPty: "Terminal",
+
+	model: "Model",
+
+	nativeHost: "NativeHost",
+
+	output: "OutputChannel",
+
+	search: "Search",
+
+	storage: "Storage",
+
+	tasks: "Tasks",
+
+	terminal: "Terminal",
+
+	textFile: "Model",
+
+	tree: "TreeView",
+
+};
