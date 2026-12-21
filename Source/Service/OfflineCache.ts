@@ -14,7 +14,7 @@
  *   (R40 offline/PWA route).
  * - `IsOffline(Route?)` is `RendererPlan(Route).Offline` (true for the R40
  *   offline/PWA route and the `Offline` preset).
- * - `RegisterServiceWorker(Route?, ScriptUrl?)` registers `ScriptUrl` with
+ * - `RegisterServiceWorker(Route?, ScriptURL?)` registers `ScriptURL` with
  *   scope `/` when the route is offline and `navigator.serviceWorker.register`
  *   exists; returns the registration, or `null` when the route is not offline
  *   or the host exposes no service worker (never throws).
@@ -56,7 +56,7 @@ export function IsOffline(Route: Route = WindRoute): boolean {
 /** Minimal `navigator.serviceWorker` shape the registration needs. */
 interface ServiceWorkerContainerLike {
 	register(
-		ScriptUrl: string,
+		ScriptURL: string,
 
 		Options?: { scope?: string },
 	): Promise<unknown>;
@@ -70,7 +70,7 @@ interface ServiceWorkerContainerLike {
 export async function RegisterServiceWorker(
 	Route: Route = WindRoute,
 
-	ScriptUrl = "/sw.js",
+	ScriptURL = "/sw.js",
 ): Promise<unknown | null> {
 	if (!IsOffline(Route)) return null;
 
@@ -82,5 +82,5 @@ export async function RegisterServiceWorker(
 		return null;
 	}
 
-	return Container.register(ScriptUrl, { scope: "/" });
+	return Container.register(ScriptURL, { scope: "/" });
 }

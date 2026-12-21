@@ -251,8 +251,6 @@ describe("Wind Route manifest consumption", () => {
 
 			"IPC",
 
-			"Ipc",
-
 			"Legacy",
 
 			"Minimal",

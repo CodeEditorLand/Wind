@@ -137,7 +137,7 @@ describe("Wind R5 TauriChannel renderer", () => {
 	});
 
 	it("CreateTauriChannelClient round-trips open/read-file over the vanilla wire", async () => {
-		const Ipc: any =
+		const IPC: any =
 			await import("../../Rest/Target/Microsoft/VSCode/out/vs/base/parts/ipc/common/ipc.js");
 
 		const BufferModule: any =
@@ -176,7 +176,7 @@ describe("Wind R5 TauriChannel renderer", () => {
 					// constructs its ChannelServer (which replies Initialize).
 					ServerReady = true;
 
-					const Server: any = new Ipc.ChannelServer(
+					const Server: any = new IPC.ChannelServer(
 						ServerProtocol,
 
 						"renderer",

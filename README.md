@@ -306,7 +306,7 @@ Wind/
 ├── Documentation/
 │   ├── GitHub/                     # README.md, Architecture.md, DeepDive.md
 │   ├── Rust/
-│   └── VscodeIntegration.md
+│   └── VSCodeIntegration.md
 ├── Model/                          # Services.md, Channels.md, Changes.md
 ├── Source/
 │   ├── Configuration/

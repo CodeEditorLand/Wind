@@ -496,9 +496,9 @@ export default {
 
 	EditorRevealRange: "editor:revealRange",
 
-	EnvAsExternalUri: "env:asExternalUri",
+	EnvAsExternalURI: "env:asExternalUri",
 
-	EnvResolveExternalUri: "env:resolveExternalUri",
+	EnvResolveExternalURI: "env:resolveExternalUri",
 
 	FileRenameFileAtomic: "file:renameFileAtomic",
 
@@ -524,7 +524,7 @@ export default {
 
 	ProcessGetArch: "process:getArch",
 
-	ProcessGetCpuInfo: "process:getCpuInfo",
+	ProcessGetCPUInfo: "process:getCpuInfo",
 
 	ProcessGetExecPath: "process:getExecPath",
 
@@ -560,35 +560,35 @@ export default {
 
 	WatcherSetVerboseLogging: "watcher:setVerboseLogging",
 
-	UrlHandlerRegisterHandler: "urlHandler:registerHandler",
+	URLHandlerRegisterHandler: "urlHandler:registerHandler",
 
-	UrlHandlerOpen: "urlHandler:open",
+	URLHandlerOpen: "urlHandler:open",
 
-	UrlHandlerCreate: "urlHandler:create",
+	URLHandlerCreate: "urlHandler:create",
 
-	McpManagementGetInstalled: "mcpManagement:getInstalled",
+	MCPManagementGetInstalled: "mcpManagement:getInstalled",
 
-	McpManagementInstall: "mcpManagement:install",
+	MCPManagementInstall: "mcpManagement:install",
 
-	McpManagementUninstall: "mcpManagement:uninstall",
+	MCPManagementUninstall: "mcpManagement:uninstall",
 
-	McpManagementGetGalleryServers: "mcpManagement:getGalleryServers",
+	MCPManagementGetGalleryServers: "mcpManagement:getGalleryServers",
 
-	McpManagementGetLatest: "mcpManagement:getLatest",
+	MCPManagementGetLatest: "mcpManagement:getLatest",
 
-	McpWorkbenchManagementGetInstalled: "mcpWorkbenchManagement:getInstalled",
+	MCPWorkbenchManagementGetInstalled: "mcpWorkbenchManagement:getInstalled",
 
-	McpWorkbenchManagementGetLocalServers: "mcpWorkbenchManagement:getLocalServers",
+	MCPWorkbenchManagementGetLocalServers: "mcpWorkbenchManagement:getLocalServers",
 
-	McpWorkbenchManagementInstall: "mcpWorkbenchManagement:install",
+	MCPWorkbenchManagementInstall: "mcpWorkbenchManagement:install",
 
-	McpWorkbenchManagementUninstall: "mcpWorkbenchManagement:uninstall",
+	MCPWorkbenchManagementUninstall: "mcpWorkbenchManagement:uninstall",
 
-	McpGalleryManifestGet: "mcpGalleryManifest:getMcpGalleryManifest",
+	MCPGalleryManifestGet: "mcpGalleryManifest:getMcpGalleryManifest",
 
-	McpGalleryManifestSet: "mcpGalleryManifest:setMcpGalleryManifest",
+	MCPGalleryManifestSet: "mcpGalleryManifest:setMcpGalleryManifest",
 
-	NativeMcpDiscoveryHelperLoad: "NativeMcpDiscoveryHelper:load",
+	NativeMCPDiscoveryHelperLoad: "NativeMcpDiscoveryHelper:load",
 
 	WebviewSetIgnoreMenuShortcuts: "webview:setIgnoreMenuShortcuts",
 
@@ -638,7 +638,7 @@ export default {
 
 	LanguagePacksGetInstalled: "languagePacks:getInstalledLanguages",
 
-	LanguagePacksGetTranslationsUri: "languagePacks:getBuiltInExtensionTranslationsUri",
+	LanguagePacksGetTranslationsURI: "languagePacks:getBuiltInExtensionTranslationsUri",
 
 	ExtensionTipsServiceImportant: "extensionTipsService:getImportantExecutableBasedTips",
 

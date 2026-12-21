@@ -5,7 +5,7 @@
  *
  * ## Contract
  *
- * - `CreateServerWebSocketClient(Url, Options?)` connects a WebSocket to the
+ * - `CreateServerWebSocketClient(URL, Options?)` connects a WebSocket to the
  *   Node server (`ws://127.0.0.1:<port>/...`, Rest `Flavor::Server` /
  *   `serve.js` `server-main.js` + `webClientServer.js`) and returns the
  *   renderer `IMainProcessService`/`ChannelClient` over the vanilla
@@ -82,7 +82,7 @@ export interface WebSocketLike {
 
 /** Constructor signature for a WebSocket implementation. */
 export type WebSocketConstructor = new (
-	Url: string,
+	URL: string,
 
 	Protocols?: string | string[],
 ) => WebSocketLike;
@@ -232,7 +232,7 @@ function DefaultWebSocket(): WebSocketConstructor | undefined {
  * the Node server using vanilla `ipc.net.js` `Protocol` + `Client`.
  */
 export async function CreateServerWebSocketClient(
-	Url: string,
+	URL: string,
 
 	Options: ServerWebSocketOptions = {},
 ): Promise<ServerWebSocketClient> {
@@ -247,7 +247,7 @@ export async function CreateServerWebSocketClient(
 	)) as {
 		Protocol: new (Socket: unknown) => unknown;
 
-		Client: new (Protocol: unknown, Id: string) => any;
+		Client: new (Protocol: unknown, ID: string) => any;
 	};
 
 	const Ctor = Options.WebSocket ?? DefaultWebSocket();
@@ -260,7 +260,7 @@ export async function CreateServerWebSocketClient(
 		Options.Wrap ??
 		((Bytes: Uint8Array): VSBufferLike => VSBuffer.wrap(Bytes));
 
-	const Socket = new Ctor(Url);
+	const Socket = new Ctor(URL);
 
 	const Adapter = CreateWebSocketSocketAdapter(Socket, Wrap);
 

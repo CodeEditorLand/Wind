@@ -87,13 +87,13 @@ describe("Wind install pipeline", () => {
 
 		Fallback();
 
-		const Vscode = (globalThis as any).window.vscode;
+		const VSCode = (globalThis as any).window.vscode;
 
-		expect(Vscode.process).toEqual({ platform: "web" });
+		expect(VSCode.process).toEqual({ platform: "web" });
 
-		await expect(Vscode.ipcRenderer.invoke("any")).resolves.toEqual({});
+		await expect(VSCode.ipcRenderer.invoke("any")).resolves.toEqual({});
 
-		expect(() => Vscode.ipcRenderer.on("x", () => {})).not.toThrow();
+		expect(() => VSCode.ipcRenderer.on("x", () => {})).not.toThrow();
 
 		const Existing = { keep: true };
 

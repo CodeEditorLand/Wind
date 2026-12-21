@@ -150,11 +150,11 @@ describe("Wind preload", () => {
 	it("installs window.vscode on a Tauri host and dispatches land-preload-ready", async () => {
 		await LoadPreload();
 
-		const Vscode = (globalThis as any).window.vscode;
+		const VSCode = (globalThis as any).window.vscode;
 
-		expect(Vscode).toBeDefined();
+		expect(VSCode).toBeDefined();
 
-		expect(Object.keys(Vscode).sort()).toEqual([
+		expect(Object.keys(VSCode).sort()).toEqual([
 			"context",
 
 			"ipcMessagePort",
@@ -192,9 +192,9 @@ describe("Wind preload", () => {
 	it("ipcRenderer.invoke forwards to Tauri invoke", async () => {
 		await LoadPreload();
 
-		const Vscode = (globalThis as any).window.vscode;
+		const VSCode = (globalThis as any).window.vscode;
 
-		await Vscode.ipcRenderer.invoke("MountainIPCInvoke", { method: "m" });
+		await VSCode.ipcRenderer.invoke("MountainIPCInvoke", { method: "m" });
 
 		expect(CoreInvoke).toHaveBeenCalledWith("MountainIPCInvoke", {
 			method: "m",
@@ -204,11 +204,11 @@ describe("Wind preload", () => {
 	it("ipcRenderer.on/once/removeListener track subscriptions by identity", async () => {
 		await LoadPreload();
 
-		const Vscode = (globalThis as any).window.vscode;
+		const VSCode = (globalThis as any).window.vscode;
 
 		const Listener = vi.fn();
 
-		Vscode.ipcRenderer.on("chan", Listener);
+		VSCode.ipcRenderer.on("chan", Listener);
 
 		await vi.waitFor(() => expect(ListenHandlers.length).toBe(1));
 
@@ -220,7 +220,7 @@ describe("Wind preload", () => {
 
 		const OnceListener = vi.fn();
 
-		Vscode.ipcRenderer.once("once:chan", OnceListener);
+		VSCode.ipcRenderer.once("once:chan", OnceListener);
 
 		await vi.waitFor(() => expect(ListenHandlers.length).toBe(2));
 
@@ -234,7 +234,7 @@ describe("Wind preload", () => {
 
 		expect(ListenHandlers[1]?.unlisten).toHaveBeenCalled();
 
-		Vscode.ipcRenderer.removeListener("chan", Listener);
+		VSCode.ipcRenderer.removeListener("chan", Listener);
 
 		expect(ListenHandlers[0]?.unlisten).toHaveBeenCalled();
 	});
@@ -242,19 +242,19 @@ describe("Wind preload", () => {
 	it("process, webFrame and webUtils expose the documented browser surface", async () => {
 		await LoadPreload();
 
-		const Vscode = (globalThis as any).window.vscode;
+		const VSCode = (globalThis as any).window.vscode;
 
-		expect(Vscode.process.platform).toBe("darwin");
+		expect(VSCode.process.platform).toBe("darwin");
 
-		expect(Vscode.process.versions.chrome).toBe("120");
+		expect(VSCode.process.versions.chrome).toBe("120");
 
-		expect(Vscode.process.cwd()).toBe("/");
+		expect(VSCode.process.cwd()).toBe("/");
 
-		Vscode.webFrame.setZoomLevel(1.5);
+		VSCode.webFrame.setZoomLevel(1.5);
 
 		expect(SetProperty).toHaveBeenCalledWith("--zoom-level", "1.5");
 
-		expect(Vscode.webUtils.getPathForFile({ name: "a.txt" })).toBe(
+		expect(VSCode.webUtils.getPathForFile({ name: "a.txt" })).toBe(
 			"file://a.txt",
 		);
 	});
@@ -262,25 +262,25 @@ describe("Wind preload", () => {
 	it("context.configuration adopts the host configuration", async () => {
 		await LoadPreload();
 
-		const Vscode = (globalThis as any).window.vscode;
+		const VSCode = (globalThis as any).window.vscode;
 
-		const Config = await Vscode.context.configuration();
+		const Config = await VSCode.context.configuration();
 
 		expect(Config.platform).toBe("linux");
 
-		expect(Vscode.process.platform).toBe("linux");
+		expect(VSCode.process.platform).toBe("linux");
 
-		expect(Vscode.process.arch).toBe("arm64");
+		expect(VSCode.process.arch).toBe("arm64");
 
-		expect(Vscode.process.env).toEqual({ LAND: "1" });
+		expect(VSCode.process.env).toEqual({ LAND: "1" });
 
-		expect(Vscode.process.versions.node).toBe("22.0.0");
+		expect(VSCode.process.versions.node).toBe("22.0.0");
 
-		expect(Vscode.process.cwd()).toBe("/work");
+		expect(VSCode.process.cwd()).toBe("/work");
 
 		const CallsBefore = CoreInvoke.mock.calls.length;
 
-		await Vscode.context.resolveConfiguration();
+		await VSCode.context.resolveConfiguration();
 
 		expect(CoreInvoke.mock.calls.length).toBe(CallsBefore);
 	});

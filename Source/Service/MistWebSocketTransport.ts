@@ -54,9 +54,9 @@ function _ExtractID(Raw: unknown): number | null {
 
 	if (!Match) return null;
 
-	const Id = Number(Match[1]);
+	const ID = Number(Match[1]);
 
-	return Number.isFinite(Id) ? Id : null;
+	return Number.isFinite(ID) ? ID : null;
 }
 
 /**
@@ -68,7 +68,7 @@ function _WarnMalformedReply(
 
 	Method?: string,
 
-	Id?: number | null,
+	ID?: number | null,
 ): void {
 	const Now = Date.now();
 
@@ -98,7 +98,7 @@ function _WarnMalformedReply(
 
 	const MethodLabel = Method ?? "unknown";
 
-	const IDLabel = Id === undefined || Id === null ? "unknown" : String(Id);
+	const IDLabel = ID === undefined || ID === null ? "unknown" : String(ID);
 
 	const Preview =
 		typeof Raw === "string" ? Raw.slice(0, 256) : "<non-string frame>";
@@ -160,21 +160,21 @@ export class MistTimeoutError extends Error {
 	readonly Method: string;
 
 	/** Request id of the timed-out call. */
-	readonly Id: number;
+	readonly ID: number;
 
 	/** Effective deadline that elapsed, in milliseconds. */
 	readonly TimeoutMs: number;
 
-	constructor(Method: string, Id: number, TimeoutMs: number) {
+	constructor(Method: string, ID: number, TimeoutMs: number) {
 		super(
-			`MistWS: RPC '${Method}' (id ${Id}) timed out after ${TimeoutMs}ms`,
+			`MistWS: RPC '${Method}' (id ${ID}) timed out after ${TimeoutMs}ms`,
 		);
 
 		this.name = "MistTimeoutError";
 
 		this.Method = Method;
 
-		this.Id = Id;
+		this.ID = ID;
 
 		this.TimeoutMs = TimeoutMs;
 	}
@@ -208,13 +208,13 @@ function _ResolveTimeoutMs(TimeoutMs: number | undefined): number {
 }
 
 /** Clear and forget the deadline handle for one request, if any. */
-function _ClearTimer(Id: number): void {
-	const Timer = _timers.get(Id);
+function _ClearTimer(ID: number): void {
+	const Timer = _timers.get(ID);
 
 	if (Timer !== undefined) {
 		clearTimeout(Timer);
 
-		_timers.delete(Id);
+		_timers.delete(ID);
 	}
 }
 
@@ -225,10 +225,10 @@ function _DrainPending(Reason: string): void {
 			`[MistWS] draining ${_pending.size} pending call(s): ${Reason}`,
 		);
 
-	for (const Id of [..._pending.keys()]) {
-		_ClearTimer(Id);
+	for (const ID of [..._pending.keys()]) {
+		_ClearTimer(ID);
 
-		_methods.delete(Id);
+		_methods.delete(ID);
 	}
 
 	for (const MethodName of _pending.values()) MethodName(undefined, Reason);
@@ -276,14 +276,14 @@ function _Connect(): void {
 				};
 			} catch (_ParseError) {
 				// Malformed reply: never silent, but rate-limited against a flood.
-				const Id = _ExtractID(Raw);
+				const ID = _ExtractID(Raw);
 
 				_WarnMalformedReply(
 					Raw,
 
-					Id === null ? undefined : _methods.get(Id),
+					ID === null ? undefined : _methods.get(ID),
 
-					Id,
+					ID,
 				);
 
 				return;
@@ -408,45 +408,45 @@ export function invoke(
 			return;
 		}
 
-		const Id = _nextID++;
+		const ID = _nextID++;
 
 		const EffectiveTimeoutMs = _ResolveTimeoutMs(TimeoutMs);
 
 		const Timer = setTimeout(() => {
-			if (!_pending.has(Id)) return;
+			if (!_pending.has(ID)) return;
 
-			_pending.delete(Id);
+			_pending.delete(ID);
 
-			_methods.delete(Id);
+			_methods.delete(ID);
 
-			_timers.delete(Id);
+			_timers.delete(ID);
 
 			console.warn(
-				`[MistWS] RPC timed out: method=${method} id=${Id} timeoutMs=${EffectiveTimeoutMs}`,
+				`[MistWS] RPC timed out: method=${method} id=${ID} timeoutMs=${EffectiveTimeoutMs}`,
 			);
 
-			Reject(new MistTimeoutError(method, Id, EffectiveTimeoutMs));
+			Reject(new MistTimeoutError(method, ID, EffectiveTimeoutMs));
 		}, EffectiveTimeoutMs);
 
-		_pending.set(Id, (Result, Err) => {
-			_ClearTimer(Id);
+		_pending.set(ID, (Result, Err) => {
+			_ClearTimer(ID);
 
 			if (Err !== undefined) Reject(new Error(Err));
 			else Resolve(Result);
 		});
 
-		_methods.set(Id, method);
+		_methods.set(ID, method);
 
-		_timers.set(Id, Timer);
+		_timers.set(ID, Timer);
 
 		try {
-			_ws.send(JSON.stringify({ id: Id, method, params }));
+			_ws.send(JSON.stringify({ id: ID, method, params }));
 		} catch (E) {
-			_pending.delete(Id);
+			_pending.delete(ID);
 
-			_methods.delete(Id);
+			_methods.delete(ID);
 
-			_ClearTimer(Id);
+			_ClearTimer(ID);
 
 			Reject(E instanceof Error ? E : new Error(String(E)));
 		}

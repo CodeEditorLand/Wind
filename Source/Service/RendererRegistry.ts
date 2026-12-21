@@ -6,19 +6,19 @@
  * ## Contract
  *
  * - `CreateRendererRegistry(Route?, Create?)` returns a registry that owns one
- *   `TauriMainProcessService` per renderer scope key: `window:<WindowId>`
- *   (`ForWindow`) and `host:<HostId>` (`ForHost`). The same key returns the
+ *   `TauriMainProcessService` per renderer scope key: `window:<WindowID>`
+ *   (`ForWindow`) and `host:<HostID>` (`ForHost`). The same key returns the
  *   same instance (including its channel cache); different keys return
  *   distinct instances, so multi-window (R35) and multi-host (R16/R37) routes
  *   never share a channel cache across windows/hosts.
- * - `Dispose(Key)` / `DisposeWindow(WindowId)` / `DisposeHost(HostId)` drop
+ * - `Dispose(Key)` / `DisposeWindow(WindowID)` / `DisposeHost(HostID)` drop
  *   and dispose one instance; `Keys()` and `Size()` report the live set.
  * - `Plan` is `RendererPlan(Route)`; `Multiplicity` exposes the route's
  *   `Windows`/`Workspace`/`Hosts` axes. A headless route (`Plan.Headless`, R33/
  *   R34) has no window renderer: `ForWindow`/`ForHost` throw
  *   `RendererRegistry: headless route has no renderer` instead of creating one.
- * - `Create(Key, Kind, Id)` defaults to `new TauriMainProcessService(Id)` (a
- *   numeric window id; string ids map to `Number(Id) || 0`).
+ * - `Create(Key, Kind, ID)` defaults to `new TauriMainProcessService(ID)` (a
+ *   numeric window id; string ids map to `Number(ID) || 0`).
  * - `MUST` create each keyed instance once; `Test/RendererRegistry.test.ts`
  *   proves caching, isolation, disposal and the headless refusal.
  *
@@ -48,25 +48,25 @@ export type RendererFactory = (
 
 	Kind: RendererScope,
 
-	Id: number | string,
+	ID: number | string,
 ) => TauriMainProcessService;
 
 /** Per-window / per-host renderer registry. */
 export interface RendererRegistry {
-	/** Return the cached service for `WindowId`, creating it on first use. */
-	ForWindow(WindowId: number | string): TauriMainProcessService;
+	/** Return the cached service for `WindowID`, creating it on first use. */
+	ForWindow(WindowID: number | string): TauriMainProcessService;
 
-	/** Return the cached service for `HostId`, creating it on first use. */
-	ForHost(HostId: string): TauriMainProcessService;
+	/** Return the cached service for `HostID`, creating it on first use. */
+	ForHost(HostID: string): TauriMainProcessService;
 
 	/** Dispose and drop one scope key (`window:<id>` / `host:<id>`). */
 	Dispose(Key: string): boolean;
 
 	/** Dispose and drop one window scope. */
-	DisposeWindow(WindowId: number | string): boolean;
+	DisposeWindow(WindowID: number | string): boolean;
 
 	/** Dispose and drop one host scope. */
-	DisposeHost(HostId: string): boolean;
+	DisposeHost(HostID: string): boolean;
 
 	/** Live scope keys. */
 	Keys(): string[];
@@ -90,9 +90,9 @@ export interface RendererRegistry {
 	};
 }
 
-const WindowKey = (WindowId: number | string): string => `window:${WindowId}`;
+const WindowKey = (WindowID: number | string): string => `window:${WindowID}`;
 
-const HostKey = (HostId: string): string => `host:${HostId}`;
+const HostKey = (HostID: string): string => `host:${HostID}`;
 
 /**
  * Build a renderer registry for a route: one `TauriMainProcessService` per
@@ -101,9 +101,9 @@ const HostKey = (HostId: string): string => `host:${HostId}`;
 export function CreateRendererRegistry(
 	Route: Route = WindRoute,
 
-	Create: RendererFactory = (_Key, _Kind, Id) =>
+	Create: RendererFactory = (_Key, _Kind, ID) =>
 		new TauriMainProcessService(
-			typeof Id === "number" ? Id : Number(Id) || 0,
+			typeof ID === "number" ? ID : Number(ID) || 0,
 		),
 ): RendererRegistry {
 	const Plan = RendererPlan(Route);
@@ -115,7 +115,7 @@ export function CreateRendererRegistry(
 
 		Kind: RendererScope,
 
-		Id: number | string,
+		ID: number | string,
 	): TauriMainProcessService => {
 		if (Plan.Headless) {
 			throw new Error("RendererRegistry: headless route has no renderer");
@@ -125,7 +125,7 @@ export function CreateRendererRegistry(
 
 		if (Existing !== undefined) return Existing;
 
-		const Created = Create(Key, Kind, Id);
+		const Created = Create(Key, Kind, ID);
 
 		Instances.set(Key, Created);
 
@@ -147,15 +147,15 @@ export function CreateRendererRegistry(
 	return {
 		Dispose,
 
-		DisposeHost: (HostId: string) => Dispose(HostKey(HostId)),
+		DisposeHost: (HostID: string) => Dispose(HostKey(HostID)),
 
-		DisposeWindow: (WindowId: number | string) =>
-			Dispose(WindowKey(WindowId)),
+		DisposeWindow: (WindowID: number | string) =>
+			Dispose(WindowKey(WindowID)),
 
-		ForHost: (HostId: string) => Resolve(HostKey(HostId), "Host", HostId),
+		ForHost: (HostID: string) => Resolve(HostKey(HostID), "Host", HostID),
 
-		ForWindow: (WindowId: number | string) =>
-			Resolve(WindowKey(WindowId), "Window", WindowId),
+		ForWindow: (WindowID: number | string) =>
+			Resolve(WindowKey(WindowID), "Window", WindowID),
 
 		Keys: () => Array.from(Instances.keys()),
 

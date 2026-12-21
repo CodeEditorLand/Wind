@@ -124,10 +124,10 @@ describe("Wind ServerWS renderer client", () => {
 	});
 
 	it("CreateServerWebSocketClient round-trips open/read-file over the vanilla ipc.net wire", async () => {
-		const Ipc: any =
+		const IPC: any =
 			await import("../../Rest/Target/Microsoft/VSCode/out/vs/base/parts/ipc/common/ipc.js");
 
-		const IpcNet: any =
+		const IPCNet: any =
 			await import("../../Rest/Target/Microsoft/VSCode/out/vs/base/parts/ipc/common/ipc.net.js");
 
 		const BufferModule: any =
@@ -138,8 +138,8 @@ describe("Wind ServerWS renderer client", () => {
 		let ClientSocket: FakeWebSocket | undefined;
 
 		class TestWebSocket extends FakeWebSocket {
-			constructor(Url: string) {
-				super(Url);
+			constructor(URL: string) {
+				super(URL);
 
 				ClientSocket = this;
 			}
@@ -169,7 +169,7 @@ describe("Wind ServerWS renderer client", () => {
 			},
 		};
 
-		const ServerProtocol = new IpcNet.Protocol(ServerProtocolSocket);
+		const ServerProtocol = new IPCNet.Protocol(ServerProtocolSocket);
 
 		let ServerReady = false;
 
@@ -177,7 +177,7 @@ describe("Wind ServerWS renderer client", () => {
 			if (!ServerReady) {
 				ServerReady = true;
 
-				const Server = new Ipc.ChannelServer(
+				const Server = new IPC.ChannelServer(
 					ServerProtocol,
 
 					"renderer",
@@ -246,7 +246,7 @@ describe("Wind ServerWS renderer client", () => {
 	});
 
 	it("ServerWebSocketFactory selects ServerWebSocket only for ServerWS routes", () => {
-		for (const Id of [
+		for (const ID of [
 			"R1",
 
 			"R2",
@@ -266,17 +266,17 @@ describe("Wind ServerWS renderer client", () => {
 			"R38",
 		]) {
 			expect(
-				ServerWebSocketFactory(ResolveRoute({ LandRoute: Id })),
+				ServerWebSocketFactory(ResolveRoute({ LandRoute: ID })),
 
-				Id,
+				ID,
 			).toBe("ServerWebSocket");
 		}
 
-		for (const Id of ["R5", "R7", "R15", "R30", "R33"]) {
+		for (const ID of ["R5", "R7", "R15", "R30", "R33"]) {
 			expect(
-				ServerWebSocketFactory(ResolveRoute({ LandRoute: Id })),
+				ServerWebSocketFactory(ResolveRoute({ LandRoute: ID })),
 
-				Id,
+				ID,
 			).toBeNull();
 		}
 	});

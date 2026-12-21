@@ -80,14 +80,14 @@ describe("Wind embedded vscode-file assets", () => {
 	});
 
 	it("embedded family routes select the embedded plan", () => {
-		for (const Id of ["R30", "R31", "R39"]) {
-			const Plan = RendererPlan(ResolveRoute({ LandRoute: Id }));
+		for (const ID of ["R30", "R31", "R39"]) {
+			const Plan = RendererPlan(ResolveRoute({ LandRoute: ID }));
 
-			expect(Plan.Embedded, Id).toBe(true);
+			expect(Plan.Embedded, ID).toBe(true);
 
-			expect(Plan.Bridge, Id).toBe("TauriChannelClient");
+			expect(Plan.Bridge, ID).toBe("TauriChannelClient");
 
-			expect(Plan.Renderer, Id).toBe("TauriChannel");
+			expect(Plan.Renderer, ID).toBe("TauriChannel");
 		}
 
 		expect(RendererPlan(ResolveRoute({ LandRoute: "R40" })).Embedded).toBe(

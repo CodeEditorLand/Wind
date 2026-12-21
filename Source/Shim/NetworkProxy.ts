@@ -93,11 +93,11 @@ async function appRoot(): Promise<string | null> {
  * `AppRoot`.
  */
 export function ResolveVSCodeFilePath(
-	Url: string,
+	URLString: string,
 
 	AppRoot: string | null,
 ): { Host: string; Path: string | null; Relative: string } {
-	const Parsed = new URL(Url);
+	const Parsed = new URL(URLString);
 
 	const Relative = decodeURIComponent(Parsed.pathname);
 

@@ -83,8 +83,8 @@ class FakeXHR {
 		this.aborted = true;
 	}
 
-	open(Method: string, Url: string, Async?: boolean): void {
-		this.originalOpen(Method, Url, Async);
+	open(Method: string, URL: string, Async?: boolean): void {
+		this.originalOpen(Method, URL, Async);
 	}
 
 	send(Body?: unknown): void {

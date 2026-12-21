@@ -16,9 +16,12 @@ declare module "*/Rest/Target/Microsoft/VSCode/out/vs/base/common/buffer.js" {
 declare module "*/Rest/Target/Microsoft/VSCode/out/vs/base/parts/ipc/common/ipc.net.js" {
 	export const Protocol: new (Socket: unknown) => unknown;
 
-	export const Client: new (Protocol: unknown, Id: string) => unknown;
+	export const Client: new (Protocol: unknown, ID: string) => unknown;
 }
 
 declare module "*/Rest/Target/Microsoft/VSCode/out/vs/base/parts/ipc/common/ipc.js" {
-	export const IPCClient: new (Protocol: unknown, Context: unknown) => unknown;
+	export const IPCClient: new (
+		Protocol: unknown,
+		Context: unknown,
+	) => unknown;
 }

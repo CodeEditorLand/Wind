@@ -58,7 +58,7 @@ import {
 } from "../Source/Configuration/Route.js";
 import { RouteCatalog } from "../Source/Configuration/RouteCatalog.js";
 
-const Ids = Array.from({ length: 43 }, (_, Index) => `R${Index + 1}`);
+const IDs = Array.from({ length: 43 }, (_, Index) => `R${Index + 1}`);
 
 const DefaultAxes = {
 	Hosts: "Single",
@@ -70,33 +70,33 @@ const DefaultAxes = {
 	Workspace: "Single",
 } as const;
 
-function RouteOf(Id: string) {
-	return ResolveRoute({ LandRoute: Id });
+function RouteOf(ID: string) {
+	return ResolveRoute({ LandRoute: ID });
 }
 
 describe("Wind R1-R43 route families", () => {
 	it("RouteCatalog preserves every route R1-R43", () => {
-		expect(Object.keys(RouteCatalog).sort()).toEqual(Ids.slice().sort());
+		expect(Object.keys(RouteCatalog).sort()).toEqual(IDs.slice().sort());
 
 		const Seen = new Set<string>();
 
-		for (const Id of Ids) {
-			const Entry = RouteCatalog[Id]!;
+		for (const ID of IDs) {
+			const Entry = RouteCatalog[ID]!;
 
-			expect(Entry.Id, Id).toBe(Id);
+			expect(Entry.ID, ID).toBe(ID);
 
-			expect(Seen.has(Entry.Id), Id).toBe(false);
+			expect(Seen.has(Entry.ID), ID).toBe(false);
 
-			Seen.add(Entry.Id);
+			Seen.add(Entry.ID);
 
-			expect(Entry.Title.trim().length, Id).toBeGreaterThan(0);
+			expect(Entry.Title.trim().length, ID).toBeGreaterThan(0);
 
-			expect(Entry.Notes.trim().length, Id).toBeGreaterThan(0);
+			expect(Entry.Notes.trim().length, ID).toBeGreaterThan(0);
 
 			expect(
 				["wired", "renderer", "declared", "legacy", "deprecated"],
 
-				Id,
+				ID,
 			).toContain(Entry.Status);
 
 			const Axes = { ...DefaultAxes, ...(Entry.Axes ?? {}) };
@@ -104,43 +104,43 @@ describe("Wind R1-R43 route families", () => {
 			// R17 is the one route Water Routes.json marks Invalid
 			// (`Workbench=Server` with `Transport=TauriIPC`); it is preserved and
 			// must be refused naming the field.
-			if (Id === "R17") {
-				expect(ValidateRoute({ ...Entry.Shape, Axes }), Id).toEqual([
+			if (ID === "R17") {
+				expect(ValidateRoute({ ...Entry.Shape, Axes }), ID).toEqual([
 					"Workbench=Server requires Transport=ServerWS (got TauriIPC)",
 				]);
 			} else {
-				expect(ValidateRoute({ ...Entry.Shape, Axes }), Id).toEqual([]);
+				expect(ValidateRoute({ ...Entry.Shape, Axes }), ID).toEqual([]);
 			}
 		}
 	});
 
 	it("every catalogued route resolves through the single Route manifest", () => {
-		for (const Id of Ids) {
-			const Entry = RouteCatalog[Id]!;
+		for (const ID of IDs) {
+			const Entry = RouteCatalog[ID]!;
 
-			if (Id === "R17") {
-				expect(() => RouteOf(Id), Id).toThrow(
+			if (ID === "R17") {
+				expect(() => RouteOf(ID), ID).toThrow(
 					/Workbench=Server requires Transport=ServerWS/,
 				);
 
 				continue;
 			}
 
-			const Route = RouteOf(Id);
+			const Route = RouteOf(ID);
 
-			expect(Route.Name, Id).toBe(Id);
+			expect(Route.Name, ID).toBe(ID);
 
-			expect(Route.Shell, Id).toBe(Entry.Shape.Shell);
+			expect(Route.Shell, ID).toBe(Entry.Shape.Shell);
 
-			expect(Route.Workbench, Id).toBe(Entry.Shape.Workbench);
+			expect(Route.Workbench, ID).toBe(Entry.Shape.Workbench);
 
-			expect(Route.ExtensionHost, Id).toBe(Entry.Shape.ExtensionHost);
+			expect(Route.ExtensionHost, ID).toBe(Entry.Shape.ExtensionHost);
 
-			expect(Route.Transport, Id).toBe(Entry.Shape.Transport);
+			expect(Route.Transport, ID).toBe(Entry.Shape.Transport);
 
-			expect(Route.Compile, Id).toEqual(Entry.Shape.Compile);
+			expect(Route.Compile, ID).toEqual(Entry.Shape.Compile);
 
-			expect(Route.Axes, Id).toEqual({
+			expect(Route.Axes, ID).toEqual({
 				...DefaultAxes,
 				...(Entry.Axes ?? {}),
 			});
@@ -148,56 +148,56 @@ describe("Wind R1-R43 route families", () => {
 	});
 
 	it("remote family selects ServerWS and no Wind renderer", () => {
-		for (const Id of ["R12", "R20", "R38"]) {
-			const Plan = RendererPlan(RouteOf(Id));
+		for (const ID of ["R12", "R20", "R38"]) {
+			const Plan = RendererPlan(RouteOf(ID));
 
-			expect(Plan.Renderer, Id).toBe("ServerWS");
+			expect(Plan.Renderer, ID).toBe("ServerWS");
 
-			expect(Plan.Bridge, Id).toBe("ServerWS");
+			expect(Plan.Bridge, ID).toBe("ServerWS");
 
-			expect(Plan.MainProcessService, Id).toBe("None");
+			expect(Plan.MainProcessService, ID).toBe("None");
 
-			expect(Plan.Remote, Id).toBe(true);
+			expect(Plan.Remote, ID).toBe(true);
 
-			expect(Plan.Headless, Id).toBe(false);
+			expect(Plan.Headless, ID).toBe(false);
 
-			expect(Plan.LegacyEvents, Id).toBe(false);
+			expect(Plan.LegacyEvents, ID).toBe(false);
 		}
 	});
 
 	it("embedded and minimal family selects the R5 TauriChannelClient", () => {
-		for (const Id of ["R30", "R31", "R39"]) {
-			const Plan = RendererPlan(RouteOf(Id));
+		for (const ID of ["R30", "R31", "R39"]) {
+			const Plan = RendererPlan(RouteOf(ID));
 
-			expect(Plan.Renderer, Id).toBe("TauriChannel");
+			expect(Plan.Renderer, ID).toBe("TauriChannel");
 
-			expect(Plan.Bridge, Id).toBe("TauriChannelClient");
+			expect(Plan.Bridge, ID).toBe("TauriChannelClient");
 
-			expect(Plan.Embedded, Id).toBe(true);
+			expect(Plan.Embedded, ID).toBe(true);
 
-			expect(Plan.Remote, Id).toBe(false);
+			expect(Plan.Remote, ID).toBe(false);
 
-			expect(Plan.LegacyEvents, Id).toBe(false);
+			expect(Plan.LegacyEvents, ID).toBe(false);
 		}
 	});
 
 	it("headless family has no window", () => {
-		for (const Id of ["R33", "R34"]) {
-			const Plan = RendererPlan(RouteOf(Id));
+		for (const ID of ["R33", "R34"]) {
+			const Plan = RendererPlan(RouteOf(ID));
 
-			expect(Plan.Headless, Id).toBe(true);
+			expect(Plan.Headless, ID).toBe(true);
 
-			expect(Plan.Renderer, Id).toBe(
-				Id === "R33" ? "WebSocketDirect" : "None",
+			expect(Plan.Renderer, ID).toBe(
+				ID === "R33" ? "WebSocketDirect" : "None",
 			);
 
-			expect(Plan.Bridge, Id).toBe(
-				Id === "R33" ? "WebSocketDirect" : "None",
+			expect(Plan.Bridge, ID).toBe(
+				ID === "R33" ? "WebSocketDirect" : "None",
 			);
 
-			expect(Plan.MainProcessService, Id).toBe("None");
+			expect(Plan.MainProcessService, ID).toBe("None");
 
-			expect(Plan.Windows, Id).toBe("Single");
+			expect(Plan.Windows, ID).toBe("Single");
 		}
 	});
 
@@ -214,12 +214,12 @@ describe("Wind R1-R43 route families", () => {
 
 		expect(RendererPlan(RouteOf("R16")).Hosts).toBe("Multi");
 
-		for (const Id of ["R16", "R35", "R36", "R37"]) {
-			const Plan = RendererPlan(RouteOf(Id));
+		for (const ID of ["R16", "R35", "R36", "R37"]) {
+			const Plan = RendererPlan(RouteOf(ID));
 
-			expect(Plan.Bridge, Id).toBe("TauriChannelClient");
+			expect(Plan.Bridge, ID).toBe("TauriChannelClient");
 
-			expect(Plan.Renderer, Id).toBe("TauriChannel");
+			expect(Plan.Renderer, ID).toBe("TauriChannel");
 		}
 	});
 
@@ -256,9 +256,9 @@ describe("Wind R1-R43 route families", () => {
 
 		expect(RouteOf("R15").ExtensionHost).toBe("CocoonNode");
 
-		expect(RouteOf("R6").ExtensionHost).toBe("GroveWasm");
+		expect(RouteOf("R6").ExtensionHost).toBe("GroveWASM");
 
-		expect(RouteOf("R18").ExtensionHost).toBe("GroveWasm");
+		expect(RouteOf("R18").ExtensionHost).toBe("GroveWASM");
 	});
 
 	it("family presets resolve and validate", () => {

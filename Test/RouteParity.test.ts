@@ -19,7 +19,7 @@
  * - `the 18 Mountain preset shapes match Wind RoutePresets`: for each
  *   `PRESETS` row in `Route.rs` (17), `RoutePresets[name]` has the identical
  *   `Shell`/`Workbench`/`ExtensionHost`/`Transport`/`Compile`; Wind's extras
- *   `Legacy`, `Offline` and the `IPC` alias of `Ipc` are preserved.
+ *   `Legacy` and `Offline` are preserved.
  * - `RouteCatalog R1-R43 mirrors Water Routes.json`: the 43 route ids and
  *   shapes (`Shell`/`Workbench`/`ExtensionHost`/`Transport`/`Compile`) equal
  *   the Water `Route/<id>` rows; R17 is the only invalid route (refused naming
@@ -307,9 +307,6 @@ describe("Wind Route parity", () => {
 			expect(RoutePresets[Extra], `extra preset ${Extra}`).toBeDefined();
 		}
 
-		expect(ShapeOf(RoutePresets["IPC"]!)).toEqual(
-			ShapeOf(RoutePresets["Ipc"]!),
-		);
 
 		expect(RoutePresets["Offline"]?.Axes?.Offline).toBe(true);
 	});
@@ -382,9 +379,9 @@ describe("Wind Route parity", () => {
 			Object.keys(RouteCatalog).sort(),
 		);
 
-		for (const Id of Object.keys(RouteCatalog)) {
-			expect(ShapeOf(BuiltCatalog.RouteCatalog[Id]!.Shape), Id).toEqual(
-				ShapeOf(RouteCatalog[Id]!.Shape),
+		for (const ID of Object.keys(RouteCatalog)) {
+			expect(ShapeOf(BuiltCatalog.RouteCatalog[ID]!.Shape), ID).toEqual(
+				ShapeOf(RouteCatalog[ID]!.Shape),
 			);
 		}
 	});

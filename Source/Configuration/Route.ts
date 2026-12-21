@@ -9,7 +9,7 @@
  *   `Workbench`, `ExtensionHost`, `Transport`, `Compile`, `ProductFlavor`,
  *   `Flavor`, `Tiers` and `Digest`. Shell is `Tauri|Browser|Node|Electron`,
  *   Workbench is `Server|Static|Bundled|Sky|RemoteWeb`, ExtensionHost is
- *   `ServerNode|CocoonNode|GroveWasm|WebWorker|None`, Transport is
+ *   `ServerNode|CocoonNode|GroveWASM|WebWorker|None`, Transport is
  *   `ServerWS|TauriIPC|TauriChannel|TauriEvents|ElectronIPC|None`, Compile is
  *   a list of `Server|Static|ExtensionHost|IPC`.
  * - `ResolveRoute(Env?)` reads the flat manifest fields `LandRoute`, `LandShell`,
@@ -82,7 +82,7 @@ export type ExtensionHostValue =
 	| "ServerNode"
 	| "CocoonNode"
 	| "CocoonInProcess"
-	| "GroveWasm"
+	| "GroveWASM"
 	| "WebWorker"
 	| "ExtensionHostWorker"
 	| "None";
@@ -885,7 +885,7 @@ export const RoutePresets: Readonly<Record<string, MappingRow>> = {
 	Grove: {
 		Compile: ["Static", "ExtensionHost"],
 
-		ExtensionHost: "GroveWasm",
+		ExtensionHost: "GroveWASM",
 
 		Shell: "Tauri",
 
@@ -897,7 +897,7 @@ export const RoutePresets: Readonly<Record<string, MappingRow>> = {
 	GroveWeb: {
 		Compile: ["Static", "ExtensionHost"],
 
-		ExtensionHost: "GroveWasm",
+		ExtensionHost: "GroveWASM",
 
 		Shell: "Browser",
 
@@ -941,19 +941,6 @@ export const RoutePresets: Readonly<Record<string, MappingRow>> = {
 
 		Workbench: "Bundled",
 
-		// Alias of `Ipc` (Wind legacy spelling).
-	},
-
-	Ipc: {
-		Compile: ["IPC"],
-
-		ExtensionHost: "CocoonNode",
-
-		Shell: "Tauri",
-
-		Transport: "TauriChannel",
-
-		Workbench: "Bundled",
 	},
 
 	Legacy: {

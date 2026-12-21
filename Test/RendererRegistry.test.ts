@@ -107,12 +107,12 @@ describe("Wind renderer registry", () => {
 				.Multiplicity,
 		).toEqual({ Hosts: "Single", Windows: "Single", Workspace: "Multi" });
 
-		for (const Id of ["R16", "R37"]) {
+		for (const ID of ["R16", "R37"]) {
 			expect(
-				CreateRendererRegistry(ResolveRoute({ LandRoute: Id }))
+				CreateRendererRegistry(ResolveRoute({ LandRoute: ID }))
 					.Multiplicity,
 
-				Id,
+				ID,
 			).toEqual({
 				Hosts: "Multi",
 				Windows: "Single",
@@ -149,8 +149,8 @@ describe("Wind renderer registry", () => {
 
 	it("Create is called once per key", () => {
 		const Create = vi.fn(
-			(_Key: string, _Kind: string, Id: number | string) =>
-				new TauriMainProcessService(typeof Id === "number" ? Id : 0),
+			(_Key: string, _Kind: string, ID: number | string) =>
+				new TauriMainProcessService(typeof ID === "number" ? ID : 0),
 		);
 
 		const Registry = CreateRendererRegistry(
