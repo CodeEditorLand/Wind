@@ -53,3 +53,7 @@ Rest)
 		--ESBuild Configuration/ESBuild/Config/TargetConfig.js
 	;;
 esac
+
+# Stage 3: Emit declaration files into Target for consumers (Sky resolves
+# `@codeeditorland/wind/Target/Configuration/Route.js` types from these).
+tsc -p tsconfig.json

@@ -355,20 +355,6 @@ export const WindTiles: readonly Tile[] = [
 		Surface: "WindBridge/Diagnostics",
 	},
 
-	{
-		Evidence:
-			"Configuration/Generated/SurfaceTable.ts: 592-row shared surface tree emitted by Water Emit::Wind",
-
-		ID: "WindBridge/Generated/SurfaceTree",
-
-		Kind: "Native",
-
-		Method: "SurfaceTree",
-
-		Path: "Configuration/Generated/SurfaceTable.ts",
-
-		Surface: "WindBridge/Generated",
-	},
 ];
 
 const ByKey: ReadonlyMap<string, Tile> = new Map(

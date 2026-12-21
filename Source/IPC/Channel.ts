@@ -590,4 +590,14 @@ export default {
 
 	NativeMcpDiscoveryHelperLoad: "NativeMcpDiscoveryHelper:load",
 
+	WebviewSetIgnoreMenuShortcuts: "webview:setIgnoreMenuShortcuts",
+
+	WebviewSetContextMenuVisible: "webview:setContextMenuVisible",
+
+	WebviewHideReference: "webview:hideReference",
+
+	WebviewShowReference: "webview:showReference",
+
+	ProfileStorageListenerOnDidChange: "profileStorageListener:onDidChange",
+
 } as const satisfies Readonly<Record<string, string>>;
