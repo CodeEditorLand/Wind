@@ -101,11 +101,11 @@ describe("Wind bridge surfaces", () => {
 				Channel: "synthetic",
 
 				Methods: {
-					ping: "pong",
-
 					empty: { __Stub: "Undefined" },
 
-					settled: { __Stub: "Resolved", Value: 7 },
+					ping: "pong",
+
+					settled: { Value: 7, __Stub: "Resolved" },
 				},
 			},
 		]);
@@ -114,7 +114,9 @@ describe("Wind bridge surfaces", () => {
 
 		expect(Rows["synthetic"]?.["empty"]).toBeUndefined();
 
-		expect(await (Rows["synthetic"]?.["settled"] as Promise<unknown>)).toBe(7);
+		expect(await (Rows["synthetic"]?.["settled"] as Promise<unknown>)).toBe(
+			7,
+		);
 	});
 
 	it("NextCorrelationID mints monotonic salted ids", () => {

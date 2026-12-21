@@ -133,9 +133,9 @@ payload. One table, two readers: this service and Sky's renderer-side
 
 ### 6. Route Catalog (R19)
 
-Wind does **not** track a generated surface tree at HEAD: `Configuration/Generated/`
-is untracked output of `Water Emit` (dead pending Water dropping the Wind
-target; removed in Wind `056bbbc4`). Wind's reader is
+Wind does **not** track a generated surface tree at HEAD:
+`Configuration/Generated/` is untracked output of `Water Emit` (dead pending
+Water dropping the Wind target; removed in Wind `056bbbc4`). Wind's reader is
 `Source/Configuration/{Route.ts,RouteCatalog.ts}` (single Route/Variant manifest
 and `R1`-`R43` catalog). Sky keeps no local copy and no longer resolves
 `@codeeditorland/wind/SurfaceTable.js` (Sky `064e47543` removed its override

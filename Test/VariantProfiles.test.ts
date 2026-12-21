@@ -64,30 +64,51 @@ afterEach(() => {
 
 const Profiles = [
 	["debug-server", "R2"],
+
 	["debug-static", "R4"],
+
 	["debug-ipc", "R5"],
+
 	["debug-electron", "R7"],
+
 	["debug-worker", "R10"],
+
 	["debug-remote", "R12"],
+
 	["debug-embedded", "R30"],
+
 	["debug-minimal", "R31"],
+
 	["debug-headless", "R33"],
 ] as const;
 
 const Siblings = [
 	["production-server", "R2"],
+
 	["release-server", "R2"],
+
 	["production-ipc", "R5"],
+
 	["release-ipc", "R5"],
+
 	["debug-electron-bundled", "R7"],
+
 	["production-worker", "R10"],
+
 	["production-remote", "R12"],
+
 	["production-embedded", "R30"],
+
 	["release-embedded", "R30"],
+
 	["production-minimal", "R31"],
+
 	["release-minimal", "R31"],
+
 	["production-headless", "R33"],
+
 	["production-sidecar", "R3"],
+
 	["release-sidecar", "R3"],
 ] as const;
 
@@ -117,11 +138,17 @@ describe("Wind non-debug-mountain profile variants", () => {
 	it("profile surfaces select their renderer family", () => {
 		const Expected: ReadonlyArray<{
 			Profile: string;
+
 			Renderer: string;
+
 			Bridge: string;
+
 			MainProcessService: string;
+
 			Headless: boolean;
+
 			Embedded: boolean;
+
 			Remote: boolean;
 		}> = [
 			{
@@ -238,7 +265,9 @@ describe("Wind non-debug-mountain profile variants", () => {
 		}
 
 		expect(() =>
-			CreateRendererRegistry(ResolveProfile("debug-headless")).ForWindow(1),
+			CreateRendererRegistry(ResolveProfile("debug-headless")).ForWindow(
+				1,
+			),
 		).toThrow(/headless route has no renderer/);
 	});
 
@@ -246,8 +275,7 @@ describe("Wind non-debug-mountain profile variants", () => {
 		for (const [Profile, Route] of Profiles) {
 			const Resolved = ResolveProfile(Profile);
 
-			const NoExtensionHost =
-				Route === "R4" || Route === "R31";
+			const NoExtensionHost = Route === "R4" || Route === "R31";
 
 			expect(TierOf(Resolved, "ExtensionHost"), Profile).toBe(
 				NoExtensionHost ? "Disabled" : "Process",
@@ -259,6 +287,7 @@ describe("Wind non-debug-mountain profile variants", () => {
 				ResolveProfile("debug-ipc", {
 					TierExtensionHost: "Disabled",
 				}),
+
 				"ExtensionHost",
 			),
 		).toBe("Disabled");
@@ -268,6 +297,7 @@ describe("Wind non-debug-mountain profile variants", () => {
 				ResolveProfile("debug-ipc", {
 					TierShim: "Proxy",
 				}),
+
 				"Shim",
 			),
 		).toBe("Proxy");

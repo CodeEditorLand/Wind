@@ -204,8 +204,8 @@ longer resolves `@codeeditorland/wind/SurfaceTable.js` (its override scaffold
 was removed in Sky `064e47543`). Generated mirrors Wind does track are under
 `Source/` (`IPC/Channel*.ts`, `IPC/SkyEvent.ts`, `Configuration/Defines.ts`,
 `Generated/SwallowRules.ts`, `Utility/Tier.ts`, `Service/Generated/IPCStat.ts`)
-and are checked by `Maintain Codegen --Check` (`Sync`, `Tier`,
-`SwallowRules`, `Identity`, `Product`, `Contract`).
+and are checked by `Maintain Codegen --Check` (`Sync`, `Tier`, `SwallowRules`,
+`Identity`, `Product`, `Contract`).
 
 ---
 

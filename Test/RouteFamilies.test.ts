@@ -353,16 +353,27 @@ describe("Wind R1-R43 route families", () => {
 	it("non-debug-mountain profiles carry their route surface and tier behavior", () => {
 		const Cases: ReadonlyArray<{
 			Profile: string;
+
 			Route: string;
+
 			Workbench: string;
+
 			Shell: string;
+
 			Renderer: string;
+
 			Bridge: string;
+
 			MainProcessService: string;
+
 			Headless: boolean;
+
 			Embedded: boolean;
+
 			Remote: boolean;
+
 			ExtensionHost: string;
+
 			ExtensionHostTier: string;
 		}> = [
 			{
@@ -550,6 +561,7 @@ describe("Wind R1-R43 route families", () => {
 
 					TierExtensionHost: "Disabled",
 				}),
+
 				"ExtensionHost",
 			),
 		).toBe("Disabled");
