@@ -6,15 +6,11 @@ export type StubRow = { Channel: string; Methods: Record<string, unknown> };
 export const StubRows: ReadonlyArray<StubRow> = [
 	{ Channel: "policy", Methods: {"serialize":{},"registerPolicyChange":{"__Stub":"Undefined"}} },
 	{ Channel: "sharedProcess", Methods: {} },
-	{ Channel: "utilityProcessWorker", Methods: {"createWorker":{"__Stub":"Resolved","Value":{"reason":{"code":0}}},"disposeWorker":{"__Stub":"Undefined"}} },
 	{ Channel: "meteredConnection", Methods: {} },
 	{ Channel: "webContentExtractor", Methods: {} },
 	{ Channel: "browserElements", Methods: {} },
 	{ Channel: "sandboxHelper", Methods: {} },
 	{ Channel: "mcpGateway", Methods: {} },
-	{ Channel: "process", Methods: {"createTunnel":{"id":""},"startTunnel":{},"setAddress":{"__Stub":"Undefined"},"setTunnelInUse":{"__Stub":"Undefined"},"destroyTunnel":{"__Stub":"Undefined"}} },
-	{ Channel: "remoteTunnel", Methods: {"getTunnelStatus":{"type":"disconnected"},"getMode":{"active":false},"initialize":{"type":"disconnected"},"startTunnel":{"type":"disconnected"},"stopTunnel":{"__Stub":"Undefined"},"getTunnelName":null,"getAccount":null,"getSessionToken":null} },
-	{ Channel: "playwright", Methods: {"__initialize":{"__Stub":"Undefined"},"click":{"__Stub":"Undefined"},"hover":{"__Stub":"Undefined"},"drag":{"__Stub":"Undefined"},"fill":{"__Stub":"Undefined"},"select":{"__Stub":"Undefined"},"screenshot":null,"snapshot":null,"evaluate":null} },
 ];
 
 /** Turn `{"__Stub":"Undefined"}` / `{"__Stub":"Resolved","Value":...}` back 
