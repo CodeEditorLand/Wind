@@ -26,7 +26,7 @@ Land Code Editor. It supplies the surface the compiled `VS Code` workbench
 assumes it is running against and translates that surface onto `Tauri`. It is
 not a `VS Code` service reimplementation: channel ids, routes and surface
 identities are generated from `Common` and `Water`; Wind owns the transport, the
-preload and the generated surface identity tree.
+preload and the Route catalog (`Source/Configuration/{Route,RouteCatalog}.ts`).
 
 ---
 
@@ -38,7 +38,7 @@ preload and the generated surface identity tree.
 | **Tauri Is the Only Wire**       | Requests are `MountainIPCInvoke`, envelopes (including `Cancel`) are `MountainIPCReceiveMessage`, and events are `sky://...` Tauri events. There is no side channel.                                                                              | `TauriMainProcessService.ts`, `ChannelEvent.ts`                  |
 | **Tier Is Data**                 | `TierIPC` and the per-subsystem `Tier*` values are read from `import.meta.env`, then `globalThis.__LandTiers`, then a default. A prefix with no mapping falls back to `TierIPC`.                                                                  | `TierIPC`, `Tier*`, `ResolveRoute`                               |
 | **No Silent Drops**              | Unroutable channels miss, stub channels warn once, and cancellations reject with `CancelledError`. Nothing returns `undefined` to stand in for a failure that was swallowed.                                                                      | `StubChannels`, `Correlation`, `CancelledError`                  |
-| **Wind Owns the Surface Tree**   | `Configuration/Generated/{SurfaceTable.ts,Module.ts}` is emitted from Water's `FeatureSurface` data and lives only in Wind; Sky resolves it through `@codeeditorland/wind`.                                                                       | `Configuration/Generated/*`, `Configuration/Override/*`          |
+| **Wind Reads the Route Catalog** | `Source/Configuration/{Route.ts,RouteCatalog.ts}` is the single Route/Variant reader and the R1-R43 catalog; no generated surface tree is tracked (Water Emit's 6 tables are untracked dead output pending Water dropping the Wind target).       | `Source/Configuration/{Route,RouteCatalog}.ts`                   |
 | **Shim Is Off by Default**       | `TierShim` defaults to `None`; `IPCInterceptor` is a passthrough and is dead-code-eliminated when it is.                                                                                                                                          | `Source/Shim/*`, `Source/Generated/SwallowRules.ts`              |
 | **Zero `console.*` in Services** | Services trace with `performance.mark()` and the buffered `RenderDevLog` sink, never `console.log`.                                                                                                                                               | `TauriMainProcessService.ts`                                     |
 
@@ -131,19 +131,16 @@ WebSocket instead of the Mountain gRPC hop:
 payload. One table, two readers: this service and Sky's renderer-side
 `Polyfill/IPC/Renderer/Shim.ts`.
 
-### 6. Generated Surface Tree and Overrides
+### 6. Route Catalog (R19)
 
-`Configuration/Generated/{SurfaceTable.ts,Module.ts}` is the surface identity
-tree emitted from Water's `FeatureSurface` data:
-
-- **Wind is the sole owner of this tree.** No other Element keeps a local copy;
-  Sky resolves `@codeeditorland/wind/SurfaceTable.js`.
-- `SurfaceTable.ts` holds the `SurfaceID` registry (`FindSurface`,
-  `SURFACE_IDS`, `SURFACE_BY_ID`).
-- `Module.ts` holds the authored override scaffold (`FindOverride`,
-  `ResolveSurface`).
-- Generated files are tracked; regenerate them through `Water Emit`, never by
-  hand.
+Wind does **not** track a generated surface tree at HEAD: `Configuration/Generated/`
+is untracked output of `Water Emit` (dead pending Water dropping the Wind
+target; removed in Wind `056bbbc4`). Wind's reader is
+`Source/Configuration/{Route.ts,RouteCatalog.ts}` (single Route/Variant manifest
+and `R1`-`R43` catalog). Sky keeps no local copy and no longer resolves
+`@codeeditorland/wind/SurfaceTable.js` (Sky `064e47543` removed its override
+scaffold). Tracked generated mirrors live under `Source/` and are verified by
+`Maintain Codegen --Check`.
 
 ### 7. `Shim` (The Optional Interception Layer)
 
@@ -232,18 +229,12 @@ globalThis.__LandTiers = { TierIPC: "NodeDeferred", TierTerminal: "Node" };
 3. Mirror the route → tier map in Mountain's `WindServiceHandlers`.
 4. Add a stub row only when the channel is intentionally unimplemented.
 
-### Adding a Surface Override
-
-1. Read the generated row in `Configuration/Generated/SurfaceTable.ts`.
-2. Add the authored override in `Configuration/Override/Module.ts`.
-3. Regenerate through `Water Emit`; never edit `Configuration/Generated/*`.
-
 ### Testing
 
 ```bash
 cd Element/Wind
 
-# Vitest suite (Test/DisposableLeakTracker.test.ts, Test/GeneratedSurface.test.ts)
+# Vitest suite (Test/DisposableLeakTracker.test.ts, Test/RouteFamilies.test.ts)
 pnpm run test
 
 # Type-check against tsconfig.check.json

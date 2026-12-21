@@ -41,7 +41,7 @@ Element/Wind/
 │   ├── Shim/                   # Optional interception layer (TierShim=None default)
 │   └── Configuration/ESBuild/  # Build configuration
 └── Configuration/
-    └── Generated/{SurfaceTable.ts,Module.ts}  # Generated surface identity tree
+    └── ESBuild/                  # ESBuild outputs and compiled configuration
 ```
 
 ## Build Steps

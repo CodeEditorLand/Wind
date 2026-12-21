@@ -31,8 +31,8 @@ assumes it is running against, and translates that surface onto `Tauri`:
   `process`, `webFrame`, `webUtils`) only when the host is `Tauri`.
 - It routes channel ids to `Mountain`, `Cocoon` (through `Mountain`'s
   `cocoon:request` relay) or a `WebSocket` peer.
-- It owns the generated surface identity tree (`SurfaceTable.ts` / `Module.ts`)
-  that `Sky` resolves through `@codeeditorland/wind`.
+- It reads the single Route/Variant manifest through
+  `Source/Configuration/{Route,RouteCatalog}.ts` (`R1`-`R43`).
 
 ---
 
@@ -124,8 +124,7 @@ graph TB
 | `Source/FileSystem/`                                             | `FileSystemProvider`, `MountainCommands`, `URI`, `FileStat`                                    |
 | `Source/Function/Install/Function/`                              | `Install`, `ResolveConfiguration`, `CreateProcess`, `Fallback`                                 |
 | `Source/Shim/`, `Source/Generated/SwallowRules.ts`               | Interception contract and generated provider rules                                             |
-| `Configuration/Generated/{SurfaceTable.ts,Module.ts}`            | The generated surface identity tree (Wind is the sole owner)                                   |
-| `Configuration/Override/{README.md,Module.ts}`                   | Authored override scaffold (`FindOverride`, `ResolveSurface`)                                  |
+| `Source/Configuration/{Route.ts,RouteCatalog.ts}`                | Single Route/Variant reader and the R1-R43 route catalog                                       |
 | `Source/Workbench/`                                              | `WorkbenchIntegrationService` interface and implementation                                     |
 | `Source/Types/`                                                  | Sandbox interfaces, IPC message types, tagged errors                                           |
 
@@ -194,19 +193,19 @@ Wind.
 
 ---
 
-## Generated Surface Tree 🧬
+## Route Catalog (R19) 🧬
 
-`Configuration/Generated/{SurfaceTable.ts,Module.ts}` is the surface identity
-tree emitted from Water's `FeatureSurface` data. **Wind is the sole owner of
-this tree.** Sky has no local copy and resolves `SurfaceTable.ts` / `Module.ts`
-through its `@codeeditorland/wind` dependency
-(`@codeeditorland/wind/SurfaceTable.js`).
-
-- `SurfaceTable.ts` exposes the `SurfaceID` registry (`FindSurface`,
-  `SURFACE_IDS`, `SURFACE_BY_ID`).
-- `Module.ts` exposes the authored override scaffold (`FindOverride`,
-  `ResolveSurface`).
-- Generated files are tracked; regenerate them through `Water Emit`.
+Wind does **not** track a generated surface tree: `Configuration/Generated/` is
+not committed at HEAD (the 6 tables emitted by `Water Emit` are untracked dead
+output pending Water dropping the Wind target; `Wind 056bbbc4` removed them).
+Wind's reader is `Source/Configuration/{Route.ts,RouteCatalog.ts}` (the single
+Route/Variant manifest and `R1`-`R43` catalog). Sky keeps no local copy and no
+longer resolves `@codeeditorland/wind/SurfaceTable.js` (its override scaffold
+was removed in Sky `064e47543`). Generated mirrors Wind does track are under
+`Source/` (`IPC/Channel*.ts`, `IPC/SkyEvent.ts`, `Configuration/Defines.ts`,
+`Generated/SwallowRules.ts`, `Utility/Tier.ts`, `Service/Generated/IPCStat.ts`)
+and are checked by `Maintain Codegen --Check` (`Sync`, `Tier`,
+`SwallowRules`, `Identity`, `Product`, `Contract`).
 
 ---
 
