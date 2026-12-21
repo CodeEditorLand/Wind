@@ -624,4 +624,14 @@ export default {
 
 	V8InspectProfilingStop: "v8InspectProfiling:stopProfiling",
 
+	DiagnosticsGetSystemInfo: "diagnostics:getSystemInfo",
+
+	DiagnosticsGetPerformanceInfo: "diagnostics:getPerformanceInfo",
+
+	DiagnosticsGetDiagnostics: "diagnostics:getDiagnostics",
+
+	DiagnosticsGetWorkspaceFileExtensions: "diagnostics:getWorkspaceFileExtensions",
+
+	DiagnosticsReportWorkspaceStats: "diagnostics:reportWorkspaceStats",
+
 } as const satisfies Readonly<Record<string, string>>;

@@ -18,7 +18,6 @@ export const StubRows: ReadonlyArray<StubRow> = [
 	{ Channel: "userDataSyncStoreManagement", Methods: {"_getInitialData":null} },
 	{ Channel: "userDataAutoSync", Methods: {"triggerSync":{"__Stub":"Undefined"},"turnOn":{"__Stub":"Undefined"},"turnOff":{"__Stub":"Undefined"}} },
 	{ Channel: "languageDetection", Methods: {"detectLanguage":null,"provideLanguageDetectionHints":{"fileExtensions":{"extensions":[]}}} },
-	{ Channel: "diagnostics", Methods: {"getWorkspaceFileExtensions":{"extensions":[]},"getDiagnostics":[],"getSystemInfo":{},"getPerformanceInfo":{},"reportWorkspaceStats":{"configFiles":[],"fileTypes":[],"launchConfigFiles":[]}} },
 	{ Channel: "languagePacks", Methods: {"getAvailableLanguages":[],"getInstalledLanguages":[],"getBuiltInExtensionTranslationsUri":{"__Stub":"Undefined"}} },
 	{ Channel: "userDataSyncUtil", Methods: {"resolveDefaultIgnoredSettings":[],"resolveUserKeybindings":{},"resolveFormattingOptions":{"eol":"\n","insertSpaces":true,"tabSize":4}} },
 	{ Channel: "userDataSyncMachines", Methods: {"getMachines":[],"addCurrentMachine":{"__Stub":"Undefined"},"removeCurrentMachine":{"__Stub":"Undefined"},"renameMachine":{"__Stub":"Undefined"},"setEnablements":{"__Stub":"Undefined"}} },
