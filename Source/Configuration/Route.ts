@@ -21,7 +21,12 @@
  *   mapping; none is deleted.
  * - `Tiers` comes from the generated `Utility/Tier.ts` defaults merged with any
  *   `Tier*` keys in `Env`; `TierOf(Route, Name)` returns one tier value. No
- *   Wind module reads `Tier*` from the environment directly.
+ *   Wind module reads `Tier*` from the environment directly. The
+ *   `ExtensionHost` tier follows the resolved route when not set explicitly:
+ *   `Disabled` for `ExtensionHost=None`, `Process` otherwise.
+ * - `ProfileRoutes` maps every non-debug-mountain build profile to its route id
+ *   (`R2`/`R4`/`R5`/`R7`/`R10`/`R12`/`R30`/`R31`/`R33`); `ResolveRoute` uses
+ *   it for `Name` when a profile is selected without `LandRoute`.
  * - `ValidateRoute(Route)` returns errors naming the offending field:
  *   `Workbench=Server` needs `ExtensionHost=ServerNode`, `Transport=ServerWS`
  *   and `Compile` including `Server`; `Transport=ServerWS` needs
@@ -663,6 +668,61 @@ export const Profiles: Readonly<Record<string, MappingRow>> = {
 
 		Workbench: "Static",
 	},
+};
+
+/**
+ * Route id each non-debug-mountain build profile resolves to (Maintain
+ * `Build::Route` / `Build-Matrix-Routes` mapping). `ResolveRoute` uses it for
+ * the route `Name` when the profile is selected without an explicit
+ * `LandRoute`, so Wind reports the same route id as Maintain/Water for every
+ * variant profile.
+ */
+export const ProfileRoutes: Readonly<Record<string, string>> = {
+	"debug-electron": "R7",
+
+	"debug-electron-bundled": "R7",
+
+	"debug-embedded": "R30",
+
+	"debug-headless": "R33",
+
+	"debug-ipc": "R5",
+
+	"debug-minimal": "R31",
+
+	"debug-remote": "R12",
+
+	"debug-server": "R2",
+
+	"debug-static": "R4",
+
+	"debug-worker": "R10",
+
+	"production-embedded": "R30",
+
+	"production-headless": "R33",
+
+	"production-ipc": "R5",
+
+	"production-minimal": "R31",
+
+	"production-remote": "R12",
+
+	"production-server": "R2",
+
+	"production-worker": "R10",
+
+	"release-embedded": "R30",
+
+	"release-ipc": "R5",
+
+	"release-minimal": "R31",
+
+	"release-server": "R2",
+
+	"release-sidecar": "R3",
+
+	"production-sidecar": "R3",
 };
 
 /** The ten Sky shell variants, preserved as route mappings. */
@@ -1450,6 +1510,28 @@ export function ResolveRoute(
 			? LegacyCompile.filter((Each) => Each !== "ExtensionHost")
 			: LegacyCompile;
 
+	// Route-inherent ExtensionHost tier: a route without an extension host
+	// reports `Disabled`, every hosted route reports `Process`. An explicit
+	// `TierExtensionHost`, injected tier or overlay delta still wins.
+	const InjectedTiers =
+		(globalThis as { __LandTiers?: Record<string, unknown> }).__LandTiers ??
+		{};
+
+	const OverlayTier =
+		Flavor.some(
+			(Each) => Overlays[Each]?.Tiers?.["ExtensionHost"] !== undefined,
+		) === true;
+
+	if (
+		Env["TierExtensionHost"] === undefined &&
+		InjectedTiers["ExtensionHost"] === undefined &&
+		InjectedTiers["TierExtensionHost"] === undefined &&
+		!OverlayTier
+	) {
+		Tiers["ExtensionHost"] =
+			ExtensionHost === "None" ? "Disabled" : "Process";
+	}
+
 	const DefaultAxes: RouteAxes = {
 		Hosts: "Single",
 
@@ -1484,6 +1566,7 @@ export function ResolveRoute(
 
 	const Name =
 		Env["LandRoute"] ??
+		(Profile ? ProfileRoutes[Profile] : undefined) ??
 		Base.Name ??
 		(Transport === "TauriEvents"
 			? "Legacy"

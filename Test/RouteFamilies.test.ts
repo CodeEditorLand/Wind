@@ -28,6 +28,12 @@
  *   `Renderer: "WebSocketDirect"`, `Bridge: "WebSocketDirect"`.
  * - `family presets resolve and validate`: `Embedded`, `Minimal`, `Headless`,
  *   `Worker`, `Offline` presets resolve valid routes.
+ * - `non-debug-mountain profiles carry their route surface and tier behavior`:
+ *   `debug-server` R2, `debug-static` R4, `debug-ipc` R5, `debug-embedded` R30,
+ *   `debug-minimal` R31, `debug-headless` R33, `debug-worker` R10,
+ *   `debug-remote` R12 and `debug-electron` R7 resolve their route `Name`,
+ *   surface/renderer plan and `ExtensionHost` tier; explicit `LandRoute` and
+ *   `TierExtensionHost` keep precedence.
  * - `axis invariants are refused naming the field`: Offline with a non
  *   bundled/static workbench, Multi window/workspace with Shell Node, Multi
  *   hosts with `ExtensionHost=None`, and `WebSocketDirect` with Shell Node.
@@ -43,9 +49,11 @@
 import { describe, expect, it } from "vitest";
 
 import {
+	ProfileRoutes,
 	RendererPlan,
 	ResolveRoute,
 	RoutePresets,
+	TierOf,
 	ValidateRoute,
 } from "../Source/Configuration/Route.js";
 import { RouteCatalog } from "../Source/Configuration/RouteCatalog.js";
@@ -340,5 +348,210 @@ describe("Wind R1-R43 route families", () => {
 				Workbench: "Bundled",
 			}),
 		).toEqual([]);
+	});
+
+	it("non-debug-mountain profiles carry their route surface and tier behavior", () => {
+		const Cases: ReadonlyArray<{
+			Profile: string;
+			Route: string;
+			Workbench: string;
+			Shell: string;
+			Renderer: string;
+			Bridge: string;
+			MainProcessService: string;
+			Headless: boolean;
+			Embedded: boolean;
+			Remote: boolean;
+			ExtensionHost: string;
+			ExtensionHostTier: string;
+		}> = [
+			{
+				Bridge: "ServerWS",
+				Embedded: false,
+				ExtensionHost: "ServerNode",
+				ExtensionHostTier: "Process",
+				Headless: false,
+				MainProcessService: "None",
+				Profile: "debug-server",
+				Remote: false,
+				Renderer: "ServerWS",
+				Route: "R2",
+				Shell: "Tauri",
+				Workbench: "Server",
+			},
+			{
+				Bridge: "TauriChannelClient",
+				Embedded: false,
+				ExtensionHost: "None",
+				ExtensionHostTier: "Disabled",
+				Headless: false,
+				MainProcessService: "TauriChannelClient",
+				Profile: "debug-static",
+				Remote: false,
+				Renderer: "TauriChannel",
+				Route: "R4",
+				Shell: "Tauri",
+				Workbench: "Static",
+			},
+			{
+				Bridge: "TauriChannelClient",
+				Embedded: true,
+				ExtensionHost: "CocoonNode",
+				ExtensionHostTier: "Process",
+				Headless: false,
+				MainProcessService: "TauriChannelClient",
+				Profile: "debug-ipc",
+				Remote: false,
+				Renderer: "TauriChannel",
+				Route: "R5",
+				Shell: "Tauri",
+				Workbench: "Bundled",
+			},
+			{
+				Bridge: "TauriChannelClient",
+				Embedded: true,
+				ExtensionHost: "CocoonNode",
+				ExtensionHostTier: "Process",
+				Headless: false,
+				MainProcessService: "TauriChannelClient",
+				Profile: "debug-embedded",
+				Remote: false,
+				Renderer: "TauriChannel",
+				Route: "R30",
+				Shell: "Tauri",
+				Workbench: "Bundled",
+			},
+			{
+				Bridge: "TauriChannelClient",
+				Embedded: true,
+				ExtensionHost: "None",
+				ExtensionHostTier: "Disabled",
+				Headless: false,
+				MainProcessService: "TauriChannelClient",
+				Profile: "debug-minimal",
+				Remote: false,
+				Renderer: "TauriChannel",
+				Route: "R31",
+				Shell: "Tauri",
+				Workbench: "Embedded",
+			},
+			{
+				Bridge: "ServerWS",
+				Embedded: false,
+				ExtensionHost: "ServerNode",
+				ExtensionHostTier: "Process",
+				Headless: true,
+				MainProcessService: "None",
+				Profile: "debug-headless",
+				Remote: false,
+				Renderer: "ServerWS",
+				Route: "R33",
+				Shell: "Node",
+				Workbench: "Server",
+			},
+			{
+				Bridge: "TauriChannelClient",
+				Embedded: false,
+				ExtensionHost: "WebWorker",
+				ExtensionHostTier: "Process",
+				Headless: false,
+				MainProcessService: "TauriChannelClient",
+				Profile: "debug-worker",
+				Remote: false,
+				Renderer: "TauriChannel",
+				Route: "R10",
+				Shell: "Tauri",
+				Workbench: "Static",
+			},
+			{
+				Bridge: "ServerWS",
+				Embedded: false,
+				ExtensionHost: "ServerNode",
+				ExtensionHostTier: "Process",
+				Headless: false,
+				MainProcessService: "None",
+				Profile: "debug-remote",
+				Remote: true,
+				Renderer: "ServerWS",
+				Route: "R12",
+				Shell: "Tauri",
+				Workbench: "RemoteWeb",
+			},
+			{
+				Bridge: "ElectronIPC",
+				Embedded: false,
+				ExtensionHost: "CocoonNode",
+				ExtensionHostTier: "Process",
+				Headless: false,
+				MainProcessService: "None",
+				Profile: "debug-electron",
+				Remote: false,
+				Renderer: "ElectronIPC",
+				Route: "R7",
+				Shell: "Electron",
+				Workbench: "Sky",
+			},
+		];
+
+		for (const Case of Cases) {
+			expect(ProfileRoutes[Case.Profile], Case.Profile).toBe(Case.Route);
+
+			const Route = ResolveRoute({
+				LandProfile: Case.Profile,
+
+				LandVariant: "Mountain",
+			});
+
+			const Plan = RendererPlan(Route);
+
+			expect(Route.Name, Case.Profile).toBe(Case.Route);
+
+			expect(Route.Shell, Case.Profile).toBe(Case.Shell);
+
+			expect(Route.Workbench, Case.Profile).toBe(Case.Workbench);
+
+			expect(Route.ExtensionHost, Case.Profile).toBe(Case.ExtensionHost);
+
+			expect(Plan.Renderer, Case.Profile).toBe(Case.Renderer);
+
+			expect(Plan.Bridge, Case.Profile).toBe(Case.Bridge);
+
+			expect(Plan.MainProcessService, Case.Profile).toBe(
+				Case.MainProcessService,
+			);
+
+			expect(Plan.Headless, Case.Profile).toBe(Case.Headless);
+
+			expect(Plan.Embedded, Case.Profile).toBe(Case.Embedded);
+
+			expect(Plan.Remote, Case.Profile).toBe(Case.Remote);
+
+			expect(TierOf(Route, "ExtensionHost"), Case.Profile).toBe(
+				Case.ExtensionHostTier,
+			);
+
+			expect(ValidateRoute(Route), Case.Profile).toEqual([]);
+		}
+
+		// An explicit LandRoute keeps precedence over the profile route id.
+		expect(
+			ResolveRoute({
+				LandProfile: "debug-ipc",
+
+				LandRoute: "Sidecar",
+			}).Name,
+		).toBe("Sidecar");
+
+		// An explicit TierExtensionHost still wins over the route-inherent tier.
+		expect(
+			TierOf(
+				ResolveRoute({
+					LandProfile: "debug-ipc",
+
+					TierExtensionHost: "Disabled",
+				}),
+				"ExtensionHost",
+			),
+		).toBe("Disabled");
 	});
 });
