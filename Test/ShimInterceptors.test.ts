@@ -136,19 +136,26 @@ afterEach(() => {
 
 describe("Wind shim interceptors", () => {
 	it("installNetworkProxy blocks telemetry fetch and XHR", async () => {
-		globalThis.fetch = vi.fn(async () => new Response("orig")) as unknown as typeof fetch;
+		globalThis.fetch = vi.fn(
+			async () => new Response("orig"),
+		) as unknown as typeof fetch;
 
 		const { NetworkProxy } = await LoadEnabled();
 
 		NetworkProxy();
 
-		expect((await globalThis.fetch(
-			"https://dc.services.visualstudio.com/v2/track",
-		)).status).toBe(204);
+		expect(
+			(
+				await globalThis.fetch(
+					"https://dc.services.visualstudio.com/v2/track",
+				)
+			).status,
+		).toBe(204);
 
-		expect((await globalThis.fetch(
-			"https://vortex.data.microsoft.com/x",
-		)).status).toBe(204);
+		expect(
+			(await globalThis.fetch("https://vortex.data.microsoft.com/x"))
+				.status,
+		).toBe(204);
 
 		const Xhr = new FakeXHR();
 
@@ -190,9 +197,13 @@ describe("Wind shim interceptors", () => {
 
 		TauriInvoke.mockRejectedValueOnce(new Error("no file"));
 
-		expect((await globalThis.fetch(
-			"vscode-file://vscode-app/static/missing.js",
-		)).status).toBe(404);
+		expect(
+			(
+				await globalThis.fetch(
+					"vscode-file://vscode-app/static/missing.js",
+				)
+			).status,
+		).toBe(404);
 	});
 
 	it("installNetworkProxy passes other URLs through", async () => {
@@ -266,9 +277,11 @@ describe("Wind shim interceptors", () => {
 
 		let Delayed = 0;
 
-		expect(typeof globalThis.setTimeout(() => {
-			Delayed += 1;
-		}, 5)).not.toBe("number");
+		expect(
+			typeof globalThis.setTimeout(() => {
+				Delayed += 1;
+			}, 5),
+		).not.toBe("number");
 
 		await new Promise<void>((Resolve) => RealSetTimeout(Resolve, 20));
 

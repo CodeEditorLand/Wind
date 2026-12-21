@@ -200,9 +200,15 @@ const ipcMessagePort = {
 			if (typeof Invoke === "function") {
 				Invoke("MountainIPCInvoke", {
 					method: "cocoon:extensionHostMessage",
-					params: [{ data: Data instanceof Uint8Array
-						? Array.from(Data)
-						: Array.from(new Uint8Array(Data)), responseChannel }],
+					params: [
+						{
+							data:
+								Data instanceof Uint8Array
+									? Array.from(Data)
+									: Array.from(new Uint8Array(Data)),
+							responseChannel,
+						},
+					],
 				}).catch(() => {});
 			}
 		};
@@ -245,9 +251,9 @@ const ipcMessagePort = {
 								: new Uint8Array(Data);
 
 						_PreloadShimLog(
-							`[Extension Host] Init data received: ${Length} bytes, preview: ${new TextDecoder().decode(
-							Bytes.slice(0, 500),
-						).slice(0, 200)}`,
+							`[Extension Host] Init data received: ${Length} bytes, preview: ${new TextDecoder()
+								.decode(Bytes.slice(0, 500))
+								.slice(0, 200)}`,
 						);
 					} catch {}
 
@@ -297,9 +303,9 @@ const ipcMessagePort = {
 							: new Uint8Array(Data);
 
 					_PreloadShimLog(
-						`[Extension Host] RPC #${MessageCount}: ${Length} bytes, preview: ${new TextDecoder().decode(
-						Bytes.slice(0, 200),
-					).slice(0, 150)}`,
+						`[Extension Host] RPC #${MessageCount}: ${Length} bytes, preview: ${new TextDecoder()
+							.decode(Bytes.slice(0, 200))
+							.slice(0, 150)}`,
 					);
 				} catch {}
 			}

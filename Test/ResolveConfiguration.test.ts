@@ -43,22 +43,22 @@ beforeEach(() => {
 	delete (globalThis as any)._VSCODE_FILE_ROOT;
 
 	((): void => {
-	let Calls = 0;
+		let Calls = 0;
 
-	Object.defineProperty(globalThis, "performance", {
-		configurable: true,
+		Object.defineProperty(globalThis, "performance", {
+			configurable: true,
 
-		value: {
-			now: () => {
-				Calls += 1;
+			value: {
+				now: () => {
+					Calls += 1;
 
-				return Calls === 1 ? 0 : 10_000;
+					return Calls === 1 ? 0 : 10_000;
+				},
 			},
-		},
 
-		writable: true,
-	});
-})();
+			writable: true,
+		});
+	})();
 });
 
 afterEach(() => {

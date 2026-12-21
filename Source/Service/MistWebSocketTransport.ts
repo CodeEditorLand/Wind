@@ -236,7 +236,10 @@ function _Connect(): void {
 	const { port, secret } = _config;
 
 	try {
-		const Ws = new WebSocket(`ws://127.0.0.1:${port}/?secret=${encodeURIComponent(secret)}`, [secret]);
+		const Ws = new WebSocket(
+			`ws://127.0.0.1:${port}/?secret=${encodeURIComponent(secret)}`,
+			[secret],
+		);
 
 		Ws.onopen = () => {
 			_ws = Ws;

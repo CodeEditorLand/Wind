@@ -140,7 +140,9 @@ describe("Wind R5 TauriChannel renderer", () => {
 		const IPC: any =
 			await import("../../Rest/Target/Microsoft/VSCode/out/vs/base/parts/ipc/common/ipc.js");
 
-		const VSBuffer = (await import("../../Rest/Target/Microsoft/VSCode/out/vs/base/common/buffer.js") satisfies any).VSBuffer;
+		const VSBuffer = (
+			(await import("../../Rest/Target/Microsoft/VSCode/out/vs/base/common/buffer.js")) satisfies any
+		).VSBuffer;
 
 		let ServerListener: ((Message: any) => void) | undefined;
 
@@ -173,11 +175,13 @@ describe("Wind R5 TauriChannel renderer", () => {
 					// constructs its ChannelServer (which replies Initialize).
 					ServerReady = true;
 
-					(new IPC.ChannelServer(
-						ServerProtocol,
+					(
+						new IPC.ChannelServer(
+							ServerProtocol,
 
-						"renderer",
-					) satisfies any).registerChannel("file", {
+							"renderer",
+						) satisfies any
+					).registerChannel("file", {
 						call: async (
 							_Context: unknown,
 
@@ -221,13 +225,20 @@ describe("Wind R5 TauriChannel renderer", () => {
 
 		const File = Client.getChannel("file");
 
-		expect(await File.call("open", "/work/a.txt")).toEqual({ ok: true, path: "/work/a.txt" });
+		expect(await File.call("open", "/work/a.txt")).toEqual({
+			ok: true,
+			path: "/work/a.txt",
+		});
 
-		expect(await File.call("read", "/work/a.txt")).toBe("hello from Mountain");
-
-		expect(Invoke.mock.calls.map(([Command]) => Command).every((Each) => Each === "MountainChannelFrame")).toBe(
-			true,
+		expect(await File.call("read", "/work/a.txt")).toBe(
+			"hello from Mountain",
 		);
+
+		expect(
+			Invoke.mock.calls
+				.map(([Command]) => Command)
+				.every((Each) => Each === "MountainChannelFrame"),
+		).toBe(true);
 
 		expect(() => Client.registerChannel("noop", {})).not.toThrow();
 

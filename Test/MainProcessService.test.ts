@@ -128,7 +128,11 @@ describe("TauriMainProcessService", () => {
 	});
 
 	it("call on a stub channel answers locally", async () => {
-		expect(await new TauriMainProcessService(1).getChannel("teststub").call("ping")).toBe("pong");
+		expect(
+			await new TauriMainProcessService(1)
+				.getChannel("teststub")
+				.call("ping"),
+		).toBe("pong");
 
 		expect(
 			Calls.filter(
@@ -169,7 +173,11 @@ describe("TauriMainProcessService", () => {
 	});
 
 	it("call on a routed channel forwards to MountainIPCInvoke", async () => {
-		expect(await new TauriMainProcessService(1).getChannel("commands").call("execute", ["arg"])).toBe("mountain-result");
+		expect(
+			await new TauriMainProcessService(1)
+				.getChannel("commands")
+				.call("execute", ["arg"]),
+		).toBe("mountain-result");
 
 		const Call = Calls.find((Each) => Each.Command === "MountainIPCInvoke");
 
@@ -183,7 +191,11 @@ describe("TauriMainProcessService", () => {
 	});
 
 	it("call on an unknown channel misses without invoking", async () => {
-		expect(await new TauriMainProcessService(1).getChannel("no-such-channel").call("anything")).toBeUndefined();
+		expect(
+			await new TauriMainProcessService(1)
+				.getChannel("no-such-channel")
+				.call("anything"),
+		).toBeUndefined();
 
 		expect(
 			Calls.filter((Each) => Each.Command === "MountainIPCInvoke"),
@@ -191,7 +203,9 @@ describe("TauriMainProcessService", () => {
 	});
 
 	it("listen bridges a channel event onto its sky:// wire", async () => {
-		const Channel = new TauriMainProcessService(1).getChannel("configuration");
+		const Channel = new TauriMainProcessService(1).getChannel(
+			"configuration",
+		);
 
 		const Listener = vi.fn();
 

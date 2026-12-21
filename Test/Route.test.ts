@@ -554,13 +554,15 @@ describe("Wind Route manifest consumption", () => {
 			Renderer: "TauriChannel",
 		});
 
-		expect(SelectTransport(ResolveRoute({ LandRoute: "Bundled" }))).toEqual({
-			LegacyEvents: false,
+		expect(SelectTransport(ResolveRoute({ LandRoute: "Bundled" }))).toEqual(
+			{
+				LegacyEvents: false,
 
-			MainProcessService: "TauriChannelClient",
+				MainProcessService: "TauriChannelClient",
 
-			Renderer: "TauriChannel",
-		});
+				Renderer: "TauriChannel",
+			},
+		);
 
 		expect(SelectTransport(ResolveRoute({ LandRoute: "Legacy" }))).toEqual({
 			LegacyEvents: true,
@@ -657,7 +659,10 @@ describe("Wind Route manifest consumption", () => {
 		const { TauriMainProcessService } =
 			await import("../Source/Service/TauriMainProcessService.js");
 
-		new TauriMainProcessService(1).getChannel("configuration").listen("onDidChangeConfiguration")(() => {}).dispose();
+		new TauriMainProcessService(1)
+			.getChannel("configuration")
+			.listen("onDidChangeConfiguration")(() => {})
+			.dispose();
 
 		await new Promise<void>((Resolve) => setTimeout(Resolve, 20));
 

@@ -82,7 +82,9 @@ for (const Consumer of Consumers) {
 	])) {
 		const Text = fs.readFileSync(File, "utf8");
 
-		for (const Match of Text.matchAll(/["'](@codeeditorland\/wind\/[^"']+)["']/g)) {
+		for (const Match of Text.matchAll(
+			/["'](@codeeditorland\/wind\/[^"']+)["']/g,
+		)) {
 			Imports.push({
 				file: path.relative(ElementsRoot, File),
 
@@ -128,22 +130,31 @@ describe("Wind downstream consumers", () => {
 
 		for (const Specifier of Unique) {
 			const Candidates = ((Subpath: string): string[] => {
-	if (Subpath === "Configuration/Defines.js") {
-		return [path.join(Root, "Source", "Configuration", "Defines.ts")];
-	}
+				if (Subpath === "Configuration/Defines.js") {
+					return [
+						path.join(
+							Root,
+							"Source",
+							"Configuration",
+							"Defines.ts",
+						),
+					];
+				}
 
-	const WithoutExtension = (Subpath.startsWith("Target/")
-		? Subpath.slice("Target/".length)
-		: Subpath.startsWith("Configuration/")
-			? Subpath
-			: Subpath).replace(/\.js$/, "");
+				const WithoutExtension = (
+					Subpath.startsWith("Target/")
+						? Subpath.slice("Target/".length)
+						: Subpath.startsWith("Configuration/")
+							? Subpath
+							: Subpath
+				).replace(/\.js$/, "");
 
-	return [
-		path.join(Root, "Source", `${WithoutExtension}.ts`),
+				return [
+					path.join(Root, "Source", `${WithoutExtension}.ts`),
 
-		path.join(Root, "Source", `${WithoutExtension}.js`),
-	];
-})(WindSubpath(Specifier));
+					path.join(Root, "Source", `${WithoutExtension}.js`),
+				];
+			})(WindSubpath(Specifier));
 
 			if (!Candidates.some((Candidate) => fs.existsSync(Candidate))) {
 				Missing.push(

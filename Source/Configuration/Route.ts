@@ -1168,16 +1168,22 @@ function CurrentEnv(): Record<string, string | undefined> {
 		(import.meta as unknown as { env?: Record<string, string | undefined> })
 			.env ?? {};
 
-	return { ...((): Record<string, string | undefined> => {
-	try {
-		return (
-			(globalThis as { process?: { env?: Record<string, string> } })
-				.process?.env ?? {}
-		);
-	} catch {
-		return {};
-	}
-})(), ...ImportMetaEnv };
+	return {
+		...((): Record<string, string | undefined> => {
+			try {
+				return (
+					(
+						globalThis as {
+							process?: { env?: Record<string, string> };
+						}
+					).process?.env ?? {}
+				);
+			} catch {
+				return {};
+			}
+		})(),
+		...ImportMetaEnv,
+	};
 }
 
 /** Map `TierExtensionHost` to the route's ExtensionHost value. */
@@ -1231,7 +1237,8 @@ function TiersOf(
 	for (const [Key, Value] of Object.entries(Injected)) {
 		if (typeof Value !== "string" || Value.length === 0) continue;
 
-		Out[(Key.startsWith("Tier") && Key.length > 4 ? Key.slice(4) : Key)] = Value;
+		Out[Key.startsWith("Tier") && Key.length > 4 ? Key.slice(4) : Key] =
+			Value;
 	}
 
 	for (const [Key, Value] of Object.entries(Env)) {

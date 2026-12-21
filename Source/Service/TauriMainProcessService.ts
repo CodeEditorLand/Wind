@@ -551,9 +551,11 @@ async function InvokeMountain(
 		_DevLogForward(
 			"tauri-invoke",
 
-			`[TauriInvoke] method=${Method} ok=false elapsed_ms=${((typeof performance !== "undefined"
-				? performance.now()
-				: Date.now()) - Start).toFixed(2)} err=${String(Error)}`,
+			`[TauriInvoke] method=${Method} ok=false elapsed_ms=${(
+				(typeof performance !== "undefined"
+					? performance.now()
+					: Date.now()) - Start
+			).toFixed(2)} err=${String(Error)}`,
 		);
 
 		throw Error;
@@ -731,9 +733,11 @@ class TauriChannel implements IChannel {
 						| undefined;
 
 					if (Raw !== null && Raw !== undefined) {
-						const Bytes = DecodeWireBytes(Array.isArray(Raw)
-							? Raw
-							: (Raw as { buffer?: unknown }).buffer);
+						const Bytes = DecodeWireBytes(
+							Array.isArray(Raw)
+								? Raw
+								: (Raw as { buffer?: unknown }).buffer,
+						);
 
 						if (Bytes !== null) {
 							// fd-based `read` (DiskFileSystemProviderClient.read)
@@ -821,10 +825,10 @@ class TauriChannel implements IChannel {
 					NodeMethod,
 
 					Argument !== undefined
-					? Array.isArray(Argument)
-						? Argument
-						: [Argument]
-					: [],
+						? Array.isArray(Argument)
+							? Argument
+							: [Argument]
+						: [],
 
 					Abandonment,
 				)) as T;
@@ -965,9 +969,11 @@ class TauriChannel implements IChannel {
 							| undefined;
 
 						if (Raw !== null && Raw !== undefined) {
-							const Bytes = DecodeWireBytes(Array.isArray(Raw)
-								? Raw
-								: (Raw as { buffer?: unknown }).buffer);
+							const Bytes = DecodeWireBytes(
+								Array.isArray(Raw)
+									? Raw
+									: (Raw as { buffer?: unknown }).buffer,
+							);
 
 							if (Bytes !== null) {
 								Listener(VSBuffer.wrap(Bytes));

@@ -49,12 +49,12 @@ import {
 
 beforeEach(() => {
 	(globalThis as any).window = ((): any => {
-	return {
-		monaco: {},
+		return {
+			monaco: {},
 
-		vscode: { workspace: {} },
-	};
-})();
+			vscode: { workspace: {} },
+		};
+	})();
 
 	WorkbenchIntegration.reset();
 });

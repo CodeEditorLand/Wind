@@ -165,16 +165,18 @@ export function CreateTauriChannelProtocol(
 		for (const Listener of Listeners) Listener(Message);
 	};
 
-	const Invoke = Options.Invoke ?? ((): ChannelInvoke | undefined => {
-	const Internals = (globalThis as any).window?.__TAURI_INTERNALS__;
-
 	const Invoke =
-		(globalThis as any).window?.__TAURI__?.core?.invoke ??
-		(globalThis as any).window?.__TAURI__?.invoke ??
-		Internals?.invoke;
+		Options.Invoke ??
+		((): ChannelInvoke | undefined => {
+			const Internals = (globalThis as any).window?.__TAURI_INTERNALS__;
 
-	return typeof Invoke === "function" ? Invoke : undefined;
-})();
+			const Invoke =
+				(globalThis as any).window?.__TAURI__?.core?.invoke ??
+				(globalThis as any).window?.__TAURI__?.invoke ??
+				Internals?.invoke;
+
+			return typeof Invoke === "function" ? Invoke : undefined;
+		})();
 
 	// Subscribe to server-pushed frames when a Tauri listen is reachable.
 	const Listen =
@@ -238,7 +240,9 @@ export function CreateTauriChannelProtocol(
 				return;
 			}
 
-			void Invoke(ChannelFrameCommand, { frame: Array.from(Message.buffer) })
+			void Invoke(ChannelFrameCommand, {
+				frame: Array.from(Message.buffer),
+			})
 				.then((Reply) => {
 					const Bytes = ToBytes(
 						(Reply as { frame?: unknown })?.frame,

@@ -98,8 +98,10 @@ export const TrackDisposable = <T extends object>(Value: T): T => {
 				if (Registered && Registered.has(Value)) return;
 
 				Warn(
-					`[DisposableLeakTracker] Potentially leaked disposable (${(Value as { constructor?: { name?: string } }).constructor
-						?.name ?? "Object"}) allocated at:\n${Stack}`,
+					`[DisposableLeakTracker] Potentially leaked disposable (${
+						(Value as { constructor?: { name?: string } })
+							.constructor?.name ?? "Object"
+					}) allocated at:\n${Stack}`,
 				);
 			} catch {}
 		}, ReportDelay);

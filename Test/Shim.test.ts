@@ -75,30 +75,35 @@ describe("Wind shim", () => {
 			RedirectBus: Bus,
 			SwallowMap,
 		} = await (async (): Promise<{
-	Intercept: (
-		Method: string,
+			Intercept: (
+				Method: string,
 
-		Params: unknown[],
+				Params: unknown[],
 
-		Original: (Method: string, Params: unknown[]) => Promise<unknown>,
-	) => Promise<unknown>;
+				Original: (
+					Method: string,
+					Params: unknown[],
+				) => Promise<unknown>,
+			) => Promise<unknown>;
 
-	SwallowMap: typeof import("../Source/Shim/SwallowMap.js").SwallowMap;
+			SwallowMap: typeof import("../Source/Shim/SwallowMap.js").SwallowMap;
 
-	RedirectBus: typeof import("../Source/Shim/RedirectBus.js").RedirectBus;
-}> => {
-	vi.resetModules();
+			RedirectBus: typeof import("../Source/Shim/RedirectBus.js").RedirectBus;
+		}> => {
+			vi.resetModules();
 
-	vi.doMock("../Source/Shim/Gate.js", () => ({ IsEnabled: true }));
+			vi.doMock("../Source/Shim/Gate.js", () => ({ IsEnabled: true }));
 
-	const { Intercept } = await import("../Source/Shim/IPCInterceptor.js");
+			const { Intercept } =
+				await import("../Source/Shim/IPCInterceptor.js");
 
-	const { SwallowMap } = await import("../Source/Shim/SwallowMap.js");
+			const { SwallowMap } = await import("../Source/Shim/SwallowMap.js");
 
-	const { RedirectBus } = await import("../Source/Shim/RedirectBus.js");
+			const { RedirectBus } =
+				await import("../Source/Shim/RedirectBus.js");
 
-	return { Intercept, RedirectBus, SwallowMap };
-})();
+			return { Intercept, RedirectBus, SwallowMap };
+		})();
 
 		SwallowMap.load([]);
 

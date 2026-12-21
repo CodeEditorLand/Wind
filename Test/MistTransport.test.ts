@@ -192,9 +192,9 @@ describe("Mist WebSocket transport", () => {
 	});
 
 	it("invoke rejects when not connected", async () => {
-		await expect((await LoadTransport()).invoke("ping", [], 50)).rejects.toThrow(
-			"MistWS: not connected",
-		);
+		await expect(
+			(await LoadTransport()).invoke("ping", [], 50),
+		).rejects.toThrow("MistWS: not connected");
 	});
 
 	it("notify sends a null-id notification and is a no-op when unavailable", async () => {

@@ -206,13 +206,19 @@ function createProxySetInterval(): typeof Originals.setInterval {
 				}
 			};
 
-			ActiveIntervals.set(handle, Originals.setInterval(fn, delay, ...args));
+			ActiveIntervals.set(
+				handle,
+				Originals.setInterval(fn, delay, ...args),
+			);
 
 			// Synthetic handle
 			return handle as unknown as ReturnType<typeof setInterval>;
 		}
 
-		ActiveIntervals.set(handle, Originals.setInterval(callback, delay, ...args));
+		ActiveIntervals.set(
+			handle,
+			Originals.setInterval(callback, delay, ...args),
+		);
 
 		// Synthetic handle
 		return handle as unknown as ReturnType<typeof setInterval>;

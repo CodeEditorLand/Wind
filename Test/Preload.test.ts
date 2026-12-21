@@ -192,7 +192,10 @@ describe("Wind preload", () => {
 	it("ipcRenderer.invoke forwards to Tauri invoke", async () => {
 		await LoadPreload();
 
-		await (globalThis as any).window.vscode.ipcRenderer.invoke("MountainIPCInvoke", { method: "m" });
+		await (globalThis as any).window.vscode.ipcRenderer.invoke(
+			"MountainIPCInvoke",
+			{ method: "m" },
+		);
 
 		expect(CoreInvoke).toHaveBeenCalledWith("MountainIPCInvoke", {
 			method: "m",

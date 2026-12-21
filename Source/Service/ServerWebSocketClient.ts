@@ -244,11 +244,14 @@ export async function CreateServerWebSocketClient(
 		Client: new (Protocol: unknown, ID: string) => any;
 	};
 
-	const Ctor = Options.WebSocket ?? ((): WebSocketConstructor | undefined => {
-	const Ctor = (globalThis as { WebSocket?: WebSocketConstructor }).WebSocket;
+	const Ctor =
+		Options.WebSocket ??
+		((): WebSocketConstructor | undefined => {
+			const Ctor = (globalThis as { WebSocket?: WebSocketConstructor })
+				.WebSocket;
 
-	return typeof Ctor === "function" ? Ctor : undefined;
-})();
+			return typeof Ctor === "function" ? Ctor : undefined;
+		})();
 
 	if (Ctor === undefined) {
 		throw new Error("ServerWS: no WebSocket implementation available");

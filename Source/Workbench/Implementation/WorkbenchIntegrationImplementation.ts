@@ -615,7 +615,7 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 
 	const getDiagnostics: WorkbenchIntegrationService["getDiagnostics"] =
 		() => {
-			return ({
+			return {
 				state: currentState,
 
 				vscodeAvailable: isVSCodeAvailable(),
@@ -633,7 +633,7 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 				...(workspaceContext !== undefined && { workspaceContext }),
 
 				messages,
-			} satisfies WorkbenchDiagnostics);
+			} satisfies WorkbenchDiagnostics;
 		};
 
 	const reset: WorkbenchIntegrationService["reset"] = () => {

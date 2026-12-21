@@ -365,7 +365,10 @@ describe("Wind non-debug-mountain profile variants", () => {
 		const { TauriMainProcessService } =
 			await import("../Source/Service/TauriMainProcessService.js");
 
-		new TauriMainProcessService(1).getChannel("configuration").listen("onDidChangeConfiguration")(() => {}).dispose();
+		new TauriMainProcessService(1)
+			.getChannel("configuration")
+			.listen("onDidChangeConfiguration")(() => {})
+			.dispose();
 
 		await new Promise<void>((Resolve) => setTimeout(Resolve, 20));
 

@@ -122,7 +122,8 @@ async function handleVSCodeFileRequest(
 	_init?: RequestInit,
 ): Promise<Response> {
 	try {
-		const Root = new URL(url).hostname === "vscode-app" ? await appRoot() : null;
+		const Root =
+			new URL(url).hostname === "vscode-app" ? await appRoot() : null;
 
 		const Resolved = ResolveVSCodeFilePath(url, Root);
 
@@ -248,9 +249,12 @@ function installXHRInterceptor(): void {
 		body?: Document | XMLHttpRequestBodyInit | null,
 	): void {
 		// Discard telemetry
-		if (isTelemetryEndpoint((this as unknown as Record<string, unknown>)[
-			"__land_url"
-		] as string | undefined ?? "")) {
+		if (
+			isTelemetryEndpoint(
+				((this as unknown as Record<string, unknown>)["__land_url"] as
+					string | undefined) ?? "",
+			)
+		) {
 			// Abort silently - the caller gets an aborted XHR
 			this.abort();
 

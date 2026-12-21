@@ -146,7 +146,9 @@ describe("Wind WebSocket/Mist tier", () => {
 
 		Socket.open();
 
-		const Pending = new Mod.TauriMainProcessService(1).getChannel("tasks").call("run", ["arg"]);
+		const Pending = new Mod.TauriMainProcessService(1)
+			.getChannel("tasks")
+			.call("run", ["arg"]);
 
 		const Frame = JSON.parse(Socket.sent[0]!) as {
 			id: number;
@@ -187,14 +189,19 @@ describe("Wind WebSocket/Mist tier", () => {
 		FakeSocket.ThrowOnSend = true;
 
 		await expect(
-			new Mod.TauriMainProcessService(1).getChannel("tasks").call("run", ["arg"]),
+			new Mod.TauriMainProcessService(1)
+				.getChannel("tasks")
+				.call("run", ["arg"]),
 		).resolves.toBe("mountain-result");
 
-		expect(Invoke.mock.calls.find(
-			([Command, Args]) =>
-				Command === "MountainIPCInvoke" &&
-				(Args as Record<string, unknown>)?.["method"] === "tasks:run",
-		)).toBeDefined();
+		expect(
+			Invoke.mock.calls.find(
+				([Command, Args]) =>
+					Command === "MountainIPCInvoke" &&
+					(Args as Record<string, unknown>)?.["method"] ===
+						"tasks:run",
+			),
+		).toBeDefined();
 	});
 
 	it("a Mist failure propagates when TierIPC is Node", async () => {
@@ -213,7 +220,9 @@ describe("Wind WebSocket/Mist tier", () => {
 		FakeSocket.ThrowOnSend = true;
 
 		await expect(
-			new Mod.TauriMainProcessService(1).getChannel("tasks").call("run", ["arg"]),
+			new Mod.TauriMainProcessService(1)
+				.getChannel("tasks")
+				.call("run", ["arg"]),
 		).rejects.toThrow(/send failed/);
 	});
 
@@ -227,7 +236,9 @@ describe("Wind WebSocket/Mist tier", () => {
 		FakeSocket.Instances[0]?.open();
 
 		await expect(
-			new Mod.TauriMainProcessService(1).getChannel("tasks").call("run", ["arg"]),
+			new Mod.TauriMainProcessService(1)
+				.getChannel("tasks")
+				.call("run", ["arg"]),
 		).resolves.toBe("mountain-result");
 
 		expect(FakeSocket.Instances[0]?.sent).toEqual([]);

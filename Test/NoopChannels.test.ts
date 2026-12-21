@@ -146,9 +146,11 @@ describe("NoopChannels", () => {
 			),
 		).toBeNull();
 
-		expect(Calls.filter(
-			(Call) => Call.Command === "MountainIPCInvoke",
-		).map((Call) => Call.Args?.["method"])).toEqual([
+		expect(
+			Calls.filter((Call) => Call.Command === "MountainIPCInvoke").map(
+				(Call) => Call.Args?.["method"],
+			),
+		).toEqual([
 			"meteredConnection:SetIsBrowserConnectionMetered",
 
 			"browserView:updateWindowConfiguration",
@@ -156,11 +158,13 @@ describe("NoopChannels", () => {
 			"keyboardLayout:setWaylandKeymapDefault",
 		]);
 
-		expect(Calls.find(
-			(Call) =>
-				Call.Command === "MountainIPCInvoke" &&
-				Call.Args?.["method"] ===
-					"meteredConnection:SetIsBrowserConnectionMetered",
-		)?.Args?.["params"]).toEqual([false]);
+		expect(
+			Calls.find(
+				(Call) =>
+					Call.Command === "MountainIPCInvoke" &&
+					Call.Args?.["method"] ===
+						"meteredConnection:SetIsBrowserConnectionMetered",
+			)?.Args?.["params"],
+		).toEqual([false]);
 	});
 });

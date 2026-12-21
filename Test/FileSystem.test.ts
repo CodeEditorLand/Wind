@@ -124,9 +124,9 @@ describe("Wind file system provider", () => {
 	});
 
 	it("readFile forwards file:read with one path param and decodes a string", async () => {
-		expect(Array.from(await FileSystemProvider.readFile("file:///a/b.txt"))).toEqual(
-			Array.from(new TextEncoder().encode("hello")),
-		);
+		expect(
+			Array.from(await FileSystemProvider.readFile("file:///a/b.txt")),
+		).toEqual(Array.from(new TextEncoder().encode("hello")));
 
 		expect(Invoke).toHaveBeenCalledWith("MountainIPCInvoke", {
 			method: Channel.FileRead,
