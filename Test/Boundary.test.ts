@@ -245,6 +245,25 @@ describe("Wind product-plane boundary", () => {
 		});
 	});
 
+	it("package exports do not advertise the removed generated tree (R19)", () => {
+		const Manifest = JSON.parse(
+			fs.readFileSync(path.join(Root, "package.json"), "utf8"),
+		) as {
+			exports?: Record<string, unknown>;
+		};
+
+		for (const Removed of [
+			"./Module.js",
+			"./Policy.js",
+			"./Protocol.js",
+			"./Shortcuts.js",
+			"./SurfaceTable.js",
+			"./UI.js",
+		]) {
+			expect(Manifest.exports?.[Removed], Removed).toBeUndefined();
+		}
+	});
+
 	it("generated files in Source carry their generator header", () => {
 		const First = fs
 			.readFileSync(path.join(Root, "Source", "Utility", "Tier.ts"), "utf8")
