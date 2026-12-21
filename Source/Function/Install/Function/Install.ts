@@ -97,13 +97,23 @@ async function Run(): Promise<void> {
 						"startExtensionHostMessagePortResult",
 					);
 
+					// Only the extension-host handshake is served here. The
+					// shared-process handshake is answered by the IPC renderer
+					// polyfill on
+					// `send("vscode:createSharedProcessChannelConnection", nonce)`;
+					// posting a dead port here would win the nonce race and
+					// leave the shared-process channel hanging.
+					if (!IsExtensionHost) {
+						return;
+					}
+
 					const { port1, port2 } = new MessageChannel();
 
 					window.postMessage(Nonce, "*", [port2]);
 
-					if (IsExtensionHost) {
-						port1.start();
+					port1.start();
 
+					{
 						let Done = false;
 
 						port1.onmessage = (Event: MessageEvent) => {
