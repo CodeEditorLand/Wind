@@ -1,8 +1,5 @@
 #!/usr/bin/env sh
+set -e
 
-Build "Source/Configuration/**/*.{ts,json}" \
-	--ESBuild Source/ESBuild.ts
-
-Build "Source/**/*.ts" \
-	--ESBuild Configuration/ESBuild/Config/TargetConfig.js \
-	--Watch
+# Dev loop: the same Rest compile as `prepublishOnly.sh` (no esbuild).
+exec sh "$(dirname "$0")/prepublishOnly.sh"

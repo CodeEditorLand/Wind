@@ -503,7 +503,7 @@ async function InvokeMountain(
 
 	// Shim: wrap invoke through IPCInterceptor for TierShim gate.
 	// When TierShim is None the interceptor is a no-op passthrough;
-	// esbuild dead-code-eliminates the wrapping when TierShim=None.
+	// the build dead-code-eliminates the wrapping when TierShim=None.
 	const invoke = createInterceptedInvoke(Invoke);
 
 	// `tauri-invoke` tag: previously fired `_DevLogForward` after EVERY

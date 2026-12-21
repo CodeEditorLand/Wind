@@ -50,7 +50,7 @@ fi
 	--Output Configuration \
 	--Module esmodule \
 	--Target esnext \
-	--Exclude "node_modules,.d.ts,ESBuild"
+	--Exclude "node_modules,.d.ts"
 
 # Stage 2: production sources (`Source/**` -> `Target/`), minus the build-only
 # configuration files. The define vocabulary mirrors `ResolveDefines` in
@@ -61,7 +61,7 @@ fi
 	--Output Target \
 	--Module esmodule \
 	--Target esnext \
-	--Exclude "node_modules,.d.ts,/test/,ESBuild,ESBuild.ts,Defines.ts" \
+	--Exclude "node_modules,.d.ts,/test/,Defines.ts" \
 	--Define "__DEV__=$On" \
 	--Define "__TRACK_DISPOSABLES__=$On" \
 	--Define "__INCREMENT__=\"$Increment\"" \

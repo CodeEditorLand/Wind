@@ -105,10 +105,6 @@ const Gates = [
 
 	"Test/ShimInterceptors.test.ts",
 
-	"Test/ESBuildConfig.test.ts",
-
-	"Test/ESBuildEntry.test.ts",
-
 	"Test/Types.test.ts",
 
 	"Test/Tier.test.ts",

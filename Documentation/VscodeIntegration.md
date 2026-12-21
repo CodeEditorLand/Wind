@@ -39,9 +39,8 @@ Element/Wind/
 │   │   └── Correlation.ts              # correlationId + cancel envelope
 │   ├── IPC/                    # Channel registry, routes, stubs, events
 │   ├── Shim/                   # Optional interception layer (TierShim=None default)
-│   └── Configuration/ESBuild/  # Build configuration
-└── Configuration/
-    └── ESBuild/                  # ESBuild outputs and compiled configuration
+│   └── Configuration/          # Build-time configuration modules
+└── Configuration/              # Compiled configuration (Rest Compile stage 1)
 ```
 
 ## Build Steps
@@ -54,8 +53,8 @@ pnpm install
 pnpm run prepublishOnly
 ```
 
-`prepublishOnly.sh` is the only shell script and produces the preload bundle
-consumed by `Tauri`.
+`prepublishOnly.sh` (with its `Run.sh` dev-loop wrapper) drives `Rest Compile`
+and produces the preload bundle consumed by `Tauri`.
 
 ### 2. Build Sky (Frontend)
 
@@ -237,10 +236,10 @@ window.vscode;
     - `ChannelEventBridge` mapping onto `sky://` Tauri events
     - Tier routing and `StubChannels` for known-unimplemented channels
 
-3. **Build Configuration** (`Source/Configuration/ESBuild/Wind.ts`)
-    - ESBuild configuration for both scripts
+3. **Build Configuration** (`Source/prepublishOnly.sh`)
+    - `Rest Compile` stages for `Configuration/` and `Target/`
     - Environment aware (dev vs production)
-    - Automatic cleanup support
+    - Stage 3 emits declarations with `tsc`
 
 4. **Tauri Integration** (`Element/Mountain/tauri.conf.json`)
     - Preload script configured
@@ -310,7 +309,7 @@ window.vscode;
     ```bash
     cd Element/Wind
     pnpm install
-    node -e "import('./Source/Configuration/ESBuild/Wind.js').then(m => m.default())"
+    pnpm run prepublishOnly
     ```
 
 2. **Verify Preload Output**: Check that `Element/Wind/Configuration/Preload.js`

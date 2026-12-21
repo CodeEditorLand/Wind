@@ -228,11 +228,12 @@ perform the interception.
 
 ## Build and Telemetry ⚙️
 
-- **Build:** `Source/prepublishOnly.sh` is the only shell script. The build is
-  single-`Variant` (`Maintain Build --Variant <name> --Profile ...`), configured
-  at build time, and produces precompiled JS/TS.
+- **Build:** `Source/prepublishOnly.sh` (wrapped by `Source/Run.sh` for the dev
+  loop) drives `Rest Compile`. The build is single-`Variant`
+  (`Maintain Build --Variant <name> --Profile ...`), configured at build time,
+  and produces precompiled JS/TS.
 - **Defines:** `Source/Configuration/Defines.ts` is generated from Common's
-  define table and consumed by the ESBuild target.
+  define table and consumed by the Rest compile.
 - **Telemetry:** `PostHog` is decommissioned. `Wind` emits development-only,
   opt-in `OTLP` spans through the shared `.env.Land.Telemetry` configuration
   (`Pipe`, `Emit`, `Capture`, `Trace`, `Record`); release builds ship with zero

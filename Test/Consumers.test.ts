@@ -23,10 +23,9 @@
  *
  * ## Limits
  *
- * - Requires the Wind stage-2 build output under `Target/` (`Build
- *   "Source/<glob>.ts" --ESBuild Configuration/ESBuild/Target.js`); a clean
- *   checkout without the build fails here by design (the gate proves the
- *   contract Sky imports is actually built).
+ * - Requires the Wind stage-2 build output under `Target/` (Rest Compile via
+ *   `Source/prepublishOnly.sh`); a clean checkout without the build fails here
+ *   by design (the gate proves the contract Sky imports is actually built).
  * - Scans literal imports only; runtime-joined specifiers (e.g. Sky's
  *   `CommandCatalog` probe) are out of scope.
  */

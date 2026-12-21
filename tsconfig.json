@@ -76,6 +76,6 @@
 		"verbatimModuleSyntax": true,
 		"composite": true
 	},
-	"exclude": ["Source/Configuration/ESBuild", "node_modules", "Target"],
+	"exclude": ["node_modules", "Target"],
 	"include": ["Source"]
 }

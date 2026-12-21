@@ -9,8 +9,7 @@ local gates `Test/Boundary.test.ts` (10), `Test/Tiles.test.ts` (5),
 `Test/Preload.test.ts` (6), `Test/Install.test.ts` (5),
 `Test/FileSystem.test.ts` (6), `Test/Workbench.test.ts` (7),
 `Test/MistTransport.test.ts` (8), `Test/Shim.test.ts` (4),
-`Test/ShimInterceptors.test.ts` (5), `Test/ESBuildConfig.test.ts` (4),
-`Test/ESBuildEntry.test.ts` (4), `Test/Types.test.ts` (4), `Test/Tier.test.ts`
+`Test/ShimInterceptors.test.ts` (5), `Test/Types.test.ts` (4), `Test/Tier.test.ts`
 (5), `Test/ResolveConfiguration.test.ts` (3), `Test/Consumers.test.ts` (3),
 `Test/Route.test.ts` (10), `Test/TauriChannelClient.test.ts` (3),
 `Test/RouteFamilies.test.ts` (10), `Test/RouteParity.test.ts` (5),
@@ -189,11 +188,11 @@ disposable and a 3 s deferred check warns when it was never disposed or
 parented. It is compiled out unless `__TRACK_DISPOSABLES__` is `true`, and every
 export is a strict no-op otherwise.
 
-**Build Configuration** - ESBuild config lives in
-`Source/Configuration/ESBuild/` (`Config/BaseConfig.ts`, `TargetConfig.ts`,
-`CompileConfig.ts`, constants `PathConstant`, `BoundConstant`,
-`EnvironmentConstant`), with generated `Defines.ts` and the
-`tsconfig/Target/Compile.json` target.
+**Build Configuration** - `Source/prepublishOnly.sh` drives `Rest Compile`
+(`Source/Run.sh` is the dev-loop wrapper): stage 1 compiles
+`Source/Configuration/**` to `Configuration/`, stage 2 compiles `Source/**` to
+`Target/` with the defines from the generated `Defines.ts`, and stage 3 emits
+declarations with `tsc`.
 
 ---
 
@@ -276,8 +275,7 @@ graph TB
 | Component               | Path                                                                       | Description                                                                                                                                                                                                                                                                                       |
 | ----------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Preload                 | `Source/Preload.ts`                                                        | Atomic preload script: `window.vscode` (`context`, `ipcMessagePort`, `ipcRenderer`, `process`, `webFrame`, `webUtils`), subscription registry, `ipcMessagePort.acquire` handshake, `land-preload-ready`.                                                                                          |
-| ESBuild Entry           | `Source/ESBuild.ts`, `Source/Configuration/ESBuild/`                       | `BaseConfig`, `TargetConfig`, `CompileConfig`; constants `PathConstant`, `BoundConstant`, `EnvironmentConstant`; `Wind.ts` and `index.ts`.                                                                                                                                                        |
-| Defines                 | `Source/Configuration/Defines.ts`                                          | Generated build-time defines consumed by the ESBuild target.                                                                                                                                                                                                                                      |
+| Defines                 | `Source/Configuration/Defines.ts`                                          | Generated build-time defines consumed by the Rest compile (`--Define`).                                                                                                                                                                                                                            |
 | tsconfig                | `Source/Configuration/tsconfig/Target/Compile.json`, `tsconfig.check.json` | Compile target and the type-check project used by `pnpm run type-check`.                                                                                                                                                                                                                          |
 | Main Process Service    | `Source/Service/TauriMainProcessService.ts`                                | `IMainProcessService`/`IChannel` over `MountainIPCInvoke`; tier gate, stub channels, `ChannelEventBridge`, `LocalFileSystemChannel` from `Generated/IPCStat.ts`, `performance.mark()` traces.                                                                                                     |
 | Correlation             | `Source/Service/Correlation.ts`                                            | Sender half of cancellation: `RequestWithCorrelation`, `Cancel` envelope, `CancelledError`, `CancellationTokenLike`.                                                                                                                                                                              |
@@ -302,7 +300,7 @@ graph TB
 
 ```text
 Wind/
-├── Configuration/                  # ESBuild outputs and compiled configuration
+├── Configuration/                  # Compiled configuration (Rest Compile stage 1)
 ├── Documentation/
 │   ├── GitHub/                     # README.md, Architecture.md, DeepDive.md
 │   ├── Rust/
@@ -311,7 +309,6 @@ Wind/
 ├── Source/
 │   ├── Configuration/
 │   │   ├── Defines.ts
-│   │   ├── ESBuild/                # Wind.ts, Target.ts, index.ts, Config/, Constant/
 │   │   ├── Route.ts                # Single reader of the Route/Variant manifest
 │   │   ├── RouteCatalog.ts         # R1-R43 route catalog
 │   │   └── tsconfig/Target/Compile.json
@@ -340,9 +337,9 @@ Wind/
 │   │   │                           # ProcessEnvironment.ts, WebFrame.ts, WebUtils.ts
 │   │   └── Type/                   # IPCMessage.ts, IPCRendererEvent.ts
 │   ├── Workbench/                  # Implementation/, Interface/, Type/, index.ts
-│   ├── ESBuild.ts
 │   ├── Preload.ts
-│   └── prepublishOnly.sh         # The only shell script
+│   ├── Run.sh                     # Dev-loop wrapper for prepublishOnly.sh
+│   └── prepublishOnly.sh          # Rest Compile build
 ├── Test/                           # DisposableLeakTracker.test.ts
 ├── Dockerfile
 ├── docker-compose.yml
@@ -397,8 +394,7 @@ pnpm install
 pnpm run prepublishOnly   # the only shell script; production build
 ```
 
-Development builds are driven by the package tooling directly; the build
-direction keeps no shell wrappers beyond `prepublishOnly.sh`.
+Development builds run `pnpm run Run`, which wraps `prepublishOnly.sh`.
 
 ### Test 🧪
 
@@ -488,10 +484,8 @@ await new Promise<void>((Resolve) => {
 | `@codeeditorland/rest` | `0.0.1`   | Compiled `VS Code` `ipc`/`event` types and the shared build pipeline |
 | `@tauri-apps/api`      | `2.13.0`  | `Tauri` JS bridge: `invoke`, `emit`, `listen`                        |
 | `typescript`           | `7.0.2`   | `TypeScript` compilation                                             |
-| `@playform/build`      | `0.3.6`   | Build entry resolution (`Entry.js`)                                  |
 | `@types/node`          | `26.6.12` | `Node` type definitions for the build scripts                        |
 | `cross-env`            | `10.1.0`  | Cross-platform environment variables in scripts                      |
-| `deepmerge-ts`         | `8.0.2`   | Typed merge of `ESBuild` `BuildOptions`                              |
 | `ulid`                 | `3.0.2`   | Build-increment identifier                                           |
 
 ---
