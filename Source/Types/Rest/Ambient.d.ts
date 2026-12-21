@@ -22,6 +22,7 @@ declare module "*/Rest/Target/Microsoft/VSCode/out/vs/base/parts/ipc/common/ipc.
 declare module "*/Rest/Target/Microsoft/VSCode/out/vs/base/parts/ipc/common/ipc.js" {
 	export const IPCClient: new (
 		Protocol: unknown,
+
 		Context: unknown,
 	) => unknown;
 }

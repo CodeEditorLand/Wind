@@ -940,7 +940,6 @@ export const RoutePresets: Readonly<Record<string, MappingRow>> = {
 		Transport: "TauriChannel",
 
 		Workbench: "Bundled",
-
 	},
 
 	Legacy: {

@@ -307,7 +307,6 @@ describe("Wind Route parity", () => {
 			expect(RoutePresets[Extra], `extra preset ${Extra}`).toBeDefined();
 		}
 
-
 		expect(RoutePresets["Offline"]?.Axes?.Offline).toBe(true);
 	});
 
