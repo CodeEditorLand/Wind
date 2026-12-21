@@ -1,0 +1,10 @@
+{
+  "files": [
+    "Module.ts",
+    "Policy.ts",
+    "Protocol.ts",
+    "Shortcuts.ts",
+    "SurfaceTable.ts",
+    "UI.ts"
+  ]
+}
