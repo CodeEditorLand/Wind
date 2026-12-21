@@ -610,4 +610,10 @@ export default {
 
 	CustomEndpointTelemetryPublicLogError: "customEndpointTelemetry:publicLogError",
 
+	TestGetResults: "test:getResults",
+
+	TestAddResult: "test:addResult",
+
+	TestClearResults: "test:clearResults",
+
 } as const satisfies Readonly<Record<string, string>>;
