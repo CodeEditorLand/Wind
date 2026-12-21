@@ -26,3 +26,37 @@ declare module "*/Rest/Target/Microsoft/VSCode/out/vs/base/parts/ipc/common/ipc.
 		Context: unknown,
 	) => unknown;
 }
+
+declare module "*/Rest/Target/Microsoft/VSCode/out/vs/base/common/uri.js" {
+	export class URI {
+		static parse(Value: string): URI;
+
+		static file(Path: string): URI;
+
+		static from(Change: unknown): URI;
+
+		static revive(Data: unknown): URI;
+
+		static joinPath(...Parts: URI[]): URI;
+
+		readonly scheme: string;
+
+		readonly authority: string;
+
+		readonly path: string;
+
+		readonly query: string;
+
+		readonly fragment: string;
+
+		readonly fsPath: string;
+
+		with(Change: unknown): URI;
+
+		toJSON(): unknown;
+
+		toString(SkipEncoding?: boolean): string;
+
+		[key: string]: any;
+	}
+}

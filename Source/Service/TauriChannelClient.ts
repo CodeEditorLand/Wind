@@ -264,9 +264,14 @@ export function CreateTauriChannelProtocol(
 export async function CreateTauriChannelClient(
 	Options: TauriChannelOptions = {},
 ): Promise<TauriChannelClient> {
+	// The Rest `out/` tree is generated and outside Wind's `rootDir`; a computed
+	// specifier keeps the TypeScript program from following it (TS6059/TS6307)
+	// while the runtime resolves the same path.
+	const RestOut = "../../../Rest/Target/Microsoft/VSCode/out/vs/base";
+
 	const { VSBuffer } = (await import(
 		/* @vite-ignore */
-		"../../../Rest/Target/Microsoft/VSCode/out/vs/base/common/buffer.js"
+		`${RestOut}/common/buffer.js`
 	)) as {
 		VSBuffer: { wrap(Bytes: Uint8Array): VSBufferLike };
 	};
@@ -279,7 +284,7 @@ export async function CreateTauriChannelClient(
 
 	const { IPCClient } = (await import(
 		/* @vite-ignore */
-		"../../../Rest/Target/Microsoft/VSCode/out/vs/base/parts/ipc/common/ipc.js"
+		`${RestOut}/parts/ipc/common/ipc.js`
 	)) as { IPCClient: new (Protocol: unknown, Context: unknown) => any };
 
 	const Client = new IPCClient(Protocol, "renderer");

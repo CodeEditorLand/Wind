@@ -877,8 +877,15 @@ class TauriChannel implements IChannel {
 
 					if (Exposed?.wrap) return Exposed;
 
-					const Module =
-						(await import("../../../Rest/Target/Microsoft/VSCode/out/vs/base/common/buffer.js")) as {
+					// Computed specifier: the Rest `out/` tree is outside Wind's
+					// `rootDir`, so TypeScript must not follow the import.
+					const RestOut =
+						"../../../Rest/Target/Microsoft/VSCode/out/vs/base";
+
+					const Module = (await import(
+						/* @vite-ignore */
+						`${RestOut}/common/buffer.js`
+					)) as {
 							VSBuffer: { wrap(buffer: Uint8Array): unknown };
 						};
 
