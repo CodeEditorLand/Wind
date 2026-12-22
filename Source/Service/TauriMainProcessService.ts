@@ -39,6 +39,7 @@ import * as MistWS from "./MistWebSocketTransport.js";
  * - `TauriMainProcessService.getChannel(name)` returns one cached `IChannel` per name, resolving its route prefix with `ResolveRoute`.
  * - `TauriChannel.call(command, argument, cancellationToken)` answers stub-listed commands from `StubChannels` first, then dispatches by the resolved tier: `Node` to Cocoon through `cocoon:request`, `WebSocket` to Mist when `TierWebSocket` is not `Disabled` and Mist is available, otherwise to `MountainIPCInvoke`; `NodeDeferred` falls back to Cocoon on `undefined` or on error.
  * - Every Mountain and Cocoon request goes through `RequestWithCorrelation`, so an abort signal, cancellation token or timeout rejects with `CancelledError`.
+ * - Tauri's invoke function is resolved from `window.__TAURI__.core.invoke`, then `window.__TAURI__.invoke`, then `window.__TAURI_INTERNALS__.invoke`; outside Tauri a routed call resolves `undefined` (or misses) instead of throwing.
  * - Emits no `console.*` output; tracing uses `performance.mark`/`performance.measure` and the buffered `RenderDevLog` sink in dev builds.
  * - `registerChannel` is a no-op; `dispose()` clears the channel cache; `InitializeWebSocket(port, secret)` delegates to `MistWebSocketTransport.Initialize`.
  * - When the build-time shim is enabled, the constructor installs the `quickInput:*` RedirectBus handlers (`Shim/QuickInputRedirect.ts`) so swallowed `showQuickPick`/`showInputBox` calls are answered through `__CEL_SERVICES__.QuickInput` instead of resolving `undefined`.
@@ -409,6 +410,28 @@ function _ResolveTierForRoute(RoutePrefix: string | null): string {
 	return _RouteTier[RoutePrefix] ?? _TierIPC;
 }
 
+/**
+ * Resolve the host's Tauri invoke function.
+ *
+ * Tauri v2 with `withGlobalTauri` exposes `window.__TAURI__.core.invoke`; older
+ * and global builds use `window.__TAURI__.invoke`; a page whose content script
+ * injected only the internals exposes `window.__TAURI_INTERNALS__.invoke`.
+ * Returns `undefined` outside Tauri so callers degrade rather than throw.
+ */
+function _ResolveInvoke(): InvokeFn | undefined {
+
+	const Host = (globalThis as { window?: Record<string, any> }).window;
+
+	if (Host === undefined) return undefined;
+
+	const Invoke =
+		Host.__TAURI__?.core?.invoke ??
+		Host.__TAURI__?.invoke ??
+		Host.__TAURI_INTERNALS__?.invoke;
+
+	return typeof Invoke === "function" ? (Invoke as InvokeFn) : undefined;
+}
+
 // Forward a call to Cocoon's Node.js runtime via Mountain's `cocoon:request`
 // bridge. Mountain relays the call over gRPC to Cocoon, which owns the
 // Node.js implementation (extension host namespaces, workspace state, etc.).
@@ -425,11 +448,9 @@ async function _InvokeViaNode(
 	Options: Cancellation = {},
 ): Promise<unknown> {
 
-	const Invoke =
-		(window as any).__TAURI__?.core?.invoke ??
-		(window as any).__TAURI__?.invoke;
+	const Invoke = _ResolveInvoke();
 
-	if (typeof Invoke !== "function") return undefined;
+	if (Invoke === undefined) return undefined;
 
 	// Shim: wrap invoke through IPCInterceptor for TierShim gate.
 	const invoke = createInterceptedInvoke(Invoke);
@@ -466,11 +487,9 @@ async function InvokeMountain(
 	Options: Cancellation = {},
 ): Promise<unknown> {
 
-	const Invoke =
-		(window as any).__TAURI__?.core?.invoke ??
-		(window as any).__TAURI__?.invoke;
+	const Invoke = _ResolveInvoke();
 
-	if (typeof Invoke !== "function") return undefined;
+	if (Invoke === undefined) return undefined;
 
 	// Shim: wrap invoke through IPCInterceptor for TierShim gate.
 	// When TierShim is None the interceptor is a no-op passthrough;
