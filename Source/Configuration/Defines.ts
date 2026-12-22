@@ -25,7 +25,7 @@ export const DefineTable: ReadonlyArray<{
 	{ Define: "import.meta.env.Trace", Env: "Trace", Default: "all", Kind: "Env" },
 ];
 
-/** Resolve the define vocabulary to esbuild/Vite `define` values. */
+/** Resolve the define vocabulary to Rest/Rolldown/Vite `define` values. */
 export function ResolveDefines(
 	Env: Readonly<Record<string, string | undefined>>,
 ): Record<string, string> {

@@ -68,7 +68,9 @@ export const ChannelRouteTier: Readonly<Record<string, string>> = {
 
 export const ChannelRouteSwallow: readonly (readonly [
 	string,
+
 	string,
+
 	string,
 ])[] = [
 	["$disposeStatusBarMessage", "Native", "Wind"],
