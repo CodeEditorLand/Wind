@@ -38,10 +38,16 @@ if [ "${NODE_ENV:-}" != "production" ] || [ "${TAURI_ENV_DEBUG:-}" = "true" ]; t
 	On=true
 fi
 
+# Cache busting: when the caller supplies no digest (Rest Watch passes one),
+# use a fresh timestamp so a rebuilt tree never reuses an old cache name.
+if [ -z "${Increment:-}" ]; then
+	Increment="$(date -u +%Y%m%d%H%M%S)"
+fi
+
 if [ "${NODE_ENV:-}" = "production" ]; then
-	Increment="PRODUCTION-${Increment:-Unversioned}"
+	Increment="PRODUCTION-${Increment}"
 else
-	Increment="DEVELOPMENT-${Increment:-Unversioned}"
+	Increment="DEVELOPMENT-${Increment}"
 fi
 
 # Stage 1: configuration modules (`Source/Configuration/**` -> `Configuration/`).
