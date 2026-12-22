@@ -12,25 +12,11 @@ if [ ! -f Source/Service/Generated/IPCStat.ts ]; then
 fi
 
 # Wind is compiled by Rest: the OXC compiler, not esbuild.
-RestBinary="${RestBinary:-}"
+ScriptDir="$(CDPATH= cd -- "$(dirname "$0")" && pwd)"
 
-if [ -z "$RestBinary" ]; then
-	Candidate="$(command -v Rest 2>/dev/null || true)"
+. "$ScriptDir/../../Common/Source/RestBinary.sh"
 
-	if [ -n "$Candidate" ] && [ -f "$Candidate" ]; then
-		RestBinary="Rest"
-	elif [ -x ../../Target/debug/Rest ]; then
-		RestBinary="../../Target/debug/Rest"
-	elif [ -x ../../Target/release/Rest ]; then
-		RestBinary="../../Target/release/Rest"
-	fi
-fi
-
-if [ -z "$RestBinary" ] || ! command -v "$RestBinary" >/dev/null 2>&1; then
-	printf 'no Rest executable found (cargo build -p Rest, or set RestBinary)\n' >&2
-
-	exit 1
-fi
+RestBinary="$(Resolve_Rest "$ScriptDir")"
 
 # Stage 1: configuration modules (`Source/Configuration/**` -> `Configuration/`).
 "$RestBinary" Compile \
