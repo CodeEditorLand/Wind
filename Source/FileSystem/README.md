@@ -29,24 +29,30 @@ Native File System
 - **URI Handling**: Convert between VSCode URIs (`file:///path/to/file`) and
   file system paths
 - **Error Handling**: Comprehensive error types for different failure modes
-- **Plain Async API**: Every operation is a plain `Promise`-returning method
-  that throws typed `FileSystemProviderError` subclasses
+- **File Watching**: The URI-object provider registers `file:watch` and disposes
+  it through `file:unwatch`; Mountain emits changes as `sky://vfs/fileChange`
+- **Plain Async API**: File operations return plain `Promise`s and throw typed
+  `FileSystemProviderError` subclasses
 
 ## Mountain IPC Commands
 
-The service invokes these Mountain IPC commands (defined in
-`Element/Source/IPC/WindServiceHandlers/mod.rs`):
+The service invokes these Mountain IPC commands. Channel names come from
+`Element/Common/Configuration/Source/IPC/Channel.rs`, mirrored by
+`Element/Wind/Source/IPC/Channel.ts`. Mountain handles them under
+`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/FileSystem/`.
 
-| Command        | Description                | Parameters                              |
-| -------------- | -------------------------- | --------------------------------------- |
-| `file:read`    | Read file contents         | `path: string`                          |
-| `file:write`   | Write file contents        | `path: string`, `content: string`       |
-| `file:stat`    | Get file metadata          | `path: string`                          |
-| `file:delete`  | Delete file/directory      | `path: string`                          |
-| `file:copy`    | Copy file/directory        | `source: string`, `destination: string` |
-| `file:move`    | Move/rename file/directory | `source: string`, `destination: string` |
-| `file:mkdir`   | Create directory           | `path: string`, `recursive: boolean`    |
-| `file:readdir` | List directory contents    | `path: string`                          |
+| Command        | Description                | Parameters                                                            |
+| -------------- | -------------------------- | --------------------------------------------------------------------- |
+| `file:read`    | Read file contents         | `path: string`                                                        |
+| `file:write`   | Write file contents        | `path: string`, `content: string`                                     |
+| `file:stat`    | Get file metadata          | `path: string`                                                        |
+| `file:delete`  | Delete file/directory      | `path: string`                                                        |
+| `file:copy`    | Copy file/directory        | `source: string`, `destination: string`                               |
+| `file:move`    | Move/rename file/directory | `source: string`, `destination: string`                               |
+| `file:mkdir`   | Create directory           | `path: string`, `recursive: boolean`                                  |
+| `file:readdir` | List directory contents    | `path: string`                                                        |
+| `file:watch`   | Register a file watcher    | `path: string`, `options: { recursive: boolean, excludes: string[] }` |
+| `file:unwatch` | Cancel a file watcher      | `token: string`                                                       |
 
 ## Usage
 
@@ -79,9 +85,9 @@ console.log(fileUri.toString()); // "file:///path/to/file.txt"
 
 // Parse a URI
 const parsed = URI.parse("file:///path/to/file.txt");
-console.log(parsed.fsPath()); // "/path/to/file.txt"
-console.log(parsed.basename()); // "file.txt"
-console.log(parsed.dirname()); // URI of "/path/to"
+console.log(parsed.fsPath); // "/path/to/file.txt"
+console.log(parsed.path); // "/path/to/file.txt"
+console.log(parsed.toString()); // "file:///path/to/file.txt"
 ```
 
 ### Error Handling
@@ -148,7 +154,8 @@ FileSystem/
 ├── Interface/
 │   └── FileSystemProvider.ts    # Service interface
 ├── Implementation/
-│   └── FileSystemProviderImplementation.ts  # Live implementation
+│   ├── FileSystemProviderImplementation.ts  # Live implementation
+│   └── MountainCommands.ts                  # Mountain IPC command names
 ├── Error/
 │   ├── FileSystemProviderError.ts           # Error classes
 │   └── index.ts                             # Error exports
@@ -158,26 +165,36 @@ FileSystem/
 
 ## Integration with VSCode Browser Workbench
 
-To integrate with the VSCode browser workbench:
-
-1. Register the file system provider:
+Wind's `WorkbenchIntegrationImplementation` wraps `FileSystemProvider.provider`
+in a string-URI adapter. It exposes the wrapper as
+`window.__MOUNTAIN_FS_PROVIDER__` and stores the scheme in
+`window.__MOUNTAIN_FS_SCHEME__`.
 
 ```typescript
-// In workbench initialization
-import { FileSystemProvider } from "./FileSystem/index.js";
+// In Wind's WorkbenchIntegrationImplementation
+import FileSystemProvider from "../../FileSystem/Implementation/FileSystemProviderImplementation.js";
+import { URI } from "../../FileSystem/Type/URI.js";
 
-vscode.workspace.registerFileSystemProvider(
-	"file",
-	FileSystemProvider.provider,
-);
+const provider = FileSystemProvider.provider;
+
+// The workbench passes string URIs; the adapter parses them for the provider.
+const vscodeProvider = {
+	readFile: (uri: string) => provider.readFile(URI.parse(uri)),
+	// ...the remaining file operations follow the same pattern
+};
+
+window.__MOUNTAIN_FS_PROVIDER__ = vscodeProvider;
+window.__MOUNTAIN_FS_SCHEME__ = "file";
 ```
 
-2. The workbench will automatically use this provider for all file operations.
+The browser workbench exposes no provider registration or service collection, so
+Wind publishes the wrapper through these window globals. The workbench then uses
+the provider for file operations.
 
 ## Future Enhancements
 
-- **File Watching**: Implement `watch()` method for real-time file change
-  notifications
+- **File Watching**: Expose the provider's `watch()` on the service interface
+  and surface asynchronous watch errors
 - **Binary File Support**: Add specialized binary file read/write operations
 - **Search**: Implement recursive file search functionality
 - **Permissions**: Add more granular permission checking
@@ -190,11 +207,11 @@ vscode.workspace.registerFileSystemProvider(
 - [x] Convert URIs to paths correctly
 - [x] VSCode-like IFileSystemProvider interface
 - [x] Plain async API with typed errors
-- [ ] File watching (stub implementation)
+- [x] File watching on the URI-object provider
 - [ ] Integration testing with browser workbench
 
 ## Related Documentation
 
-- [Mountain IPC Handlers](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/IPC/WindServiceHandlers/mod.rs)
-- [Wind IPC Service](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Effect/IPC.ts)
-- [Sky Browser Workbench](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Effect/Layers/Tauri.ts)
+- [Mountain IPC Handlers](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/IPC/WindServiceHandlers/FileSystem)
+- [Wind IPC Service](https://github.com/CodeEditorLand/Wind/tree/Current/Source/IPC/Channel.ts)
+- [Sky Browser Workbench](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Service/TauriMainProcessService.ts)

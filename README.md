@@ -98,6 +98,15 @@ assumes it is running against, and translates that surface onto `Tauri`:
   `IPCInterceptor`, `EventInterceptor`, `NetworkProxy`, `AsyncProxy`) gated
   behind `TierShim`, which defaults to `None`.
 
+Wind is what lets the `VS Code` workbench run inside Land's `Tauri` shell. The
+workbench expects `Electron` IPC and `window.vscode`. Wind provides both, so the
+editor UI, commands, settings and extension-facing services work without a
+rewrite of the workbench.
+
+The same layer connects the renderer to the editor's services: files, search,
+terminal, source control, debugging, language features and extensions. It routes
+each call to the right backend and carries events back to the UI.
+
 **Wind is engineered to:**
 
 - **Refuse rather than guess.** A channel with no declared wire prefix is a miss
@@ -121,78 +130,103 @@ assumes it is running against, and translates that surface onto `Tauri`:
 
 ## Key Features 💧
 
-**`Preload` Surface** - `Preload.ts` builds `window.vscode` from `context`,
-`ipcMessagePort`, `ipcRenderer`, `process`, `webFrame` and `webUtils`, and
-installs it only under `IsTauri`. Subscriptions are tracked in a `Set` keyed by
-identity (not by channel), so `once()` disposes before the listener runs and a
-disposal requested before `listen` resolves is honoured when it does.
+- **`Preload` Surface.**
 
-**Drop-In `IMainProcessService`** - `TauriMainProcessService` is a drop-in
-replacement for `VS Code`'s `ElectronIPCMainProcessService`. `channel.call()`
-becomes a `MountainIPCInvoke` invoke; `channel.listen()` resolves through
-`ChannelEventBridge` onto `sky://` Tauri events.
+    `Preload.ts` builds `window.vscode` from `context`, `ipcMessagePort`,
+    `ipcRenderer`, `process`, `webFrame` and `webUtils`, and installs it only
+    under `IsTauri`. Subscriptions are tracked in a `Set` keyed by identity (not
+    by channel), so `once()` disposes before the listener runs. A disposal
+    requested before `listen` resolves is honoured when it does.
 
-**Tiered Routing** - `ResolveRoute` resolves a channel id to a wire prefix using
-`ChannelRouteMap` aliases and predicate prefixes, and returns `null` when the
-prefix set of the generated `Channel` registry does not own the id. `TierIPC`
-accepts `Mountain` (default), `NodeDeferred` and `Node`; `Tier*` overrides exist
-for `Terminal`, `SCM`, `Debug`, `LanguageFeatures`, `Search`, `OutputChannel`,
-`NativeHost`, `TreeView`, `Storage`, `Model`, `Tasks`, `Auth`, `WebSocket` and
-`Encryption`. Unknown prefixes fall back to `TierIPC`.
+- **Drop-In `IMainProcessService`.**
 
-**Channel Stubs** - `StubChannels` (`IPC/ChannelStub.ts`) is **empty after the
-StubRows burn-down** (`StubRows = []`, 42 -> 0 rows): every IPC channel is
-served by a Mountain handler or an explicit error. The hydration path stays for
-a future intentional stub, warning once per channel name if a row is ever added.
+    `TauriMainProcessService` is a drop-in replacement for `VS Code`'s
+    `ElectronIPCMainProcessService`. `channel.call()` becomes a
+    `MountainIPCInvoke` invoke; `channel.listen()` resolves through
+    `ChannelEventBridge` onto `sky://` Tauri events.
 
-**Channel Events** - `ChannelEventBridge` maps a channel and event name to a
-`sky://` event (from `SkyEvent`: `sky://configuration/changed`,
-`sky://extensions/installed`, `sky://extensions/uninstalled`,
-`sky://debug/start`, `sky://decoration/set-ranges`, ...) plus an optional `Map`
-that reshapes the payload. One table, two readers: this service and Sky's
-renderer-side `Polyfill/IPC/Renderer/Shim.ts`.
+- **Tiered Routing.**
 
-**Cancellation** - `Correlation` mints a `correlationId` for every outbound
-`MountainIPCInvoke` and places it beside `method`/`params`, never inside
-`params`. A caller that walks away (abort signal, cancellation token, timeout)
-sends a `MountainIPCReceiveMessage` envelope with `Kind: "Cancel"`,
-`Type: "cancel"` and a `Reason`, and is rejected with `CancelledError`.
+    `ResolveRoute` resolves a channel id to a wire prefix using
+    `ChannelRouteMap` aliases and predicate prefixes. It returns `null` when the
+    prefix set of the generated `Channel` registry does not own the id.
+    `TierIPC` accepts `Mountain` (default), `NodeDeferred` and `Node`. `Tier*`
+    overrides exist for `Terminal`, `SCM`, `Debug`, `LanguageFeatures`,
+    `Search`, `OutputChannel`, `NativeHost`, `TreeView`, `Storage`, `Model`,
+    `Tasks`, `Auth`, `WebSocket` and `Encryption`. Unknown prefixes fall back to
+    `TierIPC`.
 
-**Direct `Cocoon` Path** - `MistWebSocketTransport` carries the Sky↔Cocoon
-extension-API traffic over a WebSocket instead of the Mountain gRPC hop: secret
-authentication as the WebSocket subprotocol or `?secret=`, exponential backoff
-from 100 ms to 5 s (dead after 30 s), a 5 s per-call deadline with a 15 s hard
-ceiling, `MistTimeoutError` for a silent peer, and rate-limited malformed-reply
-warnings.
+- **Channel Stubs.**
 
-**Shim Layer** - `Shim/Type.ts` defines the shared contract: `ShimLevel`
-(`None`, `Proxy`, `Replace`, `Own`, `Preempt`), `SwallowAction` (`SWALLOW`,
-`PASSTHROUGH`, `MIXED`, `DISCARD`), `RedirectTarget` (`Wind`, `Cocoon`,
-`Mountain`, `Sky`, `None`). `SwallowMap` evaluates the generated
-`Generated/SwallowRules.ts` provider rows, `RedirectBus` routes swallowed events
-to the owning service, and `IPCInterceptor`, `EventInterceptor`, `NetworkProxy`,
-`AsyncProxy` and `Gate` perform the interception.
+    `StubChannels` (`IPC/ChannelStub.ts`) is **empty after the StubRows
+    burn-down** (`StubRows = []`, 42 -> 0 rows): every IPC channel is served by
+    a Mountain handler or an explicit error. The hydration path stays for a
+    future intentional stub, warning once per channel name if a row is ever
+    added.
 
-**File System Provider** - A `VS Code`-compatible `FileSystemProvider` interface
-and implementation, `MountainCommands` for the command surface, `URI` and
-`FileSystemProviderError` types.
+- **Channel Events.**
 
-**Install Pipeline** - `Function/Install/Function` resolves the host
-configuration (`ResolveConfiguration`, with a `Fallback` path when
-`MountainIPCInvoke` fails), installs the preload (`Install`), and creates the
-process bridge (`CreateProcess`).
+    `ChannelEventBridge` maps a channel and event name to a `sky://` event (from
+    `SkyEvent`: `sky://configuration/changed`, `sky://extensions/installed`,
+    `sky://extensions/uninstalled`, `sky://debug/start`,
+    `sky://decoration/set-ranges`, ...) plus an optional `Map` that reshapes the
+    payload. One table, two readers: this service and Sky's renderer-side
+    `Polyfill/IPC/Renderer/Shim.ts`.
 
-**Dev Diagnostics** - `DisposableLeakTracker` is a port of `VS Code`'s
-`TRACK_DISPOSABLES` tracker: an allocation stack is captured per tracked
-disposable and a 3 s deferred check warns when it was never disposed or
-parented. It is compiled out unless `__TRACK_DISPOSABLES__` is `true`, and every
-export is a strict no-op otherwise.
+- **Cancellation.**
 
-**Build Configuration** - `Source/prepublishOnly.sh` drives `Rest Compile`
-(`Source/Run.sh` is the dev-loop wrapper): stage 1 compiles
-`Source/Configuration/**` to `Configuration/`, stage 2 compiles `Source/**` to
-`Target/` with the defines from the generated `Defines.ts`, and stage 3 emits
-declarations with `tsc`.
+    `Correlation` mints a `correlationId` for every outbound `MountainIPCInvoke`
+    and places it beside `method`/`params`, never inside `params`. A caller that
+    walks away (abort signal, cancellation token, timeout) sends a
+    `MountainIPCReceiveMessage` envelope with `Kind: "Cancel"`, `Type: "cancel"`
+    and a `Reason`, and is rejected with `CancelledError`.
+
+- **Direct `Cocoon` Path.**
+
+    `MistWebSocketTransport` carries the Sky↔Cocoon extension-API traffic over a
+    WebSocket instead of the Mountain gRPC hop. It uses secret authentication as
+    the WebSocket subprotocol or `?secret=`, exponential backoff from 100 ms to
+    5 s (dead after 30 s), a 5 s per-call deadline with a 15 s hard ceiling,
+    `MistTimeoutError` for a silent peer, and rate-limited malformed-reply
+    warnings.
+
+- **Shim Layer.**
+
+    `Shim/Type.ts` defines the shared contract: `ShimLevel` (`None`, `Proxy`,
+    `Replace`, `Own`, `Preempt`), `SwallowAction` (`SWALLOW`, `PASSTHROUGH`,
+    `MIXED`, `DISCARD`), `RedirectTarget` (`Wind`, `Cocoon`, `Mountain`, `Sky`,
+    `None`). `SwallowMap` evaluates the generated `Generated/SwallowRules.ts`
+    provider rows, `RedirectBus` routes swallowed events to the owning service,
+    and `IPCInterceptor`, `EventInterceptor`, `NetworkProxy`, `AsyncProxy` and
+    `Gate` perform the interception.
+
+- **File System Provider.**
+
+    A `VS Code`-compatible `FileSystemProvider` interface and implementation,
+    `MountainCommands` for the command surface, `URI` and
+    `FileSystemProviderError` types.
+
+- **Install Pipeline.**
+
+    `Function/Install/Function` resolves the host configuration
+    (`ResolveConfiguration`, with a `Fallback` path when `MountainIPCInvoke`
+    fails), installs the preload (`Install`), and creates the process bridge
+    (`CreateProcess`).
+
+- **Dev Diagnostics.**
+
+    `DisposableLeakTracker` is a port of `VS Code`'s `TRACK_DISPOSABLES`
+    tracker. It captures an allocation stack per tracked disposable and a 3 s
+    deferred check warns when it was never disposed or parented. It is compiled
+    out unless `__TRACK_DISPOSABLES__` is `true`, and every export is a strict
+    no-op otherwise.
+
+- **Build Configuration.**
+
+    `Source/prepublishOnly.sh` drives `Rest Compile` (`Source/Run.sh` is the
+    dev-loop wrapper). Stage 1 compiles `Source/Configuration/**` to
+    `Configuration/`. Stage 2 compiles `Source/**` to `Target/` with the defines
+    from the generated `Defines.ts`. Stage 3 emits declarations with `tsc`.
 
 ---
 
