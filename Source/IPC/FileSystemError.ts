@@ -28,6 +28,7 @@
 
 /** VS Code `FileSystemProviderErrorCode` token names (values, not keys). */
 export interface FileSystemErrorMark {
+
 	readonly name: string;
 
 	readonly code: string;
@@ -39,6 +40,7 @@ export interface FileSystemErrorMark {
 export function ClassifyFileSystemError(
 	Message: string,
 ): FileSystemErrorMark | null {
+
 	if (
 		Message.includes("No such file or directory") ||
 		Message.includes("ENOENT") ||
@@ -78,6 +80,7 @@ export function ClassifyFileSystemError(
 
 /** Stamp the classified filesystem error fields on `Cause` (or a string error). */
 export function MarkFileSystemError<T>(Cause: T): T {
+
 	const Message: string =
 		Cause instanceof Error
 			? Cause.message

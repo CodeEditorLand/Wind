@@ -31,7 +31,9 @@
  */
 
 import fs from "node:fs";
+
 import path from "node:path";
+
 import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
@@ -45,6 +47,7 @@ const ElementsRoot = path.resolve(Root, "..");
 const Consumers = ["Sky", "Common", "Worker", "Cocoon"];
 
 function Walk(Dir: string, Extensions: string[]): string[] {
+
 	if (!fs.existsSync(Dir)) return [];
 
 	const Out: string[] = [];
@@ -75,6 +78,7 @@ function Walk(Dir: string, Extensions: string[]): string[] {
 const Imports: { specifier: string; file: string }[] = [];
 
 for (const Consumer of Consumers) {
+
 	for (const File of Walk(path.join(ElementsRoot, Consumer, "Source"), [
 		".ts",
 
@@ -99,10 +103,12 @@ const Unique = Array.from(
 ).sort();
 
 function WindSubpath(Specifier: string): string {
+
 	return Specifier.slice("@codeeditorland/wind/".length);
 }
 
 function TargetCandidates(Subpath: string): { js: string; dts: string } {
+
 	if (Subpath === "Configuration/Defines.js") {
 		return {
 			dts: path.join(Root, "Source", "Configuration", "Defines.ts"),

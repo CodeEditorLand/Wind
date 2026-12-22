@@ -18,6 +18,7 @@
 
 /** Configuration accepted by `CreateProcess`; `userEnv` seeds the sandbox environment. */
 export interface ISandboxConfiguration {
+
 	userEnv?: Record<string, string>;
 
 	[key: string]: unknown;
@@ -25,6 +26,7 @@ export interface ISandboxConfiguration {
 
 /** Minimal VSCode-compatible `process` surface backed by browser-safe values. */
 export interface ISandboxNodeProcess {
+
 	platform: string;
 
 	arch: string;
@@ -58,6 +60,7 @@ export interface ISandboxNodeProcess {
 export function CreateProcess(
 	Configuration: ISandboxConfiguration,
 ): ISandboxNodeProcess {
+
 	return {
 		arch: "web",
 

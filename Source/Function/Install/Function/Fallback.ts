@@ -20,6 +20,7 @@
  * Installs the legacy bridge as `window.vscode`, or a minimal no-op VSCode shim when neither exists.
  */
 export function Fallback(): void {
+
 	if (typeof (window as any).legacyBridge !== "undefined") {
 		(window as any).vscode = (window as any).legacyBridge;
 

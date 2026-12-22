@@ -41,6 +41,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { TauriMainProcessService } from "../Source/Service/TauriMainProcessService.js";
 
 const Listeners: {
+
 	event: string;
 
 	handler: (Event: { payload: unknown }) => void;
@@ -73,6 +74,7 @@ vi.mock("@tauri-apps/api/event", () => ({
 }));
 
 const Calls: {
+
 	Command: string;
 
 	Args: Record<string, unknown> | undefined;

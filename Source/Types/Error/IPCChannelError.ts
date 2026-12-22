@@ -18,6 +18,7 @@
  * Error raised when an IPC channel operation fails.
  */
 export class IPCChannelError extends Error {
+
 	/** Discriminant tag naming this error kind. */
 	readonly _tag = "IPCChannelError";
 

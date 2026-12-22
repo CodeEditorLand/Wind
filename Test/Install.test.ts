@@ -35,6 +35,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { CreateProcess } from "../Source/Function/Install/Function/CreateProcess.js";
+
 import { Fallback } from "../Source/Function/Install/Function/Fallback.js";
 
 const ResolveConfiguration = vi.fn();
@@ -44,6 +45,7 @@ vi.mock("../Source/Function/Install/Function/ResolveConfiguration.js", () => ({
 }));
 
 function FakeWindow(Extra: Record<string, unknown> = {}): any {
+
 	return {
 		postMessage: vi.fn(),
 

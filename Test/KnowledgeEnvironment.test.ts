@@ -27,8 +27,11 @@
 import { describe, expect, it } from "vitest";
 
 import { TierOf, WindRoute } from "../Source/Configuration/Route.js";
+
 import { ResolveRoute } from "../Source/IPC/ChannelRoute.js";
+
 import { SwallowMap } from "../Source/Shim/SwallowMap.js";
+
 import Tier from "../Source/Utility/Tier.js";
 
 describe("VS Code channel functionality (Wind)", () => {

@@ -37,6 +37,7 @@ import {
 	type RendererPlan as RendererPlanType,
 	type Route,
 } from "../Configuration/Route.js";
+
 import { TauriMainProcessService } from "./TauriMainProcessService.js";
 
 /** Scope kind for a renderer instance. */
@@ -53,6 +54,7 @@ export type RendererFactory = (
 
 /** Per-window / per-host renderer registry. */
 export interface RendererRegistry {
+
 	/** Return the cached service for `WindowID`, creating it on first use. */
 	ForWindow(WindowID: number | string): TauriMainProcessService;
 
@@ -106,6 +108,7 @@ export function CreateRendererRegistry(
 			typeof ID === "number" ? ID : Number(ID) || 0,
 		),
 ): RendererRegistry {
+
 	const Plan = RendererPlan(Route);
 
 	const Instances = new Map<string, TauriMainProcessService>();

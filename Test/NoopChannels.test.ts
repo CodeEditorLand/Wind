@@ -32,11 +32,15 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import Channel from "../Source/IPC/Channel.js";
+
 import { ResolveRoute } from "../Source/IPC/ChannelRoute.js";
+
 import { StubChannels } from "../Source/IPC/ChannelStub.js";
+
 import { TauriMainProcessService } from "../Source/Service/TauriMainProcessService.js";
 
 const Calls: {
+
 	Command: string;
 
 	Args: Record<string, unknown> | undefined;

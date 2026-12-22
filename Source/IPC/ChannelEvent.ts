@@ -20,6 +20,7 @@ import { ChannelEventRows } from "./Generated/ChannelEvent.js";
 
 /** One channel event and the Tauri event wire that feeds it. */
 type ChannelEventBridgeEntry = {
+
 	/** `sky://` wire name emitted by Mountain. */
 	Channel: string;
 
@@ -30,8 +31,10 @@ type ChannelEventBridgeEntry = {
 /** Authored payload reshapers keyed by channel → event method. */
 const Reshapers: Record<
 	string,
+
 	Record<string, (Payload: unknown) => unknown>
 > = {
+
 	localPty: {
 		// VS Code's `IPtyService.onProcessData` expects
 		// `{ id: number, event: IProcessDataEvent | string }` per
@@ -84,6 +87,7 @@ const Reshapers: Record<
 const Bridge: Record<string, Record<string, ChannelEventBridgeEntry>> = {};
 
 for (const [Channel, Events] of Object.entries(ChannelEventRows)) {
+
 	const Out: Record<string, ChannelEventBridgeEntry> = {};
 
 	for (const [Event, Row] of Object.entries(Events)) {
@@ -91,6 +95,7 @@ for (const [Channel, Events] of Object.entries(ChannelEventRows)) {
 
 		Out[Event] = Map
 			? { Channel: Row.Channel, Map }
+
 			: { Channel: Row.Channel };
 	}
 
@@ -99,5 +104,6 @@ for (const [Channel, Events] of Object.entries(ChannelEventRows)) {
 
 export const ChannelEventBridge: Record<
 	string,
+
 	Record<string, ChannelEventBridgeEntry>
 > = Bridge;

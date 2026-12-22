@@ -5,9 +5,9 @@
  *
  * ## Contract
  *
- * - `installEventInterceptor()`: when the build-time `Gate.IsOwn` (`TierShim` `"Own"` or `"Preempt"`), replaces `EventTarget.prototype.addEventListener` so listeners for types matched by `SwallowMap.shouldSwallow` are registered on `RedirectBus` with the event type as pattern and are not attached to the DOM; every other type passes through to the original `addEventListener`.
+ * - `installEventInterceptor()`: when `Gate.IsEnabled`, first registers the Mountain-forwarding RedirectBus handlers from `Shim/ServiceRedirects.ts`; when the build-time `Gate.IsOwn` (`TierShim` `"Own"` or `"Preempt"`), replaces `EventTarget.prototype.addEventListener` so listeners for types matched by `SwallowMap.shouldSwallow` are registered on `RedirectBus` with the event type as pattern and are not attached to the DOM; every other type passes through to the original `addEventListener`.
  * - `MUST` be called before any Wind UI component registers listeners; only call order enforces this.
- * - `MUST NOT` patch anything for `None`, `Proxy` or `Replace`: those levels return immediately.
+ * - `MUST NOT` patch `addEventListener` for `None`, `Proxy` or `Replace`: `None` returns before any registration, and `Proxy`/`Replace` only register the service redirects.
  * - A `null` listener is never registered on the bus, and the event is still swallowed.
  * - Bus handlers receive the event as `params[0]`; function listeners are called directly, object listeners through `handleEvent`.
  *
@@ -18,12 +18,25 @@
  * - No uninstall: the prototype patch lasts for the page lifetime.
  */
 
-import { IsOwn } from "./Gate.js";
+import { IsEnabled, IsOwn } from "./Gate.js";
+
 import { RedirectBus } from "./RedirectBus.js";
+
+import RegisterServiceRedirects from "./ServiceRedirects.js";
+
 import { SwallowMap } from "./SwallowMap.js";
 
-/** Installs the DOM `EventTarget.addEventListener` interceptor for `Own` and `Preempt`; a no-op at other levels. */
+/** Registers the Mountain-forwarding service redirects when enabled and installs the DOM `EventTarget.addEventListener` interceptor for `Own` and `Preempt`. */
 export default function installEventInterceptor(): void {
+
+	// Answer the swallowed workbench IPC families that have a Mountain
+	// handler before deciding whether DOM event interception is active.
+	if (!IsEnabled) {
+		return;
+	}
+
+	RegisterServiceRedirects();
+
 	// Only activate for Own and Preempt levels (build-time Gate)
 	if (!IsOwn) {
 		return;

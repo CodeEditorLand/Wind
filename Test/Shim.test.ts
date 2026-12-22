@@ -37,7 +37,9 @@ import {
 	IsProxy,
 	IsReplace,
 } from "../Source/Shim/Gate.js";
+
 import { createInterceptedInvoke } from "../Source/Shim/IPCInterceptor.js";
+
 import { RedirectBus } from "../Source/Shim/RedirectBus.js";
 
 afterEach(() => {
