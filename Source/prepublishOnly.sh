@@ -42,25 +42,14 @@ fi
 	--Exclude "node_modules,.d.ts"
 
 # Stage 2: production sources (`Source/**` -> `Target/`), minus the build-only
-# configuration files. The define vocabulary mirrors `ResolveDefines` in
-# `Source/Configuration/Defines.ts` (Common `Build::Define::Table`), plus
-# `__LandTier_Shim__`. Rest Compile adds the implicit `__DEV__`,
-# `__TRACK_DISPOSABLES__` and `__INCREMENT__` provider values.
+# configuration files. Rest Compile adds every provider-owned define from the
+# shared `Common::Build::Define::Table` (Dev, Build and Env kinds).
 "$RestBinary" Compile \
 	--Input Source \
 	--Output Target \
 	--Module esmodule \
 	--Target esnext \
-	--Exclude "node_modules,.d.ts,/test/,Defines.ts" \
-	--Define "import.meta.env.Render=\"${Render:-true}\"" \
-	--Define "import.meta.env.Capture=\"${Capture:-true}\"" \
-	--Define "import.meta.env.Pipe=\"${Pipe:-http://127.0.0.1:4318}\"" \
-	--Define "import.meta.env.Emit=\"${Emit:-true}\"" \
-	--Define "import.meta.env.Trace=\"${Trace:-all}\"" \
-	--Define "import.meta.env.Smoke=\"${Smoke:-}\"" \
-	--Define "import.meta.env.Disable=\"${Disable:-}\"" \
-	--Define "import.meta.env.DisableUIFixes=\"${DisableUIFixes:-}\"" \
-	--Define "__LandTier_Shim__=\"${TierShim:-None}\""
+	--Exclude "node_modules,.d.ts,/test/,Defines.ts"
 
 # Stage 3: Emit declaration files into Target for consumers (Sky resolves
 # `@codeeditorland/wind/Target/Configuration/Route.js` types from these).
