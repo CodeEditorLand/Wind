@@ -582,7 +582,7 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 	R30: {
 		ID: "R30",
 
-		Notes: "Embedded workbench: Mountain embeds the bundled workbench assets (Tauri asset/embed protocol) and the webview loads them; Wind renderer `TauriChannelClient`; `vscode-file://` reads route through Mountain `Channel.FileRead` (NetworkProxy).",
+		Notes: "Embedded workbench: Mountain embeds the bundled workbench assets (Tauri asset/embed protocol) and the webview loads them; Wind renderer `TauriChannelClient`; `vscode-file://` reads route through Mountain `Channel.FileRead` (Rest `Rewrite/Polyfill/FileProtocol.ts`).",
 
 		Shape: {
 			Compile: ["Static", "ExtensionHost"],
