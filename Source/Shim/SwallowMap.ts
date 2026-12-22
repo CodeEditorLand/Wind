@@ -36,6 +36,7 @@ class SwallowMap {
 	/**
 	 * Decide what to do with a given method.
 	 * @param method - IPC method name (e.g., "statusbar:set")
+	 * @param params - Parameters array passed to a rule's condition
 	 */
 	static decide(method: string, params: unknown[] = []): SwallowDecision {
 		for (let i = 0; i < this.rules.length; i++) {
