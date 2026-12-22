@@ -67,15 +67,16 @@ export type TierEncryptionValue = "Mountain" | "Node";
 
 export type TierExtensionHostValue = "Process" | "Disabled";
 
-export type TierWebSocketValue = "Disabled" | "Mountain" | "Mist";
+export type TierWebSocketValue = "Disabled" | "Mountain" | "Mist";;
 
 // Resolution: injected tiers first, then the environment, then the default.
-const EnvMeta = ((import.meta as unknown as { env?: Record<string, string> }).env ?? {}) as Record<string, string | undefined>;
+const EnvMeta = ((import.meta as unknown as { env?: Record<string, string> })
+	.env ?? {}) as Record<string, string | undefined>;
 
-const Injected = (globalThis as { __LandTiers?: Record<string, unknown> }).__LandTiers ?? {};
+const Injected =
+	(globalThis as { __LandTiers?: Record<string, unknown> }).__LandTiers ?? {};
 
 const Pick = <T extends string>(Capability: string, Fallback: T): T => {
-
 	const FromInjected = Injected[Capability];
 
 	if (typeof FromInjected === "string" && FromInjected.length > 0) {
@@ -161,10 +162,8 @@ const Tier = {
 } as const;
 
 try {
-
 	console.info("[LandFix:Tier] Wind tier set resolved:", Tier);
 } catch {
-
 	// Production bundles may strip `console`.
 }
 
