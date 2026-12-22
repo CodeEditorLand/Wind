@@ -18,6 +18,9 @@
  *   through), `storage.onDidChangeStorage` maps `{ key, deleted: true }` to
  *   `{ changed: [], deleted: [key] }`, and `localPty.onDidChangeProperty` maps
  *   `{ id, property, value }` to `{ id, property: { type, value } }`.
+ * - `SkyEvent mirror carries the tree-view drop-file request wire`:
+ *   `SkyEvent.TreeViewResolveDropFileData` is
+ *   `sky://tree-view/resolveDropFileData`.
  * - `StubChannels is empty after the burn-down and HydrateStub still hydrates a
  *   row`: no stub rows remain (`StubChannels` has no keys, `policy`/`sign`
  *   undefined) while `HydrateStub` still turns a synthetic row into values,
@@ -413,5 +416,11 @@ describe("Wind bridge surfaces", () => {
 		});
 
 		SwallowMap.load([]);
+	});
+
+	it("SkyEvent mirror carries the tree-view drop-file request wire", () => {
+		expect(SkyEvent.TreeViewResolveDropFileData).toBe(
+			"sky://tree-view/resolveDropFileData",
+		);
 	});
 });

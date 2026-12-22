@@ -136,7 +136,10 @@ each call to the right backend and carries events back to the UI.
     `ipcRenderer`, `process`, `webFrame` and `webUtils`, and installs it only
     under `IsTauri`. Subscriptions are tracked in a `Set` keyed by identity (not
     by channel), so `once()` disposes before the listener runs. A disposal
-    requested before `listen` resolves is honoured when it does.
+    requested before `listen` resolves is honoured when it does. The config
+    command `MountainGetWorkbenchConfiguration` supplies the runtime facts
+    (`platform`, `arch`, `userEnv`, `versions`, `cwd`) that the process surface
+    adopts when `context.configuration()` resolves.
 
 - **Drop-In `IMainProcessService`.**
 
@@ -169,9 +172,23 @@ each call to the right backend and carries events back to the UI.
     `ChannelEventBridge` maps a channel and event name to a `sky://` event (from
     `SkyEvent`: `sky://configuration/changed`, `sky://extensions/installed`,
     `sky://extensions/uninstalled`, `sky://debug/start`,
-    `sky://decoration/set-ranges`, ...) plus an optional `Map` that reshapes the
-    payload. One table, two readers: this service and Sky's renderer-side
-    `Polyfill/IPC/Renderer/Shim.ts`.
+    `sky://decoration/set-ranges`, `sky://scm/command` (`SCMCommand`), ...) plus
+    an optional `Map` that reshapes the payload; `ChannelEvent` carries the
+    reshaper rows for the event families. One table, two readers: this service
+    and Sky's renderer-side `Polyfill/IPC/Renderer/Shim.ts`.
+
+- **Channel Registry and Service Redirects.**
+
+    `Source/IPC/Channel.ts` mirrors the Common registry with 369 channel
+    entries (including the 22 newly added variants); `SkyEvent.ts` mirrors
+    `Common/IPC/SkyEvent.rs`, including `SCMCommand`. `Shim/ServiceRedirects.ts`
+    redirects `statusbar:*` / `$setStatusBarMessage` / `$disposeStatusBarMessage`
+    and `theme:*` / `workbenchTheme:*` calls onto Mountain's real `themes:*`
+    handlers and `$statusBar:*` effect router; `Shim/QuickInputRedirect.ts`
+    answers `quickInput:showQuickPick` / `quickInput:showInputBox` through the
+    workbench QuickInput service. `FileSystemProviderImplementation` implements
+    `exists` (`file:exists`), `rename` (`file:rename`) and `watch` (`WATCH` /
+    `UNWATCH`) against Mountain's commands.
 
 - **Cancellation.**
 
