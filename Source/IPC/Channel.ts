@@ -30,11 +30,17 @@ export default {
 
 	BrowserViewUpdateTheme: "browserView:updateTheme",
 
+	BrowserViewUpdateWindowConfiguration: "browserView:updateWindowConfiguration",
+
 	BrowserViewGroupGetBrowserViews: "browserViewGroup:getBrowserViews",
 
 	ChecksumChecksum: "checksum:checksum",
 
 	CocoonExtensionHostMessage: "cocoon:extensionHostMessage",
+
+	CocoonNotify: "cocoon:notify",
+
+	CocoonRequest: "cocoon:request",
 
 	CommandsExecute: "commands:execute",
 
@@ -105,6 +111,10 @@ export default {
 	DiagnosticsGetWorkspaceFileExtensions: "diagnostics:getWorkspaceFileExtensions",
 
 	DiagnosticsReportWorkspaceStats: "diagnostics:reportWorkspaceStats",
+
+	DialogShowOpenDialog: "dialog:showOpenDialog",
+
+	DialogShowSaveDialog: "dialog:showSaveDialog",
 
 	DownloadDownload: "download:download",
 
@@ -185,6 +195,10 @@ export default {
 	ExtensionsUninstall: "extensions:uninstall",
 
 	ExtensionsUpdateMetadata: "extensions:updateMetadata",
+
+	ExtensionsZip: "extensions:zip",
+
+	ExtensionZIP: "extension:zIP",
 
 	ExternalTerminalGetDefaultForPlatforms: "externalTerminal:getDefaultTerminalForPlatforms",
 
@@ -334,6 +348,18 @@ export default {
 
 	LifecycleWhenPhase: "lifecycle:whenPhase",
 
+	LocalPTYSetActive: "localPty:setActive",
+
+	LocalPTYSetCwd: "localPty:setCwd",
+
+	LocalPTYSetInteracted: "localPty:setInteracted",
+
+	LocalPTYSetShellIntegrationActive: "localPty:setShellIntegrationActive",
+
+	LocalPTYShellExecutionEnd: "localPty:shellExecutionEnd",
+
+	LocalPTYShellExecutionStart: "localPty:shellExecutionStart",
+
 	LogCreateLogger: "log:createLogger",
 
 	LogRegisterLogger: "log:registerLogger",
@@ -412,6 +438,12 @@ export default {
 
 	NativeShowItemInFolder: "native:showItemInFolder",
 
+	NativeDialogParseDialogFilters: "nativeDialog:parseDialogFilters",
+
+	NativeDialogShowOpenDialog: "nativeDialog:showOpenDialog",
+
+	NativeHostCloseWindow: "nativeHost:closeWindow",
+
 	NativeHostGetEnvironmentPaths: "nativeHost:getEnvironmentPaths",
 
 	NativeHostGetWebSocketConfig: "nativeHost:getWebSocketConfig",
@@ -452,6 +484,8 @@ export default {
 
 	ProcessCreateTunnel: "process:createTunnel",
 
+	ProcessDestroyTunnel: "process:destroyTunnel",
+
 	ProcessGetArch: "process:getArch",
 
 	ProcessGetCPUInfo: "process:getCpuInfo",
@@ -463,6 +497,10 @@ export default {
 	ProcessGetPid: "process:getPid",
 
 	ProcessGetPlatform: "process:getPlatform",
+
+	ProcessSetAddress: "process:setAddress",
+
+	ProcessSetTunnelInUse: "process:setTunnelInUse",
 
 	ProcessStartTunnel: "process:startTunnel",
 
@@ -511,6 +549,8 @@ export default {
 	StorageGet: "storage:get",
 
 	StorageGetItems: "storage:getItems",
+
+	StorageGetValue: "storage:getValue",
 
 	StorageIsUsed: "storage:isUsed",
 
@@ -655,6 +695,10 @@ export default {
 	WorkingCopyIsDirty: "workingCopy:isDirty",
 
 	WorkingCopySetDirty: "workingCopy:setDirty",
+
+	WorkspaceFind: "workspace:find",
+
+	WorkspaceFindFiles: "workspace:findFiles",
 
 	WorkspaceOpenTextDocument: "workspace:openTextDocument",
 

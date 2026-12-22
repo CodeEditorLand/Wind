@@ -12,7 +12,7 @@
  * ## Limits
  *
  * - No `console.*` output; failures are observable only through performance marks, the fallback shim and a retry.
- * - `webFrame.setZoomLevel` is a no-op and `webUtils.getPathForFile` returns `file.name`.
+ * - `webFrame.setZoomLevel(level)` writes the `--zoom-level` CSS custom property on `document.documentElement` (the browser surface has no native zoom API); `webUtils.getPathForFile(file)` returns `file://<name>`.
  */
 
 import {
@@ -90,9 +90,22 @@ async function Run(): Promise<void> {
 				resolveConfiguration: async () => Configuration,
 			},
 
-			webFrame: { setZoomLevel: () => {} },
+			webFrame: {
+				setZoomLevel: (Level: number) => {
+					if (
+						typeof document !== "undefined" &&
+						document.documentElement
+					) {
+						document.documentElement.style.setProperty(
+							"--zoom-level",
 
-			webUtils: { getPathForFile: (file: File) => file.name },
+							String(Level),
+						);
+					}
+				},
+			},
+
+			webUtils: { getPathForFile: (file: File) => `file://${file.name}` },
 
 			ipcMessagePort: {
 				acquire: (ResponseChannel: string, Nonce: string) => {

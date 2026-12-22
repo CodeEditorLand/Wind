@@ -10,12 +10,12 @@
  *
  * - Default export `FileSystemProvider` is built by `buildFileSystemService()`: URI-string methods parse via `URI.parse`, call `MountainFileSystemProvider`, and rethrow failures through `toFileSystemProviderError`.
  * - Every Mountain call goes through `TauriInvoke("MountainIPCInvoke", { method, params })`; `params` is the single argument when one is passed, otherwise the argument array.
- * - `writeFile` decodes `Uint8Array` as text and sends a string; `mkdir` defaults `recursive` to `true`; `watch` registers via `WATCH` with `excludes: []` and `recursive: options?.recursive ?? true`, and `dispose()` sends `UNWATCH` once with the returned token.
+ * - `writeFile` sends the bytes as `{ buffer: number[] }` so binary content survives; `mkdir` defaults `recursive` to `true`; `exists` sends `file:exists` and returns `result === true`; `rename` sends `file:rename` with source and destination paths; `watch` registers via `WATCH` with `excludes: []` and `recursive: options?.recursive ?? true`, and `dispose()` sends `UNWATCH` once with the returned token.
  * - `MountainCommands` is re-exported.
  *
  * ## Limits
  *
- * - `writeFile` ignores `IFileWriteOptions`; content is round-tripped through UTF-8 text.
+ * - `writeFile` ignores `IFileWriteOptions` (Mountain's `file:write` always creates parents and overwrites).
  * - `readFile` accepts a base64 `{ buffer }` envelope (legacy string, `Uint8Array` or number array also accepted) and throws `UnknownFileSystemError` for other shapes; `readdir` and `stat` validate only the top-level result shape.
  * - `watch` swallows a synchronous `WATCH` failure by setting its handle to `null`; asynchronous watch errors are not surfaced.
  */
@@ -244,11 +244,12 @@ const createProvider = (
 			const path = uriToPath(uri);
 
 			try {
-				// Convert Uint8Array to string for Mountain
-				// Note: Mountain's file:write expects a string
-				const contentStr = new TextDecoder().decode(content);
-
-				await invoke(MountainCommands.WRITE, path, contentStr);
+				// Mountain's `file:write` accepts a `{ buffer: number[] }`
+				// envelope; sending bytes keeps binary content intact instead
+				// of round-tripping through UTF-8 text.
+				await invoke(MountainCommands.WRITE, path, {
+					buffer: Array.from(content),
+				});
 			} catch (error) {
 				throw toFileSystemProviderError(error, "writeFile", path);
 			}
@@ -261,6 +262,36 @@ const createProvider = (
 				await invoke(MountainCommands.DELETE, path);
 			} catch (error) {
 				throw toFileSystemProviderError(error, "delete", path);
+			}
+		}
+
+		async exists(uri: URI): Promise<boolean> {
+			const path = uriToPath(uri);
+
+			try {
+				const result = await invoke(MountainCommands.EXISTS, path);
+
+				return result === true;
+			} catch (error) {
+				throw toFileSystemProviderError(error, "exists", path);
+			}
+		}
+
+		async rename(source: URI, destination: URI): Promise<void> {
+			const sourcePath = uriToPath(source);
+
+			const destPath = uriToPath(destination);
+
+			try {
+				await invoke(MountainCommands.RENAME, sourcePath, destPath);
+			} catch (error) {
+				throw toFileSystemProviderError(
+					error,
+
+					"rename",
+
+					`${sourcePath} -> ${destPath}`,
+				);
 			}
 		}
 
@@ -470,6 +501,14 @@ function buildFileSystemService(): FileSystemProviderService {
 			}
 		},
 
+		exists: async (uri: string) => {
+			try {
+				return await provider.exists(ParseURI(uri));
+			} catch (error) {
+				throw toFileSystemProviderError(error, "exists", uri);
+			}
+		},
+
 		mkdir: async (uri: string, options = {}) => {
 			try {
 				await provider.mkdir(ParseURI(uri), options);
@@ -513,6 +552,24 @@ function buildFileSystemService(): FileSystemProviderService {
 			}
 		},
 
+		rename: async (source: string, destination: string) => {
+			try {
+				await provider.rename(
+					ParseURI(source),
+
+					ParseURI(destination),
+				);
+			} catch (error) {
+				throw toFileSystemProviderError(
+					error,
+
+					"rename",
+
+					`${source} -> ${destination}`,
+				);
+			}
+		},
+
 		rmdir: async (uri: string) => {
 			try {
 				await provider.rmdir(ParseURI(uri));
@@ -526,6 +583,14 @@ function buildFileSystemService(): FileSystemProviderService {
 				return await provider.stat(ParseURI(uri));
 			} catch (error) {
 				throw toFileSystemProviderError(error, "stat", uri);
+			}
+		},
+
+		watch: (uri: string, options = { recursive: true }) => {
+			try {
+				return provider.watch(ParseURI(uri), options);
+			} catch (error) {
+				throw toFileSystemProviderError(error, "watch", uri);
 			}
 		},
 

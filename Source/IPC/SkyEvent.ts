@@ -130,6 +130,8 @@ export default {
 
 	QuickPickShow: "sky://quickpick/show",
 
+	SCMCommand: "sky://scm/command",
+
 	SCMGroupChanged: "sky://scm/group/changed",
 
 	SCMProviderAdded: "sky://scm/provider/added",

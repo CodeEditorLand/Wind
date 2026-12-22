@@ -5,7 +5,7 @@
  *
  * ## Contract
  *
- * - Maps each operation (`COPY`, `DELETE`, `MKDIR`, `MOVE`, `READ`, `READDIR`, `RMDIR`, `STAT`, `UNWATCH`, `WATCH`, `WRITE`) to a channel value read from the generated `IPC/Channel.ts` mirror of `Element/Common/Configuration/Source/IPC/Channel.rs`.
+ * - Maps each operation (`COPY`, `DELETE`, `EXISTS`, `MKDIR`, `MOVE`, `READ`, `READDIR`, `RENAME`, `RMDIR`, `STAT`, `UNWATCH`, `WATCH`, `WRITE`) to a channel value read from the generated `IPC/Channel.ts` mirror of `Element/Common/Configuration/Source/IPC/Channel.rs`.
  * - `RMDIR` aliases `Channel.FileDelete` because Mountain has no separate `rmdir`.
  *
  * ## Limits
@@ -22,6 +22,8 @@ export const MountainCommands = {
 
 	DELETE: Channel.FileDelete,
 
+	EXISTS: Channel.FileExists,
+
 	MKDIR: Channel.FileMkdir,
 
 	MOVE: Channel.FileMove,
@@ -29,6 +31,8 @@ export const MountainCommands = {
 	READ: Channel.FileRead,
 
 	READDIR: Channel.FileReaddir,
+
+	RENAME: Channel.FileRename,
 
 	/** Mountain has no separate `rmdir`; delete handles both files and dirs. */
 	RMDIR: Channel.FileDelete,

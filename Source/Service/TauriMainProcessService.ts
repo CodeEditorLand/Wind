@@ -420,7 +420,7 @@ function _ResolveTierForRoute(RoutePrefix: string | null): string {
  */
 function _ResolveInvoke(): InvokeFn | undefined {
 
-	const Host = (globalThis as { window?: Record<string, any> }).window;
+	const Host = (globalThis as any).window;
 
 	if (Host === undefined) return undefined;
 

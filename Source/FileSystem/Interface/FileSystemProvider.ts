@@ -9,14 +9,18 @@
  * ## Contract
  *
  * - Every operation is plain async and takes URI strings; failures throw `FileSystemProviderError` subclasses whose `name` carries the VS Code error token.
- * - `readdir` resolves to `[name, FileType]` tuples; `stat` resolves to `{ type, size, ctime, mtime, permissions? }`; `mkdir` defaults `recursive` to `true` in the implementation.
+ * - `readdir` resolves to `[name, FileType]` tuples; `stat` resolves to `{ type, size, ctime, mtime, permissions? }`; `mkdir` defaults `recursive` to `true` in the implementation; `exists` resolves to a boolean; `rename` moves a path; `watch` registers a Mountain watcher and its disposable sends `file:unwatch`.
  *
  * ## Limits
  *
- * - Interface only; it defines no behaviour and does not expose watch/unwatch.
+ * - Interface only; it defines no behaviour.
  */
 
-import type { IFileSystemProvider } from "../Type/FileSystemType.js";
+import type {
+	IDisposable,
+	IFileSystemProvider,
+	IWatchOptions,
+} from "../Type/FileSystemType.js";
 
 // ============================================================================
 // Service Interface
@@ -64,6 +68,23 @@ export interface FileSystemProviderService {
 	 * @throws FileSystemProviderError
 	 */
 	readonly delete: (uri: string) => Promise<void>;
+
+	/**
+	 * Probe whether a file or directory exists
+	 * @param uri - URI of the file/directory to probe
+	 * @returns Promise resolving to `true` when the path exists
+	 * @throws FileSystemProviderError
+	 */
+	readonly exists: (uri: string) => Promise<boolean>;
+
+	/**
+	 * Rename/move a file or directory
+	 * @param source - Source URI
+	 * @param destination - Destination URI
+	 * @returns Promise that resolves when the rename is complete
+	 * @throws FileSystemProviderError
+	 */
+	readonly rename: (source: string, destination: string) => Promise<void>;
 
 	/**
 	 * Copy a file or directory
@@ -129,4 +150,17 @@ export interface FileSystemProviderService {
 
 		permissions?: number;
 	}>;
+
+	/**
+	 * Watch a file or directory for changes
+	 * @param uri - URI to watch
+	 * @param options - Watch options (`recursive` defaults to `true`)
+	 * @returns Disposable whose `dispose()` sends `file:unwatch`
+	 * @throws FileSystemProviderError
+	 */
+	readonly watch: (
+		uri: string,
+
+		options?: IWatchOptions,
+	) => IDisposable;
 }

@@ -10,8 +10,14 @@
  *   (`commands` -> `commands`), predicate prefixes (`localPty` -> `localPty`)
  *   resolve; an undeclared channel returns `null`.
  * - `ChannelEventBridge maps channel events to sky:// wires`: configuration,
- *   extension install/uninstall and lifecycle rows resolve to the `SkyEvent`
- *   wire names; an unknown channel or event returns `undefined`.
+ *   extension install/uninstall, lifecycle, storage and terminal-property rows
+ *   resolve to the `SkyEvent` wire names; an unknown channel or event returns
+ *   `undefined`.
+ * - `ChannelEventBridge reshapes Mountain payloads`: `localFilesystem.fileChange`
+ *   maps `{ kind, path }` to `IFileChange[]` (and passes a `changes` array
+ *   through), `storage.onDidChangeStorage` maps `{ key, deleted: true }` to
+ *   `{ changed: [], deleted: [key] }`, and `localPty.onDidChangeProperty` maps
+ *   `{ id, property, value }` to `{ id, property: { type, value } }`.
  * - `StubChannels is empty after the burn-down and HydrateStub still hydrates a
  *   row`: no stub rows remain (`StubChannels` has no keys, `policy`/`sign`
  *   undefined) while `HydrateStub` still turns a synthetic row into values,
@@ -86,11 +92,80 @@ describe("Wind bridge surfaces", () => {
 				?.Channel,
 		).toBe(SkyEvent.ExtensionsUninstalled);
 
+		expect(
+			ChannelEventBridge["storage"]?.["onDidChangeStorage"]?.Channel,
+		).toBe(SkyEvent.StorageChanged);
+
+		expect(
+			ChannelEventBridge["localPty"]?.["onDidChangeProperty"]?.Channel,
+		).toBe(SkyEvent.TerminalPropertyChanged);
+
+		expect(
+			ChannelEventBridge["extensions"]?.["onDidInstallExtensions"]
+				?.Channel,
+		).toBe(SkyEvent.ExtensionsInstalled);
+
 		expect(ChannelEventBridge["no-such-channel"]).toBeUndefined();
 
 		expect(
 			ChannelEventBridge["configuration"]?.["no-such-event"],
 		).toBeUndefined();
+	});
+
+	it("ChannelEventBridge reshapes Mountain payloads", () => {
+		expect(
+			ChannelEventBridge["localFilesystem"]?.["fileChange"]?.Map?.({
+				kind: "change",
+
+				path: "/a/b.txt",
+			}),
+		).toEqual([
+			{
+				resource: { path: "/a/b.txt", scheme: "file" },
+
+				type: 0,
+			},
+		]);
+
+		expect(
+			ChannelEventBridge["localFilesystem"]?.["fileChange"]?.Map?.({
+				changes: [{ type: 2 }],
+
+				handle: "7",
+			}),
+		).toEqual([{ type: 2 }]);
+
+		expect(
+			ChannelEventBridge["storage"]?.["onDidChangeStorage"]?.Map?.({
+				deleted: true,
+
+				key: "theme",
+
+				scope: "global",
+			}),
+		).toEqual({ changed: [], deleted: ["theme"] });
+
+		expect(
+			ChannelEventBridge["storage"]?.["onDidChangeStorage"]?.Map?.({
+				changed: [["theme", "dark"]],
+
+				deleted: [],
+			}),
+		).toEqual({ changed: [["theme", "dark"]], deleted: [] });
+
+		expect(
+			ChannelEventBridge["localPty"]?.["onDidChangeProperty"]?.Map?.({
+				id: 3,
+
+				property: 0,
+
+				value: "/tmp",
+			}),
+		).toEqual({
+			id: 3,
+
+			property: { type: "cwd", value: "/tmp" },
+		});
 	});
 
 	it("StubChannels is empty after the burn-down and HydrateStub still hydrates a row", async () => {

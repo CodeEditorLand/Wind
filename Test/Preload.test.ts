@@ -22,7 +22,7 @@
  *   `getPathForFile` returns `file://<name>`.
  * - `context.configuration adopts the host configuration`: `platform`, `arch`,
  *   `userEnv`, `versions` and `VSCODE_CWD` from
- *   `mountain_get_workbench_configuration` update `process`, and the result is
+ *   `MountainGetWorkbenchConfiguration` update `process`, and the result is
  *   cached.
  * - `MUST` fail on any violation; no silent skip.
  *
@@ -38,7 +38,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const CoreInvoke = vi.fn(
 	async (Command: string, _Args?: unknown): Promise<unknown> => {
-		if (Command === "mountain_get_workbench_configuration") {
+		if (Command === "MountainGetWorkbenchConfiguration") {
 			return {
 				VSCODE_CWD: "/work",
 

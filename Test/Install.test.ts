@@ -13,13 +13,16 @@
  * - `CreateProcess exposes browser-safe constants`: `platform`/`arch` `"web"`,
  *   `type` `"renderer"`, `execPath` `"/"`, `cwd()` `"/"`, `env` from
  *   `userEnv`, versions `node: "20.0.0"`, `electron: "0.0.0"`, `chrome` parsed
- *   from `navigator.userAgent`, no-op `on`, zeroed `getProcessMemoryInfo`,
- *   `shellEnv` `{}`.
+ *   from `navigator.userAgent`, no-op `on`, zeroed `getProcessMemoryInfo` when
+ *   no Tauri invoke is reachable, `shellEnv` resolving `userEnv`.
  * - `Install single-flights, installs window.vscode and sets
  *   polyfillInstalled`: `window.vscode` has `ipcRenderer`/`process`/`context`/
  *   `webFrame`/`webUtils`/`ipcMessagePort`, `window.preloadGlobals` is set,
  *   `window.__WIND_PRELOAD_READY__` and `window.polyfillInstalled` are true, and
- *   a second `Install()` call does not re-run `ResolveConfiguration`.
+ *   a second `Install()` call does not re-run `ResolveConfiguration`;
+ *   `webFrame.setZoomLevel(1.5)` writes `--zoom-level` on
+ *   `document.documentElement` and `webUtils.getPathForFile` returns
+ *   `file://<name>`.
  * - `Install falls back on failure, never rejects and retries later`: a failing
  *   `ResolveConfiguration` installs the `Fallback` shim, leaves
  *   `polyfillInstalled` unset, and a later call retries and succeeds.
@@ -39,6 +42,8 @@ import { CreateProcess } from "../Source/Function/Install/Function/CreateProcess
 import { Fallback } from "../Source/Function/Install/Function/Fallback.js";
 
 const ResolveConfiguration = vi.fn();
+
+const SetProperty = vi.fn();
 
 vi.mock("../Source/Function/Install/Function/ResolveConfiguration.js", () => ({
 	ResolveConfiguration: (...Args: unknown[]) => ResolveConfiguration(...Args),
@@ -71,6 +76,16 @@ beforeEach(() => {
 	});
 
 	(globalThis as any).window = FakeWindow();
+
+	SetProperty.mockClear();
+
+	Object.defineProperty(globalThis, "document", {
+		configurable: true,
+
+		value: { documentElement: { style: { setProperty: SetProperty } } },
+
+		writable: true,
+	});
 });
 
 describe("Wind install pipeline", () => {
@@ -139,7 +154,7 @@ describe("Wind install pipeline", () => {
 			shared: 0,
 		});
 
-		await expect(Process.shellEnv()).resolves.toEqual({});
+		await expect(Process.shellEnv()).resolves.toEqual({ A: "1" });
 	});
 
 	it("Install single-flights, installs window.vscode and sets polyfillInstalled", async () => {
@@ -183,8 +198,12 @@ describe("Wind install pipeline", () => {
 		expect(Window.vscode.ipcRenderer).toEqual({ tag: "ipc" });
 
 		expect(Window.vscode.webUtils.getPathForFile({ name: "a.txt" })).toBe(
-			"a.txt",
+			"file://a.txt",
 		);
+
+		Window.vscode.webFrame.setZoomLevel(1.5);
+
+		expect(SetProperty).toHaveBeenCalledWith("--zoom-level", "1.5");
 
 		expect(Window.preloadGlobals).toBeDefined();
 

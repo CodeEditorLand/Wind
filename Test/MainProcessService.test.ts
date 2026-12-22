@@ -19,6 +19,9 @@
  * - `call on a routed channel forwards to MountainIPCInvoke`: `commands`
  *   `execute` invokes `MountainIPCInvoke` with `method: "commands:execute"`,
  *   `params: ["arg"]` and a string `correlationId` beside them.
+ * - `call resolves invoke from __TAURI_INTERNALS__ when no global API exists`:
+ *   a host exposing only `window.__TAURI_INTERNALS__.invoke` still routes
+ *   `commands:execute` through `MountainIPCInvoke`.
  * - `call on an unknown channel misses without invoking`: an undeclared channel
  *   with no route and no stub returns `undefined` and sends no
  *   `MountainIPCInvoke`.
@@ -190,6 +193,24 @@ describe("TauriMainProcessService", () => {
 		expect(Call?.Args?.["params"]).toEqual(["arg"]);
 
 		expect(typeof Call?.Args?.["correlationId"]).toBe("string");
+	});
+
+	it("call resolves invoke from __TAURI_INTERNALS__ when no global API exists", async () => {
+		(globalThis as any).window = {
+			__TAURI_INTERNALS__: { invoke: Invoke },
+		};
+
+		expect(
+			await new TauriMainProcessService(1)
+				.getChannel("commands")
+				.call("execute", ["arg"]),
+		).toBe("mountain-result");
+
+		const Call = Calls.find((Each) => Each.Command === "MountainIPCInvoke");
+
+		expect(Call?.Args?.["method"]).toBe("commands:execute");
+
+		expect(Call?.Args?.["params"]).toEqual(["arg"]);
 	});
 
 	it("call on an unknown channel misses without invoking", async () => {

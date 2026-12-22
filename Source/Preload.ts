@@ -7,8 +7,8 @@
  *
  * - On a Tauri host (`window.__TAURI__` defined), installs `window.vscode = Globals` and dispatches `land-preload-ready`; on any other host it logs a skip and installs nothing.
  * - `ipcRenderer.invoke` forwards to Tauri's `invoke`; `on`/`once` register a listener per call tracked by identity; `removeListener` and `removeAllListeners` dispose the matching registrations.
- * - `ipcMessagePort.acquire(responseChannel, nonce)` creates a `MessageChannel`, posts `port2` to the window under `nonce`, sends Ready (byte 2), treats a message longer than 1 byte as the init data, forwards it to Mountain as `cocoon:extensionHostMessage`, and replies Initialized (byte 1).
- * - `process` starts from `navigator` observations and adopts `platform`, `arch`, `userEnv`, `versions` and `cwd` from `mountain_get_workbench_configuration` when `context.configuration()` resolves.
+ * - `ipcMessagePort.acquire(responseChannel, nonce)` creates a `MessageChannel`, posts `port2` to the window under `nonce`, sends Ready (byte 2), treats a message longer than 1 byte as the init data, forwards it to Mountain as `cocoon:extensionHostMessage`, and replies Initialized (byte 1). Replies from Cocoon arrive on the `cocoon:extensionHostReply` Tauri event, subscribed through `__TAURI__.event.listen` or the imported `listen` when only `__TAURI_INTERNALS__` exists.
+ * - `process` starts from `navigator` observations and adopts `platform`, `arch`, `userEnv`, `versions` and `cwd` from `MountainGetWorkbenchConfiguration` when `context.configuration()` resolves.
  * - `_PreloadShimLog` sends one `RenderDevLog` invoke tagged `preload-shim` when a Tauri invoke is reachable.
  *
  * ## Limits
@@ -201,7 +201,8 @@ const ipcMessagePort = {
 			// for relay to Cocoon via gRPC. Mountain will handle decoding.
 			const Invoke =
 				(window as any).__TAURI__?.core?.invoke ??
-				(window as any).__TAURI__?.invoke;
+				(window as any).__TAURI__?.invoke ??
+				(window as any).__TAURI_INTERNALS__?.invoke;
 
 			if (typeof Invoke === "function") {
 				Invoke("MountainIPCInvoke", {
@@ -324,19 +325,21 @@ const ipcMessagePort = {
 			}
 		};
 
-		// Listen for Cocoon → workbench messages via Tauri events
+		// Listen for Cocoon → workbench messages via Tauri events. The global
+		// `__TAURI__.event.listen` exists only with `withGlobalTauri`; the
+		// imported `listen` reaches `__TAURI_INTERNALS__` in every Tauri v2 page.
 		const TauriListen = (window as any).__TAURI__?.event?.listen;
 
-		if (typeof TauriListen === "function") {
-			TauriListen(
-				"cocoon:extensionHostReply",
+		const OnReply = (Event: { payload?: { data?: number[] } }) => {
+			if (Event?.payload?.data) {
+				port1.postMessage(new Uint8Array(Event.payload.data));
+			}
+		};
 
-				(Event: { payload: { data: number[] } }) => {
-					if (Event?.payload?.data) {
-						port1.postMessage(new Uint8Array(Event.payload.data));
-					}
-				},
-			).catch(() => {});
+		if (typeof TauriListen === "function") {
+			TauriListen("cocoon:extensionHostReply", OnReply).catch(() => {});
+		} else {
+			listen("cocoon:extensionHostReply", OnReply as any).catch(() => {});
 		}
 
 		// Send Ready after a tick so VS Code's onMessage listener is registered.
@@ -450,7 +453,7 @@ const process = {
 // Atom: Configuration (fetched from Mountain)
 // ============================================================================
 
-/** Cached result of `mountain_get_workbench_configuration`. */
+/** Cached result of `MountainGetWorkbenchConfiguration`. */
 let CachedConfiguration: any = null;
 
 /// Adopt the runtime facts Mountain reports once the sandbox configuration
@@ -491,7 +494,7 @@ const AdoptConfiguration = (Config: any): void => {
 	}
 };
 
-/** Configuration accessors backed by `mountain_get_workbench_configuration`. */
+/** Configuration accessors backed by `MountainGetWorkbenchConfiguration`. */
 const context = {
 
 	/** Fetch and cache the workbench configuration, adopting it into `process` on first success. */
@@ -500,7 +503,7 @@ const context = {
 
 		try {
 			const Config = await tauriInvoke(
-				"mountain_get_workbench_configuration",
+				"MountainGetWorkbenchConfiguration",
 			);
 
 			CachedConfiguration = Config;

@@ -23,14 +23,17 @@ Native File System
 
 ## Features
 
-- **File Operations**: Read, write, delete, copy, move files
+- **File Operations**: Read, write (byte-exact `{ buffer: number[] }`), delete,
+  exists, copy, move, rename files
 - **Directory Operations**: List contents, create, remove directories
 - **Metadata**: Get file statistics (size, type, timestamps)
 - **URI Handling**: Convert between VSCode URIs (`file:///path/to/file`) and
   file system paths
 - **Error Handling**: Comprehensive error types for different failure modes
-- **File Watching**: The URI-object provider registers `file:watch` and disposes
-  it through `file:unwatch`; Mountain emits changes as `sky://vfs/fileChange`
+- **File Watching**: The provider registers `file:watch` and disposes it through
+  `file:unwatch`; `FileSystemProvider.watch(uri, options)` exposes the same
+  disposable on the service interface; Mountain emits changes as
+  `sky://vfs/fileChange`
 - **Plain Async API**: File operations return plain `Promise`s and throw typed
   `FileSystemProviderError` subclasses
 
@@ -44,11 +47,13 @@ The service invokes these Mountain IPC commands. Channel names come from
 | Command        | Description                | Parameters                                                            |
 | -------------- | -------------------------- | --------------------------------------------------------------------- |
 | `file:read`    | Read file contents         | `path: string`                                                        |
-| `file:write`   | Write file contents        | `path: string`, `content: string`                                     |
+| `file:write`   | Write file contents        | `path: string`, `content: string \| { buffer: number[] }`              |
 | `file:stat`    | Get file metadata          | `path: string`                                                        |
+| `file:exists`  | Probe whether a path exists| `path: string`                                                        |
 | `file:delete`  | Delete file/directory      | `path: string`                                                        |
 | `file:copy`    | Copy file/directory        | `source: string`, `destination: string`                               |
 | `file:move`    | Move/rename file/directory | `source: string`, `destination: string`                               |
+| `file:rename`  | Rename file/directory      | `source: string`, `destination: string`                               |
 | `file:mkdir`   | Create directory           | `path: string`, `recursive: boolean`                                  |
 | `file:readdir` | List directory contents    | `path: string`                                                        |
 | `file:watch`   | Register a file watcher    | `path: string`, `options: { recursive: boolean, excludes: string[] }` |
@@ -193,9 +198,10 @@ the provider for file operations.
 
 ## Future Enhancements
 
-- **File Watching**: Expose the provider's `watch()` on the service interface
-  and surface asynchronous watch errors
-- **Binary File Support**: Add specialized binary file read/write operations
+- **Watch errors**: Surface asynchronous watch errors instead of swallowing
+  them
+- **Binary file helpers**: Add dedicated `readBinary`/`writeBinary` entry
+  points over Mountain's `file:readBinary`/`file:writeBinary` commands
 - **Search**: Implement recursive file search functionality
 - **Permissions**: Add more granular permission checking
 

@@ -6,14 +6,18 @@
  * ## Contract
  *
  * - `MountainCommands maps every file operation to a generated Channel value`:
- *   COPY/DELETE/MKDIR/MOVE/READ/READDIR/STAT/UNWATCH/WATCH/WRITE equal the
- *   matching `Channel.File*` entries, and `RMDIR` aliases `DELETE` =
+ *   COPY/DELETE/EXISTS/MKDIR/MOVE/READ/READDIR/RENAME/STAT/UNWATCH/WATCH/WRITE
+ *   equal the matching `Channel.File*` entries, and `RMDIR` aliases `DELETE` =
  *   `Channel.FileDelete`.
  * - `readFile forwards file:read with one path param and decodes a string`:
  *   `MountainIPCInvoke` gets `{ method: Channel.FileRead, params: "/a/b.txt" }`
  *   and the result decodes to the UTF-8 bytes.
- * - `writeFile forwards file:write with path and text`: params are
- *   `["/a/b.txt", "hi"]`.
+ * - `writeFile forwards file:write with path and a byte buffer`: params are
+ *   `["/a/b.txt", { buffer: [104, 105] }]`.
+ * - `exists, rename and watch forward file:exists/file:rename/file:watch`:
+ *   `exists` returns the boolean result, `rename` sends both paths, and
+ *   `watch` registers with `{ excludes: [], recursive: true }` while
+ *   `dispose()` sends `file:unwatch` with the returned handle.
  * - `stat and readdir map Mountain shapes to VS Code shapes`: `is_file` ->
  *   `FileType.File`, `is_directory` -> `FileType.Directory`, `size`/`created`/
  *   `modified` -> `size`/`ctime`/`mtime`; directory entries become
@@ -28,7 +32,8 @@
  * ## Limits
  *
  * - Mocks `@tauri-apps/api/core` `invoke`; no real Mountain process is
- *   exercised. `watch`/`unwatch` stream callbacks are not covered here.
+ *   exercised. Watch event delivery (`sky://vfs/fileChange`) is not covered
+ *   here; only the `file:watch`/`file:unwatch` request pairs are.
  */
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -64,6 +69,10 @@ const Invoke = vi.fn(
 		const Method = String(Args?.["method"] ?? "");
 
 		if (Method === "file:read") return "hello";
+
+		if (Method === "file:exists") return true;
+
+		if (Method === "file:watch") return "7";
 
 		if (Method === "file:stat") {
 			return {
@@ -106,6 +115,8 @@ describe("Wind file system provider", () => {
 
 		expect(MountainCommands.DELETE).toBe(Channel.FileDelete);
 
+		expect(MountainCommands.EXISTS).toBe(Channel.FileExists);
+
 		expect(MountainCommands.MKDIR).toBe(Channel.FileMkdir);
 
 		expect(MountainCommands.MOVE).toBe(Channel.FileMove);
@@ -113,6 +124,8 @@ describe("Wind file system provider", () => {
 		expect(MountainCommands.READ).toBe(Channel.FileRead);
 
 		expect(MountainCommands.READDIR).toBe(Channel.FileReaddir);
+
+		expect(MountainCommands.RENAME).toBe(Channel.FileRename);
 
 		expect(MountainCommands.STAT).toBe(Channel.FileStat);
 
@@ -139,7 +152,7 @@ describe("Wind file system provider", () => {
 		});
 	});
 
-	it("writeFile forwards file:write with path and text", async () => {
+	it("writeFile forwards file:write with path and a byte buffer", async () => {
 		await FileSystemProvider.writeFile(
 			"file:///a/b.txt",
 
@@ -149,8 +162,46 @@ describe("Wind file system provider", () => {
 		expect(Invoke).toHaveBeenCalledWith("MountainIPCInvoke", {
 			method: Channel.FileWrite,
 
-			params: ["/a/b.txt", "hi"],
+			params: ["/a/b.txt", { buffer: [104, 105] }],
 		});
+	});
+
+	it("exists, rename and watch forward file:exists/file:rename/file:watch", async () => {
+		expect(await FileSystemProvider.exists("file:///a/b.txt")).toBe(true);
+
+		expect(Invoke).toHaveBeenCalledWith("MountainIPCInvoke", {
+			method: Channel.FileExists,
+
+			params: "/a/b.txt",
+		});
+
+		await FileSystemProvider.rename("file:///a", "file:///b");
+
+		expect(Invoke).toHaveBeenCalledWith("MountainIPCInvoke", {
+			method: Channel.FileRename,
+
+			params: ["/a", "/b"],
+		});
+
+		const Watcher = FileSystemProvider.watch("file:///a");
+
+		await vi.waitFor(() =>
+			expect(Invoke).toHaveBeenCalledWith("MountainIPCInvoke", {
+				method: Channel.FileWatch,
+
+				params: ["/a", { excludes: [], recursive: true }],
+			}),
+		);
+
+		Watcher.dispose();
+
+		await vi.waitFor(() =>
+			expect(Invoke).toHaveBeenCalledWith("MountainIPCInvoke", {
+				method: Channel.FileUnwatch,
+
+				params: "7",
+			}),
+		);
 	});
 
 	it("stat and readdir map Mountain shapes to VS Code shapes", async () => {

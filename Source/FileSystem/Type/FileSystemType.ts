@@ -8,7 +8,7 @@
  * ## Contract
  *
  * - Declares `IStat`, `IFileWriteOptions`, `IWatchOptions`, `IDisposable`, `IFileSystemProvider`, `FileSystemError` and `FileSystemErrorCode`.
- * - `IFileSystemProvider` operates on `URI` objects; `watch` is optional; `stat` returns `IStat`; `mkdir` takes `{ recursive: boolean }` when options are supplied.
+ * - `IFileSystemProvider` operates on `URI` objects; `watch` is optional; `stat` returns `IStat`; `mkdir` takes `{ recursive: boolean }` when options are supplied; `exists` probes a path and `rename` moves it to a new path.
  * - `FileSystemError` sets `name = "FileSystemError"` and exposes the supplied `FileSystemErrorCode` as `code`.
  * - `FileSystemErrorCode` is a string enum: `FileNotFound`, `FileExists`, `NoPermissions`, `InvalidPath`, `NotSupported`, `Unknown`.
  *
@@ -134,6 +134,21 @@ export interface IFileSystemProvider {
 	 * @returns Promise that resolves when deletion is complete
 	 */
 	delete: (uri: URI) => Promise<void>;
+
+	/**
+	 * Probe whether a path exists without collapsing I/O errors to `false`.
+	 * @param uri - URI of the file/directory to probe
+	 * @returns Promise resolving to `true` when the path exists
+	 */
+	exists: (uri: URI) => Promise<boolean>;
+
+	/**
+	 * Rename/move a file or directory
+	 * @param source - Source URI
+	 * @param destination - Destination URI
+	 * @returns Promise that resolves when the rename is complete
+	 */
+	rename: (source: URI, destination: URI) => Promise<void>;
 
 	/**
 	 * Copy a file or directory
