@@ -18,6 +18,7 @@
  * - Fetch or IPC failure falls back to defaults or empty paths so the workbench boots degraded rather than failing.
  * - Optional `product.json` fields (`quality`, `embedderIdentifier`) are included only when they are strings.
  * - Does not surface errors to the caller; diagnostics go through `DevLog` performance marks only.
+ * - Degraded-mode path fallbacks (`/`, `/tmp`, `/tmp/.fiddee`) stay POSIX-shaped: the host OS is known (see `HostIsWindows`) but `%TEMP%`/`%USERPROFILE%` are not observable from the webview, and Mountain's IPC supplies the native paths whenever it answers. `userEnv.PATH` is the one host-specific value and is selected per host OS.
  */
 
 import Channel from "../../../IPC/Channel.js";
@@ -28,6 +29,18 @@ const DevLog = (Tag: string, ..._Args: unknown[]): void => {
 	try {
 		performance.mark(`land:config:${Tag}`);
 	} catch {}
+};
+
+/**
+ * Whether the webview/browser host is Windows, inferred from
+ * `navigator.platform` (the same heuristic Wind's Preload uses). This module
+ * runs before the sandbox `process` exists, so `process.platform` is not
+ * available here.
+ */
+const HostIsWindows = (): boolean => {
+	if (typeof navigator === "undefined") return false;
+
+	return (navigator.platform || "").toLowerCase().includes("win");
 };
 
 /**
@@ -280,6 +293,19 @@ export async function ResolveConfiguration(): Promise<ISandboxConfiguration> {
 	// (e.g., .../logs/20260410T105248) with window1/ already created.
 	// Use it directly - no additional timestamp nesting needed.
 	const LogsLocation = Paths.logsPath || undefined;
+
+	// `homeDir` is a native path: `/home/<name>` on POSIX and
+	// `C:\Users\<name>` on Windows. Split on both separators so the account
+	// name is not the whole path on Windows; trailing separators are dropped
+	// so a root (`/` or `C:\`) still yields the `"user"` fallback.
+	const HomeName = Paths.homeDir
+		?.replace(/[\\/]+$/, "")
+		.split(/[\\/]/)
+		.pop();
+
+	// A drive root (`C:`) or POSIX root (`""`) has no account name.
+	const UserName =
+		HomeName && !/^[A-Za-z]:$/.test(HomeName) ? HomeName : "user";
 
 	return {
 		accessibilitySupport: false,
@@ -640,9 +666,13 @@ export async function ResolveConfiguration(): Promise<ISandboxConfiguration> {
 		userEnv: {
 			HOME: Paths.homeDir || "/",
 
-			PATH: "/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+			// Windows PATH entries are `;`-separated native directories; the
+			// POSIX list is only valid on POSIX hosts.
+			PATH: HostIsWindows()
+				? "C:\\Windows\\System32;C:\\Windows;C:\\Windows\\System32\\Wbem"
+				: "/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
 
-			USER: Paths.homeDir?.split("/").pop() || "user",
+			USER: UserName,
 
 			VSCODE_DEV: "true",
 		},
