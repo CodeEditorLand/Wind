@@ -220,6 +220,8 @@ export default {
 
 	TreeViewRefresh: "sky://tree-view/refresh",
 
+	TreeViewResolveDropFileData: "sky://tree-view/resolveDropFileData",
+
 	TreeViewRestoreState: "sky://tree-view/restore-state",
 
 	TreeViewReveal: "sky://tree-view/reveal",
