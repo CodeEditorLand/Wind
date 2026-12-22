@@ -266,6 +266,8 @@ export default {
 
 	WebviewRegisterCustomEditor: "sky://webview/registerCustomEditor",
 
+	WebviewRegisterSerializer: "sky://webview/registerSerializer",
+
 	WebviewRegisterView: "sky://webview/registerView",
 
 	WebviewReveal: "sky://webview/reveal",
@@ -286,6 +288,8 @@ export default {
 
 	WebviewUnregisterCustomEditor: "sky://webview/unregisterCustomEditor",
 
+	WebviewUnregisterSerializer: "sky://webview/unregisterSerializer",
+
 	WebviewUnregisterView: "sky://webview/unregisterView",
 
 	WebviewUpdateView: "sky://webview/updateView",
@@ -305,6 +309,8 @@ export default {
 	WorkspaceSaveAll: "sky://workspace/saveAll",
 
 	WorkspaceSaveAs: "sky://workspace/saveAs",
+
+	WorkspaceTrustChanged: "sky://workspace/trustChanged",
 
 	WorkSpacesChanged: "sky://workspaces/changed",
 

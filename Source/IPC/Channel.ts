@@ -2,14 +2,6 @@
 // TS mirror of Element/Common/Configuration/Source/IPC/Channel.rs (single source of truth; add entries there, never here).
 
 export default {
-	IUserDataSyncResourceProviderGetProfiles: "IUserDataSyncResourceProviderService:getRemoteSyncedProfiles",
-
-	NativeMCPDiscoveryHelperLoad: "NativeMcpDiscoveryHelper:load",
-
-	UserInterfaceShowOpenDialog: "UserInterface.ShowOpenDialog",
-
-	UserInterfaceShowSaveDialog: "UserInterface.ShowSaveDialog",
-
 	AuthCreateSession: "auth:createSession",
 
 	AuthGetSessions: "auth:getSessions",
@@ -130,21 +122,9 @@ export default {
 
 	EnvironmentGet: "environment:get",
 
+	ExtensionZIP: "extension:zIP",
+
 	ExtensionGalleryManifestSet: "extensionGalleryManifest:setExtensionGalleryManifest",
-
-	ExtensionLockAcquire: "extensionLock:acquire",
-
-	ExtensionLockRelease: "extensionLock:release",
-
-	ExtensionTipsServiceWorkspaces: "extensionTipsService:getAllWorkSpacesTips",
-
-	ExtensionTipsServiceConfig: "extensionTipsService:getConfigBasedTips",
-
-	ExtensionTipsServiceImportant: "extensionTipsService:getImportantExecutableBasedTips",
-
-	ExtensionTipsServiceForExecutable: "extensionTipsService:getImportantExecutableBasedTipsForExecutable",
-
-	ExtensionTipsServiceOther: "extensionTipsService:getOtherExecutableBasedTips",
 
 	ExtensionHostDebugServiceAttachSession: "extensionhostdebugservice:attachSession",
 
@@ -153,6 +133,20 @@ export default {
 	ExtensionHostDebugServiceReload: "extensionhostdebugservice:reload",
 
 	ExtensionHostDebugServiceTerminateSession: "extensionhostdebugservice:terminateSession",
+
+	ExtensionHostStarterCreateExtensionHost: "extensionHostStarter:createExtensionHost",
+
+	ExtensionHostStarterGetExitInfo: "extensionHostStarter:getExitInfo",
+
+	ExtensionHostStarterKill: "extensionHostStarter:kill",
+
+	ExtensionHostStarterStart: "extensionHostStarter:start",
+
+	ExtensionHostStarterWaitForExit: "extensionHostStarter:waitForExit",
+
+	ExtensionLockAcquire: "extensionLock:acquire",
+
+	ExtensionLockRelease: "extensionLock:release",
 
 	ExtensionsActivate: "extensions:activate",
 
@@ -192,13 +186,25 @@ export default {
 
 	ExtensionsSearch: "extensions:search",
 
+	ExtensionsSetDisabled: "extensions:setDisabled",
+
+	ExtensionsSetEnabled: "extensions:setEnabled",
+
 	ExtensionsUninstall: "extensions:uninstall",
 
 	ExtensionsUpdateMetadata: "extensions:updateMetadata",
 
 	ExtensionsZip: "extensions:zip",
 
-	ExtensionZIP: "extension:zIP",
+	ExtensionTipsServiceWorkspaces: "extensionTipsService:getAllWorkSpacesTips",
+
+	ExtensionTipsServiceConfig: "extensionTipsService:getConfigBasedTips",
+
+	ExtensionTipsServiceImportant: "extensionTipsService:getImportantExecutableBasedTips",
+
+	ExtensionTipsServiceForExecutable: "extensionTipsService:getImportantExecutableBasedTipsForExecutable",
+
+	ExtensionTipsServiceOther: "extensionTipsService:getOtherExecutableBasedTips",
 
 	ExternalTerminalGetDefaultForPlatforms: "externalTerminal:getDefaultTerminalForPlatforms",
 
@@ -222,9 +228,9 @@ export default {
 
 	FileReadBinary: "file:readBinary",
 
-	FileReadFile: "file:readFile",
-
 	FileReaddir: "file:readdir",
+
+	FileReadFile: "file:readFile",
 
 	FileRealpath: "file:realpath",
 
@@ -281,6 +287,8 @@ export default {
 	HistoryGoForward: "history:goForward",
 
 	HistoryPush: "history:push",
+
+	IUserDataSyncResourceProviderGetProfiles: "IUserDataSyncResourceProviderService:getRemoteSyncedProfiles",
 
 	KeybindingAdd: "keybinding:add",
 
@@ -348,6 +356,54 @@ export default {
 
 	LifecycleWhenPhase: "lifecycle:whenPhase",
 
+	LocalPTYAcknowledgeDataEvent: "localPty:acknowledgeDataEvent",
+
+	LocalPTYAttachToProcess: "localPty:attachToProcess",
+
+	LocalPTYCreateProcess: "localPty:createProcess",
+
+	LocalPTYDetachFromProcess: "localPty:detachFromProcess",
+
+	LocalPTYDispose: "localPty:dispose",
+
+	LocalPTYFreePortKillProcess: "localPty:freePortKillProcess",
+
+	LocalPTYGetBackendOS: "localPty:getBackendOS",
+
+	LocalPTYGetDefaultSystemShell: "localPty:getDefaultSystemShell",
+
+	LocalPTYGetEnvironment: "localPty:getEnvironment",
+
+	LocalPTYGetLatency: "localPty:getLatency",
+
+	LocalPTYGetPerformanceMarks: "localPty:getPerformanceMarks",
+
+	LocalPTYGetProfiles: "localPty:getProfiles",
+
+	LocalPTYGetRevivedPTYNewID: "localPty:getRevivedPtyNewId",
+
+	LocalPTYGetTerminalLayoutInfo: "localPty:getTerminalLayoutInfo",
+
+	LocalPTYInput: "localPty:input",
+
+	LocalPTYInstallAutoReply: "localPty:installAutoReply",
+
+	LocalPTYListProcesses: "localPty:listProcesses",
+
+	LocalPTYOrphanQuestionReply: "localPty:orphanQuestionReply",
+
+	LocalPTYProcessBinary: "localPty:processBinary",
+
+	LocalPTYReduceConnectionGraceTime: "localPty:reduceConnectionGraceTime",
+
+	LocalPTYRefreshProperty: "localPty:refreshProperty",
+
+	LocalPTYResize: "localPty:resize",
+
+	LocalPTYReviveTerminalProcesses: "localPty:reviveTerminalProcesses",
+
+	LocalPTYSerializeTerminalState: "localPty:serializeTerminalState",
+
 	LocalPTYSetActive: "localPty:setActive",
 
 	LocalPTYSetCwd: "localPty:setCwd",
@@ -356,9 +412,27 @@ export default {
 
 	LocalPTYSetShellIntegrationActive: "localPty:setShellIntegrationActive",
 
+	LocalPTYSetTerminalLayoutInfo: "localPty:setTerminalLayoutInfo",
+
 	LocalPTYShellExecutionEnd: "localPty:shellExecutionEnd",
 
 	LocalPTYShellExecutionStart: "localPty:shellExecutionStart",
+
+	LocalPTYShutdown: "localPty:shutdown",
+
+	LocalPTYSpawn: "localPty:spawn",
+
+	LocalPTYStart: "localPty:start",
+
+	LocalPTYUninstallAllAutoReplies: "localPty:uninstallAllAutoReplies",
+
+	LocalPTYUpdateIcon: "localPty:updateIcon",
+
+	LocalPTYUpdateProperty: "localPty:updateProperty",
+
+	LocalPTYUpdateTitle: "localPty:updateTitle",
+
+	LocalPTYWrite: "localPty:write",
 
 	LogCreateLogger: "log:createLogger",
 
@@ -434,6 +508,8 @@ export default {
 
 	MountainGetStatus: "mountain_get_status",
 
+	MountainInvoke: "MountainIPCInvoke",
+
 	NativeOpenExternal: "native:openExternal",
 
 	NativeShowItemInFolder: "native:showItemInFolder",
@@ -444,13 +520,185 @@ export default {
 
 	NativeHostCloseWindow: "nativeHost:closeWindow",
 
+	NativeHostExit: "nativeHost:exit",
+
+	NativeHostFindFreePort: "nativeHost:findFreePort",
+
+	NativeHostFocusWindow: "nativeHost:focusWindow",
+
+	NativeHostGetActiveWindowID: "nativeHost:getActiveWindowId",
+
+	NativeHostGetCurrentThermalState: "nativeHost:getCurrentThermalState",
+
+	NativeHostGetCursorScreenPoint: "nativeHost:getCursorScreenPoint",
+
 	NativeHostGetEnvironmentPaths: "nativeHost:getEnvironmentPaths",
 
+	NativeHostGetOSColorScheme: "nativeHost:getOSColorScheme",
+
+	NativeHostGetOSProperties: "nativeHost:getOSProperties",
+
+	NativeHostGetOSStatistics: "nativeHost:getOSStatistics",
+
+	NativeHostGetOSVirtualMachineHint: "nativeHost:getOSVirtualMachineHint",
+
+	NativeHostGetProcessID: "nativeHost:getProcessId",
+
+	NativeHostGetSystemIdleState: "nativeHost:getSystemIdleState",
+
+	NativeHostGetSystemIdleTime: "nativeHost:getSystemIdleTime",
+
 	NativeHostGetWebSocketConfig: "nativeHost:getWebSocketConfig",
+
+	NativeHostGetWindowCount: "nativeHost:getWindowCount",
+
+	NativeHostGetWindows: "nativeHost:getWindows",
+
+	NativeHostHasClipboard: "nativeHost:hasClipboard",
+
+	NativeHostHasWSLFeatureInstalled: "nativeHost:hasWSLFeatureInstalled",
+
+	NativeHostInstallShellCommand: "nativeHost:installShellCommand",
+
+	NativeHostIsAdmin: "nativeHost:isAdmin",
+
+	NativeHostIsFullScreen: "nativeHost:isFullScreen",
+
+	NativeHostIsMaximized: "nativeHost:isMaximized",
+
+	NativeHostIsOnBatteryPower: "nativeHost:isOnBatteryPower",
+
+	NativeHostIsPortFree: "nativeHost:isPortFree",
+
+	NativeHostIsPowerSaveBlockerStarted: "nativeHost:isPowerSaveBlockerStarted",
+
+	NativeHostIsRunningUnderARM64Translation: "nativeHost:isRunningUnderARM64Translation",
+
+	NativeHostIsWindowAlwaysOnTop: "nativeHost:isWindowAlwaysOnTop",
+
+	NativeHostKillProcess: "nativeHost:killProcess",
+
+	NativeHostLoadCertificates: "nativeHost:loadCertificates",
+
+	NativeHostLookupAuthorization: "nativeHost:lookupAuthorization",
+
+	NativeHostLookupKerberosAuthorization: "nativeHost:lookupKerberosAuthorization",
+
+	NativeHostMaximizeWindow: "nativeHost:maximizeWindow",
+
+	NativeHostMergeAllWindowTabs: "nativeHost:mergeAllWindowTabs",
+
+	NativeHostMinimizeWindow: "nativeHost:minimizeWindow",
+
+	NativeHostMoveItemToTrash: "nativeHost:moveItemToTrash",
+
+	NativeHostMoveWindowTabToNewWindow: "nativeHost:moveWindowTabToNewWindow",
+
+	NativeHostMoveWindowTop: "nativeHost:moveWindowTop",
+
+	NativeHostNewWindowTab: "nativeHost:newWindowTab",
+
+	NativeHostNotifyReady: "nativeHost:notifyReady",
+
+	NativeHostOnDidChangeMaximizeState: "nativeHost:onDidChangeMaximizeState",
+
+	NativeHostOpenAgentsWindow: "nativeHost:openAgentsWindow",
+
+	NativeHostOpenAuxiliaryWindow: "nativeHost:openAuxiliaryWindow",
+
+	NativeHostOpenDevTools: "nativeHost:openDevTools",
+
+	NativeHostOpenDevToolsWindow: "nativeHost:openDevToolsWindow",
+
+	NativeHostOpenExternal: "nativeHost:openExternal",
+
+	NativeHostPickFileAndOpen: "nativeHost:pickFileAndOpen",
+
+	NativeHostPickFileFolderAndOpen: "nativeHost:pickFileFolderAndOpen",
+
+	NativeHostPickFolderAndOpen: "nativeHost:pickFolderAndOpen",
+
+	NativeHostPickWorkspaceAndOpen: "nativeHost:pickWorkspaceAndOpen",
+
+	NativeHostPositionWindow: "nativeHost:positionWindow",
+
+	NativeHostQuit: "nativeHost:quit",
+
+	NativeHostReadClipboardBuffer: "nativeHost:readClipboardBuffer",
+
+	NativeHostReadClipboardFindText: "nativeHost:readClipboardFindText",
+
+	NativeHostReadClipboardText: "nativeHost:readClipboardText",
+
+	NativeHostReadImage: "nativeHost:readImage",
+
+	NativeHostRelaunch: "nativeHost:relaunch",
+
+	NativeHostReload: "nativeHost:reload",
+
+	NativeHostResolveProxy: "nativeHost:resolveProxy",
+
+	NativeHostSaveWindowSplash: "nativeHost:saveWindowSplash",
+
+	NativeHostSetBackgroundThrottling: "nativeHost:setBackgroundThrottling",
+
+	NativeHostSetDocumentEdited: "nativeHost:setDocumentEdited",
+
+	NativeHostSetMinimumSize: "nativeHost:setMinimumSize",
+
+	NativeHostSetRepresentedFilename: "nativeHost:setRepresentedFilename",
+
+	NativeHostSetTitle: "nativeHost:setTitle",
+
+	NativeHostSetWindowAlwaysOnTop: "nativeHost:setWindowAlwaysOnTop",
+
+	NativeHostShowItemInFolder: "nativeHost:showItemInFolder",
+
+	NativeHostShowMessageBox: "nativeHost:showMessageBox",
+
+	NativeHostShowNextWindowTab: "nativeHost:showNextWindowTab",
+
+	NativeHostShowOpenDialog: "nativeHost:showOpenDialog",
+
+	NativeHostShowPreviousWindowTab: "nativeHost:showPreviousWindowTab",
+
+	NativeHostShowSaveDialog: "nativeHost:showSaveDialog",
+
+	NativeHostStartPowerSaveBlocker: "nativeHost:startPowerSaveBlocker",
+
+	NativeHostStopPowerSaveBlocker: "nativeHost:stopPowerSaveBlocker",
+
+	NativeHostToggleDevTools: "nativeHost:toggleDevTools",
+
+	NativeHostToggleFullScreen: "nativeHost:toggleFullScreen",
+
+	NativeHostToggleWindowAlwaysOnTop: "nativeHost:toggleWindowAlwaysOnTop",
+
+	NativeHostToggleWindowTabsBar: "nativeHost:toggleWindowTabsBar",
+
+	NativeHostTriggerPaste: "nativeHost:triggerPaste",
+
+	NativeHostUninstallShellCommand: "nativeHost:uninstallShellCommand",
+
+	NativeHostUnmaximizeWindow: "nativeHost:unmaximizeWindow",
+
+	NativeHostUpdateTouchBar: "nativeHost:updateTouchBar",
+
+	NativeHostUpdateWindowAccentColor: "nativeHost:updateWindowAccentColor",
+
+	NativeHostUpdateWindowControls: "nativeHost:updateWindowControls",
+
+	NativeHostWriteClipboardBuffer: "nativeHost:writeClipboardBuffer",
+
+	NativeHostWriteClipboardFindText: "nativeHost:writeClipboardFindText",
+
+	NativeHostWriteClipboardText: "nativeHost:writeClipboardText",
 
 	NativeManagedSettingsGetManagedSettings: "nativeManagedSettings:getManagedSettings",
 
 	NativeManagedSettingsUpdatePolicyDefinitions: "nativeManagedSettings:updatePolicyDefinitions",
+
+	NativeMCPDiscoveryHelperLoad: "NativeMcpDiscoveryHelper:load",
 
 	NotificationEndProgress: "notification:endProgress",
 
@@ -530,9 +778,19 @@ export default {
 
 	SearchClearCache: "search:clearCache",
 
+	SearchFileSearch: "search:fileSearch",
+
 	SearchFindFiles: "search:findFiles",
 
 	SearchFindInFiles: "search:findInFiles",
+
+	SearchOnDidChangeResult: "search:onDidChangeResult",
+
+	SearchSearchFile: "search:searchFile",
+
+	SearchSearchText: "search:searchText",
+
+	SearchTextSearch: "search:textSearch",
 
 	SharedWebContentExtractorReadImage: "sharedWebContentExtractor:readImage",
 
@@ -582,6 +840,8 @@ export default {
 
 	TerminalHide: "terminal:hide",
 
+	TerminalLayoutInfo: "terminal:layoutInfo",
+
 	TerminalSendText: "terminal:sendText",
 
 	TerminalShow: "terminal:show",
@@ -591,6 +851,8 @@ export default {
 	TestClearResults: "test:clearResults",
 
 	TestGetResults: "test:getResults",
+
+	TextOpen: "text:open",
 
 	TextFileRead: "textFile:read",
 
@@ -636,6 +898,8 @@ export default {
 
 	UpdateSetInternalOrg: "update:setInternalOrg",
 
+	URLOpenExternal: "url:openExternal",
+
 	URLRegisterExternalURIOpener: "url:registerExternalUriOpener",
 
 	URLHandlerCreate: "urlHandler:create",
@@ -661,6 +925,10 @@ export default {
 	UserDataSyncUtilFormatting: "userDataSyncUtil:resolveFormattingOptions",
 
 	UserDataSyncUtilKeybindings: "userDataSyncUtil:resolveUserKeybindings",
+
+	UserInterfaceShowOpenDialog: "UserInterface.ShowOpenDialog",
+
+	UserInterfaceShowSaveDialog: "UserInterface.ShowSaveDialog",
 
 	UtilityProcessWorkerCreate: "utilityProcessWorker:createWorker",
 
@@ -729,6 +997,8 @@ export default {
 	WorkSpacesGetWorkSpaceFolders: "workspaces:getWorkspaceFolders",
 
 	WorkSpacesGetWorkSpaceIdentifier: "workspaces:getWorkspaceIdentifier",
+
+	WorkspacesGetWorkSpaceName: "workspaces:getWorkSpaceName",
 
 	WorkSpacesOnDidChangeWorkSpaceFolders: "workspaces:onDidChangeWorkspaceFolders",
 
