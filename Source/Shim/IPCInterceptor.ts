@@ -8,6 +8,7 @@
  * - When `Gate.IsEnabled` is false, `createInterceptedInvoke` returns the original invoke unchanged and `Intercept` forwards to it.
  * - Only `command === "MountainIPCInvoke"` with a non-empty `args.method` is intercepted; every other command passes through.
  * - `SWALLOW` routes to `RedirectBus` and never calls the original; `MIXED` routes to `RedirectBus` and fires the original without awaiting it; `DISCARD` returns `null`; `PASSTHROUGH` and any unknown action call the original.
+ * - The `SwallowMap.decide` call receives the intercepted `params` array, so a rule's parameter-aware condition sees the arguments.
  *
  * ## Limits
  *
@@ -43,7 +44,9 @@ const Intercept = async (
 		return originalInvoke(method, params);
 	}
 
-	switch ((SwallowMap.decide(method) satisfies SwallowDecision).action) {
+	switch (
+		(SwallowMap.decide(method, params) satisfies SwallowDecision).action
+	) {
 		case "SWALLOW":
 			// Land handles it. VS Code NEVER sees this event.
 			return RedirectBus.route(method, params);

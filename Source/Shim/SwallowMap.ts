@@ -5,14 +5,14 @@
  *
  * ## Contract
  *
- * - `SwallowMap.decide(method)` returns the action and redirect target of the first matching rule in insertion order, or `{ action: "PASSTHROUGH", redirectTo: "None" }` when none match.
+ * - `SwallowMap.decide(method, params?)` returns the action and redirect target of the first matching rule in insertion order, or `{ action: "PASSTHROUGH", redirectTo: "None" }` when none match; a rule's optional `condition` receives `method` and `params` (default `[]`).
  * - `SwallowMap.load(rules)` replaces the ruleset; `loadDefaults()` loads only the generated provider rules (`Generated/SwallowRules.ts`), which cover the built-in status bar, SCM, search, terminal, output, file system, notification, dialog, quick input, keybinding, theme, configuration, telemetry, gallery and product families.
  * - `shouldSwallow` is true for `SWALLOW` and `DISCARD`; `redirectTarget` returns the rule's target for `SWALLOW` and `MIXED` and `"None"` otherwise.
  * - A pattern starting with `^` or containing `.*` is compiled as a `RegExp`; any other pattern is a prefix match.
  *
  * ## Limits
  *
- * - `decide` passes an empty `params` array to `rule.condition`, so conditions that inspect parameters never see them.
+ * - A throwing `condition` propagates out of `decide`; conditions are trusted. The generated ruleset carries no conditions, so parameter-aware conditions only apply to rules loaded through `load`.
  * - An invalid regular expression skips that rule silently.
  * - `loadDefaults()` trusts `Generated/SwallowRules.ts` to carry every built-in family; a missing provider row means that family passes through.
  */
@@ -37,7 +37,7 @@ class SwallowMap {
 	 * Decide what to do with a given method.
 	 * @param method - IPC method name (e.g., "statusbar:set")
 	 */
-	static decide(method: string): SwallowDecision {
+	static decide(method: string, params: unknown[] = []): SwallowDecision {
 		for (let i = 0; i < this.rules.length; i++) {
 			const rule = this.rules[i];
 
@@ -62,7 +62,7 @@ class SwallowMap {
 
 			if (matches) {
 				// Check optional runtime condition
-				if (rule.condition && !rule.condition(method, [])) {
+				if (rule.condition && !rule.condition(method, params)) {
 					continue; // condition failed - try next rule
 				}
 
@@ -81,8 +81,8 @@ class SwallowMap {
 	/**
 	 * Quick check: should this method be swallowed (or discarded)?
 	 */
-	static shouldSwallow(method: string): boolean {
-		const decision = this.decide(method);
+	static shouldSwallow(method: string, params: unknown[] = []): boolean {
+		const decision = this.decide(method, params);
 
 		return decision.action === "SWALLOW" || decision.action === "DISCARD";
 	}
@@ -90,15 +90,15 @@ class SwallowMap {
 	/**
 	 * Quick check: should this method pass through to VS Code?
 	 */
-	static shouldPassthrough(method: string): boolean {
-		return this.decide(method).action === "PASSTHROUGH";
+	static shouldPassthrough(method: string, params: unknown[] = []): boolean {
+		return this.decide(method, params).action === "PASSTHROUGH";
 	}
 
 	/**
 	 * Get the redirect target for a method, or "None" if not swallowed.
 	 */
-	static redirectTarget(method: string): string {
-		const decision = this.decide(method);
+	static redirectTarget(method: string, params: unknown[] = []): string {
+		const decision = this.decide(method, params);
 
 		if (decision.action === "SWALLOW" || decision.action === "MIXED") {
 			return decision.redirectTo;
@@ -110,8 +110,12 @@ class SwallowMap {
 	/**
 	 * Check if a specific action is the decision for a method.
 	 */
-	static is(method: string, action: SwallowAction): boolean {
-		return this.decide(method).action === action;
+	static is(
+		method: string,
+		action: SwallowAction,
+		params: unknown[] = [],
+	): boolean {
+		return this.decide(method, params).action === action;
 	}
 
 	/**

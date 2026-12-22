@@ -5,7 +5,7 @@
  *
  * ## Contract
  *
- * - `RegisterServiceRedirects() -> void` registers RedirectBus handlers for `configuration:*`, `keybinding:*` and `notification:*` that forward the intercepted method and parameter array unchanged to `MountainIPCInvoke`.
+ * - `RegisterServiceRedirects() -> void` registers RedirectBus handlers for `configuration:*`, `keybinding:*`, `notification:*`, `product:*`, `extensionGallery:*` and `extensionsGallery:*` that forward the intercepted method and parameter array unchanged to `MountainIPCInvoke`.
  * - `dialog:showOpenDialog` and `showOpenDialog` map to `UserInterface.ShowOpenDialog`; `dialog:showSaveDialog` and `showSaveDialog` map to `UserInterface.ShowSaveDialog`.
  * - `$setStatusBarMessage` and `$disposeStatusBarMessage` forward to Mountain's `DispatchFrontendCommand` Tauri command (the `Track/Effect/CreateEffectForRequest/StatusBar` effect router), with the parameter array as `Argument`.
  * - `statusbar:*` maps onto the same effect router's `$statusBar:*` methods: `statusbar:set`/`create`/`set-entry` -> `$statusBar:set-entry`, `statusbar:update` -> `$statusBar:update`, `statusbar:dispose`/`dispose-entry` -> `$statusBar:dispose-entry`, `statusbar:set-message`/`dispose-message` keep their names; an unknown suffix maps to `$statusBar:<suffix>`.
@@ -16,9 +16,9 @@
  * ## Limits
  *
  * - Unknown `dialog:*` submethods resolve `undefined` (the bus's no-handler fallback).
- * - Does not implement `product:*` or `extensionGallery:*`/`extensionsGallery:*`: Mountain has no `product:` dispatch arm and only an `extensionGalleryManifest:` channel (not the gallery family), so those swallowed calls stay unanswered until a Mountain handler exists.
+ * - Unknown `product:*`, `extensionGallery:*` or `extensionsGallery:*` submethods resolve `undefined`: Mountain answers `Method not found` and `InvokeMountain` folds the rejected invoke into `undefined`.
  *
- * Because: the generated SwallowMap routes these families to Wind, but without a RedirectBus handler their calls resolved `undefined`; Mountain already owns the matching handlers for configuration/keybinding/notification, the UserInterface dialog methods, the `themes:*` family and the `$statusBar:*`/`$setStatusBarMessage`/`$disposeStatusBarMessage` effect router (`DispatchFrontendCommand`).
+ * Because: the generated SwallowMap routes these families to Wind, but without a RedirectBus handler their calls resolved `undefined`; Mountain owns the matching handlers for configuration/keybinding/notification, the UserInterface dialog methods, the `themes:*` family, the `$statusBar:*`/`$setStatusBarMessage`/`$disposeStatusBarMessage` effect router (`DispatchFrontendCommand`), the `product:*` configuration/system-version family (`Product::ProductRouter`) and the `extensionGallery:*`/`extensionsGallery:*` gallery family (`Extensions::GalleryManifest`).
  */
 
 import { invoke as TauriInvoke } from "@tauri-apps/api/core";
@@ -157,7 +157,14 @@ const ForwardTheme = (Method: string, Params: unknown[]): Promise<unknown> => {
 /** Register the Mountain-forwarding handlers for swallowed workbench families. */
 export default function RegisterServiceRedirects(): void {
 
-	for (const Pattern of ["configuration:", "keybinding:", "notification:"]) {
+	for (const Pattern of [
+		"configuration:",
+		"keybinding:",
+		"notification:",
+		"product:",
+		"extensionGallery:",
+		"extensionsGallery:",
+	]) {
 		RedirectBus.register({
 			handle: (Method, Params) => InvokeMountain(Method, Params),
 
