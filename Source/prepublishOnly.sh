@@ -38,17 +38,9 @@ if [ "${NODE_ENV:-}" != "production" ] || [ "${TAURI_ENV_DEBUG:-}" = "true" ]; t
 	On=true
 fi
 
-# Cache busting: when the caller supplies no digest (Rest Watch passes one),
-# use a fresh timestamp so a rebuilt tree never reuses an old cache name.
-if [ -z "${Increment:-}" ]; then
-	Increment="$(date -u +%Y%m%d%H%M%S)"
-fi
-
-if [ "${NODE_ENV:-}" = "production" ]; then
-	Increment="PRODUCTION-${Increment}"
-else
-	Increment="DEVELOPMENT-${Increment}"
-fi
+# Cache busting: the canonical `__INCREMENT__` shape (prefix, supplied digest
+# or fallback) lives in Configuration/Increment.js.
+Increment="$(node "$(dirname "$0")/Configuration/Increment.CLI.js")"
 
 # Stage 1: configuration modules (`Source/Configuration/**` -> `Configuration/`).
 "$RestBinary" Compile \
@@ -58,6 +50,10 @@ fi
 	--Target esnext \
 	--Generated \
 	--Exclude "node_modules,.d.ts"
+
+# The compiled Configuration/Defines.js imports `./Increment.js`; keep the
+# canonical module beside it in the generated configuration tree.
+cp Source/Configuration/Increment.js Configuration/Increment.js
 
 # Stage 2: production sources (`Source/**` -> `Target/`), minus the build-only
 # configuration files. The define vocabulary mirrors `ResolveDefines` in
