@@ -8,7 +8,7 @@
  * ## Contract
  *
  * - Declares `IStat`, `IFileWriteOptions`, `IWatchOptions`, `IDisposable`, `IFileSystemProvider`, `FileSystemError` and `FileSystemErrorCode`.
- * - `IFileSystemProvider` operates on `URI` objects; `watch` is optional; `stat` returns `IStat`; `mkdir` takes `{ recursive: boolean }` when options are supplied; `exists` probes a path and `rename` moves it to a new path.
+ * - `IFileSystemProvider` operates on `URI` objects; `watch` is optional; `stat` returns `IStat`; `mkdir` takes `{ recursive: boolean }` when options are supplied; `exists` probes a path; `rename` moves it to a new path; `renameFileAtomic` replaces an existing target unless `{ overwrite: false }`; `readBinary`/`writeBinary` move raw bytes; `realpath` resolves a path to its canonical `URI`.
  * - `FileSystemError` sets `name = "FileSystemError"` and exposes the supplied `FileSystemErrorCode` as `code`.
  * - `FileSystemErrorCode` is a string enum: `FileNotFound`, `FileExists`, `NoPermissions`, `InvalidPath`, `NotSupported`, `Unknown`.
  *
@@ -129,6 +129,21 @@ export interface IFileSystemProvider {
 	) => Promise<void>;
 
 	/**
+	 * Read raw file contents as binary data (`file:readBinary`).
+	 * @param uri - URI of the file to read
+	 * @returns Promise resolving to the file bytes
+	 */
+	readBinary: (uri: URI) => Promise<Uint8Array>;
+
+	/**
+	 * Write raw bytes to a file (`file:writeBinary`).
+	 * @param uri - URI of the file to write
+	 * @param content - Raw bytes to write
+	 * @returns Promise that resolves when write is complete
+	 */
+	writeBinary: (uri: URI, content: Uint8Array) => Promise<void>;
+
+	/**
 	 * Delete a file or directory
 	 * @param uri - URI of the file/directory to delete
 	 * @returns Promise that resolves when deletion is complete
@@ -149,6 +164,27 @@ export interface IFileSystemProvider {
 	 * @returns Promise that resolves when the rename is complete
 	 */
 	rename: (source: URI, destination: URI) => Promise<void>;
+
+	/**
+	 * Rename/move a file or directory, optionally replacing an existing target
+	 * (`file:renameFileAtomic`).
+	 * @param source - Source URI
+	 * @param destination - Destination URI
+	 * @param options - `overwrite` defaults to `true`
+	 * @returns Promise that resolves when the rename is complete
+	 */
+	renameFileAtomic: (
+		source: URI,
+		destination: URI,
+		options?: { overwrite?: boolean },
+	) => Promise<void>;
+
+	/**
+	 * Resolve a path to its canonical URI (`file:realpath`).
+	 * @param uri - URI of the path to canonicalize
+	 * @returns Promise resolving to the canonical URI
+	 */
+	realpath: (uri: URI) => Promise<URI>;
 
 	/**
 	 * Copy a file or directory

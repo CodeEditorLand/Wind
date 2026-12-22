@@ -14,7 +14,9 @@
  *   = true`): `PASSTHROUGH` forwards `method`/`params` to the original invoke;
  *   `DISCARD` returns `null` without invoking; `SWALLOW` returns the
  *   `RedirectBus` handler result and never invokes the original; `MIXED`
- *   returns the handler result and fires the original without awaiting it.
+ *   returns the handler result and fires the original without awaiting it; a
+ *   parameter-aware rule condition receives the real `params` from both
+ *   `SwallowMap.decide` and `Intercept`.
  * - `RedirectBus registers, replaces, routes and unregisters handlers`: first
  *   matching handler wins; no handler resolves `undefined`; `unregister`
  *   removes the handler.
@@ -46,6 +48,8 @@ afterEach(() => {
 	RedirectBus.unregister("statusbar:");
 
 	RedirectBus.unregister("discard:");
+
+	RedirectBus.unregister("param:");
 
 	vi.restoreAllMocks();
 });
@@ -148,7 +152,38 @@ describe("Wind shim", () => {
 			Intercept("statusbar:set", ["x"], Original as any),
 		).resolves.toBe("land-result");
 
-		expect(Original).toHaveBeenCalledTimes(2);
+		SwallowMap.load([
+			{
+				action: "SWALLOW",
+				condition: (_method, params) => params[0] === "yes",
+				pattern: "param:",
+				redirectTo: "Wind",
+			},
+		]);
+
+		Bus.register({
+			handle: async () => "param-result",
+
+			pattern: "param:",
+		});
+
+		expect(SwallowMap.decide("param:thing", ["no"]).action).toBe(
+			"PASSTHROUGH",
+		);
+
+		expect(SwallowMap.decide("param:thing", ["yes"]).action).toBe(
+			"SWALLOW",
+		);
+
+		await expect(
+			Intercept("param:thing", ["no"], Original as any),
+		).resolves.toBe("original");
+
+		await expect(
+			Intercept("param:thing", ["yes"], Original as any),
+		).resolves.toBe("param-result");
+
+		expect(Original).toHaveBeenCalledTimes(3);
 	});
 
 	it("RedirectBus registers, replaces, routes and unregisters handlers", async () => {

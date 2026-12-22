@@ -13,7 +13,7 @@
  *
  * ## Limits
  *
- * - `webFrame.setZoomLevel` writes the `--zoom-level` CSS custom property rather than calling a native zoom API.
+ * - `webFrame.setZoomLevel` caches the level, writes the `--zoom-level` CSS custom property as a browser fallback, and forwards `window:setZoom` to Mountain through `MountainIPCInvoke`; `webFrame.getZoomLevel` returns the cached level and `webFrame.readZoomLevel` queries `window:getZoom`.
  * - `webUtils.getPathForFile` returns `file://<name>`, not a host filesystem path.
  * - `process.on` is a no-op, and `getProcessMemoryInfo` resolves zeroed figures when the invoke fails.
  * - `ipcRenderer.on` and `once` return the internal subscription record; `once` also passes the whole event when the payload is falsy.
@@ -22,6 +22,8 @@
 import { invoke as tauriInvoke } from "@tauri-apps/api/core";
 
 import { emit, listen } from "@tauri-apps/api/event";
+
+import Channel from "./IPC/Channel.js";
 
 // ============================================================================
 // Atom: Subscription registry
@@ -362,16 +364,47 @@ const ipcMessagePort = {
 // Atom: WebFrame
 // ============================================================================
 
-/** Zoom control surface that writes the `--zoom-level` CSS custom property. */
+/** Last zoom level applied through `webFrame.setZoomLevel`. */
+let CachedZoomLevel = 0;
+
+/** Zoom control surface: native `window:setZoom` through Mountain with the `--zoom-level` CSS custom property as fallback. */
 const webFrame = {
 
 	setZoomLevel: (level: number) => {
-		// Tauri doesn't have direct webFrame control, use CSS transform
+		CachedZoomLevel = level;
+
+		// CSS fallback for hosts without the Mountain zoom command.
 		document.documentElement.style.setProperty(
 			"--zoom-level",
 
 			String(level),
 		);
+
+		void tauriInvoke("MountainIPCInvoke", {
+			method: Channel.WindowSetZoom,
+
+			params: [level],
+		}).catch(() => {});
+	},
+
+	getZoomLevel: () => CachedZoomLevel,
+
+	readZoomLevel: async () => {
+		try {
+			const Level = await tauriInvoke<number>("MountainIPCInvoke", {
+				method: Channel.WindowGetZoom,
+
+				params: [],
+			});
+
+			if (typeof Level === "number" && Number.isFinite(Level)) {
+				CachedZoomLevel = Level;
+
+				return Level;
+			}
+		} catch {}
+
+		return CachedZoomLevel;
 	},
 };
 
@@ -480,6 +513,10 @@ const AdoptConfiguration = (Config: any): void => {
 				process.versions[Key] = Value;
 			}
 		}
+	}
+
+	if (typeof Config.zoomLevel === "number" && Number.isFinite(Config.zoomLevel)) {
+		CachedZoomLevel = Config.zoomLevel;
 	}
 
 	const Cwd =

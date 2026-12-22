@@ -12,13 +12,15 @@
  * ## Limits
  *
  * - No `console.*` output; failures are observable only through performance marks, the fallback shim and a retry.
- * - `webFrame.setZoomLevel(level)` writes the `--zoom-level` CSS custom property on `document.documentElement` (the browser surface has no native zoom API); `webUtils.getPathForFile(file)` returns `file://<name>`.
+ * - `webFrame.setZoomLevel(level)` caches the level, writes the `--zoom-level` CSS custom property on `document.documentElement`, and forwards `window:setZoom` to Mountain when Tauri invoke is reachable; `webFrame.getZoomLevel()` returns the cached level and `webFrame.readZoomLevel()` queries `window:getZoom`. `webUtils.getPathForFile(file)` returns `file://<name>`.
  */
 
 import {
 	InstallDisposableLeakTracker,
 	IsLeakTrackingEnabled,
 } from "../../../Service/DisposableLeakTracker.js";
+
+import Channel from "../../../IPC/Channel.js";
 
 import { CreateProcess } from "./CreateProcess.js";
 
@@ -32,6 +34,43 @@ const _Trace = (Message: string): void => {
 	try {
 		performance.mark(`land:install:${Message}`);
 	} catch {}
+};
+
+/** Resolve the host's Tauri invoke function, or `undefined` outside Tauri. */
+const ResolveInvoke = ():
+	| ((Command: string, Args?: Record<string, unknown>) => Promise<unknown>)
+
+	| undefined => {
+
+	if (typeof window === "undefined") return undefined;
+
+	const Host = window as any;
+
+	const Invoke =
+		Host.__TAURI__?.core?.invoke ??
+		Host.__TAURI__?.invoke ??
+		Host.__TAURI_INTERNALS__?.invoke;
+
+	return typeof Invoke === "function" ? Invoke : undefined;
+};
+
+/** Forward one `window:*` zoom command to Mountain when Tauri is reachable. */
+const InvokeWindowZoom = (
+	Method: typeof Channel.WindowSetZoom | typeof Channel.WindowGetZoom,
+
+	Params: unknown[],
+): Promise<unknown> => {
+	const Invoke = ResolveInvoke();
+
+	if (Invoke === undefined) return Promise.resolve(undefined);
+
+	try {
+		return Promise.resolve(
+			Invoke("MountainIPCInvoke", { method: Method, params: Params }),
+		);
+	} catch {
+		return Promise.resolve(undefined);
+	}
 };
 
 /** Resolves configuration, attaches the globals, and falls back on failure before rethrowing. */
@@ -56,6 +95,13 @@ async function Run(): Promise<void> {
 		let IPCRenderer: unknown;
 
 		const Process = CreateProcess(Configuration);
+
+		/** Last zoom level applied through `webFrame.setZoomLevel`. */
+		let CachedZoomLevel =
+			typeof Configuration.zoomLevel === "number" &&
+			Number.isFinite(Configuration.zoomLevel)
+				? Configuration.zoomLevel
+				: 0;
 
 		const preloadGlobals = {
 			get ipcRenderer(): unknown {
@@ -92,6 +138,8 @@ async function Run(): Promise<void> {
 
 			webFrame: {
 				setZoomLevel: (Level: number) => {
+					CachedZoomLevel = Level;
+
 					if (
 						typeof document !== "undefined" &&
 						document.documentElement
@@ -102,6 +150,33 @@ async function Run(): Promise<void> {
 							String(Level),
 						);
 					}
+
+					void InvokeWindowZoom(Channel.WindowSetZoom, [Level]).catch(
+						() => {},
+					);
+				},
+
+				getZoomLevel: () => CachedZoomLevel,
+
+				readZoomLevel: async () => {
+					try {
+						const Level = await InvokeWindowZoom(
+							Channel.WindowGetZoom,
+
+							[],
+						);
+
+						if (
+							typeof Level === "number" &&
+							Number.isFinite(Level)
+						) {
+							CachedZoomLevel = Level;
+
+							return Level;
+						}
+					} catch {}
+
+					return CachedZoomLevel;
 				},
 			},
 

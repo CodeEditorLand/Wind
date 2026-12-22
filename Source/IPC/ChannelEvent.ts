@@ -5,11 +5,12 @@
  *
  * ## Contract
  *
- * - `ChannelEventBridge` maps a channel name to its event methods, each holding a `sky://` wire name and an optional `Map(Payload) -> unknown`.
+ * - `ChannelEventBridge` maps a channel name to its event methods, each holding a `sky://` wire name and an optional `Map(Payload, Argument?) -> unknown`.
  * - The channel → event → wire rows come from `Generated/ChannelEvent.ts` (`ChannelEventRows`), derived by `Maintain Codegen Sync` from `SkyEvent.rs`, `Channel.rs` and the Mountain `sky://` emit sites, merged with the authored `ExtraRows` for Mountain-emitted events the generated bindings do not yet carry: `extensions.onDidInstallExtensions`/`onInstallExtension`/`onUninstallExtension`, `file.fileChange`, `localPty.onDidChangeProperty` and `storage.onDidChangeStorage`.
  * - Only payload reshapers are authored here (`Reshapers`): `localPty` maps Mountain payloads to VS Code shapes: `onProcessData` maps `{ id, data }` to `{ id, event: data ?? "" }`, `onProcessExit` maps `{ id, code }` to `{ id, event: code ?? 0 }`, `onProcessReady` maps `{ id, pid }` to `{ id, event: { cwd: "", pid: pid ?? 0, windowsPty: undefined } }`, and `onDidChangeProperty` maps `{ id, property, value }` to `{ id, property: { type, value } }`.
  * - `localFilesystem.fileChange`/`file.fileChange` maps `sky://vfs/fileChange` to VS Code's `IFileChange[]`: `{ kind, path }` becomes `[{ resource: { scheme: "file", path }, type }]` (`change`/`updated`=0, `create`/`created`/`added`=1, `delete`/`deleted`=2), and a payload that already carries a `changes` array is passed through.
- * - `storage.onDidChangeStorage` passes `{ changed, deleted }` arrays through unchanged, and maps Mountain's key-level `{ scope, key, deleted }` to `{ changed: [], deleted: [key] }` for deletions; a key-level update carries no value and is dropped (`undefined`).
+ * - When `listen(event, argument)` supplies a watcher filter (a sessionId, a handle, or `{ handle }`/`{ sessionId }`), file-change payloads are filtered: a payload `sessionId` must equal the token, a payload `handle` must equal the token or start with `<token>:`; payloads without either field pass through. Mountain's session-scoped `file:watch` handles are `<sessionId>:<requestId>`.
+ * - `storage.onDidChangeStorage` passes `{ changed, deleted }` arrays through unchanged, and maps Mountain's key-level `{ scope, key, deleted, value }` to `{ changed: [[key, value]], deleted: [] }` for updates and `{ changed: [], deleted: [key] }` for deletions; a key-level update without a `value` field is dropped (`undefined`).
  * - `extensions` install/uninstall events reshape `{ identifier, location, version }` to VS Code's install/uninstall event shapes.
  * - Each `Map` returns `undefined` when the payload lacks the fields its target shape needs.
  *
@@ -17,7 +18,7 @@
  *
  * - Without an entry the subscription has no wire and never fires; no channel server exists, so Tauri `app.emit` events are the only substrate.
  * - Shared by `Service/TauriMainProcessService.ts` and Sky's `Polyfill/IPC/Renderer/Shim.ts` so both see the same table.
- * - `storage.onDidChangeStorage` cannot surface a key-level update's new value because Mountain's `sky://storage/changed` payload omits it.
+ * - The watcher filter needs the subscriber's `listen` argument to be forwarded to `Map`; `TauriChannel.listen` and Rest's binary-IPC bridge both do so.
  */
 
 import { ChannelEventRows } from "./Generated/ChannelEvent.js";
@@ -31,15 +32,76 @@ type ChannelEventBridgeEntry = {
 	Channel: string;
 
 	/** Optional payload reshaper from the Tauri payload to the renderer service shape. */
-	Map?: (Payload: unknown) => unknown;
+	Map?: (Payload: unknown, Argument?: unknown) => unknown;
 };
 
+/** Extract the watcher filter token from a channel `listen` argument. */
+function WatchFilterToken(Argument: unknown): string | undefined {
+	if (typeof Argument === "string" && Argument) return Argument;
+
+	if (typeof Argument === "number") return String(Argument);
+
+	if (Array.isArray(Argument)) {
+		return WatchFilterToken(Argument[0]);
+	}
+
+	if (Argument && typeof Argument === "object") {
+		const Obj = Argument as { handle?: unknown; sessionId?: unknown };
+
+		if (typeof Obj.handle === "string" && Obj.handle) return Obj.handle;
+
+		if (typeof Obj.handle === "number") return String(Obj.handle);
+
+		if (typeof Obj.sessionId === "string" && Obj.sessionId)
+			return Obj.sessionId;
+	}
+
+	return undefined;
+}
+
+/** Whether a file-change payload belongs to the watcher/session `Argument` names. */
+function MatchesWatchFilter(
+	Payload: { handle?: unknown; sessionId?: unknown },
+
+	Argument: unknown,
+): boolean {
+	const Token = WatchFilterToken(Argument);
+
+	if (!Token) return true;
+
+	if (
+		typeof Payload.sessionId === "string" ||
+		typeof Payload.sessionId === "number"
+	) {
+		return String(Payload.sessionId) === Token;
+	}
+
+	const Handle =
+		typeof Payload.handle === "string"
+			? Payload.handle
+			: typeof Payload.handle === "number"
+				? String(Payload.handle)
+				: undefined;
+
+	if (Handle === undefined) return true;
+
+	return Handle === Token || Handle.startsWith(`${Token}:`);
+}
+
 /** Map a `sky://vfs/fileChange` payload to VS Code's `IFileChange[]`. */
-function MapFileChanges(Payload: unknown): unknown {
+function MapFileChanges(Payload: unknown, Argument?: unknown): unknown {
 
 	if (!Payload || typeof Payload !== "object") return undefined;
 
-	const Obj = Payload as { changes?: unknown; kind?: unknown; path?: unknown };
+	const Obj = Payload as {
+		changes?: unknown;
+		handle?: unknown;
+		kind?: unknown;
+		path?: unknown;
+		sessionId?: unknown;
+	};
+
+	if (!MatchesWatchFilter(Obj, Argument)) return undefined;
 
 	// `MainThreadFileSystemShape.$onFileSystemChange` forwards an already
 	// shaped batch as `{ changes, handle }`.
@@ -123,20 +185,29 @@ function MapProcessProperty(Payload: unknown): unknown {
 function MapStorageChange(Payload: unknown): unknown {
 	if (!Payload || typeof Payload !== "object") return undefined;
 
-	const Obj = Payload as { changed?: unknown; deleted?: unknown; key?: unknown };
+	const Obj = Payload as {
+		changed?: unknown;
+		deleted?: unknown;
+		key?: unknown;
+		value?: unknown;
+	};
 
 	// Already in the workbench shape (e.g. forwarded `storage:onDidChangeItems`
 	// arguments).
 	if (Array.isArray(Obj.changed) || Array.isArray(Obj.deleted)) return Payload;
 
 	// Mountain's `StorageProvider` emits one key per event:
-	// `{ scope, key, deleted }`.
+	// `{ scope, key, deleted, value }`.
 	if (typeof Obj.key === "string") {
 		if (Obj.deleted === true) {
 			return { changed: [], deleted: [Obj.key] };
 		}
 
-		// A non-delete event carries no value; dropping beats fabricating one.
+		if (Object.prototype.hasOwnProperty.call(Obj, "value")) {
+			return { changed: [[Obj.key, Obj.value]], deleted: [] };
+		}
+
+		// Older Mountain payloads carry no value; dropping beats fabricating one.
 		return undefined;
 	}
 
@@ -215,7 +286,7 @@ function MapUninstallExtensionEvent(Payload: unknown): unknown {
 /** Authored payload reshapers keyed by channel → event method. */
 const Reshapers: Record<
 	string,
-	Record<string, (Payload: unknown) => unknown>
+	Record<string, (Payload: unknown, Argument?: unknown) => unknown>
 > = {
 	extensions: {
 		onDidInstallExtension: MapInstallExtensionEvent,

@@ -9,7 +9,7 @@
  * ## Contract
  *
  * - Every operation is plain async and takes URI strings; failures throw `FileSystemProviderError` subclasses whose `name` carries the VS Code error token.
- * - `readdir` resolves to `[name, FileType]` tuples; `stat` resolves to `{ type, size, ctime, mtime, permissions? }`; `mkdir` defaults `recursive` to `true` in the implementation; `exists` resolves to a boolean; `rename` moves a path; `watch` registers a Mountain watcher and its disposable sends `file:unwatch`.
+ * - `readdir` resolves to `[name, FileType]` tuples; `stat` resolves to `{ type, size, ctime, mtime, permissions? }`; `mkdir` defaults `recursive` to `true` in the implementation; `exists` resolves to a boolean; `rename` moves a path; `renameFileAtomic` moves a path and replaces an existing target unless `overwrite` is `false`; `readBinary`/`writeBinary` move raw bytes over `file:readBinary`/`file:writeBinary`; `realpath` resolves to the canonical URI string; `watch` registers a Mountain watcher and its disposable sends `file:unwatch`.
  *
  * ## Limits
  *
@@ -62,6 +62,23 @@ export interface FileSystemProviderService {
 	) => Promise<void>;
 
 	/**
+	 * Read raw file contents as binary data (`file:readBinary`).
+	 * @param uri - URI of the file to read
+	 * @returns Promise resolving to the file bytes
+	 * @throws FileSystemProviderError
+	 */
+	readonly readBinary: (uri: string) => Promise<Uint8Array>;
+
+	/**
+	 * Write raw bytes to a file (`file:writeBinary`).
+	 * @param uri - URI of the file to write
+	 * @param content - Raw bytes to write
+	 * @returns Promise that resolves when write is complete
+	 * @throws FileSystemProviderError
+	 */
+	readonly writeBinary: (uri: string, content: Uint8Array) => Promise<void>;
+
+	/**
 	 * Delete a file or directory
 	 * @param uri - URI of the file/directory to delete
 	 * @returns Promise that resolves when deletion is complete
@@ -85,6 +102,29 @@ export interface FileSystemProviderService {
 	 * @throws FileSystemProviderError
 	 */
 	readonly rename: (source: string, destination: string) => Promise<void>;
+
+	/**
+	 * Rename/move a file or directory, optionally replacing an existing target
+	 * (`file:renameFileAtomic`).
+	 * @param source - Source URI
+	 * @param destination - Destination URI
+	 * @param options - `overwrite` defaults to `true`
+	 * @returns Promise that resolves when the rename is complete
+	 * @throws FileSystemProviderError
+	 */
+	readonly renameFileAtomic: (
+		source: string,
+		destination: string,
+		options?: { overwrite?: boolean },
+	) => Promise<void>;
+
+	/**
+	 * Resolve a path to its canonical URI (`file:realpath`).
+	 * @param uri - URI of the path to canonicalize
+	 * @returns Promise resolving to the canonical URI string
+	 * @throws FileSystemProviderError
+	 */
+	readonly realpath: (uri: string) => Promise<string>;
 
 	/**
 	 * Copy a file or directory

@@ -110,6 +110,8 @@ export default {
 
 	OutputDispose: "sky://output/dispose",
 
+	OutputHide: "sky://output/hide",
+
 	OutputReplace: "sky://output/replace",
 
 	OutputReveal: "sky://output/reveal",

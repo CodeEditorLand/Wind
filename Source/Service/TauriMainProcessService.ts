@@ -346,6 +346,8 @@ const FileSystemThrowCommands = new Set([
 
 	"rename",
 
+	"renameFileAtomic",
+
 	"copy",
 
 	"open",
@@ -876,8 +878,14 @@ class TauriChannel implements IChannel {
 						if (Disposed) return;
 
 						return listen(SkyEventBridge.Channel, (TauriEvent) => {
+							// Pass the subscription argument so reshapers can
+							// filter per-watcher/session (file changes).
 							const Mapped = SkyEventBridge.Map
-								? SkyEventBridge.Map(TauriEvent.payload)
+								? SkyEventBridge.Map(
+										TauriEvent.payload,
+
+										Argument,
+									)
 
 								: TauriEvent.payload;
 

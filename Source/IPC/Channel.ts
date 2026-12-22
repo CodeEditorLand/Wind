@@ -316,19 +316,77 @@ export default {
 
 	LanguagePrepareCallHierarchy: "language:prepareCallHierarchy",
 
+	LanguagePrepareRename: "language:prepareRename",
+
 	LanguagePrepareTypeHierarchy: "language:prepareTypeHierarchy",
 
 	LanguageProvideCallHierarchyIncomingCalls: "language:provideCallHierarchyIncomingCalls",
 
 	LanguageProvideCallHierarchyOutgoingCalls: "language:provideCallHierarchyOutgoingCalls",
 
+	LanguageProvideCodeActions: "language:provideCodeActions",
+
+	LanguageProvideCodeLenses: "language:provideCodeLenses",
+
+	LanguageProvideCompletions: "language:provideCompletions",
+
+	LanguageProvideDeclaration: "language:provideDeclaration",
+
+	LanguageProvideDefinition: "language:provideDefinition",
+
+	LanguageProvideDocumentColors: "language:provideDocumentColors",
+
+	LanguageProvideDocumentFormattingEdits: "language:provideDocumentFormattingEdits",
+
+	LanguageProvideDocumentHighlights: "language:provideDocumentHighlights",
+
+	LanguageProvideDocumentLinks: "language:provideDocumentLinks",
+
+	LanguageProvideDocumentRangeFormattingEdits: "language:provideDocumentRangeFormattingEdits",
+
+	LanguageProvideDocumentRangeSemanticTokens: "language:provideDocumentRangeSemanticTokens",
+
+	LanguageProvideDocumentSymbols: "language:provideDocumentSymbols",
+
+	LanguageProvideEvaluatableExpression: "language:provideEvaluatableExpression",
+
+	LanguageProvideFoldingRanges: "language:provideFoldingRanges",
+
+	LanguageProvideHover: "language:provideHover",
+
+	LanguageProvideImplementation: "language:provideImplementation",
+
+	LanguageProvideInlayHints: "language:provideInlayHints",
+
 	LanguageProvideInlineCompletions: "language:provideInlineCompletions",
 
+	LanguageProvideInlineValues: "language:provideInlineValues",
+
 	LanguageProvideLinkedEditingRanges: "language:provideLinkedEditingRanges",
+
+	LanguageProvideNewSymbolNames: "language:provideNewSymbolNames",
+
+	LanguageProvideOnTypeFormattingEdits: "language:provideOnTypeFormattingEdits",
+
+	LanguageProvideReferences: "language:provideReferences",
+
+	LanguageProvideRenameEdits: "language:provideRenameEdits",
+
+	LanguageProvideSelectionRanges: "language:provideSelectionRanges",
+
+	LanguageProvideSemanticTokens: "language:provideSemanticTokens",
+
+	LanguageProvideSignatureHelp: "language:provideSignatureHelp",
+
+	LanguageProvideStructuralDiff: "language:provideStructuralDiff",
+
+	LanguageProvideTypeDefinition: "language:provideTypeDefinition",
 
 	LanguageProvideTypeHierarchySubtypes: "language:provideTypeHierarchySubtypes",
 
 	LanguageProvideTypeHierarchySupertypes: "language:provideTypeHierarchySupertypes",
+
+	LanguageProvideWorkspaceSymbols: "language:provideWorkspaceSymbols",
 
 	LanguageDetectionDetect: "languageDetection:detectLanguage",
 
@@ -342,7 +400,7 @@ export default {
 
 	LanguagesGetAll: "languages:getAll",
 
-	LanguagesGetEncodedLanguageId: "languages:getEncodedLanguageId",
+	LanguagesGetEncodedLanguageID: "languages:getEncodedLanguageId",
 
 	LanguagesGetLanguages: "languages:getLanguages",
 
@@ -950,9 +1008,13 @@ export default {
 
 	WindowGetActiveWindowCount: "window:getActiveWindowCount",
 
+	WindowGetZoom: "window:getZoom",
+
 	WindowRevealRange: "window:revealRange",
 
 	WindowSetTitle: "window:setTitle",
+
+	WindowSetZoom: "window:setZoom",
 
 	WorkbenchGetConfiguration: "workbench:getConfiguration",
 

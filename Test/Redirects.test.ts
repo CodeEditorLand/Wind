@@ -6,10 +6,13 @@
  * ## Contract
  *
  * - `RegisterServiceRedirects registers only families with a Mountain handler`:
- *   handlers exist for `configuration:`, `keybinding:`, `notification:`, the
- *   dialog methods, `$setStatusBarMessage`, `$disposeStatusBarMessage`,
- *   `statusbar:`, `theme:` and `workbenchTheme:`; no handler exists for
- *   `product:` or `extensionGallery:`/`extensionsGallery:`.
+ *   handlers exist for `configuration:`, `keybinding:`, `notification:`,
+ *   `product:`, `extensionGallery:`, `extensionsGallery:`, the dialog methods,
+ *   `$setStatusBarMessage`, `$disposeStatusBarMessage`, `statusbar:`, `theme:`
+ *   and `workbenchTheme:`.
+ * - `product and gallery families forward to MountainIPCInvoke`: the
+ *   intercepted method and parameter array reach `MountainIPCInvoke`
+ *   unchanged.
  * - `theme aliases forward to the real themes handlers`: `theme:getActive` and
  *   `workbenchTheme:set` invoke `MountainIPCInvoke` with `themes:getActive` /
  *   `themes:set` and the original params.
@@ -21,8 +24,7 @@
  * ## Limits
  *
  * - Mocks `@tauri-apps/api/core` `invoke`; no real Mountain process is
- *   exercised. The `product:`/`extensionGallery:` families are only checked for
- *   absence of a handler, not routed.
+ *   exercised.
  */
 
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -49,6 +51,12 @@ const Patterns = [
 	"keybinding:",
 
 	"notification:",
+
+	"product:",
+
+	"extensionGallery:",
+
+	"extensionsGallery:",
 
 	"dialog:showOpenDialog",
 
@@ -83,11 +91,41 @@ describe("Wind service redirects", () => {
 			expect(RedirectBus.hasHandler(Pattern), Pattern).toBe(true);
 		}
 
-		expect(RedirectBus.hasHandler("product:get")).toBe(false);
+		expect(RedirectBus.hasHandler("product:get")).toBe(true);
 
-		expect(RedirectBus.hasHandler("extensionGallery:install")).toBe(false);
+		expect(RedirectBus.hasHandler("extensionGallery:install")).toBe(true);
 
-		expect(RedirectBus.hasHandler("extensionsGallery:install")).toBe(false);
+		expect(RedirectBus.hasHandler("extensionsGallery:install")).toBe(true);
+	});
+
+	it("product and gallery families forward to MountainIPCInvoke unchanged", async () => {
+		RegisterServiceRedirects();
+
+		await RedirectBus.route("product:getConfiguration", ["a", { b: 2 }]);
+
+		expect(Invoke).toHaveBeenLastCalledWith("MountainIPCInvoke", {
+			method: "product:getConfiguration",
+
+			params: ["a", { b: 2 }],
+		});
+
+		await RedirectBus.route("extensionGallery:getExtensionsControlManifest", [
+			"x",
+		]);
+
+		expect(Invoke).toHaveBeenLastCalledWith("MountainIPCInvoke", {
+			method: "extensionGallery:getExtensionsControlManifest",
+
+			params: ["x"],
+		});
+
+		await RedirectBus.route("extensionsGallery:getManifest", [{ a: 1 }]);
+
+		expect(Invoke).toHaveBeenLastCalledWith("MountainIPCInvoke", {
+			method: "extensionsGallery:getManifest",
+
+			params: [{ a: 1 }],
+		});
 	});
 
 	it("theme aliases forward to the real themes handlers", async () => {

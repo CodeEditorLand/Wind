@@ -10,13 +10,13 @@
  *
  * - Default export `FileSystemProvider` is built by `buildFileSystemService()`: URI-string methods parse via `URI.parse`, call `MountainFileSystemProvider`, and rethrow failures through `toFileSystemProviderError`.
  * - Every Mountain call goes through `TauriInvoke("MountainIPCInvoke", { method, params })`; `params` is the single argument when one is passed, otherwise the argument array.
- * - `writeFile` sends the bytes as `{ buffer: number[] }` so binary content survives; `mkdir` defaults `recursive` to `true`; `exists` sends `file:exists` and returns `result === true`; `rename` sends `file:rename` with source and destination paths; `watch` registers via `WATCH` with `excludes: []` and `recursive: options?.recursive ?? true`, and `dispose()` sends `UNWATCH` once with the returned token.
+ * - `writeFile` sends the bytes as `{ buffer: number[] }` so binary content survives; `writeBinary` sends `{ buffer: number[] }` over `file:writeBinary` and `readBinary` decodes `file:readBinary`'s `{ buffer: <base64> }` envelope; `mkdir` defaults `recursive` to `true`; `exists` sends `file:exists` and returns `result === true`; `rename` sends `file:rename` with source and destination paths; `renameFileAtomic` sends `file:renameFileAtomic` with `{ overwrite }` (default `true`); `realpath` sends `file:realpath` and revives the returned URI components; `watch` registers via `WATCH` with `excludes: []` and `recursive: options?.recursive ?? true`, and `dispose()` sends `UNWATCH` once with the returned token.
  * - `MountainCommands` is re-exported.
  *
  * ## Limits
  *
  * - `writeFile` ignores `IFileWriteOptions` (Mountain's `file:write` always creates parents and overwrites).
- * - `readFile` accepts a base64 `{ buffer }` envelope (legacy string, `Uint8Array` or number array also accepted) and throws `UnknownFileSystemError` for other shapes; `readdir` and `stat` validate only the top-level result shape.
+ * - `readFile` and `readBinary` accept a base64 `{ buffer }` envelope (legacy string, `Uint8Array` or number array also accepted) and throw `UnknownFileSystemError` for other shapes; `readdir` and `stat` validate only the top-level result shape.
  * - `watch` swallows a synchronous `WATCH` failure by setting its handle to `null`; asynchronous watch errors are not surfaced.
  */
 
@@ -180,6 +180,44 @@ function toDirectoryEntries(entries: unknown[]): [string, FileType][] {
 	});
 }
 
+/**
+ * Decode a Mountain read result (`{ buffer: <base64 | number[]> }`, a bare
+ * `Uint8Array`/number array, or a legacy string) into raw bytes.
+ */
+function decodeReadResult(result: unknown, source: string): Uint8Array {
+
+	if (typeof result === "string") {
+		// Convert string to Uint8Array
+		return new TextEncoder().encode(result);
+	}
+
+	if (result instanceof Uint8Array) {
+		return result;
+	}
+
+	if (Array.isArray(result)) {
+		return new Uint8Array(result as number[]);
+	}
+
+	if (result !== null && typeof result === "object") {
+		const Raw = (result as { buffer?: unknown }).buffer;
+
+		if (typeof Raw === "string") {
+			return new Uint8Array(Buffer.from(Raw, "base64"));
+		}
+
+		if (Raw instanceof Uint8Array) {
+			return Raw;
+		}
+
+		if (Array.isArray(Raw)) {
+			return new Uint8Array(Raw as number[]);
+		}
+	}
+
+	throw new UnknownFileSystemError(`Unexpected result format from ${source}`);
+}
+
 // ============================================================================
 // Helper: Create provider with IPC access
 // ============================================================================
@@ -197,40 +235,21 @@ const createProvider = (
 			try {
 				const result = await invoke(MountainCommands.READ, path);
 
-				if (typeof result === "string") {
-					// Convert string to Uint8Array
-					return new TextEncoder().encode(result);
-				}
-
-				if (result instanceof Uint8Array) {
-					return result;
-				}
-
-				if (Array.isArray(result)) {
-					return new Uint8Array(result as number[]);
-				}
-
-				if (result !== null && typeof result === "object") {
-					const Raw = (result as { buffer?: unknown }).buffer;
-
-					if (typeof Raw === "string") {
-						return new Uint8Array(Buffer.from(Raw, "base64"));
-					}
-
-					if (Raw instanceof Uint8Array) {
-						return Raw;
-					}
-
-					if (Array.isArray(Raw)) {
-						return new Uint8Array(Raw as number[]);
-					}
-				}
-
-				throw new UnknownFileSystemError(
-					"Unexpected result format from file:read",
-				);
+				return decodeReadResult(result, "file:read");
 			} catch (error) {
 				throw toFileSystemProviderError(error, "readFile", path);
+			}
+		}
+
+		async readBinary(uri: URI): Promise<Uint8Array> {
+			const path = uriToPath(uri);
+
+			try {
+				const result = await invoke(MountainCommands.READBINARY, path);
+
+				return decodeReadResult(result, "file:readBinary");
+			} catch (error) {
+				throw toFileSystemProviderError(error, "readBinary", path);
 			}
 		}
 
@@ -252,6 +271,21 @@ const createProvider = (
 				});
 			} catch (error) {
 				throw toFileSystemProviderError(error, "writeFile", path);
+			}
+		}
+
+		async writeBinary(uri: URI, content: Uint8Array): Promise<void> {
+			const path = uriToPath(uri);
+
+			try {
+				// Mountain's `file:writeBinary` accepts either a UTF-8 string
+				// or a `{ buffer: number[] }` envelope; the envelope keeps
+				// arbitrary bytes intact.
+				await invoke(MountainCommands.WRITEBINARY, path, {
+					buffer: Array.from(content),
+				});
+			} catch (error) {
+				throw toFileSystemProviderError(error, "writeBinary", path);
 			}
 		}
 
@@ -292,6 +326,58 @@ const createProvider = (
 
 					`${sourcePath} -> ${destPath}`,
 				);
+			}
+		}
+
+		async renameFileAtomic(
+			source: URI,
+			destination: URI,
+			options: { overwrite?: boolean } = {},
+		): Promise<void> {
+			const sourcePath = uriToPath(source);
+
+			const destPath = uriToPath(destination);
+
+			try {
+				await invoke(
+					MountainCommands.RENAMEFILEATOMIC,
+
+					sourcePath,
+
+					destPath,
+
+					{ overwrite: options.overwrite ?? true },
+				);
+			} catch (error) {
+				throw toFileSystemProviderError(
+					error,
+
+					"renameFileAtomic",
+
+					`${sourcePath} -> ${destPath}`,
+				);
+			}
+		}
+
+		async realpath(uri: URI): Promise<URI> {
+			const path = uriToPath(uri);
+
+			try {
+				const result = await invoke(MountainCommands.REALPATH, path);
+
+				if (typeof result === "string") {
+					return URI.parse(result);
+				}
+
+				if (result !== null && typeof result === "object") {
+					return URI.revive(result as Parameters<typeof URI.revive>[0]);
+				}
+
+				throw new UnknownFileSystemError(
+					"Unexpected result format from file:realpath",
+				);
+			} catch (error) {
+				throw toFileSystemProviderError(error, "realpath", path);
 			}
 		}
 
@@ -541,6 +627,14 @@ function buildFileSystemService(): FileSystemProviderService {
 			}
 		},
 
+		readBinary: async (uri: string) => {
+			try {
+				return await provider.readBinary(ParseURI(uri));
+			} catch (error) {
+				throw toFileSystemProviderError(error, "readBinary", uri);
+			}
+		},
+
 		readdir: async (uri: string) => {
 			try {
 				return (await provider.readdir(ParseURI(uri))).map(
@@ -567,6 +661,38 @@ function buildFileSystemService(): FileSystemProviderService {
 
 					`${source} -> ${destination}`,
 				);
+			}
+		},
+
+		renameFileAtomic: async (
+			source: string,
+			destination: string,
+			options,
+		) => {
+			try {
+				await provider.renameFileAtomic(
+					ParseURI(source),
+
+					ParseURI(destination),
+
+					options,
+				);
+			} catch (error) {
+				throw toFileSystemProviderError(
+					error,
+
+					"renameFileAtomic",
+
+					`${source} -> ${destination}`,
+				);
+			}
+		},
+
+		realpath: async (uri: string) => {
+			try {
+				return (await provider.realpath(ParseURI(uri))).toString();
+			} catch (error) {
+				throw toFileSystemProviderError(error, "realpath", uri);
 			}
 		},
 
@@ -602,6 +728,14 @@ function buildFileSystemService(): FileSystemProviderService {
 				} as IFileWriteOptions);
 			} catch (error) {
 				throw toFileSystemProviderError(error, "writeFile", uri);
+			}
+		},
+
+		writeBinary: async (uri: string, content: Uint8Array) => {
+			try {
+				await provider.writeBinary(ParseURI(uri), content);
+			} catch (error) {
+				throw toFileSystemProviderError(error, "writeBinary", uri);
 			}
 		},
 	} satisfies FileSystemProviderService;
