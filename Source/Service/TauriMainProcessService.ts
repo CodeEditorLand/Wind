@@ -957,11 +957,9 @@ export class TauriMainProcessService {
 			// any IPCInterceptor.decide() calls so rules are in place.
 			SwallowMap.loadDefaults();
 
-			// Async shim modules - activate DOM event interception,
-			// network proxy, and async scheduling proxy.
+			// Async shim modules - activate DOM event interception
+			// and async scheduling proxy (network is owned by Rest).
 			import("../Shim/EventInterceptor.js").then((m) => m.default?.());
-
-			import("../Shim/NetworkProxy.js").then((m) => m.default?.());
 
 			import("../Shim/AsyncProxy.js").then((m) => m.default?.());
 		}
