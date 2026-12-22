@@ -6,7 +6,7 @@
  * ## Contract
  *
  * - `Install() -> Promise<void>`: returns resolved when `window` is undefined or `polyfillInstalled` is set; otherwise single-flights `Run()`, sets `polyfillInstalled = true` on success, clears `Pending` on failure so a later caller retries, and never rejects.
- * - `Run()` resolves configuration via `ResolveConfiguration()`, installs `InstallDisposableLeakTracker()` when `IsLeakTrackingEnabled()`, assigns `window.preloadGlobals` and `window.vscode` (getter/setter `ipcRenderer` falling back to `window.__IPC_RENDERER__`, `process`, `context`, `webFrame`, `webUtils`, `ipcMessagePort.acquire`), then sets `window.__WIND_PRELOAD_READY__ = true`.
+ * - `Run()` resolves configuration via `ResolveConfiguration()`, installs `InstallDisposableLeakTracker()` when `IsLeakTrackingEnabled()`, assigns `window.preloadGlobals` and `window.vscode` (getter/setter `ipcRenderer` falling back to `window.__IPC_RENDERER__`, `process`, `context`, `webFrame`, `webUtils`, `ipcMessagePort.acquire`), then sets `window.__WIND_PRELOAD_READY__ = true`. Serving the extension-host handshake sets `globalThis.__LAND_EXTHOST_SHIM__ = true` so workbench patches know the shim cannot answer extension-host RPC.
  * - On error `Run()` marks `land:install:error`, calls `Fallback()`, and rethrows; `_Trace(Message)` records `performance.mark("land:install:<Message>")` and swallows mark failures.
  *
  * ## Limits
@@ -106,6 +106,12 @@ async function Run(): Promise<void> {
 					if (!IsExtensionHost) {
 						return;
 					}
+
+					// This shim fakes the Ready/Initialized handshake and does
+					// not answer extension-host RPC; mark the shim so workbench
+					// patches (e.g. the save participant) skip RPC waits.
+					(globalThis as unknown as { __LAND_EXTHOST_SHIM__?: boolean })
+						.__LAND_EXTHOST_SHIM__ = true;
 
 					const { port1, port2 } = new MessageChannel();
 
