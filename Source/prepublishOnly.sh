@@ -32,12 +32,6 @@ if [ -z "$RestBinary" ] || ! command -v "$RestBinary" >/dev/null 2>&1; then
 	exit 1
 fi
 
-On=false
-
-if [ "${NODE_ENV:-}" != "production" ] || [ "${TAURI_ENV_DEBUG:-}" = "true" ]; then
-	On=true
-fi
-
 # Stage 1: configuration modules (`Source/Configuration/**` -> `Configuration/`).
 "$RestBinary" Compile \
 	--Input Source/Configuration \
@@ -50,16 +44,14 @@ fi
 # Stage 2: production sources (`Source/**` -> `Target/`), minus the build-only
 # configuration files. The define vocabulary mirrors `ResolveDefines` in
 # `Source/Configuration/Defines.ts` (Common `Build::Define::Table`), plus
-# `__LandTier_Shim__`. Rest Compile adds the implicit `__INCREMENT__` from
-# `Common::Build::Increment`.
+# `__LandTier_Shim__`. Rest Compile adds the implicit `__DEV__`,
+# `__TRACK_DISPOSABLES__` and `__INCREMENT__` provider values.
 "$RestBinary" Compile \
 	--Input Source \
 	--Output Target \
 	--Module esmodule \
 	--Target esnext \
 	--Exclude "node_modules,.d.ts,/test/,Defines.ts" \
-	--Define "__DEV__=$On" \
-	--Define "__TRACK_DISPOSABLES__=$On" \
 	--Define "import.meta.env.Render=\"${Render:-true}\"" \
 	--Define "import.meta.env.Capture=\"${Capture:-true}\"" \
 	--Define "import.meta.env.Pipe=\"${Pipe:-http://127.0.0.1:4318}\"" \
