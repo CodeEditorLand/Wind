@@ -1,15 +1,14 @@
 /**
- * # Wind/Test/Defines.test.ts: build-define resolution for the service worker increment
+ * # Wind/Test/Defines.test.ts: build-define pass-through for the service worker increment
  *
  * @module Test/Defines
  *
  * ## Contract
  *
- * - `ResolveDefines` uses a caller-supplied `Increment` verbatim for the
- *   `__INCREMENT__` define, prefixed by `PRODUCTION-` or `DEVELOPMENT-`.
- * - Without a supplied `Increment`, a development build gets a fresh
- *   non-`Unversioned` id (never the old constant cache name), while a
- *   production build keeps the deterministic `PRODUCTION-Unversioned` fallback.
+ * - `ResolveDefines` passes the `__INCREMENT__` environment value verbatim:
+ *   the Rust provider (`Common::Build::Increment`) owns the prefix and
+ *   fallback, so the TypeScript mirror decides no shape.
+ * - Without a supplied `__INCREMENT__`, the mirror falls back to `Unversioned`.
  * - `MUST` fail on any violation; no silent skip.
  *
  * ## Limits
@@ -25,27 +24,25 @@ const Increment = (Env: Record<string, string | undefined>): string =>
 	JSON.parse(ResolveDefines(Env)["__INCREMENT__"]!) as string;
 
 describe("ResolveDefines increment", () => {
-	it("uses a supplied Increment with the environment prefix", () => {
+	it("passes the supplied __INCREMENT__ through verbatim", () => {
 		expect(
-			Increment({ NODE_ENV: "development", Increment: "digest-1" }),
+			Increment({
+				NODE_ENV: "development",
+
+				__INCREMENT__: "DEVELOPMENT-digest-1",
+			}),
 		).toBe("DEVELOPMENT-digest-1");
 
 		expect(
-			Increment({ NODE_ENV: "production", Increment: "digest-2" }),
+			Increment({
+				NODE_ENV: "production",
+
+				__INCREMENT__: "PRODUCTION-digest-2",
+			}),
 		).toBe("PRODUCTION-digest-2");
 	});
 
-	it("gives a development build a fresh non-Unversioned increment", () => {
-		const Value = Increment({ NODE_ENV: "development" });
-
-		expect(Value).toMatch(/^DEVELOPMENT-[a-z0-9]+$/);
-
-		expect(Value).not.toBe("DEVELOPMENT-Unversioned");
-	});
-
-	it("keeps production deterministic when no Increment is supplied", () => {
-		expect(Increment({ NODE_ENV: "production" })).toBe(
-			"PRODUCTION-Unversioned",
-		);
+	it("falls back to Unversioned when the Rust provider did not supply one", () => {
+		expect(Increment({ NODE_ENV: "development" })).toBe("Unversioned");
 	});
 });

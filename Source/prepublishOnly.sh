@@ -38,10 +38,6 @@ if [ "${NODE_ENV:-}" != "production" ] || [ "${TAURI_ENV_DEBUG:-}" = "true" ]; t
 	On=true
 fi
 
-# Cache busting: the canonical `__INCREMENT__` shape (prefix, supplied digest
-# or fallback) lives in Configuration/Increment.js.
-Increment="$(node "$(dirname "$0")/Configuration/Increment.CLI.js")"
-
 # Stage 1: configuration modules (`Source/Configuration/**` -> `Configuration/`).
 "$RestBinary" Compile \
 	--Input Source/Configuration \
@@ -51,14 +47,11 @@ Increment="$(node "$(dirname "$0")/Configuration/Increment.CLI.js")"
 	--Generated \
 	--Exclude "node_modules,.d.ts"
 
-# The compiled Configuration/Defines.js imports `./Increment.js`; keep the
-# canonical module beside it in the generated configuration tree.
-cp Source/Configuration/Increment.js Configuration/Increment.js
-
 # Stage 2: production sources (`Source/**` -> `Target/`), minus the build-only
 # configuration files. The define vocabulary mirrors `ResolveDefines` in
 # `Source/Configuration/Defines.ts` (Common `Build::Define::Table`), plus
-# `__LandTier_Shim__`.
+# `__LandTier_Shim__`. Rest Compile adds the implicit `__INCREMENT__` from
+# `Common::Build::Increment`.
 "$RestBinary" Compile \
 	--Input Source \
 	--Output Target \
@@ -67,7 +60,6 @@ cp Source/Configuration/Increment.js Configuration/Increment.js
 	--Exclude "node_modules,.d.ts,/test/,Defines.ts" \
 	--Define "__DEV__=$On" \
 	--Define "__TRACK_DISPOSABLES__=$On" \
-	--Define "__INCREMENT__=\"$Increment\"" \
 	--Define "import.meta.env.Render=\"${Render:-true}\"" \
 	--Define "import.meta.env.Capture=\"${Capture:-true}\"" \
 	--Define "import.meta.env.Pipe=\"${Pipe:-http://127.0.0.1:4318}\"" \
