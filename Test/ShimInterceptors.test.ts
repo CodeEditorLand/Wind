@@ -1,21 +1,14 @@
 /**
- * # Wind/Test/ShimInterceptors.test.ts: network and async shim interceptor gate.
+ * # Wind/Test/ShimInterceptors.test.ts: async shim interceptor gate.
  *
  * @module Test/ShimInterceptors
  *
  * ## Contract
  *
- * - `installNetworkProxy blocks telemetry fetch and XHR`: with `Gate.IsEnabled`
- *   mocked true, `fetch` to `dc.services.visualstudio.com` /
- *   `vortex.data.microsoft.com` resolves 204; an XHR to those hosts is aborted
- *   and its original `send` is not called.
- * - `installNetworkProxy serves vscode-file through Mountain`: `fetch` to
- *   `vscode-file://vscode-app/static/a.js` resolves 200 with the
- *   `Channel.FileRead` result and invokes `MountainIPCInvoke` with
- *   `params: ["/App/static/a.js"]` from the cached `appRoot`; a rejected read
- *   resolves 404.
- * - `installNetworkProxy passes other URLs through`: a non-telemetry,
- *   non-`vscode-file` fetch and XHR reach the captured originals.
+ * - `installNetworkProxy is a no-op`: with `Gate.IsEnabled` mocked true,
+ *   `installNetworkProxy()` leaves `fetch` and `XMLHttpRequest.prototype`
+ *   untouched - telemetry blocking is owned by Rest's telemetry codemod and
+ *   `vscode-file://` by Rest's `FileProtocol` polyfill.
  * - `installAsyncProxy batches zero-delay timeouts`: two `setTimeout(fn, 0)`
  *   calls return synthetic handles and run in one flush after the current
  *   stack; `clearTimeout` on a queued synthetic handle cancels it.
@@ -28,39 +21,12 @@
  *
  * ## Limits
  *
- * - Mocks `Gate.IsEnabled = true` (the real Gate is `None`) and
- *   `@tauri-apps/api/core` invoke; uses a fake `XMLHttpRequest` and restores
- *   the real timers/fetch/XHR after each test. `EventInterceptor` (Own/Preempt
- *   only) is not exercised.
+ * - Mocks `Gate.IsEnabled = true` (the real Gate is `None`); uses a fake
+ *   `XMLHttpRequest` and restores the real timers/fetch/XHR after each test.
+ *   `EventInterceptor` (Own/Preempt only) is not exercised.
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
-const TauriInvoke = vi.fn(
-	async (
-		Command: string,
-
-		Args?: Record<string, unknown>,
-	): Promise<unknown> => {
-		if (Command === "mountain_get_workbench_configuration") {
-			return { appRoot: "/App" };
-		}
-
-		if (
-			Command === "MountainIPCInvoke" &&
-			Args?.["method"] === "file:read"
-		) {
-			return "content";
-		}
-
-		return undefined;
-	},
-);
-
-vi.mock("@tauri-apps/api/core", () => ({
-	invoke: (Command: string, Args?: Record<string, unknown>) =>
-		TauriInvoke(Command, Args),
-}));
 
 const RealFetch = globalThis.fetch;
 
@@ -73,15 +39,9 @@ const RealSetInterval = globalThis.setInterval;
 const RealClearInterval = globalThis.clearInterval;
 
 class FakeXHR {
-	aborted = false;
-
 	originalOpen = vi.fn();
 
 	originalSend = vi.fn();
-
-	abort(): void {
-		this.aborted = true;
-	}
 
 	open(Method: string, URL: string, Async?: boolean): void {
 		this.originalOpen(Method, URL, Async);
@@ -111,8 +71,6 @@ async function LoadEnabled(): Promise<{
 }
 
 beforeEach(() => {
-	TauriInvoke.mockClear();
-
 	(globalThis as any).XMLHttpRequest = FakeXHR;
 });
 
@@ -135,78 +93,7 @@ afterEach(() => {
 });
 
 describe("Wind shim interceptors", () => {
-	it("installNetworkProxy blocks telemetry fetch and XHR", async () => {
-		globalThis.fetch = vi.fn(
-			async () => new Response("orig"),
-		) as unknown as typeof fetch;
-
-		const { NetworkProxy } = await LoadEnabled();
-
-		NetworkProxy();
-
-		expect(
-			(
-				await globalThis.fetch(
-					"https://dc.services.visualstudio.com/v2/track",
-				)
-			).status,
-		).toBe(204);
-
-		expect(
-			(await globalThis.fetch("https://vortex.data.microsoft.com/x"))
-				.status,
-		).toBe(204);
-
-		const Xhr = new FakeXHR();
-
-		(Xhr as any).open(
-			"GET",
-
-			"https://dc.services.visualstudio.com/v2/track",
-		);
-
-		(Xhr as any).send();
-
-		expect(Xhr.aborted).toBe(true);
-
-		expect(Xhr.originalSend).not.toHaveBeenCalled();
-	});
-
-	it("installNetworkProxy serves vscode-file through Mountain", async () => {
-		globalThis.fetch = vi.fn(
-			async () => new Response("orig"),
-		) as unknown as typeof fetch;
-
-		const { NetworkProxy } = await LoadEnabled();
-
-		NetworkProxy();
-
-		const Reply = await globalThis.fetch(
-			"vscode-file://vscode-app/static/a.js",
-		);
-
-		expect(Reply.status).toBe(200);
-
-		await expect(Reply.text()).resolves.toBe("content");
-
-		expect(TauriInvoke).toHaveBeenCalledWith("MountainIPCInvoke", {
-			method: "file:read",
-
-			params: ["/App/static/a.js"],
-		});
-
-		TauriInvoke.mockRejectedValueOnce(new Error("no file"));
-
-		expect(
-			(
-				await globalThis.fetch(
-					"vscode-file://vscode-app/static/missing.js",
-				)
-			).status,
-		).toBe(404);
-	});
-
-	it("installNetworkProxy passes other URLs through", async () => {
+	it("installNetworkProxy is a no-op", async () => {
 		const OriginalFetch = vi.fn(
 			async () => new Response("orig", { status: 200 }),
 		);
@@ -217,15 +104,7 @@ describe("Wind shim interceptors", () => {
 
 		NetworkProxy();
 
-		const Reply = await globalThis.fetch("https://example.com/data");
-
-		expect(OriginalFetch).toHaveBeenCalledWith(
-			"https://example.com/data",
-
-			undefined,
-		);
-
-		expect(Reply.status).toBe(200);
+		expect(globalThis.fetch).toBe(OriginalFetch);
 
 		const Xhr = new FakeXHR();
 
@@ -233,7 +112,7 @@ describe("Wind shim interceptors", () => {
 
 		(Xhr as any).send();
 
-		expect(Xhr.aborted).toBe(false);
+		expect(Xhr.originalOpen).toHaveBeenCalled();
 
 		expect(Xhr.originalSend).toHaveBeenCalled();
 	});
