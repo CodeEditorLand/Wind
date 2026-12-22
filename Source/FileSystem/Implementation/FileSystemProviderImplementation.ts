@@ -370,7 +370,11 @@ const createProvider = (
 				}
 
 				if (result !== null && typeof result === "object") {
-					return URI.revive(result as Parameters<typeof URI.revive>[0]);
+					const Revived = URI.revive(
+						result as Parameters<typeof URI.revive>[0],
+					);
+
+					if (Revived) return Revived;
 				}
 
 				throw new UnknownFileSystemError(

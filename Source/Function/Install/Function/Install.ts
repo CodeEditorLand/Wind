@@ -96,11 +96,13 @@ async function Run(): Promise<void> {
 
 		const Process = CreateProcess(Configuration);
 
+		const InitialZoomLevel = Configuration.zoomLevel;
+
 		/** Last zoom level applied through `webFrame.setZoomLevel`. */
 		let CachedZoomLevel =
-			typeof Configuration.zoomLevel === "number" &&
-			Number.isFinite(Configuration.zoomLevel)
-				? Configuration.zoomLevel
+			typeof InitialZoomLevel === "number" &&
+			Number.isFinite(InitialZoomLevel)
+				? InitialZoomLevel
 				: 0;
 
 		const preloadGlobals = {

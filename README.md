@@ -179,9 +179,10 @@ each call to the right backend and carries events back to the UI.
 
 - **Channel Registry and Service Redirects.**
 
-    `Source/IPC/Channel.ts` mirrors the Common registry with 369 channel
-    entries (including the 22 newly added variants); `SkyEvent.ts` mirrors
-    `Common/IPC/SkyEvent.rs`, including `SCMCommand`. `Shim/ServiceRedirects.ts`
+    `Source/IPC/Channel.ts` mirrors the Common registry with 535 channel
+    entries (531 colon wires plus 4 legacy non-colon wires); `SkyEvent.ts`
+    mirrors all 157 `sky://` events in `Common/IPC/SkyEvent.rs`.
+    `Shim/ServiceRedirects.ts`
     redirects `statusbar:*` / `$setStatusBarMessage` / `$disposeStatusBarMessage`
     and `theme:*` / `workbenchTheme:*` calls onto Mountain's real `themes:*`
     handlers and `$statusBar:*` effect router; `Shim/QuickInputRedirect.ts`

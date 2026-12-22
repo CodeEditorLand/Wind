@@ -23,7 +23,7 @@ import { invoke as tauriInvoke } from "@tauri-apps/api/core";
 
 import { emit, listen } from "@tauri-apps/api/event";
 
-import Channel from "./IPC/Channel.js";
+import IPCChannel from "./IPC/Channel.js";
 
 // ============================================================================
 // Atom: Subscription registry
@@ -381,7 +381,7 @@ const webFrame = {
 		);
 
 		void tauriInvoke("MountainIPCInvoke", {
-			method: Channel.WindowSetZoom,
+			method: IPCChannel.WindowSetZoom,
 
 			params: [level],
 		}).catch(() => {});
@@ -392,7 +392,7 @@ const webFrame = {
 	readZoomLevel: async () => {
 		try {
 			const Level = await tauriInvoke<number>("MountainIPCInvoke", {
-				method: Channel.WindowGetZoom,
+				method: IPCChannel.WindowGetZoom,
 
 				params: [],
 			});
@@ -515,7 +515,10 @@ const AdoptConfiguration = (Config: any): void => {
 		}
 	}
 
-	if (typeof Config.zoomLevel === "number" && Number.isFinite(Config.zoomLevel)) {
+	if (
+		typeof Config.zoomLevel === "number" &&
+		Number.isFinite(Config.zoomLevel)
+	) {
 		CachedZoomLevel = Config.zoomLevel;
 	}
 

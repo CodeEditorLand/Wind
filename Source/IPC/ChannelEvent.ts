@@ -17,7 +17,7 @@
  * ## Limits
  *
  * - Without an entry the subscription has no wire and never fires; no channel server exists, so Tauri `app.emit` events are the only substrate.
- * - Shared by `Service/TauriMainProcessService.ts` and Sky's `Polyfill/IPC/Renderer/Shim.ts` so both see the same table.
+ * - Shared by `Service/TauriMainProcessService.ts` and Rest's `Rewrite/Polyfill/IPCRenderer.ts` so both see the same table.
  * - The watcher filter needs the subscriber's `listen` argument to be forwarded to `Map`; `TauriChannel.listen` and Rest's binary-IPC bridge both do so.
  */
 

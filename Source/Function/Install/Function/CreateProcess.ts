@@ -22,6 +22,8 @@ export interface ISandboxConfiguration {
 
 	userEnv?: Record<string, string>;
 
+	zoomLevel?: number;
+
 	[key: string]: unknown;
 }
 

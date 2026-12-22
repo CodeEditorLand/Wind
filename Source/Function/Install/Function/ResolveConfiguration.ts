@@ -9,7 +9,7 @@
  * ## Contract
  *
  * - `ResolveConfiguration() -> Promise<ISandboxConfiguration>` fetches `/product.json` via `LoadProductJSON`, reads `_VSCODE_FILE_ROOT` (default `"/Static/Application/"`), strips its origin for `appRoot`, and polls up to 5 s for a Tauri invoke function.
- * - When invoke is available, calls `MountainIPCInvoke` with `Channel.NativeHostGetEnvironmentPaths` and `params: []` for `builtinExtensionsPath`, `homeDir`, `logsPath`, `tmpDir` and `userDataDir`, each with a string fallback.
+ * - When invoke is available, calls `MountainIPCInvoke` with `Channel.NativeHostGetEnvironmentPaths` and `params: []` for `builtinExtensionsPath`, `homeDir`, `logsPath`, `tmpDir` and `userDataDir`, each with a string fallback; it also queries `Channel.WindowGetZoom` for the initial `zoomLevel` (falling back to `0`).
  * - Reads `?folder=` from `window.location.search`, strips trailing slashes (keeping `"/"`), and emits `workspace` in Tauri or `folderUri` in a browser so the two never coexist.
  * - Returns an object cast to `ISandboxConfiguration & Record<string, unknown>` including the extra fields read by `DesktopMain` (`workspace`, `product`, `profiles`, `userEnv`, etc.).
  *
@@ -229,6 +229,29 @@ export async function ResolveConfiguration(): Promise<ISandboxConfiguration> {
 		}
 	} catch (Error) {
 		DevLog("config", "MountainIPCInvoke failed:", Error);
+	}
+
+	let InitialZoomLevel = 0;
+
+	try {
+		if (typeof Invoke === "function") {
+			const Zoom = await (
+				Invoke as (
+					cmd: string,
+					args: Record<string, unknown>,
+				) => Promise<unknown>
+			)("MountainIPCInvoke", {
+				method: Channel.WindowGetZoom,
+
+				params: [],
+			});
+
+			if (typeof Zoom === "number" && Number.isFinite(Zoom)) {
+				InitialZoomLevel = Zoom;
+			}
+		}
+	} catch (Error) {
+		DevLog("config", "window:getZoom failed:", Error);
 	}
 
 	DevLog("config", "paths:", JSON.stringify(Paths));
@@ -691,6 +714,6 @@ export async function ResolveConfiguration(): Promise<ISandboxConfiguration> {
 
 		workspace: IsTauri ? Workspace : undefined,
 
-		zoomLevel: 0,
+		zoomLevel: InitialZoomLevel,
 	} as unknown as ISandboxConfiguration & Record<string, unknown>;
 }
