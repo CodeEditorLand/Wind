@@ -110,8 +110,11 @@ async function Run(): Promise<void> {
 					// This shim fakes the Ready/Initialized handshake and does
 					// not answer extension-host RPC; mark the shim so workbench
 					// patches (e.g. the save participant) skip RPC waits.
-					(globalThis as unknown as { __LAND_EXTHOST_SHIM__?: boolean })
-						.__LAND_EXTHOST_SHIM__ = true;
+					(
+						globalThis as unknown as {
+							__LAND_EXTHOST_SHIM__?: boolean;
+						}
+					).__LAND_EXTHOST_SHIM__ = true;
 
 					const { port1, port2 } = new MessageChannel();
 
