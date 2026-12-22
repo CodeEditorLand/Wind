@@ -25,9 +25,6 @@ export const DefineTable: ReadonlyArray<{
 	{ Define: "import.meta.env.Trace", Env: "Trace", Default: "all", Kind: "Env" },
 ];
 
-/** One development build stamp per process, used when no Increment is supplied. */
-const DevelopmentStamp = Date.now().toString(36);
-
 /** Resolve the define vocabulary to Rest/Rolldown/Vite `define` values. */
 export function ResolveDefines(
 	Env: Readonly<Record<string, string | undefined>>,
@@ -42,12 +39,8 @@ export function ResolveDefines(
 				Value !== "production" || Env["TAURI_ENV_DEBUG"] === "true",
 			);
 		} else if (Row.Kind === "Build") {
-			const Increment =
-				Env["Increment"] ??
-				(Value === "production" ? "Unversioned" : DevelopmentStamp);
-
 			Out[Row.Define] = JSON.stringify(
-				`${Value === "production" ? "PRODUCTION" : "DEVELOPMENT"}-${Increment}`,
+				`${Value === "production" ? "PRODUCTION" : "DEVELOPMENT"}-${Env["Increment"] ?? "Unversioned"}`,
 			);
 		} else {
 			Out[Row.Define] = JSON.stringify(Value ?? Row.Default);
