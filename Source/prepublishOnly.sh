@@ -50,6 +50,7 @@ fi
 	--Output Configuration \
 	--Module esmodule \
 	--Target esnext \
+	--Generated \
 	--Exclude "node_modules,.d.ts"
 
 # Stage 2: production sources (`Source/**` -> `Target/`), minus the build-only
