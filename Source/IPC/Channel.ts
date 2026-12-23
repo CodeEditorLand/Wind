@@ -468,7 +468,7 @@ export default {
 
 	LanguagesGetAll: "languages:getAll",
 
-	LanguagesGetEncodedLanguageID: "languages:getEncodedLanguageId",
+	LanguagesGetEncodedLanguageId: "languages:getEncodedLanguageId",
 
 	LanguagesGetLanguages: "languages:getLanguages",
 
