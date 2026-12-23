@@ -117,7 +117,7 @@ export interface TransportClassifiedRow {
 	readonly Reason: string;
 }
 
-export const ENTRY_COUNT = 2123;
+export const ENTRY_COUNT = 2121;
 
 export const CHANNEL_COUNT = 266;
 
@@ -21563,33 +21563,6 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		]
 	},
 	{
-		"ID": "SkyEvent/sky://terminal/closed",
-		"Kind": "Event",
-		"Direction": "HostToClient",
-		"Wire": "TauriEvents",
-		"Shape": {
-			"Name": "",
-			"SchemaId": "",
-			"Source": "None"
-		},
-		"Handler": {
-			"Wire": "sky://terminal/closed",
-			"Module": "SkyEvent",
-			"Function": "TerminalClosed"
-		},
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "Tauri",
-		"Transports": [
-			"TauriEvents",
-			"GrpcWeb",
-			"GrpcNative"
-		]
-	},
-	{
 		"ID": "SkyEvent/sky://terminal/create",
 		"Kind": "Event",
 		"Direction": "HostToClient",
@@ -21684,33 +21657,6 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 			"Wire": "sky://terminal/hide",
 			"Module": "SkyEvent",
 			"Function": "TerminalHide"
-		},
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "Tauri",
-		"Transports": [
-			"TauriEvents",
-			"GrpcWeb",
-			"GrpcNative"
-		]
-	},
-	{
-		"ID": "SkyEvent/sky://terminal/opened",
-		"Kind": "Event",
-		"Direction": "HostToClient",
-		"Wire": "TauriEvents",
-		"Shape": {
-			"Name": "",
-			"SchemaId": "",
-			"Source": "None"
-		},
-		"Handler": {
-			"Wire": "sky://terminal/opened",
-			"Module": "SkyEvent",
-			"Function": "TerminalOpened"
 		},
 		"Cancellation": {
 			"Supported": false,

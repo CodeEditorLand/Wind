@@ -74,7 +74,9 @@ export type RendererFactory = (
  * Default route-aware factory: gRPC routes create a `GrpcChannelClient`; Tauri
  * routes create a `TauriMainProcessService`.
  */
-export function DefaultRendererFactory(Route: Route = WindRoute): RendererFactory {
+export function DefaultRendererFactory(
+	Route: Route = WindRoute,
+): RendererFactory {
 	const Selected = MainProcessServiceFactory(SelectTransport(Route));
 
 	return (_Key, _Kind, ID) => {

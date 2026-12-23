@@ -98,13 +98,13 @@ assumes it is running against, and translates that surface onto `Tauri`:
   (`RendererService.Call`/`Notify`/`Cancel`/`OpenStream`/`Watch`, `NativeH2` for
   Node and `ConnectWeb` for Browser/Tauri webviews) over the one shared
   `Transport/Codec.ts` proto3 codec. Limits: `ConnectWeb` is binary gRPC-Web
-  only (no `application/grpc-web-text`); the Tauri renderer
-  endpoint/token/shell come from Mountain `WindowBuild` globals, while a
-  browser-shell route needs an external preload/host config for
-  `LAND_MOUNTAIN_GRPC`/`VINE_AUTH_TOKEN`; `NativeH2` refuses a non-loopback
-  `https://` endpoint without `CaPath`; `OpenStream` on `ConnectWeb` falls back
-  to unary `Call` + `Watch`; the tests are static/fake-transport only, with no
-  live server round-trip. `Transport/Generated/Manifest.ts` is imported by
+  only (no `application/grpc-web-text`); the Tauri renderer endpoint/token/shell
+  come from Mountain `WindowBuild` globals, while a browser-shell route needs an
+  external preload/host config for `LAND_MOUNTAIN_GRPC`/`VINE_AUTH_TOKEN`;
+  `NativeH2` refuses a non-loopback `https://` endpoint without `CaPath`;
+  `OpenStream` on `ConnectWeb` falls back to unary `Call` + `Watch`; the tests
+  are static/fake-transport only, with no live server round-trip.
+  `Transport/Generated/Manifest.ts` is imported by
   `Test/TransportCodec.test.ts`, which asserts its row counts equal the
   generated pins.
 - **Routing** - `ResolveRoute` maps a channel id to the wire prefix declared by
@@ -200,7 +200,7 @@ each call to the right backend and carries events back to the UI.
 
     `Source/IPC/Channel.ts` mirrors the Common registry with 572 channel entries
     (568 colon wires plus 4 legacy non-colon wires); `SkyEvent.ts` mirrors all
-    184 `sky://` events in `Common/IPC/SkyEvent.rs` (including the four notebook
+    182 `sky://` events in `Common/IPC/SkyEvent.rs` (including the four notebook
     kernel channels). `Shim/ServiceRedirects.ts` redirects `statusbar:*` /
     `$setStatusBarMessage` / `$disposeStatusBarMessage` and `theme:*` /
     `workbenchTheme:*` calls onto Mountain's real `themes:*` handlers and
@@ -491,7 +491,7 @@ Development builds run `pnpm run Run`, which wraps `prepublishOnly.sh`.
 > `sky://editor/tab-group-close` and `sky://notebook/document-changed` /
 > `sky://notebook/editor-properties-changed` wires are in
 > `Source/IPC/SkyEvent.ts` and `SkyChannels.ts`; `Target/` is not rebuilt and
-> the catalog (184 wires) has not been exercised through a rebuilt Wind bundle
+> the catalog (182 wires) has not been exercised through a rebuilt Wind bundle
 > or a `Wind` vitest / type-check run. Verification debt: the
 > distribution/security edits (Maintain signing/notarization/updater
 > verification, Rest `vsda` omission, and Cocoon Relay/Port reset) are static
@@ -507,14 +507,17 @@ Development builds run `pnpm run Run`, which wraps `prepublishOnly.sh`.
 > no `Wind` vitest or type-check run has observed them. Rebuild `Target/` and
 > run `pnpm run test` and `pnpm run type-check` before packaging or treating the
 > bundle as current. Verification debt: the removed dead task channels
-> (`sky://task/execute`, `sky://task/terminate`) and the live-caller provenance
-> rows (`sky://decorations/changed`, `sky://editor/saveAll`, `sky://output/hide`,
-> `sky://progress/update`) are source edits; `Wind/Target/` is not rebuilt and
-> no `Wind` vitest or type-check run has observed them. Rebuild `Target/` and
-> run `pnpm run test` and `pnpm run type-check` before packaging or treating the
-> bundle as current. Do not hand-edit `Target/`; rebuild it before packaging or
-> running Sky against the new channel, and commit the rebuilt output only
-> through the normal release build.
+> (`sky://task/execute`, `sky://task/terminate`) and terminal channels
+> (`sky://terminal/closed`, `sky://terminal/opened`), the live-caller provenance
+> rows (`sky://decorations/changed`, `sky://editor/saveAll`,
+> `sky://output/hide`, `sky://progress/update`) and the narrowed dynamic
+> `format!` provenance (with the webview find-in-frame rows naming
+> `IPC/WindServiceHandlers/Webview.rs`) are source edits; `Wind/Target/` is not
+> rebuilt and no `Wind` vitest or type-check run has observed them. Rebuild
+> `Target/` and run `pnpm run test` and `pnpm run type-check` before packaging
+> or treating the bundle as current. Do not hand-edit `Target/`; rebuild it
+> before packaging or running Sky against the new channel, and commit the
+> rebuilt output only through the normal release build.
 
 ### Test 🧪
 

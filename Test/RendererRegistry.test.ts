@@ -182,7 +182,9 @@ describe("Wind renderer registry", () => {
 
 		const Service = Registry.ForWindow(1) as unknown as {
 			readonly Strategy?: string;
+
 			getChannel(Name: string): unknown;
+
 			dispose(): void;
 		};
 

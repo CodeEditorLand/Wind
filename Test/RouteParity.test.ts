@@ -457,9 +457,10 @@ describe("Wind Route parity", () => {
 
 				expect(Selection.Renderer, Field(Block, "ID")).toBe(Transport);
 			} else {
-				expect(Selection.MainProcessService, Field(Block, "ID")).not.toBe(
-					"GrpcChannelClient",
-				);
+				expect(
+					Selection.MainProcessService,
+					Field(Block, "ID"),
+				).not.toBe("GrpcChannelClient");
 			}
 		}
 

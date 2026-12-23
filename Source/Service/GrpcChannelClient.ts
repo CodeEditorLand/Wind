@@ -422,9 +422,7 @@ function EnvValue(Key: string): string | undefined {
 /** Read one renderer-injected global string (`window.__LAND_GRPC_*`). */
 function InjectedValue(Key: string): string | undefined {
 	try {
-		const Value = (
-			globalThis as unknown as Record<string, unknown>
-		)[Key];
+		const Value = (globalThis as unknown as Record<string, unknown>)[Key];
 
 		return typeof Value === "string" && Value.trim().length > 0
 			? Value.trim()
@@ -491,8 +489,7 @@ export function IsLoopbackGrpcHost(Host: string): boolean {
 /** Whether one gRPC endpoint is loopback (the only case without `CaPath`). */
 export function IsLoopbackGrpcEndpoint(Endpoint: string | URL): boolean {
 	try {
-		const Url =
-			typeof Endpoint === "string" ? new URL(Endpoint) : Endpoint;
+		const Url = typeof Endpoint === "string" ? new URL(Endpoint) : Endpoint;
 
 		return IsLoopbackGrpcHost(Url.hostname);
 	} catch {
