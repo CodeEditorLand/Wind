@@ -188,13 +188,9 @@ describe("Wind R1-R43 route families", () => {
 
 			expect(Plan.Headless, ID).toBe(true);
 
-			expect(Plan.Renderer, ID).toBe(
-				ID === "R33" ? "WebSocketDirect" : "None",
-			);
+			expect(Plan.Renderer, ID).toBe("WebSocketDirect");
 
-			expect(Plan.Bridge, ID).toBe(
-				ID === "R33" ? "WebSocketDirect" : "None",
-			);
+			expect(Plan.Bridge, ID).toBe("WebSocketDirect");
 
 			expect(Plan.MainProcessService, ID).toBe("None");
 

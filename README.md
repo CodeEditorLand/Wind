@@ -16,10 +16,10 @@ local gates `Test/Boundary.test.ts` (9), `Test/Tiles.test.ts` (5),
 `Test/RouteParity.test.ts` (6), `Test/VariantProfiles.test.ts` (5),
 `Test/TauriChannelClient.test.ts` (3), `Test/ServerWebSocketClient.test.ts` (4),
 `Test/WebSocketTier.test.ts` (4), `Test/EmbeddedAssets.test.ts` (1),
-`Test/OfflineCache.test.ts` (4), `Test/RendererRegistry.test.ts` (5),
+`Test/OfflineCache.test.ts` (4), `Test/RendererRegistry.test.ts` (6),
 `Test/NoopChannels.test.ts` (4), `Test/Redirects.test.ts` (4),
-`Test/KnowledgeEnvironment.test.ts` (3), `Test/TransportCodec.test.ts` (6),
-`Test/GrpcChannelClient.test.ts` (9), `Test/VineGrpcRoute.test.ts` (5) and
+`Test/KnowledgeEnvironment.test.ts` (3), `Test/TransportCodec.test.ts` (7),
+`Test/GrpcChannelClient.test.ts` (11), `Test/VineGrpcRoute.test.ts` (5) and
 `Test/DisposableLeakTracker.test.ts` (5).
 
 <table>
@@ -97,7 +97,16 @@ assumes it is running against, and translates that surface onto `Tauri`:
   `GrpcChannelClient` is selected only for `Transport=VineGRPC|VineGRPCWeb`
   (`RendererService.Call`/`Notify`/`Cancel`/`OpenStream`/`Watch`, `NativeH2` for
   Node and `ConnectWeb` for Browser/Tauri webviews) over the one shared
-  `Transport/Codec.ts` proto3 codec.
+  `Transport/Codec.ts` proto3 codec. Limits: `ConnectWeb` is binary gRPC-Web
+  only (no `application/grpc-web-text`); the Tauri renderer
+  endpoint/token/shell come from Mountain `WindowBuild` globals, while a
+  browser-shell route needs an external preload/host config for
+  `LAND_MOUNTAIN_GRPC`/`VINE_AUTH_TOKEN`; `NativeH2` refuses a non-loopback
+  `https://` endpoint without `CaPath`; `OpenStream` on `ConnectWeb` falls back
+  to unary `Call` + `Watch`; the tests are static/fake-transport only, with no
+  live server round-trip. `Transport/Generated/Manifest.ts` is imported by
+  `Test/TransportCodec.test.ts`, which asserts its row counts equal the
+  generated pins.
 - **Routing** - `ResolveRoute` maps a channel id to the wire prefix declared by
   the generated `Channel` registry; `TierIPC` and the per-subsystem `Tier*`
   settings decide whether a prefix is served by `Mountain`, by `Cocoon` through
@@ -191,7 +200,7 @@ each call to the right backend and carries events back to the UI.
 
     `Source/IPC/Channel.ts` mirrors the Common registry with 572 channel entries
     (568 colon wires plus 4 legacy non-colon wires); `SkyEvent.ts` mirrors all
-    186 `sky://` events in `Common/IPC/SkyEvent.rs` (including the four notebook
+    184 `sky://` events in `Common/IPC/SkyEvent.rs` (including the four notebook
     kernel channels). `Shim/ServiceRedirects.ts` redirects `statusbar:*` /
     `$setStatusBarMessage` / `$disposeStatusBarMessage` and `theme:*` /
     `workbenchTheme:*` calls onto Mountain's real `themes:*` handlers and
@@ -482,7 +491,7 @@ Development builds run `pnpm run Run`, which wraps `prepublishOnly.sh`.
 > `sky://editor/tab-group-close` and `sky://notebook/document-changed` /
 > `sky://notebook/editor-properties-changed` wires are in
 > `Source/IPC/SkyEvent.ts` and `SkyChannels.ts`; `Target/` is not rebuilt and
-> the catalog (186 wires) has not been exercised through a rebuilt Wind bundle
+> the catalog (184 wires) has not been exercised through a rebuilt Wind bundle
 > or a `Wind` vitest / type-check run. Verification debt: the
 > distribution/security edits (Maintain signing/notarization/updater
 > verification, Rest `vsda` omission, and Cocoon Relay/Port reset) are static
@@ -495,6 +504,12 @@ Development builds run `pnpm run Run`, which wraps `prepublishOnly.sh`.
 > settings-search cancellation and notebook execution-state projection, and
 > removal of the unreachable native explorer tree-view registration) are static
 > source edits outside Wind's channel tables; `Wind/Target/` is not rebuilt and
+> no `Wind` vitest or type-check run has observed them. Rebuild `Target/` and
+> run `pnpm run test` and `pnpm run type-check` before packaging or treating the
+> bundle as current. Verification debt: the removed dead task channels
+> (`sky://task/execute`, `sky://task/terminate`) and the live-caller provenance
+> rows (`sky://decorations/changed`, `sky://editor/saveAll`, `sky://output/hide`,
+> `sky://progress/update`) are source edits; `Wind/Target/` is not rebuilt and
 > no `Wind` vitest or type-check run has observed them. Rebuild `Target/` and
 > run `pnpm run test` and `pnpm run type-check` before packaging or treating the
 > bundle as current. Do not hand-edit `Target/`; rebuild it before packaging or

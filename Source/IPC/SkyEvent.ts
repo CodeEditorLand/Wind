@@ -110,8 +110,6 @@ export default {
 	StatusBarUpdate: "sky://statusbar/update",
 	StorageChanged: "sky://storage/changed",
 	TaskCompleted: "sky://task/completed",
-	TaskExecute: "sky://task/execute",
-	TaskTerminate: "sky://task/terminate",
 	TerminalClosed: "sky://terminal/closed",
 	TerminalCreate: "sky://terminal/create",
 	TerminalData: "sky://terminal/data",

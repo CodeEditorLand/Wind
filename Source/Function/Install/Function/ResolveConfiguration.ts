@@ -256,10 +256,39 @@ export async function ResolveConfiguration(): Promise<ISandboxConfiguration> {
 		userDataDir: "",
 	};
 
-	const ResolveInvoke = (): unknown =>
+	const ResolveTauriInvoke = (): unknown =>
 		(window as any).__TAURI_INTERNALS__?.invoke ??
 		(window as any).__TAURI__?.core?.invoke ??
 		(window as any).__TAURI__?.invoke;
+
+	// Prefer the bridge-installed host seam: on a Tauri+VineGRPC route the
+	// workbench boot config must travel over gRPC, not Tauri IPC.
+	const ResolveInvoke = (): unknown => {
+		const Host = (globalThis as any).__LAND_HOST__;
+
+		if (
+			Host &&
+			Host.Kind !== "TauriBridge" &&
+			typeof Host.Invoke === "function"
+		) {
+			// A Tauri webview on a browser route still waits for Tauri's globals
+			// unless a browser host hook answers directly.
+			if (
+				Host.Kind === "BrowserBridge" &&
+				typeof ResolveTauriInvoke() !== "function"
+			) {
+				const Browser = (globalThis as any).__LAND_BROWSER_HOST__;
+
+				if (!Browser || typeof Browser.Invoke !== "function") {
+					return undefined;
+				}
+			}
+
+			return Host.Invoke;
+		}
+
+		return ResolveTauriInvoke();
+	};
 
 	let Invoke: unknown = ResolveInvoke();
 
@@ -288,7 +317,7 @@ export async function ResolveConfiguration(): Promise<ISandboxConfiguration> {
 	// twice via two independent workspace resolution paths, which makes the
 	// Git extension call registerSCMProvider twice and produces duplicate
 	// SCM group rows in the Source Control view.
-	const IsTauri = typeof ResolveInvoke() === "function";
+	const IsTauri = typeof ResolveTauriInvoke() === "function";
 
 	try {
 		if (typeof Invoke === "function") {

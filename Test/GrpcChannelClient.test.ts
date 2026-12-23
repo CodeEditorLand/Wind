@@ -32,6 +32,12 @@
  *   `commands:execute` through `RendererService.Call` and shares the stub/tier
  *   routing.
  * - `ResolveGrpcStrategy picks NativeH2 for Node and ConnectWeb for webviews`.
+ * - `only loopback NativeH2 https endpoints may skip CA verification`: a
+ *   non-loopback `https://` endpoint without `CaPath` is refused; loopback
+ *   hosts are recognised with and without IPv6 brackets.
+ * - `reads renderer-injected endpoint/token/shell globals`: `__LAND_GRPC_*`
+ *   globals override the default endpoint and choose `ConnectWeb` from the
+ *   injected shell.
  * - `MUST` fail on any violation; no silent skip.
  *
  * ## Limits
@@ -64,6 +70,8 @@ import {
 	RendererNotifyPath,
 	RendererWatchPath,
 	ResolveGrpcStrategy,
+	IsLoopbackGrpcEndpoint,
+	IsLoopbackGrpcHost,
 	type GrpcTransport,
 } from "../Source/Service/GrpcChannelClient.js";
 
@@ -693,5 +701,68 @@ describe("Wind RendererService gRPC client", () => {
 		expect(ResolveGrpcStrategy("Tauri")).toBe("ConnectWeb");
 
 		expect(ResolveGrpcStrategy("Electron")).toBe("ConnectWeb");
+	});
+
+	it("only loopback NativeH2 https endpoints may skip CA verification", () => {
+		expect(IsLoopbackGrpcHost("127.0.0.1")).toBe(true);
+
+		expect(IsLoopbackGrpcHost("localhost")).toBe(true);
+
+		expect(IsLoopbackGrpcHost("::1")).toBe(true);
+
+		expect(IsLoopbackGrpcHost("[::1]")).toBe(true);
+
+		expect(IsLoopbackGrpcHost("example.com")).toBe(false);
+
+		expect(IsLoopbackGrpcEndpoint("https://127.0.0.1:50051")).toBe(true);
+
+		expect(IsLoopbackGrpcEndpoint("https://example.com:50051")).toBe(false);
+	});
+
+	it("reads renderer-injected endpoint/token/shell globals", () => {
+		const Host = globalThis as unknown as Record<string, unknown>;
+
+		const Fake = CreateFakeTransport();
+
+		const Previous = {
+			Endpoint: Host["__LAND_GRPC_ENDPOINT__"],
+
+			Shell: Host["__LAND_GRPC_SHELL__"],
+
+			Token: Host["__LAND_GRPC_TOKEN__"],
+		};
+
+		Host["__LAND_GRPC_ENDPOINT__"] = "http://127.0.0.1:55555";
+
+		Host["__LAND_GRPC_TOKEN__"] = "injected-token";
+
+		Host["__LAND_GRPC_SHELL__"] = "Browser";
+
+		try {
+			const Client = CreateGrpcChannelClient({
+				Transport: {
+					...Fake.Transport,
+
+					Strategy: "ConnectWeb",
+				},
+			});
+
+			expect(Client.Endpoint).toBe("http://127.0.0.1:55555");
+
+			expect(Client.Strategy).toBe("ConnectWeb");
+
+			Client.dispose();
+		} finally {
+			for (const [Key, Value] of [
+				["__LAND_GRPC_ENDPOINT__", Previous.Endpoint],
+
+				["__LAND_GRPC_TOKEN__", Previous.Token],
+
+				["__LAND_GRPC_SHELL__", Previous.Shell],
+			] as const) {
+				if (Value === undefined) delete Host[Key];
+				else Host[Key] = Value;
+			}
+		}
 	});
 });

@@ -18,6 +18,11 @@
  *   with trailer frames; OpenStream falls back to unary Call + Watch). An
  *   explicit `Strategy` or `Shell` wins over runtime detection, and an
  *   explicit `Transport` replaces the default transport (tests).
+ * - Endpoint/token/shell/CA resolution order: explicit `Options`, the
+ *   renderer globals injected by Mountain (`__LAND_GRPC_ENDPOINT__`,
+ *   `__LAND_GRPC_TOKEN__`, `__LAND_GRPC_SHELL__`, `__LAND_GRPC_CA__`), the
+ *   `__LAND_HOST__` fields, then `process.env` (`LAND_MOUNTAIN_GRPC`,
+ *   `VINE_AUTH_TOKEN`, `LAND_MOUNTAIN_GRPC_CA`) and the loopback default.
  * - `Call(Method, Params?, Options?)` sends `RendererService.Call` under a
  *   string `CorrelationID` mapped to a per-connection `u64 RequestIdentifier`
  *   (`IdentifierOf`/`CorrelationOf` expose the bijection); a cancellation from
@@ -55,8 +60,9 @@
  * ## Limits
  *
  * - `NativeH2` supports cleartext HTTP/2 and TLS (`https://`); TLS uses
- *   `CaPath` when supplied, otherwise accepts loopback certificates without
- *   verification (the same rule as `Protocol/Relay`).
+ *   `CaPath` when supplied. Without `CaPath`, only loopback endpoints
+ *   (`127.*`, `localhost`, `::1`) accept a self-signed certificate; a
+ *   non-loopback `https://` endpoint without `CaPath` is refused before connect.
  * - `ConnectWeb` speaks gRPC-Web unary + server-streaming over `fetch`; it
  *   does not implement bidi `OpenStream` on the wire (the session fallback
  *   keeps the API shape) and cannot send HTTP/2 trailers, so trailer status
@@ -413,9 +419,46 @@ function EnvValue(Key: string): string | undefined {
 	}
 }
 
+/** Read one renderer-injected global string (`window.__LAND_GRPC_*`). */
+function InjectedValue(Key: string): string | undefined {
+	try {
+		const Value = (
+			globalThis as unknown as Record<string, unknown>
+		)[Key];
+
+		return typeof Value === "string" && Value.trim().length > 0
+			? Value.trim()
+			: undefined;
+	} catch {
+		return undefined;
+	}
+}
+
+/** Read a host-object gRPC field (`globalThis.__LAND_HOST__`). */
+function HostGrpcValue(Key: string): string | undefined {
+	try {
+		const Host = (
+			globalThis as unknown as {
+				__LAND_HOST__?: Record<string, unknown>;
+			}
+		).__LAND_HOST__;
+
+		const Value = Host?.[Key];
+
+		return typeof Value === "string" && Value.trim().length > 0
+			? Value.trim()
+			: undefined;
+	} catch {
+		return undefined;
+	}
+}
+
 /** Resolve the RendererService endpoint (`http(s)://host:port`). */
 export function GrpcEndpoint(): string {
-	const Full = EnvValue("LAND_MOUNTAIN_GRPC");
+	const Full =
+		InjectedValue("__LAND_GRPC_ENDPOINT__") ??
+		HostGrpcValue("GrpcEndpoint") ??
+		EnvValue("LAND_MOUNTAIN_GRPC");
 
 	if (Full) {
 		const Normalized = /^https?:\/\//.test(Full) ? Full : `http://${Full}`;
@@ -431,6 +474,30 @@ export function GrpcEndpoint(): string {
 		Host.includes(":") && !Host.startsWith("[") ? `[${Host}]` : Host;
 
 	return `http://${Formatted}:${Port}`;
+}
+
+/** Whether one gRPC endpoint host is loopback (`127.*`, `localhost`, `::1`). */
+export function IsLoopbackGrpcHost(Host: string): boolean {
+	const Bare = Host.replace(/^\[|\]$/g, "").toLowerCase();
+
+	return (
+		Bare === "localhost" ||
+		Bare === "::1" ||
+		Bare === "127.0.0.1" ||
+		Bare.startsWith("127.")
+	);
+}
+
+/** Whether one gRPC endpoint is loopback (the only case without `CaPath`). */
+export function IsLoopbackGrpcEndpoint(Endpoint: string | URL): boolean {
+	try {
+		const Url =
+			typeof Endpoint === "string" ? new URL(Endpoint) : Endpoint;
+
+		return IsLoopbackGrpcHost(Url.hostname);
+	} catch {
+		return false;
+	}
 }
 
 /** Resolve the renderer transport strategy from an explicit shell or the runtime. */
@@ -570,9 +637,17 @@ export function CreateNativeH2Transport(
 				Ca = Fs.readFileSync(CaPath);
 			}
 
-			Options = Ca
-				? { ca: Ca, rejectUnauthorized: true }
-				: { rejectUnauthorized: false };
+			if (Ca) {
+				Options = { ca: Ca, rejectUnauthorized: true };
+			} else if (IsLoopbackGrpcEndpoint(Url)) {
+				Options = { rejectUnauthorized: false };
+			} else {
+				throw new GrpcError(
+					GrpcStatus.Unavailable,
+
+					"GrpcChannelClient:NativeH2:TLS:CaPath required for a non-loopback https endpoint",
+				);
+			}
 		}
 
 		const Connected = await new Promise<HTTP2.ClientHttp2Session>(
@@ -1427,18 +1502,32 @@ export function CreateConnectWebTransport(
 export function CreateGrpcChannelClient(
 	Options: GrpcChannelClientOptions = {},
 ): GrpcChannelClient {
-	const Strategy = Options.Strategy ?? ResolveGrpcStrategy(Options.Shell);
+	const Shell =
+		Options.Shell ??
+		InjectedValue("__LAND_GRPC_SHELL__") ??
+		HostGrpcValue("Shell");
+
+	const Strategy = Options.Strategy ?? ResolveGrpcStrategy(Shell);
 
 	const Endpoint = Options.Endpoint ?? GrpcEndpoint();
 
-	const Token = Options.Token ?? EnvValue("VINE_AUTH_TOKEN");
+	const Token =
+		Options.Token ??
+		InjectedValue("__LAND_GRPC_TOKEN__") ??
+		HostGrpcValue("GrpcToken") ??
+		EnvValue("VINE_AUTH_TOKEN");
+
+	const CaPath =
+		Options.CaPath ??
+		InjectedValue("__LAND_GRPC_CA__") ??
+		EnvValue("LAND_MOUNTAIN_GRPC_CA");
 
 	const ConnectionId = Options.ConnectionId ?? NextGrpcConnectionID();
 
 	const Transport =
 		Options.Transport ??
 		(Strategy === "NativeH2"
-			? CreateNativeH2Transport(Endpoint, Token, Options.CaPath)
+			? CreateNativeH2Transport(Endpoint, Token, CaPath)
 			: CreateConnectWebTransport(Endpoint, Token));
 
 	const Identifiers = new Map<string, number>();

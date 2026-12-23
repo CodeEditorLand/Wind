@@ -117,7 +117,7 @@ export interface TransportClassifiedRow {
 	readonly Reason: string;
 }
 
-export const ENTRY_COUNT = 2125;
+export const ENTRY_COUNT = 2123;
 
 export const CHANNEL_COUNT = 266;
 
@@ -21549,60 +21549,6 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 			"Wire": "sky://statusbar/update",
 			"Module": "SkyEvent",
 			"Function": "StatusBarUpdate"
-		},
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "Tauri",
-		"Transports": [
-			"TauriEvents",
-			"GrpcWeb",
-			"GrpcNative"
-		]
-	},
-	{
-		"ID": "SkyEvent/sky://task/execute",
-		"Kind": "Event",
-		"Direction": "HostToClient",
-		"Wire": "TauriEvents",
-		"Shape": {
-			"Name": "",
-			"SchemaId": "",
-			"Source": "None"
-		},
-		"Handler": {
-			"Wire": "sky://task/execute",
-			"Module": "SkyEvent",
-			"Function": "TaskExecute"
-		},
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "Tauri",
-		"Transports": [
-			"TauriEvents",
-			"GrpcWeb",
-			"GrpcNative"
-		]
-	},
-	{
-		"ID": "SkyEvent/sky://task/terminate",
-		"Kind": "Event",
-		"Direction": "HostToClient",
-		"Wire": "TauriEvents",
-		"Shape": {
-			"Name": "",
-			"SchemaId": "",
-			"Source": "None"
-		},
-		"Handler": {
-			"Wire": "sky://task/terminate",
-			"Module": "SkyEvent",
-			"Function": "TaskTerminate"
 		},
 		"Cancellation": {
 			"Supported": false,

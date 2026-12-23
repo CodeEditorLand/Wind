@@ -23,6 +23,10 @@
  *   back with mapped Connect codes.
  * - `codec stays runtime-neutral`: the source imports no `node:*` module and
  *   does not reference `Buffer`.
+ * - `generated transport manifest tables match their pinned counts`: the
+ *   generated `Generated/Manifest.ts` tables are imported by this test and
+ *   their row counts equal `ENTRY_COUNT` / `CHANNEL_COUNT` /
+ *   `CLASSIFIED_COUNT` (no hardcoded numbers; the generator owns the pins).
  * - `MUST` fail on any violation; no silent skip.
  *
  * ## Limits
@@ -68,6 +72,15 @@ import {
 	Unframe,
 	UnframeWithFlag,
 } from "../Source/Transport/Codec.js";
+
+import {
+	CHANNEL_COUNT,
+	CHANNELS,
+	CLASSIFIED,
+	CLASSIFIED_COUNT,
+	ENTRIES,
+	ENTRY_COUNT,
+} from "../Source/Transport/Generated/Manifest.js";
 
 const Here = path.dirname(fileURLToPath(import.meta.url));
 
@@ -341,5 +354,21 @@ describe("Wind shared proto3 codec", () => {
 		expect(Source).not.toMatch(/from\s+["']node:/);
 
 		expect(Source).not.toMatch(/Buffer\.|globalThis\.Buffer/);
+	});
+
+	it("generated transport manifest tables match their pinned counts", () => {
+		expect(ENTRIES.length).toBe(ENTRY_COUNT);
+
+		expect(CHANNELS.length).toBe(CHANNEL_COUNT);
+
+		expect(CLASSIFIED.length).toBe(CLASSIFIED_COUNT);
+
+		expect(new Set(ENTRIES.map((Each) => Each.ID)).size).toBe(
+			ENTRIES.length,
+		);
+
+		expect(new Set(CHANNELS.map((Each) => Each.ID)).size).toBe(
+			CHANNELS.length,
+		);
 	});
 });

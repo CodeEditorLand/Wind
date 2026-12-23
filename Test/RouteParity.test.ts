@@ -28,6 +28,9 @@
  *   the tables Sky binds to (`@codeeditorland/wind/Target/Configuration/...`)
  *   export the same `Profiles`/`Overlays`/`RoutePresets` keys and the same 43
  *   `RouteCatalog` shapes as the source modules.
+ * - `every generated Water combination passes ValidateRoute`: all 120 valid
+ *   combinations validate, only `VineGRPC`/`VineGRPCWeb` select
+ *   `GrpcChannelClient`, and `LegacyEvents` stays false per combination.
  * - `MUST` fail on any violation; no silent skip.
  *
  * ## Limits
@@ -50,6 +53,7 @@ import {
 	Overlays,
 	Profiles,
 	RoutePresets,
+	SelectTransport,
 	ValidateRoute,
 } from "../Source/Configuration/Route.js";
 
@@ -438,6 +442,25 @@ describe("Wind Route parity", () => {
 			};
 
 			expect(ValidateRoute(Shape), Field(Block, "ID")).toEqual([]);
+
+			const Selection = SelectTransport(Shape as any);
+
+			const Grpc =
+				Transport === "VineGRPC" || Transport === "VineGRPCWeb";
+
+			expect(Selection.LegacyEvents, Field(Block, "ID")).toBe(false);
+
+			if (Grpc) {
+				expect(Selection.MainProcessService, Field(Block, "ID")).toBe(
+					"GrpcChannelClient",
+				);
+
+				expect(Selection.Renderer, Field(Block, "ID")).toBe(Transport);
+			} else {
+				expect(Selection.MainProcessService, Field(Block, "ID")).not.toBe(
+					"GrpcChannelClient",
+				);
+			}
 		}
 
 		expect(Seen).toBe(120);

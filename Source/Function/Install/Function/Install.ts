@@ -37,11 +37,35 @@ const _Trace = (Message: string): void => {
 	} catch {}
 };
 
-/** Resolve the host's Tauri invoke function, or `undefined` outside Tauri. */
+/** Resolve the bridge-installed host invoke, or the Tauri invoke outside the host seam. */
 const ResolveInvoke = ():
 	| ((Command: string, Args?: Record<string, unknown>) => Promise<unknown>)
 	| undefined => {
 	if (typeof window === "undefined") return undefined;
+
+	const BridgeHost = (globalThis as any).__LAND_HOST__;
+
+	if (
+		BridgeHost &&
+		BridgeHost.Kind === "GrpcBridge" &&
+		typeof BridgeHost.Invoke === "function"
+	) {
+		return (Command: string, Args?: Record<string, unknown>) =>
+			BridgeHost.Invoke(Command, Args);
+	}
+
+	if (
+		BridgeHost &&
+		BridgeHost.Kind === "BrowserBridge" &&
+		typeof BridgeHost.Invoke === "function"
+	) {
+		const Browser = (globalThis as any).__LAND_BROWSER_HOST__;
+
+		if (Browser && typeof Browser.Invoke === "function") {
+			return (Command: string, Args?: Record<string, unknown>) =>
+				BridgeHost.Invoke(Command, Args);
+		}
+	}
 
 	const Host = window as any;
 

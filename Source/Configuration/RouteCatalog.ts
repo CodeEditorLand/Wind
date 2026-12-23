@@ -406,7 +406,7 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 	R23: {
 		ID: "R23",
 
-		Notes: "Tauri + bundled workbench + WebWorker extension host; Wind renderer `TauriChannelClient`.",
+		Notes: "Browser + bundled workbench + WebWorker extension host; Wind renderer `WebSocketDirect`.",
 
 		Shape: {
 			Compile: ["Static", "ExtensionHostWorker"],
@@ -415,7 +415,7 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 
 			Shell: "Browser",
 
-			Transport: "None",
+			Transport: "WebSocketDirect",
 
 			Workbench: "Bundled",
 		},
@@ -670,7 +670,7 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 	R34: {
 		ID: "R34",
 
-		Notes: "Headless WebWorker extension host: Shell Node, Workbench None, Transport None, Compile Static,ExtensionHostWorker; matches the HeadlessWorker preset.",
+		Notes: "Headless WebWorker extension host: Shell Node, Workbench None, Transport WebSocketDirect, Compile Static,ExtensionHostWorker; matches the HeadlessWorker preset.",
 
 		Shape: {
 			Compile: ["Static", "ExtensionHostWorker"],
@@ -679,7 +679,7 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 
 			Shell: "Node",
 
-			Transport: "None",
+			Transport: "WebSocketDirect",
 
 			Workbench: "None",
 		},

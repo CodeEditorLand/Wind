@@ -17,8 +17,15 @@
  *   `Windows`/`Workspace`/`Hosts` axes. A headless route (`Plan.Headless`, R33/
  *   R34) has no window renderer: `ForWindow`/`ForHost` throw
  *   `RendererRegistry: headless route has no renderer` instead of creating one.
- * - `Create(Key, Kind, ID)` defaults to `new TauriMainProcessService(ID)` (a
- *   numeric window id; string ids map to `Number(ID) || 0`).
+ * - `Create(Key, Kind, ID)` defaults to the route selection through
+ *   `SelectTransport(Route)` + `MainProcessServiceFactory`: a `VineGRPC` /
+ *   `VineGRPCWeb` route creates one `GrpcChannelClient` per scope key (its
+ *   `getChannel` delegates to the shared `TauriMainProcessService` over the
+ *   gRPC `MountainDispatch`); every other route creates
+ *   `new TauriMainProcessService(ID)` (a numeric window id; string ids map to
+ *   `Number(ID) || 0`). `TauriChannelClient` is asynchronous (`CreateTauriChannelClient`)
+ *   and stays owned by the vanilla workbench bootstrap; this registry keeps
+ *   the Tauri channel bridge for that route.
  * - `MUST` create each keyed instance once; `Test/RendererRegistry.test.ts`
  *   proves caching, isolation, disposal and the headless refusal.
  *
@@ -33,15 +40,26 @@
 
 import {
 	RendererPlan,
+	SelectTransport,
 	WindRoute,
 	type RendererPlan as RendererPlanType,
 	type Route,
 } from "../Configuration/Route.js";
 
+import {
+	CreateGrpcChannelClient,
+	type GrpcChannelClient,
+} from "./GrpcChannelClient.js";
+
+import { MainProcessServiceFactory } from "./TauriChannelClient.js";
+
 import { TauriMainProcessService } from "./TauriMainProcessService.js";
 
 /** Scope kind for a renderer instance. */
 export type RendererScope = "Window" | "Host";
+
+/** One renderer `IMainProcessService` implementation owned by a scope. */
+export type RendererService = TauriMainProcessService | GrpcChannelClient;
 
 /** Factory creating one renderer service for a scope key. */
 export type RendererFactory = (
@@ -50,15 +68,33 @@ export type RendererFactory = (
 	Kind: RendererScope,
 
 	ID: number | string,
-) => TauriMainProcessService;
+) => RendererService;
+
+/**
+ * Default route-aware factory: gRPC routes create a `GrpcChannelClient`; Tauri
+ * routes create a `TauriMainProcessService`.
+ */
+export function DefaultRendererFactory(Route: Route = WindRoute): RendererFactory {
+	const Selected = MainProcessServiceFactory(SelectTransport(Route));
+
+	return (_Key, _Kind, ID) => {
+		if (Selected === "GrpcChannelClient") {
+			return CreateGrpcChannelClient();
+		}
+
+		return new TauriMainProcessService(
+			typeof ID === "number" ? ID : Number(ID) || 0,
+		);
+	};
+}
 
 /** Per-window / per-host renderer registry. */
 export interface RendererRegistry {
 	/** Return the cached service for `WindowID`, creating it on first use. */
-	ForWindow(WindowID: number | string): TauriMainProcessService;
+	ForWindow(WindowID: number | string): RendererService;
 
 	/** Return the cached service for `HostID`, creating it on first use. */
-	ForHost(HostID: string): TauriMainProcessService;
+	ForHost(HostID: string): RendererService;
 
 	/** Dispose and drop one scope key (`window:<id>` / `host:<id>`). */
 	Dispose(Key: string): boolean;
@@ -102,14 +138,11 @@ const HostKey = (HostID: string): string => `host:${HostID}`;
 export function CreateRendererRegistry(
 	Route: Route = WindRoute,
 
-	Create: RendererFactory = (_Key, _Kind, ID) =>
-		new TauriMainProcessService(
-			typeof ID === "number" ? ID : Number(ID) || 0,
-		),
+	Create: RendererFactory = DefaultRendererFactory(Route),
 ): RendererRegistry {
 	const Plan = RendererPlan(Route);
 
-	const Instances = new Map<string, TauriMainProcessService>();
+	const Instances = new Map<string, RendererService>();
 
 	const Resolve = (
 		Key: string,
@@ -117,7 +150,7 @@ export function CreateRendererRegistry(
 		Kind: RendererScope,
 
 		ID: number | string,
-	): TauriMainProcessService => {
+	): RendererService => {
 		if (Plan.Headless) {
 			throw new Error("RendererRegistry: headless route has no renderer");
 		}
