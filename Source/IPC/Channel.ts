@@ -312,9 +312,25 @@ export default {
 
 	LanguageCancelRequest: "language:cancelRequest",
 
+	LanguageFreeInlineCompletionsList: "language:freeInlineCompletionsList",
+
 	LanguageGetLanguages: "language:getLanguages",
 
+	LanguageHandleInlineCompletionDidShow: "language:handleInlineCompletionDidShow",
+
+	LanguageHandleInlineCompletionEndOfLifetime: "language:handleInlineCompletionEndOfLifetime",
+
+	LanguageHandleInlineCompletionPartialAccept: "language:handleInlineCompletionPartialAccept",
+
+	LanguageHandleInlineCompletionRejection: "language:handleInlineCompletionRejection",
+
+	LanguageHandleInlineCompletionSetCurrentModelId: "language:handleInlineCompletionSetCurrentModelId",
+
+	LanguageHandleInlineCompletionSetProviderOption: "language:handleInlineCompletionSetProviderOption",
+
 	LanguagePrepareCallHierarchy: "language:prepareCallHierarchy",
+
+	LanguagePrepareDocumentPaste: "language:prepareDocumentPaste",
 
 	LanguagePrepareRename: "language:prepareRename",
 
@@ -327,6 +343,8 @@ export default {
 	LanguageProvideCodeActions: "language:provideCodeActions",
 
 	LanguageProvideCodeLenses: "language:provideCodeLenses",
+
+	LanguageProvideColorPresentations: "language:provideColorPresentations",
 
 	LanguageProvideCompletions: "language:provideCompletions",
 
@@ -342,9 +360,13 @@ export default {
 
 	LanguageProvideDocumentLinks: "language:provideDocumentLinks",
 
+	LanguageProvideDocumentOnDropEdits: "language:provideDocumentOnDropEdits",
+
 	LanguageProvideDocumentRangeFormattingEdits: "language:provideDocumentRangeFormattingEdits",
 
 	LanguageProvideDocumentRangeSemanticTokens: "language:provideDocumentRangeSemanticTokens",
+
+	LanguageProvideDocumentRangesFormattingEdits: "language:provideDocumentRangesFormattingEdits",
 
 	LanguageProvideDocumentSymbols: "language:provideDocumentSymbols",
 
@@ -364,9 +386,13 @@ export default {
 
 	LanguageProvideLinkedEditingRanges: "language:provideLinkedEditingRanges",
 
+	LanguageProvideMultiDocumentHighlights: "language:provideMultiDocumentHighlights",
+
 	LanguageProvideNewSymbolNames: "language:provideNewSymbolNames",
 
 	LanguageProvideOnTypeFormattingEdits: "language:provideOnTypeFormattingEdits",
+
+	LanguageProvidePasteEdits: "language:providePasteEdits",
 
 	LanguageProvideReferences: "language:provideReferences",
 
@@ -387,6 +413,48 @@ export default {
 	LanguageProvideTypeHierarchySupertypes: "language:provideTypeHierarchySupertypes",
 
 	LanguageProvideWorkspaceSymbols: "language:provideWorkspaceSymbols",
+
+	LanguageReleaseCallHierarchy: "language:releaseCallHierarchy",
+
+	LanguageReleaseCodeActions: "language:releaseCodeActions",
+
+	LanguageReleaseCodeLenses: "language:releaseCodeLenses",
+
+	LanguageReleaseCompletionItems: "language:releaseCompletionItems",
+
+	LanguageReleaseDocumentLinks: "language:releaseDocumentLinks",
+
+	LanguageReleaseDocumentOnDropEdits: "language:releaseDocumentOnDropEdits",
+
+	LanguageReleaseDocumentSemanticTokens: "language:releaseDocumentSemanticTokens",
+
+	LanguageReleaseHover: "language:releaseHover",
+
+	LanguageReleaseInlayHints: "language:releaseInlayHints",
+
+	LanguageReleasePasteEdits: "language:releasePasteEdits",
+
+	LanguageReleaseSignatureHelp: "language:releaseSignatureHelp",
+
+	LanguageReleaseTypeHierarchy: "language:releaseTypeHierarchy",
+
+	LanguageReleaseWorkspaceSymbols: "language:releaseWorkspaceSymbols",
+
+	LanguageResolveCodeAction: "language:resolveCodeAction",
+
+	LanguageResolveCodeLens: "language:resolveCodeLens",
+
+	LanguageResolveCompletionItem: "language:resolveCompletionItem",
+
+	LanguageResolveDocumentLink: "language:resolveDocumentLink",
+
+	LanguageResolveDropEdit: "language:resolveDropEdit",
+
+	LanguageResolveInlayHint: "language:resolveInlayHint",
+
+	LanguageResolvePasteEdit: "language:resolvePasteEdit",
+
+	LanguageResolveWorkspaceSymbol: "language:resolveWorkspaceSymbol",
 
 	LanguageDetectionDetect: "languageDetection:detectLanguage",
 
@@ -561,6 +629,12 @@ export default {
 	ModelGetAll: "model:getAll",
 
 	ModelOpen: "model:open",
+
+	ModelRevert: "model:revert",
+
+	ModelSetEncoding: "model:setEncoding",
+
+	ModelSetReadonly: "model:setReadonly",
 
 	ModelUpdateContent: "model:updateContent",
 

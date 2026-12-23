@@ -2,6 +2,14 @@
 // TS mirror of Element/Common/Configuration/Source/IPC/SkyEvent.rs (single source of truth; add entries there, never here).
 
 export default {
+	AiSettingsSearchProviderRegistered: "sky://aiSettingsSearch/providerRegistered",
+
+	AiSettingsSearchProviderUnregistered: "sky://aiSettingsSearch/providerUnregistered",
+
+	AiSettingsSearchResult: "sky://aiSettingsSearch/result",
+
+	AiSettingsSearchStarted: "sky://aiSettingsSearch/started",
+
 	CommandExecute: "sky://command/execute",
 
 	CommandRegister: "sky://command/register",
@@ -9,6 +17,8 @@ export default {
 	CommandUnregister: "sky://command/unregister",
 
 	CommandsExecuted: "sky://commands/executed",
+
+	CommentsThreadsChanged: "sky://comments/threads-changed",
 
 	ConfigurationChanged: "sky://configuration/changed",
 
@@ -42,6 +52,8 @@ export default {
 
 	DecorationSetRanges: "sky://decoration/set-ranges",
 
+	DecorationsChanged: "sky://decorations/changed",
+
 	DiagnosticGetBootMarks: "sky://diagnostic/get-boot-marks",
 
 	DiagnosticsChanged: "sky://diagnostics/changed",
@@ -64,13 +76,25 @@ export default {
 
 	EditorDiff: "sky://editor/diff",
 
+	EditorInsetCreated: "sky://editor/inset-created",
+
+	EditorInsetDisposed: "sky://editor/inset-disposed",
+
+	EditorInsetMessage: "sky://editor/inset-message",
+
+	EditorInsetSetHtml: "sky://editor/inset-set-html",
+
+	EditorInsetSetOptions: "sky://editor/inset-set-options",
+
 	EditorOpenDocument: "sky://editor/openDocument",
 
 	EditorRevealRange: "sky://editor/revealRange",
 
 	EditorSaveAll: "sky://editor/saveAll",
 
-	EditorSelectionChanged: "sky://editor/selection-changed",
+	EditorTabClose: "sky://editor/tab-close",
+
+	EditorTabGroupClose: "sky://editor/tab-group-close",
 
 	ExtensionsInstalled: "sky://extensions/installed",
 
@@ -79,6 +103,8 @@ export default {
 	ExtHostDebugClose: "sky://exthost/debug-close",
 
 	ExtHostDebugReload: "sky://exthost/debug-reload",
+
+	InputBoxHide: "sky://input-box/hide",
 
 	InputBoxShow: "sky://input-box/show",
 
@@ -93,6 +119,24 @@ export default {
 	LifecycleWillShutdown: "sky://lifecycle/willShutdown",
 
 	NativeOpenExternal: "sky://native/openExternal",
+
+	NotebookCellStatusBar: "sky://notebook/cell-status-bar",
+
+	NotebookClosed: "sky://notebook/closed",
+
+	NotebookDocumentChanged: "sky://notebook/document-changed",
+
+	NotebookEditorPropertiesChanged: "sky://notebook/editor-properties-changed",
+
+	NotebookKernelAffinity: "sky://notebook/kernel-affinity",
+
+	NotebookKernelRegistered: "sky://notebook/kernel-registered",
+
+	NotebookKernelRemoved: "sky://notebook/kernel-removed",
+
+	NotebookKernelUpdated: "sky://notebook/kernel-updated",
+
+	NotebookOpened: "sky://notebook/opened",
 
 	NotificationProgressBegin: "sky://notification/progress-begin",
 
@@ -129,6 +173,8 @@ export default {
 	ProgressStart: "sky://progress/start",
 
 	ProgressUpdate: "sky://progress/update",
+
+	QuickPickHide: "sky://quickpick/hide",
 
 	QuickPickShow: "sky://quickpick/show",
 
@@ -206,11 +252,27 @@ export default {
 
 	TestsControllerCreated: "sky://tests/controller-created",
 
+	TestsCoverage: "sky://tests/coverage",
+
+	TestsDiff: "sky://tests/diff",
+
+	TestsProfile: "sky://tests/profile",
+
+	TestsProfileRemoved: "sky://tests/profile-removed",
+
+	TestsProfileUpdated: "sky://tests/profile-updated",
+
 	TestsResult: "sky://tests/result",
 
 	TestsRunEnded: "sky://tests/run-ended",
 
 	TestsRunStarted: "sky://tests/run-started",
+
+	TestsRunUpdated: "sky://tests/run-updated",
+
+	TestsTaskFinished: "sky://tests/task-finished",
+
+	TestsTaskStarted: "sky://tests/task-started",
 
 	ThemeChange: "sky://theme/change",
 
@@ -236,11 +298,7 @@ export default {
 
 	TreeViewSetTitle: "sky://tree-view/set-title",
 
-	UIShowInputBoxRequest: "sky://ui/show-input-box-request",
-
 	UIShowMessageRequest: "sky://ui/show-message-request",
-
-	UIShowQuickPickRequest: "sky://ui/show-quick-pick-request",
 
 	VFSFileChange: "sky://vfs/fileChange",
 

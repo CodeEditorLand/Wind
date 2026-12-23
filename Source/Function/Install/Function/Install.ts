@@ -12,7 +12,7 @@
  * ## Limits
  *
  * - No `console.*` output; failures are observable only through performance marks, the fallback shim and a retry.
- * - `webFrame.setZoomLevel(level)` caches the level, writes the `--zoom-level` CSS custom property on `document.documentElement`, and forwards `window:setZoom` to Mountain when Tauri invoke is reachable; `webFrame.getZoomLevel()` returns the cached level and `webFrame.readZoomLevel()` queries `window:getZoom`. `webUtils.getPathForFile(file)` returns `file://<name>`.
+ * - `webFrame.setZoomLevel(level)` caches the level, writes the `--zoom-level` CSS custom property on `document.documentElement`, and forwards `window:setZoom` to Mountain when Tauri invoke is reachable; `webFrame.getZoomLevel()` returns the cached level and `webFrame.readZoomLevel()` queries `window:getZoom`. `webUtils.getPathForFile(file)` returns the host path recorded from Tauri's `tauri://drag-drop` event when its basename matches `file.name`, else `file://<name>`; `Run()` installs that listener once.
  */
 
 import {
@@ -25,6 +25,11 @@ import Channel from "../../../IPC/Channel.js";
 import { CreateProcess } from "./CreateProcess.js";
 
 import { Fallback } from "./Fallback.js";
+
+import {
+	GetPathForFile,
+	InstallPathForFileListener,
+} from "./PathForFile.js";
 
 import { ResolveConfiguration } from "./ResolveConfiguration.js";
 
@@ -86,6 +91,8 @@ async function Run(): Promise<void> {
 		}
 
 		const Configuration = await ResolveConfiguration();
+
+		InstallPathForFileListener();
 
 		// The live `ipcRenderer` is installed by the workbench IPC shim
 		// (`Sky/Source/Function/Polyfill/IPC/Renderer/Shim.ts`) as
@@ -182,7 +189,7 @@ async function Run(): Promise<void> {
 				},
 			},
 
-			webUtils: { getPathForFile: (file: File) => `file://${file.name}` },
+			webUtils: { getPathForFile: (file: File) => GetPathForFile(file) },
 
 			ipcMessagePort: {
 				acquire: (ResponseChannel: string, Nonce: string) => {

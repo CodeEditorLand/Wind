@@ -14,8 +14,8 @@
  * ## Limits
  *
  * - `webFrame.setZoomLevel` caches the level, writes the `--zoom-level` CSS custom property as a browser fallback, and forwards `window:setZoom` to Mountain through `MountainIPCInvoke`; `webFrame.getZoomLevel` returns the cached level and `webFrame.readZoomLevel` queries `window:getZoom`.
- * - `webUtils.getPathForFile` returns `file://<name>`, not a host filesystem path.
- * - `process.on` is a no-op, and `getProcessMemoryInfo` resolves zeroed figures when the invoke fails.
+ * - `webUtils.getPathForFile` returns the host path recorded from Tauri's `tauri://drag-drop` event when its basename matches `file.name`, else `file://<name>`; the drag-drop listener is installed once on a Tauri host.
+ * - `process.on("uncaughtException" | "unhandledRejection", callback)` subscribes to the webview's `error` / `unhandledrejection` events (other event names are ignored); `getProcessMemoryInfo` resolves zeroed figures when the invoke fails.
  * - `ipcRenderer.on` and `once` return the internal subscription record; `once` also passes the whole event when the payload is falsy.
  */
 
@@ -24,6 +24,11 @@ import { invoke as tauriInvoke } from "@tauri-apps/api/core";
 import { emit, listen } from "@tauri-apps/api/event";
 
 import IPCChannel from "./IPC/Channel.js";
+
+import {
+	GetPathForFile,
+	InstallPathForFileListener,
+} from "./Function/Install/Function/PathForFile.js";
 
 // ============================================================================
 // Atom: Subscription registry
@@ -465,8 +470,33 @@ const process = {
 		}
 	},
 
-	on: (_type: string, _callback: (error: Error) => void) => {
-		// No-op in browser context
+	on: (type: string, callback: (error: Error) => void) => {
+		try {
+			if (typeof window === "undefined") return;
+
+			if (type === "uncaughtException") {
+				window.addEventListener("error", (Event: ErrorEvent) => {
+					callback(
+						Event.error instanceof Error
+							? Event.error
+							: new Error(Event.message || "Uncaught exception"),
+					);
+				});
+			} else if (type === "unhandledRejection") {
+				window.addEventListener(
+					"unhandledrejection",
+					(Event: PromiseRejectionEvent) => {
+						callback(
+							Event.reason instanceof Error
+								? Event.reason
+								: new Error(String(Event.reason)),
+						);
+					},
+				);
+			}
+		} catch {
+			/* no webview event target - the subscription degrades to a no-op */
+		}
 	},
 
 	platform: DetectPlatform(),
@@ -569,11 +599,7 @@ const context = {
 /** File helper surface that fabricates `file://<name>` paths. */
 const webUtils = {
 
-	getPathForFile: (file: File): string => {
-		// Tauri doesn't expose full paths for security
-		// Return a pseudo-path for compatibility
-		return `file://${file.name}`;
-	},
+	getPathForFile: (file: File): string => GetPathForFile(file),
 };
 
 // ============================================================================
@@ -628,6 +654,8 @@ const _PreloadShimLog = (Message: string): void => {
 };
 
 if (IsTauri) {
+
+	InstallPathForFileListener();
 
 	(window as any).vscode = Globals;
 

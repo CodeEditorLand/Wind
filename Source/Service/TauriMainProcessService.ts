@@ -27,6 +27,8 @@ import {
 
 import { FileStat, LocalFileSystemChannel } from "./Generated/IPCStat.js";
 
+import { IPCChannelError } from "../Types/Error/IPCChannelError.js";
+
 import * as MistWS from "./MistWebSocketTransport.js";
 
 /**
@@ -39,7 +41,8 @@ import * as MistWS from "./MistWebSocketTransport.js";
  * - `TauriMainProcessService.getChannel(name)` returns one cached `IChannel` per name, resolving its route prefix with `ResolveRoute`.
  * - `TauriChannel.call(command, argument, cancellationToken)` answers stub-listed commands from `StubChannels` first, then dispatches by the resolved tier: `Node` to Cocoon through `cocoon:request`, `WebSocket` to Mist when `TierWebSocket` is not `Disabled` and Mist is available, otherwise to `MountainIPCInvoke`; `NodeDeferred` falls back to Cocoon on `undefined` or on error.
  * - Every Mountain and Cocoon request goes through `RequestWithCorrelation`, so an abort signal, cancellation token or timeout rejects with `CancelledError`.
- * - Tauri's invoke function is resolved from `window.__TAURI__.core.invoke`, then `window.__TAURI__.invoke`, then `window.__TAURI_INTERNALS__.invoke`; outside Tauri a routed call resolves `undefined` (or misses) instead of throwing.
+ * - Tauri's invoke function is resolved from `window.__TAURI__.core.invoke`, then `window.__TAURI__.invoke`, then `window.__TAURI_INTERNALS__.invoke`.
+ * - An unresolved call rejects with `IPCChannelError` instead of resolving an empty ack: no Tauri invoke when a non-stub command is dispatched, a Cocoon `cocoon:request` failure (Node tier, or the NodeDeferred fallback after a Mountain miss/error), and a command with no route prefix and no stub. A Mountain answer of `undefined` on the Mountain tier is returned as-is (it is Mountain's answer, not a default).
  * - Emits no `console.*` output; tracing uses `performance.mark`/`performance.measure` and the buffered `RenderDevLog` sink in dev builds.
  * - `registerChannel` is a no-op; `dispose()` clears the channel cache; `InitializeWebSocket(port, secret)` delegates to `MistWebSocketTransport.Initialize`.
  * - When the build-time shim is enabled, the constructor installs the `quickInput:*` RedirectBus handlers (`Shim/QuickInputRedirect.ts`) so swallowed `showQuickPick`/`showInputBox` calls are answered through `__CEL_SERVICES__.QuickInput` instead of resolving `undefined`.
@@ -50,6 +53,7 @@ import * as MistWS from "./MistWebSocketTransport.js";
  * - Tier selection and transport selection read the Route record once at module load and cannot change at runtime.
  * - Cocoon receives the correlation id but does not honour cancellation yet.
  * - `readFile` and `read` results on file-system channels are reshaped for the workbench; other channel results pass through unchanged.
+ * - A `listen` event with no `ChannelEventBridge` wire and no `readFileStream` reader returns a no-op disposable and records a `listen-miss` trace mark.
  */
 
 /** Structural VS Code `Event` shape: subscribe, return a disposable. */
@@ -418,7 +422,8 @@ function _ResolveTierForRoute(RoutePrefix: string | null): string {
  * Tauri v2 with `withGlobalTauri` exposes `window.__TAURI__.core.invoke`; older
  * and global builds use `window.__TAURI__.invoke`; a page whose content script
  * injected only the internals exposes `window.__TAURI_INTERNALS__.invoke`.
- * Returns `undefined` outside Tauri so callers degrade rather than throw.
+ * Returns `undefined` outside Tauri; callers raise `IPCChannelError` instead of
+ * silently degrading.
  */
 function _ResolveInvoke(): InvokeFn | undefined {
 
@@ -437,11 +442,12 @@ function _ResolveInvoke(): InvokeFn | undefined {
 // Forward a call to Cocoon's Node.js runtime via Mountain's `cocoon:request`
 // bridge. Mountain relays the call over gRPC to Cocoon, which owns the
 // Node.js implementation (extension host namespaces, workspace state, etc.).
-// Returns undefined when the Tauri invoke channel is unavailable (non-Tauri env).
+// Rejects with `IPCChannelError` when the Tauri invoke channel is unavailable
+// (non-Tauri env) and rethrows a failed request instead of resolving an empty ack.
 //
 // The correlation id rides along so a cancel names this request; Cocoon does
 // not honour it yet. A cancellation is re-thrown, never folded into undefined.
-/** Send `Method` to Cocoon through `cocoon:request`, returning `undefined` when Tauri invoke is unavailable or the call fails. */
+/** Send `Method` to Cocoon through `cocoon:request`, rejecting when Tauri invoke is unavailable or the call fails. */
 async function _InvokeViaNode(
 	Method: string,
 
@@ -452,7 +458,12 @@ async function _InvokeViaNode(
 
 	const Invoke = _ResolveInvoke();
 
-	if (Invoke === undefined) return undefined;
+	if (Invoke === undefined) {
+		throw new IPCChannelError(
+			Method,
+			"no Tauri IPC invoke available (Cocoon backend unreachable)",
+		);
+	}
 
 	// Shim: wrap invoke through IPCInterceptor for TierShim gate.
 	const invoke = createInterceptedInvoke(Invoke);
@@ -472,7 +483,7 @@ async function _InvokeViaNode(
 
 		WarnFailure(`_InvokeViaNode ${Method}`, Error);
 
-		return undefined;
+		throw Error;
 	}
 }
 
@@ -638,6 +649,13 @@ class TauriChannel implements IChannel {
 			return (StubValue !== undefined ? StubValue : undefined) as T;
 		}
 
+		if (_ResolveInvoke() === undefined) {
+			throw new IPCChannelError(
+				this.ChannelName,
+				`no Tauri IPC invoke available for '${Command}' (Mountain backend unreachable)`,
+			);
+		}
+
 		if (this.RoutePrefix) {
 			const MountainMethod = `${this.RoutePrefix}:${Command}`;
 
@@ -678,22 +696,16 @@ class TauriChannel implements IChannel {
 			}
 
 			if (_EffectiveTier === "Node") {
-				try {
-					return (await _InvokeViaNode(
-						MountainMethod,
+				// `_InvokeViaNode` rejects with `CancelledError` for a cancelled
+				// request and with the real failure otherwise; neither degrades
+				// to an empty ack.
+				return (await _InvokeViaNode(
+					MountainMethod,
 
-						Params,
+					Params,
 
-						Abandonment,
-					)) as T;
-				} catch (Error) {
-					// A cancelled request must reject, not degrade to undefined.
-					if (Error instanceof CancelledError) throw Error;
-
-					WarnFailure(`Node-tier ${MountainMethod}`, Error);
-
-					return undefined as T;
-				}
+					Abandonment,
+				)) as T;
 			}
 
 			try {
@@ -795,7 +807,7 @@ class TauriChannel implements IChannel {
 
 		// NodeDeferred: no Mountain route, no stub, but Cocoon may have a
 		// handler. Forward through the cocoon:request bridge so the Node.js
-		// extension host can service it. Returns undefined when unavailable.
+		// extension host can service it; a failed fallback rejects explicitly.
 		// Also honours per-subsystem tiers so e.g. `tasks` / `auth` channels
 		// (whose defaults are "Node") attempt the Cocoon path even when the
 		// global `_TierIPC` is "Mountain" (TIER-SYSTEM Step 4b).
@@ -809,25 +821,19 @@ class TauriChannel implements IChannel {
 		) {
 			const NodeMethod = `${this.ChannelName}:${Command}`;
 
-			try {
-				return (await _InvokeViaNode(
-					NodeMethod,
+			// A Node fallback failure rejects with the real error (or
+			// `CancelledError`) instead of resolving `undefined`.
+			return (await _InvokeViaNode(
+				NodeMethod,
 
-					Argument !== undefined
-						? Array.isArray(Argument)
-							? Argument
-							: [Argument]
-						: [],
+				Argument !== undefined
+					? Array.isArray(Argument)
+						? Argument
+						: [Argument]
+					: [],
 
-					Abandonment,
-				)) as T;
-			} catch (Error) {
-				if (Error instanceof CancelledError) throw Error;
-
-				WarnFailure(`Node-fallback ${NodeMethod}`, Error);
-
-				return undefined as T;
-			}
+				Abandonment,
+			)) as T;
 		}
 
 		_Trace("ipc", `unknown:${this.ChannelName}.${Command}`);
@@ -838,7 +844,10 @@ class TauriChannel implements IChannel {
 			`miss channel=${this.ChannelName} cmd=${Command} (no route, no stub)`,
 		);
 
-		return undefined as T;
+		throw new IPCChannelError(
+			this.ChannelName,
+			`no route and no stub for method '${Command}'`,
+		);
 	}
 
 	/** Subscribe to `Event`: bridged Tauri events, `readFileStream` reads, or a no-op disposable. */
@@ -995,6 +1004,8 @@ class TauriChannel implements IChannel {
 				return { dispose: () => {} };
 			}) as unknown as VSCodeEvent<T>;
 		}
+
+		_Trace("ipc", `listen-miss:${this.ChannelName}.${Event}`);
 
 		return (() => ({ dispose: () => {} })) as unknown as VSCodeEvent<T>;
 	}

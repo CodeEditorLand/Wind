@@ -110,10 +110,11 @@ each call to the right backend and carries events back to the UI.
 **Wind is engineered to:**
 
 - **Refuse rather than guess.** A channel with no declared wire prefix is a miss
-  (`ResolveRoute` returns `null`), a channel Mountain does not implement yet is
-  answered by `StubChannels` with a warn-once, and a cancelled call is rejected
-  with `CancelledError` instead of resolving with whatever the backend later
-  returns.
+  (`ResolveRoute` returns `null`) and the call rejects with `IPCChannelError`
+  naming the channel and method; an unavailable Tauri invoke, a failed Cocoon
+  fallback and an unrouted command reject the same way. `StubChannels` is empty
+  after the StubRows burn-down, and a cancelled call is rejected with
+  `CancelledError` instead of resolving with whatever the backend later returns.
 - **Keep the wire data-driven.** Channel ids, wire prefixes, route aliases and
   event bridges are tables generated from `Element/Common`'s `Channel` registry
     - no routing data is authored in `TauriMainProcessService`.
@@ -179,9 +180,10 @@ each call to the right backend and carries events back to the UI.
 
 - **Channel Registry and Service Redirects.**
 
-    `Source/IPC/Channel.ts` mirrors the Common registry with 535 channel
-    entries (531 colon wires plus 4 legacy non-colon wires); `SkyEvent.ts`
-    mirrors all 157 `sky://` events in `Common/IPC/SkyEvent.rs`.
+    `Source/IPC/Channel.ts` mirrors the Common registry with 572 channel
+    entries (568 colon wires plus 4 legacy non-colon wires); `SkyEvent.ts`
+    mirrors all 186 `sky://` events in `Common/IPC/SkyEvent.rs` (including the
+    four wave-15 notebook kernel channels).
     `Shim/ServiceRedirects.ts`
     redirects `statusbar:*` / `$setStatusBarMessage` / `$disposeStatusBarMessage`
     and `theme:*` / `workbenchTheme:*` calls onto Mountain's real `themes:*`
@@ -255,7 +257,7 @@ each call to the right backend and carries events back to the UI.
 | **VS Code Names the Channels**   | Channel ids come from the generated `Channel` registry (the `TypeScript` mirror of `Element/Common/Configuration/Source/IPC/Channel.rs`); aliases and predicate prefixes come from the generated `ChannelRouteMap`. No route is authored in Wind. |
 | **Tauri Is the Only Wire**       | Requests are `MountainIPCInvoke`, envelopes (including `Cancel`) are `MountainIPCReceiveMessage`, and events are `sky://...` Tauri events. There is no side channel.                                                                              |
 | **Tier Is Data**                 | `TierIPC` and the per-subsystem `Tier*` values are read from `import.meta.env`, then `globalThis.__LandTiers`, then a default. A prefix with no mapping falls back to `TierIPC`.                                                                  |
-| **No Silent Drops**              | Unroutable channels miss, stub channels warn once, and cancellations reject with `CancelledError`. Nothing returns `undefined` to stand in for a failure that was swallowed.                                                                      |
+| **No Silent Drops**              | Unroutable commands, unavailable Tauri invokes and failed Cocoon fallbacks reject with `IPCChannelError`, stub channels warn once, and cancellations reject with `CancelledError`. Nothing returns `undefined` to stand in for a failure that was swallowed. |
 | **Shim Is Off by Default**       | `TierShim` defaults to `None`; `IPCInterceptor` is a passthrough and is dead-code-eliminated when it is.                                                                                                                                          |
 | **Zero `console.*` in Services** | Services trace with `performance.mark()` and the buffered `RenderDevLog` sink, never `console.log`.                                                                                                                                               |
 
@@ -448,6 +450,49 @@ pnpm run prepublishOnly   # the only shell script; production build
 
 Development builds run `pnpm run Run`, which wraps `prepublishOnly.sh`.
 
+> [!IMPORTANT]
+> `Element/Wind/Target/` (and the generated consumer tables under
+> `Source/`) is build output, not source: a new `SkyEvent` wire added to
+> `Source/IPC/SkyEvent.ts` (for example `sky://comments/threads-changed` or
+> the notebook `sky://notebook/opened`/`closed`/`cell-status-bar` wires) is
+> absent from the compiled `Target/` bundle until `pnpm run prepublishOnly`
+> (or `pnpm run Run`) rebuilds it. Wave 10 and wave 11 added static source
+> edits only and did not rebuild `Target/`. Wave 11 verification debt: the
+> channel/redirect tables and the new wave-11 wire additions (for example the
+> `extensionGallery:*` asset routes forwarded to Mountain and the Cocoon
+> reverse callback routes)
+> have not been exercised through a rebuilt Wind bundle or a `Wind` vitest /
+> type-check run; rebuild `Target/` and run `pnpm run test` and
+> `pnpm run type-check` before packaging or treating the bundle as current.
+> Wave 12 verification debt: the two new quick-input hide channels
+> (`sky://quickpick/hide`, `sky://input-box/hide`) were added to
+> `Source/IPC/SkyEvent.ts` and `SkyChannels.ts` as static source edits only;
+> `Target/` was not rebuilt, and the new wires have not been exercised through
+> a rebuilt Wind bundle or a `Wind` vitest / type-check run.
+> Wave 13 verification debt: the `sky://editor/tab-close` /
+> `sky://editor/tab-group-close` and `sky://notebook/document-changed` /
+> `sky://notebook/editor-properties-changed` wires were extended in
+> `Source/IPC/SkyEvent.ts` and `SkyChannels.ts` as static source edits only;
+> `Target/` was not rebuilt and the catalog (186 wires after wave 15) has not been exercised
+> through a rebuilt Wind bundle or a `Wind` vitest / type-check run.
+> Wave 15 verification debt: the wave-15 distribution/security edits (Maintain
+> signing/notarization/updater verification, Rest `vsda` omission, and Cocoon
+> Relay/Port reset) are static source edits outside Wind's channel tables;
+> `Wind/Target/` was not rebuilt and no `Wind` vitest or type-check run
+> observed them. Rebuild `Target/` and run `pnpm run test` and `pnpm run
+> type-check` before packaging or treating the bundle as current.
+> Wave 16 verification debt: the wave-16 host-stub/quick-open/AI-search/notebook
+> edits (Mountain host handler contract limits, Cocoon Relay quick-open
+> waiters, Mountain/Sky/Cocoon AI settings-search cancellation and notebook
+> execution-state projection, and removal of the unreachable native explorer
+> tree-view registration) are static source edits outside Wind's channel
+> tables; `Wind/Target/` was not rebuilt and no `Wind` vitest or type-check
+> run observed them. Rebuild `Target/` and run `pnpm run test` and `pnpm run
+> type-check` before packaging or treating the bundle as current.
+> Do not hand-edit `Target/`; rebuild it before packaging or running Sky
+> against the new channel, and commit the rebuilt output only through the
+> normal release build.
+
 ### Test 🧪
 
 ```bash
@@ -550,9 +595,10 @@ await new Promise<void>((Resolve) => {
   preload it did not perform.
 - **No channel reaches an undeclared command.** `ResolveRoute` returns `null`
   when no prefix in the generated `Channel` registry owns the id, and the caller
-  treats that as a miss. `StubChannels` is empty after the StubRows burn-down
-  (`StubRows = []`); every channel is served by a Mountain handler or an
-  explicit error (Mountain `Method not found`, Sky `__IPC_ERROR__`
+  rejects the call with `IPCChannelError` naming the channel and method.
+  `StubChannels` is empty after the StubRows burn-down (`StubRows = []`); every
+  channel is served by a Mountain handler or an explicit error (Wind
+  `IPCChannelError`, Mountain `Method not found`, Sky `__IPC_ERROR__`
   PromiseError).
 - **The correlation id never enters `params`.** It sits next to `method` and
   `params`, so a handler that reads the positional argument array never sees it;
@@ -569,9 +615,10 @@ await new Promise<void>((Resolve) => {
 - **Dev-only diagnostics stay out of production.** `DisposableLeakTracker` is a
   strict no-op unless `__TRACK_DISPOSABLES__` is baked in as `true`, and the
   `RenderDevLog` sink is fire-and-forget with a 20-entry cap per 100 ms window.
-- **Filesystem paths are not disclosed.** `webUtils.getPathForFile` returns a
-  pseudo-path (`file://<name>`) because `Tauri` does not expose real filesystem
-  paths to the renderer.
+- **Filesystem paths are only disclosed for dropped files.** `webUtils.getPathForFile`
+  returns the host path recorded from Tauri's `tauri://drag-drop` event when its
+  basename matches `file.name`; a file from any other source keeps the
+  browser pseudo-path (`file://<name>`).
 - **Report a vulnerability** through the
   [Security Policy](https://github.com/CodeEditorLand/Wind/security/policy).
 

@@ -8,13 +8,13 @@
  *
  * ## Contract
  *
- * - `CreateProcess(Configuration) -> ISandboxNodeProcess`: returns a fixed web process with `platform: "web"`, `arch: "web"`, `type: "renderer"`, `execPath: "/"`, `cwd()` returning `"/"`, `env` equal to `Configuration.userEnv ?? {}`, and versions `node: "20.0.0"`, `electron: "0.0.0"`, `chrome` parsed from `navigator.userAgent`'s `Chrome/<n>` token or `"0"`.
+ * - `CreateProcess(Configuration) -> ISandboxNodeProcess`: returns a renderer process whose `platform`, `arch`, `execPath`, `cwd()` and `versions` come from the host configuration (`platform`, `arch`, `execPath`, `VSCODE_CWD`/`cwd`, `versions`) when present, falling back to the browser-observable defaults `platform: "web"`, `arch: "web"`, `execPath: "/"`, `cwd()` returning `"/"`, versions `node: "20.0.0"`, `electron: "0.0.0"` and `chrome` parsed from `navigator.userAgent`'s `Chrome/<n>` token or `"0"`; `env` is `Configuration.userEnv ?? {}`.
  * - `getProcessMemoryInfo` calls Tauri's direct `process_get_memory_info` command when `__TAURI__.core.invoke`, `__TAURI__.invoke` or `__TAURI_INTERNALS__.invoke` is reachable, normalising `{ private, residentSet, shared }` (or the Electron `privateBytes`/`workingSetSize`/`sharedBytes` aliases) and resolving zeroed counters when the invoke is unavailable or fails.
- * - `shellEnv` resolves the configuration's `userEnv`; `on` is a no-op.
+ * - `shellEnv` resolves the configuration's `userEnv`; `on("uncaughtException" | "unhandledRejection", callback)` subscribes to the webview's `error` / `unhandledrejection` events and normalises the reason to an `Error`; other event names are ignored.
  *
  * ## Limits
  *
- * - Does not register event listeners (`on` stays inert); `chrome` falls back to `"0"` when the user agent has no Chrome token.
+ * - `on` adds one webview listener per call and never removes it; `chrome` falls back to `"0"` when the user agent has no Chrome token.
  */
 
 /** Configuration accepted by `CreateProcess`; `userEnv` seeds the sandbox environment. */
@@ -23,6 +23,24 @@ export interface ISandboxConfiguration {
 	userEnv?: Record<string, string>;
 
 	zoomLevel?: number;
+
+	/** Host platform identifier reported by Mountain (`win32`, `darwin`, `linux`, ...). */
+	platform?: string;
+
+	/** Host CPU architecture reported by Mountain (`x64`, `arm64`, ...). */
+	arch?: string;
+
+	/** Host executable path reported by Mountain. */
+	execPath?: string;
+
+	/** Host working directory reported by Mountain. */
+	cwd?: string;
+
+	/** Host `VSCODE_CWD` reported by Mountain. */
+	VSCODE_CWD?: string;
+
+	/** Host version strings reported by Mountain (`node`, `chrome`, `electron`, ...). */
+	versions?: Record<string, string>;
 
 	[key: string]: unknown;
 }
@@ -88,14 +106,71 @@ export function CreateProcess(
 
 	const Env = Configuration.userEnv ?? {};
 
-	return {
-		arch: "web",
+	const HostVersions =
+		Configuration.versions && typeof Configuration.versions === "object"
+			? Configuration.versions
+			: {};
 
-		cwd: () => "/",
+	/** Use a non-empty string from the host configuration, else the fallback. */
+	const HostString = (Value: unknown, Fallback: string): string =>
+		typeof Value === "string" && Value.length > 0 ? Value : Fallback;
+
+	/** Use a non-empty host version string, else the fallback. */
+	const HostVersion = (Name: string, Fallback: string): string =>
+		HostString(HostVersions[Name], Fallback);
+
+	const Platform = HostString(Configuration.platform, "web");
+
+	const Arch = HostString(Configuration.arch, "web");
+
+	const ExecPath = HostString(Configuration.execPath, "/");
+
+	const Cwd = HostString(
+		Configuration.VSCODE_CWD,
+		HostString(Configuration.cwd, "/"),
+	);
+
+	/** Subscribe to the webview error events Electron's `process.on` mirrors. */
+	const On = (Type: string, Callback: (...Args: unknown[]) => void): void => {
+		try {
+			if (typeof window === "undefined" || typeof window.addEventListener !== "function")
+				return;
+
+			if (Type === "uncaughtException") {
+				window.addEventListener("error", (Event: ErrorEvent) => {
+					const Error_ =
+						Event.error instanceof Error
+							? Event.error
+							: new Error(Event.message || "Uncaught exception");
+
+					Callback(Error_);
+				});
+			} else if (Type === "unhandledRejection") {
+				window.addEventListener(
+					"unhandledrejection",
+					(Event: PromiseRejectionEvent) => {
+						const Reason =
+							Event.reason instanceof Error
+								? Event.reason
+								: new Error(String(Event.reason));
+
+						Callback(Reason);
+					},
+				);
+			}
+		} catch {
+			/* no webview event target - the subscription degrades to a no-op */
+		}
+	};
+
+	return {
+		arch: Arch,
+
+		cwd: () => Cwd,
 
 		env: Env,
 
-		execPath: "/",
+		execPath: ExecPath,
 
 		getProcessMemoryInfo: async () => {
 			try {
@@ -131,20 +206,23 @@ export function CreateProcess(
 			return { private: 0, residentSet: 0, shared: 0 };
 		},
 
-		on: (_Type: string, _Callback: Function): void => {},
+		on: On,
 
-		platform: "web",
+		platform: Platform,
 
 		shellEnv: async () => Env,
 
 		type: "renderer",
 
 		versions: {
-			chrome: navigator.userAgent.match(/Chrome\/(\d+)/)?.[1] || "0",
+			chrome: HostVersion(
+				"chrome",
+				navigator.userAgent.match(/Chrome\/(\d+)/)?.[1] || "0",
+			),
 
-			electron: "0.0.0",
+			electron: HostVersion("electron", "0.0.0"),
 
-			node: "20.0.0",
+			node: HostVersion("node", "20.0.0"),
 		},
 	};
 }

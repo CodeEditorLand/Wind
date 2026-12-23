@@ -196,8 +196,8 @@ Wind.
 ## Route Catalog (R19) 🧬
 
 Wind does **not** track a generated surface tree: `Configuration/Generated/` is
-not committed at HEAD (the 6 tables emitted by `Water Emit` are untracked dead
-output pending Water dropping the Wind target; `Wind 056bbbc4` removed them).
+not committed at HEAD (the 6 tables `Water Emit` used to emit were dead output;
+Water dropped the Wind target and `Wind 056bbbc4` removed them).
 Wind's reader is `Source/Configuration/{Route.ts,RouteCatalog.ts}` (the single
 Route/Variant manifest and `R1`-`R43` catalog). Sky keeps no local copy and no
 longer resolves `@codeeditorland/wind/SurfaceTable.js` (its override scaffold

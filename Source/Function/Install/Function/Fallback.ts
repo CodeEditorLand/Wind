@@ -9,11 +9,11 @@
  * ## Contract
  *
  * - `Fallback() -> void`: when `window.legacyBridge` is defined, assigns it to `window.vscode` and returns.
- * - Otherwise, when `window.vscode` is undefined, installs a minimal shim with no-op `ipcRenderer` methods (`invoke` resolves `{}`) and `process: { platform: "web" }`.
+ * - Otherwise, when `window.vscode` is undefined, installs a minimal shim with `ipcRenderer` methods (`invoke` rejects with `Wind preload fallback: no IPC bridge available` instead of resolving an empty ack; `on`/`once`/`removeListener` return `{}`; `removeAllListeners`/`send` are no-ops) and `process: { platform: "web" }`.
  *
  * ## Limits
  *
- * - Does not replace an existing `window.vscode`; the shim never delivers events or reaches Mountain.
+ * - Does not replace an existing `window.vscode`; the shim never delivers events or reaches Mountain, so every `invoke` rejects.
  */
 
 /**
@@ -30,7 +30,11 @@ export function Fallback(): void {
 	if (typeof (window as any).vscode === "undefined") {
 		(window as any).vscode = {
 			ipcRenderer: {
-				invoke: async () => ({}),
+				invoke: async () => {
+					throw new Error(
+						"Wind preload fallback: no IPC bridge available",
+					);
+				},
 
 				on: () => ({}),
 

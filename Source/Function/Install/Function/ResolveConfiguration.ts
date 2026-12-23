@@ -10,6 +10,9 @@
  *
  * - `ResolveConfiguration() -> Promise<ISandboxConfiguration>` fetches `/product.json` via `LoadProductJSON`, reads `_VSCODE_FILE_ROOT` (default `"/Static/Application/"`), strips its origin for `appRoot`, and polls up to 5 s for a Tauri invoke function.
  * - When invoke is available, calls `MountainIPCInvoke` with `Channel.NativeHostGetEnvironmentPaths` and `params: []` for `builtinExtensionsPath`, `homeDir`, `logsPath`, `tmpDir` and `userDataDir`, each with a string fallback; it also queries `Channel.WindowGetZoom` for the initial `zoomLevel` (falling back to `0`).
+ * - When invoke is available, calls the `MountainGetWorkbenchConfiguration` Tauri command and adopts the host process facts it reports: `platform`, `arch`, `execPath`, `VSCODE_CWD` (falling back to `appRoot`) as `cwd`, string entries of `versions`, and `userEnv` merged over the constructed defaults.
+ * - Adopts the host `nls.language`/`nls.messages` reported by `MountainGetWorkbenchConfiguration` when present; otherwise resolves `nls.language` from `HostProcess.userEnv` (`VSCODE_NLS_CONFIG`/`VSLANG`/`LC_ALL`/`LANG`) or `navigator.language`, defaulting to `en`, using the same normalization as Mountain's `EnvironmentProvider::ResolveLanguage`.
+ * - Resolves `product.urlProtocol` from the host `userEnv` `ProductUrlProtocol` override when present, else `product.json`'s `urlProtocol`, validated as an RFC 3986 scheme with `fiddee` as the fallback.
  * - Reads `?folder=` from `window.location.search`, strips trailing slashes (keeping `"/"`), and emits `workspace` in Tauri or `folderUri` in a browser so the two never coexist.
  * - Returns an object cast to `ISandboxConfiguration & Record<string, unknown>` including the extra fields read by `DesktopMain` (`workspace`, `product`, `profiles`, `userEnv`, etc.).
  *
@@ -18,7 +21,7 @@
  * - Fetch or IPC failure falls back to defaults or empty paths so the workbench boots degraded rather than failing.
  * - Optional `product.json` fields (`quality`, `embedderIdentifier`) are included only when they are strings.
  * - Does not surface errors to the caller; diagnostics go through `DevLog` performance marks only.
- * - Degraded-mode path fallbacks (`/`, `/tmp`, `/tmp/.fiddee`) stay POSIX-shaped: the host OS is known (see `HostIsWindows`) but `%TEMP%`/`%USERPROFILE%` are not observable from the webview, and Mountain's IPC supplies the native paths whenever it answers. `userEnv.PATH` is the one host-specific value and is selected per host OS.
+ * - Degraded-mode path fallbacks (`/`, `/tmp`, `/tmp/.fiddee`) stay POSIX-shaped: the host OS is known (see `HostIsWindows`) but `%TEMP%`/`%USERPROFILE%` are not observable from the webview, and Mountain's IPC supplies the native paths whenever it answers. `userEnv.PATH` is the one host-specific value and is selected per host OS; when `MountainGetWorkbenchConfiguration` answers, its `userEnv` replaces the constructed one.
  */
 
 import Channel from "../../../IPC/Channel.js";
@@ -44,6 +47,69 @@ const HostIsWindows = (): boolean => {
 	if (typeof navigator === "undefined") return false;
 
 	return (navigator.platform || "").toLowerCase().includes("win");
+};
+
+/** Normalizes a locale to the VS Code language-pack spelling; mirrors Mountain's `EnvironmentProvider::NormalizeLanguage`. */
+const NormalizeLanguage = (Raw: string): string => {
+
+	const Trimmed = Raw.trim();
+
+	if (Trimmed.length === 0) return "en";
+
+	const WithoutEncoding = Trimmed.split(".")[0] ?? "";
+
+	const WithoutModifier = WithoutEncoding.split("@")[0] ?? "";
+
+	const Normalized = WithoutModifier.replace(/_/g, "-").toLowerCase();
+
+	if (Normalized.length === 0 || Normalized === "c" || Normalized === "posix")
+		return "en";
+
+	if (Normalized === "en" || Normalized.startsWith("en-")) return "en";
+
+	if (Normalized === "zh" || Normalized.startsWith("zh-")) {
+		return Normalized.includes("hant") || /-(tw|hk|mo)$/.test(Normalized)
+			? "zh-tw"
+			: "zh-cn";
+	}
+
+	if (Normalized === "pt-br") return "pt-br";
+
+	return Normalized.split("-")[0] || "en";
+};
+
+/** Resolves the UI language from host `userEnv` or the browser locale. */
+const ResolveLanguage = (Env?: Record<string, string>): string => {
+
+	const Nls = Env?.["VSCODE_NLS_CONFIG"];
+
+	if (Nls) {
+		try {
+			const Parsed = JSON.parse(Nls);
+
+			for (const Key of ["resolvedLanguage", "userLocale", "locale"]) {
+				const Value = Parsed?.[Key];
+
+				if (typeof Value === "string" && Value.trim().length > 0) {
+					return NormalizeLanguage(Value);
+				}
+			}
+		} catch {}
+	}
+
+	for (const Key of ["VSLANG", "LC_ALL", "LANG"]) {
+		const Value = Env?.[Key];
+
+		if (typeof Value === "string" && Value.trim().length > 0) {
+			return NormalizeLanguage(Value);
+		}
+	}
+
+	if (typeof navigator !== "undefined" && navigator.language) {
+		return NormalizeLanguage(navigator.language);
+	}
+
+	return "en";
 };
 
 /**
@@ -72,6 +138,25 @@ type LandProduct = {
 	serverApplicationName: string;
 
 	embedderIdentifier?: string;
+};
+
+/** Resolves the product URI scheme from the host override or product.json. */
+const ResolveUriScheme = (
+	Env: Record<string, string> | undefined,
+	Product: LandProduct,
+): string => {
+
+	const FromEnv = Env?.["ProductUrlProtocol"];
+
+	const Raw =
+		typeof FromEnv === "string" && FromEnv.trim().length > 0
+			? FromEnv
+			: Product.urlProtocol;
+
+	const Normalized =
+		typeof Raw === "string" ? Raw.trim().toLowerCase() : "";
+
+	return /^[a-z][a-z0-9+.-]*$/.test(Normalized) ? Normalized : "fiddee";
 };
 
 /** Fetches `/product.json` and merges it over FIDDEE defaults; returns defaults on non-ok or thrown fetch. */
@@ -254,6 +339,98 @@ export async function ResolveConfiguration(): Promise<ISandboxConfiguration> {
 		DevLog("config", "window:getZoom failed:", Error);
 	}
 
+	/** Host process facts reported by `MountainGetWorkbenchConfiguration`. */
+	const HostProcess: {
+		platform?: string;
+		arch?: string;
+		execPath?: string;
+		cwd?: string;
+		versions?: Record<string, string>;
+		userEnv?: Record<string, string>;
+		nls?: { language: string; messages: string[] };
+	} = {};
+
+	try {
+		if (typeof Invoke === "function") {
+			const Host = await (
+				Invoke as (
+					cmd: string,
+					args: Record<string, unknown>,
+				) => Promise<unknown>
+			)("MountainGetWorkbenchConfiguration", {});
+
+			if (Host !== null && typeof Host === "object") {
+				const Raw = Host as Record<string, unknown>;
+
+				if (typeof Raw.platform === "string" && Raw.platform)
+					HostProcess.platform = Raw.platform;
+
+				if (typeof Raw.arch === "string" && Raw.arch)
+					HostProcess.arch = Raw.arch;
+
+				if (typeof Raw.execPath === "string" && Raw.execPath)
+					HostProcess.execPath = Raw.execPath;
+
+				const HostCwd =
+					typeof Raw.VSCODE_CWD === "string" && Raw.VSCODE_CWD
+						? Raw.VSCODE_CWD
+						: typeof Raw.appRoot === "string" && Raw.appRoot
+							? Raw.appRoot
+							: undefined;
+
+				if (HostCwd) HostProcess.cwd = HostCwd;
+
+				if (Raw.versions && typeof Raw.versions === "object") {
+					const Versions: Record<string, string> = {};
+
+					for (const [Key, Value] of Object.entries(
+						Raw.versions as Record<string, unknown>,
+					)) {
+						if (typeof Value === "string") Versions[Key] = Value;
+					}
+
+					if (Object.keys(Versions).length > 0)
+						HostProcess.versions = Versions;
+				}
+
+				if (Raw.userEnv && typeof Raw.userEnv === "object") {
+					const UserEnv: Record<string, string> = {};
+
+					for (const [Key, Value] of Object.entries(
+						Raw.userEnv as Record<string, unknown>,
+					)) {
+						if (typeof Value === "string") UserEnv[Key] = Value;
+					}
+
+					if (Object.keys(UserEnv).length > 0)
+						HostProcess.userEnv = UserEnv;
+				}
+
+				if (Raw.nls && typeof Raw.nls === "object") {
+					const RawNls = Raw.nls as Record<string, unknown>;
+
+					if (
+						typeof RawNls.language === "string" &&
+						RawNls.language.length > 0
+					) {
+						HostProcess.nls = {
+							language: RawNls.language,
+
+							messages: Array.isArray(RawNls.messages)
+								? RawNls.messages.filter(
+										(Each): Each is string =>
+											typeof Each === "string",
+									)
+								: [],
+						};
+					}
+				}
+			}
+		}
+	} catch (Error) {
+		DevLog("config", "MountainGetWorkbenchConfiguration failed:", Error);
+	}
+
 	DevLog("config", "paths:", JSON.stringify(Paths));
 
 	// Pass Trace from Mountain environment to browser.
@@ -417,13 +594,35 @@ export async function ResolveConfiguration(): Promise<ISandboxConfiguration> {
 
 		logsPath: LogsLocation || "/tmp/.fiddee/logs",
 
-		nls: { language: "en", messages: [] },
+		nls: {
+			language: NormalizeLanguage(
+				HostProcess.nls?.language ??
+					ResolveLanguage(HostProcess.userEnv),
+			),
+
+			messages: HostProcess.nls?.messages ?? [],
+		},
 
 		os: { release: "24.0.0" },
 
 		perfMarks: [],
 
 		policiesData: undefined,
+
+		// Host process facts adopted from MountainGetWorkbenchConfiguration;
+		// CreateProcess turns them into the sandbox `process` surface and
+		// omits each field when Mountain did not answer.
+		...(HostProcess.platform !== undefined
+			? { platform: HostProcess.platform }
+			: {}),
+		...(HostProcess.arch !== undefined ? { arch: HostProcess.arch } : {}),
+		...(HostProcess.execPath !== undefined
+			? { execPath: HostProcess.execPath }
+			: {}),
+		...(HostProcess.cwd !== undefined ? { cwd: HostProcess.cwd } : {}),
+		...(HostProcess.versions !== undefined
+			? { versions: HostProcess.versions }
+			: {}),
 
 		product: {
 			// The full `/product.json` document (see LoadProductJSON); the
@@ -520,7 +719,7 @@ export async function ResolveConfiguration(): Promise<ISandboxConfiguration> {
 
 			serverApplicationName: Product.serverApplicationName,
 
-			urlProtocol: Product.urlProtocol,
+			urlProtocol: ResolveUriScheme(HostProcess.userEnv, Product),
 
 			version: Product.version,
 		},
@@ -708,6 +907,8 @@ export async function ResolveConfiguration(): Promise<ISandboxConfiguration> {
 			USER: UserName,
 
 			VSCODE_DEV: "true",
+
+			...(HostProcess.userEnv ?? {}),
 		},
 
 		windowId: 1,

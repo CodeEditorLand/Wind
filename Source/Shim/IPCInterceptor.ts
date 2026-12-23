@@ -7,7 +7,7 @@
  *
  * - When `Gate.IsEnabled` is false, `createInterceptedInvoke` returns the original invoke unchanged and `Intercept` forwards to it.
  * - Only `command === "MountainIPCInvoke"` with a non-empty `args.method` is intercepted; every other command passes through.
- * - `SWALLOW` routes to `RedirectBus` and never calls the original; `MIXED` routes to `RedirectBus` and fires the original without awaiting it; `DISCARD` returns `null`; `PASSTHROUGH` and any unknown action call the original.
+ * - `SWALLOW` honours the decision's `redirectTo`: `Wind`/`Sky` route to `RedirectBus` (rejecting with an explicit error when no handler is registered instead of resolving `undefined`), `Mountain` forwards to the original invoke, and `Cocoon` forwards through the original invoke as `cocoon:request` with `[method, params]`; `MIXED` routes to `RedirectBus` and fires the original without awaiting it; `DISCARD` returns `null`; `PASSTHROUGH` and any unknown action call the original.
  * - The `SwallowMap.decide` call receives the intercepted `params` array, so a rule's parameter-aware condition sees the arguments.
  *
  * ## Limits
@@ -20,6 +20,8 @@ import { IsEnabled } from "./Gate.js";
 import { RedirectBus } from "./RedirectBus.js";
 
 import { SwallowMap } from "./SwallowMap.js";
+
+import { IPCChannelError } from "../Types/Error/IPCChannelError.js";
 
 import type { SwallowDecision } from "./Type.js";
 
@@ -44,12 +46,40 @@ const Intercept = async (
 		return originalInvoke(method, params);
 	}
 
-	switch (
-		(SwallowMap.decide(method, params) satisfies SwallowDecision).action
-	) {
+	const Decision = SwallowMap.decide(method, params) satisfies SwallowDecision;
+
+	/** Dispatch one swallowed method to the target named by its decision. */
+	const RouteSwallowed = (): Promise<unknown> => {
+		switch (Decision.redirectTo) {
+			case "Mountain":
+				// Mountain owns the handler; forward the call unchanged.
+				return originalInvoke(method, params);
+
+			case "Cocoon":
+				// Cocoon owns the handler; reach it through Mountain's
+				// `cocoon:request` bridge (`[method, params]`).
+				return originalInvoke("cocoon:request", [method, params]);
+
+			case "Wind":
+			case "Sky":
+				if (!RedirectBus.hasHandler(method)) {
+					throw new IPCChannelError(
+						method,
+						"no RedirectBus handler for swallowed method",
+					);
+				}
+
+				return RedirectBus.route(method, params);
+
+			default:
+				return RedirectBus.route(method, params);
+		}
+	};
+
+	switch (Decision.action) {
 		case "SWALLOW":
 			// Land handles it. VS Code NEVER sees this event.
-			return RedirectBus.route(method, params);
+			return RouteSwallowed();
 
 		case "MIXED":
 			// Land handles it AND VS Code handles it.
