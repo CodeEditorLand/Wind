@@ -10,8 +10,8 @@
  *   `Flavor`, `Tiers` and `Digest`. Shell is `Tauri|Browser|Node|Electron`,
  *   Workbench is `Server|Static|Bundled|Sky|RemoteWeb`, ExtensionHost is
  *   `ServerNode|CocoonNode|GroveWASM|WebWorker|None`, Transport is
- *   `ServerWS|TauriIPC|TauriChannel|TauriEvents|ElectronIPC|None`, Compile is
- *   a list of `Server|Static|ExtensionHost|IPC`.
+ *   `ServerWS|TauriIPC|TauriChannel|TauriEvents|VineGRPC|VineGRPCWeb|WebSocketDirect|ElectronIPC|None`,
+ *   Compile is a list of `Server|Static|ExtensionHost|IPC`.
  * - `ResolveRoute(Env?)` reads the flat manifest fields `LandRoute`, `LandShell`,
  *   `LandWorkbench`, `LandExtensionHost`, `LandTransport`, `LandCompile`,
  *   `LandVariant`, `LandProfile`, `LandFlavor` when present; otherwise it maps
@@ -32,15 +32,21 @@
  *   and `Compile` including `Server`; `Transport=ServerWS` needs
  *   `Workbench=Server|RemoteWeb`; `Transport=TauriIPC|TauriChannel|TauriEvents`
  *   needs `Shell=Tauri`; `Shell=Electron` needs `Transport=ElectronIPC`;
- *   `Shell!=Tauri` forbids `TauriIPC|TauriChannel|TauriEvents`; `ExtensionHost=None`
- *   forbids `Compile` including `ExtensionHost`. `ResolveRoute` throws
+ *   `Shell!=Tauri` forbids `TauriIPC|TauriChannel|TauriEvents`; `Transport=VineGRPC`
+ *   needs `Shell=Tauri` and `Workbench=Static|Bundled|Sky|Embedded`;
+ *   `Transport=VineGRPCWeb` needs `Shell=Tauri|Browser` and
+ *   `Workbench=Static|Bundled|Sky|Embedded`; `ExtensionHost=None` forbids
+ *   `Compile` including `ExtensionHost`. `ResolveRoute` throws
  *   `Route.Refused: ...` on any violation.
  * - `SelectTransport(Route)` returns `{ Renderer, LegacyEvents }`: `TauriEvents`
  *   selects the legacy `sky://` bridge (`LegacyEvents: true`); `TauriIPC` and
  *   `TauriChannel` select the channel renderer (`TauriChannel`) with
  *   `LegacyEvents` true only for the legacy `Sky` workbench and false for the
  *   vanilla workbench routes (`Static`/`Bundled`), retiring the legacy bridge
- *   there; `ServerWS` selects `ServerWS`; `ElectronIPC` selects `ElectronIPC`;
+ *   there; `VineGRPC` selects `VineGRPC` and `VineGRPCWeb` selects
+ *   `VineGRPCWeb`, both with `MainProcessService: "GrpcChannelClient"` and
+ *   `Bridge: "GrpcChannelClient"` (the RendererService gRPC client);
+ *   `ServerWS` selects `ServerWS`; `ElectronIPC` selects `ElectronIPC`;
  *   `None` selects `None`.
  * - `ShimLevelOf(Route)` resolves `TierShim` once: the build-time
  *   `__LandTier_Shim__` define when present, else `TierShim` from the resolved
@@ -95,6 +101,8 @@ export type TransportValue =
 	| "TauriIPC"
 	| "TauriChannel"
 	| "TauriEvents"
+	| "VineGRPC"
+	| "VineGRPCWeb"
 	| "WebSocketDirect"
 	| "ElectronIPC"
 	| "None";
@@ -403,6 +411,30 @@ export const Profiles: Readonly<Record<string, MappingRow>> = {
 		Workbench: "Static",
 	},
 
+	"debug-vine-grpc": {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "VineGRPC",
+
+		Workbench: "Static",
+	},
+
+	"debug-vine-grpc-web": {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "VineGRPCWeb",
+
+		Workbench: "Static",
+	},
+
 	"debug-workbench-bundled": {
 		Compile: ["Static", "ExtensionHost"],
 
@@ -694,6 +726,10 @@ export const ProfileRoutes: Readonly<Record<string, string>> = {
 
 	"debug-static": "R4",
 
+	"debug-vine-grpc": "R3",
+
+	"debug-vine-grpc-web": "R3",
+
 	"debug-worker": "R10",
 
 	"production-embedded": "R30",
@@ -856,6 +892,18 @@ export const RoutePresets: Readonly<Record<string, MappingRow>> = {
 		Shell: "Tauri",
 
 		Transport: "TauriIPC",
+
+		Workbench: "Bundled",
+	},
+
+	BundledVineGRPCWeb: {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "VineGRPCWeb",
 
 		Workbench: "Bundled",
 	},
@@ -1054,6 +1102,18 @@ export const RoutePresets: Readonly<Record<string, MappingRow>> = {
 		Workbench: "Sky",
 	},
 
+	SkyVineGRPCWeb: {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "VineGRPCWeb",
+
+		Workbench: "Sky",
+	},
+
 	Static: {
 		Compile: ["Static"],
 
@@ -1062,6 +1122,30 @@ export const RoutePresets: Readonly<Record<string, MappingRow>> = {
 		Shell: "Tauri",
 
 		Transport: "TauriIPC",
+
+		Workbench: "Static",
+	},
+
+	VineGRPC: {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "VineGRPC",
+
+		Workbench: "Static",
+	},
+
+	VineGRPCWeb: {
+		Compile: ["Static", "ExtensionHost"],
+
+		ExtensionHost: "CocoonNode",
+
+		Shell: "Tauri",
+
+		Transport: "VineGRPCWeb",
 
 		Workbench: "Static",
 	},
@@ -1088,6 +1172,18 @@ export const RoutePresets: Readonly<Record<string, MappingRow>> = {
 		Transport: "WebSocketDirect",
 
 		Workbench: "Bundled",
+	},
+
+	WorkerVineGRPCWeb: {
+		Compile: ["Static", "ExtensionHostWorker"],
+
+		ExtensionHost: "WebWorker",
+
+		Shell: "Tauri",
+
+		Transport: "VineGRPCWeb",
+
+		Workbench: "Static",
 	},
 };
 
@@ -1320,6 +1416,34 @@ export function ValidateRoute(
 	) {
 		Errors.push(
 			`Transport=${Route.Transport} requires Shell=Tauri (got ${Route.Shell})`,
+		);
+	}
+
+	if (Route.Transport === "VineGRPC" && Route.Shell !== "Tauri") {
+		Errors.push(
+			`Transport=VineGRPC requires Shell=Tauri (got ${Route.Shell})`,
+		);
+	}
+
+	if (
+		Route.Transport === "VineGRPCWeb" &&
+		Route.Shell !== "Tauri" &&
+		Route.Shell !== "Browser"
+	) {
+		Errors.push(
+			`Transport=VineGRPCWeb requires Shell=Tauri|Browser (got ${Route.Shell})`,
+		);
+	}
+
+	if (
+		(Route.Transport === "VineGRPC" || Route.Transport === "VineGRPCWeb") &&
+		Route.Workbench !== "Static" &&
+		Route.Workbench !== "Bundled" &&
+		Route.Workbench !== "Sky" &&
+		Route.Workbench !== "Embedded"
+	) {
+		Errors.push(
+			`Transport=${Route.Transport} requires Workbench=Static|Bundled|Sky|Embedded (got ${Route.Workbench})`,
 		);
 	}
 
@@ -1628,6 +1752,8 @@ export interface TransportSelection {
 	readonly Renderer:
 		| "TauriChannel"
 		| "TauriEvents"
+		| "VineGRPC"
+		| "VineGRPCWeb"
 		| "ServerWS"
 		| "WebSocketDirect"
 		| "ElectronIPC"
@@ -1641,10 +1767,15 @@ export interface TransportSelection {
 	 * `TauriChannelClient` = the R5 renderer (vanilla `IPCClient`/`ChannelClient`
 	 * over Tauri IPC binary framing, `TauriChannelClient.ts`) for vanilla
 	 * workbench routes; `TauriMainProcessService` = Wind's channel bridge for the
-	 * legacy `Sky` workbench / `TauriEvents` route; `None` = not Wind's path.
+	 * legacy `Sky` workbench / `TauriEvents` route; `GrpcChannelClient` = the
+	 * RendererService gRPC client (`GrpcChannelClient.ts`) for the `VineGRPC` and
+	 * `VineGRPCWeb` routes; `None` = not Wind's path.
 	 */
 	readonly MainProcessService:
-		"TauriChannelClient" | "TauriMainProcessService" | "None";
+		| "TauriChannelClient"
+		| "TauriMainProcessService"
+		| "GrpcChannelClient"
+		| "None";
 }
 
 /**
@@ -1662,6 +1793,17 @@ export function SelectTransport(Route: Route): TransportSelection {
 			MainProcessService: "TauriMainProcessService",
 
 			Renderer: "TauriEvents",
+		};
+	}
+
+	if (Route.Transport === "VineGRPC" || Route.Transport === "VineGRPCWeb") {
+		return {
+			LegacyEvents: false,
+
+			MainProcessService: "GrpcChannelClient",
+
+			Renderer:
+				Route.Transport === "VineGRPC" ? "VineGRPC" : "VineGRPCWeb",
 		};
 	}
 
@@ -1733,6 +1875,7 @@ export interface RendererPlan {
 	readonly Bridge:
 		| "TauriChannelClient"
 		| "TauriMainProcessService"
+		| "GrpcChannelClient"
 		| "ServerWS"
 		| "WebSocketDirect"
 		| "ElectronIPC"
@@ -1769,10 +1912,12 @@ export function RendererPlan(Route: Route): RendererPlan {
 	const Selection = SelectTransport(Route);
 
 	const Bridge: RendererPlan["Bridge"] =
-		Selection.Renderer === "TauriChannel" ||
-		Selection.Renderer === "TauriEvents"
-			? Selection.MainProcessService
-			: Selection.Renderer;
+		Selection.MainProcessService === "GrpcChannelClient"
+			? "GrpcChannelClient"
+			: Selection.Renderer === "TauriChannel" ||
+				  Selection.Renderer === "TauriEvents"
+				? Selection.MainProcessService
+				: Selection.Renderer;
 
 	return {
 		Bridge,

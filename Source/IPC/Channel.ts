@@ -3,1147 +3,575 @@
 
 export default {
 	AuthCreateSession: "auth:createSession",
-
 	AuthGetSessions: "auth:getSessions",
-
 	AuthRemoveSession: "auth:removeSession",
-
 	AuthValidateToken: "auth:validateToken",
-
 	BrowserViewCloseDevTools: "browserView:closeDevTools",
-
 	BrowserViewGetBrowserViews: "browserView:getBrowserViews",
-
 	BrowserViewOpenDevTools: "browserView:openDevTools",
-
 	BrowserViewUpdateConfiguration: "browserView:updateConfiguration",
-
 	BrowserViewUpdateKeybindings: "browserView:updateKeybindings",
-
 	BrowserViewUpdateTheme: "browserView:updateTheme",
-
 	BrowserViewUpdateWindowConfiguration: "browserView:updateWindowConfiguration",
-
 	BrowserViewGroupGetBrowserViews: "browserViewGroup:getBrowserViews",
-
 	ChecksumChecksum: "checksum:checksum",
-
 	CocoonExtensionHostMessage: "cocoon:extensionHostMessage",
-
 	CocoonNotify: "cocoon:notify",
-
 	CocoonRequest: "cocoon:request",
-
 	CommandsExecute: "commands:execute",
-
 	CommandsExecuteCommand: "commands:executeCommand",
-
 	CommandsGetAll: "commands:getAll",
-
 	CommandsGetCommands: "commands:getCommands",
-
 	CommandsOnDidExecuteCommand: "commands:onDidExecuteCommand",
-
 	CommandsOnDidRegisterCommand: "commands:onDidRegisterCommand",
-
 	CommandsRegisterCommand: "commands:registerCommand",
-
 	CommandsUnregisterCommand: "commands:unregisterCommand",
-
 	ConfigurationGet: "configuration:get",
-
 	ConfigurationGetValue: "configuration:getValue",
-
 	ConfigurationInspect: "configuration:inspect",
-
 	ConfigurationLookup: "configuration:lookup",
-
 	ConfigurationOnDidChange: "configuration:onDidChange",
-
 	ConfigurationUpdate: "configuration:update",
-
 	ConfigurationUpdateValue: "configuration:updateValue",
-
 	CustomEndpointTelemetryPublicLog: "customEndpointTelemetry:publicLog",
-
 	CustomEndpointTelemetryPublicLogError: "customEndpointTelemetry:publicLogError",
-
 	DebugAddBreakpoints: "debug:addBreakpoints",
-
 	DebugGetBreakpoints: "debug:getBreakpoints",
-
 	DebugGetSessions: "debug:getSessions",
-
 	DebugRemoveBreakpoints: "debug:removeBreakpoints",
-
 	DebugStartDebugging: "debug:startDebugging",
-
 	DebugStopDebugging: "debug:stopDebugging",
-
 	DecorationsClear: "decorations:clear",
-
 	DecorationsGet: "decorations:get",
-
 	DecorationsGetMany: "decorations:getMany",
-
 	DecorationsSet: "decorations:set",
-
 	DiagnosticBootMarksResponse: "diagnostic:bootMarksResponse",
-
 	DiagnosticGetBootMarks: "diagnostic:getBootMarks",
-
 	DiagnosticLog: "diagnostic:log",
-
 	DiagnosticsGetDiagnostics: "diagnostics:getDiagnostics",
-
 	DiagnosticsGetPerformanceInfo: "diagnostics:getPerformanceInfo",
-
 	DiagnosticsGetSystemInfo: "diagnostics:getSystemInfo",
-
 	DiagnosticsGetWorkspaceFileExtensions: "diagnostics:getWorkspaceFileExtensions",
-
 	DiagnosticsReportWorkspaceStats: "diagnostics:reportWorkspaceStats",
-
 	DialogShowOpenDialog: "dialog:showOpenDialog",
-
 	DialogShowSaveDialog: "dialog:showSaveDialog",
-
 	DownloadDownload: "download:download",
-
 	EditorRevealRange: "editor:revealRange",
-
 	EncryptionDecrypt: "encryption:decrypt",
-
 	EncryptionEncrypt: "encryption:encrypt",
-
 	EnvAsExternalURI: "env:asExternalUri",
-
 	EnvResolveExternalURI: "env:resolveExternalUri",
-
 	EnvironmentGet: "environment:get",
-
 	ExtensionZIP: "extension:zIP",
-
 	ExtensionGalleryManifestSet: "extensionGalleryManifest:setExtensionGalleryManifest",
-
 	ExtensionHostDebugServiceAttachSession: "extensionhostdebugservice:attachSession",
-
 	ExtensionHostDebugServiceClose: "extensionhostdebugservice:close",
-
 	ExtensionHostDebugServiceReload: "extensionhostdebugservice:reload",
-
 	ExtensionHostDebugServiceTerminateSession: "extensionhostdebugservice:terminateSession",
-
 	ExtensionHostStarterCreateExtensionHost: "extensionHostStarter:createExtensionHost",
-
 	ExtensionHostStarterGetExitInfo: "extensionHostStarter:getExitInfo",
-
 	ExtensionHostStarterKill: "extensionHostStarter:kill",
-
 	ExtensionHostStarterStart: "extensionHostStarter:start",
-
 	ExtensionHostStarterWaitForExit: "extensionHostStarter:waitForExit",
-
 	ExtensionLockAcquire: "extensionLock:acquire",
-
 	ExtensionLockRelease: "extensionLock:release",
-
 	ExtensionsActivate: "extensions:activate",
-
 	ExtensionsDownload: "extensions:download",
-
 	ExtensionsGet: "extensions:get",
-
 	ExtensionsGetAll: "extensions:getAll",
-
 	ExtensionsGetCoreTranslation: "extensions:getCoreTranslation",
-
 	ExtensionsGetExtensions: "extensions:getExtensions",
-
 	ExtensionsGetExtensionsControlManifest: "extensions:getExtensionsControlManifest",
-
 	ExtensionsGetInstalled: "extensions:getInstalled",
-
 	ExtensionsGetManifest: "extensions:getManifest",
-
 	ExtensionsGetRecommendations: "extensions:getRecommendations",
-
 	ExtensionsGetUninstalled: "extensions:getUninstalled",
-
 	ExtensionsInstall: "extensions:install",
-
 	ExtensionsIsActive: "extensions:isActive",
-
 	ExtensionsQuery: "extensions:query",
-
 	ExtensionsReinstall: "extensions:reinstall",
-
 	ExtensionsResetPinnedState: "extensions:resetPinnedStateForAllUserExtensions",
-
 	ExtensionsScanSystemExtensions: "extensions:scanSystemExtensions",
-
 	ExtensionsScanUserExtensions: "extensions:scanUserExtensions",
-
 	ExtensionsSearch: "extensions:search",
-
 	ExtensionsSetDisabled: "extensions:setDisabled",
-
 	ExtensionsSetEnabled: "extensions:setEnabled",
-
 	ExtensionsUninstall: "extensions:uninstall",
-
 	ExtensionsUpdateMetadata: "extensions:updateMetadata",
-
 	ExtensionsZip: "extensions:zip",
-
 	ExtensionTipsServiceWorkspaces: "extensionTipsService:getAllWorkSpacesTips",
-
 	ExtensionTipsServiceConfig: "extensionTipsService:getConfigBasedTips",
-
 	ExtensionTipsServiceImportant: "extensionTipsService:getImportantExecutableBasedTips",
-
 	ExtensionTipsServiceForExecutable: "extensionTipsService:getImportantExecutableBasedTipsForExecutable",
-
 	ExtensionTipsServiceOther: "extensionTipsService:getOtherExecutableBasedTips",
-
 	ExternalTerminalGetDefaultForPlatforms: "externalTerminal:getDefaultTerminalForPlatforms",
-
 	FileCloneFile: "file:cloneFile",
-
 	FileClose: "file:close",
-
 	FileCopy: "file:copy",
-
 	FileDelete: "file:delete",
-
 	FileExists: "file:exists",
-
 	FileMkdir: "file:mkdir",
-
 	FileMove: "file:move",
-
 	FileOpen: "file:open",
-
 	FileRead: "file:read",
-
 	FileReadBinary: "file:readBinary",
-
 	FileReaddir: "file:readdir",
-
 	FileReadFile: "file:readFile",
-
 	FileRealpath: "file:realpath",
-
 	FileRename: "file:rename",
-
 	FileRenameFileAtomic: "file:renameFileAtomic",
-
 	FileStat: "file:stat",
-
 	FileUnwatch: "file:unwatch",
-
 	FileWatch: "file:watch",
-
 	FileWrite: "file:write",
-
 	FileWriteBinary: "file:writeBinary",
-
 	FileWriteFile: "file:writeFile",
-
 	FileManagedSettingsGetManagedSettings: "fileManagedSettings:getManagedSettings",
-
 	FileManagedSettingsGetRawManagedSettings: "fileManagedSettings:getRawManagedSettings",
-
 	GitCancel: "git:cancel",
-
 	GitCheckout: "git:checkout",
-
 	GitClone: "git:clone",
-
 	GitExec: "git:exec",
-
 	GitFetch: "git:fetch",
-
 	GitIsAvailable: "git:isAvailable",
-
 	GitPull: "git:pull",
-
 	GitPush: "git:push",
-
 	GitRevListCount: "git:revListCount",
-
 	GitRevParse: "git:revParse",
-
 	HistoryCanGoBack: "history:canGoBack",
-
 	HistoryCanGoForward: "history:canGoForward",
-
 	HistoryClear: "history:clear",
-
 	HistoryGetStack: "history:getStack",
-
 	HistoryGoBack: "history:goBack",
-
 	HistoryGoForward: "history:goForward",
-
 	HistoryPush: "history:push",
-
 	IUserDataSyncResourceProviderGetProfiles: "IUserDataSyncResourceProviderService:getRemoteSyncedProfiles",
-
 	KeybindingAdd: "keybinding:add",
-
 	KeybindingEvaluateWhen: "keybinding:evaluateWhen",
-
 	KeybindingGetAll: "keybinding:getAll",
-
 	KeybindingLookup: "keybinding:lookup",
-
 	KeybindingRemove: "keybinding:remove",
-
 	KeybindingResolve: "keybinding:resolve",
-
 	KeyboardLayoutGetData: "keyboardLayout:getKeyboardLayoutData",
-
 	LabelGetBase: "label:getBase",
-
 	LabelGetURI: "label:getUri",
-
 	LabelGetWorkSpace: "label:getWorkspace",
-
 	LanguageCancelRequest: "language:cancelRequest",
-
 	LanguageFreeInlineCompletionsList: "language:freeInlineCompletionsList",
-
 	LanguageGetLanguages: "language:getLanguages",
-
 	LanguageHandleInlineCompletionDidShow: "language:handleInlineCompletionDidShow",
-
 	LanguageHandleInlineCompletionEndOfLifetime: "language:handleInlineCompletionEndOfLifetime",
-
 	LanguageHandleInlineCompletionPartialAccept: "language:handleInlineCompletionPartialAccept",
-
 	LanguageHandleInlineCompletionRejection: "language:handleInlineCompletionRejection",
-
 	LanguageHandleInlineCompletionSetCurrentModelId: "language:handleInlineCompletionSetCurrentModelId",
-
 	LanguageHandleInlineCompletionSetProviderOption: "language:handleInlineCompletionSetProviderOption",
-
 	LanguagePrepareCallHierarchy: "language:prepareCallHierarchy",
-
 	LanguagePrepareDocumentPaste: "language:prepareDocumentPaste",
-
 	LanguagePrepareRename: "language:prepareRename",
-
 	LanguagePrepareTypeHierarchy: "language:prepareTypeHierarchy",
-
 	LanguageProvideCallHierarchyIncomingCalls: "language:provideCallHierarchyIncomingCalls",
-
 	LanguageProvideCallHierarchyOutgoingCalls: "language:provideCallHierarchyOutgoingCalls",
-
 	LanguageProvideCodeActions: "language:provideCodeActions",
-
 	LanguageProvideCodeLenses: "language:provideCodeLenses",
-
 	LanguageProvideColorPresentations: "language:provideColorPresentations",
-
 	LanguageProvideCompletions: "language:provideCompletions",
-
 	LanguageProvideDeclaration: "language:provideDeclaration",
-
 	LanguageProvideDefinition: "language:provideDefinition",
-
 	LanguageProvideDocumentColors: "language:provideDocumentColors",
-
 	LanguageProvideDocumentFormattingEdits: "language:provideDocumentFormattingEdits",
-
 	LanguageProvideDocumentHighlights: "language:provideDocumentHighlights",
-
 	LanguageProvideDocumentLinks: "language:provideDocumentLinks",
-
 	LanguageProvideDocumentOnDropEdits: "language:provideDocumentOnDropEdits",
-
 	LanguageProvideDocumentRangeFormattingEdits: "language:provideDocumentRangeFormattingEdits",
-
 	LanguageProvideDocumentRangeSemanticTokens: "language:provideDocumentRangeSemanticTokens",
-
 	LanguageProvideDocumentRangesFormattingEdits: "language:provideDocumentRangesFormattingEdits",
-
 	LanguageProvideDocumentSymbols: "language:provideDocumentSymbols",
-
 	LanguageProvideEvaluatableExpression: "language:provideEvaluatableExpression",
-
 	LanguageProvideFoldingRanges: "language:provideFoldingRanges",
-
 	LanguageProvideHover: "language:provideHover",
-
 	LanguageProvideImplementation: "language:provideImplementation",
-
 	LanguageProvideInlayHints: "language:provideInlayHints",
-
 	LanguageProvideInlineCompletions: "language:provideInlineCompletions",
-
 	LanguageProvideInlineValues: "language:provideInlineValues",
-
 	LanguageProvideLinkedEditingRanges: "language:provideLinkedEditingRanges",
-
 	LanguageProvideMultiDocumentHighlights: "language:provideMultiDocumentHighlights",
-
 	LanguageProvideNewSymbolNames: "language:provideNewSymbolNames",
-
 	LanguageProvideOnTypeFormattingEdits: "language:provideOnTypeFormattingEdits",
-
 	LanguageProvidePasteEdits: "language:providePasteEdits",
-
 	LanguageProvideReferences: "language:provideReferences",
-
 	LanguageProvideRenameEdits: "language:provideRenameEdits",
-
 	LanguageProvideSelectionRanges: "language:provideSelectionRanges",
-
 	LanguageProvideSemanticTokens: "language:provideSemanticTokens",
-
 	LanguageProvideSignatureHelp: "language:provideSignatureHelp",
-
 	LanguageProvideStructuralDiff: "language:provideStructuralDiff",
-
 	LanguageProvideTypeDefinition: "language:provideTypeDefinition",
-
 	LanguageProvideTypeHierarchySubtypes: "language:provideTypeHierarchySubtypes",
-
 	LanguageProvideTypeHierarchySupertypes: "language:provideTypeHierarchySupertypes",
-
 	LanguageProvideWorkspaceSymbols: "language:provideWorkspaceSymbols",
-
 	LanguageReleaseCallHierarchy: "language:releaseCallHierarchy",
-
 	LanguageReleaseCodeActions: "language:releaseCodeActions",
-
 	LanguageReleaseCodeLenses: "language:releaseCodeLenses",
-
 	LanguageReleaseCompletionItems: "language:releaseCompletionItems",
-
 	LanguageReleaseDocumentLinks: "language:releaseDocumentLinks",
-
 	LanguageReleaseDocumentOnDropEdits: "language:releaseDocumentOnDropEdits",
-
 	LanguageReleaseDocumentSemanticTokens: "language:releaseDocumentSemanticTokens",
-
 	LanguageReleaseHover: "language:releaseHover",
-
 	LanguageReleaseInlayHints: "language:releaseInlayHints",
-
 	LanguageReleasePasteEdits: "language:releasePasteEdits",
-
 	LanguageReleaseSignatureHelp: "language:releaseSignatureHelp",
-
 	LanguageReleaseTypeHierarchy: "language:releaseTypeHierarchy",
-
 	LanguageReleaseWorkspaceSymbols: "language:releaseWorkspaceSymbols",
-
 	LanguageResolveCodeAction: "language:resolveCodeAction",
-
 	LanguageResolveCodeLens: "language:resolveCodeLens",
-
 	LanguageResolveCompletionItem: "language:resolveCompletionItem",
-
 	LanguageResolveDocumentLink: "language:resolveDocumentLink",
-
 	LanguageResolveDropEdit: "language:resolveDropEdit",
-
 	LanguageResolveInlayHint: "language:resolveInlayHint",
-
 	LanguageResolvePasteEdit: "language:resolvePasteEdit",
-
 	LanguageResolveWorkspaceSymbol: "language:resolveWorkspaceSymbol",
-
 	LanguageDetectionDetect: "languageDetection:detectLanguage",
-
 	LanguageDetectionHints: "languageDetection:provideLanguageDetectionHints",
-
 	LanguagePacksGetAvailable: "languagePacks:getAvailableLanguages",
-
 	LanguagePacksGetTranslationsURI: "languagePacks:getBuiltInExtensionTranslationsUri",
-
 	LanguagePacksGetInstalled: "languagePacks:getInstalledLanguages",
-
 	LanguagesGetAll: "languages:getAll",
-
 	LanguagesGetEncodedLanguageId: "languages:getEncodedLanguageId",
-
 	LanguagesGetLanguages: "languages:getLanguages",
-
 	LifecycleAdvancePhase: "lifecycle:advancePhase",
-
 	LifecycleGetPhase: "lifecycle:getPhase",
-
 	LifecycleRequestShutdown: "lifecycle:requestShutdown",
-
 	LifecycleSetPhase: "lifecycle:setPhase",
-
 	LifecycleWhenPhase: "lifecycle:whenPhase",
-
 	LocalPTYAcknowledgeDataEvent: "localPty:acknowledgeDataEvent",
-
 	LocalPTYAttachToProcess: "localPty:attachToProcess",
-
 	LocalPTYCreateProcess: "localPty:createProcess",
-
 	LocalPTYDetachFromProcess: "localPty:detachFromProcess",
-
 	LocalPTYDispose: "localPty:dispose",
-
 	LocalPTYFreePortKillProcess: "localPty:freePortKillProcess",
-
 	LocalPTYGetBackendOS: "localPty:getBackendOS",
-
 	LocalPTYGetDefaultSystemShell: "localPty:getDefaultSystemShell",
-
 	LocalPTYGetEnvironment: "localPty:getEnvironment",
-
 	LocalPTYGetLatency: "localPty:getLatency",
-
 	LocalPTYGetPerformanceMarks: "localPty:getPerformanceMarks",
-
 	LocalPTYGetProfiles: "localPty:getProfiles",
-
 	LocalPTYGetRevivedPTYNewID: "localPty:getRevivedPtyNewId",
-
 	LocalPTYGetTerminalLayoutInfo: "localPty:getTerminalLayoutInfo",
-
 	LocalPTYInput: "localPty:input",
-
 	LocalPTYInstallAutoReply: "localPty:installAutoReply",
-
 	LocalPTYListProcesses: "localPty:listProcesses",
-
 	LocalPTYOrphanQuestionReply: "localPty:orphanQuestionReply",
-
 	LocalPTYProcessBinary: "localPty:processBinary",
-
 	LocalPTYReduceConnectionGraceTime: "localPty:reduceConnectionGraceTime",
-
 	LocalPTYRefreshProperty: "localPty:refreshProperty",
-
 	LocalPTYResize: "localPty:resize",
-
 	LocalPTYReviveTerminalProcesses: "localPty:reviveTerminalProcesses",
-
 	LocalPTYSerializeTerminalState: "localPty:serializeTerminalState",
-
 	LocalPTYSetActive: "localPty:setActive",
-
 	LocalPTYSetCwd: "localPty:setCwd",
-
 	LocalPTYSetInteracted: "localPty:setInteracted",
-
 	LocalPTYSetShellIntegrationActive: "localPty:setShellIntegrationActive",
-
 	LocalPTYSetTerminalLayoutInfo: "localPty:setTerminalLayoutInfo",
-
 	LocalPTYShellExecutionEnd: "localPty:shellExecutionEnd",
-
 	LocalPTYShellExecutionStart: "localPty:shellExecutionStart",
-
 	LocalPTYShutdown: "localPty:shutdown",
-
 	LocalPTYSpawn: "localPty:spawn",
-
 	LocalPTYStart: "localPty:start",
-
 	LocalPTYUninstallAllAutoReplies: "localPty:uninstallAllAutoReplies",
-
 	LocalPTYUpdateIcon: "localPty:updateIcon",
-
 	LocalPTYUpdateProperty: "localPty:updateProperty",
-
 	LocalPTYUpdateTitle: "localPty:updateTitle",
-
 	LocalPTYWrite: "localPty:write",
-
 	LogCreateLogger: "log:createLogger",
-
 	LogRegisterLogger: "log:registerLogger",
-
 	LoggerCreateLogger: "logger:createLogger",
-
 	LoggerCritical: "logger:critical",
-
 	LoggerDebug: "logger:debug",
-
 	LoggerDeregisterLogger: "logger:deregisterLogger",
-
 	LoggerError: "logger:error",
-
 	LoggerFlush: "logger:flush",
-
 	LoggerGetLevel: "logger:getLevel",
-
 	LoggerGetRegisteredLoggers: "logger:getRegisteredLoggers",
-
 	LoggerInfo: "logger:info",
-
 	LoggerLog: "logger:log",
-
 	LoggerRegisterLogger: "logger:registerLogger",
-
 	LoggerSetLevel: "logger:setLevel",
-
 	LoggerSetLogLevel: "logger:setLogLevel",
-
 	LoggerSetVisibility: "logger:setVisibility",
-
 	LoggerTrace: "logger:trace",
-
 	LoggerWarn: "logger:warn",
-
 	MCPGalleryManifestGet: "mcpGalleryManifest:getMcpGalleryManifest",
-
 	MCPGalleryManifestSet: "mcpGalleryManifest:setMcpGalleryManifest",
-
 	MCPManagementGetGalleryServers: "mcpManagement:getGalleryServers",
-
 	MCPManagementGetInstalled: "mcpManagement:getInstalled",
-
 	MCPManagementGetLatest: "mcpManagement:getLatest",
-
 	MCPManagementInstall: "mcpManagement:install",
-
 	MCPManagementUninstall: "mcpManagement:uninstall",
-
 	MCPWorkbenchManagementGetInstalled: "mcpWorkbenchManagement:getInstalled",
-
 	MCPWorkbenchManagementGetLocalServers: "mcpWorkbenchManagement:getLocalServers",
-
 	MCPWorkbenchManagementInstall: "mcpWorkbenchManagement:install",
-
 	MCPWorkbenchManagementUninstall: "mcpWorkbenchManagement:uninstall",
-
 	MenubarUpdateMenubar: "menubar:updateMenubar",
-
 	MeteredConnectionSetIsBrowserConnectionMetered: "meteredConnection:SetIsBrowserConnectionMetered",
-
 	ModelClose: "model:close",
-
 	ModelGet: "model:get",
-
 	ModelGetAll: "model:getAll",
-
 	ModelOpen: "model:open",
-
 	ModelRevert: "model:revert",
-
 	ModelSetEncoding: "model:setEncoding",
-
 	ModelSetReadonly: "model:setReadonly",
-
 	ModelUpdateContent: "model:updateContent",
-
 	MountainGetStatus: "mountain_get_status",
-
 	MountainInvoke: "MountainIPCInvoke",
-
 	NativeOpenExternal: "native:openExternal",
-
 	NativeShowItemInFolder: "native:showItemInFolder",
-
 	NativeDialogParseDialogFilters: "nativeDialog:parseDialogFilters",
-
 	NativeDialogShowOpenDialog: "nativeDialog:showOpenDialog",
-
 	NativeHostCloseWindow: "nativeHost:closeWindow",
-
 	NativeHostExit: "nativeHost:exit",
-
 	NativeHostFindFreePort: "nativeHost:findFreePort",
-
 	NativeHostFocusWindow: "nativeHost:focusWindow",
-
 	NativeHostGetActiveWindowID: "nativeHost:getActiveWindowId",
-
 	NativeHostGetCurrentThermalState: "nativeHost:getCurrentThermalState",
-
 	NativeHostGetCursorScreenPoint: "nativeHost:getCursorScreenPoint",
-
 	NativeHostGetEnvironmentPaths: "nativeHost:getEnvironmentPaths",
-
 	NativeHostGetOSColorScheme: "nativeHost:getOSColorScheme",
-
 	NativeHostGetOSProperties: "nativeHost:getOSProperties",
-
 	NativeHostGetOSStatistics: "nativeHost:getOSStatistics",
-
 	NativeHostGetOSVirtualMachineHint: "nativeHost:getOSVirtualMachineHint",
-
 	NativeHostGetProcessID: "nativeHost:getProcessId",
-
 	NativeHostGetSystemIdleState: "nativeHost:getSystemIdleState",
-
 	NativeHostGetSystemIdleTime: "nativeHost:getSystemIdleTime",
-
 	NativeHostGetWebSocketConfig: "nativeHost:getWebSocketConfig",
-
 	NativeHostGetWindowCount: "nativeHost:getWindowCount",
-
 	NativeHostGetWindows: "nativeHost:getWindows",
-
 	NativeHostHasClipboard: "nativeHost:hasClipboard",
-
 	NativeHostHasWSLFeatureInstalled: "nativeHost:hasWSLFeatureInstalled",
-
 	NativeHostInstallShellCommand: "nativeHost:installShellCommand",
-
 	NativeHostIsAdmin: "nativeHost:isAdmin",
-
 	NativeHostIsFullScreen: "nativeHost:isFullScreen",
-
 	NativeHostIsMaximized: "nativeHost:isMaximized",
-
 	NativeHostIsOnBatteryPower: "nativeHost:isOnBatteryPower",
-
 	NativeHostIsPortFree: "nativeHost:isPortFree",
-
 	NativeHostIsPowerSaveBlockerStarted: "nativeHost:isPowerSaveBlockerStarted",
-
 	NativeHostIsRunningUnderARM64Translation: "nativeHost:isRunningUnderARM64Translation",
-
 	NativeHostIsWindowAlwaysOnTop: "nativeHost:isWindowAlwaysOnTop",
-
 	NativeHostKillProcess: "nativeHost:killProcess",
-
 	NativeHostLoadCertificates: "nativeHost:loadCertificates",
-
 	NativeHostLookupAuthorization: "nativeHost:lookupAuthorization",
-
 	NativeHostLookupKerberosAuthorization: "nativeHost:lookupKerberosAuthorization",
-
 	NativeHostMaximizeWindow: "nativeHost:maximizeWindow",
-
 	NativeHostMergeAllWindowTabs: "nativeHost:mergeAllWindowTabs",
-
 	NativeHostMinimizeWindow: "nativeHost:minimizeWindow",
-
 	NativeHostMoveItemToTrash: "nativeHost:moveItemToTrash",
-
 	NativeHostMoveWindowTabToNewWindow: "nativeHost:moveWindowTabToNewWindow",
-
 	NativeHostMoveWindowTop: "nativeHost:moveWindowTop",
-
 	NativeHostNewWindowTab: "nativeHost:newWindowTab",
-
 	NativeHostNotifyReady: "nativeHost:notifyReady",
-
 	NativeHostOnDidChangeMaximizeState: "nativeHost:onDidChangeMaximizeState",
-
 	NativeHostOpenAgentsWindow: "nativeHost:openAgentsWindow",
-
 	NativeHostOpenAuxiliaryWindow: "nativeHost:openAuxiliaryWindow",
-
 	NativeHostOpenDevTools: "nativeHost:openDevTools",
-
 	NativeHostOpenDevToolsWindow: "nativeHost:openDevToolsWindow",
-
 	NativeHostOpenExternal: "nativeHost:openExternal",
-
 	NativeHostPickFileAndOpen: "nativeHost:pickFileAndOpen",
-
 	NativeHostPickFileFolderAndOpen: "nativeHost:pickFileFolderAndOpen",
-
 	NativeHostPickFolderAndOpen: "nativeHost:pickFolderAndOpen",
-
 	NativeHostPickWorkspaceAndOpen: "nativeHost:pickWorkspaceAndOpen",
-
 	NativeHostPositionWindow: "nativeHost:positionWindow",
-
 	NativeHostQuit: "nativeHost:quit",
-
 	NativeHostReadClipboardBuffer: "nativeHost:readClipboardBuffer",
-
 	NativeHostReadClipboardFindText: "nativeHost:readClipboardFindText",
-
 	NativeHostReadClipboardText: "nativeHost:readClipboardText",
-
 	NativeHostReadImage: "nativeHost:readImage",
-
 	NativeHostRelaunch: "nativeHost:relaunch",
-
 	NativeHostReload: "nativeHost:reload",
-
 	NativeHostResolveProxy: "nativeHost:resolveProxy",
-
 	NativeHostSaveWindowSplash: "nativeHost:saveWindowSplash",
-
 	NativeHostSetBackgroundThrottling: "nativeHost:setBackgroundThrottling",
-
 	NativeHostSetDocumentEdited: "nativeHost:setDocumentEdited",
-
 	NativeHostSetMinimumSize: "nativeHost:setMinimumSize",
-
 	NativeHostSetRepresentedFilename: "nativeHost:setRepresentedFilename",
-
 	NativeHostSetTitle: "nativeHost:setTitle",
-
 	NativeHostSetWindowAlwaysOnTop: "nativeHost:setWindowAlwaysOnTop",
-
 	NativeHostShowItemInFolder: "nativeHost:showItemInFolder",
-
 	NativeHostShowMessageBox: "nativeHost:showMessageBox",
-
 	NativeHostShowNextWindowTab: "nativeHost:showNextWindowTab",
-
 	NativeHostShowOpenDialog: "nativeHost:showOpenDialog",
-
 	NativeHostShowPreviousWindowTab: "nativeHost:showPreviousWindowTab",
-
 	NativeHostShowSaveDialog: "nativeHost:showSaveDialog",
-
 	NativeHostStartPowerSaveBlocker: "nativeHost:startPowerSaveBlocker",
-
 	NativeHostStopPowerSaveBlocker: "nativeHost:stopPowerSaveBlocker",
-
 	NativeHostToggleDevTools: "nativeHost:toggleDevTools",
-
 	NativeHostToggleFullScreen: "nativeHost:toggleFullScreen",
-
 	NativeHostToggleWindowAlwaysOnTop: "nativeHost:toggleWindowAlwaysOnTop",
-
 	NativeHostToggleWindowTabsBar: "nativeHost:toggleWindowTabsBar",
-
 	NativeHostTriggerPaste: "nativeHost:triggerPaste",
-
 	NativeHostUninstallShellCommand: "nativeHost:uninstallShellCommand",
-
 	NativeHostUnmaximizeWindow: "nativeHost:unmaximizeWindow",
-
 	NativeHostUpdateTouchBar: "nativeHost:updateTouchBar",
-
 	NativeHostUpdateWindowAccentColor: "nativeHost:updateWindowAccentColor",
-
 	NativeHostUpdateWindowControls: "nativeHost:updateWindowControls",
-
 	NativeHostWriteClipboardBuffer: "nativeHost:writeClipboardBuffer",
-
 	NativeHostWriteClipboardFindText: "nativeHost:writeClipboardFindText",
-
 	NativeHostWriteClipboardText: "nativeHost:writeClipboardText",
-
 	NativeManagedSettingsGetManagedSettings: "nativeManagedSettings:getManagedSettings",
-
 	NativeManagedSettingsUpdatePolicyDefinitions: "nativeManagedSettings:updatePolicyDefinitions",
-
 	NativeMCPDiscoveryHelperLoad: "NativeMcpDiscoveryHelper:load",
-
 	NotificationEndProgress: "notification:endProgress",
-
 	NotificationShow: "notification:show",
-
 	NotificationShowProgress: "notification:showProgress",
-
 	NotificationUpdateProgress: "notification:updateProgress",
-
 	OutputAppend: "output:append",
-
 	OutputAppendLine: "output:appendLine",
-
 	OutputClear: "output:clear",
-
 	OutputCreate: "output:create",
-
 	OutputDispose: "output:dispose",
-
 	OutputReplace: "output:replace",
-
 	OutputShow: "output:show",
-
 	PlaywrightInitialize: "playwright:__initialize",
-
 	PlaywrightScreenshot: "playwright:screenshot",
-
 	PolicyRegisterPolicyChange: "policy:registerPolicyChange",
-
 	PolicySerialize: "policy:serialize",
-
 	ProcessCreateTunnel: "process:createTunnel",
-
 	ProcessDestroyTunnel: "process:destroyTunnel",
-
 	ProcessGetArch: "process:getArch",
-
 	ProcessGetCPUInfo: "process:getCpuInfo",
-
 	ProcessGetExecPath: "process:getExecPath",
-
 	ProcessGetMemoryInfo: "process:getMemoryInfo",
-
 	ProcessGetPid: "process:getPid",
-
 	ProcessGetPlatform: "process:getPlatform",
-
 	ProcessSetAddress: "process:setAddress",
-
 	ProcessSetTunnelInUse: "process:setTunnelInUse",
-
 	ProcessStartTunnel: "process:startTunnel",
-
 	ProfileStorageListenerOnDidChange: "profileStorageListener:onDidChange",
-
 	ProgressBegin: "progress:begin",
-
 	ProgressEnd: "progress:end",
-
 	ProgressReport: "progress:report",
-
 	QuickInputShowInputBox: "quickInput:showInputBox",
-
 	QuickInputShowQuickPick: "quickInput:showQuickPick",
-
 	RemoteTunnelGetMode: "remoteTunnel:getMode",
-
 	RemoteTunnelGetStatus: "remoteTunnel:getTunnelStatus",
-
 	SCMCreateSourceControl: "scm:createSourceControl",
-
 	SCMGetSourceControls: "scm:getSourceControls",
-
 	SCMSetActiveProvider: "scm:setActiveProvider",
-
 	SearchCancel: "search:cancel",
-
 	SearchClearCache: "search:clearCache",
-
 	SearchFileSearch: "search:fileSearch",
-
 	SearchFindFiles: "search:findFiles",
-
 	SearchFindInFiles: "search:findInFiles",
-
 	SearchOnDidChangeResult: "search:onDidChangeResult",
-
 	SearchSearchFile: "search:searchFile",
-
 	SearchSearchText: "search:searchText",
-
 	SearchTextSearch: "search:textSearch",
-
 	SharedWebContentExtractorReadImage: "sharedWebContentExtractor:readImage",
-
 	SignCreateNewMessage: "sign:createNewMessage",
-
 	SignSign: "sign:sign",
-
 	SignValidate: "sign:validate",
-
 	StorageClose: "storage:close",
-
 	StorageDelete: "storage:delete",
-
 	StorageGet: "storage:get",
-
 	StorageGetItems: "storage:getItems",
-
 	StorageGetValue: "storage:getValue",
-
 	StorageIsUsed: "storage:isUsed",
-
 	StorageKeys: "storage:keys",
-
 	StorageLogStorage: "storage:logStorage",
-
 	StorageOnDidChangeItems: "storage:onDidChangeItems",
-
 	StorageOptimize: "storage:optimize",
-
 	StorageSet: "storage:set",
-
 	StorageUpdateItems: "storage:updateItems",
-
 	TasksExecuteTask: "tasks:executeTask",
-
 	TasksGetTaskExecution: "tasks:getTaskExecution",
-
 	TasksGetTasks: "tasks:getTasks",
-
 	TelemetryAppenderFlush: "telemetryAppender:flush",
-
 	TelemetryAppenderLog: "telemetryAppender:log",
-
 	TerminalCreate: "terminal:create",
-
 	TerminalDispose: "terminal:dispose",
-
 	TerminalHide: "terminal:hide",
-
 	TerminalLayoutInfo: "terminal:layoutInfo",
-
 	TerminalSendText: "terminal:sendText",
-
 	TerminalShow: "terminal:show",
-
 	TestAddResult: "test:addResult",
-
 	TestClearResults: "test:clearResults",
-
 	TestGetResults: "test:getResults",
-
 	TextOpen: "text:open",
-
 	TextFileRead: "textFile:read",
-
 	TextFileSave: "textFile:save",
-
 	TextFileWrite: "textFile:write",
-
 	ThemesGetActive: "themes:getActive",
-
 	ThemesGetColorTheme: "themes:getColorTheme",
-
 	ThemesList: "themes:list",
-
 	ThemesSet: "themes:set",
-
 	TreeCollapseElement: "tree:collapseElement",
-
 	TreeExpandElement: "tree:expandElement",
-
 	TreeGetChildren: "tree:getChildren",
-
 	TreeReveal: "tree:reveal",
-
 	TreeSelectionChanged: "tree:selectionChanged",
-
 	TreeVisibilityChanged: "tree:visibilityChanged",
-
 	UpdateApplySpecificUpdate: "update:_applySpecificUpdate",
-
 	UpdateGetInitialState: "update:_getInitialState",
-
 	UpdateApplyUpdate: "update:applyUpdate",
-
 	UpdateCheckForUpdates: "update:checkForUpdates",
-
 	UpdateDownloadUpdate: "update:downloadUpdate",
-
 	UpdateIsLatestVersion: "update:isLatestVersion",
-
 	UpdateQuitAndInstall: "update:quitAndInstall",
-
 	UpdateSetEarlyStagingDefault: "update:setEarlyStagingDefault",
-
 	UpdateSetInternalOrg: "update:setInternalOrg",
-
 	URLOpenExternal: "url:openExternal",
-
 	URLRegisterExternalURIOpener: "url:registerExternalUriOpener",
-
 	URLHandlerCreate: "urlHandler:create",
-
 	URLHandlerOpen: "urlHandler:open",
-
 	URLHandlerRegisterHandler: "urlHandler:registerHandler",
-
 	UserDataAutoSyncTriggerSync: "userDataAutoSync:triggerSync",
-
 	UserDataProfilesGetProfiles: "userDataProfiles:getProfiles",
-
 	UserDataSyncGetInitialData: "userDataSync:_getInitialData",
-
 	UserDataSyncAccountGetAccount: "userDataSyncAccount:getAccount",
-
 	UserDataSyncMachinesGetMachines: "userDataSyncMachines:getMachines",
-
 	UserDataSyncStoreManagementGetInitialData: "userDataSyncStoreManagement:_getInitialData",
-
 	UserDataSyncUtilIgnoredSettings: "userDataSyncUtil:resolveDefaultIgnoredSettings",
-
 	UserDataSyncUtilFormatting: "userDataSyncUtil:resolveFormattingOptions",
-
 	UserDataSyncUtilKeybindings: "userDataSyncUtil:resolveUserKeybindings",
-
 	UserInterfaceShowOpenDialog: "UserInterface.ShowOpenDialog",
-
 	UserInterfaceShowSaveDialog: "UserInterface.ShowSaveDialog",
-
 	UtilityProcessWorkerCreate: "utilityProcessWorker:createWorker",
-
 	UtilityProcessWorkerDispose: "utilityProcessWorker:disposeWorker",
-
 	V8InspectProfilingStart: "v8InspectProfiling:startProfiling",
-
 	V8InspectProfilingStop: "v8InspectProfiling:stopProfiling",
-
 	WatcherSetVerboseLogging: "watcher:setVerboseLogging",
-
 	WebviewHideReference: "webview:hideReference",
-
 	WebviewSetContextMenuVisible: "webview:setContextMenuVisible",
-
 	WebviewSetIgnoreMenuShortcuts: "webview:setIgnoreMenuShortcuts",
-
 	WebviewShowReference: "webview:showReference",
-
 	WindowGetActiveWindowCount: "window:getActiveWindowCount",
-
 	WindowGetZoom: "window:getZoom",
-
 	WindowRevealRange: "window:revealRange",
-
 	WindowSetTitle: "window:setTitle",
-
 	WindowSetZoom: "window:setZoom",
-
 	WorkbenchGetConfiguration: "workbench:getConfiguration",
-
 	WorkingCopyGetAllDirty: "workingCopy:getAllDirty",
-
 	WorkingCopyGetDirtyCount: "workingCopy:getDirtyCount",
-
 	WorkingCopyIsDirty: "workingCopy:isDirty",
-
 	WorkingCopySetDirty: "workingCopy:setDirty",
-
 	WorkspaceFind: "workspace:find",
-
 	WorkspaceFindFiles: "workspace:findFiles",
-
 	WorkspaceOpenTextDocument: "workspace:openTextDocument",
-
 	WorkSpacesAddFolder: "workspaces:addFolder",
-
 	WorkSpacesAddRecentlyOpened: "workspaces:addRecentlyOpened",
-
 	WorkSpacesAddWorkSpaceFolders: "workspaces:addWorkSpaceFolders",
-
 	WorkSpacesClearRecentlyOpened: "workspaces:clearRecentlyOpened",
-
 	WorkSpacesCreateUntitledWorkSpace: "workspaces:createUntitledWorkspace",
-
 	WorkSpacesDeleteUntitledWorkSpace: "workspaces:deleteUntitledWorkspace",
-
 	WorkSpacesEnterWorkSpace: "workspaces:enterWorkspace",
-
 	WorkSpacesGetDirtyWorkSpaces: "workspaces:getDirtyWorkspaces",
-
 	WorkSpacesGetFolders: "workspaces:getFolders",
-
 	WorkSpacesGetName: "workspaces:getName",
-
 	WorkSpacesGetRecentlyOpened: "workspaces:getRecentlyOpened",
-
 	WorkSpacesGetWorkSpace: "workspaces:getWorkspace",
-
 	WorkSpacesGetWorkSpaceFolders: "workspaces:getWorkspaceFolders",
-
 	WorkSpacesGetWorkSpaceIdentifier: "workspaces:getWorkspaceIdentifier",
-
 	WorkspacesGetWorkSpaceName: "workspaces:getWorkSpaceName",
-
 	WorkSpacesOnDidChangeWorkSpaceFolders: "workspaces:onDidChangeWorkspaceFolders",
-
 	WorkSpacesOnDidChangeWorkSpaceName: "workspaces:onDidChangeWorkspaceName",
-
 	WorkSpacesRemoveFolder: "workspaces:removeFolder",
-
 	WorkSpacesRemoveRecentlyOpened: "workspaces:removeRecentlyOpened",
-
-	WorkSpacesRemoveWorkSpaceFolders: "workspaces:removeWorkSpaceFolders",
-
+	WorkSpacesRemoveWorkSpaceFolders: "workspaces:removeWorkSpaceFolders"
 } as const satisfies Readonly<Record<string, string>>;

@@ -167,6 +167,7 @@ function MapProcessProperty(Payload: unknown): unknown {
 		if (typeof Property.type === "string") {
 			return {
 				id: Obj.id,
+
 				property: { type: Property.type, value: Property.value },
 			};
 		}
@@ -185,6 +186,7 @@ function MapProcessProperty(Payload: unknown): unknown {
 	if (typeof Obj.property === "string") {
 		return {
 			id: Obj.id,
+
 			property: { type: Obj.property, value: Obj.value },
 		};
 	}

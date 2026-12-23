@@ -311,11 +311,16 @@ export async function CreateTauriChannelClient(
 /**
  * Resolve the renderer `IMainProcessService` factory for a route selection:
  * `TauriChannelClient` (R5) for vanilla workbench routes, the legacy bridge
- * for `Sky`/`TauriEvents`, and `null` when Wind is not the renderer transport.
+ * for `Sky`/`TauriEvents`, `GrpcChannelClient` for `VineGRPC`/`VineGRPCWeb`,
+ * and `null` when Wind is not the renderer transport.
  */
 export function MainProcessServiceFactory(
 	Selection: TransportSelection,
-): "TauriChannelClient" | "TauriMainProcessService" | null {
+):
+	| "TauriChannelClient"
+	| "TauriMainProcessService"
+	| "GrpcChannelClient"
+	| null {
 	return Selection.MainProcessService === "None"
 		? null
 		: Selection.MainProcessService;

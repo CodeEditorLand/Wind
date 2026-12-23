@@ -7,6 +7,7 @@
  *
  * - `NextCorrelationID()` returns `<ID_PREFIX>-<salt>-<counter>`, monotonic within the document and salted once per document with four random bytes.
  * - `RequestWithCorrelation(Invoke, Method, Params, Options)` sends `MountainIPCInvoke` with `correlationId` as a sibling of `method` and `params`, and rejects with `CancelledError` when `Options.Signal`, `Options.Token` or `Options.TimeoutMs` fires first.
+ * - `RequestWithCancellation(CorrelationID, Options, Send, OnAbandon)` is the shared cancellation race both arms use: the Tauri arm passes `EmitCancel`, the gRPC arm (`Service/GrpcChannelClient.ts`) passes `RendererService.Cancel`; an already-cancelled caller sends nothing.
  * - `EmitCancel(Invoke, CorrelationID, Reason)` sends a `MountainIPCReceiveMessage` envelope carrying `channel: "wind"`, `Kind: "Cancel"`, `Type: "cancel"` and `Reason`, and never awaits or throws.
  * - A caller whose signal or token is already cancelled throws `CancelledError` without invoking the host.
  *
@@ -154,44 +155,33 @@ export function EmitCancel(
 type Outcome<T> = { Ok: true; Value: T } | { Ok: false; Error: unknown };
 
 /**
- * Send one request under a fresh correlation id, and cancel it if the caller
- * walks away.
+ * Race one request against its cancellation sources.
  *
- * - `Signal` (AbortSignal) and `Token` (VS Code-style cancellation token) are
- *   both watched; whichever fires first wins.
- * - `TimeoutMs` takes the same path, so a hung Mountain handler cancels
- *   instead of leaving the caller pending forever.
- * - A caller that is ALREADY cancelled sends nothing: there is no in-flight
- *   request for Mountain to stop, so the promise rejects without a cancel
- *   envelope.
+ * Shared by the Tauri invoke arm (`RequestWithCorrelation`) and the gRPC arm
+ * (`GrpcChannelClient`): both mint a correlation id, send under it, and call
+ * `OnAbandon` with the reason when `Signal`, `Token` or `TimeoutMs` fires.
+ *
+ * - No cancellation source: `Send` is awaited directly, no race.
+ * - A caller that is ALREADY cancelled sends nothing and rejects with
+ *   `CancelledError` without calling `OnAbandon`.
  * - The returned promise never resolves after a cancel - the losing branch is
  *   folded into an outcome value, so no rejection is left unhandled.
  */
-export async function RequestWithCorrelation<T>(
-	Invoke: InvokeFn,
+export async function RequestWithCancellation<T>(
+	CorrelationID: string,
 
-	Method: string,
+	Options: Cancellation,
 
-	Params: unknown[],
+	Send: () => Promise<T>,
 
-	Options: Cancellation = {},
+	OnAbandon: (Reason: string) => void,
 ): Promise<T> {
-	const CorrelationID = NextCorrelationID();
-
-	// No cancellation source: skip the abandonment promise and the race.
-	// Most requests carry neither a signal, a token, nor a timeout.
 	if (
 		Options.Signal === undefined &&
 		Options.Token === undefined &&
 		!(typeof Options.TimeoutMs === "number" && Options.TimeoutMs > 0)
 	) {
-		return (await Invoke(REQUEST_COMMAND, {
-			correlationId: CorrelationID,
-
-			method: Method,
-
-			params: Params,
-		})) as T;
+		return Send();
 	}
 
 	let Settled = false;
@@ -210,7 +200,7 @@ export async function RequestWithCorrelation<T>(
 
 			Settled = true;
 
-			EmitCancel(Invoke, CorrelationID, Reason);
+			OnAbandon(Reason);
 
 			Resolve({
 				Error: new CancelledError(CorrelationID, Reason),
@@ -269,17 +259,7 @@ export async function RequestWithCorrelation<T>(
 	let Pending: Promise<Outcome<T>>;
 
 	try {
-		// `correlationId` is a sibling of `method`/`params`: Tauri deserialises
-		// command arguments by name, so the handler's positional `params` array
-		// is untouched and the field is available to the Rust side as a fourth
-		// (optional) argument.
-		Pending = Invoke(REQUEST_COMMAND, {
-			correlationId: CorrelationID,
-
-			method: Method,
-
-			params: Params,
-		}).then(
+		Pending = Send().then(
 			(Value) => ({ Ok: true as const, Value: Value as T }),
 
 			(Error: unknown) => ({ Error, Ok: false as const }),
@@ -305,4 +285,51 @@ export async function RequestWithCorrelation<T>(
 	if (!SettledOutcome.Ok) throw SettledOutcome.Error;
 
 	return SettledOutcome.Value;
+}
+
+/**
+ * Send one request under a fresh correlation id, and cancel it if the caller
+ * walks away.
+ *
+ * - `Signal` (AbortSignal) and `Token` (VS Code-style cancellation token) are
+ *   both watched; whichever fires first wins.
+ * - `TimeoutMs` takes the same path, so a hung Mountain handler cancels
+ *   instead of leaving the caller pending forever.
+ * - A caller that is ALREADY cancelled sends nothing: there is no in-flight
+ *   request for Mountain to stop, so the promise rejects without a cancel
+ *   envelope.
+ * - The returned promise never resolves after a cancel - the losing branch is
+ *   folded into an outcome value, so no rejection is left unhandled.
+ */
+export async function RequestWithCorrelation<T>(
+	Invoke: InvokeFn,
+
+	Method: string,
+
+	Params: unknown[],
+
+	Options: Cancellation = {},
+): Promise<T> {
+	const CorrelationID = NextCorrelationID();
+
+	// `correlationId` is a sibling of `method`/`params`: Tauri deserialises
+	// command arguments by name, so the handler's positional `params` array
+	// is untouched and the field is available to the Rust side as a fourth
+	// (optional) argument.
+	return RequestWithCancellation(
+		CorrelationID,
+
+		Options,
+
+		() =>
+			Invoke(REQUEST_COMMAND, {
+				correlationId: CorrelationID,
+
+				method: Method,
+
+				params: Params,
+			}) as Promise<T>,
+
+		(Reason) => EmitCancel(Invoke, CorrelationID, Reason),
+	);
 }

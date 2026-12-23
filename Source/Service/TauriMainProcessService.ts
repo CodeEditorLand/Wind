@@ -25,6 +25,11 @@ import {
 	type InvokeFn,
 } from "./Correlation.js";
 
+import type {
+	MountainDispatch,
+	MountainDispatchOptions,
+} from "../Transport/MountainDispatch.js";
+
 import { FileStat, LocalFileSystemChannel } from "./Generated/IPCStat.js";
 
 import { IPCChannelError } from "../Types/Error/IPCChannelError.js";
@@ -40,7 +45,8 @@ import * as MistWS from "./MistWebSocketTransport.js";
  *
  * - `TauriMainProcessService.getChannel(name)` returns one cached `IChannel` per name, resolving its route prefix with `ResolveRoute`.
  * - `TauriChannel.call(command, argument, cancellationToken)` answers stub-listed commands from `StubChannels` first, then dispatches by the resolved tier: `Node` to Cocoon through `cocoon:request`, `WebSocket` to Mist when `TierWebSocket` is not `Disabled` and Mist is available, otherwise to `MountainIPCInvoke`; `NodeDeferred` falls back to Cocoon on `undefined` or on error.
- * - Every Mountain and Cocoon request goes through `RequestWithCorrelation`, so an abort signal, cancellation token or timeout rejects with `CancelledError`.
+ * - Every Mountain and Cocoon request goes through the `MountainDispatch` seam (`Transport/MountainDispatch.ts`): the default `TauriMountainDispatch` sends `MountainIPCInvoke` via `RequestWithCorrelation`, while a service constructed with `CreateGrpcMountainDispatch(client)` (`Service/GrpcChannelClient.ts`) sends the same methods through `Vine.RendererService.Call`/`Notify`; stubs, tiers, routing and file-system shaping are shared. An abort signal, cancellation token or timeout rejects with `CancelledError`.
+ * - `listen` prefers `Dispatch.Listen` (gRPC `Watch`) when the dispatch provides one; the Tauri default keeps the legacy `sky://` listener and the `legacy-events-retired` rule.
  * - Tauri's invoke function is resolved from `window.__TAURI__.core.invoke`, then `window.__TAURI__.invoke`, then `window.__TAURI_INTERNALS__.invoke`.
  * - An unresolved call rejects with `IPCChannelError` instead of resolving an empty ack: no Tauri invoke when a non-stub command is dispatched, a Cocoon `cocoon:request` failure (Node tier, or the NodeDeferred fallback after a Mountain miss/error), and a command with no route prefix and no stub. A Mountain answer of `undefined` on the Mountain tier is returned as-is (it is Mountain's answer, not a default).
  * - Emits no `console.*` output; tracing uses `performance.mark`/`performance.measure` and the buffered `RenderDevLog` sink in dev builds.
@@ -424,25 +430,127 @@ function _ResolveInvoke(): InvokeFn | undefined {
 	return typeof Invoke === "function" ? (Invoke as InvokeFn) : undefined;
 }
 
+// ============================================================================
+// MountainDispatch - invoke vs gRPC request seam
+// ============================================================================
+
+/** Whether `Dispatch` can send requests right now (a dispatch without `Available` is assumed usable). */
+function _DispatchAvailable(Dispatch: MountainDispatch): boolean {
+	return Dispatch.Available !== undefined ? Dispatch.Available() : true;
+}
+
+/**
+ * The unchanged Tauri default: one `MountainIPCInvoke` through the intercepted
+ * Tauri invoke, under `RequestWithCorrelation`.
+ */
+export class TauriMountainDispatch implements MountainDispatch {
+	constructor(
+		private readonly ResolveInvokeFn: () =>
+			InvokeFn | undefined = _ResolveInvoke,
+	) {}
+
+	/** True when the host exposes a Tauri invoke. */
+	Available(): boolean {
+		return this.ResolveInvokeFn() !== undefined;
+	}
+
+	/** Send `Method` to Mountain through the intercepted `MountainIPCInvoke`, reporting failures to the dev-log sink. */
+	async Request<T = unknown>(
+		Method: string,
+
+		Params: unknown[],
+
+		Options: MountainDispatchOptions = {},
+	): Promise<T> {
+		const Invoke = this.ResolveInvokeFn();
+
+		if (Invoke === undefined) {
+			// Callers that need an error check `Available()` first; this mirrors
+			// the old `InvokeMountain` no-host answer (`undefined`) for
+			// fire-and-forget and stream paths.
+			return undefined as T;
+		}
+
+		// Shim: wrap invoke through IPCInterceptor for TierShim gate.
+		// When TierShim is None the interceptor is a no-op passthrough;
+		// the build dead-code-eliminates the wrapping when TierShim=None.
+		const invoke = createInterceptedInvoke(Invoke);
+
+		// `tauri-invoke` tag: previously fired `_DevLogForward` after EVERY
+		// successful (and failed) `MountainIPCInvoke`. Even though
+		// Mountain's `dev_log!` macro silently drops disabled tags, the
+		// IPC ROUND TRIP that delivers the log line ALREADY HAPPENED -
+		// Tauri's invoke channel serialises the call and queues it behind
+		// any in-flight invokes. During extension boot this *doubled* IPC
+		// traffic and saturated the channel, queueing keystrokes (which
+		// share the same WebKit message channel as IPC replies on macOS)
+		// behind the log noise. Symptom: the user typed in the editor,
+		// nothing visible happened, then later switched focus and the
+		// queued keystrokes flushed into the new focused element. Fix: drop
+		// the success-case forward; the
+		// Rust-side `[DEV:IPC] done: <method> ok=true t_ns=...` line
+		// already carries the same data at ns precision and is
+		// filterable via `Trace=ipc`. Failures still forward (rare,
+		// stack-trace context worth the cost).
+		const Start =
+			typeof performance !== "undefined" ? performance.now() : Date.now();
+
+		try {
+			return await RequestWithCorrelation<T>(
+				invoke as InvokeFn,
+
+				Method,
+
+				Params,
+
+				Options as Cancellation,
+			);
+		} catch (Error) {
+			// A cancelled request is the caller's own doing; the dev-log sink must
+			// not receive one line per abandoned request.
+			if (Error instanceof CancelledError) throw Error;
+
+			_DevLogForward(
+				"tauri-invoke",
+
+				`[TauriInvoke] method=${Method} ok=false elapsed_ms=${(
+					(typeof performance !== "undefined"
+						? performance.now()
+						: Date.now()) - Start
+				).toFixed(2)} err=${String(Error)}`,
+			);
+
+			throw Error;
+		}
+	}
+}
+
+/** Build the Tauri invoke dispatch (the default `MountainDispatch`). */
+export function CreateTauriMountainDispatch(
+	ResolveInvokeFn?: () => InvokeFn | undefined,
+): MountainDispatch {
+	return new TauriMountainDispatch(ResolveInvokeFn);
+}
+
 // Forward a call to Cocoon's Node.js runtime via Mountain's `cocoon:request`
 // bridge. Mountain relays the call over gRPC to Cocoon, which owns the
 // Node.js implementation (extension host namespaces, workspace state, etc.).
-// Rejects with `IPCChannelError` when the Tauri invoke channel is unavailable
+// Rejects with `IPCChannelError` when the dispatch transport is unavailable
 // (non-Tauri env) and rethrows a failed request instead of resolving an empty ack.
 //
 // The correlation id rides along so a cancel names this request; Cocoon does
 // not honour it yet. A cancellation is re-thrown, never folded into undefined.
-/** Send `Method` to Cocoon through `cocoon:request`, rejecting when Tauri invoke is unavailable or the call fails. */
+/** Send `Method` to Cocoon through `cocoon:request` via `Dispatch`, rejecting when the transport is unavailable or the call fails. */
 async function _InvokeViaNode(
+	Dispatch: MountainDispatch,
+
 	Method: string,
 
 	Params: unknown[],
 
 	Options: Cancellation = {},
 ): Promise<unknown> {
-	const Invoke = _ResolveInvoke();
-
-	if (Invoke === undefined) {
+	if (!_DispatchAvailable(Dispatch)) {
 		throw new IPCChannelError(
 			Method,
 
@@ -450,13 +558,8 @@ async function _InvokeViaNode(
 		);
 	}
 
-	// Shim: wrap invoke through IPCInterceptor for TierShim gate.
-	const invoke = createInterceptedInvoke(Invoke);
-
 	try {
-		return await RequestWithCorrelation(
-			invoke as InvokeFn,
-
+		return await Dispatch.Request(
 			"cocoon:request",
 
 			[Method, Params.length === 1 ? Params[0] : Params],
@@ -467,75 +570,6 @@ async function _InvokeViaNode(
 		if (Error instanceof CancelledError) throw Error;
 
 		WarnFailure(`_InvokeViaNode ${Method}`, Error);
-
-		throw Error;
-	}
-}
-
-// ============================================================================
-// Tauri Invoke
-// ============================================================================
-
-/** Send `Method` to Mountain through the intercepted `MountainIPCInvoke`, reporting failures to the dev-log sink. */
-async function InvokeMountain(
-	Method: string,
-
-	Params: unknown[],
-
-	Options: Cancellation = {},
-): Promise<unknown> {
-	const Invoke = _ResolveInvoke();
-
-	if (Invoke === undefined) return undefined;
-
-	// Shim: wrap invoke through IPCInterceptor for TierShim gate.
-	// When TierShim is None the interceptor is a no-op passthrough;
-	// the build dead-code-eliminates the wrapping when TierShim=None.
-	const invoke = createInterceptedInvoke(Invoke);
-
-	// `tauri-invoke` tag: previously fired `_DevLogForward` after EVERY
-	// successful (and failed) `MountainIPCInvoke`. Even though
-	// Mountain's `dev_log!` macro silently drops disabled tags, the
-	// IPC ROUND TRIP that delivers the log line ALREADY HAPPENED -
-	// Tauri's invoke channel serialises the call and queues it behind
-	// any in-flight invokes. During extension boot this *doubled* IPC
-	// traffic and saturated the channel, queueing keystrokes (which
-	// share the same WebKit message channel as IPC replies on macOS)
-	// behind the log noise. Symptom: the user typed in the editor,
-	// nothing visible happened, then later switched focus and the
-	// queued keystrokes flushed into the new focused element. Fix: drop
-	// the success-case forward; the
-	// Rust-side `[DEV:IPC] done: <method> ok=true t_ns=...` line
-	// already carries the same data at ns precision and is
-	// filterable via `Trace=ipc`. Failures still forward (rare,
-	// stack-trace context worth the cost).
-	const Start =
-		typeof performance !== "undefined" ? performance.now() : Date.now();
-
-	try {
-		return await RequestWithCorrelation(
-			invoke as InvokeFn,
-
-			Method,
-
-			Params,
-
-			Options,
-		);
-	} catch (Error) {
-		// A cancelled request is the caller's own doing; the dev-log sink must
-		// not receive one line per abandoned request.
-		if (Error instanceof CancelledError) throw Error;
-
-		_DevLogForward(
-			"tauri-invoke",
-
-			`[TauriInvoke] method=${Method} ok=false elapsed_ms=${(
-				(typeof performance !== "undefined"
-					? performance.now()
-					: Date.now()) - Start
-			).toFixed(2)} err=${String(Error)}`,
-		);
 
 		throw Error;
 	}
@@ -567,6 +601,8 @@ class TauriChannel implements IChannel {
 		private readonly ChannelName: string,
 
 		private readonly RoutePrefix: string | null,
+
+		private readonly Dispatch: MountainDispatch = new TauriMountainDispatch(),
 	) {}
 
 	/** Resolve `Command` through stubs, tiers or Mountain and adapt file-system results and errors. */
@@ -589,7 +625,7 @@ class TauriChannel implements IChannel {
 
 		if (FireAndForgetChannels.has(this.ChannelName)) {
 			if (this.RoutePrefix) {
-				InvokeMountain(
+				this.Dispatch.Request(
 					`${this.RoutePrefix}:${Command}`,
 
 					Argument !== undefined
@@ -630,7 +666,7 @@ class TauriChannel implements IChannel {
 			return (StubValue !== undefined ? StubValue : undefined) as T;
 		}
 
-		if (_ResolveInvoke() === undefined) {
+		if (!_DispatchAvailable(this.Dispatch)) {
 			throw new IPCChannelError(
 				this.ChannelName,
 
@@ -681,6 +717,8 @@ class TauriChannel implements IChannel {
 				// request and with the real failure otherwise; neither degrades
 				// to an empty ack.
 				return (await _InvokeViaNode(
+					this.Dispatch,
+
 					MountainMethod,
 
 					Params,
@@ -691,7 +729,13 @@ class TauriChannel implements IChannel {
 
 			try {
 				const Result = await _TimedTrace("ipc", MountainMethod, () =>
-					InvokeMountain(MountainMethod, Params, Abandonment),
+					this.Dispatch.Request(
+						MountainMethod,
+
+						Params,
+
+						Abandonment,
+					),
 				);
 
 				// NodeDeferred: Mountain answered but had no handler
@@ -700,7 +744,13 @@ class TauriChannel implements IChannel {
 				if (Result === undefined && _EffectiveTier === "NodeDeferred") {
 					_Trace("ipc", `nodeDeferred:${MountainMethod}`);
 
-					return (await _InvokeViaNode(MountainMethod, Params)) as T;
+					return (await _InvokeViaNode(
+						this.Dispatch,
+
+						MountainMethod,
+
+						Params,
+					)) as T;
 				}
 
 				if (
@@ -773,7 +823,13 @@ class TauriChannel implements IChannel {
 				if (_EffectiveTier === "NodeDeferred") {
 					_Trace("ipc", `nodeDeferred:${MountainMethod}`);
 
-					return (await _InvokeViaNode(MountainMethod, Params)) as T;
+					return (await _InvokeViaNode(
+						this.Dispatch,
+
+						MountainMethod,
+
+						Params,
+					)) as T;
 				}
 
 				// Rethrow so callers expecting concrete shapes (arrays,
@@ -804,6 +860,8 @@ class TauriChannel implements IChannel {
 			// A Node fallback failure rejects with the real error (or
 			// `CancelledError`) instead of resolving `undefined`.
 			return (await _InvokeViaNode(
+				this.Dispatch,
+
 				NodeMethod,
 
 				Argument !== undefined
@@ -847,7 +905,11 @@ class TauriChannel implements IChannel {
 		// (`SelectTransport(Route).LegacyEvents` - the legacy `Sky` workbench or an
 		// explicit `TauriEvents` route). Vanilla workbench routes (`Static`/`Bundled`)
 		// retire it; the miss is traced, never silent.
-		if (SkyEventBridge && !Transport.LegacyEvents) {
+		if (
+			SkyEventBridge &&
+			!Transport.LegacyEvents &&
+			this.Dispatch.Listen === undefined
+		) {
 			_Trace(
 				"ipc",
 
@@ -855,6 +917,30 @@ class TauriChannel implements IChannel {
 			);
 
 			return (() => ({ dispose: () => {} })) as unknown as VSCodeEvent<T>;
+		}
+
+		if (SkyEventBridge && this.Dispatch.Listen) {
+			return ((Listener: (Payload: unknown) => void) => {
+				const Subscription = this.Dispatch.Listen!(
+					SkyEventBridge.Channel,
+
+					(Payload) => {
+						// Pass the subscription argument so reshapers can
+						// filter per-watcher/session (file changes).
+						const Mapped = SkyEventBridge.Map
+							? SkyEventBridge.Map(Payload, Argument)
+							: Payload;
+
+						if (Mapped !== undefined) Listener(Mapped);
+					},
+				);
+
+				return {
+					dispose: () => {
+						Subscription.dispose();
+					},
+				};
+			}) as unknown as VSCodeEvent<T>;
 		}
 
 		if (SkyEventBridge) {
@@ -945,7 +1031,7 @@ class TauriChannel implements IChannel {
 				Promise.all([
 					ResolveVSBuffer(),
 
-					InvokeMountain(
+					this.Dispatch.Request(
 						`${this.RoutePrefix}:readFile`,
 
 						Params,
@@ -999,8 +1085,13 @@ export class TauriMainProcessService {
 	/** Channels created by `getChannel`, keyed by name. */
 	private readonly Channels = new Map<string, TauriChannel>();
 
+	/** The request boundary: Tauri invoke by default, gRPC when constructed with a GrpcChannelClient dispatch. */
+	private readonly Dispatch: MountainDispatch;
+
 	/** Trace the window id and, when the build-time `Gate.IsEnabled` (`__LandTier_Shim__` define not `None`), load SwallowMap defaults and start the async shim modules. */
-	constructor(_WindowId: number) {
+	constructor(_WindowId: number, Dispatch?: MountainDispatch) {
+		this.Dispatch = Dispatch ?? new TauriMountainDispatch();
+
 		_Trace("ipc", `TauriMainProcessService:window=${_WindowId}`);
 
 		// ── Shim activation - gated at build time by the TierShim define ──
@@ -1030,7 +1121,7 @@ export class TauriMainProcessService {
 		if (!Channel) {
 			const RoutePrefix = ResolveRoute(ChannelName);
 
-			Channel = new TauriChannel(ChannelName, RoutePrefix);
+			Channel = new TauriChannel(ChannelName, RoutePrefix, this.Dispatch);
 
 			this.Channels.set(ChannelName, Channel);
 		}
@@ -1048,6 +1139,8 @@ export class TauriMainProcessService {
 	/** Drop every cached channel. */
 	dispose(): void {
 		this.Channels.clear();
+
+		this.Dispatch.Dispose?.();
 	}
 }
 

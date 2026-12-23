@@ -7,7 +7,7 @@
  *
  * - `profiles cover Water, Mountain and land-config`: every `Profile/<name>` row
  *   in `Water/Target/Routes.json` (at least 35; currently 35), every `PROFILES` row in
- *   `Element/Mountain/Configuration/Source/Route.rs` (37) and every profile in
+ *   `Element/Mountain/Configuration/Source/Route.rs` (39) and every profile in
  *   `Land/.vscode/land-config.json` (9) exists in Wind's `Profiles`; Wind's
  *   extras (`release-server`, `release-sidecar`, `release-minimal`) are
  *   preserved, never discarded.
@@ -16,8 +16,8 @@
  *   row in `Mountain/.../Route.rs` (13) and every `.env.Land.*` file in `Land`
  *   (excluding `.Sample`) exists in Wind's `Overlays`; Wind's
  *   `Production.*` sibling overlays are preserved.
- * - `the 18 Mountain preset shapes match Wind RoutePresets`: for each
- *   `PRESETS` row in `Route.rs` (17), `RoutePresets[name]` has the identical
+ * - `the 23 Mountain preset shapes match Wind RoutePresets`: for each
+ *   `PRESETS` row in `Route.rs` (23), `RoutePresets[name]` has the identical
  *   `Shell`/`Workbench`/`ExtensionHost`/`Transport`/`Compile`; Wind's extras
  *   `Legacy` and `Offline` are preserved.
  * - `RouteCatalog R1-R43 mirrors Water Routes.json`: the 43 route ids and
@@ -35,7 +35,7 @@
  * - Reads the repository tree and the built `Target/Configuration` modules; it
  *   does not regenerate `Water/Target/Routes.json` (Water owns it).
  * - Water's `Routes.json` may lag Mountain by a profile (its counts say 35
- *   while `Route.rs` now lists 37); the gate requires Wind to cover both.
+ *   while `Route.rs` now lists 39); the gate requires Wind to cover both.
  */
 
 import fs from "node:fs";
@@ -150,9 +150,13 @@ function Water(): WaterRow[] {
 
 function ShapeOf(Entry: {
 	readonly Shell?: string;
+
 	readonly Workbench?: string;
+
 	readonly ExtensionHost?: string;
+
 	readonly Transport?: string;
+
 	readonly Compile?: readonly string[];
 }) {
 	return {
@@ -172,6 +176,7 @@ describe("Wind Route parity", () => {
 	it("profiles cover Water, Mountain and land-config", () => {
 		const Mountain = Table(
 			fs.readFileSync(MountainRoute, "utf8"),
+
 			"PROFILES",
 		);
 
@@ -184,6 +189,7 @@ describe("Wind Route parity", () => {
 		const ConfigNames = Array.from(
 			Config.slice(
 				Config.indexOf('"profiles"'),
+
 				Config.indexOf('"templates"'),
 			).matchAll(/^		"([^"]+)": \{/gm),
 		).map((Match) => Match[1]!);
@@ -265,14 +271,14 @@ describe("Wind Route parity", () => {
 		}
 	});
 
-	it("the 18 Mountain preset shapes match Wind RoutePresets", () => {
+	it("the 23 Mountain preset shapes match Wind RoutePresets", () => {
 		const Mountain = Table(
 			fs.readFileSync(MountainRoute, "utf8"),
 
 			"PRESETS",
 		);
 
-		expect(Mountain.length, "Mountain PRESETS").toBe(18);
+		expect(Mountain.length, "Mountain PRESETS").toBe(23);
 
 		for (const [
 			Name,
@@ -384,5 +390,58 @@ describe("Wind Route parity", () => {
 				ShapeOf(RouteCatalog[ID]!.Shape),
 			);
 		}
+	});
+
+	it("every generated Water combination passes ValidateRoute", () => {
+		const Text = fs.readFileSync(
+			path.join(
+				Element,
+
+				"Mountain/Configuration/Generated/Water/Route.rs",
+			),
+
+			"utf8",
+		);
+
+		const Blocks = Text.split("\n    Row {")
+			.slice(1)
+			.map((Block) => Block.split("},")[0]!);
+
+		const Field = (Block: string, Name: string): string =>
+			new RegExp(`${Name}: "([^"]*)"`).exec(Block)?.[1] ?? "";
+
+		let Seen = 0;
+
+		let Web = 0;
+
+		for (const Block of Blocks) {
+			if (Field(Block, "Kind") !== "Combination") continue;
+
+			Seen += 1;
+
+			const Transport = Field(Block, "Transport");
+
+			if (Transport === "VineGRPCWeb") Web += 1;
+
+			const Shape = {
+				Compile: Field(Block, "Compile")
+					.split(",")
+					.filter(Boolean) as any,
+
+				ExtensionHost: Field(Block, "ExtensionHost") as any,
+
+				Shell: Field(Block, "Shell") as any,
+
+				Transport: Transport as any,
+
+				Workbench: Field(Block, "Workbench") as any,
+			};
+
+			expect(ValidateRoute(Shape), Field(Block, "ID")).toEqual([]);
+		}
+
+		expect(Seen).toBe(120);
+
+		expect(Web).toBe(24);
 	});
 });

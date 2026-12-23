@@ -8,51 +8,25 @@ export type ChannelEventBridgeRow = {
 };
 
 export const ChannelEventRows: Readonly<Record<string, Readonly<Record<string, ChannelEventBridgeRow>>>> = {
-	configuration: {
-		onDidChangeConfiguration: { Channel: "sky://configuration/changed" },
-
+	"configuration": { "onDidChangeConfiguration": { "Channel": "sky://configuration/changed" } },
+	"extensions": {
+		"onDidInstallExtension": { "Channel": "sky://extensions/installed" },
+		"onDidUninstallExtension": { "Channel": "sky://extensions/uninstalled" }
 	},
-
-	extensions: {
-		onDidInstallExtension: { Channel: "sky://extensions/installed" },
-
-		onDidUninstallExtension: { Channel: "sky://extensions/uninstalled" },
-
+	"lifecycle": {
+		"onDidChangePhase": { "Channel": "sky://lifecycle/phaseChanged" },
+		"onWillShutdown": { "Channel": "sky://lifecycle/willShutdown" }
 	},
-
-	lifecycle: {
-		onDidChangePhase: { Channel: "sky://lifecycle/phaseChanged" },
-
-		onWillShutdown: { Channel: "sky://lifecycle/willShutdown" },
-
+	"localFilesystem": { "fileChange": { "Channel": "sky://vfs/fileChange" } },
+	"localPty": {
+		"onProcessData": { "Channel": "sky://terminal/data" },
+		"onProcessExit": { "Channel": "sky://terminal/exit" },
+		"onProcessReady": { "Channel": "sky://terminal/create" }
 	},
-
-	localFilesystem: {
-		fileChange: { Channel: "sky://vfs/fileChange" },
-
+	"terminal": {
+		"onTerminalCreate": { "Channel": "sky://terminal/create" },
+		"onTerminalData": { "Channel": "sky://terminal/data" },
+		"onTerminalExit": { "Channel": "sky://terminal/exit" }
 	},
-
-	localPty: {
-		onProcessData: { Channel: "sky://terminal/data" },
-
-		onProcessExit: { Channel: "sky://terminal/exit" },
-
-		onProcessReady: { Channel: "sky://terminal/create" },
-
-	},
-
-	terminal: {
-		onTerminalCreate: { Channel: "sky://terminal/create" },
-
-		onTerminalData: { Channel: "sky://terminal/data" },
-
-		onTerminalExit: { Channel: "sky://terminal/exit" },
-
-	},
-
-	workspaces: {
-		onDidChangeWorkspaceFolders: { Channel: "sky://workspaces/changed" },
-
-	},
-
+	"workspaces": { "onDidChangeWorkspaceFolders": { "Channel": "sky://workspaces/changed" } }
 };

@@ -3,67 +3,36 @@
 
 export const ChannelRouteAlias: Readonly<Record<string, string>> = {
 	browserViewGroup: "browserView",
-
 	extensionGallery: "extensions",
-
 	extensionManagement: "extensions",
-
 	localFileSystem: "file",
-
 	localFilesystem: "file",
-
 	localGit: "git",
-
-	watcher: "file",
-
+	watcher: "file"
 };
 
-export const RoutePredicatePrefixes: readonly string[] = [
-	"extensionHostStarter",
-
-	"localPty",
-
-];
+export const RoutePredicatePrefixes: readonly string[] = ["extensionHostStarter", "localPty"];
 
 export const ChannelRouteTier: Readonly<Record<string, string>> = {
 	auth: "Auth",
-
 	debug: "Debug",
-
 	encryption: "Encryption",
-
 	extensionHostStarter: "Debug",
-
 	extensionhostdebugservice: "Debug",
-
 	file: "FileSystem",
-
 	git: "SCM",
-
 	language: "LanguageFeatures",
-
 	languages: "LanguageFeatures",
-
 	localPty: "Terminal",
-
 	model: "Model",
-
 	nativeHost: "NativeHost",
-
 	output: "OutputChannel",
-
 	search: "Search",
-
 	storage: "Storage",
-
 	tasks: "Tasks",
-
 	terminal: "Terminal",
-
 	textFile: "Model",
-
-	tree: "TreeView",
-
+	tree: "TreeView"
 };
 
 export const ChannelRouteSwallow: readonly (readonly [
@@ -73,70 +42,169 @@ export const ChannelRouteSwallow: readonly (readonly [
 
 	string,
 ])[] = [
-	["$disposeStatusBarMessage", "Native", "Wind"],
-
-	["$scm:", "Native", "Cocoon"],
-
-	["$setStatusBarMessage", "Native", "Wind"],
-
-	["MountainIPCInvoke", "Native", "Mountain"],
-
-	["configuration:", "Native", "Wind"],
-
-	["dialog:", "Native", "Mountain"],
-
-	["extensionGallery:", "Native", "Wind"],
-
-	["extensionsGallery:", "Native", "Wind"],
-
-	["file:delete", "Native", "Mountain"],
-
-	["file:mkdir", "Native", "Mountain"],
-
-	["file:read", "Native", "Mountain"],
-
-	["file:readdir", "Native", "Mountain"],
-
-	["file:stat", "Native", "Mountain"],
-
-	["file:write", "Native", "Mountain"],
-
-	["keybinding:", "Native", "Wind"],
-
-	["notification:", "Native", "Wind"],
-
-	["output:", "Native", "Mountain"],
-
-	["product:", "Native", "Mountain"],
-
-	["quickInput:", "Native", "Wind"],
-
-	["quickpick:", "Native", "Wind"],
-
-	["scm:", "Native", "Cocoon"],
-
-	["search:", "Native", "Mountain"],
-
-	["showOpenDialog", "Native", "Mountain"],
-
-	["showSaveDialog", "Native", "Mountain"],
-
-	["sky:output", "Native", "Mountain"],
-
-	["statusbar:", "Native", "Wind"],
-
-	["statusbar:set", "Native", "Wind"],
-
-	["telemetry:", "Discard", "Wind"],
-
-	["telemetry:*", "Discard", "Wind"],
-
-	["terminal:", "Native", "Mountain"],
-
-	["theme:", "Native", "Wind"],
-
-	["workbenchTheme:", "Native", "Wind"],
-
-	["workspace:find", "Native", "Mountain"],
-
+	[
+		"$disposeStatusBarMessage",
+		"Native",
+		"Wind"
+	],
+	[
+		"$scm:",
+		"Native",
+		"Cocoon"
+	],
+	[
+		"$setStatusBarMessage",
+		"Native",
+		"Wind"
+	],
+	[
+		"MountainIPCInvoke",
+		"Native",
+		"Mountain"
+	],
+	[
+		"configuration:",
+		"Native",
+		"Wind"
+	],
+	[
+		"dialog:",
+		"Native",
+		"Mountain"
+	],
+	[
+		"extensionGallery:",
+		"Native",
+		"Wind"
+	],
+	[
+		"extensionsGallery:",
+		"Native",
+		"Wind"
+	],
+	[
+		"file:delete",
+		"Native",
+		"Mountain"
+	],
+	[
+		"file:mkdir",
+		"Native",
+		"Mountain"
+	],
+	[
+		"file:read",
+		"Native",
+		"Mountain"
+	],
+	[
+		"file:readdir",
+		"Native",
+		"Mountain"
+	],
+	[
+		"file:stat",
+		"Native",
+		"Mountain"
+	],
+	[
+		"file:write",
+		"Native",
+		"Mountain"
+	],
+	[
+		"keybinding:",
+		"Native",
+		"Wind"
+	],
+	[
+		"notification:",
+		"Native",
+		"Wind"
+	],
+	[
+		"output:",
+		"Native",
+		"Mountain"
+	],
+	[
+		"product:",
+		"Native",
+		"Mountain"
+	],
+	[
+		"quickInput:",
+		"Native",
+		"Wind"
+	],
+	[
+		"quickpick:",
+		"Native",
+		"Wind"
+	],
+	[
+		"scm:",
+		"Native",
+		"Cocoon"
+	],
+	[
+		"search:",
+		"Native",
+		"Mountain"
+	],
+	[
+		"showOpenDialog",
+		"Native",
+		"Mountain"
+	],
+	[
+		"showSaveDialog",
+		"Native",
+		"Mountain"
+	],
+	[
+		"sky:output",
+		"Native",
+		"Mountain"
+	],
+	[
+		"statusbar:",
+		"Native",
+		"Wind"
+	],
+	[
+		"statusbar:set",
+		"Native",
+		"Wind"
+	],
+	[
+		"telemetry:",
+		"Discard",
+		"Wind"
+	],
+	[
+		"telemetry:*",
+		"Discard",
+		"Wind"
+	],
+	[
+		"terminal:",
+		"Native",
+		"Mountain"
+	],
+	[
+		"theme:",
+		"Native",
+		"Wind"
+	],
+	[
+		"workbenchTheme:",
+		"Native",
+		"Wind"
+	],
+	[
+		"workspace:find",
+		"Native",
+		"Mountain"
+	]
 ];
