@@ -27,7 +27,6 @@ import SkyEvent from "./SkyEvent.js";
 
 /** One channel event and the Tauri event wire that feeds it. */
 type ChannelEventBridgeEntry = {
-
 	/** `sky://` wire name emitted by Mountain. */
 	Channel: string;
 
@@ -90,14 +89,17 @@ function MatchesWatchFilter(
 
 /** Map a `sky://vfs/fileChange` payload to VS Code's `IFileChange[]`. */
 function MapFileChanges(Payload: unknown, Argument?: unknown): unknown {
-
 	if (!Payload || typeof Payload !== "object") return undefined;
 
 	const Obj = Payload as {
 		changes?: unknown;
+
 		handle?: unknown;
+
 		kind?: unknown;
+
 		path?: unknown;
+
 		sessionId?: unknown;
 	};
 
@@ -149,7 +151,13 @@ const TerminalPropertyNames: Record<number, string> = {
 function MapProcessProperty(Payload: unknown): unknown {
 	if (!Payload || typeof Payload !== "object") return undefined;
 
-	const Obj = Payload as { id?: unknown; property?: unknown; value?: unknown };
+	const Obj = Payload as {
+		id?: unknown;
+
+		property?: unknown;
+
+		value?: unknown;
+	};
 
 	if (typeof Obj.id !== "number") return undefined;
 
@@ -175,7 +183,10 @@ function MapProcessProperty(Payload: unknown): unknown {
 	}
 
 	if (typeof Obj.property === "string") {
-		return { id: Obj.id, property: { type: Obj.property, value: Obj.value } };
+		return {
+			id: Obj.id,
+			property: { type: Obj.property, value: Obj.value },
+		};
 	}
 
 	return undefined;
@@ -187,14 +198,18 @@ function MapStorageChange(Payload: unknown): unknown {
 
 	const Obj = Payload as {
 		changed?: unknown;
+
 		deleted?: unknown;
+
 		key?: unknown;
+
 		value?: unknown;
 	};
 
 	// Already in the workbench shape (e.g. forwarded `storage:onDidChangeItems`
 	// arguments).
-	if (Array.isArray(Obj.changed) || Array.isArray(Obj.deleted)) return Payload;
+	if (Array.isArray(Obj.changed) || Array.isArray(Obj.deleted))
+		return Payload;
 
 	// Mountain's `StorageProvider` emits one key per event:
 	// `{ scope, key, deleted, value }`.
@@ -340,8 +355,7 @@ const Reshapers: Record<
 		// from Cocoon - not the same signal.
 		onProcessReady: (P) => {
 			const Obj = P as
-				| { id?: number; pid?: number; cwd?: unknown }
-				| undefined;
+				{ id?: number; pid?: number; cwd?: unknown } | undefined;
 
 			if (!Obj || typeof Obj.id !== "number") return undefined;
 

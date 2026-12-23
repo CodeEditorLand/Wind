@@ -197,12 +197,12 @@ Wind.
 
 Wind does **not** track a generated surface tree: `Configuration/Generated/` is
 not committed at HEAD (the 6 tables `Water Emit` used to emit were dead output;
-Water dropped the Wind target and `Wind 056bbbc4` removed them).
-Wind's reader is `Source/Configuration/{Route.ts,RouteCatalog.ts}` (the single
-Route/Variant manifest and `R1`-`R43` catalog). Sky keeps no local copy and no
-longer resolves `@codeeditorland/wind/SurfaceTable.js` (its override scaffold
-was removed in Sky `064e47543`). Generated mirrors Wind does track are under
-`Source/` (`IPC/Channel*.ts`, `IPC/SkyEvent.ts`, `Configuration/Defines.ts`,
+Water dropped the Wind target and `Wind 056bbbc4` removed them). Wind's reader
+is `Source/Configuration/{Route.ts,RouteCatalog.ts}` (the single Route/Variant
+manifest and `R1`-`R43` catalog). Sky keeps no local copy and no longer resolves
+`@codeeditorland/wind/SurfaceTable.js` (its override scaffold was removed in Sky
+`064e47543`). Generated mirrors Wind does track are under `Source/`
+(`IPC/Channel*.ts`, `IPC/SkyEvent.ts`, `Configuration/Defines.ts`,
 `Generated/SwallowRules.ts`, `Utility/Tier.ts`, `Service/Generated/IPCStat.ts`)
 and are checked by `Maintain Codegen --Check` (`Sync`, `Tier`, `SwallowRules`,
 `Identity`, `Product`, `Contract`).

@@ -24,9 +24,9 @@ Native File System
 ## Features
 
 - **File Operations**: Read, write (byte-exact `{ buffer: number[] }`), delete,
-  exists, copy, move, rename and overwrite-aware `renameFileAtomic` files,
-  plus `readBinary`/`writeBinary` raw-byte helpers and `realpath` canonical
-  URI resolution
+  exists, copy, move, rename and overwrite-aware `renameFileAtomic` files, plus
+  `readBinary`/`writeBinary` raw-byte helpers and `realpath` canonical URI
+  resolution
 - **Directory Operations**: List contents, create, remove directories
 - **Metadata**: Get file statistics (size, type, timestamps)
 - **URI Handling**: Convert between VSCode URIs (`file:///path/to/file`) and
@@ -46,24 +46,24 @@ The service invokes these Mountain IPC commands. Channel names come from
 `Element/Wind/Source/IPC/Channel.ts`. Mountain handles them under
 `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/FileSystem/`.
 
-| Command        | Description                | Parameters                                                            |
-| -------------- | -------------------------- | --------------------------------------------------------------------- |
-| `file:read`            | Read file contents              | `path: string`                                                        |
-| `file:readBinary`      | Read raw file bytes             | `path: string` -> `{ buffer: <base64> }`                              |
-| `file:write`           | Write file contents             | `path: string`, `content: string \| { buffer: number[] }`              |
-| `file:writeBinary`     | Write raw file bytes            | `path: string`, `content: string \| number[] \| { buffer }`            |
-| `file:stat`            | Get file metadata               | `path: string`                                                        |
-| `file:exists`          | Probe whether a path exists     | `path: string`                                                        |
-| `file:realpath`        | Canonicalize a path             | `path: string` -> VS Code `URIComponents`                             |
-| `file:delete`          | Delete file/directory           | `path: string`                                                        |
-| `file:copy`            | Copy file/directory             | `source: string`, `destination: string`                               |
-| `file:move`            | Move/rename file/directory      | `source: string`, `destination: string`                               |
-| `file:rename`          | Rename file/directory           | `source: string`, `destination: string`                               |
-| `file:renameFileAtomic`| Rename, replacing an existing target | `source: string`, `destination: string`, `{ overwrite?: boolean }` |
-| `file:mkdir`           | Create directory                | `path: string`, `recursive: boolean`                                  |
-| `file:readdir`         | List directory contents         | `path: string`                                                        |
-| `file:watch`           | Register a file watcher         | `path: string`, `options: { recursive: boolean, excludes: string[] }` |
-| `file:unwatch`         | Cancel a file watcher           | `token: string`                                                       |
+| Command                 | Description                          | Parameters                                                            |
+| ----------------------- | ------------------------------------ | --------------------------------------------------------------------- |
+| `file:read`             | Read file contents                   | `path: string`                                                        |
+| `file:readBinary`       | Read raw file bytes                  | `path: string` -> `{ buffer: <base64> }`                              |
+| `file:write`            | Write file contents                  | `path: string`, `content: string \| { buffer: number[] }`             |
+| `file:writeBinary`      | Write raw file bytes                 | `path: string`, `content: string \| number[] \| { buffer }`           |
+| `file:stat`             | Get file metadata                    | `path: string`                                                        |
+| `file:exists`           | Probe whether a path exists          | `path: string`                                                        |
+| `file:realpath`         | Canonicalize a path                  | `path: string` -> VS Code `URIComponents`                             |
+| `file:delete`           | Delete file/directory                | `path: string`                                                        |
+| `file:copy`             | Copy file/directory                  | `source: string`, `destination: string`                               |
+| `file:move`             | Move/rename file/directory           | `source: string`, `destination: string`                               |
+| `file:rename`           | Rename file/directory                | `source: string`, `destination: string`                               |
+| `file:renameFileAtomic` | Rename, replacing an existing target | `source: string`, `destination: string`, `{ overwrite?: boolean }`    |
+| `file:mkdir`            | Create directory                     | `path: string`, `recursive: boolean`                                  |
+| `file:readdir`          | List directory contents              | `path: string`                                                        |
+| `file:watch`            | Register a file watcher              | `path: string`, `options: { recursive: boolean, excludes: string[] }` |
+| `file:unwatch`          | Cancel a file watcher                | `token: string`                                                       |
 
 ## Usage
 
@@ -204,8 +204,7 @@ the provider for file operations.
 
 ## Future Enhancements
 
-- **Watch errors**: Surface asynchronous watch errors instead of swallowing
-  them
+- **Watch errors**: Surface asynchronous watch errors instead of swallowing them
 - **Search**: Implement recursive file search functionality
 - **Permissions**: Add more granular permission checking
 
@@ -218,7 +217,8 @@ the provider for file operations.
 - [x] VSCode-like IFileSystemProvider interface
 - [x] Plain async API with typed errors
 - [x] File watching on the URI-object provider
-- [x] Binary helpers (`readBinary`/`writeBinary`), `realpath` and `renameFileAtomic`
+- [x] Binary helpers (`readBinary`/`writeBinary`), `realpath` and
+      `renameFileAtomic`
 - [ ] Integration testing with browser workbench
 
 ## Related Documentation

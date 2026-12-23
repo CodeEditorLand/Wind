@@ -30,7 +30,6 @@ declare const __LandTier_Shim__: string;
 const Level: ShimLevel =
 	typeof __LandTier_Shim__ === "string" && __LandTier_Shim__.length > 0
 		? (__LandTier_Shim__ as ShimLevel)
-
 		: ShimLevelOf(WindRoute);
 
 /** Master gate: true when ANY shim functionality is active */

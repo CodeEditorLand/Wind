@@ -68,7 +68,6 @@ const ParseURI = (Value: string): URI => URI.parse(Value);
  * @returns File system path string
  */
 function uriToPath(uri: URI): string {
-
 	// fsPath is a getter on the real VS Code URI, not a method call.
 	const path = uri.fsPath;
 
@@ -103,7 +102,6 @@ function toIStat(stats: {
 
 	accessed?: number;
 }): {
-
 	type: number;
 
 	size: number;
@@ -114,7 +112,6 @@ function toIStat(stats: {
 
 	permissions?: number;
 } {
-
 	// Mountain's `file:stat` answers VS Code's `IStat` shape
 	// (`{type, size, ctime, mtime}`); legacy providers answered
 	// `{is_file, is_directory, ...}`. Accept both so a directory never
@@ -154,7 +151,6 @@ function toIStat(stats: {
  * @returns Array of [name, FileType] tuples
  */
 function toDirectoryEntries(entries: unknown[]): [string, FileType][] {
-
 	return entries.map((raw) => {
 		const entry = raw as
 			| [string, number]
@@ -185,7 +181,6 @@ function toDirectoryEntries(entries: unknown[]): [string, FileType][] {
  * `Uint8Array`/number array, or a legacy string) into raw bytes.
  */
 function decodeReadResult(result: unknown, source: string): Uint8Array {
-
 	if (typeof result === "string") {
 		// Convert string to Uint8Array
 		return new TextEncoder().encode(result);
@@ -226,7 +221,6 @@ function decodeReadResult(result: unknown, source: string): Uint8Array {
 const createProvider = (
 	invoke: (command: string, ...args: unknown[]) => Promise<unknown>,
 ) => {
-
 	/** URI-object file-system provider that maps operations onto Mountain IPC commands. */
 	class MountainFileSystemProvider implements IFileSystemProvider {
 		async readFile(uri: URI): Promise<Uint8Array> {
@@ -331,7 +325,9 @@ const createProvider = (
 
 		async renameFileAtomic(
 			source: URI,
+
 			destination: URI,
+
 			options: { overwrite?: boolean } = {},
 		): Promise<void> {
 			const sourcePath = uriToPath(source);
@@ -559,7 +555,6 @@ const createProvider = (
  * contract preserved by the error classes themselves).
  */
 function buildFileSystemService(): FileSystemProviderService {
-
 	// Create the provider with IPC access
 	const provider = createProvider((command, ...args) =>
 		TauriInvoke("MountainIPCInvoke", {
@@ -623,19 +618,19 @@ function buildFileSystemService(): FileSystemProviderService {
 
 		provider: provider as unknown as IFileSystemProvider,
 
-		readFile: async (uri: string) => {
-			try {
-				return await provider.readFile(ParseURI(uri));
-			} catch (error) {
-				throw toFileSystemProviderError(error, "readFile", uri);
-			}
-		},
-
 		readBinary: async (uri: string) => {
 			try {
 				return await provider.readBinary(ParseURI(uri));
 			} catch (error) {
 				throw toFileSystemProviderError(error, "readBinary", uri);
+			}
+		},
+
+		readFile: async (uri: string) => {
+			try {
+				return await provider.readFile(ParseURI(uri));
+			} catch (error) {
+				throw toFileSystemProviderError(error, "readFile", uri);
 			}
 		},
 
@@ -647,6 +642,14 @@ function buildFileSystemService(): FileSystemProviderService {
 				);
 			} catch (error) {
 				throw toFileSystemProviderError(error, "readdir", uri);
+			}
+		},
+
+		realpath: async (uri: string) => {
+			try {
+				return (await provider.realpath(ParseURI(uri))).toString();
+			} catch (error) {
+				throw toFileSystemProviderError(error, "realpath", uri);
 			}
 		},
 
@@ -670,7 +673,9 @@ function buildFileSystemService(): FileSystemProviderService {
 
 		renameFileAtomic: async (
 			source: string,
+
 			destination: string,
+
 			options,
 		) => {
 			try {
@@ -689,14 +694,6 @@ function buildFileSystemService(): FileSystemProviderService {
 
 					`${source} -> ${destination}`,
 				);
-			}
-		},
-
-		realpath: async (uri: string) => {
-			try {
-				return (await provider.realpath(ParseURI(uri))).toString();
-			} catch (error) {
-				throw toFileSystemProviderError(error, "realpath", uri);
 			}
 		},
 
@@ -724,6 +721,14 @@ function buildFileSystemService(): FileSystemProviderService {
 			}
 		},
 
+		writeBinary: async (uri: string, content: Uint8Array) => {
+			try {
+				await provider.writeBinary(ParseURI(uri), content);
+			} catch (error) {
+				throw toFileSystemProviderError(error, "writeBinary", uri);
+			}
+		},
+
 		writeFile: async (uri: string, content: Uint8Array, options = {}) => {
 			try {
 				await provider.writeFile(ParseURI(uri), content, {
@@ -732,14 +737,6 @@ function buildFileSystemService(): FileSystemProviderService {
 				} as IFileWriteOptions);
 			} catch (error) {
 				throw toFileSystemProviderError(error, "writeFile", uri);
-			}
-		},
-
-		writeBinary: async (uri: string, content: Uint8Array) => {
-			try {
-				await provider.writeBinary(ParseURI(uri), content);
-			} catch (error) {
-				throw toFileSystemProviderError(error, "writeBinary", uri);
 			}
 		},
 	} satisfies FileSystemProviderService;

@@ -180,18 +180,17 @@ each call to the right backend and carries events back to the UI.
 
 - **Channel Registry and Service Redirects.**
 
-    `Source/IPC/Channel.ts` mirrors the Common registry with 572 channel
-    entries (568 colon wires plus 4 legacy non-colon wires); `SkyEvent.ts`
-    mirrors all 186 `sky://` events in `Common/IPC/SkyEvent.rs` (including the
-    four wave-15 notebook kernel channels).
-    `Shim/ServiceRedirects.ts`
-    redirects `statusbar:*` / `$setStatusBarMessage` / `$disposeStatusBarMessage`
-    and `theme:*` / `workbenchTheme:*` calls onto Mountain's real `themes:*`
-    handlers and `$statusBar:*` effect router; `Shim/QuickInputRedirect.ts`
-    answers `quickInput:showQuickPick` / `quickInput:showInputBox` through the
-    workbench QuickInput service. `FileSystemProviderImplementation` implements
-    `exists` (`file:exists`), `rename` (`file:rename`) and `watch` (`WATCH` /
-    `UNWATCH`) against Mountain's commands.
+    `Source/IPC/Channel.ts` mirrors the Common registry with 572 channel entries
+    (568 colon wires plus 4 legacy non-colon wires); `SkyEvent.ts` mirrors all
+    186 `sky://` events in `Common/IPC/SkyEvent.rs` (including the four notebook
+    kernel channels). `Shim/ServiceRedirects.ts` redirects `statusbar:*` /
+    `$setStatusBarMessage` / `$disposeStatusBarMessage` and `theme:*` /
+    `workbenchTheme:*` calls onto Mountain's real `themes:*` handlers and
+    `$statusBar:*` effect router; `Shim/QuickInputRedirect.ts` answers
+    `quickInput:showQuickPick` / `quickInput:showInputBox` through the workbench
+    QuickInput service. `FileSystemProviderImplementation` implements `exists`
+    (`file:exists`), `rename` (`file:rename`) and `watch` (`WATCH` / `UNWATCH`)
+    against Mountain's commands.
 
 - **Cancellation.**
 
@@ -252,14 +251,14 @@ each call to the right backend and carries events back to the UI.
 
 ## Core Architecture Principles 🏗️
 
-| Principle                        | Description                                                                                                                                                                                                                                       |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **VS Code Names the Channels**   | Channel ids come from the generated `Channel` registry (the `TypeScript` mirror of `Element/Common/Configuration/Source/IPC/Channel.rs`); aliases and predicate prefixes come from the generated `ChannelRouteMap`. No route is authored in Wind. |
-| **Tauri Is the Only Wire**       | Requests are `MountainIPCInvoke`, envelopes (including `Cancel`) are `MountainIPCReceiveMessage`, and events are `sky://...` Tauri events. There is no side channel.                                                                              |
-| **Tier Is Data**                 | `TierIPC` and the per-subsystem `Tier*` values are read from `import.meta.env`, then `globalThis.__LandTiers`, then a default. A prefix with no mapping falls back to `TierIPC`.                                                                  |
+| Principle                        | Description                                                                                                                                                                                                                                                  |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **VS Code Names the Channels**   | Channel ids come from the generated `Channel` registry (the `TypeScript` mirror of `Element/Common/Configuration/Source/IPC/Channel.rs`); aliases and predicate prefixes come from the generated `ChannelRouteMap`. No route is authored in Wind.            |
+| **Tauri Is the Only Wire**       | Requests are `MountainIPCInvoke`, envelopes (including `Cancel`) are `MountainIPCReceiveMessage`, and events are `sky://...` Tauri events. There is no side channel.                                                                                         |
+| **Tier Is Data**                 | `TierIPC` and the per-subsystem `Tier*` values are read from `import.meta.env`, then `globalThis.__LandTiers`, then a default. A prefix with no mapping falls back to `TierIPC`.                                                                             |
 | **No Silent Drops**              | Unroutable commands, unavailable Tauri invokes and failed Cocoon fallbacks reject with `IPCChannelError`, stub channels warn once, and cancellations reject with `CancelledError`. Nothing returns `undefined` to stand in for a failure that was swallowed. |
-| **Shim Is Off by Default**       | `TierShim` defaults to `None`; `IPCInterceptor` is a passthrough and is dead-code-eliminated when it is.                                                                                                                                          |
-| **Zero `console.*` in Services** | Services trace with `performance.mark()` and the buffered `RenderDevLog` sink, never `console.log`.                                                                                                                                               |
+| **Shim Is Off by Default**       | `TierShim` defaults to `None`; `IPCInterceptor` is a passthrough and is dead-code-eliminated when it is.                                                                                                                                                     |
+| **Zero `console.*` in Services** | Services trace with `performance.mark()` and the buffered `RenderDevLog` sink, never `console.log`.                                                                                                                                                          |
 
 ---
 
@@ -312,13 +311,13 @@ graph TB
 
 **Connection paths:**
 
-| Path                        | Protocol / Mechanism                                     | Use Case                                               |
-| --------------------------- | -------------------------------------------------------- | ------------------------------------------------------ |
+| Path                         | Protocol / Mechanism                                     | Use Case                                               |
+| ---------------------------- | -------------------------------------------------------- | ------------------------------------------------------ |
 | Workbench 📄 → `Preload`     | `window.vscode` + `land-preload-ready`                   | Expose the preload globals before the workbench boots  |
 | `Preload` 🍃 → `Mountain` ⛰️ | Tauri `invoke("MountainIPCInvoke")`                      | Channel calls, configuration fetch                     |
-| `Mountain` ⛰️ → Workbench   | Tauri `emit("sky://...")` + `ChannelEventBridge`         | Configuration, extensions, debug and decoration events |
-| Service 🍃 → `Cocoon` 🦋      | `cocoon:request` relay (`Node` / `NodeDeferred` tiers)   | Extension-host namespaces and workspace state          |
-| Service 🍃 → `Cocoon` 🦋      | `MistWebSocketTransport` WebSocket                       | Direct Sky↔Cocoon extension-API traffic                |
+| `Mountain` ⛰️ → Workbench    | Tauri `emit("sky://...")` + `ChannelEventBridge`         | Configuration, extensions, debug and decoration events |
+| Service 🍃 → `Cocoon` 🦋     | `cocoon:request` relay (`Node` / `NodeDeferred` tiers)   | Extension-host namespaces and workspace state          |
+| Service 🍃 → `Cocoon` 🦋     | `MistWebSocketTransport` WebSocket                       | Direct Sky↔Cocoon extension-API traffic                |
 | Service 🍃 → `RenderDevLog`  | Tauri `invoke("RenderDevLog")`, 20 entries per 100 ms    | Dev-log sink for channel and preload diagnostics       |
 | Service 🍃 → `Cancel`        | `invoke("MountainIPCReceiveMessage")` + `Kind: "Cancel"` | Cancel an in-flight request by `correlationId`         |
 
@@ -421,11 +420,11 @@ host), **Sky** 🌌 (the workbench UI) and **Worker** 🍩 (the service work
 | Consumer        | How Wind is Used                                                                                                                                                                                                   |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Mountain** ⛰️ | Serves `MountainIPCInvoke`, receives `MountainIPCReceiveMessage` envelopes, and mirrors Wind's route → tier map in `WindServiceHandlers`.                                                                          |
-| **Cocoon** 🦋    | Reached through Mountain's `cocoon:request` relay (`Node` / `NodeDeferred`) and directly over `MistWebSocketTransport`.                                                                                            |
-| **Sky** 🌌       | Consumes Wind's built `Target/` output, imports the `ChannelEventBridge`/`ChannelRoute` tables and Wind's route catalog through the `@codeeditorland/wind` dependency, and mirrors `Correlation`'s wire constants. |
-| **Common** 🧩    | Owns the `Channel` registry (`Element/Common/Configuration/Source/IPC/Channel.rs`) that `Source/IPC/Channel.ts` mirrors.                                                                                           |
-| **Rest** 🌊      | Supplies the compiled `VS Code` `ipc` and `event` types Wind imports from `@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/...`.                                                                               |
-| **Worker** 🍩    | Caches the `/Static/Application/*` assets that carry the preload and workbench bundles into the page.                                                                                                              |
+| **Cocoon** 🦋   | Reached through Mountain's `cocoon:request` relay (`Node` / `NodeDeferred`) and directly over `MistWebSocketTransport`.                                                                                            |
+| **Sky** 🌌      | Consumes Wind's built `Target/` output, imports the `ChannelEventBridge`/`ChannelRoute` tables and Wind's route catalog through the `@codeeditorland/wind` dependency, and mirrors `Correlation`'s wire constants. |
+| **Common** 🧩   | Owns the `Channel` registry (`Element/Common/Configuration/Source/IPC/Channel.rs`) that `Source/IPC/Channel.ts` mirrors.                                                                                           |
+| **Rest** 🌊     | Supplies the compiled `VS Code` `ipc` and `event` types Wind imports from `@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/...`.                                                                               |
+| **Worker** 🍩   | Caches the `/Static/Application/*` assets that carry the preload and workbench bundles into the page.                                                                                                              |
 | **Tauri** ⚙️    | Host: provides `@tauri-apps/api` `invoke`/`emit`/`listen` and `window.__TAURI_INTERNALS__`.                                                                                                                        |
 
 ---
@@ -450,48 +449,42 @@ pnpm run prepublishOnly   # the only shell script; production build
 
 Development builds run `pnpm run Run`, which wraps `prepublishOnly.sh`.
 
-> [!IMPORTANT]
-> `Element/Wind/Target/` (and the generated consumer tables under
+> [!IMPORTANT] `Element/Wind/Target/` (and the generated consumer tables under
 > `Source/`) is build output, not source: a new `SkyEvent` wire added to
-> `Source/IPC/SkyEvent.ts` (for example `sky://comments/threads-changed` or
-> the notebook `sky://notebook/opened`/`closed`/`cell-status-bar` wires) is
-> absent from the compiled `Target/` bundle until `pnpm run prepublishOnly`
-> (or `pnpm run Run`) rebuilds it. Wave 10 and wave 11 added static source
-> edits only and did not rebuild `Target/`. Wave 11 verification debt: the
-> channel/redirect tables and the new wave-11 wire additions (for example the
-> `extensionGallery:*` asset routes forwarded to Mountain and the Cocoon
-> reverse callback routes)
-> have not been exercised through a rebuilt Wind bundle or a `Wind` vitest /
-> type-check run; rebuild `Target/` and run `pnpm run test` and
-> `pnpm run type-check` before packaging or treating the bundle as current.
-> Wave 12 verification debt: the two new quick-input hide channels
-> (`sky://quickpick/hide`, `sky://input-box/hide`) were added to
-> `Source/IPC/SkyEvent.ts` and `SkyChannels.ts` as static source edits only;
-> `Target/` was not rebuilt, and the new wires have not been exercised through
-> a rebuilt Wind bundle or a `Wind` vitest / type-check run.
-> Wave 13 verification debt: the `sky://editor/tab-close` /
+> `Source/IPC/SkyEvent.ts` (for example `sky://comments/threads-changed` or the
+> notebook `sky://notebook/opened`/`closed`/`cell-status-bar` wires) is absent
+> from the compiled `Target/` bundle until `pnpm run prepublishOnly` (or
+> `pnpm run Run`) rebuilds it. The channel/redirect tables and the wire
+> additions (for example the `extensionGallery:*` asset routes forwarded to
+> Mountain and the Cocoon reverse callback routes) have not been exercised
+> through a rebuilt Wind bundle or a `Wind` vitest / type-check run; rebuild
+> `Target/` and run `pnpm run test` and `pnpm run type-check` before packaging
+> or treating the bundle as current. Verification debt: the two quick-input hide
+> channels (`sky://quickpick/hide`, `sky://input-box/hide`) are in
+> `Source/IPC/SkyEvent.ts` and `SkyChannels.ts`; `Target/` is not rebuilt, and
+> the wires have not been exercised through a rebuilt Wind bundle or a `Wind`
+> vitest / type-check run. Verification debt: the `sky://editor/tab-close` /
 > `sky://editor/tab-group-close` and `sky://notebook/document-changed` /
-> `sky://notebook/editor-properties-changed` wires were extended in
-> `Source/IPC/SkyEvent.ts` and `SkyChannels.ts` as static source edits only;
-> `Target/` was not rebuilt and the catalog (186 wires after wave 15) has not been exercised
-> through a rebuilt Wind bundle or a `Wind` vitest / type-check run.
-> Wave 15 verification debt: the wave-15 distribution/security edits (Maintain
-> signing/notarization/updater verification, Rest `vsda` omission, and Cocoon
-> Relay/Port reset) are static source edits outside Wind's channel tables;
-> `Wind/Target/` was not rebuilt and no `Wind` vitest or type-check run
-> observed them. Rebuild `Target/` and run `pnpm run test` and `pnpm run
-> type-check` before packaging or treating the bundle as current.
-> Wave 16 verification debt: the wave-16 host-stub/quick-open/AI-search/notebook
-> edits (Mountain host handler contract limits, Cocoon Relay quick-open
-> waiters, Mountain/Sky/Cocoon AI settings-search cancellation and notebook
-> execution-state projection, and removal of the unreachable native explorer
-> tree-view registration) are static source edits outside Wind's channel
-> tables; `Wind/Target/` was not rebuilt and no `Wind` vitest or type-check
-> run observed them. Rebuild `Target/` and run `pnpm run test` and `pnpm run
-> type-check` before packaging or treating the bundle as current.
-> Do not hand-edit `Target/`; rebuild it before packaging or running Sky
-> against the new channel, and commit the rebuilt output only through the
-> normal release build.
+> `sky://notebook/editor-properties-changed` wires are in
+> `Source/IPC/SkyEvent.ts` and `SkyChannels.ts`; `Target/` is not rebuilt and
+> the catalog (186 wires) has not been exercised through a rebuilt Wind bundle
+> or a `Wind` vitest / type-check run. Verification debt: the
+> distribution/security edits (Maintain signing/notarization/updater
+> verification, Rest `vsda` omission, and Cocoon Relay/Port reset) are static
+> source edits outside Wind's channel tables; `Wind/Target/` is not rebuilt and
+> no `Wind` vitest or type-check run has observed them. Rebuild `Target/` and
+> run `pnpm run test` and `pnpm run type-check` before packaging or treating the
+> bundle as current. Verification debt: the
+> host-stub/quick-open/AI-search/notebook edits (Mountain host handler contract
+> limits, Cocoon Relay quick-open waiters, Mountain/Sky/Cocoon AI
+> settings-search cancellation and notebook execution-state projection, and
+> removal of the unreachable native explorer tree-view registration) are static
+> source edits outside Wind's channel tables; `Wind/Target/` is not rebuilt and
+> no `Wind` vitest or type-check run has observed them. Rebuild `Target/` and
+> run `pnpm run test` and `pnpm run type-check` before packaging or treating the
+> bundle as current. Do not hand-edit `Target/`; rebuild it before packaging or
+> running Sky against the new channel, and commit the rebuilt output only
+> through the normal release build.
 
 ### Test 🧪
 
@@ -615,10 +608,10 @@ await new Promise<void>((Resolve) => {
 - **Dev-only diagnostics stay out of production.** `DisposableLeakTracker` is a
   strict no-op unless `__TRACK_DISPOSABLES__` is baked in as `true`, and the
   `RenderDevLog` sink is fire-and-forget with a 20-entry cap per 100 ms window.
-- **Filesystem paths are only disclosed for dropped files.** `webUtils.getPathForFile`
-  returns the host path recorded from Tauri's `tauri://drag-drop` event when its
-  basename matches `file.name`; a file from any other source keeps the
-  browser pseudo-path (`file://<name>`).
+- **Filesystem paths are only disclosed for dropped files.**
+  `webUtils.getPathForFile` returns the host path recorded from Tauri's
+  `tauri://drag-drop` event when its basename matches `file.name`; a file from
+  any other source keeps the browser pseudo-path (`file://<name>`).
 - **Report a vulnerability** through the
   [Security Policy](https://github.com/CodeEditorLand/Wind/security/policy).
 
@@ -631,10 +624,10 @@ Wind is designed to be compatible with:
 | Target          | Integration                                                                                                    |
 | --------------- | -------------------------------------------------------------------------------------------------------------- |
 | **Mountain** ⛰️ | Serves `MountainIPCInvoke` and `MountainIPCReceiveMessage`; its `WindServiceHandlers` mirrors Wind's tier map. |
-| **Cocoon** 🦋    | Extension host reached through `cocoon:request` or the direct `MistWebSocketTransport` WebSocket.              |
-| **Sky** 🌌       | Workbench UI that consumes Wind's `Target/` output and the shared route/event tables.                          |
-| **Common** 🧩    | Supplies the `Channel` registry and route metadata the generated tables mirror.                                |
-| **Rest** 🌊      | Provides the compiled `VS Code` `ipc` and `event` types and the build pipeline.                                |
+| **Cocoon** 🦋   | Extension host reached through `cocoon:request` or the direct `MistWebSocketTransport` WebSocket.              |
+| **Sky** 🌌      | Workbench UI that consumes Wind's `Target/` output and the shared route/event tables.                          |
+| **Common** 🧩   | Supplies the `Channel` registry and route metadata the generated tables mirror.                                |
+| **Rest** 🌊     | Provides the compiled `VS Code` `ipc` and `event` types and the build pipeline.                                |
 | **Tauri** ⚙️    | Host runtime (`@tauri-apps/api` v2.13.0); `window.vscode` is installed only when `IsTauri` is true.            |
 
 ---

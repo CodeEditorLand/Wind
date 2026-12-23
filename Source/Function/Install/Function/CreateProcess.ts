@@ -19,7 +19,6 @@
 
 /** Configuration accepted by `CreateProcess`; `userEnv` seeds the sandbox environment. */
 export interface ISandboxConfiguration {
-
 	userEnv?: Record<string, string>;
 
 	zoomLevel?: number;
@@ -47,7 +46,6 @@ export interface ISandboxConfiguration {
 
 /** Minimal VSCode-compatible `process` surface backed by browser-safe values. */
 export interface ISandboxNodeProcess {
-
 	platform: string;
 
 	arch: string;
@@ -78,9 +76,7 @@ export interface ISandboxNodeProcess {
 /** Resolve the host's Tauri invoke function, or `undefined` outside Tauri. */
 const ResolveInvoke = ():
 	| ((Command: string, Args?: Record<string, unknown>) => Promise<unknown>)
-
 	| undefined => {
-
 	if (typeof window === "undefined") return undefined;
 
 	const Host = window as any;
@@ -103,7 +99,6 @@ const MemoryNumber = (Value: unknown): number =>
 export function CreateProcess(
 	Configuration: ISandboxConfiguration,
 ): ISandboxNodeProcess {
-
 	const Env = Configuration.userEnv ?? {};
 
 	const HostVersions =
@@ -127,13 +122,17 @@ export function CreateProcess(
 
 	const Cwd = HostString(
 		Configuration.VSCODE_CWD,
+
 		HostString(Configuration.cwd, "/"),
 	);
 
 	/** Subscribe to the webview error events Electron's `process.on` mirrors. */
 	const On = (Type: string, Callback: (...Args: unknown[]) => void): void => {
 		try {
-			if (typeof window === "undefined" || typeof window.addEventListener !== "function")
+			if (
+				typeof window === "undefined" ||
+				typeof window.addEventListener !== "function"
+			)
 				return;
 
 			if (Type === "uncaughtException") {
@@ -148,6 +147,7 @@ export function CreateProcess(
 			} else if (Type === "unhandledRejection") {
 				window.addEventListener(
 					"unhandledrejection",
+
 					(Event: PromiseRejectionEvent) => {
 						const Reason =
 							Event.reason instanceof Error
@@ -217,6 +217,7 @@ export function CreateProcess(
 		versions: {
 			chrome: HostVersion(
 				"chrome",
+
 				navigator.userAgent.match(/Chrome\/(\d+)/)?.[1] || "0",
 			),
 

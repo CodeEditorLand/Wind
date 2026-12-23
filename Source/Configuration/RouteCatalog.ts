@@ -39,7 +39,6 @@ import type {
 
 /** One route shape in the catalog. */
 export interface CatalogShape {
-
 	readonly Shell: ShellValue;
 
 	readonly Workbench: WorkbenchValue;
@@ -57,7 +56,6 @@ export type CatalogStatus =
 
 /** One catalogued route. */
 export interface CatalogEntry {
-
 	readonly ID: string;
 
 	readonly Title: string;
@@ -73,7 +71,6 @@ export interface CatalogEntry {
 
 /** All 43 routes from the Route-Matrix, preserved as Wind mappings. */
 export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
-
 	R1: {
 		ID: "R1",
 
@@ -209,7 +206,7 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 	R15: {
 		ID: "R15",
 
-		Notes: "Browser + standalone Cocoon over WebSocket (Mist/B7-S6 direct path); Wind transport `WebSocketDirect` is the `MistWebSocketTransport` tier, browser owns the renderer client.",
+		Notes: "Browser + standalone Cocoon over WebSocket (Mist direct path); Wind transport `WebSocketDirect` is the `MistWebSocketTransport` tier, browser owns the renderer client.",
 
 		Shape: {
 			Compile: ["Static", "ExtensionHost"],

@@ -34,10 +34,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const Invoke = vi.fn();
 
 async function LoadService(Tiers: Record<string, string>): Promise<{
-
 	TauriMainProcessService: typeof import("../Source/Service/TauriMainProcessService.js").TauriMainProcessService;
 }> {
-
 	(globalThis as any).__LandTiers = Tiers;
 
 	vi.resetModules();
@@ -176,7 +174,6 @@ describe("Wind tier routing", () => {
 	it("TierWebSocket defaults to Disabled", async () => {
 		Invoke.mockImplementation(async (_Command: string, Args?: any) => {
 			if (Args?.["method"] === "commands:execute")
-
 				return "mountain-result";
 
 			return undefined;

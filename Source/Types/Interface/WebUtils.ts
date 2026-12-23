@@ -18,7 +18,6 @@
  * File path helpers exposed as `window.vscode.webUtils`.
  */
 export interface WebUtils {
-
 	/** Resolve a display path for `file`. */
 	readonly getPathForFile: (file: File) => string;
 }

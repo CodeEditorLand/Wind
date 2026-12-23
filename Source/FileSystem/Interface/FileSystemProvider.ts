@@ -31,7 +31,6 @@ import type {
  * Provides methods for file system operations via Tauri IPC to Mountain.
  */
 export interface FileSystemProviderService {
-
 	/**
 	 * The underlying IFileSystemProvider (URI-object API).
 	 */
@@ -114,7 +113,9 @@ export interface FileSystemProviderService {
 	 */
 	readonly renameFileAtomic: (
 		source: string,
+
 		destination: string,
+
 		options?: { overwrite?: boolean },
 	) => Promise<void>;
 

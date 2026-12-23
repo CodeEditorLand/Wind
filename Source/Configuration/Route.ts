@@ -110,7 +110,6 @@ export type HostMode = "Single" | "Multi";
 
 /** Extra route axes beyond the five core dimensions. */
 export interface RouteAxes {
-
 	/** Window count mode: `Multi` = R35 multi-window. */
 	readonly Windows: WindowMode;
 
@@ -135,7 +134,6 @@ export type CompileValue =
 
 /** The single resolved route record Wind consumes. */
 export interface Route {
-
 	/** Route name (`Server`, `Sidecar`, `Static`, `IPC`, `Bundled`, `Remote`, `Legacy`, ...). */
 	readonly Name: string;
 
@@ -171,13 +169,11 @@ export interface Route {
 /** A partial route used by the profile/variant/overlay mapping tables. */
 type RouteShape = Pick<
 	Route,
-
 	"Shell" | "Workbench" | "ExtensionHost" | "Transport" | "Compile"
 >;
 
 /** A mapping row: route shape plus optional overlay/tier/flavor deltas. */
 interface MappingRow extends Partial<RouteShape> {
-
 	readonly Name?: string;
 
 	readonly ProductFlavor?: string;
@@ -191,7 +187,6 @@ interface MappingRow extends Partial<RouteShape> {
 
 /** Existing and proposed route profiles, preserved as mappings. */
 export const Profiles: Readonly<Record<string, MappingRow>> = {
-
 	"bundler-preparation": {
 		Compile: ["Static"],
 
@@ -681,7 +676,6 @@ export const Profiles: Readonly<Record<string, MappingRow>> = {
  * variant profile.
  */
 export const ProfileRoutes: Readonly<Record<string, string>> = {
-
 	"debug-electron": "R7",
 
 	"debug-electron-bundled": "R7",
@@ -731,7 +725,6 @@ export const ProfileRoutes: Readonly<Record<string, string>> = {
 
 /** The ten Sky shell variants, preserved as route mappings. */
 export const ShellVariants: Readonly<Record<string, MappingRow>> = {
-
 	Browser: {
 		Compile: ["Static", "ExtensionHost"],
 
@@ -855,7 +848,6 @@ export const ShellVariants: Readonly<Record<string, MappingRow>> = {
 
 /** Named `LandRoute` presets (`Server`, `Sidecar`, `Static`, `IPC`, `Bundled`, `Remote`, `Legacy`). */
 export const RoutePresets: Readonly<Record<string, MappingRow>> = {
-
 	Bundled: {
 		Compile: ["Static", "ExtensionHost"],
 
@@ -1101,7 +1093,6 @@ export const RoutePresets: Readonly<Record<string, MappingRow>> = {
 
 /** Every existing flavor overlay, preserved with its tier/`ProductFlavor` delta. */
 export const Overlays: Readonly<Record<string, MappingRow>> = {
-
 	Bundled: { Flavor: ["Bundled"], Tiers: { Shim: "None" } },
 
 	Diagnostics: { Flavor: ["Diagnostics"] },
@@ -1175,7 +1166,6 @@ declare const __LandTier_Shim__: string;
 
 /** The environment `ResolveRoute` reads when no explicit `Env` is passed. */
 function CurrentEnv(): Record<string, string | undefined> {
-
 	const ImportMetaEnv =
 		(import.meta as unknown as { env?: Record<string, string | undefined> })
 			.env ?? {};
@@ -1202,7 +1192,6 @@ function CurrentEnv(): Record<string, string | undefined> {
 function ExtensionHostOf(
 	TierExtensionHost: string | undefined,
 ): ExtensionHostValue {
-
 	if (TierExtensionHost === "WebWorker") return "WebWorker";
 
 	if (TierExtensionHost === "Disabled") return "None";
@@ -1212,7 +1201,6 @@ function ExtensionHostOf(
 
 /** Parse a comma/plus separated compile list into canonical values. */
 function CompileOf(Value: string | undefined): CompileValue[] {
-
 	if (!Value) return [];
 
 	const Known: CompileValue[] = [
@@ -1240,7 +1228,6 @@ function CompileOf(Value: string | undefined): CompileValue[] {
 function TiersOf(
 	Env: Record<string, string | undefined>,
 ): Record<string, string> {
-
 	const Out: Record<string, string> = { ...Tier };
 
 	// `globalThis.__LandTiers` is the runtime injection point used by tests and
@@ -1272,7 +1259,6 @@ function TiersOf(
 
 /** FNV-1a 32-bit hex digest, deterministic across runtimes. */
 function DigestOf(Text: string): string {
-
 	let Hash = 0x811c9dc5;
 
 	for (let Index = 0; Index < Text.length; Index += 1) {
@@ -1291,13 +1277,11 @@ function DigestOf(Text: string): string {
 export function ValidateRoute(
 	Route: Pick<
 		Route,
-
 		"Shell" | "Workbench" | "ExtensionHost" | "Transport" | "Compile"
 	> & {
 		readonly Axes?: RouteAxes;
 	},
 ): string[] {
-
 	const Errors: string[] = [];
 
 	if (Route.Workbench === "Server") {
@@ -1425,7 +1409,6 @@ export function ValidateRoute(
 export function ResolveRoute(
 	Env: Record<string, string | undefined> = CurrentEnv(),
 ): Route {
-
 	const Manifest =
 		Env["LandShell"] !== undefined ||
 		Env["LandWorkbench"] !== undefined ||
@@ -1441,7 +1424,6 @@ export function ResolveRoute(
 	const Preset = Env["LandRoute"]
 		? (RoutePresets[Env["LandRoute"]!] ??
 			RouteCatalog[Env["LandRoute"]!]?.Shape)
-
 		: undefined;
 
 	const CatalogEntry = Env["LandRoute"]
@@ -1475,7 +1457,6 @@ export function ResolveRoute(
 
 				...(Profile ? (Profiles[Profile] ?? {}) : {}),
 			}
-
 		: {
 				...(NamedVariant ?? ShellVariants[DefaultVariant]!),
 
@@ -1530,10 +1511,8 @@ export function ResolveRoute(
 	const Compile =
 		Env["LandCompile"] !== undefined
 			? CompileOf(Env["LandCompile"])
-
 			: ExtensionHost === "None" && !Manifest
 				? LegacyCompile.filter((Each) => Each !== "ExtensionHost")
-
 				: LegacyCompile;
 
 	// Route-inherent ExtensionHost tier: a route without an extension host
@@ -1645,7 +1624,6 @@ export function ResolveRoute(
 
 /** One renderer transport selection derived from the route. */
 export interface TransportSelection {
-
 	/** The renderer transport Wind uses (or `None` when Wind is not in the path). */
 	readonly Renderer:
 		| "TauriChannel"
@@ -1677,7 +1655,6 @@ export interface TransportSelection {
  * binary framing).
  */
 export function SelectTransport(Route: Route): TransportSelection {
-
 	if (Route.Transport === "TauriEvents") {
 		return {
 			LegacyEvents: true,
@@ -1743,7 +1720,6 @@ export function SelectTransport(Route: Route): TransportSelection {
 
 /** Renderer plan for a route: transport selection plus the family flags. */
 export interface RendererPlan {
-
 	/** The renderer transport selected by `SelectTransport`. */
 	readonly Renderer: TransportSelection["Renderer"];
 
@@ -1790,7 +1766,6 @@ export interface RendererPlan {
  * that route branches read instead of re-deriving them.
  */
 export function RendererPlan(Route: Route): RendererPlan {
-
 	const Selection = SelectTransport(Route);
 
 	const Bridge: RendererPlan["Bridge"] =
@@ -1828,7 +1803,6 @@ export function RendererPlan(Route: Route): RendererPlan {
 
 /** Return one tier value from the resolved route, or `undefined` when absent. */
 export function TierOf(Route: Route, Name: string): string | undefined {
-
 	return Route.Tiers[Name];
 }
 
@@ -1837,7 +1811,6 @@ export function TierOf(Route: Route, Name: string): string | undefined {
  * resolved `TierShim` value, then `"None"`.
  */
 export function ShimLevelOf(Route: Route): ShimLevel {
-
 	if (typeof __LandTier_Shim__ === "string" && __LandTier_Shim__.length > 0) {
 		return __LandTier_Shim__ as ShimLevel;
 	}

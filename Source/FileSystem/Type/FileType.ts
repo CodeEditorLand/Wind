@@ -15,7 +15,6 @@
  */
 
 export enum FileType {
-
 	/** Entry kind is unknown. */
 	Unknown = 0,
 

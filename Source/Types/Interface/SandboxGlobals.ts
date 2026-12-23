@@ -36,7 +36,6 @@ import type { WebUtils } from "./WebUtils.js";
  * Complete set of globals installed on `window.vscode`.
  */
 export interface SandboxGlobals {
-
 	/** Channel-based IPC surface. */
 	readonly ipcRenderer: IPCRenderer;
 

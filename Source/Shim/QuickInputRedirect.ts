@@ -23,7 +23,6 @@ import { RedirectBus } from "./RedirectBus.js";
 
 /** Minimal quick-pick item shape accepted from the workbench. */
 interface QuickPickItemLike {
-
 	label: string;
 
 	description?: unknown;
@@ -37,7 +36,6 @@ interface QuickPickItemLike {
 
 /** Minimal quick-pick widget shape used by this redirect. */
 interface QuickPickLike {
-
 	placeholder?: string;
 
 	title?: string;
@@ -69,7 +67,6 @@ interface QuickPickLike {
 
 /** Minimal input-box widget shape used by this redirect. */
 interface InputBoxLike {
-
 	placeholder?: string;
 
 	prompt?: string;
@@ -97,7 +94,6 @@ interface InputBoxLike {
 
 /** The subset of `IQuickInputService` this redirect calls. */
 interface QuickInputServiceLike {
-
 	createQuickPick?: () => QuickPickLike;
 
 	createInputBox?: () => InputBoxLike;
@@ -105,7 +101,6 @@ interface QuickInputServiceLike {
 
 /** Options accepted by `quickInput:showQuickPick` (camelCase and PascalCase). */
 interface QuickPickOptionsLike {
-
 	PlaceHolder?: string;
 
 	placeHolder?: string;
@@ -143,7 +138,6 @@ interface QuickPickOptionsLike {
 
 /** Options accepted by `quickInput:showInputBox` (camelCase and PascalCase). */
 interface InputBoxOptionsLike {
-
 	Prompt?: string;
 
 	prompt?: string;
@@ -181,7 +175,6 @@ interface InputBoxOptionsLike {
 
 /** Resolves the live QuickInput service from the workbench accessor, or `undefined`. */
 const QuickInput = (): QuickInputServiceLike | undefined => {
-
 	try {
 		return (globalThis as any).__CEL_SERVICES__?.QuickInput;
 	} catch {
@@ -191,7 +184,6 @@ const QuickInput = (): QuickInputServiceLike | undefined => {
 
 /** Normalises one wire item into the `IQuickPickItem` shape the workbench expects. */
 const NormalizeItem = (Item: unknown): QuickPickItemLike => {
-
 	const Raw = (Item ?? {}) as {
 		label?: unknown;
 
@@ -225,7 +217,6 @@ export const ShowQuickPick = async (
 
 	Options: unknown,
 ): Promise<unknown> => {
-
 	const List = Array.isArray(Items) ? Items : [];
 
 	const Raw = (Options ?? {}) as QuickPickOptionsLike;
@@ -256,7 +247,9 @@ export const ShowQuickPick = async (
 
 			Picker.canSelectMany = CanPickMany;
 
-			Picker.ignoreFocusOut = !!(Raw.IgnoreFocusOut ?? Raw.ignoreFocusOut);
+			Picker.ignoreFocusOut = !!(
+				Raw.IgnoreFocusOut ?? Raw.ignoreFocusOut
+			);
 
 			Picker.items = List.map(NormalizeItem);
 
@@ -324,7 +317,6 @@ export const ShowQuickPick = async (
  * Shows an input box and resolves the entered text, or `undefined` on dismiss.
  */
 export const ShowInputBox = async (Options: unknown): Promise<unknown> => {
-
 	const Raw = (Options ?? {}) as InputBoxOptionsLike;
 
 	const Prompt = String(Raw.Prompt ?? Raw.prompt ?? "");
@@ -396,7 +388,6 @@ export const ShowInputBox = async (Options: unknown): Promise<unknown> => {
 
 /** Registers the `quickInput:*` RedirectBus handlers; idempotent per pattern. */
 export default (): void => {
-
 	RedirectBus.register({
 		handle: (_Method, Params) => ShowQuickPick(Params[0], Params[1]),
 

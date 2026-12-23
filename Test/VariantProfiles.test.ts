@@ -114,7 +114,6 @@ const Siblings = [
 ] as const;
 
 function ResolveProfile(Profile: string, Extra: Record<string, string> = {}) {
-
 	return ResolveRoute({
 		LandProfile: Profile,
 

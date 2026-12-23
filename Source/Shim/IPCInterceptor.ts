@@ -40,13 +40,16 @@ const Intercept = async (
 
 	originalInvoke: (method: string, params: unknown[]) => Promise<unknown>,
 ): Promise<unknown> => {
-
 	// Fast path: shim disabled — passthrough
 	if (!IsEnabled) {
 		return originalInvoke(method, params);
 	}
 
-	const Decision = SwallowMap.decide(method, params) satisfies SwallowDecision;
+	const Decision = SwallowMap.decide(
+		method,
+
+		params,
+	) satisfies SwallowDecision;
 
 	/** Dispatch one swallowed method to the target named by its decision. */
 	const RouteSwallowed = (): Promise<unknown> => {
@@ -65,6 +68,7 @@ const Intercept = async (
 				if (!RedirectBus.hasHandler(method)) {
 					throw new IPCChannelError(
 						method,
+
 						"no RedirectBus handler for swallowed method",
 					);
 				}
@@ -120,7 +124,6 @@ const createInterceptedInvoke = (
 		args: Record<string, unknown>,
 	) => Promise<unknown>,
 ) => {
-
 	// Shim disabled: hand back the original function itself. Wrapping it in a
 	// new async closure per invoke allocated a wrapper and an inner callback
 	// for a call that always passed through.

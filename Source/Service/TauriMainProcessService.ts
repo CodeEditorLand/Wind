@@ -58,13 +58,11 @@ import * as MistWS from "./MistWebSocketTransport.js";
 
 /** Structural VS Code `Event` shape: subscribe, return a disposable. */
 interface VSCodeEvent<T> {
-
 	(Listener: (Event: T) => void): { dispose(): void };
 }
 
 /** Structural VS Code `IChannel` shape: call and listen. */
 interface IChannel {
-
 	call<T>(
 		Command: string,
 
@@ -78,7 +76,6 @@ interface IChannel {
 
 // Inline trace - performance.mark() collected by the build's trace bridge.
 const _Trace = (Tag: string, Message: string): void => {
-
 	try {
 		performance.mark(`land:${Tag}:${Message}`);
 	} catch {}
@@ -109,7 +106,6 @@ let _DevLogFlushTimer: ReturnType<typeof setTimeout> | null = null;
 
 /** Flush buffered dev-log entries grouped by tag through `RenderDevLog`. */
 const _DevLogFlush = (): void => {
-
 	_DevLogFlushTimer = null;
 
 	const Batch = _DevLogBuffer.splice(0, _DevLogBuffer.length);
@@ -148,7 +144,6 @@ const _DevLogFlush = (): void => {
 			const Lines = ByTag.get(Entry.Tag);
 
 			if (Lines) Lines.push(Entry.Message);
-
 			else ByTag.set(Entry.Tag, [Entry.Message]);
 		}
 
@@ -171,7 +166,6 @@ const _DevLogFlush = (): void => {
 
 /** Queue one dev-log line, dropping it when the buffer holds 20 entries, and schedule a flush. */
 const _DevLogForward = (Tag: string, Message: string): void => {
-
 	if (_DevLogBuffer.length >= 20) {
 		_DevLogDropped += 1;
 	} else {
@@ -196,7 +190,6 @@ const _WarnedStubChannels = new Set<string>();
 
 /** Convert an unknown thrown value to a string without throwing. */
 const _SafeError = (Value: unknown): string => {
-
 	try {
 		return String(Value);
 	} catch {
@@ -206,7 +199,6 @@ const _SafeError = (Value: unknown): string => {
 
 /** Report in dev builds, once per channel, that `Channel.Method` returned a static stub. */
 const WarnStub = (Channel: string, Method: string): void => {
-
 	try {
 		if (!(import.meta as any).env?.DEV) return;
 
@@ -224,7 +216,6 @@ const WarnStub = (Channel: string, Method: string): void => {
 
 /** Report an IPC failure to the dev-log sink in dev builds. */
 const WarnFailure = (Operation: string, Error: unknown): void => {
-
 	try {
 		if (!(import.meta as any).env?.DEV) return;
 
@@ -248,7 +239,6 @@ let _DevLogSinkFailures = 0;
 
 /** Mark the first and every 100th dev-log sink failure on the tracing channel. */
 const _WarnDevLogSinkFailure = (Where: string, Err?: unknown): void => {
-
 	try {
 		if (!(import.meta as any).env?.DEV) return;
 
@@ -257,7 +247,6 @@ const _WarnDevLogSinkFailure = (Where: string, Err?: unknown): void => {
 		// First failure and every 100th thereafter - bounded regardless of
 		// volume; the running count rides in the mark detail.
 		if (_DevLogSinkFailures !== 1 && _DevLogSinkFailures % 100 !== 0)
-
 			return;
 
 		performance.mark(`land:devlog-sink-failure:${Where}`, {
@@ -279,7 +268,6 @@ const _TimedTrace = async <T>(
 
 	MethodName: () => Promise<T>,
 ): Promise<T> => {
-
 	const MarkName = `land:${Tag}:${Label}`;
 
 	const StartMark = `${MarkName}:start`;
@@ -393,7 +381,6 @@ const _TierIPC: string = TierOf(WindRoute, "IPC") ?? "Mountain";
 // `_TierIPC === "Mountain"`; prefixes with no mapping fall to `_TierIPC`.
 /** Read `Tier<Name>` from the resolved Route tiers, or `undefined` when unset. */
 function _ReadTier(Name: string): string | undefined {
-
 	return TierOf(WindRoute, Name);
 }
 
@@ -410,7 +397,6 @@ const _RouteTier: Readonly<Record<string, string>> = Object.fromEntries(
 
 /** Tier for `RoutePrefix`, falling back to `_TierIPC` when the prefix has no mapping. */
 function _ResolveTierForRoute(RoutePrefix: string | null): string {
-
 	if (!RoutePrefix) return _TierIPC;
 
 	return _RouteTier[RoutePrefix] ?? _TierIPC;
@@ -426,7 +412,6 @@ function _ResolveTierForRoute(RoutePrefix: string | null): string {
  * silently degrading.
  */
 function _ResolveInvoke(): InvokeFn | undefined {
-
 	const Host = (globalThis as any).window;
 
 	if (Host === undefined) return undefined;
@@ -455,12 +440,12 @@ async function _InvokeViaNode(
 
 	Options: Cancellation = {},
 ): Promise<unknown> {
-
 	const Invoke = _ResolveInvoke();
 
 	if (Invoke === undefined) {
 		throw new IPCChannelError(
 			Method,
+
 			"no Tauri IPC invoke available (Cocoon backend unreachable)",
 		);
 	}
@@ -499,7 +484,6 @@ async function InvokeMountain(
 
 	Options: Cancellation = {},
 ): Promise<unknown> {
-
 	const Invoke = _ResolveInvoke();
 
 	if (Invoke === undefined) return undefined;
@@ -566,7 +550,6 @@ async function InvokeMountain(
  * mixed-version Mountain keeps working during rollout.
  */
 function DecodeWireBytes(Value: unknown): Uint8Array | null {
-
 	if (Array.isArray(Value)) return new Uint8Array(Value as number[]);
 
 	if (typeof Value === "string") {
@@ -580,7 +563,6 @@ function DecodeWireBytes(Value: unknown): Uint8Array | null {
 
 /** `IChannel` implementation dispatching one workbench channel through the tier and stub tables. */
 class TauriChannel implements IChannel {
-
 	constructor(
 		private readonly ChannelName: string,
 
@@ -603,7 +585,6 @@ class TauriChannel implements IChannel {
 		const Abandonment: Cancellation =
 			CancellationToken === undefined
 				? {}
-
 				: { Token: CancellationToken as CancellationTokenLike };
 
 		if (FireAndForgetChannels.has(this.ChannelName)) {
@@ -652,6 +633,7 @@ class TauriChannel implements IChannel {
 		if (_ResolveInvoke() === undefined) {
 			throw new IPCChannelError(
 				this.ChannelName,
+
 				`no Tauri IPC invoke available for '${Command}' (Mountain backend unreachable)`,
 			);
 		}
@@ -662,7 +644,6 @@ class TauriChannel implements IChannel {
 			const Params =
 				Argument !== undefined
 					? Array.isArray(Argument)
-
 						? Argument
 						: [Argument]
 					: [];
@@ -728,7 +709,6 @@ class TauriChannel implements IChannel {
 				) {
 					const Raw = Result as
 						| { buffer: string | number[]; bytesRead?: number }
-
 						| number[]
 						| null
 						| undefined;
@@ -846,6 +826,7 @@ class TauriChannel implements IChannel {
 
 		throw new IPCChannelError(
 			this.ChannelName,
+
 			`no route and no stub for method '${Command}'`,
 		);
 	}
@@ -895,7 +876,6 @@ class TauriChannel implements IChannel {
 
 										Argument,
 									)
-
 								: TauriEvent.payload;
 
 							if (Mapped !== undefined) Listener(Mapped);
@@ -904,7 +884,6 @@ class TauriChannel implements IChannel {
 					.then((Result) => {
 						if (typeof Result === "function") {
 							if (Disposed) Result();
-
 							else Unlisten = Result;
 						}
 					})
@@ -930,7 +909,6 @@ class TauriChannel implements IChannel {
 				const Params =
 					Argument !== undefined
 						? Array.isArray(Argument)
-
 							? Argument
 							: [Argument]
 						: [];
@@ -978,7 +956,6 @@ class TauriChannel implements IChannel {
 					.then(([VSBuffer, Result]) => {
 						const Raw = Result as
 							| { buffer: string | number[] }
-
 							| number[]
 							| null
 							| undefined;
@@ -1017,7 +994,6 @@ class TauriChannel implements IChannel {
 
 /** Main-process channel service: caches one `TauriChannel` per requested name. */
 export class TauriMainProcessService {
-
 	declare readonly _serviceBrand: undefined;
 
 	/** Channels created by `getChannel`, keyed by name. */
@@ -1043,9 +1019,7 @@ export class TauriMainProcessService {
 			// SwallowMap, so the shim swallows those calls before Mountain;
 			// this handler answers them through `__CEL_SERVICES__.QuickInput`
 			// instead of letting RedirectBus resolve them as `undefined`.
-			import("../Shim/QuickInputRedirect.js").then((m) =>
-				m.default?.(),
-			);
+			import("../Shim/QuickInputRedirect.js").then((m) => m.default?.());
 		}
 	}
 
@@ -1079,6 +1053,5 @@ export class TauriMainProcessService {
 
 /** Initialise the Mist WebSocket transport with `port` and `secret`. */
 export function InitializeWebSocket(port: number, secret: string): void {
-
 	MistWS.Initialize(port, secret);
 }

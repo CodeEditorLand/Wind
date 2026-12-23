@@ -136,12 +136,11 @@ payload. One table, two readers: this service and Sky's renderer-side
 Wind does **not** track a generated surface tree at HEAD:
 `Configuration/Generated/` is dead output; Water dropped the Wind target
 (`SurfaceTree::Elements()` is empty) and Wind removed its generated tree in
-`056bbbc4`. Wind's reader is
-`Source/Configuration/{Route.ts,RouteCatalog.ts}` (single Route/Variant manifest
-and `R1`-`R43` catalog). Sky keeps no local copy and no longer resolves
-`@codeeditorland/wind/SurfaceTable.js` (Sky `064e47543` removed its override
-scaffold). Tracked generated mirrors live under `Source/` and are verified by
-`Maintain Codegen --Check`.
+`056bbbc4`. Wind's reader is `Source/Configuration/{Route.ts,RouteCatalog.ts}`
+(single Route/Variant manifest and `R1`-`R43` catalog). Sky keeps no local copy
+and no longer resolves `@codeeditorland/wind/SurfaceTable.js` (Sky `064e47543`
+removed its override scaffold). Tracked generated mirrors live under `Source/`
+and are verified by `Maintain Codegen --Check`.
 
 ### 7. `Shim` (The Optional Interception Layer)
 

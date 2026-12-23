@@ -109,9 +109,11 @@ describe("Wind service redirects", () => {
 			params: ["a", { b: 2 }],
 		});
 
-		await RedirectBus.route("extensionGallery:getExtensionsControlManifest", [
-			"x",
-		]);
+		await RedirectBus.route(
+			"extensionGallery:getExtensionsControlManifest",
+
+			["x"],
+		);
 
 		expect(Invoke).toHaveBeenLastCalledWith("MountainIPCInvoke", {
 			method: "extensionGallery:getExtensionsControlManifest",

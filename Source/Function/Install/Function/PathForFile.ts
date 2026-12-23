@@ -25,15 +25,14 @@ let ListenerInstalled = false;
 
 /** Record the host paths carried by one drag-drop payload. */
 export function RecordDroppedPaths(Paths: readonly unknown[]): void {
-
 	for (const Path of Paths) {
-		if (typeof Path === "string" && Path.length > 0) DroppedPaths.push(Path);
+		if (typeof Path === "string" && Path.length > 0)
+			DroppedPaths.push(Path);
 	}
 }
 
 /** Basename of a host path without its trailing separators. */
 function Basename(Path: string): string {
-
 	const Trimmed = Path.replace(/[\\/]+$/, "");
 
 	const Parts = Trimmed.split(/[\\/]/);
@@ -46,7 +45,6 @@ function Basename(Path: string): string {
  * browser pseudo-path when no drop supplied a matching path.
  */
 export function GetPathForFile(File: { name?: unknown }): string {
-
 	const Name = typeof File?.name === "string" ? File.name : "";
 
 	if (Name.length > 0) {
@@ -62,7 +60,6 @@ export function GetPathForFile(File: { name?: unknown }): string {
 
 /** Subscribe once to Tauri's `tauri://drag-drop` event and record its paths. */
 export function InstallPathForFileListener(): void {
-
 	if (ListenerInstalled) return;
 
 	if (typeof window === "undefined") return;
@@ -70,7 +67,6 @@ export function InstallPathForFileListener(): void {
 	ListenerInstalled = true;
 
 	const OnDrop = (Event: unknown): void => {
-
 		const Paths = (Event as { payload?: { paths?: unknown } })?.payload
 			?.paths;
 

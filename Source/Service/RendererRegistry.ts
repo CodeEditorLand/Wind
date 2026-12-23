@@ -54,7 +54,6 @@ export type RendererFactory = (
 
 /** Per-window / per-host renderer registry. */
 export interface RendererRegistry {
-
 	/** Return the cached service for `WindowID`, creating it on first use. */
 	ForWindow(WindowID: number | string): TauriMainProcessService;
 
@@ -108,7 +107,6 @@ export function CreateRendererRegistry(
 			typeof ID === "number" ? ID : Number(ID) || 0,
 		),
 ): RendererRegistry {
-
 	const Plan = RendererPlan(Route);
 
 	const Instances = new Map<string, TauriMainProcessService>();

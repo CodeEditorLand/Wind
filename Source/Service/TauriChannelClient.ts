@@ -65,7 +65,6 @@ export type ChannelListen = (
 
 /** Options for the renderer protocol/client. */
 export interface TauriChannelOptions {
-
 	readonly Invoke?: ChannelInvoke | undefined;
 
 	readonly Listen?: ChannelListen | undefined;
@@ -81,7 +80,6 @@ export interface TauriChannelOptions {
 
 /** Structural `VSBuffer` shape from Rest's compiled `buffer.js`. */
 export interface VSBufferLike {
-
 	readonly buffer: Uint8Array;
 
 	readonly byteLength: number;
@@ -89,7 +87,6 @@ export interface VSBufferLike {
 
 /** Structural `IProtocol` shape expected by vanilla `IPCClient`/`ChannelClient`. */
 export interface TauriChannelProtocol {
-
 	send(Message: VSBufferLike): void;
 
 	onMessage(Listener: (Message: VSBufferLike) => void): { dispose(): void };
@@ -99,7 +96,6 @@ export interface TauriChannelProtocol {
 
 /** Structural `IChannel` returned by the vanilla `ChannelClient`. */
 export interface TauriChannelHandle {
-
 	call<T>(
 		Command: string,
 
@@ -117,7 +113,6 @@ export interface TauriChannelHandle {
 
 /** Renderer `IMainProcessService` over the Tauri IPC binary framing. */
 export interface TauriChannelClient {
-
 	getChannel(ChannelName: string): TauriChannelHandle;
 
 	registerChannel(ChannelName: string, Channel: unknown): void;
@@ -128,7 +123,6 @@ export interface TauriChannelClient {
 }
 
 function Trace(Tag: string, Message: string): void {
-
 	try {
 		performance.mark(`land:${Tag}:${Message}`);
 	} catch {}
@@ -136,7 +130,6 @@ function Trace(Tag: string, Message: string): void {
 
 /** Convert a frame payload (`number[]`) to a `Uint8Array`, or `null` when malformed. */
 function ToBytes(Frame: unknown): Uint8Array | null {
-
 	if (!Array.isArray(Frame)) return null;
 
 	for (const Byte of Frame) {
@@ -152,7 +145,6 @@ function ToBytes(Frame: unknown): Uint8Array | null {
 export function CreateTauriChannelProtocol(
 	Options: TauriChannelOptions = {},
 ): TauriChannelProtocol {
-
 	const Listeners = new Set<(Message: VSBufferLike) => void>();
 
 	let Disposed = false;
@@ -207,7 +199,6 @@ export function CreateTauriChannelProtocol(
 		})
 			.then((Release) => {
 				if (Disposed) Release();
-
 				else Unlisten = Release;
 			})
 			.catch((Failure) =>
@@ -273,7 +264,6 @@ export function CreateTauriChannelProtocol(
 export async function CreateTauriChannelClient(
 	Options: TauriChannelOptions = {},
 ): Promise<TauriChannelClient> {
-
 	// The Rest `out/` tree is generated and outside Wind's `rootDir`; a computed
 	// specifier keeps the TypeScript program from following it (TS6059/TS6307)
 	// while the runtime resolves the same path.
@@ -326,7 +316,6 @@ export async function CreateTauriChannelClient(
 export function MainProcessServiceFactory(
 	Selection: TransportSelection,
 ): "TauriChannelClient" | "TauriMainProcessService" | null {
-
 	return Selection.MainProcessService === "None"
 		? null
 		: Selection.MainProcessService;

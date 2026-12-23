@@ -62,7 +62,6 @@ import { RouteCatalog } from "../Source/Configuration/RouteCatalog.js";
 const IDs = Array.from({ length: 43 }, (_, Index) => `R${Index + 1}`);
 
 const DefaultAxes = {
-
 	Hosts: "Single",
 
 	Offline: false,
@@ -73,7 +72,6 @@ const DefaultAxes = {
 } as const;
 
 function RouteOf(ID: string) {
-
 	return ResolveRoute({ LandRoute: ID });
 }
 

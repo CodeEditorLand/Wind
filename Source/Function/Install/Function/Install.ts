@@ -26,16 +26,12 @@ import { CreateProcess } from "./CreateProcess.js";
 
 import { Fallback } from "./Fallback.js";
 
-import {
-	GetPathForFile,
-	InstallPathForFileListener,
-} from "./PathForFile.js";
+import { GetPathForFile, InstallPathForFileListener } from "./PathForFile.js";
 
 import { ResolveConfiguration } from "./ResolveConfiguration.js";
 
 /** Records a `land:install:<Message>` performance mark, ignoring failures. */
 const _Trace = (Message: string): void => {
-
 	try {
 		performance.mark(`land:install:${Message}`);
 	} catch {}
@@ -44,9 +40,7 @@ const _Trace = (Message: string): void => {
 /** Resolve the host's Tauri invoke function, or `undefined` outside Tauri. */
 const ResolveInvoke = ():
 	| ((Command: string, Args?: Record<string, unknown>) => Promise<unknown>)
-
 	| undefined => {
-
 	if (typeof window === "undefined") return undefined;
 
 	const Host = window as any;
@@ -80,7 +74,6 @@ const InvokeWindowZoom = (
 
 /** Resolves configuration, attaches the globals, and falls back on failure before rethrowing. */
 async function Run(): Promise<void> {
-
 	try {
 		_Trace("start");
 
@@ -146,25 +139,6 @@ async function Run(): Promise<void> {
 			},
 
 			webFrame: {
-				setZoomLevel: (Level: number) => {
-					CachedZoomLevel = Level;
-
-					if (
-						typeof document !== "undefined" &&
-						document.documentElement
-					) {
-						document.documentElement.style.setProperty(
-							"--zoom-level",
-
-							String(Level),
-						);
-					}
-
-					void InvokeWindowZoom(Channel.WindowSetZoom, [Level]).catch(
-						() => {},
-					);
-				},
-
 				getZoomLevel: () => CachedZoomLevel,
 
 				readZoomLevel: async () => {
@@ -186,6 +160,25 @@ async function Run(): Promise<void> {
 					} catch {}
 
 					return CachedZoomLevel;
+				},
+
+				setZoomLevel: (Level: number) => {
+					CachedZoomLevel = Level;
+
+					if (
+						typeof document !== "undefined" &&
+						document.documentElement
+					) {
+						document.documentElement.style.setProperty(
+							"--zoom-level",
+
+							String(Level),
+						);
+					}
+
+					void InvokeWindowZoom(Channel.WindowSetZoom, [Level]).catch(
+						() => {},
+					);
 				},
 			},
 
@@ -283,7 +276,6 @@ let Pending: Promise<void> | undefined;
  * is set only once the globals are attached.
  */
 export default function Install(): Promise<void> {
-
 	if (typeof window === "undefined") return Promise.resolve();
 
 	const Flag = window as unknown as { polyfillInstalled?: boolean };

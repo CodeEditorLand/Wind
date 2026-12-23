@@ -31,7 +31,6 @@ const InvokeMountain = async (
 
 	Params: unknown[],
 ): Promise<unknown> => {
-
 	try {
 		return await (
 			TauriInvoke as unknown as (
@@ -51,7 +50,6 @@ const InvokeTauri = async (
 
 	Args: Record<string, unknown>,
 ): Promise<unknown> => {
-
 	try {
 		return await (
 			TauriInvoke as unknown as (
@@ -67,7 +65,6 @@ const InvokeTauri = async (
 
 /** Mountain method names for the dialog channel methods the workbench calls. */
 const DialogMethods: Readonly<Record<string, string>> = {
-
 	"dialog:showOpenDialog": "UserInterface.ShowOpenDialog",
 
 	"dialog:showSaveDialog": "UserInterface.ShowSaveDialog",
@@ -79,7 +76,6 @@ const DialogMethods: Readonly<Record<string, string>> = {
 
 /** Status-bar methods mapped onto the `$statusBar:*` effects Mountain actually implements. */
 const StatusBarMethods: Readonly<Record<string, string>> = {
-
 	"statusbar:create": "$statusBar:set-entry",
 
 	"statusbar:dispose": "$statusBar:dispose-entry",
@@ -102,16 +98,20 @@ const StatusBarMethods: Readonly<Record<string, string>> = {
  * argument is unwrapped so `$statusBar:set-entry` sees `{ id, text, ... }`
  * (the shape `EntryFromParameters` reads); positional arrays pass through.
  */
-const ForwardStatusBar = (Method: string, Params: unknown[]): Promise<unknown> => {
+const ForwardStatusBar = (
+	Method: string,
 
-	const Target = StatusBarMethods[Method] ?? `$statusBar:${Method.slice("statusbar:".length)}`;
+	Params: unknown[],
+): Promise<unknown> => {
+	const Target =
+		StatusBarMethods[Method] ??
+		`$statusBar:${Method.slice("statusbar:".length)}`;
 
 	const Unwrapped =
 		Params.length === 1 &&
 		Params[0] !== null &&
 		typeof Params[0] === "object" &&
 		!Array.isArray(Params[0])
-
 			? Params[0]
 			: Params;
 
@@ -144,11 +144,8 @@ const ForwardStatusBarMessage = (
 
 /** Map the swallowed `theme:*` / `workbenchTheme:*` families onto Mountain's `themes:*` handlers. */
 const ForwardTheme = (Method: string, Params: unknown[]): Promise<unknown> => {
-
 	const Suffix = Method.startsWith("workbenchTheme:")
-
 		? Method.slice("workbenchTheme:".length)
-
 		: Method.slice("theme:".length);
 
 	return InvokeMountain(`themes:${Suffix}`, Params);
@@ -156,13 +153,17 @@ const ForwardTheme = (Method: string, Params: unknown[]): Promise<unknown> => {
 
 /** Register the Mountain-forwarding handlers for swallowed workbench families. */
 export default function RegisterServiceRedirects(): void {
-
 	for (const Pattern of [
 		"configuration:",
+
 		"keybinding:",
+
 		"notification:",
+
 		"product:",
+
 		"extensionGallery:",
+
 		"extensionsGallery:",
 	]) {
 		RedirectBus.register({
