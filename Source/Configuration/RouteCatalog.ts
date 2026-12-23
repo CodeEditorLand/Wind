@@ -12,8 +12,8 @@
  *   `legacy` | `deprecated`) and `Notes` naming the Mountain/Rest contract.
  * - Every entry is preserved as a mapping (nothing deleted); an entry whose
  *   shape is constrained by a route invariant carries the constraint in
- *   `Notes` (e.g. R34 headless worker maps to the R33 headless shape until the
- *   Workbench=Server invariant admits `WebWorker`).
+ *   `Notes` (e.g. R17 keeps the invalid TauriIPC server shape and is refused by
+ *   `ValidateRoute`).
  * - `ResolveRoute({ LandRoute: "R30" })` resolves the catalog shape through
  *   the single Route manifest; `CatalogEntry` shapes pass `ValidateRoute`.
  * - `MUST` keep ids unique and `R1`..`R43` complete; `Test/RouteFamilies.test.ts`
@@ -670,10 +670,10 @@ export const RouteCatalog: Readonly<Record<string, CatalogEntry>> = {
 	R34: {
 		ID: "R34",
 
-		Notes: "Headless WebWorker extension host: mapped to the R33 headless shape until the Workbench=Server invariant admits `ExtensionHost=WebWorker`; preserved as a mapping.",
+		Notes: "Headless WebWorker extension host: Shell Node, Workbench None, Transport None, Compile Static,ExtensionHostWorker; matches the HeadlessWorker preset.",
 
 		Shape: {
-			Compile: ["ExtensionHostWorker"],
+			Compile: ["Static", "ExtensionHostWorker"],
 
 			ExtensionHost: "WebWorker",
 

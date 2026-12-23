@@ -4,18 +4,22 @@
 observed/classified `RouteState` rows and generated contracts; never reads
 `Research/Keys`, driver crates or `Research/` artifacts; boundary audited by
 `Maintain::Boundary` (`MaintainBoundary` / `ElementBoundary` gates) and the
-local gates `Test/Boundary.test.ts` (10), `Test/Tiles.test.ts` (5),
-`Test/Bridge.test.ts` (10), `Test/MainProcessService.test.ts` (6),
+local gates `Test/Boundary.test.ts` (9), `Test/Tiles.test.ts` (5),
+`Test/Bridge.test.ts` (12), `Test/MainProcessService.test.ts` (8),
 `Test/Preload.test.ts` (6), `Test/Install.test.ts` (5),
-`Test/FileSystem.test.ts` (6), `Test/Workbench.test.ts` (7),
+`Test/FileSystem.test.ts` (7), `Test/Workbench.test.ts` (7),
 `Test/MistTransport.test.ts` (8), `Test/Shim.test.ts` (4),
-`Test/ShimInterceptors.test.ts` (5), `Test/Types.test.ts` (4),
+`Test/ShimInterceptors.test.ts` (3), `Test/Types.test.ts` (4),
 `Test/Tier.test.ts` (5), `Test/ResolveConfiguration.test.ts` (3),
-`Test/Consumers.test.ts` (3), `Test/Route.test.ts` (10),
-`Test/TauriChannelClient.test.ts` (3), `Test/RouteFamilies.test.ts` (10),
-`Test/RouteParity.test.ts` (5), `Test/ServerWebSocketClient.test.ts` (4),
-`Test/WebSocketTier.test.ts` (4), `Test/EmbeddedAssets.test.ts` (2),
-`Test/OfflineCache.test.ts` (4), `Test/RendererRegistry.test.ts` (5) and
+`Test/Consumers.test.ts` (3), `Test/Defines.test.ts` (2), `Test/Route.test.ts`
+(11), `Test/RouteTier.test.ts` (3), `Test/RouteFamilies.test.ts` (11),
+`Test/RouteParity.test.ts` (6), `Test/VariantProfiles.test.ts` (5),
+`Test/TauriChannelClient.test.ts` (3), `Test/ServerWebSocketClient.test.ts` (4),
+`Test/WebSocketTier.test.ts` (4), `Test/EmbeddedAssets.test.ts` (1),
+`Test/OfflineCache.test.ts` (4), `Test/RendererRegistry.test.ts` (5),
+`Test/NoopChannels.test.ts` (4), `Test/Redirects.test.ts` (4),
+`Test/KnowledgeEnvironment.test.ts` (3), `Test/TransportCodec.test.ts` (6),
+`Test/GrpcChannelClient.test.ts` (9), `Test/VineGrpcRoute.test.ts` (5) and
 `Test/DisposableLeakTracker.test.ts` (5).
 
 <table>
@@ -88,7 +92,12 @@ assumes it is running against, and translates that surface onto `Tauri`:
   `land-preload-ready`.
 - **Transport** - `TauriMainProcessService` implements `IMainProcessService` and
   `IChannel` over the `MountainIPCInvoke` Tauri command, and maps channel
-  subscriptions onto `sky://` Tauri events through `ChannelEventBridge`.
+  subscriptions onto `sky://` Tauri events through `ChannelEventBridge`. The
+  `MountainDispatch` seam keeps that Tauri invoke as the default;
+  `GrpcChannelClient` is selected only for `Transport=VineGRPC|VineGRPCWeb`
+  (`RendererService.Call`/`Notify`/`Cancel`/`OpenStream`/`Watch`, `NativeH2` for
+  Node and `ConnectWeb` for Browser/Tauri webviews) over the one shared
+  `Transport/Codec.ts` proto3 codec.
 - **Routing** - `ResolveRoute` maps a channel id to the wire prefix declared by
   the generated `Channel` registry; `TierIPC` and the per-subsystem `Tier*`
   settings decide whether a prefix is served by `Mountain`, by `Cocoon` through
@@ -379,7 +388,12 @@ Wind/
 │   │   ├── Generated/IPCStat.ts
 │   │   ├── Correlation.ts
 │   │   ├── DisposableLeakTracker.ts
+│   │   ├── GrpcChannelClient.ts
 │   │   ├── MistWebSocketTransport.ts
+│   │   ├── OfflineCache.ts
+│   │   ├── RendererRegistry.ts
+│   │   ├── ServerWebSocketClient.ts
+│   │   ├── TauriChannelClient.ts
 │   │   └── TauriMainProcessService.ts
 │   ├── Shim/                       # AsyncProxy.ts, EventInterceptor.ts, Gate.ts, IPCInterceptor.ts,
 │   │                               # NetworkProxy.ts, RedirectBus.ts, SwallowMap.ts, Type.ts
@@ -389,6 +403,7 @@ Wind/
 │   │   │                           # SandboxNodeProcess.ts, IPCMessagePort.ts, IPCRenderer.ts,
 │   │   │                           # ProcessEnvironment.ts, WebFrame.ts, WebUtils.ts
 │   │   └── Type/                   # IPCMessage.ts, IPCRendererEvent.ts
+│   ├── Transport/                  # Codec.ts, MountainDispatch.ts, Generated/Manifest.ts
 │   ├── Workbench/                  # Implementation/, Interface/, Type/, index.ts
 │   ├── Preload.ts
 │   ├── Run.sh                     # Dev-loop wrapper for prepublishOnly.sh

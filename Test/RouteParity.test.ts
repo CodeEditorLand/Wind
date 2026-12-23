@@ -6,7 +6,7 @@
  * ## Contract
  *
  * - `profiles cover Water, Mountain and land-config`: every `Profile/<name>` row
- *   in `Water/Target/Routes.json` (at least 35; currently 35), every `PROFILES` row in
+ *   in `Water/Target/Routes.json` (39), every `PROFILES` row in
  *   `Element/Mountain/Configuration/Source/Route.rs` (39) and every profile in
  *   `Land/.vscode/land-config.json` (9) exists in Wind's `Profiles`; Wind's
  *   extras (`release-server`, `release-sidecar`, `release-minimal`) are
@@ -34,8 +34,8 @@
  *
  * - Reads the repository tree and the built `Target/Configuration` modules; it
  *   does not regenerate `Water/Target/Routes.json` (Water owns it).
- * - Water's `Routes.json` may lag Mountain by a profile (its counts say 35
- *   while `Route.rs` now lists 39); the gate requires Wind to cover both.
+ * - The gate reads Water's `Routes.json` when present and requires Wind to
+ *   cover both Water and Mountain's 39 profiles.
  */
 
 import fs from "node:fs";
@@ -194,9 +194,9 @@ describe("Wind Route parity", () => {
 			).matchAll(/^		"([^"]+)": \{/gm),
 		).map((Match) => Match[1]!);
 
-		expect(Mountain.length, "Mountain PROFILES").toBeGreaterThanOrEqual(35);
+		expect(Mountain.length, "Mountain PROFILES").toBe(39);
 
-		expect(WaterNames.length, "Water profiles").toBeGreaterThanOrEqual(35);
+		expect(WaterNames.length, "Water profiles").toBe(39);
 
 		expect(
 			ConfigNames.length,
