@@ -16,7 +16,7 @@
 import Channel from "../../IPC/Channel.js";
 
 /** Mountain IPC command names keyed by file-system operation. */
-export const MountainCommands = {
+const Value = {
 	COPY: Channel.FileCopy,
 
 	DELETE: Channel.FileDelete,
@@ -52,3 +52,5 @@ export const MountainCommands = {
 
 	WRITEBINARY: Channel.FileWriteBinary,
 } as const;
+
+export default Value;

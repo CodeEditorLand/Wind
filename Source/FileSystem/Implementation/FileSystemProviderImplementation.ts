@@ -11,7 +11,7 @@
  * - Default export `FileSystemProvider` is built by `buildFileSystemService()`: URI-string methods parse via `URI.parse`, call `MountainFileSystemProvider`, and rethrow failures through `toFileSystemProviderError`.
  * - Every Mountain call goes through `TauriInvoke("MountainIPCInvoke", { method, params })`; `params` is the single argument when one is passed, otherwise the argument array.
  * - `writeFile` sends the bytes as `{ buffer: number[] }` so binary content survives; `writeBinary` sends `{ buffer: number[] }` over `file:writeBinary` and `readBinary` decodes `file:readBinary`'s `{ buffer: <base64> }` envelope; `mkdir` defaults `recursive` to `true`; `exists` sends `file:exists` and returns `result === true`; `rename` sends `file:rename` with source and destination paths; `renameFileAtomic` sends `file:renameFileAtomic` with `{ overwrite }` (default `true`); `realpath` sends `file:realpath` and revives the returned URI components; `watch` registers via `WATCH` with `excludes: []` and `recursive: options?.recursive ?? true`, and `dispose()` sends `UNWATCH` once with the returned token.
- * - `MountainCommands` is re-exported.
+ * - `MountainCommands` lives in `Implementation/MountainCommands.ts`.
  *
  * ## Limits
  *
@@ -22,13 +22,13 @@
 
 import { invoke as TauriInvoke } from "@tauri-apps/api/core";
 
-import {
-	InvalidPathError,
-	toFileSystemProviderError,
-	UnknownFileSystemError,
-} from "../Error/FileSystemProviderError";
+import InvalidPathError from "../Error/FileSystemProviderError/Class/InvalidPathError.js";
 
-import type { FileSystemProviderService } from "../Interface/FileSystemProvider";
+import toFileSystemProviderError from "../Error/FileSystemProviderError/Conversion/toFileSystemProviderError.js";
+
+import UnknownFileSystemError from "../Error/FileSystemProviderError/Class/UnknownFileSystemError.js";
+
+import type FileSystemProviderService from "../Interface/FileSystemProvider.js";
 
 import type {
 	IDisposable,
@@ -37,11 +37,11 @@ import type {
 	IWatchOptions,
 } from "../Type/FileSystemType";
 
-import { FileType } from "../Type/FileType";
+import FileType from "../Type/FileType.js";
 
-import { URI } from "../Type/URI.js";
+import URI from "../Type/URI.js";
 
-import { MountainCommands } from "./MountainCommands.js";
+import MountainCommands from "./MountainCommands.js";
 
 // ============================================================================
 // Mountain IPC Commands
@@ -744,11 +744,5 @@ function buildFileSystemService(): FileSystemProviderService {
 
 /** Singleton FileSystemProvider service wired to Tauri IPC. */
 const FileSystemProvider = buildFileSystemService();
-
-// ============================================================================
-// Exports
-// ============================================================================
-
-export { MountainCommands };
 
 export default FileSystemProvider;
