@@ -38,46 +38,8 @@
  * single request boundary.
  */
 
-import type { CancellationTokenLike } from "../Service/Correlation.js";
+export type { default as MountainDispatchOptions } from "./MountainDispatch/MountainDispatchOptions.js";
 
-/** Where a caller's abandonment can come from. */
-export interface MountainDispatchOptions {
-	readonly Signal?: AbortSignal;
+export type { default as MountainDispatchSubscription } from "./MountainDispatch/MountainDispatchSubscription.js";
 
-	readonly Token?: CancellationTokenLike;
-
-	readonly TimeoutMs?: number;
-}
-
-/** One event subscription returned by a dispatch. */
-export interface MountainDispatchSubscription {
-	dispose(): void;
-}
-
-/** The request boundary from Wind's channel bridge to Mountain. */
-export interface MountainDispatch {
-	/** Send one request and resolve its result. */
-	Request<T = unknown>(
-		Method: string,
-
-		Params: unknown[],
-
-		Options?: MountainDispatchOptions,
-	): Promise<T>;
-
-	/** Whether this dispatch can send requests right now. */
-	Available?(): boolean;
-
-	/** Fire-and-forget notification (when the transport has one). */
-	Notify?(Method: string, Params?: unknown[]): Promise<void>;
-
-	/** Subscribe to one event channel (when the transport has one). */
-	Listen?(
-		Event: string,
-
-		Handler: (Payload: unknown) => void,
-	): MountainDispatchSubscription;
-
-	/** Release transport resources. */
-	Dispose?(): void;
-}
+export type { default as MountainDispatch } from "./MountainDispatch/MountainDispatch.js";
