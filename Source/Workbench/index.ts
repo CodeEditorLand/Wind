@@ -18,16 +18,15 @@
 // Service
 // ============================================================================
 
-export {
-	default,
-	WorkbenchIntegration,
-} from "./Implementation/WorkbenchIntegrationImplementation.js";
+export { default } from "./Implementation/WorkbenchIntegrationImplementation.js";
+
+export { default as WorkbenchIntegration } from "./Implementation/WorkbenchIntegrationImplementation.js";
 
 // ============================================================================
 // Interface
 // ============================================================================
 
-export type { WorkbenchIntegrationService } from "./Interface/WorkbenchIntegrationService.js";
+export type { default as WorkbenchIntegrationService } from "./Interface/WorkbenchIntegrationService.js";
 
 // ============================================================================
 // Types
