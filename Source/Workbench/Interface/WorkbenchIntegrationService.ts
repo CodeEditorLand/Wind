@@ -35,7 +35,7 @@ import type {
  * Service interface for VSCode workbench integration.
  * Manages the lifecycle of integrating Mountain's file system provider with VSCode.
  */
-export interface WorkbenchIntegrationService {
+export default interface Interface {
 	/**
 	 * Initialize workbench integration.
 	 * Waits for the workbench to be ready, optionally marks default providers
