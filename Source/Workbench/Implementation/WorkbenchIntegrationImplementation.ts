@@ -25,9 +25,9 @@ import FileSystemProvider from "../../FileSystem/Implementation/FileSystemProvid
 
 import type { IDisposable } from "../../FileSystem/Type/FileSystemType.js";
 
-import { URI } from "../../FileSystem/Type/URI.js";
+import URI from "../../FileSystem/Type/URI.js";
 
-import type { WorkbenchIntegrationService } from "../Interface/WorkbenchIntegrationService.js";
+import type WorkbenchIntegrationService from "../Interface/WorkbenchIntegrationService.js";
 
 import {
 	WorkbenchIntegrationError,
@@ -689,11 +689,5 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 
 /** The singleton workbench integration service. */
 const WorkbenchIntegration = buildWorkbenchIntegrationService();
-
-// ============================================================================
-// Exports
-// ============================================================================
-
-export { WorkbenchIntegration };
 
 export default WorkbenchIntegration;
