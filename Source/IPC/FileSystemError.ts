@@ -26,78 +26,8 @@
  * mapping in each relay.
  */
 
-/** VS Code `FileSystemProviderErrorCode` token names (values, not keys). */
-export interface FileSystemErrorMark {
-	readonly name: string;
+export type { default as FileSystemErrorMark } from "./FileSystemError/FileSystemErrorMark.js";
 
-	readonly code: string;
+export { default as ClassifyFileSystemError } from "./FileSystemError/ClassifyFileSystemError.js";
 
-	readonly fileOperationResult: number;
-}
-
-/** Classify a Mountain error message, or `null` when it is not a filesystem error. */
-export function ClassifyFileSystemError(
-	Message: string,
-): FileSystemErrorMark | null {
-	if (
-		Message.includes("No such file or directory") ||
-		Message.includes("ENOENT") ||
-		Message.includes("not found")
-	) {
-		return {
-			code: "FileNotFound",
-
-			fileOperationResult: 1,
-
-			name: "EntryNotFound (FileSystemError)",
-		};
-	}
-
-	if (Message.includes("Permission denied") || Message.includes("EACCES")) {
-		return {
-			code: "NoPermissions",
-
-			fileOperationResult: 6,
-
-			name: "NoPermissions (FileSystemError)",
-		};
-	}
-
-	if (Message.includes("File exists") || Message.includes("EEXIST")) {
-		return {
-			code: "FileExists",
-
-			fileOperationResult: 4,
-
-			name: "EntryExists (FileSystemError)",
-		};
-	}
-
-	return null;
-}
-
-/** Stamp the classified filesystem error fields on `Cause` (or a string error). */
-export function MarkFileSystemError<T>(Cause: T): T {
-	const Message: string =
-		Cause instanceof Error
-			? Cause.message
-			: typeof Cause === "string"
-				? Cause
-				: String(Cause);
-
-	const Mark = ClassifyFileSystemError(Message);
-
-	if (Mark === null) {
-		return Cause;
-	}
-
-	const Wrapped: any = Cause instanceof Error ? Cause : new Error(Message);
-
-	Wrapped.name = Mark.name;
-
-	Wrapped.code = Mark.code;
-
-	Wrapped.fileOperationResult = Mark.fileOperationResult;
-
-	return Wrapped as T;
-}
+export { default as MarkFileSystemError } from "./FileSystemError/MarkFileSystemError.js";

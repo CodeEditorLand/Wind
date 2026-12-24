@@ -430,7 +430,9 @@ for (const [Channel, Events] of Object.entries(ExtraRows)) {
 	}
 }
 
-export const ChannelEventBridge: Record<
+const Value: Record<
 	string,
 	Record<string, ChannelEventBridgeEntry>
 > = Bridge;
+
+export default Value;
