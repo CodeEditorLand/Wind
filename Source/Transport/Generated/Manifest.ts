@@ -136,7 +136,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "cocoon:extensionHostMessage",
-			"Module": "Cocoon::ExtensionHostMessage",
+			"Module": "ExtensionManagement::Cocoon::ExtensionHostMessage",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/cocoon",
@@ -164,7 +164,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "cocoon:notify",
-			"Module": "Cocoon::Notify",
+			"Module": "ExtensionManagement::Cocoon::Notify",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/cocoon",
@@ -192,7 +192,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "cocoon:request",
-			"Module": "Cocoon::Request",
+			"Module": "ExtensionManagement::Cocoon::Request",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/cocoon",
@@ -220,7 +220,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "commands:execute",
-			"Module": "Commands::Execute",
+			"Module": "Dispatch::Commands::Execute",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/commands",
@@ -248,7 +248,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "commands:getAll",
-			"Module": "Commands::GetAll",
+			"Module": "Dispatch::Commands::GetAll",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/commands",
@@ -276,7 +276,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "configuration:get",
-			"Module": "Configuration::Get",
+			"Module": "Editor::Configuration::Get",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/configuration",
@@ -360,7 +360,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "configuration:update",
-			"Module": "Configuration::Update",
+			"Module": "Editor::Configuration::Update",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/configuration",
@@ -388,7 +388,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "decorations:clear",
-			"Module": "UI::DecorationsClear",
+			"Module": "Editor::UI::Decorations::DecorationsClear",
 			"Function": "Fn"
 		},
 		"EffectClaim": {
@@ -420,7 +420,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "decorations:get",
-			"Module": "UI::DecorationsGet",
+			"Module": "Editor::UI::Decorations::DecorationsGet",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/decorations",
@@ -448,7 +448,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "decorations:getMany",
-			"Module": "UI::DecorationsGetMany",
+			"Module": "Editor::UI::Decorations::DecorationsGetMany",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/decorations",
@@ -476,7 +476,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "decorations:set",
-			"Module": "UI::DecorationsSet",
+			"Module": "Editor::UI::Decorations::DecorationsSet",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/decorations",
@@ -536,7 +536,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "encryption:decrypt",
-			"Module": "Encryption::Decrypt",
+			"Module": "Shared::Encryption::Decrypt",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/encryption",
@@ -564,7 +564,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "encryption:encrypt",
-			"Module": "Encryption::Encrypt",
+			"Module": "Shared::Encryption::Encrypt",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/encryption",
@@ -592,7 +592,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "environment:get",
-			"Module": "Configuration::EnvironmentGet",
+			"Module": "Editor::Configuration::EnvironmentGet",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/environment",
@@ -648,7 +648,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "extensionhostdebugservice:close",
-			"Module": "ExtensionHost::DebugServiceClose",
+			"Module": "ExtensionManagement::ExtensionHost::DebugServiceClose::Dispatch::Fn",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/extensionhostdebugservice",
@@ -676,7 +676,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "extensionhostdebugservice:reload",
-			"Module": "ExtensionHost::DebugServiceReload",
+			"Module": "ExtensionManagement::ExtensionHost::DebugServiceReload::Dispatch::Fn",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/extensionhostdebugservice",
@@ -732,7 +732,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "extensionLock:acquire",
-			"Module": "ExtensionLock::Acquire",
+			"Module": "ExtensionManagement::ExtensionLock::Acquire::Dispatch::Fn",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/extensionLock",
@@ -760,7 +760,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "extensionLock:release",
-			"Module": "ExtensionLock::Release",
+			"Module": "ExtensionManagement::ExtensionLock::Release::Fn",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/extensionLock",
@@ -880,7 +880,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "extensions:get",
-			"Module": "Extensions::ExtensionsGet",
+			"Module": "ExtensionManagement::Extensions::ExtensionsGet",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/extensions",
@@ -908,7 +908,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "extensions:getAll",
-			"Module": "Extensions::ExtensionsGetAll",
+			"Module": "ExtensionManagement::Extensions::ExtensionsGetAll",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/extensions",
@@ -992,7 +992,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "extensions:getInstalled",
-			"Module": "Extensions::ExtensionsGetInstalled",
+			"Module": "ExtensionManagement::Extensions::ExtensionsGetInstalled::Dispatch::Fn",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/extensions",
@@ -1188,7 +1188,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "extensions:isActive",
-			"Module": "Extensions::ExtensionsIsActive",
+			"Module": "ExtensionManagement::Extensions::ExtensionsIsActive",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/extensions",
@@ -1440,7 +1440,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "extension:zIP",
-			"Module": "Extension::ExtensionZIP",
+			"Module": "ExtensionManagement::Extension::ExtensionZIP::Fn",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/extension",
@@ -1524,7 +1524,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "file:copy",
-			"Module": "FileSystem::Managed::FileCopy",
+			"Module": "Native::FileSystem::Managed::Write::FileCopy",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/file",
@@ -1552,7 +1552,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "file:delete",
-			"Module": "FileSystem::Managed::FileDelete",
+			"Module": "Native::FileSystem::Managed::Write::FileDelete",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/file",
@@ -1580,7 +1580,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "file:exists",
-			"Module": "FileSystem::Managed::FileExists",
+			"Module": "Native::FileSystem::Managed::Read::FileExists",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/file",
@@ -1608,7 +1608,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "file:mkdir",
-			"Module": "FileSystem::Managed::FileMkdir",
+			"Module": "Native::FileSystem::Managed::Write::FileMkdir",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/file",
@@ -1636,7 +1636,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "file:move",
-			"Module": "FileSystem::Managed::FileMove",
+			"Module": "Native::FileSystem::Managed::Write::FileMove",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/file",
@@ -1692,7 +1692,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "file:read",
-			"Module": "FileSystem::Managed::FileRead",
+			"Module": "Native::FileSystem::Managed::Read::FileRead",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/file",
@@ -1720,7 +1720,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "file:readBinary",
-			"Module": "FileSystem::Managed::FileReadBinary",
+			"Module": "Native::FileSystem::Managed::Read::FileReadBinary",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/file",
@@ -1748,7 +1748,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "file:readdir",
-			"Module": "FileSystem::Managed::FileReaddir",
+			"Module": "Native::FileSystem::Managed::Read::FileReaddir",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/file",
@@ -1808,7 +1808,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "file:realpath",
-			"Module": "FileSystem::Native::FileRealpath",
+			"Module": "Native::FileSystem::Native::File::FileRealpath",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/file",
@@ -1864,7 +1864,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "file:stat",
-			"Module": "FileSystem::Managed::FileStat",
+			"Module": "Native::FileSystem::Managed::Read::FileStat",
 			"Function": "Fn"
 		},
 		"EffectClaim": {
@@ -1896,7 +1896,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "file:unwatch",
-			"Module": "FileSystem::Native::FileUnwatch",
+			"Module": "Native::FileSystem::Native::File::FileUnwatch",
 			"Function": "Fn"
 		},
 		"EffectClaim": {
@@ -1928,7 +1928,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "file:watch",
-			"Module": "FileSystem::Native::FileWatch",
+			"Module": "Native::FileSystem::Native::File::FileWatch::Fn",
 			"Function": "Fn"
 		},
 		"EffectClaim": {
@@ -1960,7 +1960,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "file:write",
-			"Module": "FileSystem::Managed::FileWrite",
+			"Module": "Native::FileSystem::Managed::Write::FileWrite",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/file",
@@ -1988,7 +1988,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "file:writeBinary",
-			"Module": "FileSystem::Managed::FileWriteBinary",
+			"Module": "Native::FileSystem::Managed::Write::FileWriteBinary",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/file",
@@ -2380,7 +2380,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "history:canGoBack",
-			"Module": "Navigation::HistoryCanGoBack",
+			"Module": "Workspace::Navigation::History::HistoryCanGoBack",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/history",
@@ -2408,7 +2408,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "history:canGoForward",
-			"Module": "Navigation::HistoryCanGoForward",
+			"Module": "Workspace::Navigation::History::HistoryCanGoForward",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/history",
@@ -2436,7 +2436,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "history:clear",
-			"Module": "Navigation::HistoryClear",
+			"Module": "Workspace::Navigation::History::HistoryClear",
 			"Function": "Fn"
 		},
 		"EffectClaim": {
@@ -2468,7 +2468,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "history:getStack",
-			"Module": "Navigation::HistoryGetStack",
+			"Module": "Workspace::Navigation::History::HistoryGetStack",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/history",
@@ -2496,7 +2496,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "history:goBack",
-			"Module": "Navigation::HistoryGoBack",
+			"Module": "Workspace::Navigation::History::HistoryGoBack",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/history",
@@ -2524,7 +2524,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "history:goForward",
-			"Module": "Navigation::HistoryGoForward",
+			"Module": "Workspace::Navigation::History::HistoryGoForward",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/history",
@@ -2552,7 +2552,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "history:push",
-			"Module": "Navigation::HistoryPush",
+			"Module": "Workspace::Navigation::History::HistoryPush",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/history",
@@ -2580,7 +2580,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "keybinding:add",
-			"Module": "UI::KeybindingAdd",
+			"Module": "Editor::UI::Keybinding::KeybindingAdd",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/keybinding",
@@ -2608,7 +2608,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "keybinding:evaluateWhen",
-			"Module": "UI::KeybindingEvaluateWhen",
+			"Module": "Editor::UI::Keybinding::KeybindingEvaluateWhen",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/keybinding",
@@ -2636,7 +2636,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "keybinding:getAll",
-			"Module": "UI::KeybindingGetAll",
+			"Module": "Editor::UI::Keybinding::KeybindingGetAll",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/keybinding",
@@ -2664,7 +2664,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "keybinding:lookup",
-			"Module": "UI::KeybindingLookup",
+			"Module": "Editor::UI::Keybinding::KeybindingLookup",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/keybinding",
@@ -2692,7 +2692,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "keybinding:remove",
-			"Module": "UI::KeybindingRemove",
+			"Module": "Editor::UI::Keybinding::KeybindingRemove",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/keybinding",
@@ -2720,7 +2720,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "keybinding:resolve",
-			"Module": "UI::KeybindingResolve",
+			"Module": "Editor::UI::Keybinding::KeybindingResolve::Fn",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/keybinding",
@@ -2748,7 +2748,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "label:getBase",
-			"Module": "Navigation::LabelGetBase",
+			"Module": "Workspace::Navigation::Label::LabelGetBase",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/label",
@@ -2776,7 +2776,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "label:getUri",
-			"Module": "Navigation::LabelGetURI",
+			"Module": "Workspace::Navigation::Label::LabelGetURI",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/label",
@@ -2804,7 +2804,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "label:getWorkspace",
-			"Module": "Navigation::LabelGetWorkSpace",
+			"Module": "Workspace::Navigation::Label::LabelGetWorkSpace",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/label",
@@ -2832,7 +2832,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "lifecycle:advancePhase",
-			"Module": "Lifecycle::LifecycleAdvancePhase",
+			"Module": "Workspace::Lifecycle::LifecycleAdvancePhase",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/lifecycle",
@@ -2860,7 +2860,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "lifecycle:getPhase",
-			"Module": "UI::LifecycleGetPhase",
+			"Module": "Editor::UI::Lifecycle::LifecycleGetPhase",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/lifecycle",
@@ -2888,7 +2888,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "lifecycle:requestShutdown",
-			"Module": "UI::LifecycleRequestShutdown",
+			"Module": "Editor::UI::Lifecycle::LifecycleRequestShutdown",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/lifecycle",
@@ -2944,7 +2944,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "lifecycle:whenPhase",
-			"Module": "UI::LifecycleWhenPhase",
+			"Module": "Editor::UI::Lifecycle::LifecycleWhenPhase",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/lifecycle",
@@ -3508,7 +3508,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "model:close",
-			"Module": "Model::ModelClose",
+			"Module": "Editor::Model::Document::ModelClose",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/model",
@@ -3536,7 +3536,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "model:get",
-			"Module": "Model::ModelGet",
+			"Module": "Editor::Model::Document::ModelGet",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/model",
@@ -3564,7 +3564,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "model:getAll",
-			"Module": "Model::ModelGetAll",
+			"Module": "Editor::Model::Document::ModelGetAll",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/model",
@@ -3592,7 +3592,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "model:open",
-			"Module": "Model::ModelOpen",
+			"Module": "Editor::Model::Document::ModelOpen",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/model",
@@ -3620,7 +3620,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "model:revert",
-			"Module": "Model::ModelRevert",
+			"Module": "Editor::Model::Document::ModelRevert",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/model",
@@ -3648,7 +3648,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "model:setEncoding",
-			"Module": "Model::ModelSetEncoding",
+			"Module": "Editor::Model::Document::ModelSetEncoding",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/model",
@@ -3676,7 +3676,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "model:setReadonly",
-			"Module": "Model::ModelSetReadonly",
+			"Module": "Editor::Model::Document::ModelSetReadonly",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/model",
@@ -3704,7 +3704,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "model:updateContent",
-			"Module": "Model::ModelUpdateContent",
+			"Module": "Editor::Model::Document::ModelUpdateContent::Fn",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/model",
@@ -3788,7 +3788,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:closeWindow",
-			"Module": "NativeHost::CloseWindow",
+			"Module": "Native::NativeHost::Window::Chrome::CloseWindow",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/nativeHost",
@@ -3816,7 +3816,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:getEnvironmentPaths",
-			"Module": "NativeHost::GetEnvironmentPaths",
+			"Module": "Native::NativeHost::Host::Info::GetEnvironmentPaths",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/nativeHost",
@@ -3844,7 +3844,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:getWebSocketConfig",
-			"Module": "NativeHost::GetWebSocketConfig",
+			"Module": "Native::NativeHost::Host::Info::GetWebSocketConfig",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/nativeHost",
@@ -3928,7 +3928,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "notification:endProgress",
-			"Module": "UI::NotificationEndProgress",
+			"Module": "Editor::UI::Notification::NotificationEndProgress",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/notification",
@@ -3956,7 +3956,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "notification:show",
-			"Module": "UI::NotificationShow",
+			"Module": "Editor::UI::Notification::NotificationShow",
 			"Function": "Fn"
 		},
 		"EffectClaim": {
@@ -3988,7 +3988,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "notification:showProgress",
-			"Module": "UI::NotificationShowProgress",
+			"Module": "Editor::UI::Notification::NotificationShowProgress",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/notification",
@@ -4016,7 +4016,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "notification:updateProgress",
-			"Module": "UI::NotificationUpdateProgress",
+			"Module": "Editor::UI::Notification::NotificationUpdateProgress",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/notification",
@@ -4044,7 +4044,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "output:append",
-			"Module": "Output::OutputAppend",
+			"Module": "Editor::Output::OutputAppend",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/output",
@@ -4072,7 +4072,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "output:appendLine",
-			"Module": "Output::OutputAppendLine",
+			"Module": "Editor::Output::OutputAppendLine",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/output",
@@ -4100,7 +4100,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "output:clear",
-			"Module": "Output::OutputClear",
+			"Module": "Editor::Output::OutputClear",
 			"Function": "Fn"
 		},
 		"EffectClaim": {
@@ -4132,7 +4132,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "output:create",
-			"Module": "Output::OutputCreate",
+			"Module": "Editor::Output::OutputCreate",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/output",
@@ -4160,7 +4160,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "output:dispose",
-			"Module": "Output::OutputDispose",
+			"Module": "Editor::Output::OutputDispose",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/output",
@@ -4188,7 +4188,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "output:replace",
-			"Module": "Output::OutputReplace",
+			"Module": "Editor::Output::OutputReplace",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/output",
@@ -4216,7 +4216,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "output:show",
-			"Module": "Output::OutputShow",
+			"Module": "Editor::Output::OutputShow",
 			"Function": "Fn"
 		},
 		"EffectClaim": {
@@ -4360,7 +4360,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "progress:begin",
-			"Module": "UI::ProgressBegin",
+			"Module": "Editor::UI::Progress::ProgressBegin",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/progress",
@@ -4388,7 +4388,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "progress:end",
-			"Module": "UI::ProgressEnd",
+			"Module": "Editor::UI::Progress::ProgressEnd",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/progress",
@@ -4416,7 +4416,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "progress:report",
-			"Module": "UI::ProgressReport",
+			"Module": "Editor::UI::Progress::ProgressReport",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/progress",
@@ -4444,7 +4444,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "search:findFiles",
-			"Module": "Search::FindFiles",
+			"Module": "Editor::Search::FindFiles",
 			"Function": "Fn"
 		},
 		"EffectClaim": {
@@ -4476,7 +4476,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "search:findInFiles",
-			"Module": "Search::FindInFiles",
+			"Module": "Editor::Search::FindInFiles::Fn",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/search",
@@ -4588,7 +4588,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "storage:delete",
-			"Module": "Storage::StorageDelete",
+			"Module": "Editor::Storage::Operations::StorageDelete",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/storage",
@@ -4616,7 +4616,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "storage:get",
-			"Module": "Storage::StorageGet",
+			"Module": "Editor::Storage::Operations::StorageGet",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/storage",
@@ -4644,7 +4644,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "storage:getItems",
-			"Module": "Storage::StorageGetItems",
+			"Module": "Editor::Storage::Operations::StorageGetItems",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/storage",
@@ -4672,7 +4672,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "storage:isUsed",
-			"Module": "Storage::StorageIsUsed",
+			"Module": "Editor::Storage::Operations::StorageIsUsed::Fn",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/storage",
@@ -4700,7 +4700,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "storage:keys",
-			"Module": "Storage::StorageKeys",
+			"Module": "Editor::Storage::Operations::StorageKeys",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/storage",
@@ -4756,7 +4756,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "storage:set",
-			"Module": "Storage::StorageSet",
+			"Module": "Editor::Storage::Operations::StorageSet",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/storage",
@@ -4812,7 +4812,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "storage:updateItems",
-			"Module": "Storage::StorageUpdateItems",
+			"Module": "Editor::Storage::Operations::StorageUpdateItems",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/storage",
@@ -4896,7 +4896,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "quickInput:showInputBox",
-			"Module": "UI::QuickInputShowInputBox",
+			"Module": "Editor::UI::QuickInput::QuickInputShowInputBox",
 			"Function": "Fn"
 		},
 		"EffectClaim": {
@@ -4928,7 +4928,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "quickInput:showQuickPick",
-			"Module": "UI::QuickInputShowQuickPick",
+			"Module": "Editor::UI::QuickInput::QuickInputShowQuickPick",
 			"Function": "Fn"
 		},
 		"EffectClaim": {
@@ -4960,7 +4960,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "textFile:read",
-			"Module": "Model::TextfileRead",
+			"Module": "Editor::Model::Textfile::TextfileRead",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/textFile",
@@ -4988,7 +4988,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "textFile:write",
-			"Module": "Model::TextfileWrite",
+			"Module": "Editor::Model::Textfile::TextfileWrite",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/textFile",
@@ -5016,7 +5016,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "textFile:save",
-			"Module": "Model::TextfileSave",
+			"Module": "Editor::Model::Textfile::TextfileSave",
 			"Function": "Fn"
 		},
 		"EffectClaim": {
@@ -5048,7 +5048,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "workingCopy:getAllDirty",
-			"Module": "UI::WorkingCopyGetAllDirty",
+			"Module": "Editor::UI::WorkingCopy::WorkingCopyGetAllDirty",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/workingCopy",
@@ -5076,7 +5076,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "workingCopy:getDirtyCount",
-			"Module": "UI::WorkingCopyGetDirtyCount",
+			"Module": "Editor::UI::WorkingCopy::WorkingCopyGetDirtyCount",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/workingCopy",
@@ -5104,7 +5104,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "workingCopy:isDirty",
-			"Module": "UI::WorkingCopyIsDirty",
+			"Module": "Editor::UI::WorkingCopy::WorkingCopyIsDirty",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/workingCopy",
@@ -5132,7 +5132,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "workingCopy:setDirty",
-			"Module": "UI::WorkingCopySetDirty",
+			"Module": "Editor::UI::WorkingCopy::WorkingCopySetDirty",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/workingCopy",
@@ -5160,7 +5160,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "terminal:create",
-			"Module": "Terminal::TerminalCreate",
+			"Module": "Native::Terminal::Session::TerminalCreate",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/terminal",
@@ -5188,7 +5188,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "terminal:dispose",
-			"Module": "Terminal::TerminalDispose",
+			"Module": "Native::Terminal::Session::TerminalDispose",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/terminal",
@@ -5216,7 +5216,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "terminal:hide",
-			"Module": "Terminal::TerminalHide",
+			"Module": "Native::Terminal::Session::TerminalHide",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/terminal",
@@ -5244,7 +5244,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "terminal:sendText",
-			"Module": "Terminal::TerminalSendText",
+			"Module": "Native::Terminal::Session::TerminalSendText",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/terminal",
@@ -5272,7 +5272,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "terminal:show",
-			"Module": "Terminal::TerminalShow",
+			"Module": "Native::Terminal::Session::TerminalShow",
 			"Function": "Fn"
 		},
 		"EffectClaim": {
@@ -5472,7 +5472,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "themes:getActive",
-			"Module": "UI::ThemesGetActive",
+			"Module": "Editor::UI::Themes::ThemesGetActive",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/themes",
@@ -5528,7 +5528,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "themes:list",
-			"Module": "UI::ThemesList",
+			"Module": "Editor::UI::Themes::ThemesList",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/themes",
@@ -5556,7 +5556,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "themes:set",
-			"Module": "UI::ThemesSet",
+			"Module": "Editor::UI::Themes::ThemesSet",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/themes",
@@ -5584,7 +5584,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "update:applyUpdate",
-			"Module": "Update::ApplyUpdate",
+			"Module": "UserData::Update::ApplyUpdate",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/update",
@@ -5612,7 +5612,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "update:checkForUpdates",
-			"Module": "Update::CheckForUpdates",
+			"Module": "UserData::Update::CheckForUpdates",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/update",
@@ -5640,7 +5640,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "update:downloadUpdate",
-			"Module": "Update::DownloadUpdate",
+			"Module": "UserData::Update::DownloadUpdate",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/update",
@@ -5668,7 +5668,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "update:_getInitialState",
-			"Module": "Update::GetInitialState",
+			"Module": "UserData::Update::GetInitialState",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/update",
@@ -5696,7 +5696,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "update:isLatestVersion",
-			"Module": "Update::IsLatestVersion",
+			"Module": "UserData::Update::IsLatestVersion",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/update",
@@ -5724,7 +5724,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "update:quitAndInstall",
-			"Module": "Update::QuitAndInstall",
+			"Module": "UserData::Update::QuitAndInstall",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/update",
@@ -5808,7 +5808,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "workspaces:addFolder",
-			"Module": "UI::WorkSpacesAddFolder",
+			"Module": "Editor::UI::Workspaces::WorkSpacesAddFolder",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/workspaces",
@@ -5892,7 +5892,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "workspaces:createUntitledWorkspace",
-			"Module": "Workspaces::CreateUntitledWorkSpace",
+			"Module": "Editor::Workspaces::CreateUntitledWorkSpace",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/workspaces",
@@ -5920,7 +5920,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "workspaces:deleteUntitledWorkspace",
-			"Module": "Workspaces::DeleteUntitledWorkSpace",
+			"Module": "Editor::Workspaces::DeleteUntitledWorkSpace",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/workspaces",
@@ -5948,7 +5948,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "workspaces:enterWorkspace",
-			"Module": "Workspaces::EnterWorkSpace",
+			"Module": "Editor::Workspaces::EnterWorkSpace",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/workspaces",
@@ -6004,7 +6004,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "workspaces:getFolders",
-			"Module": "UI::WorkSpacesGetFolders",
+			"Module": "Editor::UI::Workspaces::WorkSpacesGetFolders",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/workspaces",
@@ -6032,7 +6032,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "workspaces:getName",
-			"Module": "UI::WorkSpacesGetName",
+			"Module": "Editor::UI::Workspaces::WorkSpacesGetName",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/workspaces",
@@ -6116,7 +6116,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "workspaces:removeFolder",
-			"Module": "UI::WorkSpacesRemoveFolder",
+			"Module": "Editor::UI::Workspaces::WorkSpacesRemoveFolder",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/workspaces",
@@ -7308,7 +7308,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeDialog:parseDialogFilters",
-			"Module": "NativeDialog::ParseDialogFilters",
+			"Module": "Native::NativeDialog::ParseDialogFilters",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/nativeDialog",
@@ -7336,7 +7336,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeDialog:showOpenDialog",
-			"Module": "NativeDialog::ShowOpenDialog",
+			"Module": "Native::NativeDialog::ShowOpenDialog",
 			"Function": "Fn"
 		},
 		"EffectClaim": {
@@ -10372,7 +10372,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "update:_applySpecificUpdate",
-			"Module": "Update::ApplySpecificUpdate",
+			"Module": "UserData::Update::ApplySpecificUpdate",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/update",
@@ -12992,7 +12992,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "extensionHostStarter:getExitInfo",
-			"Module": "ExtensionHost::StarterGetExitInfo",
+			"Module": "ExtensionManagement::ExtensionHost::StarterGetExitInfo",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/extensionHostStarter",
@@ -13020,7 +13020,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "extensionHostStarter:kill",
-			"Module": "ExtensionHost::StarterKill",
+			"Module": "ExtensionManagement::ExtensionHost::StarterKill",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/extensionHostStarter",
@@ -13048,7 +13048,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "extensionHostStarter:start",
-			"Module": "ExtensionHost::StarterStart",
+			"Module": "ExtensionManagement::ExtensionHost::StarterStart",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/extensionHostStarter",
@@ -13076,7 +13076,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "extensionHostStarter:waitForExit",
-			"Module": "ExtensionHost::StarterWaitForExit",
+			"Module": "ExtensionManagement::ExtensionHost::StarterWaitForExit::Fn",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/extensionHostStarter",
@@ -13160,7 +13160,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "localPty:createProcess",
-			"Module": "Terminal::LocalPTYCreateProcess",
+			"Module": "Native::Terminal::LocalPTY::LocalPTYCreateProcess",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/localPty",
@@ -13244,7 +13244,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "localPty:freePortKillProcess",
-			"Module": "Terminal::LocalPTYFreePortKillProcess",
+			"Module": "Native::Terminal::LocalPTY::LocalPTYFreePortKillProcess",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/localPty",
@@ -13328,7 +13328,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "localPty:getEnvironment",
-			"Module": "Terminal::LocalPTYGetEnvironment",
+			"Module": "Native::Terminal::LocalPTY::LocalPTYGetEnvironment",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/localPty",
@@ -13412,7 +13412,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "localPty:getProfiles",
-			"Module": "Terminal::LocalPTYGetProfiles",
+			"Module": "Native::Terminal::LocalPTY::LocalPTYGetProfiles",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/localPty",
@@ -13696,7 +13696,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "localPty:resize",
-			"Module": "Terminal::LocalPTYResize",
+			"Module": "Native::Terminal::LocalPTY::LocalPTYResize",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/localPty",
@@ -14032,7 +14032,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:exit",
-			"Module": "NativeHost::Exit",
+			"Module": "Native::NativeHost::Host::Process::Exit",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/nativeHost",
@@ -14060,7 +14060,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:findFreePort",
-			"Module": "NativeHost::FindFreePort",
+			"Module": "Native::NativeHost::Shell::Port::FindFreePort",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/nativeHost",
@@ -14088,7 +14088,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:focusWindow",
-			"Module": "NativeHost::FocusWindow",
+			"Module": "Native::NativeHost::Window::Chrome::FocusWindow",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/nativeHost",
@@ -14344,7 +14344,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:getSystemIdleState",
-			"Module": "NativeHost::GetSystemIdleState",
+			"Module": "Native::NativeHost::Host::Info::GetSystemIdleState",
 			"Function": "Fn"
 		},
 		"EffectClaim": {
@@ -14376,7 +14376,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:getSystemIdleTime",
-			"Module": "NativeHost::GetSystemIdleTime",
+			"Module": "Native::NativeHost::Host::Info::GetSystemIdleTime",
 			"Function": "Fn"
 		},
 		"EffectClaim": {
@@ -14436,7 +14436,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:getWindows",
-			"Module": "NativeHost::GetWindows",
+			"Module": "Native::NativeHost::Window::Chrome::GetWindows",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/nativeHost",
@@ -14492,7 +14492,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:hasWSLFeatureInstalled",
-			"Module": "NativeHost::HasWSLFeatureInstalled",
+			"Module": "Native::NativeHost::Host::Info::HasWSLFeatureInstalled",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/nativeHost",
@@ -14520,7 +14520,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:installShellCommand",
-			"Module": "NativeHost::InstallShellCommand",
+			"Module": "Native::NativeHost::Shell::Install::InstallShellCommand::Dispatch::Fn",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/nativeHost",
@@ -14576,7 +14576,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:isFullScreen",
-			"Module": "NativeHost::IsFullscreen",
+			"Module": "Native::NativeHost::Window::Geometry::IsFullscreen",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/nativeHost",
@@ -14604,7 +14604,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:isMaximized",
-			"Module": "NativeHost::IsMaximized",
+			"Module": "Native::NativeHost::Window::Geometry::IsMaximized",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/nativeHost",
@@ -14664,7 +14664,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:isPortFree",
-			"Module": "NativeHost::IsPortFree",
+			"Module": "Native::NativeHost::Shell::Port::IsPortFree",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/nativeHost",
@@ -14724,7 +14724,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:isRunningUnderARM64Translation",
-			"Module": "NativeHost::IsRunningUnderARM64Translation",
+			"Module": "Native::NativeHost::Host::Info::IsRunningUnderARM64Translation",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/nativeHost",
@@ -14780,7 +14780,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:killProcess",
-			"Module": "NativeHost::KillProcess",
+			"Module": "Native::NativeHost::Host::Process::KillProcess",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/nativeHost",
@@ -14904,7 +14904,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:maximizeWindow",
-			"Module": "NativeHost::MaximizeWindow",
+			"Module": "Native::NativeHost::Window::Geometry::MaximizeWindow",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/nativeHost",
@@ -14960,7 +14960,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:minimizeWindow",
-			"Module": "NativeHost::MinimizeWindow",
+			"Module": "Native::NativeHost::Window::Geometry::MinimizeWindow",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/nativeHost",
@@ -14988,7 +14988,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:moveItemToTrash",
-			"Module": "NativeHost::MoveItemToTrash",
+			"Module": "Native::NativeHost::Shell::Open::MoveItemToTrash",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/nativeHost",
@@ -15128,7 +15128,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:onDidChangeMaximizeState",
-			"Module": "NativeHost::OnDidChangeMaximizeState",
+			"Module": "Native::NativeHost::Window::Chrome::OnDidChangeMaximizeState",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/nativeHost",
@@ -15184,7 +15184,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:openAuxiliaryWindow",
-			"Module": "NativeHost::OpenAuxiliaryWindow",
+			"Module": "Native::NativeHost::Window::Chrome::OpenAuxiliaryWindow::Fn",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/nativeHost",
@@ -15212,7 +15212,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:openDevTools",
-			"Module": "NativeHost::OpenDevTools",
+			"Module": "Native::NativeHost::Shell::Open::OpenDevTools",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/nativeHost",
@@ -15268,7 +15268,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:openExternal",
-			"Module": "NativeHost::OpenExternal",
+			"Module": "Native::NativeHost::Shell::Open::OpenExternal::Dispatch::Fn",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/nativeHost",
@@ -15408,7 +15408,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:positionWindow",
-			"Module": "NativeHost::PositionWindow",
+			"Module": "Native::NativeHost::Window::Geometry::PositionWindow",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/nativeHost",
@@ -15436,7 +15436,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:quit",
-			"Module": "NativeHost::Quit",
+			"Module": "Native::NativeHost::Host::Process::Quit",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/nativeHost",
@@ -15576,7 +15576,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:relaunch",
-			"Module": "NativeHost::Relaunch",
+			"Module": "Native::NativeHost::Host::Process::Relaunch",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/nativeHost",
@@ -15604,7 +15604,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:reload",
-			"Module": "NativeHost::Reload",
+			"Module": "Native::NativeHost::Host::Process::Reload::Fn",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/nativeHost",
@@ -15632,7 +15632,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:resolveProxy",
-			"Module": "NativeHost::ResolveProxy",
+			"Module": "Native::NativeHost::Host::Info::ResolveProxy",
 			"Function": "Fn"
 		},
 		"EffectClaim": {
@@ -15720,7 +15720,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:setDocumentEdited",
-			"Module": "NativeHost::SetDocumentEdited",
+			"Module": "Native::NativeHost::Window::Chrome::SetDocumentEdited",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/nativeHost",
@@ -15748,7 +15748,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:setMinimumSize",
-			"Module": "NativeHost::SetMinimumSize",
+			"Module": "Native::NativeHost::Window::Geometry::SetMinimumSize",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/nativeHost",
@@ -15776,7 +15776,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:setRepresentedFilename",
-			"Module": "NativeHost::SetRepresentedFilename",
+			"Module": "Native::NativeHost::Window::Chrome::SetRepresentedFilename",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/nativeHost",
@@ -15804,7 +15804,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:setTitle",
-			"Module": "NativeHost::SetTitle",
+			"Module": "Native::NativeHost::Window::Chrome::SetTitle",
 			"Function": "Fn"
 		},
 		"EffectClaim": {
@@ -15836,7 +15836,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:setWindowAlwaysOnTop",
-			"Module": "NativeHost::SetWindowAlwaysOnTop",
+			"Module": "Native::NativeHost::Window::Chrome::SetWindowAlwaysOnTop",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/nativeHost",
@@ -15864,7 +15864,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:showItemInFolder",
-			"Module": "NativeHost::ShowItemInFolder",
+			"Module": "Native::NativeHost::Shell::Open::ShowItemInFolder",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/nativeHost",
@@ -15892,7 +15892,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:showMessageBox",
-			"Module": "NativeHost::ShowMessageBox",
+			"Module": "Native::NativeHost::Shell::Dialog::ShowMessageBox",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/nativeHost",
@@ -15948,7 +15948,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:showOpenDialog",
-			"Module": "NativeHost::ShowOpenDialog",
+			"Module": "Native::NativeHost::Shell::Dialog::ShowOpenDialog",
 			"Function": "Fn"
 		},
 		"EffectClaim": {
@@ -16008,7 +16008,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:showSaveDialog",
-			"Module": "NativeHost::ShowSaveDialog",
+			"Module": "Native::NativeHost::Shell::Dialog::ShowSaveDialog",
 			"Function": "Fn"
 		},
 		"EffectClaim": {
@@ -16040,7 +16040,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:startPowerSaveBlocker",
-			"Module": "NativeHost::StartPowerSaveBlocker",
+			"Module": "Native::NativeHost::Power::StartPowerSaveBlocker",
 			"Function": "Fn"
 		},
 		"EffectClaim": {
@@ -16104,7 +16104,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:toggleDevTools",
-			"Module": "NativeHost::ToggleDevTools",
+			"Module": "Native::NativeHost::Shell::Open::ToggleDevTools",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/nativeHost",
@@ -16132,7 +16132,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:toggleFullScreen",
-			"Module": "NativeHost::ToggleFullScreen",
+			"Module": "Native::NativeHost::Window::Geometry::ToggleFullScreen",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/nativeHost",
@@ -16160,7 +16160,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:toggleWindowAlwaysOnTop",
-			"Module": "NativeHost::ToggleWindowAlwaysOnTop",
+			"Module": "Native::NativeHost::Window::Chrome::ToggleWindowAlwaysOnTop",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/nativeHost",
@@ -16244,7 +16244,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:uninstallShellCommand",
-			"Module": "NativeHost::UninstallShellCommand",
+			"Module": "Native::NativeHost::Shell::Install::UninstallShellCommand::Fn",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/nativeHost",
@@ -16272,7 +16272,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:unmaximizeWindow",
-			"Module": "NativeHost::UnmaximizeWindow",
+			"Module": "Native::NativeHost::Window::Geometry::UnmaximizeWindow",
 			"Function": "Fn"
 		},
 		"ChannelId": "IPC/nativeHost",
@@ -16552,7 +16552,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "browserViewGroup",
-			"Module": "BrowserViewGroup",
+			"Module": "Telemetry::BrowserViewGroup",
 			"Function": "Route"
 		},
 		"Cancellation": {
@@ -16579,8 +16579,8 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "checksum",
-			"Module": "Checksum",
-			"Function": "Route"
+			"Module": "Dispatch::Checksum::Route",
+			"Function": "Fn"
 		},
 		"Cancellation": {
 			"Supported": false,
@@ -16606,7 +16606,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "configuration:workbench",
-			"Module": "Configuration::Workbench",
+			"Module": "Editor::Configuration::Workbench",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -16633,8 +16633,8 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "diagnostics",
-			"Module": "Diagnostics",
-			"Function": "Route"
+			"Module": "Telemetry::Diagnostics::Route",
+			"Function": "Fn"
 		},
 		"Cancellation": {
 			"Supported": false,
@@ -16660,7 +16660,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "encryption:key",
-			"Module": "Encryption::Key",
+			"Module": "Shared::Encryption::Key::Dispatch::Fn",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -16687,7 +16687,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "extension:getManifest",
-			"Module": "Extension::ExtensionGetManifest",
+			"Module": "ExtensionManagement::Extension::ExtensionGetManifest",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -16714,7 +16714,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "extension:install",
-			"Module": "Extension::ExtensionInstall",
+			"Module": "ExtensionManagement::Extension::ExtensionInstall::Fn",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -16741,7 +16741,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "extension:notifyCocoonDeltaExtensions",
-			"Module": "Extension::NotifyCocoonDeltaExtensions",
+			"Module": "ExtensionManagement::Extension::NotifyCocoonDeltaExtensions::Fn",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -16768,7 +16768,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "extension:uninstall",
-			"Module": "Extension::ExtensionUninstall",
+			"Module": "ExtensionManagement::Extension::ExtensionUninstall",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -16795,7 +16795,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "extension:userExtensionDirectory",
-			"Module": "Extension::UserExtensionDirectory",
+			"Module": "ExtensionManagement::Extension::UserExtensionDirectory",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -16822,7 +16822,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "extension:vSIXPathFromArgs",
-			"Module": "Extension::VSIXPathFromArgs",
+			"Module": "ExtensionManagement::Extension::VSIXPathFromArgs",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -16849,8 +16849,8 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "extensionGalleryManifest",
-			"Module": "ExtensionGalleryManifest",
-			"Function": "Route"
+			"Module": "ExtensionManagement::ExtensionGalleryManifest::Route",
+			"Function": "Fn"
 		},
 		"Cancellation": {
 			"Supported": false,
@@ -16876,7 +16876,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "extensionHost:starterCreate",
-			"Module": "ExtensionHost::StarterCreate",
+			"Module": "ExtensionManagement::ExtensionHost::StarterCreate::Fn",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -16903,7 +16903,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "extensionTipsService",
-			"Module": "ExtensionTipsService",
+			"Module": "ExtensionManagement::ExtensionTipsService",
 			"Function": "Route"
 		},
 		"Cancellation": {
@@ -16930,8 +16930,8 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "externalTerminal",
-			"Module": "ExternalTerminal",
-			"Function": "Route"
+			"Module": "Native::ExternalTerminal::Route",
+			"Function": "Fn"
 		},
 		"Cancellation": {
 			"Supported": false,
@@ -16957,7 +16957,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "fileSystem:native:fileCloneNative",
-			"Module": "FileSystem::Native::FileCloneNative",
+			"Module": "Native::FileSystem::Native::File::FileCloneNative",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -16984,7 +16984,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "fileSystem:native:fileCloseFd",
-			"Module": "FileSystem::Native::FileCloseFd",
+			"Module": "Native::FileSystem::Native::Descriptor::FileCloseFd",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -17011,7 +17011,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "fileSystem:native:fileDeleteNative",
-			"Module": "FileSystem::Native::FileDeleteNative",
+			"Module": "Native::FileSystem::Native::File::FileDeleteNative",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -17038,7 +17038,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "fileSystem:native:fileExistsNative",
-			"Module": "FileSystem::Native::FileExistsNative",
+			"Module": "Native::FileSystem::Native::File::FileExistsNative",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -17065,7 +17065,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "fileSystem:native:fileMkdirNative",
-			"Module": "FileSystem::Native::FileMkdirNative",
+			"Module": "Native::FileSystem::Native::File::FileMkdirNative",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -17092,7 +17092,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "fileSystem:native:fileOpenFd",
-			"Module": "FileSystem::Native::FileOpenFd",
+			"Module": "Native::FileSystem::Native::Descriptor::FileOpenFd::Dispatch::Fn",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -17119,7 +17119,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "fileSystem:native:fileReadFd",
-			"Module": "FileSystem::Native::FileReadFd",
+			"Module": "Native::FileSystem::Native::Descriptor::FileReadFd",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -17146,7 +17146,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "fileSystem:native:fileReadNative",
-			"Module": "FileSystem::Native::FileReadNative",
+			"Module": "Native::FileSystem::Native::File::FileReadNative",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -17173,7 +17173,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "fileSystem:native:fileReaddirNative",
-			"Module": "FileSystem::Native::FileReaddirNative",
+			"Module": "Native::FileSystem::Native::File::FileReaddirNative",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -17200,7 +17200,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "fileSystem:native:fileRenameAtomic",
-			"Module": "FileSystem::Native::FileRenameAtomic",
+			"Module": "Native::FileSystem::Native::Descriptor::FileRenameAtomic",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -17227,7 +17227,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "fileSystem:native:fileRenameNative",
-			"Module": "FileSystem::Native::FileRenameNative",
+			"Module": "Native::FileSystem::Native::File::FileRenameNative",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -17254,7 +17254,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "fileSystem:native:fileStatNative",
-			"Module": "FileSystem::Native::FileStatNative",
+			"Module": "Native::FileSystem::Native::File::FileStatNative",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -17281,7 +17281,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "fileSystem:native:fileWriteFd",
-			"Module": "FileSystem::Native::FileWriteFd",
+			"Module": "Native::FileSystem::Native::Descriptor::FileWriteFd::Fn",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -17308,7 +17308,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "fileSystem:native:fileWriteNative",
-			"Module": "FileSystem::Native::FileWriteNative",
+			"Module": "Native::FileSystem::Native::File::FileWriteNative",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -17335,7 +17335,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "git:handleCancel",
-			"Module": "Git::HandleCancel",
+			"Module": "SourceControl::Git::Handle::HandleCancel",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -17362,7 +17362,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "git:handleCheckout",
-			"Module": "Git::HandleCheckout",
+			"Module": "SourceControl::Git::Handle::HandleCheckout",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -17389,7 +17389,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "git:handleClone",
-			"Module": "Git::HandleClone",
+			"Module": "SourceControl::Git::Handle::HandleClone",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -17416,7 +17416,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "git:handleExec",
-			"Module": "Git::HandleExec",
+			"Module": "SourceControl::Git::Handle::HandleExec",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -17443,7 +17443,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "git:handleFetch",
-			"Module": "Git::HandleFetch",
+			"Module": "SourceControl::Git::Handle::HandleFetch",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -17470,7 +17470,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "git:handleIsAvailable",
-			"Module": "Git::HandleIsAvailable",
+			"Module": "SourceControl::Git::Handle::HandleIsAvailable",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -17497,7 +17497,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "git:handlePull",
-			"Module": "Git::HandlePull",
+			"Module": "SourceControl::Git::Handle::HandlePull",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -17524,7 +17524,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "git:handlePush",
-			"Module": "Git::HandlePush",
+			"Module": "SourceControl::Git::Handle::HandlePush",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -17551,7 +17551,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "git:handleRevListCount",
-			"Module": "Git::HandleRevListCount",
+			"Module": "SourceControl::Git::Handle::HandleRevListCount",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -17578,7 +17578,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "git:handleRevParse",
-			"Module": "Git::HandleRevParse",
+			"Module": "SourceControl::Git::Handle::HandleRevParse",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -17605,7 +17605,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "git:shared:asStringArray",
-			"Module": "Git::Shared::AsStringArray",
+			"Module": "SourceControl::Git::Shared::AsStringArray",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -17632,7 +17632,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "git:shared:clearPID",
-			"Module": "Git::Shared::ClearPID",
+			"Module": "SourceControl::Git::Shared::ClearPID",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -17659,7 +17659,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "git:shared:registerPID",
-			"Module": "Git::Shared::RegisterPID",
+			"Module": "SourceControl::Git::Shared::RegisterPID",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -17686,7 +17686,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "git:shared:resolveCwd",
-			"Module": "Git::Shared::ResolveCwd",
+			"Module": "SourceControl::Git::Shared::ResolveCwd",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -17713,7 +17713,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "git:shared:runGit",
-			"Module": "Git::Shared::RunGit",
+			"Module": "SourceControl::Git::Shared::RunGit::Fn",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -17740,7 +17740,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "git:shared:runningProcesses",
-			"Module": "Git::Shared::RunningProcesses",
+			"Module": "SourceControl::Git::Shared::RunningProcesses",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -17767,7 +17767,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "git:shared:takePID",
-			"Module": "Git::Shared::TakePID",
+			"Module": "SourceControl::Git::Shared::TakePID",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -17794,8 +17794,8 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "grove",
-			"Module": "Grove",
-			"Function": "Route"
+			"Module": "ExtensionManagement::Grove::Contract::Route",
+			"Function": "Fn"
 		},
 		"Cancellation": {
 			"Supported": false,
@@ -17821,8 +17821,8 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "keyboardLayout",
-			"Module": "KeyboardLayout",
-			"Function": "Route"
+			"Module": "Native::KeyboardLayout::Route",
+			"Function": "Fn"
 		},
 		"Cancellation": {
 			"Supported": false,
@@ -17848,7 +17848,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "languageDetection",
-			"Module": "LanguageDetection",
+			"Module": "ExtensionManagement::LanguageDetection",
 			"Function": "Route"
 		},
 		"Cancellation": {
@@ -17875,8 +17875,8 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "languageFeatures",
-			"Module": "LanguageFeatures",
-			"Function": "Route"
+			"Module": "ExtensionManagement::LanguageFeatures::Routing::Route",
+			"Function": "Fn"
 		},
 		"Cancellation": {
 			"Supported": false,
@@ -17902,7 +17902,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "languagePacks",
-			"Module": "LanguagePacks",
+			"Module": "ExtensionManagement::LanguagePacks",
 			"Function": "Route"
 		},
 		"Cancellation": {
@@ -17929,7 +17929,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "mCP",
-			"Module": "MCP",
+			"Module": "Process::MCP",
 			"Function": "Route"
 		},
 		"Cancellation": {
@@ -17956,7 +17956,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "managedSettings:fileGetManaged",
-			"Module": "ManagedSettings::FileGetManaged",
+			"Module": "Workspace::ManagedSettings::FileGetManaged",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -17983,7 +17983,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "managedSettings:fileGetRaw",
-			"Module": "ManagedSettings::FileGetRaw",
+			"Module": "Workspace::ManagedSettings::FileGetRaw",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -18010,7 +18010,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "managedSettings:nativeGetManaged",
-			"Module": "ManagedSettings::NativeGetManaged",
+			"Module": "Workspace::ManagedSettings::NativeGetManaged",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -18037,7 +18037,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "managedSettings:nativeUpdatePolicyDefinitions",
-			"Module": "ManagedSettings::NativeUpdatePolicyDefinitions",
+			"Module": "Workspace::ManagedSettings::NativeUpdatePolicyDefinitions",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -18064,7 +18064,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:clipboardHas",
-			"Module": "NativeHost::ClipboardHas",
+			"Module": "Native::NativeHost::Clipboard::ClipboardHas",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -18091,7 +18091,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:clipboardPNG",
-			"Module": "NativeHost::ClipboardPNG",
+			"Module": "Native::NativeHost::Clipboard::ClipboardPNG::Fn",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -18118,7 +18118,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:clipboardReadBuffer",
-			"Module": "NativeHost::ClipboardReadBuffer",
+			"Module": "Native::NativeHost::Clipboard::ClipboardReadBuffer",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -18145,7 +18145,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:clipboardReadFindText",
-			"Module": "NativeHost::ClipboardReadFindText",
+			"Module": "Native::NativeHost::Clipboard::ClipboardReadFindText",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -18172,7 +18172,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:clipboardReadImage",
-			"Module": "NativeHost::ClipboardReadImage",
+			"Module": "Native::NativeHost::Clipboard::ClipboardReadImage",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -18199,7 +18199,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:clipboardReadText",
-			"Module": "NativeHost::ClipboardReadText",
+			"Module": "Native::NativeHost::Clipboard::ClipboardReadText",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -18226,7 +18226,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:clipboardTriggerPaste",
-			"Module": "NativeHost::ClipboardTriggerPaste",
+			"Module": "Native::NativeHost::Clipboard::ClipboardTriggerPaste",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -18253,7 +18253,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:clipboardWriteBuffer",
-			"Module": "NativeHost::ClipboardWriteBuffer",
+			"Module": "Native::NativeHost::Clipboard::ClipboardWriteBuffer",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -18280,7 +18280,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:clipboardWriteFindText",
-			"Module": "NativeHost::ClipboardWriteFindText",
+			"Module": "Native::NativeHost::Clipboard::ClipboardWriteFindText",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -18307,7 +18307,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:clipboardWriteImage",
-			"Module": "NativeHost::ClipboardWriteImage",
+			"Module": "Native::NativeHost::Clipboard::ClipboardWriteImage::Fn",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -18334,7 +18334,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:clipboardWriteText",
-			"Module": "NativeHost::ClipboardWriteText",
+			"Module": "Native::NativeHost::Clipboard::ClipboardWriteText",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -18361,7 +18361,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:getColorScheme",
-			"Module": "NativeHost::GetColorScheme",
+			"Module": "Native::NativeHost::Host::Info::GetColorScheme::Fn",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -18388,7 +18388,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:oSProperties",
-			"Module": "NativeHost::OSProperties",
+			"Module": "Native::NativeHost::Host::Info::OSProperties::Fn",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -18415,7 +18415,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:oSStatistics",
-			"Module": "NativeHost::OSStatistics",
+			"Module": "Native::NativeHost::Host::Info::OSStatistics::Fn",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -18442,7 +18442,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:pickFolder",
-			"Module": "NativeHost::PickFolder",
+			"Module": "Native::NativeHost::Shell::Dialog::PickFolder",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -18469,7 +18469,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "nativeHost:showSaveDialogUI",
-			"Module": "NativeHost::ShowSaveDialogUI",
+			"Module": "Native::NativeHost::Shell::Dialog::ShowSaveDialogUI",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -18496,7 +18496,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "playwright",
-			"Module": "Playwright",
+			"Module": "Process::Playwright",
 			"Function": "Route"
 		},
 		"Cancellation": {
@@ -18523,7 +18523,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "policy",
-			"Module": "Policy",
+			"Module": "Shared::Policy",
 			"Function": "Route"
 		},
 		"Cancellation": {
@@ -18550,7 +18550,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "processTunnel",
-			"Module": "ProcessTunnel",
+			"Module": "Process::ProcessTunnel",
 			"Function": "Route"
 		},
 		"Cancellation": {
@@ -18577,7 +18577,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "remoteTunnel",
-			"Module": "RemoteTunnel",
+			"Module": "Process::RemoteTunnel",
 			"Function": "Route"
 		},
 		"Cancellation": {
@@ -18604,7 +18604,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "sharedWebContentExtractor",
-			"Module": "SharedWebContentExtractor",
+			"Module": "ExtensionManagement::SharedWebContentExtractor",
 			"Function": "Route"
 		},
 		"Cancellation": {
@@ -18631,7 +18631,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "sign",
-			"Module": "Sign",
+			"Module": "Shared::Sign",
 			"Function": "Route"
 		},
 		"Cancellation": {
@@ -18658,7 +18658,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "sky",
-			"Module": "Sky",
+			"Module": "Dispatch::Sky::Fn",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -18685,7 +18685,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "telemetry",
-			"Module": "Telemetry",
+			"Module": "Telemetry::Telemetry",
 			"Function": "Route"
 		},
 		"Cancellation": {
@@ -18712,7 +18712,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "terminal:attachToProcess",
-			"Module": "Terminal::AttachToProcess",
+			"Module": "Native::Terminal::LocalPTY::AttachToProcess",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -18739,7 +18739,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "terminal:detachFromProcess",
-			"Module": "Terminal::DetachFromProcess",
+			"Module": "Native::Terminal::LocalPTY::DetachFromProcess",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -18766,7 +18766,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "terminal:localPTYGetDefaultShell",
-			"Module": "Terminal::LocalPTYGetDefaultShell",
+			"Module": "Native::Terminal::LocalPTY::LocalPTYGetDefaultShell",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -18793,7 +18793,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "terminal:reviveTerminalProcesses",
-			"Module": "Terminal::ReviveTerminalProcesses",
+			"Module": "Native::Terminal::Session::ReviveTerminalProcesses",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -18820,7 +18820,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "terminal:serializeTerminalState",
-			"Module": "Terminal::SerializeTerminalState",
+			"Module": "Native::Terminal::Session::SerializeTerminalState",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -18847,8 +18847,8 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "testResults",
-			"Module": "TestResults",
-			"Function": "Route"
+			"Module": "Telemetry::TestResults::Route",
+			"Function": "Fn"
 		},
 		"Cancellation": {
 			"Supported": false,
@@ -18874,7 +18874,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "treeView",
-			"Module": "TreeView",
+			"Module": "Editor::TreeView::Query::Fn",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -18901,8 +18901,8 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "uRLHandler",
-			"Module": "URLHandler",
-			"Function": "Route"
+			"Module": "Shared::URLHandler::Route",
+			"Function": "Fn"
 		},
 		"Cancellation": {
 			"Supported": false,
@@ -18928,8 +18928,8 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "uRLService",
-			"Module": "URLService",
-			"Function": "Route"
+			"Module": "Shared::URLService::Route",
+			"Function": "Fn"
 		},
 		"Cancellation": {
 			"Supported": false,
@@ -18955,7 +18955,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "userDataProfiles",
-			"Module": "UserDataProfiles",
+			"Module": "UserData::UserDataProfiles",
 			"Function": "Route"
 		},
 		"Cancellation": {
@@ -18982,7 +18982,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "userDataSync",
-			"Module": "UserDataSync",
+			"Module": "UserData::UserDataSync",
 			"Function": "Route"
 		},
 		"Cancellation": {
@@ -19009,7 +19009,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "userDataSyncUtil",
-			"Module": "UserDataSyncUtil",
+			"Module": "UserData::UserDataSyncUtil",
 			"Function": "Route"
 		},
 		"Cancellation": {
@@ -19036,7 +19036,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "utilities:applicationRoot:get",
-			"Module": "Utilities::ApplicationRoot::Get",
+			"Module": "Shared::Utilities::Path::ApplicationRoot::Get",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -19063,7 +19063,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "utilities:applicationRoot:set",
-			"Module": "Utilities::ApplicationRoot::Set",
+			"Module": "Shared::Utilities::Path::ApplicationRoot::Set",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -19090,7 +19090,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "utilities:bufferBytes",
-			"Module": "Utilities::BufferBytes",
+			"Module": "Shared::Utilities::Wire::BufferBytes",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -19117,7 +19117,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "utilities:channelPriority",
-			"Module": "Utilities::ChannelPriority",
+			"Module": "Shared::Utilities::Wire::ChannelPriority",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -19144,7 +19144,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "utilities:cocoonPayload",
-			"Module": "Utilities::CocoonPayload",
+			"Module": "Shared::Utilities::Wire::CocoonPayload",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -19171,7 +19171,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "utilities:fiddeeRoot",
-			"Module": "Utilities::FiddeeRoot",
+			"Module": "Shared::Utilities::Path::FiddeeRoot",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -19198,7 +19198,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "utilities:jSONValueHelpers",
-			"Module": "Utilities::JSONValueHelpers",
+			"Module": "Shared::Utilities::Wire::JSONValueHelpers::Text::Fn",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -19225,7 +19225,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "utilities:localhostURL:get",
-			"Module": "Utilities::LocalhostURL::Get",
+			"Module": "Shared::Utilities::Path::LocalhostURL::Get",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -19252,7 +19252,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "utilities:localhostURL:set",
-			"Module": "Utilities::LocalhostURL::Set",
+			"Module": "Shared::Utilities::Path::LocalhostURL::Set",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -19279,7 +19279,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "utilities:metadataEncoding",
-			"Module": "Utilities::MetadataEncoding",
+			"Module": "Shared::Utilities::Wire::MetadataEncoding",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -19306,7 +19306,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "utilities:newID",
-			"Module": "Utilities::NewID",
+			"Module": "Shared::Utilities::Wire::NewID::Fn",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -19333,7 +19333,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "utilities:pathExtraction",
-			"Module": "Utilities::PathExtraction",
+			"Module": "Shared::Utilities::Path::PathExtraction::Fn",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -19360,7 +19360,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "utilities:recentlyOpened:mutate",
-			"Module": "Utilities::RecentlyOpened::Mutate",
+			"Module": "Shared::Utilities::Path::RecentlyOpened::Mutate",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -19387,7 +19387,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "utilities:recentlyOpened:path",
-			"Module": "Utilities::RecentlyOpened::Path",
+			"Module": "Shared::Utilities::Path::RecentlyOpened::Path",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -19414,7 +19414,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "utilities:recentlyOpened:read",
-			"Module": "Utilities::RecentlyOpened::Read",
+			"Module": "Shared::Utilities::Path::RecentlyOpened::Read",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -19441,7 +19441,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "utilities:userdataDir:ensure",
-			"Module": "Utilities::UserdataDir::Ensure",
+			"Module": "Shared::Utilities::Path::UserdataDir::Ensure",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -19468,7 +19468,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "utilities:userdataDir:get",
-			"Module": "Utilities::UserdataDir::Get",
+			"Module": "Shared::Utilities::Path::UserdataDir::Get",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -19495,7 +19495,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "utilities:userdataDir:set",
-			"Module": "Utilities::UserdataDir::Set",
+			"Module": "Shared::Utilities::Path::UserdataDir::Set",
 			"Function": "Fn"
 		},
 		"Cancellation": {
@@ -19522,7 +19522,7 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "utilityProcessWorker",
-			"Module": "UtilityProcessWorker",
+			"Module": "Process::UtilityProcessWorker",
 			"Function": "Route"
 		},
 		"Cancellation": {
@@ -19549,8 +19549,8 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "v8InspectProfiling",
-			"Module": "V8InspectProfiling",
-			"Function": "Route"
+			"Module": "Telemetry::V8InspectProfiling::Route",
+			"Function": "Fn"
 		},
 		"Cancellation": {
 			"Supported": false,
@@ -19576,8 +19576,8 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "watcher",
-			"Module": "Watcher",
-			"Function": "Route"
+			"Module": "Native::Watcher::Route",
+			"Function": "Fn"
 		},
 		"Cancellation": {
 			"Supported": false,
@@ -19603,8 +19603,8 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "webview",
-			"Module": "Webview",
-			"Function": "Route"
+			"Module": "Editor::Webview::Route",
+			"Function": "Fn"
 		},
 		"Cancellation": {
 			"Supported": false,
