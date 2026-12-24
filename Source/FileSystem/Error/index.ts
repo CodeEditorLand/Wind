@@ -7,27 +7,15 @@
  *
  * ## Contract
  *
- * - Re-exports the error classes (`FileSystemProviderError`, `FileNotFoundError`, `FileExistsError`, `PermissionError`, `InvalidPathError`, `NotSupportedError`, `UnknownFileSystemError`), `toFileSystemProviderError`, and the `is*Error` guards from `FileSystemProviderError.ts`.
+ * - Re-exports the error classes (`FileSystemProviderError`, `FileNotFoundError`, `FileExistsError`, `PermissionError`, `InvalidPathError`, `NotSupportedError`, `UnknownFileSystemError`), `toFileSystemProviderError`, and the `is*Error` guards from the `FileSystemProviderError` hierarchy.
  *
  * ## Limits
  *
- * - Barrel only; error construction and guard logic live in `FileSystemProviderError.ts`.
+ * - Barrel only; error construction and guard logic live under `FileSystemProviderError/`.
  */
 
-export {
-	FileSystemProviderError,
-	FileNotFoundError,
-	FileExistsError,
-	PermissionError,
-	InvalidPathError,
-	NotSupportedError,
-	UnknownFileSystemError,
-	toFileSystemProviderError,
-	isFileSystemProviderError,
-	isFileNotFoundError,
-	isFileExistsError,
-	isPermissionError,
-	isInvalidPathError,
-	isNotSupportedError,
-	isUnknownFileSystemError,
-} from "./FileSystemProviderError.js";
+export * from "./FileSystemProviderError/Class.js";
+
+export * from "./FileSystemProviderError/Guard.js";
+
+export * from "./FileSystemProviderError/Conversion.js";
