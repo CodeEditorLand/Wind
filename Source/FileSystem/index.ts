@@ -7,8 +7,8 @@
  *
  * ## Contract
  *
- * - Re-exports the default `FileSystemProvider` and `MountainCommands` from `Implementation/FileSystemProviderImplementation.js`.
- * - Re-exports the `FileSystemProviderService` interface type, the `FileSystemType.ts` types and `FileSystemErrorCode`, `FileType`, `URI`, and the error classes, guard functions and `toFileSystemProviderError` from `Error/FileSystemProviderError.js`.
+ * - Re-exports the default `FileSystemProvider` from `Implementation/FileSystemProviderImplementation.js` and `MountainCommands` from `Implementation/MountainCommands.js`.
+ * - Re-exports the `FileSystemProviderService` interface type, the `FileSystemType` types and `FileSystemErrorCode`, `FileType`, `URI`, and the error classes, guard functions and `toFileSystemProviderError` from the `Error/FileSystemProviderError` hierarchy.
  *
  * ## Limits
  *
@@ -19,53 +19,28 @@
 // Service
 // ============================================================================
 
-export {
-	default as FileSystemProvider,
-	MountainCommands,
-} from "./Implementation/FileSystemProviderImplementation.js";
+export { default as FileSystemProvider } from "./Implementation/FileSystemProviderImplementation.js";
+
+export { default as MountainCommands } from "./Implementation/MountainCommands.js";
 
 // ============================================================================
 // Interface
 // ============================================================================
 
-export type { FileSystemProviderService } from "./Interface/FileSystemProvider.js";
+export type { default as FileSystemProviderService } from "./Interface/FileSystemProvider.js";
 
 // ============================================================================
 // Types
 // ============================================================================
 
-export type {
-	IDisposable,
-	IFileSystemProvider,
-	IFileWriteOptions,
-	IStat,
-	IWatchOptions,
-} from "./Type/FileSystemType.js";
-
-export { FileSystemErrorCode } from "./Type/FileSystemType.js";
-
-export { FileType } from "./Type/FileType.js";
-
-export { URI } from "./Type/URI.js";
+export * from "./Type/index.js";
 
 // ============================================================================
 // Errors
 // ============================================================================
 
-export {
-	FileExistsError,
-	FileNotFoundError,
-	FileSystemProviderError,
-	InvalidPathError,
-	isFileExistsError,
-	isFileNotFoundError,
-	isFileSystemProviderError,
-	isInvalidPathError,
-	isNotSupportedError,
-	isPermissionError,
-	isUnknownFileSystemError,
-	NotSupportedError,
-	PermissionError,
-	toFileSystemProviderError,
-	UnknownFileSystemError,
-} from "./Error/FileSystemProviderError.js";
+export * from "./Error/FileSystemProviderError/Class.js";
+
+export * from "./Error/FileSystemProviderError/Guard.js";
+
+export * from "./Error/FileSystemProviderError/Conversion.js";

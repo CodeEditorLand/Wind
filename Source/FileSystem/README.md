@@ -42,9 +42,9 @@ Native File System
 ## Mountain IPC Commands
 
 The service invokes these Mountain IPC commands. Channel names come from
-`Element/Common/Configuration/Source/IPC/Channel.rs`, mirrored by
+`Element/Common/Configuration/Source/Workbench/IPC/Channel.rs`, mirrored by
 `Element/Wind/Source/IPC/Channel.ts`. Mountain handles them under
-`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/FileSystem/`.
+`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Native/FileSystem/`.
 
 | Command                 | Description                          | Parameters                                                            |
 | ----------------------- | ------------------------------------ | --------------------------------------------------------------------- |
