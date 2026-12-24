@@ -24,11 +24,11 @@ import Channel from "../../../IPC/Channel.js";
 
 import { CreateProcess } from "./CreateProcess.js";
 
-import { Fallback } from "./Fallback.js";
+import Fallback from "./Fallback.js";
 
 import { GetPathForFile, InstallPathForFileListener } from "./PathForFile.js";
 
-import { ResolveConfiguration } from "./ResolveConfiguration.js";
+import ResolveConfiguration from "./ResolveConfiguration.js";
 
 /** Records a `land:install:<Message>` performance mark, ignoring failures. */
 const _Trace = (Message: string): void => {
@@ -299,7 +299,7 @@ let Pending: Promise<void> | undefined;
  * read `window.vscode` before it existed. The promise is the barrier; the flag
  * is set only once the globals are attached.
  */
-export default function Install(): Promise<void> {
+export default (): Promise<void> => {
 	if (typeof window === "undefined") return Promise.resolve();
 
 	const Flag = window as unknown as { polyfillInstalled?: boolean };
@@ -317,4 +317,4 @@ export default function Install(): Promise<void> {
 			Pending = undefined;
 		},
 	));
-}
+};

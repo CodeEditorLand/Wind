@@ -223,7 +223,7 @@ const LoadProductJSON = async (): Promise<LandProduct> => {
 /**
  * Resolves the VSCode sandbox configuration, including the extra fields `DesktopMain` reads that the browser workbench ignores.
  */
-export async function ResolveConfiguration(): Promise<ISandboxConfiguration> {
+export default async (): Promise<ISandboxConfiguration> => {
 	// Resolve product identity from /product.json so every consumer gets the build-time-generated values.
 	const Product = await LoadProductJSON();
 
@@ -942,4 +942,4 @@ export async function ResolveConfiguration(): Promise<ISandboxConfiguration> {
 
 		zoomLevel: InitialZoomLevel,
 	} as unknown as ISandboxConfiguration & Record<string, unknown>;
-}
+};
