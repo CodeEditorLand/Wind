@@ -14,12 +14,12 @@
  * - Interface only; caching and fetch mechanics belong to the implementation.
  */
 
-import type { ISandboxConfiguration } from "./ISandboxConfiguration.js";
+import type ISandboxConfiguration from "./ISandboxConfiguration/ISandboxConfiguration.js";
 
 /**
  * Sandbox context exposing the host configuration payload.
  */
-export interface SandboxContext {
+export default interface Interface {
 	/** Resolve the sandbox configuration, reusing the cached copy when present. */
 	readonly configuration: () => Promise<ISandboxConfiguration>;
 

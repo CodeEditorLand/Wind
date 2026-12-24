@@ -16,38 +16,6 @@
  * - Interface only; no field is guaranteed to be present by the type.
  */
 
-import type { ProcessEnvironment } from "./ProcessEnvironment.js";
+export type { default as Workspace } from "./ISandboxConfiguration/Workspace.js";
 
-/**
- * Descriptor for the workspace folder the host opened.
- */
-export interface Workspace {
-	/** Stable identifier of the workspace. */
-	id: string;
-
-	/** URI of the workspace root. */
-	uri: string;
-
-	/** Display name of the workspace. */
-	name: string;
-}
-
-/**
- * Configuration payload the host hands to the sandbox.
- */
-export interface ISandboxConfiguration {
-	/** Whether the workspace is opened read-only. */
-	readonly readonly?: boolean;
-
-	/** Environment variables supplied to the sandbox. */
-	readonly userEnv?: ProcessEnvironment;
-
-	/** Initial zoom level of the workbench. */
-	readonly zoomLevel?: number;
-
-	/** Workspace folder descriptor. */
-	readonly workspace?: Workspace;
-
-	// Additional VSCode-specific config
-	readonly [key: string]: unknown;
-}
+export type { default as ISandboxConfiguration } from "./ISandboxConfiguration/ISandboxConfiguration.js";

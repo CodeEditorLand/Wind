@@ -17,7 +17,7 @@
 /**
  * Zoom control surface exposed as `window.vscode.webFrame`.
  */
-export interface WebFrame {
+export default interface Interface {
 	/** Apply `level` as the document zoom level. */
 	readonly setZoomLevel: (level: number) => void;
 }
