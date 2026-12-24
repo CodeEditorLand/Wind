@@ -172,7 +172,7 @@ not perform.
 ## Channel Routing 🧭
 
 Channel ids come from the generated `Channel` registry (the `TypeScript` mirror
-of `Element/Common/Configuration/Source/IPC/Channel.rs`); aliases and predicate
+of `Element/Common/Configuration/Source/Workbench/IPC/Channel.rs`); aliases and predicate
 prefixes come from the generated `ChannelRouteMap`. No route is authored in
 Wind.
 
