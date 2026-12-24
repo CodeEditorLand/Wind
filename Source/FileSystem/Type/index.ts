@@ -7,24 +7,27 @@
  *
  * ## Contract
  *
- * - Re-exports `FileType`, `URI`, the type-only `IStat`, `IFileWriteOptions`, `IWatchOptions`, `IDisposable`, `IFileSystemProvider` and `FileSystemError`, and the `FileSystemErrorCode` value from `FileSystemType.ts`.
+ * - Re-exports `FileType`, `URI`, the type-only `IStat`, `IFileWriteOptions`, `IWatchOptions`, `IDisposable`, `IFileSystemProvider` and `FileSystemError`, and the `FileSystemErrorCode` value from the `FileSystemType` hierarchy.
  *
  * ## Limits
  *
- * - Barrel only; definitions live in `FileType.ts`, `URI.ts` and `FileSystemType.ts`.
+ * - Barrel only; definitions live in `FileType.ts`, `URI.ts` and `FileSystemType/`.
  */
 
-export { FileType } from "./FileType.js";
+export { default as FileType } from "./FileType.js";
 
-export { URI } from "./URI.js";
+export { default as URI } from "./URI.js";
 
-export type {
-	IStat,
-	IFileWriteOptions,
-	IWatchOptions,
-	IDisposable,
-	IFileSystemProvider,
-	FileSystemError,
-} from "./FileSystemType.js";
+export type { default as IStat } from "./FileSystemType/Interface/IStat.js";
 
-export { FileSystemErrorCode } from "./FileSystemType.js";
+export type { default as IFileWriteOptions } from "./FileSystemType/Interface/IFileWriteOptions.js";
+
+export type { default as IWatchOptions } from "./FileSystemType/Interface/IWatchOptions.js";
+
+export type { default as IDisposable } from "./FileSystemType/Interface/IDisposable.js";
+
+export type { default as IFileSystemProvider } from "./FileSystemType/Interface/IFileSystemProvider.js";
+
+export type { default as FileSystemError } from "./FileSystemType/Error/FileSystemError.js";
+
+export { default as FileSystemErrorCode } from "./FileSystemType/Error/FileSystemErrorCode.js";

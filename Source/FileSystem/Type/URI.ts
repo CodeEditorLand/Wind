@@ -14,4 +14,6 @@
  * Because: the previous hand-written URI had `fsPath` as a method and lacked `with()`, `toJSON()` and `revive()`.
  */
 
-export { URI } from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/common/uri.js";
+import { URI } from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/common/uri.js";
+
+export default URI;

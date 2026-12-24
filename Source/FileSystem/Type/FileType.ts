@@ -14,7 +14,7 @@
  * Because: the re-exported JS module ships without type declarations.
  */
 
-export enum FileType {
+enum Enum {
 	/** Entry kind is unknown. */
 	Unknown = 0,
 
@@ -27,3 +27,5 @@ export enum FileType {
 	/** Symbolic link. */
 	SymbolicLink = 64,
 }
+
+export default Enum;
