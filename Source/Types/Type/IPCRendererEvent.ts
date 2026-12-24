@@ -17,4 +17,6 @@
 /**
  * Payload type passed to IPC renderer event listeners.
  */
-export type IPCRendererEvent = unknown;
+type Type = unknown;
+
+export type { Type as default };
