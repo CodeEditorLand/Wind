@@ -28,11 +28,11 @@ import { describe, expect, it } from "vitest";
 
 import installEventInterceptor from "../Source/Shim/EventInterceptor.js";
 
-import { ConfigurationNotReadyError } from "../Source/Types/Error/ConfigurationNotReadyError.js";
+import ConfigurationNotReadyError from "../Source/Types/Error/ConfigurationNotReadyError.js";
 
-import { IPCChannelError } from "../Source/Types/Error/IPCChannelError.js";
+import IPCChannelError from "../Source/Types/Error/IPCChannelError.js";
 
-import { SandboxNotReadyError } from "../Source/Types/Error/SandboxNotReadyError.js";
+import SandboxNotReadyError from "../Source/Types/Error/SandboxNotReadyError.js";
 
 describe("Wind types and defaults", () => {
 	it("ConfigurationNotReadyError carries its tag and message", () => {

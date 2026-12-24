@@ -52,7 +52,7 @@ const Listeners: {
 }[] = [];
 
 vi.mock("../Source/IPC/ChannelStub.js", () => ({
-	StubChannels: { teststub: { ping: "pong" } },
+	default: { teststub: { ping: "pong" } },
 }));
 
 vi.mock("@tauri-apps/api/event", () => ({

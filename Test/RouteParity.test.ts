@@ -7,17 +7,17 @@
  *
  * - `profiles cover Water, Mountain and land-config`: every `Profile/<name>` row
  *   in `Water/Target/Routes.json` (39), every `PROFILES` row in
- *   `Element/Mountain/Configuration/Source/Route.rs` (39) and every profile in
+ *   `Element/Mountain/Configuration/Source/Route/Table/Profiles.rs` (39) and every profile in
  *   `Land/.vscode/land-config.json` (9) exists in Wind's `Profiles`; Wind's
  *   extras (`release-server`, `release-sidecar`, `release-minimal`) are
  *   preserved, never discarded.
  * - `overlays cover Water, Mountain and the overlay files`: every
  *   `Overlay/<name>` row in `Water/Target/Routes.json` (13), every `OVERLAYS`
- *   row in `Mountain/.../Route.rs` (13) and every `.env.Land.*` file in `Land`
+ *   row in `Mountain/.../Route/Table/Overlays.rs` (13) and every `.env.Land.*` file in `Land`
  *   (excluding `.Sample`) exists in Wind's `Overlays`; Wind's
  *   `Production.*` sibling overlays are preserved.
  * - `the 23 Mountain preset shapes match Wind RoutePresets`: for each
- *   `PRESETS` row in `Route.rs` (23), `RoutePresets[name]` has the identical
+ *   `PRESETS` row in `Route/Table/Presets.rs` (23), `RoutePresets[name]` has the identical
  *   `Shell`/`Workbench`/`ExtensionHost`/`Transport`/`Compile`; Wind's extras
  *   `Legacy` and `Offline` are preserved.
  * - `RouteCatalog R1-R43 mirrors Water Routes.json`: the 43 route ids and
@@ -67,18 +67,19 @@ const Element = path.resolve(Wind, "..");
 
 const Land = path.resolve(Element, "..");
 
-const MountainRoute = path.join(
-	Element,
+const MountainTable = (Name: string): string =>
+	path.join(
+		Element,
 
-	"Mountain/Configuration/Source/Route.rs",
-);
+		`Mountain/Configuration/Source/Route/Table/${Name}.rs`,
+	);
 
 const WaterRoutes = path.join(Element, "Water/Target/Routes.json");
 
 const LandConfig = path.join(Land, ".vscode/land-config.json");
 
 function Table(Source: string, Name: string): string[][] {
-	const At = Source.indexOf(`pub const ${Name}:`);
+	const At = Source.indexOf(`pub const ${Name}`);
 
 	expect(At, `table ${Name}`).toBeGreaterThanOrEqual(0);
 
@@ -179,9 +180,9 @@ function ShapeOf(Entry: {
 describe("Wind Route parity", () => {
 	it("profiles cover Water, Mountain and land-config", () => {
 		const Mountain = Table(
-			fs.readFileSync(MountainRoute, "utf8"),
+			fs.readFileSync(MountainTable("Profiles"), "utf8"),
 
-			"PROFILES",
+			"Const",
 		);
 
 		const WaterNames = Water()
@@ -229,9 +230,9 @@ describe("Wind Route parity", () => {
 
 	it("overlays cover Water, Mountain and the overlay files", () => {
 		const Mountain = Table(
-			fs.readFileSync(MountainRoute, "utf8"),
+			fs.readFileSync(MountainTable("Overlays"), "utf8"),
 
-			"OVERLAYS",
+			"Const",
 		);
 
 		const WaterNames = Water()
@@ -277,9 +278,9 @@ describe("Wind Route parity", () => {
 
 	it("the 23 Mountain preset shapes match Wind RoutePresets", () => {
 		const Mountain = Table(
-			fs.readFileSync(MountainRoute, "utf8"),
+			fs.readFileSync(MountainTable("Presets"), "utf8"),
 
-			"PRESETS",
+			"Const",
 		);
 
 		expect(Mountain.length, "Mountain PRESETS").toBe(23);

@@ -42,7 +42,7 @@ import {
 
 import { createInterceptedInvoke } from "../Source/Shim/IPCInterceptor.js";
 
-import { RedirectBus } from "../Source/Shim/RedirectBus.js";
+import RedirectBus from "../Source/Shim/RedirectBus.js";
 
 afterEach(() => {
 	RedirectBus.unregister("statusbar:");
@@ -93,9 +93,9 @@ describe("Wind shim", () => {
 				) => Promise<unknown>,
 			) => Promise<unknown>;
 
-			SwallowMap: typeof import("../Source/Shim/SwallowMap.js").SwallowMap;
+			SwallowMap: typeof import("../Source/Shim/SwallowMap.js").default;
 
-			RedirectBus: typeof import("../Source/Shim/RedirectBus.js").RedirectBus;
+			RedirectBus: typeof import("../Source/Shim/RedirectBus.js").default;
 		}> => {
 			vi.resetModules();
 
@@ -104,10 +104,11 @@ describe("Wind shim", () => {
 			const { Intercept } =
 				await import("../Source/Shim/IPCInterceptor.js");
 
-			const { SwallowMap } = await import("../Source/Shim/SwallowMap.js");
+			const SwallowMap = (await import("../Source/Shim/SwallowMap.js"))
+				.default;
 
-			const { RedirectBus } =
-				await import("../Source/Shim/RedirectBus.js");
+			const RedirectBus = (await import("../Source/Shim/RedirectBus.js"))
+				.default;
 
 			return { Intercept, RedirectBus, SwallowMap };
 		})();

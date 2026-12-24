@@ -40,7 +40,7 @@
 
 import { beforeEach, describe, expect, it } from "vitest";
 
-import { WorkbenchIntegration } from "../Source/Workbench/Implementation/WorkbenchIntegrationImplementation.js";
+import WorkbenchIntegration from "../Source/Workbench/Implementation/WorkbenchIntegrationImplementation.js";
 
 import {
 	WorkbenchIntegrationError,

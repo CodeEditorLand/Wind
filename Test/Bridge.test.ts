@@ -49,11 +49,11 @@
 
 import { describe, expect, it } from "vitest";
 
-import { ChannelEventBridge } from "../Source/IPC/ChannelEvent.js";
+import ChannelEventBridge from "../Source/IPC/ChannelEvent.js";
 
-import { ResolveRoute } from "../Source/IPC/ChannelRoute.js";
+import ResolveRoute from "../Source/IPC/ChannelRoute.js";
 
-import { StubChannels } from "../Source/IPC/ChannelStub.js";
+import StubChannels from "../Source/IPC/ChannelStub.js";
 
 import { HydrateStub } from "../Source/IPC/ChannelStubMap.js";
 
@@ -66,7 +66,7 @@ import {
 	RequestWithCorrelation,
 } from "../Source/Service/Correlation.js";
 
-import { SwallowMap } from "../Source/Shim/SwallowMap.js";
+import SwallowMap from "../Source/Shim/SwallowMap.js";
 
 describe("Wind bridge surfaces", () => {
 	it("ResolveRoute maps channel ids to wire prefixes and refuses unknown ones", () => {
