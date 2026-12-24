@@ -7,7 +7,9 @@ export type ChannelEventBridgeRow = {
 	readonly Channel: string;
 };
 
-export const ChannelEventRows: Readonly<Record<string, Readonly<Record<string, ChannelEventBridgeRow>>>> = {
+export const ChannelEventRows: Readonly<
+	Record<string, Readonly<Record<string, ChannelEventBridgeRow>>>
+> = {
 	"configuration": { "onDidChangeConfiguration": { "Channel": "sky://configuration/changed" } },
 	"extensions": {
 		"onDidInstallExtension": { "Channel": "sky://extensions/installed" },
