@@ -16,49 +16,16 @@
  * Because: the value is baked by the build's `define` substitution (`__LandTier_Shim__`), so a `None` build dead-code-eliminates the shim modules.
  */
 
-import { ShimLevelOf, WindRoute } from "../Configuration/Route.js";
+export { default as IsEnabled } from "./Gate/IsEnabled.js";
 
-import type { ShimLevel } from "./Type.js";
+export { default as IsProxy } from "./Gate/IsProxy.js";
 
-declare const __LandTier_Shim__: string;
+export { default as IsReplace } from "./Gate/IsReplace.js";
 
-/**
- * Resolved shim level from the single Route record: the build-time
- * `__LandTier_Shim__` define when the compiler substituted it, else `TierShim` from
- * the resolved route tiers/environment, else `"None"`. No env copy lives here.
- */
-const Level: ShimLevel =
-	typeof __LandTier_Shim__ === "string" && __LandTier_Shim__.length > 0
-		? (__LandTier_Shim__ as ShimLevel)
-		: ShimLevelOf(WindRoute);
+export { default as IsOwn } from "./Gate/IsOwn.js";
 
-/** Master gate: true when ANY shim functionality is active */
-const IsEnabled: boolean = Level !== "None";
+export { default as IsPreempt } from "./Gate/IsPreempt.js";
 
-/** Audit-only mode: observe, don't change anything */
-const IsProxy: boolean = Level === "Proxy";
+export { default as CurrentLevel } from "./Gate/CurrentLevel.js";
 
-/** Service replacement active */
-const IsReplace: boolean =
-	Level === "Replace" || Level === "Own" || Level === "Preempt";
-
-/** Full container ownership active */
-const IsOwn: boolean = Level === "Own" || Level === "Preempt";
-
-/** Nuclear option: Land controls BrowserMain.open() */
-const IsPreempt: boolean = Level === "Preempt";
-
-/** The current shim level */
-const CurrentLevel: ShimLevel = Level;
-
-export {
-	// types
-	type ShimLevel,
-	// values
-	IsEnabled,
-	IsProxy,
-	IsReplace,
-	IsOwn,
-	IsPreempt,
-	CurrentLevel,
-};
+export type { default as ShimLevel } from "./Type/ShimLevel.js";

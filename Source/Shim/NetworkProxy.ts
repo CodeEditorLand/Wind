@@ -17,4 +17,4 @@
  */
 
 /** Retired shim: kept as a no-op; Rest owns telemetry blocking and `vscode-file://`. */
-export default function installNetworkProxy(): void {}
+export default (): void => {};

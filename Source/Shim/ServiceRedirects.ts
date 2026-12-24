@@ -23,7 +23,7 @@
 
 import { invoke as TauriInvoke } from "@tauri-apps/api/core";
 
-import { RedirectBus } from "./RedirectBus.js";
+import RedirectBus from "./RedirectBus.js";
 
 /** Invoke one Mountain IPC method, folding any failure into `undefined`. */
 const InvokeMountain = async (
@@ -152,7 +152,7 @@ const ForwardTheme = (Method: string, Params: unknown[]): Promise<unknown> => {
 };
 
 /** Register the Mountain-forwarding handlers for swallowed workbench families. */
-export default function RegisterServiceRedirects(): void {
+export default (): void => {
 	for (const Pattern of [
 		"configuration:",
 
@@ -215,4 +215,4 @@ export default function RegisterServiceRedirects(): void {
 
 		pattern: "workbenchTheme:",
 	});
-}
+};

@@ -20,14 +20,14 @@
 
 import { IsEnabled, IsOwn } from "./Gate.js";
 
-import { RedirectBus } from "./RedirectBus.js";
+import RedirectBus from "./RedirectBus.js";
 
 import RegisterServiceRedirects from "./ServiceRedirects.js";
 
-import { SwallowMap } from "./SwallowMap.js";
+import SwallowMap from "./SwallowMap.js";
 
 /** Registers the Mountain-forwarding service redirects when enabled and installs the DOM `EventTarget.addEventListener` interceptor for `Own` and `Preempt`. */
-export default function installEventInterceptor(): void {
+export default (): void => {
 	// Answer the swallowed workbench IPC families that have a Mountain
 	// handler before deciding whether DOM event interception is active.
 	if (!IsEnabled) {
@@ -99,4 +99,4 @@ export default function installEventInterceptor(): void {
 			options,
 		);
 	};
-}
+};

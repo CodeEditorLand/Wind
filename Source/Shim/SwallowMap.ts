@@ -21,7 +21,7 @@ import { Rules as GeneratedRules } from "../Generated/SwallowRules.js";
 
 import type { SwallowAction, SwallowDecision, SwallowRule } from "./Type.js";
 
-class SwallowMap {
+export default class Class {
 	private static rules: SwallowRule[] = [];
 
 	/**
@@ -139,5 +139,3 @@ class SwallowMap {
 		return [...this.rules];
 	}
 }
-
-export { SwallowMap };

@@ -16,7 +16,7 @@
 
 import type { RedirectHandler } from "./Type.js";
 
-class RedirectBus {
+export default class Class {
 	/** Registered handlers, ordered by priority (first match wins) */
 	private static handlers: RedirectHandler[] = [];
 
@@ -143,5 +143,3 @@ class RedirectBus {
 		this.handlers = [];
 	}
 }
-
-export { RedirectBus };

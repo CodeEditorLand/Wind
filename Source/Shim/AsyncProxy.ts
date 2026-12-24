@@ -336,7 +336,7 @@ function createProxyCancelIdleCallback(): typeof Originals.cancelIdleCallback {
  * Must be called once at startup before any application code runs.
  * Returns immediately when the shim is disabled.
  */
-export default function installAsyncProxy(): void {
+export default (): void => {
 	if (!IsEnabled) return;
 
 	// Replace globals with proxy wrappers
@@ -363,4 +363,4 @@ export default function installAsyncProxy(): void {
 
 	globalThis.cancelIdleCallback =
 		createProxyCancelIdleCallback() as typeof globalThis.cancelIdleCallback;
-}
+};
