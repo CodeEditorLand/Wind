@@ -1,0 +1,70 @@
+/** Send one RPC and resolve with the peer's reply, or reject on timeout or send failure. */
+
+import State from "../State.js";
+import IsAvailable from "./IsAvailable.js";
+import MistTimeoutError from "../Error/MistTimeoutError.js";
+import _ClearTimer from "../Timer/_ClearTimer.js";
+import _ResolveTimeoutMs from "../Timer/_ResolveTimeoutMs.js";
+
+export default (
+	method: string,
+
+	params: unknown[],
+
+	TimeoutMs?: number,
+): Promise<unknown> => {
+	return new Promise((Resolve, Reject) => {
+		if (!IsAvailable() || !State.ws) {
+			console.warn(
+				`[MistWS] invoke dropped: not connected (method=${method})`,
+			);
+
+			Reject(new Error("MistWS: not connected"));
+
+			return;
+		}
+
+		const ID = State.nextID++;
+
+		const EffectiveTimeoutMs = _ResolveTimeoutMs(TimeoutMs);
+
+		const Timer = setTimeout(() => {
+			if (!State.pending.has(ID)) return;
+
+			State.pending.delete(ID);
+
+			State.methods.delete(ID);
+
+			State.timers.delete(ID);
+
+			console.warn(
+				`[MistWS] RPC timed out: method=${method} id=${ID} timeoutMs=${EffectiveTimeoutMs}`,
+			);
+
+			Reject(new MistTimeoutError(method, ID, EffectiveTimeoutMs));
+		}, EffectiveTimeoutMs);
+
+		State.pending.set(ID, (Result, Err) => {
+			_ClearTimer(ID);
+
+			if (Err !== undefined) Reject(new Error(Err));
+			else Resolve(Result);
+		});
+
+		State.methods.set(ID, method);
+
+		State.timers.set(ID, Timer);
+
+		try {
+			State.ws.send(JSON.stringify({ id: ID, method, params }));
+		} catch (E) {
+			State.pending.delete(ID);
+
+			State.methods.delete(ID);
+
+			_ClearTimer(ID);
+
+			Reject(E instanceof Error ? E : new Error(String(E)));
+		}
+	});
+};
