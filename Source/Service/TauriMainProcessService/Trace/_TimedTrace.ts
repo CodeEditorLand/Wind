@@ -1,0 +1,41 @@
+// Timed trace - wraps an async operation with start/end marks + measure.
+// The build's trace bridge picks up the measure as a span with real duration.
+/** Mark the start and end of `MethodName` under `Tag`/`Label` and record a measure, rethrowing failures after marking them. */
+
+export default async <T>(
+	Tag: string,
+
+	Label: string,
+
+	MethodName: () => Promise<T>,
+): Promise<T> => {
+	const MarkName = `land:${Tag}:${Label}`;
+
+	const StartMark = `${MarkName}:start`;
+
+	try {
+		performance.mark(StartMark);
+	} catch {}
+
+	try {
+		const Result = await MethodName();
+
+		try {
+			performance.measure(MarkName, StartMark);
+		} catch {}
+
+		return Result;
+	} catch (Error) {
+		try {
+			performance.mark(`${MarkName}:error`, {
+				detail: { error: String(Error) },
+			});
+		} catch {}
+
+		try {
+			performance.measure(MarkName, StartMark);
+		} catch {}
+
+		throw Error;
+	}
+};
