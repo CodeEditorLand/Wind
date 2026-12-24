@@ -2,7 +2,6 @@
 //
 // Scanned from source by Exchange; it is not a runtime registry yet.
 
-export const DIALECT = "wind.ui@0.1|service,route,channel";
+export { default as DIALECT } from "./Export/DIALECT.js";
 
-export const EXPORTS =
-	"service|wind.service|wind.service|socket|wind-service;route|wind.route|wind.route|socket|wind-route;channel|wind.channel|wind.channel|socket|wind-channel";
+export { default as EXPORTS } from "./Export/EXPORTS.js";
