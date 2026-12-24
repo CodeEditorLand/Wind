@@ -29,9 +29,13 @@ export default async (
 
 			Picker.title = String(Raw.Title ?? Raw.title ?? "");
 
-			Picker.step = Raw.Step ?? Raw.step;
+			const Step = Raw.Step ?? Raw.step;
 
-			Picker.totalSteps = Raw.TotalSteps ?? Raw.totalSteps;
+			if (Step !== undefined) Picker.step = Step;
+
+			const TotalSteps = Raw.TotalSteps ?? Raw.totalSteps;
+
+			if (TotalSteps !== undefined) Picker.totalSteps = TotalSteps;
 
 			Picker.matchOnDescription = !!(
 				Raw.MatchOnDescription ?? Raw.matchOnDescription

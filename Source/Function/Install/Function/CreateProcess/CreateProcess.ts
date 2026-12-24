@@ -97,15 +97,15 @@ export default (
 					if (Info && typeof Info === "object") {
 						return {
 							private: MemoryNumber(
-								Info.private ?? Info.privateBytes,
+								Info["private"] ?? Info["privateBytes"],
 							),
 
 							residentSet: MemoryNumber(
-								Info.residentSet ?? Info.workingSetSize,
+								Info["residentSet"] ?? Info["workingSetSize"],
 							),
 
 							shared: MemoryNumber(
-								Info.shared ?? Info.sharedBytes,
+								Info["shared"] ?? Info["sharedBytes"],
 							),
 						};
 					}

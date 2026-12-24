@@ -1,7 +1,7 @@
 /** Per-window / per-host renderer registry. */
 
 import type RendererService from "./RendererService.js";
-import type { RendererPlan as RendererPlanType, Route } from "../../../Configuration/Route.js";
+import type { RendererPlanType, Route } from "../../../Configuration/Route.js";
 
 export default interface Interface {
 	/** Return the cached service for `WindowID`, creating it on first use. */

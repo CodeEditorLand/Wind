@@ -32,9 +32,13 @@ export default async (Options: unknown): Promise<unknown> => {
 
 			Box.title = String(Raw.Title ?? Raw.title ?? "");
 
-			Box.step = Raw.Step ?? Raw.step;
+			const Step = Raw.Step ?? Raw.step;
 
-			Box.totalSteps = Raw.TotalSteps ?? Raw.totalSteps;
+			if (Step !== undefined) Box.step = Step;
+
+			const TotalSteps = Raw.TotalSteps ?? Raw.totalSteps;
+
+			if (TotalSteps !== undefined) Box.totalSteps = TotalSteps;
 
 			Box.ignoreFocusOut = !!(Raw.IgnoreFocusOut ?? Raw.ignoreFocusOut);
 

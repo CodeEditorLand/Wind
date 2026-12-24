@@ -390,29 +390,29 @@ export default async (): Promise<ISandboxConfiguration> => {
 			if (Host !== null && typeof Host === "object") {
 				const Raw = Host as Record<string, unknown>;
 
-				if (typeof Raw.platform === "string" && Raw.platform)
-					HostProcess.platform = Raw.platform;
+				if (typeof Raw["platform"] === "string" && Raw["platform"])
+					HostProcess.platform = Raw["platform"];
 
-				if (typeof Raw.arch === "string" && Raw.arch)
-					HostProcess.arch = Raw.arch;
+				if (typeof Raw["arch"] === "string" && Raw["arch"])
+					HostProcess.arch = Raw["arch"];
 
-				if (typeof Raw.execPath === "string" && Raw.execPath)
-					HostProcess.execPath = Raw.execPath;
+				if (typeof Raw["execPath"] === "string" && Raw["execPath"])
+					HostProcess.execPath = Raw["execPath"];
 
 				const HostCwd =
-					typeof Raw.VSCODE_CWD === "string" && Raw.VSCODE_CWD
-						? Raw.VSCODE_CWD
-						: typeof Raw.appRoot === "string" && Raw.appRoot
-							? Raw.appRoot
+					typeof Raw["VSCODE_CWD"] === "string" && Raw["VSCODE_CWD"]
+						? Raw["VSCODE_CWD"]
+						: typeof Raw["appRoot"] === "string" && Raw["appRoot"]
+							? Raw["appRoot"]
 							: undefined;
 
 				if (HostCwd) HostProcess.cwd = HostCwd;
 
-				if (Raw.versions && typeof Raw.versions === "object") {
+				if (Raw["versions"] && typeof Raw["versions"] === "object") {
 					const Versions: Record<string, string> = {};
 
 					for (const [Key, Value] of Object.entries(
-						Raw.versions as Record<string, unknown>,
+						Raw["versions"] as Record<string, unknown>,
 					)) {
 						if (typeof Value === "string") Versions[Key] = Value;
 					}
@@ -421,11 +421,11 @@ export default async (): Promise<ISandboxConfiguration> => {
 						HostProcess.versions = Versions;
 				}
 
-				if (Raw.userEnv && typeof Raw.userEnv === "object") {
+				if (Raw["userEnv"] && typeof Raw["userEnv"] === "object") {
 					const UserEnv: Record<string, string> = {};
 
 					for (const [Key, Value] of Object.entries(
-						Raw.userEnv as Record<string, unknown>,
+						Raw["userEnv"] as Record<string, unknown>,
 					)) {
 						if (typeof Value === "string") UserEnv[Key] = Value;
 					}
@@ -434,18 +434,18 @@ export default async (): Promise<ISandboxConfiguration> => {
 						HostProcess.userEnv = UserEnv;
 				}
 
-				if (Raw.nls && typeof Raw.nls === "object") {
-					const RawNls = Raw.nls as Record<string, unknown>;
+				if (Raw["nls"] && typeof Raw["nls"] === "object") {
+					const RawNls = Raw["nls"] as Record<string, unknown>;
 
 					if (
-						typeof RawNls.language === "string" &&
-						RawNls.language.length > 0
+						typeof RawNls["language"] === "string" &&
+						RawNls["language"].length > 0
 					) {
 						HostProcess.nls = {
-							language: RawNls.language,
+							language: RawNls["language"],
 
-							messages: Array.isArray(RawNls.messages)
-								? RawNls.messages.filter(
+							messages: Array.isArray(RawNls["messages"])
+								? RawNls["messages"].filter(
 										(Each): Each is string =>
 											typeof Each === "string",
 									)

@@ -16,15 +16,13 @@ export type TransportWire =
 	| "None";
 
 export type TransportKind =
-	| "Request"
-	| "Notification"
-	| "Event"
-	| "ChannelCall"
-	| "ChannelEvent";
+	"Request" | "Notification" | "Event" | "ChannelCall" | "ChannelEvent";
 
-export type TransportDirection = "ClientToHost" | "HostToClient" | "Bidirectional";
+export type TransportDirection =
+	"ClientToHost" | "HostToClient" | "Bidirectional";
 
-export type TransportShapeSource = "Rest" | "Water" | "Common" | "Proto" | "None";
+export type TransportShapeSource =
+	"Rest" | "Water" | "Common" | "Proto" | "None";
 
 export type TransportPlane =
 	| "RendererMain"
@@ -45,85 +43,119 @@ export type TransportPriority = "High" | "Normal" | "Low";
 
 export interface TransportShapeRef {
 	readonly Name: string;
+
 	readonly SchemaId: string;
+
 	readonly Source: TransportShapeSource;
 }
 
 export interface TransportProxyRef {
 	readonly ID: string;
+
 	readonly Interface: string;
 }
 
 export interface TransportHandlerRef {
 	readonly Wire: string;
+
 	readonly Module: string;
+
 	readonly Function: string;
 }
 
 export interface TransportEffectClaimRef {
 	readonly Domain: string;
+
 	readonly Method: string;
 }
 
 export interface TransportCancellation {
 	readonly Supported: boolean;
+
 	readonly Method: string;
 }
 
 export interface TransportBackpressure {
 	readonly Mode: "None" | "Bounded" | "DropOldest" | "DropNewest";
+
 	readonly Capacity: number;
 }
 
 export interface TransportReconnect {
 	readonly Enabled: boolean;
+
 	readonly MaxAttempts: number;
+
 	readonly DelayMilliseconds: number;
 }
 
 export interface TransportEntryRow {
 	readonly ID: string;
+
 	readonly Kind: TransportKind;
+
 	readonly Direction: TransportDirection;
+
 	readonly Wire: TransportWire;
+
 	readonly Shape: TransportShapeRef;
+
 	readonly Proxy?: TransportProxyRef;
+
 	readonly Handler: TransportHandlerRef;
+
 	readonly EffectClaim?: TransportEffectClaimRef;
+
 	readonly ChannelId?: string;
+
 	readonly Cancellation: TransportCancellation;
+
 	readonly Priority: TransportPriority;
+
 	readonly Owner: TransportPlane;
+
 	readonly Transports?: readonly TransportWire[];
 }
 
 export interface TransportChannelRow {
 	readonly ID: string;
+
 	readonly Wire: TransportWire;
+
 	readonly NumericId: number;
+
 	readonly Kind: "Call" | "Event" | "Duplex";
+
 	readonly Methods?: readonly string[];
+
 	readonly Events?: readonly string[];
+
 	readonly Proxy?: TransportProxyRef;
+
 	readonly Handler?: TransportHandlerRef;
+
 	readonly Cancellation: TransportCancellation;
+
 	readonly Backpressure: TransportBackpressure;
+
 	readonly Reconnect: TransportReconnect;
 }
 
 export interface TransportClassifiedRow {
 	readonly Source: string;
+
 	readonly ID: string;
+
 	readonly Reason: string;
 }
 
-export const ENTRY_COUNT = 2121;
+export const ENTRY_COUNT = 2088;
 
 export const CHANNEL_COUNT = 266;
 
 export const CLASSIFIED_COUNT = 717;
 
-export const ENTRIES: readonly TransportEntryRow[] = [
+const ENTRIES_0: readonly TransportEntryRow[] = [
 	{
 		"ID": "IPC/cocoon:extensionHostMessage",
 		"Kind": "ChannelCall",
@@ -7579,7 +7611,10 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 			"GrpcWeb",
 			"GrpcNative"
 		]
-	},
+	}
+];
+
+const ENTRIES_1: readonly TransportEntryRow[] = [
 	{
 		"ID": "IPC/commands:executeCommand",
 		"Kind": "ChannelCall",
@@ -15115,7 +15150,10 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 			"GrpcWeb",
 			"GrpcNative"
 		]
-	},
+	}
+];
+
+const ENTRIES_2: readonly TransportEntryRow[] = [
 	{
 		"ID": "IPC/nativeHost:onDidChangeMaximizeState",
 		"Kind": "ChannelCall",
@@ -22236,7 +22274,10 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 			"GrpcWeb",
 			"GrpcNative"
 		]
-	},
+	}
+];
+
+const ENTRIES_3: readonly TransportEntryRow[] = [
 	{
 		"ID": "SkyEvent/sky://webview/create",
 		"Kind": "Event",
@@ -24813,8 +24854,8 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		"Transports": ["GrpcNative", "GrpcWeb"]
 	},
 	{
-		"ID": "Reverse/$acceptDirtyStateChanged/Notification",
-		"Kind": "ChannelEvent",
+		"ID": "Reverse/$acceptDirtyStateChanged/Request",
+		"Kind": "ChannelCall",
 		"Direction": "Bidirectional",
 		"Wire": "GrpcNative",
 		"Shape": {
@@ -24981,8 +25022,8 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		"Transports": ["GrpcNative", "GrpcWeb"]
 	},
 	{
-		"ID": "Reverse/$acceptEncodingChanged/Notification",
-		"Kind": "ChannelEvent",
+		"ID": "Reverse/$acceptEncodingChanged/Request",
+		"Kind": "ChannelCall",
 		"Direction": "Bidirectional",
 		"Wire": "GrpcNative",
 		"Shape": {
@@ -25261,8 +25302,8 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		"Transports": ["GrpcNative", "GrpcWeb"]
 	},
 	{
-		"ID": "Reverse/$acceptModelLanguageChanged/Notification",
-		"Kind": "ChannelEvent",
+		"ID": "Reverse/$acceptModelLanguageChanged/Request",
+		"Kind": "ChannelCall",
 		"Direction": "Bidirectional",
 		"Wire": "GrpcNative",
 		"Shape": {
@@ -25569,8 +25610,8 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		"Transports": ["GrpcNative", "GrpcWeb"]
 	},
 	{
-		"ID": "Reverse/$acceptReadonlyStateChanged/Notification",
-		"Kind": "ChannelEvent",
+		"ID": "Reverse/$acceptReadonlyStateChanged/Request",
+		"Kind": "ChannelCall",
 		"Direction": "Bidirectional",
 		"Wire": "GrpcNative",
 		"Shape": {
@@ -26738,34 +26779,6 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 			"Wire": "$createCommentThreadTemplate",
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$createCommentThreadTemplate"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
-		"ID": "Reverse/$createContributedProfileTerminal/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostTerminalService",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostTerminalServiceShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostTerminalService",
-			"Interface": "ExtHostTerminalServiceShape"
-		},
-		"Handler": {
-			"Wire": "$createContributedProfileTerminal",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "$createContributedProfileTerminal"
 		},
 		"ChannelId": "Reverse",
 		"Cancellation": {
@@ -28917,70 +28930,6 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		"Transports": ["GrpcNative", "GrpcWeb"]
 	},
 	{
-		"ID": "Reverse/$provideCodeActions/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostLanguageFeatures",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostLanguageFeatures",
-			"Interface": "ExtHostLanguageFeaturesShape"
-		},
-		"Handler": {
-			"Wire": "$provideCodeActions",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "$provideCodeActions"
-		},
-		"EffectClaim": {
-			"Domain": "MainThread",
-			"Method": "provideCodeActions"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
-		"ID": "Reverse/$provideCodeLenses/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostLanguageFeatures",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostLanguageFeatures",
-			"Interface": "ExtHostLanguageFeaturesShape"
-		},
-		"Handler": {
-			"Wire": "$provideCodeLenses",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "$provideCodeLenses"
-		},
-		"EffectClaim": {
-			"Domain": "MainThread",
-			"Method": "provideCodeLenses"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
 		"ID": "Reverse/$provideColorPresentations/Request",
 		"Kind": "ChannelCall",
 		"Direction": "Bidirectional",
@@ -29041,230 +28990,6 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		"Transports": ["GrpcNative", "GrpcWeb"]
 	},
 	{
-		"ID": "Reverse/$provideCompletionItems/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostLanguageFeatures",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostLanguageFeatures",
-			"Interface": "ExtHostLanguageFeaturesShape"
-		},
-		"Handler": {
-			"Wire": "$provideCompletionItems",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "$provideCompletionItems"
-		},
-		"EffectClaim": {
-			"Domain": "MainThread",
-			"Method": "provideCompletionItems"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
-		"ID": "Reverse/$provideDeclaration/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostLanguageFeatures",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostLanguageFeatures",
-			"Interface": "ExtHostLanguageFeaturesShape"
-		},
-		"Handler": {
-			"Wire": "$provideDeclaration",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "$provideDeclaration"
-		},
-		"EffectClaim": {
-			"Domain": "MainThread",
-			"Method": "provideDeclaration"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
-		"ID": "Reverse/$provideDefinition/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostLanguageFeatures",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostLanguageFeatures",
-			"Interface": "ExtHostLanguageFeaturesShape"
-		},
-		"Handler": {
-			"Wire": "$provideDefinition",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "$provideDefinition"
-		},
-		"EffectClaim": {
-			"Domain": "MainThread",
-			"Method": "provideDefinition"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
-		"ID": "Reverse/$provideDocumentColors/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostLanguageFeatures",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostLanguageFeatures",
-			"Interface": "ExtHostLanguageFeaturesShape"
-		},
-		"Handler": {
-			"Wire": "$provideDocumentColors",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "$provideDocumentColors"
-		},
-		"EffectClaim": {
-			"Domain": "MainThread",
-			"Method": "provideDocumentColors"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
-		"ID": "Reverse/$provideDocumentFormattingEdits/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostLanguageFeatures",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostLanguageFeatures",
-			"Interface": "ExtHostLanguageFeaturesShape"
-		},
-		"Handler": {
-			"Wire": "$provideDocumentFormattingEdits",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "$provideDocumentFormattingEdits"
-		},
-		"EffectClaim": {
-			"Domain": "MainThread",
-			"Method": "provideDocumentFormattingEdits"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
-		"ID": "Reverse/$provideDocumentHighlights/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostLanguageFeatures",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostLanguageFeatures",
-			"Interface": "ExtHostLanguageFeaturesShape"
-		},
-		"Handler": {
-			"Wire": "$provideDocumentHighlights",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "$provideDocumentHighlights"
-		},
-		"EffectClaim": {
-			"Domain": "MainThread",
-			"Method": "provideDocumentHighlights"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
-		"ID": "Reverse/$provideDocumentLinks/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostLanguageFeatures",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostLanguageFeatures",
-			"Interface": "ExtHostLanguageFeaturesShape"
-		},
-		"Handler": {
-			"Wire": "$provideDocumentLinks",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "$provideDocumentLinks"
-		},
-		"EffectClaim": {
-			"Domain": "MainThread",
-			"Method": "provideDocumentLinks"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
 		"ID": "Reverse/$provideDocumentOnDropEdits/Request",
 		"Kind": "ChannelCall",
 		"Direction": "Bidirectional",
@@ -29297,70 +29022,6 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		"Transports": ["GrpcNative", "GrpcWeb"]
 	},
 	{
-		"ID": "Reverse/$provideDocumentRangeFormattingEdits/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostLanguageFeatures",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostLanguageFeatures",
-			"Interface": "ExtHostLanguageFeaturesShape"
-		},
-		"Handler": {
-			"Wire": "$provideDocumentRangeFormattingEdits",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "$provideDocumentRangeFormattingEdits"
-		},
-		"EffectClaim": {
-			"Domain": "MainThread",
-			"Method": "provideDocumentRangeFormattingEdits"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
-		"ID": "Reverse/$provideDocumentRangeSemanticTokens/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostLanguageFeatures",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostLanguageFeatures",
-			"Interface": "ExtHostLanguageFeaturesShape"
-		},
-		"Handler": {
-			"Wire": "$provideDocumentRangeSemanticTokens",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "$provideDocumentRangeSemanticTokens"
-		},
-		"EffectClaim": {
-			"Domain": "MainThread",
-			"Method": "provideDocumentRangeSemanticTokens"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
 		"ID": "Reverse/$provideDocumentRangesFormattingEdits/Request",
 		"Kind": "ChannelCall",
 		"Direction": "Bidirectional",
@@ -29382,102 +29043,6 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		"EffectClaim": {
 			"Domain": "MainThread",
 			"Method": "provideDocumentRangesFormattingEdits"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
-		"ID": "Reverse/$provideDocumentSemanticTokens/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostLanguageFeatures",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostLanguageFeatures",
-			"Interface": "ExtHostLanguageFeaturesShape"
-		},
-		"Handler": {
-			"Wire": "$provideDocumentSemanticTokens",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "$provideDocumentSemanticTokens"
-		},
-		"EffectClaim": {
-			"Domain": "MainThread",
-			"Method": "provideDocumentSemanticTokens"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
-		"ID": "Reverse/$provideDocumentSymbols/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostLanguageFeatures",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostLanguageFeatures",
-			"Interface": "ExtHostLanguageFeaturesShape"
-		},
-		"Handler": {
-			"Wire": "$provideDocumentSymbols",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "$provideDocumentSymbols"
-		},
-		"EffectClaim": {
-			"Domain": "MainThread",
-			"Method": "provideDocumentSymbols"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
-		"ID": "Reverse/$provideEvaluatableExpression/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostLanguageFeatures",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostLanguageFeatures",
-			"Interface": "ExtHostLanguageFeaturesShape"
-		},
-		"Handler": {
-			"Wire": "$provideEvaluatableExpression",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "$provideEvaluatableExpression"
-		},
-		"EffectClaim": {
-			"Domain": "MainThread",
-			"Method": "provideEvaluatableExpression"
 		},
 		"ChannelId": "Reverse",
 		"Cancellation": {
@@ -29545,134 +29110,6 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		"Transports": ["GrpcNative", "GrpcWeb"]
 	},
 	{
-		"ID": "Reverse/$provideFoldingRanges/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostLanguageFeatures",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostLanguageFeatures",
-			"Interface": "ExtHostLanguageFeaturesShape"
-		},
-		"Handler": {
-			"Wire": "$provideFoldingRanges",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "$provideFoldingRanges"
-		},
-		"EffectClaim": {
-			"Domain": "MainThread",
-			"Method": "provideFoldingRanges"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
-		"ID": "Reverse/$provideHover/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostLanguageFeatures",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostLanguageFeatures",
-			"Interface": "ExtHostLanguageFeaturesShape"
-		},
-		"Handler": {
-			"Wire": "$provideHover",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "$provideHover"
-		},
-		"EffectClaim": {
-			"Domain": "MainThread",
-			"Method": "provideHover"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
-		"ID": "Reverse/$provideImplementation/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostLanguageFeatures",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostLanguageFeatures",
-			"Interface": "ExtHostLanguageFeaturesShape"
-		},
-		"Handler": {
-			"Wire": "$provideImplementation",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "$provideImplementation"
-		},
-		"EffectClaim": {
-			"Domain": "MainThread",
-			"Method": "provideImplementation"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
-		"ID": "Reverse/$provideInlayHints/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostLanguageFeatures",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostLanguageFeatures",
-			"Interface": "ExtHostLanguageFeaturesShape"
-		},
-		"Handler": {
-			"Wire": "$provideInlayHints",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "$provideInlayHints"
-		},
-		"EffectClaim": {
-			"Domain": "MainThread",
-			"Method": "provideInlayHints"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
 		"ID": "Reverse/$provideInlineCompletions/Request",
 		"Kind": "ChannelCall",
 		"Direction": "Bidirectional",
@@ -29701,38 +29138,6 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		"Transports": ["GrpcNative", "GrpcWeb"]
 	},
 	{
-		"ID": "Reverse/$provideInlineValues/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostLanguageFeatures",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostLanguageFeatures",
-			"Interface": "ExtHostLanguageFeaturesShape"
-		},
-		"Handler": {
-			"Wire": "$provideInlineValues",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "$provideInlineValues"
-		},
-		"EffectClaim": {
-			"Domain": "MainThread",
-			"Method": "provideInlineValues"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
 		"ID": "Reverse/$provideKernelSourceActions/Request",
 		"Kind": "ChannelCall",
 		"Direction": "Bidirectional",
@@ -29750,66 +29155,6 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 			"Wire": "$provideKernelSourceActions",
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$provideKernelSourceActions"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
-		"ID": "Reverse/$provideLinkedEditingRanges/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostLanguageFeatures",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostLanguageFeatures",
-			"Interface": "ExtHostLanguageFeaturesShape"
-		},
-		"Handler": {
-			"Wire": "$provideLinkedEditingRanges",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "$provideLinkedEditingRanges"
-		},
-		"EffectClaim": {
-			"Domain": "MainThread",
-			"Method": "provideLinkedEditingRanges"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
-		"ID": "Reverse/$provideLinks/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostTerminalService",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostTerminalServiceShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostTerminalService",
-			"Interface": "ExtHostTerminalServiceShape"
-		},
-		"Handler": {
-			"Wire": "$provideLinks",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "$provideLinks"
 		},
 		"ChannelId": "Reverse",
 		"Cancellation": {
@@ -29853,70 +29198,6 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		"Transports": ["GrpcNative", "GrpcWeb"]
 	},
 	{
-		"ID": "Reverse/$provideNewSymbolNames/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostLanguageFeatures",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostLanguageFeatures",
-			"Interface": "ExtHostLanguageFeaturesShape"
-		},
-		"Handler": {
-			"Wire": "$provideNewSymbolNames",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "$provideNewSymbolNames"
-		},
-		"EffectClaim": {
-			"Domain": "MainThread",
-			"Method": "provideNewSymbolNames"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
-		"ID": "Reverse/$provideOnTypeFormattingEdits/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostLanguageFeatures",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostLanguageFeatures",
-			"Interface": "ExtHostLanguageFeaturesShape"
-		},
-		"Handler": {
-			"Wire": "$provideOnTypeFormattingEdits",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "$provideOnTypeFormattingEdits"
-		},
-		"EffectClaim": {
-			"Domain": "MainThread",
-			"Method": "provideOnTypeFormattingEdits"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
 		"ID": "Reverse/$providePasteEdits/Request",
 		"Kind": "ChannelCall",
 		"Direction": "Bidirectional",
@@ -29949,102 +29230,6 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		"Transports": ["GrpcNative", "GrpcWeb"]
 	},
 	{
-		"ID": "Reverse/$provideReferences/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostLanguageFeatures",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostLanguageFeatures",
-			"Interface": "ExtHostLanguageFeaturesShape"
-		},
-		"Handler": {
-			"Wire": "$provideReferences",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "$provideReferences"
-		},
-		"EffectClaim": {
-			"Domain": "MainThread",
-			"Method": "provideReferences"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
-		"ID": "Reverse/$provideRenameEdits/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostLanguageFeatures",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostLanguageFeatures",
-			"Interface": "ExtHostLanguageFeaturesShape"
-		},
-		"Handler": {
-			"Wire": "$provideRenameEdits",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "$provideRenameEdits"
-		},
-		"EffectClaim": {
-			"Domain": "MainThread",
-			"Method": "provideRenameEdits"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
-		"ID": "Reverse/$provideSelectionRanges/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostLanguageFeatures",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostLanguageFeatures",
-			"Interface": "ExtHostLanguageFeaturesShape"
-		},
-		"Handler": {
-			"Wire": "$provideSelectionRanges",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "$provideSelectionRanges"
-		},
-		"EffectClaim": {
-			"Domain": "MainThread",
-			"Method": "provideSelectionRanges"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
 		"ID": "Reverse/$provideShare/Request",
 		"Kind": "ChannelCall",
 		"Direction": "Bidirectional",
@@ -30062,126 +29247,6 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 			"Wire": "$provideShare",
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$provideShare"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
-		"ID": "Reverse/$provideSignatureHelp/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostLanguageFeatures",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostLanguageFeatures",
-			"Interface": "ExtHostLanguageFeaturesShape"
-		},
-		"Handler": {
-			"Wire": "$provideSignatureHelp",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "$provideSignatureHelp"
-		},
-		"EffectClaim": {
-			"Domain": "MainThread",
-			"Method": "provideSignatureHelp"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
-		"ID": "Reverse/$provideStructuralDiff/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostLanguageFeatures",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostLanguageFeatures",
-			"Interface": "ExtHostLanguageFeaturesShape"
-		},
-		"Handler": {
-			"Wire": "$provideStructuralDiff",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "$provideStructuralDiff"
-		},
-		"EffectClaim": {
-			"Domain": "MainThread",
-			"Method": "provideStructuralDiff"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
-		"ID": "Reverse/$provideTerminalCompletions/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostTerminalService",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostTerminalServiceShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostTerminalService",
-			"Interface": "ExtHostTerminalServiceShape"
-		},
-		"Handler": {
-			"Wire": "$provideTerminalCompletions",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "$provideTerminalCompletions"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
-		"ID": "Reverse/$provideTerminalQuickFixes/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostTerminalService",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostTerminalServiceShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostTerminalService",
-			"Interface": "ExtHostTerminalServiceShape"
-		},
-		"Handler": {
-			"Wire": "$provideTerminalQuickFixes",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "$provideTerminalQuickFixes"
 		},
 		"ChannelId": "Reverse",
 		"Cancellation": {
@@ -30277,38 +29342,6 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		"Transports": ["GrpcNative", "GrpcWeb"]
 	},
 	{
-		"ID": "Reverse/$provideTypeDefinition/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostLanguageFeatures",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostLanguageFeatures",
-			"Interface": "ExtHostLanguageFeaturesShape"
-		},
-		"Handler": {
-			"Wire": "$provideTypeDefinition",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "$provideTypeDefinition"
-		},
-		"EffectClaim": {
-			"Domain": "MainThread",
-			"Method": "provideTypeDefinition"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
 		"ID": "Reverse/$provideTypeHierarchySubtypes/Request",
 		"Kind": "ChannelCall",
 		"Direction": "Bidirectional",
@@ -30390,38 +29423,6 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 			"Wire": "$provideVariables",
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$provideVariables"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
-		"ID": "Reverse/$provideWorkspaceSymbols/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostLanguageFeatures",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostLanguageFeatures",
-			"Interface": "ExtHostLanguageFeaturesShape"
-		},
-		"Handler": {
-			"Wire": "$provideWorkspaceSymbols",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "$provideWorkspaceSymbols"
-		},
-		"EffectClaim": {
-			"Domain": "MainThread",
-			"Method": "provideWorkspaceSymbols"
 		},
 		"ChannelId": "Reverse",
 		"Cancellation": {
@@ -30571,7 +29572,10 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "ExtHostMain",
 		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
+	}
+];
+
+const ENTRIES_4: readonly TransportEntryRow[] = [
 	{
 		"ID": "Reverse/$releaseCodeActions/Notification",
 		"Kind": "ChannelEvent",
@@ -37887,7 +36891,10 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "ExtHostMain",
 		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
+	}
+];
+
+const ENTRIES_5: readonly TransportEntryRow[] = [
 	{
 		"ID": "Reverse/ExtHostStatusBar$ProvideStatusbarTooltip/Request",
 		"Kind": "ChannelCall",
@@ -45235,7 +44242,10 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "Tauri",
 		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
+	}
+];
+
+const ENTRIES_6: readonly TransportEntryRow[] = [
 	{
 		"ID": "Water/Dispatch/ExtHostRPC/MainThreadChatAgentsShape2/$provideSlashCommands",
 		"Kind": "ChannelCall",
@@ -52499,7 +51509,10 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "Tauri",
 		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
+	}
+];
+
+const ENTRIES_7: readonly TransportEntryRow[] = [
 	{
 		"ID": "Water/Dispatch/ExtHostRPC/MainThreadLoggerShape/$log",
 		"Kind": "ChannelCall",
@@ -59646,7 +58659,696 @@ export const ENTRIES: readonly TransportEntryRow[] = [
 	}
 ];
 
+export const ENTRIES: readonly TransportEntryRow[] = [
+	...ENTRIES_0,
+	...ENTRIES_1,
+	...ENTRIES_2,
+	...ENTRIES_3,
+	...ENTRIES_4,
+	...ENTRIES_5,
+	...ENTRIES_6,
+	...ENTRIES_7,
+];
+
 export const CHANNELS: readonly TransportChannelRow[] = [
+	{
+		"ID": "Reverse",
+		"Wire": "GrpcNative",
+		"NumericId": 0,
+		"Kind": "Duplex",
+		"Methods": [
+			"$acceptDirtyStateChanged",
+			"$acceptEncodingChanged",
+			"$acceptModelLanguageChanged",
+			"$acceptProcessRequestLatency",
+			"$acceptReadonlyStateChanged",
+			"$activate",
+			"$activateByEvent",
+			"$canOpenUri",
+			"$cancelCells",
+			"$captureCustomTextEditorViewState",
+			"$clearCache",
+			"$createCommentThreadTemplate",
+			"$createLinkPresentationWatcher",
+			"$createSession",
+			"$createSessionFromChallenges",
+			"$deltaExtensions",
+			"$enableExtensionHostSearch",
+			"$executeCells",
+			"$executeResourceCommand",
+			"$expandEnvironmentVariables",
+			"$extensionTestsExecute",
+			"$findExecutable",
+			"$getAIName",
+			"$getChildren",
+			"$getSessions",
+			"$getSessionsFromChallenges",
+			"$hasResolve",
+			"$jsonTasksSupported",
+			"$onWillRunFileOperation",
+			"$openUri",
+			"$prepareCallHierarchy",
+			"$prepareCallHierarchyItems",
+			"$prepareDocumentPaste",
+			"$prepareTypeHierarchy",
+			"$prepareTypeHierarchyItems",
+			"$provideAITextSearchResults",
+			"$provideCallHierarchyIncomingCalls",
+			"$provideCallHierarchyOutgoingCalls",
+			"$provideCanonicalUri",
+			"$provideColorPresentations",
+			"$provideCommentingRanges",
+			"$provideDocumentOnDropEdits",
+			"$provideDocumentRangesFormattingEdits",
+			"$provideFileDecoration",
+			"$provideFileSearchResults",
+			"$provideInlineCompletions",
+			"$provideKernelSourceActions",
+			"$provideMultiDocumentHighlights",
+			"$providePasteEdits",
+			"$provideShare",
+			"$provideTextDocumentContent",
+			"$provideTextSearchResults",
+			"$provideTreeChildren",
+			"$provideTypeHierarchySubtypes",
+			"$provideTypeHierarchySupertypes",
+			"$provideVariables",
+			"$readProfile",
+			"$registerDynamicAuthProvider",
+			"$registerXaaAuthProvider",
+			"$removeSession",
+			"$resolveCodeAction",
+			"$resolveCodeLens",
+			"$resolveCompletionItem",
+			"$resolveCustomTextEditorNavigation",
+			"$resolveDocumentLink",
+			"$resolveDropEdit",
+			"$resolveInlayHint",
+			"$resolveMcpLaunch",
+			"$resolveMcpPolicyVariables",
+			"$resolvePasteEdit",
+			"$resolveRenameLocation",
+			"$resolveTask",
+			"$resolveVariables",
+			"$resolveWorkspaceSymbol",
+			"$restoreCustomTextEditorViewState",
+			"$revealCustomEditorOutlineSymbol",
+			"$revealCustomTextEditorRange",
+			"$saveNotebook",
+			"$saveProfile",
+			"$searchInNotebooks",
+			"$setActiveComment",
+			"$startExtensionTerminal",
+			"$startSearch",
+			"$substituteVariables",
+			"$supportsAutomaticNewSymbolNamesTriggerKind",
+			"$test_down",
+			"$test_latency",
+			"$test_up",
+			"$toggleReaction",
+			"$updateCommentThread",
+			"$updateCommentThreadTemplate",
+			"$waitForInitialCollectionProviders",
+			"ExtHostAiEmbeddingVector$provideAiEmbeddingVector",
+			"ExtHostAiRelatedInformation$provideAiRelatedInformation",
+			"ExtHostAiSettingsSearch$startSearch",
+			"ExtHostAuthentication$createSession",
+			"ExtHostAuthentication$createSessionFromChallenges",
+			"ExtHostAuthentication$getAccounts",
+			"ExtHostAuthentication$getSession",
+			"ExtHostAuthentication$getSessions",
+			"ExtHostAuthentication$getSessionsFromChallenges",
+			"ExtHostAuthentication$registerDynamicAuthProvider",
+			"ExtHostAuthentication$registerXaaAuthProvider",
+			"ExtHostAuthentication$removeSession",
+			"ExtHostChatAgents2$providePromptFiles",
+			"ExtHostChatProvider$isFileIgnored",
+			"ExtHostChatProvider$provideLanguageModelChatInfo",
+			"ExtHostChatProvider$providePromptFiles",
+			"ExtHostChatProvider$provideTokenLength",
+			"ExtHostChatProvider$startChatRequest",
+			"ExtHostChatSkills$invokeTool",
+			"ExtHostCommands$ExecuteContributedCommand",
+			"ExtHostComments$createCommentThreadTemplate",
+			"ExtHostComments$provideCommentingRanges",
+			"ExtHostComments$setActiveComment",
+			"ExtHostComments$toggleReaction",
+			"ExtHostComments$updateCommentThread",
+			"ExtHostComments$updateCommentThreadTemplate",
+			"ExtHostCustomEditors$backup",
+			"ExtHostCustomEditors$captureCustomTextEditorViewState",
+			"ExtHostCustomEditors$createCustomDocument",
+			"ExtHostCustomEditors$onSave",
+			"ExtHostCustomEditors$onSaveAs",
+			"ExtHostCustomEditors$onSaveCustomDocument",
+			"ExtHostCustomEditors$redo",
+			"ExtHostCustomEditors$resolveCustomEditorInlineDiff",
+			"ExtHostCustomEditors$resolveCustomEditorOutline",
+			"ExtHostCustomEditors$resolveCustomEditorSideBySideDiff",
+			"ExtHostCustomEditors$resolveCustomTextEditorNavigation",
+			"ExtHostCustomEditors$restoreCustomTextEditorViewState",
+			"ExtHostCustomEditors$revealCustomEditorOutlineSymbol",
+			"ExtHostCustomEditors$revealCustomTextEditorRange",
+			"ExtHostCustomEditors$revert",
+			"ExtHostCustomEditors$undo",
+			"ExtHostDataChannels$createLinkPresentationWatcher",
+			"ExtHostDebug$createDebugAdapterDescriptor",
+			"ExtHostDebug$provideDebugConfigurations",
+			"ExtHostDebug$resolveDebugConfiguration",
+			"ExtHostDebug$resolveDebugConfigurationWithSubstitutedVariables",
+			"ExtHostDebug$sendDAPRequest",
+			"ExtHostDebug$startDASession",
+			"ExtHostDebug$stopDASession",
+			"ExtHostDebug$substituteVariables",
+			"ExtHostDebugService$acceptDebugSessionStarted",
+			"ExtHostDebugService$acceptDebugSessionTerminated",
+			"ExtHostDebugService$acceptStackFrameFocus",
+			"ExtHostDebugService$editVisualizerTreeItem",
+			"ExtHostDebugService$getVisualizerTreeItem",
+			"ExtHostDebugService$getVisualizerTreeItemChildren",
+			"ExtHostDebugService$provideDebugAdapter",
+			"ExtHostDebugService$provideDebugConfigurations",
+			"ExtHostDebugService$provideDebugVisualizers",
+			"ExtHostDebugService$resolveDebugConfiguration",
+			"ExtHostDebugService$resolveDebugConfigurationWithSubstitutedVariables",
+			"ExtHostDebugService$resolveDebugVisualizer",
+			"ExtHostDebugService$sendDAMessage",
+			"ExtHostDebugService$startDASession",
+			"ExtHostDebugService$stopDASession",
+			"ExtHostDebugService$substituteVariables",
+			"ExtHostDocumentContentProviders$provideTextDocumentContent",
+			"ExtHostEmbeddings$provideEmbeddings",
+			"ExtHostFileSystemEventService$onWillRunFileOperation",
+			"ExtHostLanguageFeatures$supportsAutomaticNewSymbolNamesTriggerKind",
+			"ExtHostLanguageModelTools$countTokensForInvocation",
+			"ExtHostLanguageModelTools$handleToolStream",
+			"ExtHostLanguageModelTools$invokeTool",
+			"ExtHostLanguageModelTools$prepareToolInvocation",
+			"ExtHostMcp$expandEnvironmentVariables",
+			"ExtHostMcp$resolveMcpLaunch",
+			"ExtHostMcp$resolveMcpPolicyVariables",
+			"ExtHostMcp$substituteVariables",
+			"ExtHostMcp$waitForInitialCollectionProviders",
+			"ExtHostNotebook$dataToNotebook",
+			"ExtHostNotebook$notebookToData",
+			"ExtHostNotebook$provideNotebookCellStatusBarItems",
+			"ExtHostNotebook$saveNotebook",
+			"ExtHostNotebook$searchInNotebooks",
+			"ExtHostNotebookKernels$cancelCells",
+			"ExtHostNotebookKernels$executeCells",
+			"ExtHostNotebookKernels$provideKernelSourceActions",
+			"ExtHostNotebookKernels$provideVariables",
+			"ExtHostProfileContentHandlers$readProfile",
+			"ExtHostProfileContentHandlers$saveProfile",
+			"ExtHostQuickDiff$provideOriginalResource",
+			"ExtHostSCM$executeResourceCommand",
+			"ExtHostSCM$provideHistoryItemChanges",
+			"ExtHostSCM$provideHistoryItemRefs",
+			"ExtHostSCM$provideOriginalResource",
+			"ExtHostSCM$provideSecondaryOriginalResource",
+			"ExtHostSCM$resolveHistoryItem",
+			"ExtHostSCM$resolveHistoryItemChangeRangeChatContext",
+			"ExtHostSCM$resolveHistoryItemChatContext",
+			"ExtHostSCM$resolveHistoryItemRefsCommonAncestor",
+			"ExtHostShare$provideShare",
+			"ExtHostStatusBar$ProvideStatusbarTooltip",
+			"ExtHostTask$executeTask",
+			"ExtHostTask$fetchTasks",
+			"ExtHostTask$findExecutable",
+			"ExtHostTask$getTaskExecution",
+			"ExtHostTask$jsonTasksSupported",
+			"ExtHostTask$provideTasks",
+			"ExtHostTask$resolveTask",
+			"ExtHostTask$resolveVariables",
+			"ExtHostTask$terminateTask",
+			"ExtHostTaskService$executeTask",
+			"ExtHostTaskService$fetchTasks",
+			"ExtHostTaskService$findExecutable",
+			"ExtHostTaskService$getTaskExecution",
+			"ExtHostTaskService$jsonTasksSupported",
+			"ExtHostTaskService$resolveTask",
+			"ExtHostTaskService$resolveVariables",
+			"ExtHostTaskService$terminateTask",
+			"ExtHostTerminalService$acceptProcessRequestLatency",
+			"ExtHostTerminalService$createContributedProfileTerminal",
+			"ExtHostTerminalService$provideLinks",
+			"ExtHostTerminalService$provideTerminalCompletions",
+			"ExtHostTerminalService$provideTerminalQuickFixes",
+			"ExtHostTerminalService$startExtensionTerminal",
+			"ExtHostTesting$executeTestFollowup",
+			"ExtHostTesting$getCoverageDetails",
+			"ExtHostTesting$getTestsRelatedToCode",
+			"ExtHostTesting$provideTestFollowups",
+			"ExtHostTesting$runControllerTests",
+			"ExtHostTesting$runTests",
+			"ExtHostTreeView$getChildren",
+			"ExtHostTreeView$getTreeItem",
+			"ExtHostTreeViews$hasResolve",
+			"ExtHostTunnelService$applyCandidateFilter",
+			"ExtHostTunnelService$forwardPort",
+			"ExtHostTunnelService$providePortAttributes",
+			"ExtHostUriOpeners$canOpenUri",
+			"ExtHostUriOpeners$openUri",
+			"ExtHostWebviewPanels$deserializeWebviewPanel",
+			"ExtHostWorkspace$getEditSessionIdentifier",
+			"ExtHostWorkspace$onWillCreateEditSessionIdentity",
+			"ExtHostWorkspace$provideCanonicalUri",
+			"ExtHostWorkspace$provideEditSessionIdentityMatch",
+			"comments.createCommentThreadTemplate",
+			"comments.provideCommentingRanges",
+			"comments.setActiveComment",
+			"comments.toggleReaction",
+			"comments.updateCommentThread",
+			"comments.updateCommentThreadTemplate",
+			"debug.focusStackFrame",
+			"decorations.provide",
+			"fs.acceptProviderInfos",
+			"fs.close",
+			"fs.copy",
+			"fs.delete",
+			"fs.mkdir",
+			"fs.open",
+			"fs.read",
+			"fs.readFile",
+			"fs.readdir",
+			"fs.rename",
+			"fs.stat",
+			"fs.unwatch",
+			"fs.watch",
+			"fs.write",
+			"fs.writeFile",
+			"notebook.cancelCells",
+			"notebook.dataToNotebook",
+			"notebook.executeCells",
+			"notebook.notebookToData",
+			"notebook.provideKernelSourceActions",
+			"notebook.provideNotebookCellStatusBarItems",
+			"notebook.provideVariables",
+			"notebook.saveNotebook",
+			"notebook.searchInNotebooks",
+			"profileContent.readProfile",
+			"profileContent.saveProfile",
+			"quickDiff.provideOriginalResource",
+			"quickInput.poll",
+			"quickInput.resolveInput",
+			"quickInput.resolveShow",
+			"quickInput.validate",
+			"scm.provideArtifactGroups",
+			"scm.provideArtifacts",
+			"scm.provideHistoryItemChanges",
+			"scm.provideHistoryItemRefs",
+			"scm.provideHistoryItems",
+			"scm.provideOriginalResource",
+			"scm.provideSecondaryOriginalResource",
+			"scm.resolveHistoryItem",
+			"scm.resolveHistoryItemChangeRangeChatContext",
+			"scm.resolveHistoryItemChatContext",
+			"scm.resolveHistoryItemRefsCommonAncestor",
+			"scm.validateInput",
+			"search.clearCache",
+			"search.enableExtensionHostSearch",
+			"search.getAIName",
+			"search.provideAITextSearchResults",
+			"search.provideFileSearchResults",
+			"search.provideTextSearchResults",
+			"test.configureRunProfile",
+			"test.executeTestFollowup",
+			"test.expandTest",
+			"test.getCoverageDetails",
+			"test.getRelatedCode",
+			"test.getTestsRelatedToCode",
+			"test.poll",
+			"test.provideTestFollowups",
+			"test.refreshTests",
+			"test.runTests",
+			"test.startContinuousRun",
+			"test.syncTests",
+			"tree.handleDrag",
+			"tree.handleDrop",
+			"tunnel.forwardPort",
+			"uri.handle",
+			"webview.deserialize",
+			"webview.resolveView"
+		],
+		"Events": [
+			"$acceptActiveColorTheme",
+			"$acceptActiveTerminalChanged",
+			"$acceptConfigurationChanged",
+			"$acceptDebugSessionNameChanged",
+			"$acceptDefaultProfile",
+			"$acceptDiagnosticsChanged",
+			"$acceptDidCreateFiles",
+			"$acceptDidDeleteFiles",
+			"$acceptDidExecuteCommand",
+			"$acceptDidRenameFiles",
+			"$acceptDocumentAndEditorsDelta",
+			"$acceptEditorTabModel",
+			"$acceptEditorViewColumns",
+			"$acceptEditorVisibleRangesChanged",
+			"$acceptEmbeddingModels",
+			"$acceptExecutedTerminalCommand",
+			"$acceptInlineCompletionsUnificationState",
+			"$acceptKernelMessageFromRenderer",
+			"$acceptLanguageIds",
+			"$acceptLinkPresentation",
+			"$acceptLinkPresentationRules",
+			"$acceptMarkersChange",
+			"$acceptModelAdded",
+			"$acceptModelChanged",
+			"$acceptModelRemoved",
+			"$acceptModelSaved",
+			"$acceptNotebookAssociation",
+			"$acceptProcessAckDataEvent",
+			"$acceptProcessInput",
+			"$acceptProcessRequestCwd",
+			"$acceptProcessRequestInitialCwd",
+			"$acceptProcessResize",
+			"$acceptProcessShutdown",
+			"$acceptSourceControlDiffInformation",
+			"$acceptStaticEntries",
+			"$acceptSyntaxHighlightingThemeChanged",
+			"$acceptTabGroupUpdate",
+			"$acceptTabOperation",
+			"$acceptTabsChanged",
+			"$acceptTerminalClosed",
+			"$acceptTerminalCwdChange",
+			"$acceptTerminalDimensions",
+			"$acceptTerminalInteraction",
+			"$acceptTerminalMaximumDimensions",
+			"$acceptTerminalOpened",
+			"$acceptTerminalProcessData",
+			"$acceptTerminalProcessExit",
+			"$acceptTerminalProcessId",
+			"$acceptTerminalSelection",
+			"$acceptTerminalShellExecutionEnd",
+			"$acceptTerminalShellExecutionStart",
+			"$acceptTerminalShellIntegrationActivated",
+			"$acceptTerminalShellType",
+			"$acceptTerminalStateChanged",
+			"$acceptTerminalTitleChange",
+			"$acceptTextEditorDiffInformationChanged",
+			"$acceptTextEditorOptionsChanged",
+			"$acceptTextEditorViewColumnChanged",
+			"$acceptValue",
+			"$acceptVisibleEditorsChanged",
+			"$acceptVisibleRangesChanged",
+			"$acceptWorkspaceData",
+			"$acceptWorkspaceFolderLocations",
+			"$activateLink",
+			"$changeCheckboxState",
+			"$closeTerminal",
+			"$closeTunnel",
+			"$cwdChange",
+			"$deleteCommentThread",
+			"$deltaWorkSpaceFolders",
+			"$disposeCustomTextEditorNavigation",
+			"$disposeLinkPresentationWatcher",
+			"$fileWatcher:event",
+			"$freeInlineCompletionsList",
+			"$handleInlineCompletionDidShow",
+			"$handleInlineCompletionEndOfLifetime",
+			"$handleInlineCompletionPartialAccept",
+			"$handleInlineCompletionRejection",
+			"$handleInlineCompletionSetCurrentModelId",
+			"$handleInlineCompletionSetProviderOption",
+			"$handleTextSearchResult",
+			"$initEnvironmentVariableCollections",
+			"$initializeConfiguration",
+			"$initializeTelemetryLevel",
+			"$onDidChangeActiveNativeWindowHandle",
+			"$onDidChangeAuthenticationSessions",
+			"$onDidChangeBreakpoints",
+			"$onDidChangeDynamicAuthProviderTokens",
+			"$onDidChangeMcpServerDefinitions",
+			"$onDidChangeOnBatteryPower",
+			"$onDidChangePassword",
+			"$onDidChangeSpeedLimit",
+			"$onDidChangeTelemetryLevel",
+			"$onDidChangeThermalState",
+			"$onDidChangeWindowActive",
+			"$onDidChangeWindowFocus",
+			"$onDidChangeWorkspaceTrustedFolders",
+			"$onDidDispose",
+			"$onDidEndTaskProblemMatchers",
+			"$onDidGrantWorkspaceTrust",
+			"$onDidLockScreen",
+			"$onDidReceiveData",
+			"$onDidReceiveMessage",
+			"$onDidResume",
+			"$onDidStartTaskProblemMatchers",
+			"$onDidSuspend",
+			"$onDidTunnelsChange",
+			"$onDidUnlockScreen",
+			"$onDidUnregisterAuthenticationProvider",
+			"$onFileEvent",
+			"$onInputBoxValueChange",
+			"$onMessage",
+			"$onMissingCsp",
+			"$onWillShutdown",
+			"$postRendererMessage",
+			"$registerCandidateFinder",
+			"$releaseCallHierarchy",
+			"$releaseCodeActions",
+			"$releaseCodeLenses",
+			"$releaseCompletionItems",
+			"$releaseCustomTextEditorViewState",
+			"$releaseDocumentLinks",
+			"$releaseDocumentOnDropEdits",
+			"$releaseDocumentSemanticTokens",
+			"$releaseHover",
+			"$releaseInlayHints",
+			"$releasePasteEdits",
+			"$releaseSignatureHelp",
+			"$releaseTypeHierarchy",
+			"$releaseWorkspaceSymbols",
+			"$sendMessage",
+			"$setLogLevel",
+			"$setSelectedSourceControl",
+			"$setVisibleChannel",
+			"$setWordDefinitions",
+			"$shellEnvChange",
+			"$shellExecutionData",
+			"$shellExecutionEnd",
+			"$shellExecutionStart",
+			"$shellIntegrationChange",
+			"$shutdown",
+			"$startMcp",
+			"$stopMcp",
+			"$treeView:checkboxChanged",
+			"$treeView:collapseElement",
+			"$treeView:expandElement",
+			"$treeView:selectionChanged",
+			"$treeView:visibilityChanged",
+			"ExtHostAuthentication$onDidChangeDynamicAuthProviderTokens",
+			"ExtHostAuthentication$onDidUnregisterAuthenticationProvider",
+			"ExtHostBrowsers$onCDPSessionClosed",
+			"ExtHostBrowsers$onCDPSessionMessage",
+			"ExtHostBrowsers$onDidChangeActiveBrowserTab",
+			"ExtHostBrowsers$onDidChangeBrowserTabState",
+			"ExtHostBrowsers$onDidCloseBrowserTab",
+			"ExtHostBrowsers$onDidOpenBrowserTab",
+			"ExtHostChatAgents2$onDidChangeCustomAgents",
+			"ExtHostChatAgents2$onDidChangeHooks",
+			"ExtHostChatAgents2$onDidChangeInstructions",
+			"ExtHostChatAgents2$onDidChangePlugins",
+			"ExtHostChatAgents2$onDidChangeSkills",
+			"ExtHostChatAgents2$onDidChangeSlashCommands",
+			"ExtHostChatProvider$acceptResponseDone",
+			"ExtHostChatProvider$acceptResponsePart",
+			"ExtHostChatProvider$cancelLanguageModelChatRequest",
+			"ExtHostChatProvider$onChatModelsChange",
+			"ExtHostChatProvider$updateModelAccesslist",
+			"ExtHostComments$deleteCommentThread",
+			"ExtHostCustomEditors$disposeCustomDocument",
+			"ExtHostCustomEditors$disposeCustomTextEditorNavigation",
+			"ExtHostCustomEditors$disposeEdits",
+			"ExtHostCustomEditors$onMoveCustomEditor",
+			"ExtHostCustomEditors$releaseCustomTextEditorViewState",
+			"ExtHostCustomEditors$resolveCustomEditor",
+			"ExtHostDataChannels$acceptLinkPresentation",
+			"ExtHostDataChannels$acceptLinkPresentationRules",
+			"ExtHostDataChannels$disposeLinkPresentationWatcher",
+			"ExtHostDataChannels$onDidReceiveData",
+			"ExtHostDebug$onDidChangeActiveDebugSession",
+			"ExtHostDebug$onDidReceiveDebugSessionCustomEvent",
+			"ExtHostDebug$onDidStartDebugSession",
+			"ExtHostDebug$onDidTerminateDebugSession",
+			"ExtHostDebug$sendDAMessage",
+			"ExtHostDebugService$acceptBreakpointsDelta",
+			"ExtHostDebugService$acceptDebugSessionActiveChanged",
+			"ExtHostDebugService$acceptDebugSessionCustomEvent",
+			"ExtHostDebugService$acceptDebugSessionNameChanged",
+			"ExtHostDebugService$acceptDebugSessionStarted",
+			"ExtHostDebugService$acceptDebugSessionTerminated",
+			"ExtHostDebugService$acceptStackFrameFocus",
+			"ExtHostDebugService$disposeDebugVisualizers",
+			"ExtHostDebugService$disposeVisualizedTree",
+			"ExtHostDebugService$executeDebugVisualizerCommand",
+			"ExtHostDebugService$sendDAMessage",
+			"ExtHostDocuments$acceptDirtyStateChanged",
+			"ExtHostDocuments$acceptEncodingChanged",
+			"ExtHostDocuments$acceptModelLanguageChanged",
+			"ExtHostDocuments$acceptReadonlyStateChanged",
+			"ExtHostDocumentsAndEditors$acceptDocumentsAndEditorsDelta",
+			"ExtHostEditorInsets$onDidDispose",
+			"ExtHostEditorInsets$onDidReceiveMessage",
+			"ExtHostEditorTabs$acceptEditorTabModel",
+			"ExtHostEditorTabs$acceptTabGroupUpdate",
+			"ExtHostEditorTabs$acceptTabOperation",
+			"ExtHostEditors$acceptEditorDiffInformation",
+			"ExtHostEditors$acceptEditorPositionData",
+			"ExtHostEditors$acceptEditorPropertiesChanged",
+			"ExtHostEditors$acceptEditorVisibleRangesChanged",
+			"ExtHostEmbeddings$acceptEmbeddingModels",
+			"ExtHostLanguageFeatures$acceptInlineCompletionsUnificationState",
+			"ExtHostLanguageFeatures$setWordDefinitions",
+			"ExtHostLanguageModelTools$onDidChangeTools",
+			"ExtHostLanguages$acceptLanguageIds",
+			"ExtHostLanguages$acceptSyntaxHighlightingThemeChanged",
+			"ExtHostLogLevelServiceShape$setLogLevel",
+			"ExtHostLoggerService$setLogLevel",
+			"ExtHostMcp$onDidChangeMcpServerDefinitions",
+			"ExtHostMcp$sendMessage",
+			"ExtHostMcp$startMcp",
+			"ExtHostMcp$stopMcp",
+			"ExtHostNotebook$acceptDocumentAndEditorsDelta",
+			"ExtHostNotebook$releaseNotebookCellStatusBarItems",
+			"ExtHostNotebookDocuments$acceptDirtyStateChanged",
+			"ExtHostNotebookDocuments$acceptModelChanged",
+			"ExtHostNotebookDocuments$acceptModelSaved",
+			"ExtHostNotebookEditors$acceptEditorPropertiesChanged",
+			"ExtHostNotebookEditors$acceptEditorViewColumns",
+			"ExtHostNotebookKernels$acceptKernelMessageFromRenderer",
+			"ExtHostNotebookKernels$acceptNotebookAssociation",
+			"ExtHostNotebookRenderers$postRendererMessage",
+			"ExtHostOutputService$setVisibleChannel",
+			"ExtHostPower$onDidChangeOnBatteryPower",
+			"ExtHostPower$onDidChangeSpeedLimit",
+			"ExtHostPower$onDidChangeThermalState",
+			"ExtHostPower$onDidLockScreen",
+			"ExtHostPower$onDidResume",
+			"ExtHostPower$onDidSuspend",
+			"ExtHostPower$onDidUnlockScreen",
+			"ExtHostPower$onWillShutdown",
+			"ExtHostQuickDiff$acceptSourceControlDiffInformation",
+			"ExtHostSCM$onInputBoxValueChange",
+			"ExtHostSCM$setSelectedSourceControl",
+			"ExtHostSecretState$onDidChangePassword",
+			"ExtHostStatusBar$acceptStaticEntries",
+			"ExtHostStorage$acceptValue",
+			"ExtHostTask$OnDidEndTask",
+			"ExtHostTask$onDidEndTask",
+			"ExtHostTask$onDidEndTaskProblemMatchers",
+			"ExtHostTask$onDidEndTaskProcess",
+			"ExtHostTask$onDidStartTask",
+			"ExtHostTask$onDidStartTaskProblemMatchers",
+			"ExtHostTask$onDidStartTaskProcess",
+			"ExtHostTask$onWillStartTask",
+			"ExtHostTaskService$OnDidEndTask",
+			"ExtHostTaskService$onDidEndTask",
+			"ExtHostTaskService$onDidEndTaskProblemMatchers",
+			"ExtHostTaskService$onDidEndTaskProcess",
+			"ExtHostTaskService$onDidStartTask",
+			"ExtHostTaskService$onDidStartTaskProblemMatchers",
+			"ExtHostTaskService$onDidStartTaskProcess",
+			"ExtHostTaskService$onWillStartTask",
+			"ExtHostTelemetry$initializeTelemetryLevel",
+			"ExtHostTelemetry$onDidChangeTelemetryLevel",
+			"ExtHostTerminalService$acceptActiveTerminalChanged",
+			"ExtHostTerminalService$acceptDefaultProfile",
+			"ExtHostTerminalService$acceptDidExecuteCommand",
+			"ExtHostTerminalService$acceptProcessAckDataEvent",
+			"ExtHostTerminalService$acceptProcessInput",
+			"ExtHostTerminalService$acceptProcessRequestCwd",
+			"ExtHostTerminalService$acceptProcessRequestInitialCwd",
+			"ExtHostTerminalService$acceptProcessResize",
+			"ExtHostTerminalService$acceptProcessShutdown",
+			"ExtHostTerminalService$acceptTerminalClosed",
+			"ExtHostTerminalService$acceptTerminalDimensions",
+			"ExtHostTerminalService$acceptTerminalInteraction",
+			"ExtHostTerminalService$acceptTerminalMaximumDimensions",
+			"ExtHostTerminalService$acceptTerminalOpened",
+			"ExtHostTerminalService$acceptTerminalProcessData",
+			"ExtHostTerminalService$acceptTerminalProcessId",
+			"ExtHostTerminalService$acceptTerminalSelection",
+			"ExtHostTerminalService$acceptTerminalShellType",
+			"ExtHostTerminalService$acceptTerminalTitleChange",
+			"ExtHostTerminalService$activateLink",
+			"ExtHostTerminalService$initEnvironmentVariableCollections",
+			"ExtHostTerminalShellIntegration$closeTerminal",
+			"ExtHostTerminalShellIntegration$cwdChange",
+			"ExtHostTerminalShellIntegration$shellEnvChange",
+			"ExtHostTerminalShellIntegration$shellExecutionData",
+			"ExtHostTerminalShellIntegration$shellExecutionEnd",
+			"ExtHostTerminalShellIntegration$shellExecutionStart",
+			"ExtHostTerminalShellIntegration$shellIntegrationChange",
+			"ExtHostTesting$acceptDiff",
+			"ExtHostTesting$cancelExtensionTestRun",
+			"ExtHostTesting$disposeRun",
+			"ExtHostTesting$disposeTestFollowups",
+			"ExtHostTesting$publishTestResults",
+			"ExtHostTesting$setDefaultRunProfiles",
+			"ExtHostTreeViews$changeCheckboxState",
+			"ExtHostTunnelService$closeTunnel",
+			"ExtHostTunnelService$onDidTunnelsChange",
+			"ExtHostTunnelService$registerCandidateFinder",
+			"ExtHostWebviews$onMissingCsp",
+			"ExtHostWindow$onDidChangeActiveNativeWindowHandle",
+			"ExtHostWindow$onDidChangeWindowActive",
+			"ExtHostWindow$onDidChangeWindowFocus",
+			"ExtHostWorkspace$acceptWorkspaceFolderLocations",
+			"ExtHostWorkspace$handleTextSearchResult",
+			"ExtHostWorkspace$onDidChangeWorkspaceTrustedFolders",
+			"ExtHostWorkspace$onDidGrantWorkspaceTrust",
+			"comments.deleteCommentThread",
+			"configuration.change",
+			"configuration.changed",
+			"dataChannels.onDidReceiveData",
+			"document.willSave",
+			"editorInsets.onDidDispose",
+			"editorInsets.onDidReceiveMessage",
+			"extensionHost.close",
+			"extensionHost.reload",
+			"notebook.postRendererMessage",
+			"notebook.releaseNotebookCellStatusBarItems",
+			"progress.cancel",
+			"quickDiff.acceptSourceControlDiffInformation",
+			"quickInput.onDidAccept",
+			"quickInput.onDidChangeActive",
+			"quickInput.onDidChangeSelection",
+			"quickInput.onDidChangeValue",
+			"quickInput.onDidHide",
+			"quickInput.onDidTriggerButton",
+			"quickInput.onDidTriggerItemButton",
+			"quickInput.onItemSelected",
+			"test.acceptDiff",
+			"test.cancelExtensionTestRun",
+			"test.disposeRun",
+			"test.disposeTestFollowups",
+			"test.publishTestResults",
+			"test.setDefaultRunProfiles",
+			"tree.releaseDragOperation",
+			"url:openExternal",
+			"webview.dispose",
+			"webview.message",
+			"webview.viewState",
+			"window.didChangeActiveTextEditor",
+			"window.didChangeTextEditorSelection"
+		],
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Backpressure": {
+			"Mode": "None",
+			"Capacity": 0
+		},
+		"Reconnect": {
+			"Enabled": false,
+			"MaxAttempts": 0,
+			"DelayMilliseconds": 0
+		}
+	},
 	{
 		"ID": "IPC/IUserDataSyncResourceProviderService",
 		"Wire": "TauriIPC",
@@ -62146,717 +61848,6 @@ export const CHANNELS: readonly TransportChannelRow[] = [
 			"addWorkSpaceFolders",
 			"removeWorkSpaceFolders",
 			"getWorkSpaceName"
-		],
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Backpressure": {
-			"Mode": "None",
-			"Capacity": 0
-		},
-		"Reconnect": {
-			"Enabled": false,
-			"MaxAttempts": 0,
-			"DelayMilliseconds": 0
-		}
-	},
-	{
-		"ID": "Reverse",
-		"Wire": "GrpcNative",
-		"NumericId": 0,
-		"Kind": "Duplex",
-		"Methods": [
-			"$acceptProcessRequestLatency",
-			"$activate",
-			"$activateByEvent",
-			"$canOpenUri",
-			"$cancelCells",
-			"$captureCustomTextEditorViewState",
-			"$clearCache",
-			"$createCommentThreadTemplate",
-			"$createContributedProfileTerminal",
-			"$createLinkPresentationWatcher",
-			"$createSession",
-			"$createSessionFromChallenges",
-			"$deltaExtensions",
-			"$enableExtensionHostSearch",
-			"$executeCells",
-			"$executeResourceCommand",
-			"$expandEnvironmentVariables",
-			"$extensionTestsExecute",
-			"$findExecutable",
-			"$getAIName",
-			"$getChildren",
-			"$getSessions",
-			"$getSessionsFromChallenges",
-			"$hasResolve",
-			"$jsonTasksSupported",
-			"$onWillRunFileOperation",
-			"$openUri",
-			"$prepareCallHierarchy",
-			"$prepareCallHierarchyItems",
-			"$prepareDocumentPaste",
-			"$prepareTypeHierarchy",
-			"$prepareTypeHierarchyItems",
-			"$provideAITextSearchResults",
-			"$provideCallHierarchyIncomingCalls",
-			"$provideCallHierarchyOutgoingCalls",
-			"$provideCanonicalUri",
-			"$provideCodeActions",
-			"$provideCodeLenses",
-			"$provideColorPresentations",
-			"$provideCommentingRanges",
-			"$provideCompletionItems",
-			"$provideDeclaration",
-			"$provideDefinition",
-			"$provideDocumentColors",
-			"$provideDocumentFormattingEdits",
-			"$provideDocumentHighlights",
-			"$provideDocumentLinks",
-			"$provideDocumentOnDropEdits",
-			"$provideDocumentRangeFormattingEdits",
-			"$provideDocumentRangeSemanticTokens",
-			"$provideDocumentRangesFormattingEdits",
-			"$provideDocumentSemanticTokens",
-			"$provideDocumentSymbols",
-			"$provideEvaluatableExpression",
-			"$provideFileDecoration",
-			"$provideFileSearchResults",
-			"$provideFoldingRanges",
-			"$provideHover",
-			"$provideImplementation",
-			"$provideInlayHints",
-			"$provideInlineCompletions",
-			"$provideInlineValues",
-			"$provideKernelSourceActions",
-			"$provideLinkedEditingRanges",
-			"$provideLinks",
-			"$provideMultiDocumentHighlights",
-			"$provideNewSymbolNames",
-			"$provideOnTypeFormattingEdits",
-			"$providePasteEdits",
-			"$provideReferences",
-			"$provideRenameEdits",
-			"$provideSelectionRanges",
-			"$provideShare",
-			"$provideSignatureHelp",
-			"$provideStructuralDiff",
-			"$provideTerminalCompletions",
-			"$provideTerminalQuickFixes",
-			"$provideTextDocumentContent",
-			"$provideTextSearchResults",
-			"$provideTreeChildren",
-			"$provideTypeDefinition",
-			"$provideTypeHierarchySubtypes",
-			"$provideTypeHierarchySupertypes",
-			"$provideVariables",
-			"$provideWorkspaceSymbols",
-			"$readProfile",
-			"$registerDynamicAuthProvider",
-			"$registerXaaAuthProvider",
-			"$removeSession",
-			"$resolveCodeAction",
-			"$resolveCodeLens",
-			"$resolveCompletionItem",
-			"$resolveCustomTextEditorNavigation",
-			"$resolveDocumentLink",
-			"$resolveDropEdit",
-			"$resolveInlayHint",
-			"$resolveMcpLaunch",
-			"$resolveMcpPolicyVariables",
-			"$resolvePasteEdit",
-			"$resolveRenameLocation",
-			"$resolveTask",
-			"$resolveVariables",
-			"$resolveWorkspaceSymbol",
-			"$restoreCustomTextEditorViewState",
-			"$revealCustomEditorOutlineSymbol",
-			"$revealCustomTextEditorRange",
-			"$saveNotebook",
-			"$saveProfile",
-			"$searchInNotebooks",
-			"$setActiveComment",
-			"$startExtensionTerminal",
-			"$startSearch",
-			"$substituteVariables",
-			"$supportsAutomaticNewSymbolNamesTriggerKind",
-			"$test_down",
-			"$test_latency",
-			"$test_up",
-			"$toggleReaction",
-			"$updateCommentThread",
-			"$updateCommentThreadTemplate",
-			"$waitForInitialCollectionProviders",
-			"ExtHostAiEmbeddingVector$provideAiEmbeddingVector",
-			"ExtHostAiRelatedInformation$provideAiRelatedInformation",
-			"ExtHostAiSettingsSearch$startSearch",
-			"ExtHostAuthentication$createSession",
-			"ExtHostAuthentication$createSessionFromChallenges",
-			"ExtHostAuthentication$getAccounts",
-			"ExtHostAuthentication$getSession",
-			"ExtHostAuthentication$getSessions",
-			"ExtHostAuthentication$getSessionsFromChallenges",
-			"ExtHostAuthentication$registerDynamicAuthProvider",
-			"ExtHostAuthentication$registerXaaAuthProvider",
-			"ExtHostAuthentication$removeSession",
-			"ExtHostChatAgents2$providePromptFiles",
-			"ExtHostChatProvider$isFileIgnored",
-			"ExtHostChatProvider$provideLanguageModelChatInfo",
-			"ExtHostChatProvider$providePromptFiles",
-			"ExtHostChatProvider$provideTokenLength",
-			"ExtHostChatProvider$startChatRequest",
-			"ExtHostChatSkills$invokeTool",
-			"ExtHostCommands$ExecuteContributedCommand",
-			"ExtHostComments$createCommentThreadTemplate",
-			"ExtHostComments$provideCommentingRanges",
-			"ExtHostComments$setActiveComment",
-			"ExtHostComments$toggleReaction",
-			"ExtHostComments$updateCommentThread",
-			"ExtHostComments$updateCommentThreadTemplate",
-			"ExtHostCustomEditors$backup",
-			"ExtHostCustomEditors$captureCustomTextEditorViewState",
-			"ExtHostCustomEditors$createCustomDocument",
-			"ExtHostCustomEditors$onSave",
-			"ExtHostCustomEditors$onSaveAs",
-			"ExtHostCustomEditors$onSaveCustomDocument",
-			"ExtHostCustomEditors$redo",
-			"ExtHostCustomEditors$resolveCustomEditorInlineDiff",
-			"ExtHostCustomEditors$resolveCustomEditorOutline",
-			"ExtHostCustomEditors$resolveCustomEditorSideBySideDiff",
-			"ExtHostCustomEditors$resolveCustomTextEditorNavigation",
-			"ExtHostCustomEditors$restoreCustomTextEditorViewState",
-			"ExtHostCustomEditors$revealCustomEditorOutlineSymbol",
-			"ExtHostCustomEditors$revealCustomTextEditorRange",
-			"ExtHostCustomEditors$revert",
-			"ExtHostCustomEditors$undo",
-			"ExtHostDataChannels$createLinkPresentationWatcher",
-			"ExtHostDebug$createDebugAdapterDescriptor",
-			"ExtHostDebug$provideDebugConfigurations",
-			"ExtHostDebug$resolveDebugConfiguration",
-			"ExtHostDebug$resolveDebugConfigurationWithSubstitutedVariables",
-			"ExtHostDebug$sendDAPRequest",
-			"ExtHostDebug$startDASession",
-			"ExtHostDebug$stopDASession",
-			"ExtHostDebug$substituteVariables",
-			"ExtHostDebugService$acceptDebugSessionStarted",
-			"ExtHostDebugService$acceptDebugSessionTerminated",
-			"ExtHostDebugService$acceptStackFrameFocus",
-			"ExtHostDebugService$editVisualizerTreeItem",
-			"ExtHostDebugService$getVisualizerTreeItem",
-			"ExtHostDebugService$getVisualizerTreeItemChildren",
-			"ExtHostDebugService$provideDebugAdapter",
-			"ExtHostDebugService$provideDebugConfigurations",
-			"ExtHostDebugService$provideDebugVisualizers",
-			"ExtHostDebugService$resolveDebugConfiguration",
-			"ExtHostDebugService$resolveDebugConfigurationWithSubstitutedVariables",
-			"ExtHostDebugService$resolveDebugVisualizer",
-			"ExtHostDebugService$sendDAMessage",
-			"ExtHostDebugService$startDASession",
-			"ExtHostDebugService$stopDASession",
-			"ExtHostDebugService$substituteVariables",
-			"ExtHostDocumentContentProviders$provideTextDocumentContent",
-			"ExtHostEmbeddings$provideEmbeddings",
-			"ExtHostFileSystemEventService$onWillRunFileOperation",
-			"ExtHostLanguageFeatures$supportsAutomaticNewSymbolNamesTriggerKind",
-			"ExtHostLanguageModelTools$countTokensForInvocation",
-			"ExtHostLanguageModelTools$handleToolStream",
-			"ExtHostLanguageModelTools$invokeTool",
-			"ExtHostLanguageModelTools$prepareToolInvocation",
-			"ExtHostMcp$expandEnvironmentVariables",
-			"ExtHostMcp$resolveMcpLaunch",
-			"ExtHostMcp$resolveMcpPolicyVariables",
-			"ExtHostMcp$substituteVariables",
-			"ExtHostMcp$waitForInitialCollectionProviders",
-			"ExtHostNotebook$dataToNotebook",
-			"ExtHostNotebook$notebookToData",
-			"ExtHostNotebook$provideNotebookCellStatusBarItems",
-			"ExtHostNotebook$saveNotebook",
-			"ExtHostNotebook$searchInNotebooks",
-			"ExtHostNotebookKernels$cancelCells",
-			"ExtHostNotebookKernels$executeCells",
-			"ExtHostNotebookKernels$provideKernelSourceActions",
-			"ExtHostNotebookKernels$provideVariables",
-			"ExtHostProfileContentHandlers$readProfile",
-			"ExtHostProfileContentHandlers$saveProfile",
-			"ExtHostQuickDiff$provideOriginalResource",
-			"ExtHostSCM$executeResourceCommand",
-			"ExtHostSCM$provideHistoryItemChanges",
-			"ExtHostSCM$provideHistoryItemRefs",
-			"ExtHostSCM$provideOriginalResource",
-			"ExtHostSCM$provideSecondaryOriginalResource",
-			"ExtHostSCM$resolveHistoryItem",
-			"ExtHostSCM$resolveHistoryItemChangeRangeChatContext",
-			"ExtHostSCM$resolveHistoryItemChatContext",
-			"ExtHostSCM$resolveHistoryItemRefsCommonAncestor",
-			"ExtHostShare$provideShare",
-			"ExtHostStatusBar$ProvideStatusbarTooltip",
-			"ExtHostTask$executeTask",
-			"ExtHostTask$fetchTasks",
-			"ExtHostTask$findExecutable",
-			"ExtHostTask$getTaskExecution",
-			"ExtHostTask$jsonTasksSupported",
-			"ExtHostTask$provideTasks",
-			"ExtHostTask$resolveTask",
-			"ExtHostTask$resolveVariables",
-			"ExtHostTask$terminateTask",
-			"ExtHostTaskService$executeTask",
-			"ExtHostTaskService$fetchTasks",
-			"ExtHostTaskService$findExecutable",
-			"ExtHostTaskService$getTaskExecution",
-			"ExtHostTaskService$jsonTasksSupported",
-			"ExtHostTaskService$resolveTask",
-			"ExtHostTaskService$resolveVariables",
-			"ExtHostTaskService$terminateTask",
-			"ExtHostTerminalService$acceptProcessRequestLatency",
-			"ExtHostTerminalService$createContributedProfileTerminal",
-			"ExtHostTerminalService$provideLinks",
-			"ExtHostTerminalService$provideTerminalCompletions",
-			"ExtHostTerminalService$provideTerminalQuickFixes",
-			"ExtHostTerminalService$startExtensionTerminal",
-			"ExtHostTesting$executeTestFollowup",
-			"ExtHostTesting$getCoverageDetails",
-			"ExtHostTesting$getTestsRelatedToCode",
-			"ExtHostTesting$provideTestFollowups",
-			"ExtHostTesting$runControllerTests",
-			"ExtHostTesting$runTests",
-			"ExtHostTreeView$getChildren",
-			"ExtHostTreeView$getTreeItem",
-			"ExtHostTreeViews$hasResolve",
-			"ExtHostTunnelService$applyCandidateFilter",
-			"ExtHostTunnelService$forwardPort",
-			"ExtHostTunnelService$providePortAttributes",
-			"ExtHostUriOpeners$canOpenUri",
-			"ExtHostUriOpeners$openUri",
-			"ExtHostWebviewPanels$deserializeWebviewPanel",
-			"ExtHostWorkspace$getEditSessionIdentifier",
-			"ExtHostWorkspace$onWillCreateEditSessionIdentity",
-			"ExtHostWorkspace$provideCanonicalUri",
-			"ExtHostWorkspace$provideEditSessionIdentityMatch",
-			"comments.createCommentThreadTemplate",
-			"comments.provideCommentingRanges",
-			"comments.setActiveComment",
-			"comments.toggleReaction",
-			"comments.updateCommentThread",
-			"comments.updateCommentThreadTemplate",
-			"debug.focusStackFrame",
-			"decorations.provide",
-			"fs.acceptProviderInfos",
-			"fs.close",
-			"fs.copy",
-			"fs.delete",
-			"fs.mkdir",
-			"fs.open",
-			"fs.read",
-			"fs.readFile",
-			"fs.readdir",
-			"fs.rename",
-			"fs.stat",
-			"fs.unwatch",
-			"fs.watch",
-			"fs.write",
-			"fs.writeFile",
-			"notebook.cancelCells",
-			"notebook.dataToNotebook",
-			"notebook.executeCells",
-			"notebook.notebookToData",
-			"notebook.provideKernelSourceActions",
-			"notebook.provideNotebookCellStatusBarItems",
-			"notebook.provideVariables",
-			"notebook.saveNotebook",
-			"notebook.searchInNotebooks",
-			"profileContent.readProfile",
-			"profileContent.saveProfile",
-			"quickDiff.provideOriginalResource",
-			"quickInput.poll",
-			"quickInput.resolveInput",
-			"quickInput.resolveShow",
-			"quickInput.validate",
-			"scm.provideArtifactGroups",
-			"scm.provideArtifacts",
-			"scm.provideHistoryItemChanges",
-			"scm.provideHistoryItemRefs",
-			"scm.provideHistoryItems",
-			"scm.provideOriginalResource",
-			"scm.provideSecondaryOriginalResource",
-			"scm.resolveHistoryItem",
-			"scm.resolveHistoryItemChangeRangeChatContext",
-			"scm.resolveHistoryItemChatContext",
-			"scm.resolveHistoryItemRefsCommonAncestor",
-			"scm.validateInput",
-			"search.clearCache",
-			"search.enableExtensionHostSearch",
-			"search.getAIName",
-			"search.provideAITextSearchResults",
-			"search.provideFileSearchResults",
-			"search.provideTextSearchResults",
-			"test.configureRunProfile",
-			"test.executeTestFollowup",
-			"test.expandTest",
-			"test.getCoverageDetails",
-			"test.getRelatedCode",
-			"test.getTestsRelatedToCode",
-			"test.poll",
-			"test.provideTestFollowups",
-			"test.refreshTests",
-			"test.runTests",
-			"test.startContinuousRun",
-			"test.syncTests",
-			"tree.handleDrag",
-			"tree.handleDrop",
-			"tunnel.forwardPort",
-			"uri.handle",
-			"webview.deserialize",
-			"webview.resolveView"
-		],
-		"Events": [
-			"$acceptActiveColorTheme",
-			"$acceptActiveTerminalChanged",
-			"$acceptConfigurationChanged",
-			"$acceptDebugSessionNameChanged",
-			"$acceptDefaultProfile",
-			"$acceptDiagnosticsChanged",
-			"$acceptDidCreateFiles",
-			"$acceptDidDeleteFiles",
-			"$acceptDidExecuteCommand",
-			"$acceptDidRenameFiles",
-			"$acceptDirtyStateChanged",
-			"$acceptDocumentAndEditorsDelta",
-			"$acceptEditorTabModel",
-			"$acceptEditorViewColumns",
-			"$acceptEditorVisibleRangesChanged",
-			"$acceptEmbeddingModels",
-			"$acceptEncodingChanged",
-			"$acceptExecutedTerminalCommand",
-			"$acceptInlineCompletionsUnificationState",
-			"$acceptKernelMessageFromRenderer",
-			"$acceptLanguageIds",
-			"$acceptLinkPresentation",
-			"$acceptLinkPresentationRules",
-			"$acceptMarkersChange",
-			"$acceptModelAdded",
-			"$acceptModelChanged",
-			"$acceptModelLanguageChanged",
-			"$acceptModelRemoved",
-			"$acceptModelSaved",
-			"$acceptNotebookAssociation",
-			"$acceptProcessAckDataEvent",
-			"$acceptProcessInput",
-			"$acceptProcessRequestCwd",
-			"$acceptProcessRequestInitialCwd",
-			"$acceptProcessResize",
-			"$acceptProcessShutdown",
-			"$acceptReadonlyStateChanged",
-			"$acceptSourceControlDiffInformation",
-			"$acceptStaticEntries",
-			"$acceptSyntaxHighlightingThemeChanged",
-			"$acceptTabGroupUpdate",
-			"$acceptTabOperation",
-			"$acceptTabsChanged",
-			"$acceptTerminalClosed",
-			"$acceptTerminalCwdChange",
-			"$acceptTerminalDimensions",
-			"$acceptTerminalInteraction",
-			"$acceptTerminalMaximumDimensions",
-			"$acceptTerminalOpened",
-			"$acceptTerminalProcessData",
-			"$acceptTerminalProcessExit",
-			"$acceptTerminalProcessId",
-			"$acceptTerminalSelection",
-			"$acceptTerminalShellExecutionEnd",
-			"$acceptTerminalShellExecutionStart",
-			"$acceptTerminalShellIntegrationActivated",
-			"$acceptTerminalShellType",
-			"$acceptTerminalStateChanged",
-			"$acceptTerminalTitleChange",
-			"$acceptTextEditorDiffInformationChanged",
-			"$acceptTextEditorOptionsChanged",
-			"$acceptTextEditorViewColumnChanged",
-			"$acceptValue",
-			"$acceptVisibleEditorsChanged",
-			"$acceptVisibleRangesChanged",
-			"$acceptWorkspaceData",
-			"$acceptWorkspaceFolderLocations",
-			"$activateLink",
-			"$changeCheckboxState",
-			"$closeTerminal",
-			"$closeTunnel",
-			"$cwdChange",
-			"$deleteCommentThread",
-			"$deltaWorkSpaceFolders",
-			"$disposeCustomTextEditorNavigation",
-			"$disposeLinkPresentationWatcher",
-			"$fileWatcher:event",
-			"$freeInlineCompletionsList",
-			"$handleInlineCompletionDidShow",
-			"$handleInlineCompletionEndOfLifetime",
-			"$handleInlineCompletionPartialAccept",
-			"$handleInlineCompletionRejection",
-			"$handleInlineCompletionSetCurrentModelId",
-			"$handleInlineCompletionSetProviderOption",
-			"$handleTextSearchResult",
-			"$initEnvironmentVariableCollections",
-			"$initializeConfiguration",
-			"$initializeTelemetryLevel",
-			"$onDidChangeActiveNativeWindowHandle",
-			"$onDidChangeAuthenticationSessions",
-			"$onDidChangeBreakpoints",
-			"$onDidChangeDynamicAuthProviderTokens",
-			"$onDidChangeMcpServerDefinitions",
-			"$onDidChangeOnBatteryPower",
-			"$onDidChangePassword",
-			"$onDidChangeSpeedLimit",
-			"$onDidChangeTelemetryLevel",
-			"$onDidChangeThermalState",
-			"$onDidChangeWindowActive",
-			"$onDidChangeWindowFocus",
-			"$onDidChangeWorkspaceTrustedFolders",
-			"$onDidDispose",
-			"$onDidEndTaskProblemMatchers",
-			"$onDidGrantWorkspaceTrust",
-			"$onDidLockScreen",
-			"$onDidReceiveData",
-			"$onDidReceiveMessage",
-			"$onDidResume",
-			"$onDidStartTaskProblemMatchers",
-			"$onDidSuspend",
-			"$onDidTunnelsChange",
-			"$onDidUnlockScreen",
-			"$onDidUnregisterAuthenticationProvider",
-			"$onFileEvent",
-			"$onInputBoxValueChange",
-			"$onMessage",
-			"$onMissingCsp",
-			"$onWillShutdown",
-			"$postRendererMessage",
-			"$registerCandidateFinder",
-			"$releaseCallHierarchy",
-			"$releaseCodeActions",
-			"$releaseCodeLenses",
-			"$releaseCompletionItems",
-			"$releaseCustomTextEditorViewState",
-			"$releaseDocumentLinks",
-			"$releaseDocumentOnDropEdits",
-			"$releaseDocumentSemanticTokens",
-			"$releaseHover",
-			"$releaseInlayHints",
-			"$releasePasteEdits",
-			"$releaseSignatureHelp",
-			"$releaseTypeHierarchy",
-			"$releaseWorkspaceSymbols",
-			"$sendMessage",
-			"$setLogLevel",
-			"$setSelectedSourceControl",
-			"$setVisibleChannel",
-			"$setWordDefinitions",
-			"$shellEnvChange",
-			"$shellExecutionData",
-			"$shellExecutionEnd",
-			"$shellExecutionStart",
-			"$shellIntegrationChange",
-			"$shutdown",
-			"$startMcp",
-			"$stopMcp",
-			"$treeView:checkboxChanged",
-			"$treeView:collapseElement",
-			"$treeView:expandElement",
-			"$treeView:selectionChanged",
-			"$treeView:visibilityChanged",
-			"ExtHostAuthentication$onDidChangeDynamicAuthProviderTokens",
-			"ExtHostAuthentication$onDidUnregisterAuthenticationProvider",
-			"ExtHostBrowsers$onCDPSessionClosed",
-			"ExtHostBrowsers$onCDPSessionMessage",
-			"ExtHostBrowsers$onDidChangeActiveBrowserTab",
-			"ExtHostBrowsers$onDidChangeBrowserTabState",
-			"ExtHostBrowsers$onDidCloseBrowserTab",
-			"ExtHostBrowsers$onDidOpenBrowserTab",
-			"ExtHostChatAgents2$onDidChangeCustomAgents",
-			"ExtHostChatAgents2$onDidChangeHooks",
-			"ExtHostChatAgents2$onDidChangeInstructions",
-			"ExtHostChatAgents2$onDidChangePlugins",
-			"ExtHostChatAgents2$onDidChangeSkills",
-			"ExtHostChatAgents2$onDidChangeSlashCommands",
-			"ExtHostChatProvider$acceptResponseDone",
-			"ExtHostChatProvider$acceptResponsePart",
-			"ExtHostChatProvider$cancelLanguageModelChatRequest",
-			"ExtHostChatProvider$onChatModelsChange",
-			"ExtHostChatProvider$updateModelAccesslist",
-			"ExtHostComments$deleteCommentThread",
-			"ExtHostCustomEditors$disposeCustomDocument",
-			"ExtHostCustomEditors$disposeCustomTextEditorNavigation",
-			"ExtHostCustomEditors$disposeEdits",
-			"ExtHostCustomEditors$onMoveCustomEditor",
-			"ExtHostCustomEditors$releaseCustomTextEditorViewState",
-			"ExtHostCustomEditors$resolveCustomEditor",
-			"ExtHostDataChannels$acceptLinkPresentation",
-			"ExtHostDataChannels$acceptLinkPresentationRules",
-			"ExtHostDataChannels$disposeLinkPresentationWatcher",
-			"ExtHostDataChannels$onDidReceiveData",
-			"ExtHostDebug$onDidChangeActiveDebugSession",
-			"ExtHostDebug$onDidReceiveDebugSessionCustomEvent",
-			"ExtHostDebug$onDidStartDebugSession",
-			"ExtHostDebug$onDidTerminateDebugSession",
-			"ExtHostDebug$sendDAMessage",
-			"ExtHostDebugService$acceptBreakpointsDelta",
-			"ExtHostDebugService$acceptDebugSessionActiveChanged",
-			"ExtHostDebugService$acceptDebugSessionCustomEvent",
-			"ExtHostDebugService$acceptDebugSessionNameChanged",
-			"ExtHostDebugService$acceptDebugSessionStarted",
-			"ExtHostDebugService$acceptDebugSessionTerminated",
-			"ExtHostDebugService$acceptStackFrameFocus",
-			"ExtHostDebugService$disposeDebugVisualizers",
-			"ExtHostDebugService$disposeVisualizedTree",
-			"ExtHostDebugService$executeDebugVisualizerCommand",
-			"ExtHostDebugService$sendDAMessage",
-			"ExtHostDocuments$acceptDirtyStateChanged",
-			"ExtHostDocuments$acceptEncodingChanged",
-			"ExtHostDocuments$acceptModelLanguageChanged",
-			"ExtHostDocuments$acceptReadonlyStateChanged",
-			"ExtHostDocumentsAndEditors$acceptDocumentsAndEditorsDelta",
-			"ExtHostEditorInsets$onDidDispose",
-			"ExtHostEditorInsets$onDidReceiveMessage",
-			"ExtHostEditorTabs$acceptEditorTabModel",
-			"ExtHostEditorTabs$acceptTabGroupUpdate",
-			"ExtHostEditorTabs$acceptTabOperation",
-			"ExtHostEditors$acceptEditorDiffInformation",
-			"ExtHostEditors$acceptEditorPositionData",
-			"ExtHostEditors$acceptEditorPropertiesChanged",
-			"ExtHostEditors$acceptEditorVisibleRangesChanged",
-			"ExtHostEmbeddings$acceptEmbeddingModels",
-			"ExtHostLanguageFeatures$acceptInlineCompletionsUnificationState",
-			"ExtHostLanguageFeatures$setWordDefinitions",
-			"ExtHostLanguageModelTools$onDidChangeTools",
-			"ExtHostLanguages$acceptLanguageIds",
-			"ExtHostLanguages$acceptSyntaxHighlightingThemeChanged",
-			"ExtHostLogLevelServiceShape$setLogLevel",
-			"ExtHostLoggerService$setLogLevel",
-			"ExtHostMcp$onDidChangeMcpServerDefinitions",
-			"ExtHostMcp$sendMessage",
-			"ExtHostMcp$startMcp",
-			"ExtHostMcp$stopMcp",
-			"ExtHostNotebook$acceptDocumentAndEditorsDelta",
-			"ExtHostNotebook$releaseNotebookCellStatusBarItems",
-			"ExtHostNotebookDocuments$acceptDirtyStateChanged",
-			"ExtHostNotebookDocuments$acceptModelChanged",
-			"ExtHostNotebookDocuments$acceptModelSaved",
-			"ExtHostNotebookEditors$acceptEditorPropertiesChanged",
-			"ExtHostNotebookEditors$acceptEditorViewColumns",
-			"ExtHostNotebookKernels$acceptKernelMessageFromRenderer",
-			"ExtHostNotebookKernels$acceptNotebookAssociation",
-			"ExtHostNotebookRenderers$postRendererMessage",
-			"ExtHostOutputService$setVisibleChannel",
-			"ExtHostPower$onDidChangeOnBatteryPower",
-			"ExtHostPower$onDidChangeSpeedLimit",
-			"ExtHostPower$onDidChangeThermalState",
-			"ExtHostPower$onDidLockScreen",
-			"ExtHostPower$onDidResume",
-			"ExtHostPower$onDidSuspend",
-			"ExtHostPower$onDidUnlockScreen",
-			"ExtHostPower$onWillShutdown",
-			"ExtHostQuickDiff$acceptSourceControlDiffInformation",
-			"ExtHostSCM$onInputBoxValueChange",
-			"ExtHostSCM$setSelectedSourceControl",
-			"ExtHostSecretState$onDidChangePassword",
-			"ExtHostStatusBar$acceptStaticEntries",
-			"ExtHostStorage$acceptValue",
-			"ExtHostTask$OnDidEndTask",
-			"ExtHostTask$onDidEndTask",
-			"ExtHostTask$onDidEndTaskProblemMatchers",
-			"ExtHostTask$onDidEndTaskProcess",
-			"ExtHostTask$onDidStartTask",
-			"ExtHostTask$onDidStartTaskProblemMatchers",
-			"ExtHostTask$onDidStartTaskProcess",
-			"ExtHostTask$onWillStartTask",
-			"ExtHostTaskService$OnDidEndTask",
-			"ExtHostTaskService$onDidEndTask",
-			"ExtHostTaskService$onDidEndTaskProblemMatchers",
-			"ExtHostTaskService$onDidEndTaskProcess",
-			"ExtHostTaskService$onDidStartTask",
-			"ExtHostTaskService$onDidStartTaskProblemMatchers",
-			"ExtHostTaskService$onDidStartTaskProcess",
-			"ExtHostTaskService$onWillStartTask",
-			"ExtHostTelemetry$initializeTelemetryLevel",
-			"ExtHostTelemetry$onDidChangeTelemetryLevel",
-			"ExtHostTerminalService$acceptActiveTerminalChanged",
-			"ExtHostTerminalService$acceptDefaultProfile",
-			"ExtHostTerminalService$acceptDidExecuteCommand",
-			"ExtHostTerminalService$acceptProcessAckDataEvent",
-			"ExtHostTerminalService$acceptProcessInput",
-			"ExtHostTerminalService$acceptProcessRequestCwd",
-			"ExtHostTerminalService$acceptProcessRequestInitialCwd",
-			"ExtHostTerminalService$acceptProcessResize",
-			"ExtHostTerminalService$acceptProcessShutdown",
-			"ExtHostTerminalService$acceptTerminalClosed",
-			"ExtHostTerminalService$acceptTerminalDimensions",
-			"ExtHostTerminalService$acceptTerminalInteraction",
-			"ExtHostTerminalService$acceptTerminalMaximumDimensions",
-			"ExtHostTerminalService$acceptTerminalOpened",
-			"ExtHostTerminalService$acceptTerminalProcessData",
-			"ExtHostTerminalService$acceptTerminalProcessId",
-			"ExtHostTerminalService$acceptTerminalSelection",
-			"ExtHostTerminalService$acceptTerminalShellType",
-			"ExtHostTerminalService$acceptTerminalTitleChange",
-			"ExtHostTerminalService$activateLink",
-			"ExtHostTerminalService$initEnvironmentVariableCollections",
-			"ExtHostTerminalShellIntegration$closeTerminal",
-			"ExtHostTerminalShellIntegration$cwdChange",
-			"ExtHostTerminalShellIntegration$shellEnvChange",
-			"ExtHostTerminalShellIntegration$shellExecutionData",
-			"ExtHostTerminalShellIntegration$shellExecutionEnd",
-			"ExtHostTerminalShellIntegration$shellExecutionStart",
-			"ExtHostTerminalShellIntegration$shellIntegrationChange",
-			"ExtHostTesting$acceptDiff",
-			"ExtHostTesting$cancelExtensionTestRun",
-			"ExtHostTesting$disposeRun",
-			"ExtHostTesting$disposeTestFollowups",
-			"ExtHostTesting$publishTestResults",
-			"ExtHostTesting$setDefaultRunProfiles",
-			"ExtHostTreeViews$changeCheckboxState",
-			"ExtHostTunnelService$closeTunnel",
-			"ExtHostTunnelService$onDidTunnelsChange",
-			"ExtHostTunnelService$registerCandidateFinder",
-			"ExtHostWebviews$onMissingCsp",
-			"ExtHostWindow$onDidChangeActiveNativeWindowHandle",
-			"ExtHostWindow$onDidChangeWindowActive",
-			"ExtHostWindow$onDidChangeWindowFocus",
-			"ExtHostWorkspace$acceptWorkspaceFolderLocations",
-			"ExtHostWorkspace$handleTextSearchResult",
-			"ExtHostWorkspace$onDidChangeWorkspaceTrustedFolders",
-			"ExtHostWorkspace$onDidGrantWorkspaceTrust",
-			"comments.deleteCommentThread",
-			"configuration.change",
-			"configuration.changed",
-			"dataChannels.onDidReceiveData",
-			"document.willSave",
-			"editorInsets.onDidDispose",
-			"editorInsets.onDidReceiveMessage",
-			"extensionHost.close",
-			"extensionHost.reload",
-			"notebook.postRendererMessage",
-			"notebook.releaseNotebookCellStatusBarItems",
-			"progress.cancel",
-			"quickDiff.acceptSourceControlDiffInformation",
-			"quickInput.onDidAccept",
-			"quickInput.onDidChangeActive",
-			"quickInput.onDidChangeSelection",
-			"quickInput.onDidChangeValue",
-			"quickInput.onDidHide",
-			"quickInput.onDidTriggerButton",
-			"quickInput.onDidTriggerItemButton",
-			"quickInput.onItemSelected",
-			"test.acceptDiff",
-			"test.cancelExtensionTestRun",
-			"test.disposeRun",
-			"test.disposeTestFollowups",
-			"test.publishTestResults",
-			"test.setDefaultRunProfiles",
-			"tree.releaseDragOperation",
-			"url:openExternal",
-			"webview.dispose",
-			"webview.message",
-			"webview.viewState",
-			"window.didChangeActiveTextEditor",
-			"window.didChangeTextEditorSelection"
 		],
 		"Cancellation": {
 			"Supported": false,
