@@ -17,7 +17,7 @@
 /**
  * Error raised when `window.vscode` is accessed before the preload script runs.
  */
-export class SandboxNotReadyError extends Error {
+export default class Class extends Error {
 	/** Discriminant tag naming this error kind. */
 	readonly _tag = "SandboxNotReadyError";
 

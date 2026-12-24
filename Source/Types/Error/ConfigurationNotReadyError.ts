@@ -17,7 +17,7 @@
 /**
  * Error raised when configuration is read before the preload script resolves it.
  */
-export class ConfigurationNotReadyError extends Error {
+export default class Class extends Error {
 	/** Discriminant tag naming this error kind. */
 	readonly _tag = "ConfigurationNotReadyError";
 
