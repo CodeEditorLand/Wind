@@ -153,7 +153,7 @@ export const ENTRY_COUNT = 2088;
 
 export const CHANNEL_COUNT = 266;
 
-export const CLASSIFIED_COUNT = 3424;
+export const CLASSIFIED_COUNT = 3425;
 
 export const ENTRIES: readonly TransportEntryRow[] = [
 	...([] satisfies readonly TransportEntryRow[]),
@@ -23112,7 +23112,7 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "EffectClaim",
-		"ID": "Grove/*/Gate",
+		"ID": "Grove/grove:/Prefix",
 		"Reason": "ClaimPattern"
 	},
 	{
@@ -23138,6 +23138,11 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	{
 		"Source": "EffectClaim",
 		"ID": "MainThread/provideSemanticTokensFull/Exact",
+		"Reason": "ClaimWithoutTransportRow"
+	},
+	{
+		"Source": "EffectClaim",
+		"ID": "MainThread/startAiSettingsSearch/Exact",
 		"Reason": "ClaimWithoutTransportRow"
 	},
 	{
@@ -26072,6 +26077,10 @@ export const ENTRIES_0 = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "log"
+		},
 		"ChannelId": "IPC/diagnostic",
 		"Cancellation": {
 			"Supported": false,
@@ -28532,6 +28541,10 @@ export const ENTRIES_0 = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "createLogger"
+		},
 		"ChannelId": "IPC/log",
 		"Cancellation": {
 			"Supported": false,
@@ -28560,6 +28573,10 @@ export const ENTRIES_0 = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerLogger"
+		},
 		"ChannelId": "IPC/log",
 		"Cancellation": {
 			"Supported": false,
@@ -28587,6 +28604,10 @@ export const ENTRIES_0 = [
 			"Wire": "logger:createLogger",
 			"Module": "Unhandled",
 			"Function": "Unhandled"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "createLogger"
 		},
 		"ChannelId": "IPC/logger",
 		"Cancellation": {
@@ -28672,6 +28693,10 @@ export const ENTRIES_0 = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "deregisterLogger"
+		},
 		"ChannelId": "IPC/logger",
 		"Cancellation": {
 			"Supported": false,
@@ -28727,6 +28752,10 @@ export const ENTRIES_0 = [
 			"Wire": "logger:flush",
 			"Module": "Unhandled",
 			"Function": "Unhandled"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "flush"
 		},
 		"ChannelId": "IPC/logger",
 		"Cancellation": {
@@ -28840,6 +28869,10 @@ export const ENTRIES_0 = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "log"
+		},
 		"ChannelId": "IPC/logger",
 		"Cancellation": {
 			"Supported": false,
@@ -28867,6 +28900,10 @@ export const ENTRIES_0 = [
 			"Wire": "logger:registerLogger",
 			"Module": "Unhandled",
 			"Function": "Unhandled"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerLogger"
 		},
 		"ChannelId": "IPC/logger",
 		"Cancellation": {
@@ -28923,6 +28960,10 @@ export const ENTRIES_0 = [
 			"Wire": "logger:setVisibility",
 			"Module": "Unhandled",
 			"Function": "Unhandled"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "setVisibility"
 		},
 		"ChannelId": "IPC/logger",
 		"Cancellation": {
@@ -36963,6 +37004,10 @@ export const ENTRIES_1 = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "log"
+		},
 		"ChannelId": "IPC/telemetryAppender",
 		"Cancellation": {
 			"Supported": false,
@@ -36991,6 +37036,10 @@ export const ENTRIES_1 = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "flush"
+		},
 		"ChannelId": "IPC/telemetryAppender",
 		"Cancellation": {
 			"Supported": false,
@@ -37018,6 +37067,10 @@ export const ENTRIES_1 = [
 			"Wire": "customEndpointTelemetry:publicLog",
 			"Module": "Unhandled",
 			"Function": "Unhandled"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "publicLog"
 		},
 		"ChannelId": "IPC/customEndpointTelemetry",
 		"Cancellation": {
@@ -39687,6 +39740,10 @@ export const ENTRIES_1 = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "getCurrentThermalState"
+		},
 		"ChannelId": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
@@ -39883,6 +39940,10 @@ export const ENTRIES_1 = [
 			"Module": "Native::NativeHost::Host::Info::GetSystemIdleState",
 			"Function": "Fn"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "getSystemIdleState"
+		},
 		"ChannelId": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
@@ -39910,6 +39971,10 @@ export const ENTRIES_1 = [
 			"Wire": "nativeHost:getSystemIdleTime",
 			"Module": "Native::NativeHost::Host::Info::GetSystemIdleTime",
 			"Function": "Fn"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "getSystemIdleTime"
 		},
 		"ChannelId": "IPC/nativeHost",
 		"Cancellation": {
@@ -40163,6 +40228,10 @@ export const ENTRIES_1 = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "isOnBatteryPower"
+		},
 		"ChannelId": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
@@ -40218,6 +40287,10 @@ export const ENTRIES_1 = [
 			"Wire": "nativeHost:isPowerSaveBlockerStarted",
 			"Module": "Unhandled",
 			"Function": "Unhandled"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "isPowerSaveBlockerStarted"
 		},
 		"ChannelId": "IPC/nativeHost",
 		"Cancellation": {
@@ -41566,6 +41639,10 @@ export const ENTRIES_2 = [
 			"Module": "Native::NativeHost::Power::StartPowerSaveBlocker",
 			"Function": "Fn"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "startPowerSaveBlocker"
+		},
 		"ChannelId": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
@@ -41593,6 +41670,10 @@ export const ENTRIES_2 = [
 			"Wire": "nativeHost:stopPowerSaveBlocker",
 			"Module": "Unhandled",
 			"Function": "Unhandled"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "stopPowerSaveBlocker"
 		},
 		"ChannelId": "IPC/nativeHost",
 		"Cancellation": {
@@ -52229,6 +52310,10 @@ export const ENTRIES_3 = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$closeTunnel"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "closeTunnel"
+		},
 		"ChannelId": "Reverse",
 		"Cancellation": {
 			"Supported": false,
@@ -52284,6 +52369,10 @@ export const ENTRIES_3 = [
 			"Wire": "$createLinkPresentationWatcher",
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$createLinkPresentationWatcher"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "createLinkPresentationWatcher"
 		},
 		"ChannelId": "Reverse",
 		"Cancellation": {
@@ -52397,6 +52486,10 @@ export const ENTRIES_3 = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$deleteCommentThread"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "deleteCommentThread"
+		},
 		"ChannelId": "Reverse",
 		"Cancellation": {
 			"Supported": false,
@@ -52508,6 +52601,10 @@ export const ENTRIES_3 = [
 			"Wire": "$disposeLinkPresentationWatcher",
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$disposeLinkPresentationWatcher"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "disposeLinkPresentationWatcher"
 		},
 		"ChannelId": "Reverse",
 		"Cancellation": {
@@ -53716,6 +53813,10 @@ export const ENTRIES_3 = [
 			"Wire": "$onDidReceiveMessage",
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$onDidReceiveMessage"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "onDidReceiveMessage"
 		},
 		"ChannelId": "Reverse",
 		"Cancellation": {
@@ -56779,6 +56880,10 @@ export const ENTRIES_4 = [
 			"Wire": "$updateCommentThread",
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$updateCommentThread"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "updateCommentThread"
 		},
 		"ChannelId": "Reverse",
 		"Cancellation": {
@@ -65463,6 +65568,10 @@ export const ENTRIES_5 = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "comments.deleteCommentThread"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "deleteCommentThread"
+		},
 		"ChannelId": "Reverse",
 		"Cancellation": {
 			"Supported": false,
@@ -65574,6 +65683,10 @@ export const ENTRIES_5 = [
 			"Wire": "comments.updateCommentThread",
 			"Module": "Protocol/Reverse.ts",
 			"Function": "comments.updateCommentThread"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "updateCommentThread"
 		},
 		"ChannelId": "Reverse",
 		"Cancellation": {
@@ -65826,6 +65939,10 @@ export const ENTRIES_5 = [
 			"Wire": "editorInsets.onDidReceiveMessage",
 			"Module": "Protocol/Reverse.ts",
 			"Function": "editorInsets.onDidReceiveMessage"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "onDidReceiveMessage"
 		},
 		"ChannelId": "Reverse",
 		"Cancellation": {
@@ -67663,6 +67780,10 @@ export const ENTRIES_5 = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "test.cancelExtensionTestRun"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "cancelExtensionTestRun"
+		},
 		"ChannelId": "Reverse",
 		"Cancellation": {
 			"Supported": false,
@@ -67830,6 +67951,10 @@ export const ENTRIES_5 = [
 			"Wire": "test.getCoverageDetails",
 			"Module": "Protocol/Reverse.ts",
 			"Function": "test.getCoverageDetails"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "getCoverageDetails"
 		},
 		"ChannelId": "Reverse",
 		"Cancellation": {
@@ -68026,6 +68151,10 @@ export const ENTRIES_5 = [
 			"Wire": "test.runTests",
 			"Module": "Protocol/Reverse.ts",
 			"Function": "test.runTests"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "runTests"
 		},
 		"ChannelId": "Reverse",
 		"Cancellation": {
@@ -68503,6 +68632,10 @@ export const ENTRIES_5 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerAiEmbeddingVectorProvider"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadAiEmbeddingVectorShape",
 		"Cancellation": {
 			"Supported": false,
@@ -68526,6 +68659,10 @@ export const ENTRIES_5 = [
 			"Wire": "ExtHostRPC/MainThreadAiEmbeddingVectorShape/$unregisterAiEmbeddingVectorProvider",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "unregisterAiEmbeddingVectorProvider"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadAiEmbeddingVectorShape",
 		"Cancellation": {
@@ -68551,6 +68688,10 @@ export const ENTRIES_5 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "getAiRelatedInformation"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadAiRelatedInformationShape",
 		"Cancellation": {
 			"Supported": false,
@@ -68574,6 +68715,10 @@ export const ENTRIES_5 = [
 			"Wire": "ExtHostRPC/MainThreadAiRelatedInformationShape/$registerAiRelatedInformationProvider",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerAiRelatedInformationProvider"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadAiRelatedInformationShape",
 		"Cancellation": {
@@ -68599,6 +68744,10 @@ export const ENTRIES_5 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "unregisterAiRelatedInformationProvider"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadAiRelatedInformationShape",
 		"Cancellation": {
 			"Supported": false,
@@ -68622,6 +68771,10 @@ export const ENTRIES_5 = [
 			"Wire": "ExtHostRPC/MainThreadAiSettingsSearchShape/$handleSearchResult",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "handleSearchResult"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadAiSettingsSearchShape",
 		"Cancellation": {
@@ -68647,6 +68800,10 @@ export const ENTRIES_5 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerAiSettingsSearchProvider"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadAiSettingsSearchShape",
 		"Cancellation": {
 			"Supported": false,
@@ -68670,6 +68827,10 @@ export const ENTRIES_5 = [
 			"Wire": "ExtHostRPC/MainThreadAiSettingsSearchShape/$unregisterAiSettingsSearchProvider",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "unregisterAiSettingsSearchProvider"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadAiSettingsSearchShape",
 		"Cancellation": {
@@ -69143,6 +69304,10 @@ export const ENTRIES_5 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "closeNetworkConnection"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadBrowserTunnelProxyShape",
 		"Cancellation": {
 			"Supported": false,
@@ -69166,6 +69331,10 @@ export const ENTRIES_5 = [
 			"Wire": "ExtHostRPC/MainThreadBrowserTunnelProxyShape/$endNetworkConnection",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "endNetworkConnection"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadBrowserTunnelProxyShape",
 		"Cancellation": {
@@ -69191,6 +69360,10 @@ export const ENTRIES_5 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "openNetworkConnection"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadBrowserTunnelProxyShape",
 		"Cancellation": {
 			"Supported": false,
@@ -69214,6 +69387,10 @@ export const ENTRIES_5 = [
 			"Wire": "ExtHostRPC/MainThreadBrowserTunnelProxyShape/$readNetworkConnection",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "readNetworkConnection"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadBrowserTunnelProxyShape",
 		"Cancellation": {
@@ -69239,6 +69416,10 @@ export const ENTRIES_5 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "writeNetworkConnection"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadBrowserTunnelProxyShape",
 		"Cancellation": {
 			"Supported": false,
@@ -69262,6 +69443,10 @@ export const ENTRIES_5 = [
 			"Wire": "ExtHostRPC/MainThreadBrowsersShape/$closeBrowserTab",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "closeBrowserTab"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadBrowsersShape",
 		"Cancellation": {
@@ -69287,6 +69472,10 @@ export const ENTRIES_5 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "closeCDPSession"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadBrowsersShape",
 		"Cancellation": {
 			"Supported": false,
@@ -69310,6 +69499,10 @@ export const ENTRIES_5 = [
 			"Wire": "ExtHostRPC/MainThreadBrowsersShape/$openBrowserTab",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "openBrowserTab"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadBrowsersShape",
 		"Cancellation": {
@@ -69335,6 +69528,10 @@ export const ENTRIES_5 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "sendCDPMessage"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadBrowsersShape",
 		"Cancellation": {
 			"Supported": false,
@@ -69358,6 +69555,10 @@ export const ENTRIES_5 = [
 			"Wire": "ExtHostRPC/MainThreadBrowsersShape/$startCDPSession",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "startCDPSession"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadBrowsersShape",
 		"Cancellation": {
@@ -69439,6 +69640,10 @@ export const ENTRIES_5 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "onDidChangeCustomizations"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
 			"Supported": false,
@@ -69462,6 +69667,10 @@ export const ENTRIES_5 = [
 			"Wire": "ExtHostRPC/MainThreadChatAgentsShape2/$onDidChangePromptFiles",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "onDidChangePromptFiles"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
@@ -69487,6 +69696,10 @@ export const ENTRIES_5 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "provideCustomAgents"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
 			"Supported": false,
@@ -69510,6 +69723,10 @@ export const ENTRIES_5 = [
 			"Wire": "ExtHostRPC/MainThreadChatAgentsShape2/$provideHooks",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "provideHooks"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
@@ -69535,6 +69752,10 @@ export const ENTRIES_5 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "provideInstructions"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
 			"Supported": false,
@@ -69559,6 +69780,10 @@ export const ENTRIES_5 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "providePlugins"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
 			"Supported": false,
@@ -69582,6 +69807,10 @@ export const ENTRIES_5 = [
 			"Wire": "ExtHostRPC/MainThreadChatAgentsShape2/$provideSkills",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "provideSkills"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
@@ -69610,6 +69839,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "provideSlashCommands"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
 			"Supported": false,
@@ -69633,6 +69866,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadChatAgentsShape2/$registerAgent",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerAgent"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
@@ -69658,6 +69895,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerAgentCompletionsProvider"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
 			"Supported": false,
@@ -69681,6 +69922,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadChatAgentsShape2/$registerChatParticipantDetectionProvider",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerChatParticipantDetectionProvider"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
@@ -69706,6 +69951,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerChatSessionCustomizationProvider"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
 			"Supported": false,
@@ -69729,6 +69978,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadChatAgentsShape2/$registerPromptFileProvider",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerPromptFileProvider"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
@@ -69754,6 +70007,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "transferActiveChatSession"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
 			"Supported": false,
@@ -69777,6 +70034,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadChatAgentsShape2/$unregisterAgent",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "unregisterAgent"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
@@ -69802,6 +70063,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "unregisterAgentCompletionsProvider"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
 			"Supported": false,
@@ -69825,6 +70090,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadChatAgentsShape2/$unregisterChatParticipantDetectionProvider",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "unregisterChatParticipantDetectionProvider"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
@@ -69850,6 +70119,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "unregisterChatSessionCustomizationProvider"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
 			"Supported": false,
@@ -69873,6 +70146,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadChatAgentsShape2/$unregisterPromptFileProvider",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "unregisterPromptFileProvider"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
@@ -69898,6 +70175,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "updateAgent"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
 			"Supported": false,
@@ -69921,6 +70202,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadChatArtifactIntegrationsShape/$disableAutomation",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "disableAutomation"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadChatArtifactIntegrationsShape",
 		"Cancellation": {
@@ -69946,6 +70231,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "onDidChangeDetails"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadChatArtifactIntegrationsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -69969,6 +70258,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadChatArtifactIntegrationsShape/$onDidChangeIntegration",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "onDidChangeIntegration"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadChatArtifactIntegrationsShape",
 		"Cancellation": {
@@ -69994,6 +70287,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "onDidChangeProvider"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadChatArtifactIntegrationsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -70017,6 +70314,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadChatArtifactIntegrationsShape/$reconcileAutomationRun",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "reconcileAutomationRun"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadChatArtifactIntegrationsShape",
 		"Cancellation": {
@@ -70042,6 +70343,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerProvider"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadChatArtifactIntegrationsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -70065,6 +70370,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadChatArtifactIntegrationsShape/$runAutomation",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "runAutomation"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadChatArtifactIntegrationsShape",
 		"Cancellation": {
@@ -70114,6 +70423,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "writeAutomationState"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadChatArtifactIntegrationsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -70137,6 +70450,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadChatContextShape/$executeChatContextItemCommand",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "executeChatContextItemCommand"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadChatContextShape",
 		"Cancellation": {
@@ -70162,6 +70479,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerChatExplicitContextProvider"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadChatContextShape",
 		"Cancellation": {
 			"Supported": false,
@@ -70185,6 +70506,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadChatContextShape/$registerChatResourceContextProvider",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerChatResourceContextProvider"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadChatContextShape",
 		"Cancellation": {
@@ -70210,6 +70535,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerChatWorkspaceContextProvider"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadChatContextShape",
 		"Cancellation": {
 			"Supported": false,
@@ -70233,6 +70562,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadChatContextShape/$unregisterChatContextProvider",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "unregisterChatContextProvider"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadChatContextShape",
 		"Cancellation": {
@@ -70258,6 +70591,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "updateWorkspaceContextItems"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadChatContextShape",
 		"Cancellation": {
 			"Supported": false,
@@ -70281,6 +70618,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadChatDebugShape/$acceptChatDebugEvent",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "acceptChatDebugEvent"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadChatDebugShape",
 		"Cancellation": {
@@ -70306,6 +70647,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerChatDebugLogProvider"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadChatDebugShape",
 		"Cancellation": {
 			"Supported": false,
@@ -70329,6 +70674,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadChatDebugShape/$subscribeToCoreDebugEvents",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "subscribeToCoreDebugEvents"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadChatDebugShape",
 		"Cancellation": {
@@ -70354,6 +70703,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "unregisterChatDebugLogProvider"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadChatDebugShape",
 		"Cancellation": {
 			"Supported": false,
@@ -70377,6 +70730,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadChatDebugShape/$unsubscribeFromCoreDebugEvents",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "unsubscribeFromCoreDebugEvents"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadChatDebugShape",
 		"Cancellation": {
@@ -70402,6 +70759,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "disposeNotification"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadChatInputNotificationShape",
 		"Cancellation": {
 			"Supported": false,
@@ -70425,6 +70786,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadChatInputNotificationShape/$setNotification",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "setNotification"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadChatInputNotificationShape",
 		"Cancellation": {
@@ -70450,6 +70815,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerChatOutputRenderer"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadChatOutputRendererShape",
 		"Cancellation": {
 			"Supported": false,
@@ -70473,6 +70842,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadChatOutputRendererShape/$unregisterChatOutputRenderer",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "unregisterChatOutputRenderer"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadChatOutputRendererShape",
 		"Cancellation": {
@@ -70498,6 +70871,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "updateQuotas"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadChatQuotaShape",
 		"Cancellation": {
 			"Supported": false,
@@ -70521,6 +70898,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadChatSessionsShape/$addOrUpdateChatSessionItem",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "addOrUpdateChatSessionItem"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadChatSessionsShape",
 		"Cancellation": {
@@ -70546,6 +70927,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "handleAnchorResolve"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadChatSessionsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -70569,6 +70954,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadChatSessionsShape/$handleProgressChunk",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "handleProgressChunk"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadChatSessionsShape",
 		"Cancellation": {
@@ -70594,6 +70983,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "handleProgressComplete"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadChatSessionsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -70617,6 +71010,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadChatSessionsShape/$onDidChangeChatSessionOptions",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "onDidChangeChatSessionOptions"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadChatSessionsShape",
 		"Cancellation": {
@@ -70642,6 +71039,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "onDidChangeChatSessionProviderOptions"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadChatSessionsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -70665,6 +71066,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadChatSessionsShape/$onDidCommitChatSessionItem",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "onDidCommitChatSessionItem"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadChatSessionsShape",
 		"Cancellation": {
@@ -70690,6 +71095,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerChatSessionContentProvider"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadChatSessionsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -70713,6 +71122,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadChatSessionsShape/$registerChatSessionItemController",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerChatSessionItemController"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadChatSessionsShape",
 		"Cancellation": {
@@ -70738,6 +71151,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "unregisterChatSessionContentProvider"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadChatSessionsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -70761,6 +71178,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadChatSessionsShape/$unregisterChatSessionItemController",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "unregisterChatSessionItemController"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadChatSessionsShape",
 		"Cancellation": {
@@ -70786,6 +71207,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "updateChatSessionInputState"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadChatSessionsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -70810,6 +71235,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "updateChatSessionItemControllerCapabilities"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadChatSessionsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -70833,6 +71262,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadChatSessionsShape/$updateChatSessionItems",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "updateChatSessionItems"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadChatSessionsShape",
 		"Cancellation": {
@@ -70859,8 +71292,8 @@ export const ENTRIES_6 = [
 			"Function": "Dispatch"
 		},
 		"EffectClaim": {
-			"Domain": "StatusBar",
-			"Method": "$statusBar:disposeEntry"
+			"Domain": "MainThread",
+			"Method": "disposeEntry"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadChatStatusShape",
 		"Cancellation": {
@@ -70887,8 +71320,8 @@ export const ENTRIES_6 = [
 			"Function": "Dispatch"
 		},
 		"EffectClaim": {
-			"Domain": "StatusBar",
-			"Method": "$statusBar:setEntry"
+			"Domain": "MainThread",
+			"Method": "setEntry"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadChatStatusShape",
 		"Cancellation": {
@@ -70970,6 +71403,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "handleProgress"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadCodeMapperShape",
 		"Cancellation": {
 			"Supported": false,
@@ -70994,6 +71431,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerCodeMapperProvider"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadCodeMapperShape",
 		"Cancellation": {
 			"Supported": false,
@@ -71017,6 +71458,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadCodeMapperShape/$unregisterCodeMapperProvider",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "unregisterCodeMapperProvider"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadCodeMapperShape",
 		"Cancellation": {
@@ -71182,6 +71627,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "createCommentThread"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadCommentThreadsViewShape",
 		"Cancellation": {
 			"Supported": false,
@@ -71205,6 +71654,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadCommentThreadsViewShape/$createCommentThreadsView",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "createCommentThreadsView"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadCommentThreadsViewShape",
 		"Cancellation": {
@@ -71230,6 +71683,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "disposeCommentThreadsView"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadCommentThreadsViewShape",
 		"Cancellation": {
 			"Supported": false,
@@ -71253,6 +71710,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadCommentThreadsViewShape/$runCommentThreadAction",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "runCommentThreadAction"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadCommentThreadsViewShape",
 		"Cancellation": {
@@ -71278,6 +71739,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "createCommentThread"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadCommentsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -71301,6 +71766,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadCommentsShape/$deleteCommentThread",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "deleteCommentThread"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadCommentsShape",
 		"Cancellation": {
@@ -71326,6 +71795,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "hideCommentThread"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadCommentsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -71349,6 +71822,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadCommentsShape/$registerCommentController",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerCommentController"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadCommentsShape",
 		"Cancellation": {
@@ -71374,6 +71851,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "revealCommentThread"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadCommentsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -71397,6 +71878,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadCommentsShape/$unregisterCommentController",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "unregisterCommentController"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadCommentsShape",
 		"Cancellation": {
@@ -71422,6 +71907,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "updateCommentControllerFeatures"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadCommentsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -71446,6 +71935,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "updateCommentThread"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadCommentsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -71469,6 +71962,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadCommentsShape/$updateCommentingRanges",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "updateCommentingRanges"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadCommentsShape",
 		"Cancellation": {
@@ -71550,6 +72047,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "logExtensionHostMessage"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadConsoleShape",
 		"Cancellation": {
 			"Supported": false,
@@ -71573,6 +72074,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadCustomEditorsShape/$onContentChange",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "onContentChange"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadCustomEditorsShape",
 		"Cancellation": {
@@ -71598,6 +72103,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "onDidChangeCustomEditorOutline"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadCustomEditorsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -71622,6 +72131,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "onDidChangeCustomTextEditorSelection"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadCustomEditorsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -71645,6 +72158,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadCustomEditorsShape/$onDidEdit",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "onDidEdit"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadCustomEditorsShape",
 		"Cancellation": {
@@ -71754,6 +72271,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "acceptLinkPresentationProviderData"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadDataChannelsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -71777,6 +72298,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadDataChannelsShape/$createLinkPresentationWatcher",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "createLinkPresentationWatcher"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadDataChannelsShape",
 		"Cancellation": {
@@ -71802,6 +72327,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "disposeLinkPresentationWatcher"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadDataChannelsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -71826,6 +72355,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerLinkPresentationProvider"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadDataChannelsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -71849,6 +72382,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadDataChannelsShape/$unregisterLinkPresentationProvider",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "unregisterLinkPresentationProvider"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadDataChannelsShape",
 		"Cancellation": {
@@ -72638,6 +73175,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "onVirtualDocumentChange"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadDocumentContentProvidersShape",
 		"Cancellation": {
 			"Supported": false,
@@ -72709,6 +73250,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadDocumentDiffShape/$computeDocumentDiff",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "computeDocumentDiff"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadDocumentDiffShape",
 		"Cancellation": {
@@ -72846,6 +73391,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "createEditorInset"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadEditorInsetsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -72869,6 +73418,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadEditorInsetsShape/$disposeEditorInset",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "disposeEditorInset"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadEditorInsetsShape",
 		"Cancellation": {
@@ -72895,8 +73448,8 @@ export const ENTRIES_6 = [
 			"Function": "Dispatch"
 		},
 		"EffectClaim": {
-			"Domain": "Webview",
-			"Method": "$postMessage"
+			"Domain": "MainThread",
+			"Method": "MainThreadEditorInsetsShape.postMessage"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadEditorInsetsShape",
 		"Cancellation": {
@@ -72923,8 +73476,8 @@ export const ENTRIES_6 = [
 			"Function": "Dispatch"
 		},
 		"EffectClaim": {
-			"Domain": "Webview",
-			"Method": "$setHtml"
+			"Domain": "MainThread",
+			"Method": "MainThreadEditorInsetsShape.setHtml"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadEditorInsetsShape",
 		"Cancellation": {
@@ -72951,8 +73504,8 @@ export const ENTRIES_6 = [
 			"Function": "Dispatch"
 		},
 		"EffectClaim": {
-			"Domain": "Webview",
-			"Method": "$setOptions"
+			"Domain": "MainThread",
+			"Method": "MainThreadEditorInsetsShape.setOptions"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadEditorInsetsShape",
 		"Cancellation": {
@@ -72978,6 +73531,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "closeGroup"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadEditorTabsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -73001,6 +73558,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadEditorTabsShape/$closeTab",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "closeTab"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadEditorTabsShape",
 		"Cancellation": {
@@ -73026,6 +73587,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "moveTab"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadEditorTabsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -73049,6 +73614,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadEmbeddingsShape/$computeEmbeddings",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "computeEmbeddings"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadEmbeddingsShape",
 		"Cancellation": {
@@ -73074,6 +73643,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerEmbeddingProvider"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadEmbeddingsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -73097,6 +73670,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadEmbeddingsShape/$unregisterEmbeddingProvider",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "unregisterEmbeddingProvider"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadEmbeddingsShape",
 		"Cancellation": {
@@ -73122,6 +73699,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "onUnexpectedError"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadErrorsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -73146,6 +73727,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "acquireExtensionLock"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadExtensionServiceShape",
 		"Cancellation": {
 			"Supported": false,
@@ -73169,6 +73754,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadExtensionServiceShape/$activateExtension",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "activateExtension"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadExtensionServiceShape",
 		"Cancellation": {
@@ -73222,6 +73811,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "getExtension"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadExtensionServiceShape",
 		"Cancellation": {
 			"Supported": false,
@@ -73245,6 +73838,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadExtensionServiceShape/$onDidActivateExtension",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "onDidActivateExtension"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadExtensionServiceShape",
 		"Cancellation": {
@@ -73270,6 +73867,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "onExtensionActivationError"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadExtensionServiceShape",
 		"Cancellation": {
 			"Supported": false,
@@ -73293,6 +73894,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadExtensionServiceShape/$onExtensionRuntimeError",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "onExtensionRuntimeError"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadExtensionServiceShape",
 		"Cancellation": {
@@ -73318,6 +73923,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "onWillActivateExtension"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadExtensionServiceShape",
 		"Cancellation": {
 			"Supported": false,
@@ -73342,6 +73951,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "releaseExtensionLock"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadExtensionServiceShape",
 		"Cancellation": {
 			"Supported": false,
@@ -73365,6 +73978,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadExtensionServiceShape/$setPerformanceMarks",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "setPerformanceMarks"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadExtensionServiceShape",
 		"Cancellation": {
@@ -74270,6 +74887,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerResourceLabelFormatter"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadLabelServiceShape",
 		"Cancellation": {
 			"Supported": false,
@@ -74293,6 +74914,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadLabelServiceShape/$unregisterResourceLabelFormatter",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "unregisterResourceLabelFormatter"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadLabelServiceShape",
 		"Cancellation": {
@@ -75662,6 +76287,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "acceptToolProgress"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadLanguageModelToolsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -75685,6 +76314,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadLanguageModelToolsShape/$countTokensForInvocation",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "countTokensForInvocation"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadLanguageModelToolsShape",
 		"Cancellation": {
@@ -75710,6 +76343,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "getTools"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadLanguageModelToolsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -75733,6 +76370,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadLanguageModelToolsShape/$invokeTool",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "invokeTool"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadLanguageModelToolsShape",
 		"Cancellation": {
@@ -75758,6 +76399,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerTool"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadLanguageModelToolsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -75781,6 +76426,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadLanguageModelToolsShape/$registerToolWithDefinition",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerToolWithDefinition"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadLanguageModelToolsShape",
 		"Cancellation": {
@@ -75806,6 +76455,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "unregisterTool"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadLanguageModelToolsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -75829,6 +76482,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadLanguageModelsShape/$cancelLanguageModelChatRequest",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "cancelLanguageModelChatRequest"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadLanguageModelsShape",
 		"Cancellation": {
@@ -75854,6 +76511,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "countTokens"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadLanguageModelsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -75877,6 +76538,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadLanguageModelsShape/$fileIsIgnored",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "fileIsIgnored"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadLanguageModelsShape",
 		"Cancellation": {
@@ -75902,6 +76567,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "onLMProviderChange"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadLanguageModelsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -75925,6 +76594,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadLanguageModelsShape/$registerFileIgnoreProvider",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerFileIgnoreProvider"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadLanguageModelsShape",
 		"Cancellation": {
@@ -75950,6 +76623,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerLanguageModelProvider"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadLanguageModelsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -75973,6 +76650,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadLanguageModelsShape/$reportResponseDone",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "reportResponseDone"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadLanguageModelsShape",
 		"Cancellation": {
@@ -75998,6 +76679,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "reportResponsePart"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadLanguageModelsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -76021,6 +76706,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadLanguageModelsShape/$selectChatModels",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "selectChatModels"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadLanguageModelsShape",
 		"Cancellation": {
@@ -76046,6 +76735,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "tryStartChatRequest"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadLanguageModelsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -76069,6 +76762,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadLanguageModelsShape/$unregisterFileIgnoreProvider",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "unregisterFileIgnoreProvider"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadLanguageModelsShape",
 		"Cancellation": {
@@ -76258,6 +76955,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "fetchBuiltInBundleUri"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadLocalizationShape",
 		"Cancellation": {
 			"Supported": false,
@@ -76281,6 +76982,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadLocalizationShape/$fetchBundleContents",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "fetchBundleContents"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadLocalizationShape",
 		"Cancellation": {
@@ -76306,6 +77011,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "createLogger"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadLoggerShape",
 		"Cancellation": {
 			"Supported": false,
@@ -76330,6 +77039,10 @@ export const ENTRIES_6 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "deregisterLogger"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadLoggerShape",
 		"Cancellation": {
 			"Supported": false,
@@ -76353,6 +77066,10 @@ export const ENTRIES_6 = [
 			"Wire": "ExtHostRPC/MainThreadLoggerShape/$flush",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "flush"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadLoggerShape",
 		"Cancellation": {
@@ -76381,6 +77098,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "log"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadLoggerShape",
 		"Cancellation": {
 			"Supported": false,
@@ -76404,6 +77125,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadLoggerShape/$registerLogger",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerLogger"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadLoggerShape",
 		"Cancellation": {
@@ -76429,6 +77154,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "setVisibility"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadLoggerShape",
 		"Cancellation": {
 			"Supported": false,
@@ -76452,6 +77181,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadManagedSocketsShape/$onDidManagedSocketClose",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "onDidManagedSocketClose"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadManagedSocketsShape",
 		"Cancellation": {
@@ -76477,6 +77210,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "onDidManagedSocketEnd"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadManagedSocketsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -76500,6 +77237,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadManagedSocketsShape/$onDidManagedSocketHaveData",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "onDidManagedSocketHaveData"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadManagedSocketsShape",
 		"Cancellation": {
@@ -76525,6 +77266,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerSocketFactory"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadManagedSocketsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -76548,6 +77293,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadManagedSocketsShape/$unregisterSocketFactory",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "unregisterSocketFactory"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadManagedSocketsShape",
 		"Cancellation": {
@@ -76573,6 +77322,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "checkMcpServerAllowed"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadMcpShape",
 		"Cancellation": {
 			"Supported": false,
@@ -76596,6 +77349,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadMcpShape/$deleteMcpCollection",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "deleteMcpCollection"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadMcpShape",
 		"Cancellation": {
@@ -76621,6 +77378,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "getTokenForProviderId"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadMcpShape",
 		"Cancellation": {
 			"Supported": false,
@@ -76644,6 +77405,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadMcpShape/$getTokenFromServerMetadata",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "getTokenFromServerMetadata"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadMcpShape",
 		"Cancellation": {
@@ -76669,6 +77434,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "logMcpAuthSetup"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadMcpShape",
 		"Cancellation": {
 			"Supported": false,
@@ -76692,6 +77461,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadMcpShape/$onDidChangeState",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "onDidChangeState"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadMcpShape",
 		"Cancellation": {
@@ -76717,6 +77490,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "onDidPublishLog"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadMcpShape",
 		"Cancellation": {
 			"Supported": false,
@@ -76741,6 +77518,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "onDidReceiveMessage"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadMcpShape",
 		"Cancellation": {
 			"Supported": false,
@@ -76764,6 +77545,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadMcpShape/$upsertMcpCollection",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "upsertMcpCollection"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadMcpShape",
 		"Cancellation": {
@@ -76817,6 +77602,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "tryCreateNotebook"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadNotebookDocumentsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -76840,6 +77629,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadNotebookDocumentsShape/$tryOpenNotebook",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "tryOpenNotebook"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadNotebookDocumentsShape",
 		"Cancellation": {
@@ -76865,6 +77658,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "trySaveNotebook"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadNotebookDocumentsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -76888,6 +77685,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadNotebookEditorsShape/$tryRevealRange",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "tryRevealRange"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadNotebookEditorsShape",
 		"Cancellation": {
@@ -76913,6 +77714,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "trySetSelections"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadNotebookEditorsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -76936,6 +77741,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadNotebookEditorsShape/$tryShowNotebookDocument",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "tryShowNotebookDocument"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadNotebookEditorsShape",
 		"Cancellation": {
@@ -76961,6 +77770,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "addKernel"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadNotebookKernelsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -76984,6 +77797,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadNotebookKernelsShape/$addKernelDetectionTask",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "addKernelDetectionTask"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadNotebookKernelsShape",
 		"Cancellation": {
@@ -77009,6 +77826,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "addKernelSourceActionProvider"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadNotebookKernelsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -77032,6 +77853,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadNotebookKernelsShape/$beginNotebookExecution",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "beginNotebookExecution"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadNotebookKernelsShape",
 		"Cancellation": {
@@ -77057,6 +77882,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "completeExecution"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadNotebookKernelsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -77080,6 +77909,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadNotebookKernelsShape/$completeNotebookExecution",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "completeNotebookExecution"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadNotebookKernelsShape",
 		"Cancellation": {
@@ -77105,6 +77938,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "createExecution"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadNotebookKernelsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -77129,6 +77966,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "createNotebookExecution"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadNotebookKernelsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -77152,6 +77993,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadNotebookKernelsShape/$emitNotebookKernelSourceActionsChangeEvent",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "emitNotebookKernelSourceActionsChangeEvent"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadNotebookKernelsShape",
 		"Cancellation": {
@@ -77178,8 +78023,8 @@ export const ENTRIES_7 = [
 			"Function": "Dispatch"
 		},
 		"EffectClaim": {
-			"Domain": "Webview",
-			"Method": "$postMessage"
+			"Domain": "MainThread",
+			"Method": "MainThreadEditorInsetsShape.postMessage"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadNotebookKernelsShape",
 		"Cancellation": {
@@ -77205,6 +78050,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "receiveVariable"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadNotebookKernelsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -77228,6 +78077,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadNotebookKernelsShape/$removeKernel",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "removeKernel"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadNotebookKernelsShape",
 		"Cancellation": {
@@ -77253,6 +78106,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "removeKernelDetectionTask"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadNotebookKernelsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -77276,6 +78133,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadNotebookKernelsShape/$removeKernelSourceActionProvider",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "removeKernelSourceActionProvider"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadNotebookKernelsShape",
 		"Cancellation": {
@@ -77301,6 +78162,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "updateExecution"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadNotebookKernelsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -77324,6 +78189,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadNotebookKernelsShape/$updateKernel",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "updateKernel"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadNotebookKernelsShape",
 		"Cancellation": {
@@ -77349,6 +78218,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "updateNotebookPriority"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadNotebookKernelsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -77372,6 +78245,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadNotebookKernelsShape/$variablesUpdated",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "variablesUpdated"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadNotebookKernelsShape",
 		"Cancellation": {
@@ -77398,8 +78275,8 @@ export const ENTRIES_7 = [
 			"Function": "Dispatch"
 		},
 		"EffectClaim": {
-			"Domain": "Webview",
-			"Method": "$postMessage"
+			"Domain": "MainThread",
+			"Method": "MainThreadEditorInsetsShape.postMessage"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadNotebookRenderersShape",
 		"Cancellation": {
@@ -77425,6 +78302,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "emitCellStatusBarEvent"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadNotebookShape",
 		"Cancellation": {
 			"Supported": false,
@@ -77448,6 +78329,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadNotebookShape/$registerNotebookCellStatusBarItemProvider",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerNotebookCellStatusBarItemProvider"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadNotebookShape",
 		"Cancellation": {
@@ -77473,6 +78358,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerNotebookSerializer"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadNotebookShape",
 		"Cancellation": {
 			"Supported": false,
@@ -77497,6 +78386,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "unregisterNotebookCellStatusBarItemProvider"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadNotebookShape",
 		"Cancellation": {
 			"Supported": false,
@@ -77520,6 +78413,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadNotebookShape/$unregisterNotebookSerializer",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "unregisterNotebookSerializer"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadNotebookShape",
 		"Cancellation": {
@@ -77681,6 +78578,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "getCurrentThermalState"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadPowerShape",
 		"Cancellation": {
 			"Supported": false,
@@ -77704,6 +78605,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadPowerShape/$getSystemIdleState",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "getSystemIdleState"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadPowerShape",
 		"Cancellation": {
@@ -77729,6 +78634,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "getSystemIdleTime"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadPowerShape",
 		"Cancellation": {
 			"Supported": false,
@@ -77752,6 +78661,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadPowerShape/$isOnBatteryPower",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "isOnBatteryPower"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadPowerShape",
 		"Cancellation": {
@@ -77777,6 +78690,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "isPowerSaveBlockerStarted"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadPowerShape",
 		"Cancellation": {
 			"Supported": false,
@@ -77800,6 +78717,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadPowerShape/$startPowerSaveBlocker",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "startPowerSaveBlocker"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadPowerShape",
 		"Cancellation": {
@@ -77825,6 +78746,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "stopPowerSaveBlocker"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadPowerShape",
 		"Cancellation": {
 			"Supported": false,
@@ -77849,6 +78774,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerProfileContentHandler"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadProfileContentHandlersShape",
 		"Cancellation": {
 			"Supported": false,
@@ -77872,6 +78801,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadProfileContentHandlersShape/$unregisterProfileContentHandler",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "unregisterProfileContentHandler"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadProfileContentHandlersShape",
 		"Cancellation": {
@@ -78261,6 +79194,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerRemoteAgentHost"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadRemoteAgentHostsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -78284,6 +79221,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadRemoteAgentHostsShape/$unregisterRemoteAgentHost",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "unregisterRemoteAgentHost"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadRemoteAgentHostsShape",
 		"Cancellation": {
@@ -79117,6 +80058,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerShareProvider"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadShareShape",
 		"Cancellation": {
 			"Supported": false,
@@ -79140,6 +80085,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadShareShape/$unregisterShareProvider",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "unregisterShareProvider"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadShareShape",
 		"Cancellation": {
@@ -79165,6 +80114,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "emitKeywordRecognitionEvent"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadSpeechShape",
 		"Cancellation": {
 			"Supported": false,
@@ -79188,6 +80141,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadSpeechShape/$emitSpeechToTextEvent",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "emitSpeechToTextEvent"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadSpeechShape",
 		"Cancellation": {
@@ -79213,6 +80170,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "emitTextToSpeechEvent"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadSpeechShape",
 		"Cancellation": {
 			"Supported": false,
@@ -79237,6 +80198,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerProvider"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadSpeechShape",
 		"Cancellation": {
 			"Supported": false,
@@ -79260,6 +80225,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadSpeechShape/$registerVoiceLiveSessionProvider",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerVoiceLiveSessionProvider"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadSpeechShape",
 		"Cancellation": {
@@ -79310,8 +80279,8 @@ export const ENTRIES_7 = [
 			"Function": "Dispatch"
 		},
 		"EffectClaim": {
-			"Domain": "StatusBar",
-			"Method": "$statusBar:disposeEntry"
+			"Domain": "MainThread",
+			"Method": "disposeEntry"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadStatusBarShape",
 		"Cancellation": {
@@ -79338,8 +80307,8 @@ export const ENTRIES_7 = [
 			"Function": "Dispatch"
 		},
 		"EffectClaim": {
-			"Domain": "StatusBar",
-			"Method": "$statusBar:setEntry"
+			"Domain": "MainThread",
+			"Method": "setEntry"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadStatusBarShape",
 		"Cancellation": {
@@ -79721,6 +80690,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "publicLog"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadTelemetryShape",
 		"Cancellation": {
 			"Supported": false,
@@ -79744,6 +80717,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadTelemetryShape/$publicLog2",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "publicLog2"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadTelemetryShape",
 		"Cancellation": {
@@ -80441,6 +81418,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "addTestsToRun"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
 			"Supported": false,
@@ -80464,6 +81445,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadTestingShape/$appendCoverage",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "appendCoverage"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
@@ -80489,6 +81474,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "appendOutputToRun"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
 			"Supported": false,
@@ -80512,6 +81501,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadTestingShape/$appendTestMessagesInRun",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "appendTestMessagesInRun"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
@@ -80537,6 +81530,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "applyTestRunUpdates"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
 			"Supported": false,
@@ -80560,6 +81557,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadTestingShape/$finishedExtensionTestRun",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "finishedExtensionTestRun"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
@@ -80585,6 +81586,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "finishedTestRunTask"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
 			"Supported": false,
@@ -80608,6 +81613,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadTestingShape/$getCoverageDetails",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "getCoverageDetails"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
@@ -80633,6 +81642,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "markTestRetired"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
 			"Supported": false,
@@ -80656,6 +81669,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadTestingShape/$publishDiff",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "publishDiff"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
@@ -80681,6 +81698,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "publishTestRunProfile"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
 			"Supported": false,
@@ -80704,6 +81725,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadTestingShape/$registerTestController",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerTestController"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
@@ -80729,6 +81754,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "removeTestProfile"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
 			"Supported": false,
@@ -80752,6 +81781,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadTestingShape/$runTests",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "runTests"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
@@ -80777,6 +81810,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "startedExtensionTestRun"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
 			"Supported": false,
@@ -80800,6 +81837,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadTestingShape/$startedTestRunTask",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "startedTestRunTask"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
@@ -80825,6 +81866,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "subscribeToDiffs"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
 			"Supported": false,
@@ -80848,6 +81893,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadTestingShape/$unregisterTestController",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "unregisterTestController"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
@@ -80873,6 +81922,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "unsubscribeFromDiffs"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
 			"Supported": false,
@@ -80896,6 +81949,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadTestingShape/$updateController",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "updateController"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
@@ -80921,6 +81978,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "updateTestRunConfig"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
 			"Supported": false,
@@ -80944,6 +82005,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadTestingShape/$updateTestStateInRun",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "updateTestStateInRun"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
@@ -80969,6 +82034,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "getDiffInformation"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadTextEditorsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -80992,6 +82061,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadTextEditorsShape/$registerTextEditorDecorationType",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerTextEditorDecorationType"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadTextEditorsShape",
 		"Cancellation": {
@@ -81017,6 +82090,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "removeTextEditorDecorationType"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadTextEditorsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -81040,6 +82117,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadTextEditorsShape/$tryApplyEdits",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "tryApplyEdits"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadTextEditorsShape",
 		"Cancellation": {
@@ -81065,6 +82146,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "tryHideEditor"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadTextEditorsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -81088,6 +82173,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadTextEditorsShape/$tryInsertSnippet",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "tryInsertSnippet"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadTextEditorsShape",
 		"Cancellation": {
@@ -81113,6 +82202,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "tryRevealRange"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadTextEditorsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -81136,6 +82229,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadTextEditorsShape/$trySetDecorations",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "trySetDecorations"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadTextEditorsShape",
 		"Cancellation": {
@@ -81161,6 +82258,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "trySetDecorationsFast"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadTextEditorsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -81184,6 +82285,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadTextEditorsShape/$trySetOptions",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "trySetOptions"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadTextEditorsShape",
 		"Cancellation": {
@@ -81209,6 +82314,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "trySetSelections"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadTextEditorsShape",
 		"Cancellation": {
 			"Supported": false,
@@ -81232,6 +82341,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadTextEditorsShape/$tryShowEditor",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "tryShowEditor"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadTextEditorsShape",
 		"Cancellation": {
@@ -81281,6 +82394,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "emitTimelineChangeEvent"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadTimelineShape",
 		"Cancellation": {
 			"Supported": false,
@@ -81304,6 +82421,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadTimelineShape/$emitWorkspaceTimelineChangeEvent",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "emitWorkspaceTimelineChangeEvent"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadTimelineShape",
 		"Cancellation": {
@@ -81329,6 +82450,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerTimelineProvider"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadTimelineShape",
 		"Cancellation": {
 			"Supported": false,
@@ -81352,6 +82477,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadTimelineShape/$registerWorkspaceTimelineProvider",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerWorkspaceTimelineProvider"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadTimelineShape",
 		"Cancellation": {
@@ -81377,6 +82506,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "unregisterTimelineProvider"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadTimelineShape",
 		"Cancellation": {
 			"Supported": false,
@@ -81400,6 +82533,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadTimelineShape/$unregisterWorkspaceTimelineProvider",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "unregisterWorkspaceTimelineProvider"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadTimelineShape",
 		"Cancellation": {
@@ -81673,6 +82810,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "closeTunnel"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadTunnelServiceShape",
 		"Cancellation": {
 			"Supported": false,
@@ -81696,6 +82837,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadTunnelServiceShape/$getTunnels",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "getTunnels"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadTunnelServiceShape",
 		"Cancellation": {
@@ -81721,6 +82866,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "hasTunnelProvider"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadTunnelServiceShape",
 		"Cancellation": {
 			"Supported": false,
@@ -81744,6 +82893,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadTunnelServiceShape/$onFoundNewCandidates",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "onFoundNewCandidates"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadTunnelServiceShape",
 		"Cancellation": {
@@ -81769,6 +82922,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "openTunnel"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadTunnelServiceShape",
 		"Cancellation": {
 			"Supported": false,
@@ -81792,6 +82949,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadTunnelServiceShape/$registerPortsAttributesProvider",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerPortsAttributesProvider"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadTunnelServiceShape",
 		"Cancellation": {
@@ -81817,6 +82978,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "setCandidateFilter"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadTunnelServiceShape",
 		"Cancellation": {
 			"Supported": false,
@@ -81840,6 +83005,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadTunnelServiceShape/$setCandidatePortSource",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "setCandidatePortSource"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadTunnelServiceShape",
 		"Cancellation": {
@@ -81865,6 +83034,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "setRemoteTunnelService"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadTunnelServiceShape",
 		"Cancellation": {
 			"Supported": false,
@@ -81888,6 +83061,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadTunnelServiceShape/$setTunnelProvider",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "setTunnelProvider"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadTunnelServiceShape",
 		"Cancellation": {
@@ -81913,6 +83090,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "unregisterPortsAttributesProvider"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadTunnelServiceShape",
 		"Cancellation": {
 			"Supported": false,
@@ -81937,6 +83118,10 @@ export const ENTRIES_7 = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "registerUriOpener"
+		},
 		"ChannelId": "ExtHostRPC/MainThreadUriOpenersShape",
 		"Cancellation": {
 			"Supported": false,
@@ -81960,6 +83145,10 @@ export const ENTRIES_7 = [
 			"Wire": "ExtHostRPC/MainThreadUriOpenersShape/$unregisterUriOpener",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "unregisterUriOpener"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadUriOpenersShape",
 		"Cancellation": {
@@ -82426,8 +83615,8 @@ export const ENTRIES_7 = [
 			"Function": "Dispatch"
 		},
 		"EffectClaim": {
-			"Domain": "Webview",
-			"Method": "$postMessage"
+			"Domain": "MainThread",
+			"Method": "MainThreadEditorInsetsShape.postMessage"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadWebviewsShape",
 		"Cancellation": {
@@ -82454,8 +83643,8 @@ export const ENTRIES_7 = [
 			"Function": "Dispatch"
 		},
 		"EffectClaim": {
-			"Domain": "Webview",
-			"Method": "$setHtml"
+			"Domain": "MainThread",
+			"Method": "MainThreadEditorInsetsShape.setHtml"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadWebviewsShape",
 		"Cancellation": {
@@ -82482,8 +83671,8 @@ export const ENTRIES_7 = [
 			"Function": "Dispatch"
 		},
 		"EffectClaim": {
-			"Domain": "Webview",
-			"Method": "$setOptions"
+			"Domain": "MainThread",
+			"Method": "MainThreadEditorInsetsShape.setOptions"
 		},
 		"ChannelId": "ExtHostRPC/MainThreadWebviewsShape",
 		"Cancellation": {
