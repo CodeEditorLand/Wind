@@ -8,8 +8,8 @@
  *
  * ## Contract
  *
- * - `SafeConfiguration() -> ISandboxConfiguration`: returns a fresh FIDDEE-default configuration with the fields the desktop workbench entry reads while mounting: `product` identity, `nls` (`en`, empty messages), `colorScheme`, `profiles`, `appRoot`, `homeDir`, `logsPath`, `tmpDir`, `userDataDir`, `extensionsPath`, `builtinExtensionsPath`, `userEnv`, `windowId` and `zoomLevel`.
- * - `userEnv.PATH` follows the host OS heuristic (`navigator.platform` contains `win`); all other paths stay POSIX-shaped defaults.
+ * - `SafeConfiguration() -> ISandboxConfiguration`: returns a fresh FIDDEE-default configuration with the fields the desktop workbench entry reads while mounting: `product` identity, `nls` (`en`, empty messages), `colorScheme`, `profiles`, `appRoot`, `homeDir`, `logsPath`, `tmpDir`, `userDataDir`, `extensionsPath`, `builtinExtensionsPath`, `userEnv`, `windowId` and `zoomLevel`, plus `platform`/`arch` derived from the webview's navigator (`MacIntel` -> `darwin`, `Win32` -> `win32`, `Linux x86_64` -> `linux`; `arch` is best-effort) so a failed preload does not leave VS Code on Windows conventions on macOS.
+ * - `userEnv.PATH` follows the same navigator-derived host OS; all other paths stay POSIX-shaped defaults.
  *
  * ## Limits
  *
@@ -17,6 +17,8 @@
  */
 
 import type { ISandboxConfiguration } from "./CreateProcess.js";
+
+import { DetectArch, DetectPlatform } from "./Platform.js";
 
 const UserDataScheme = "vscode-userdata";
 
@@ -62,9 +64,9 @@ const DefaultProfile = (): Record<string, unknown> => ({
 
 /** Fresh degraded configuration safe to hand to the workbench entry. */
 export default (): ISandboxConfiguration => {
-	const IsWindows =
-		typeof navigator !== "undefined" &&
-		(navigator.platform || "").toLowerCase().includes("win");
+	const Platform = DetectPlatform();
+
+	const IsWindows = Platform === "win32";
 
 	return {
 		accessibilitySupport: false,
@@ -110,6 +112,10 @@ export default (): ISandboxConfiguration => {
 		os: { release: "24.0.0" },
 
 		perfMarks: [],
+
+		platform: Platform,
+
+		arch: DetectArch(),
 
 		policiesData: undefined,
 

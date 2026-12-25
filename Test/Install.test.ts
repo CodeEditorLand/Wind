@@ -106,7 +106,9 @@ describe("Wind install pipeline", () => {
 
 		const VSCode = (globalThis as any).window.vscode;
 
-		expect(VSCode.process).toEqual({ platform: "web" });
+		// MacIntel navigator: degraded shim still reports darwin (never "web"),
+		// so VS Code's platform.js keeps Cmd shortcuts on macOS.
+		expect(VSCode.process).toEqual({ arch: "x64", platform: "darwin" });
 
 		await expect(VSCode.ipcRenderer.invoke("any")).rejects.toThrow(
 			"Wind preload fallback: no IPC bridge available",
@@ -126,9 +128,9 @@ describe("Wind install pipeline", () => {
 	it("CreateProcess exposes browser-safe constants", async () => {
 		const Process = CreateProcess({ userEnv: { A: "1" } });
 
-		expect(Process.platform).toBe("web");
+		expect(Process.platform).toBe("darwin");
 
-		expect(Process.arch).toBe("web");
+		expect(Process.arch).toBe("x64");
 
 		expect(Process.type).toBe("renderer");
 
@@ -242,7 +244,11 @@ describe("Wind install pipeline", () => {
 
 		expect(Window.polyfillInstalled).toBeUndefined();
 
-		expect(Window.vscode?.process).toEqual({ platform: "web" });
+		expect(Window.vscode?.process).toEqual({
+			arch: "x64",
+
+			platform: "darwin",
+		});
 
 		await Install();
 

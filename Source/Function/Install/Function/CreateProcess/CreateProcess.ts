@@ -8,6 +8,8 @@ import type ISandboxNodeProcess from "./ISandboxNodeProcess.js";
 
 import MemoryNumber from "./MemoryNumber.js";
 
+import { DetectArch, DetectPlatform } from "../Platform.js";
+
 import ResolveInvoke from "./ResolveInvoke.js";
 
 export default (Configuration: ISandboxConfiguration): ISandboxNodeProcess => {
@@ -26,9 +28,13 @@ export default (Configuration: ISandboxConfiguration): ISandboxNodeProcess => {
 	const HostVersion = (Name: string, Fallback: string): string =>
 		HostString(HostVersions[Name], Fallback);
 
-	const Platform = HostString(Configuration.platform, "web");
+	// Host-reported platform/arch always win. When Mountain did not answer,
+	// fall back to what the webview can observe (`MacIntel` -> `darwin`,
+	// `Win32` -> `win32`, `Linux x86_64` -> `linux`) rather than `"web"`,
+	// which VS Code's `platform.js` treats as non-macOS/non-Windows.
+	const Platform = HostString(Configuration.platform, DetectPlatform());
 
-	const Arch = HostString(Configuration.arch, "web");
+	const Arch = HostString(Configuration.arch, DetectArch());
 
 	const ExecPath = HostString(Configuration.execPath, "/");
 

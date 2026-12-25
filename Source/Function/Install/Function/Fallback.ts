@@ -9,8 +9,8 @@
  * ## Contract
  *
  * - `Fallback() -> void`: when `window.legacyBridge` is defined, assigns it to `window.vscode` and then completes the surface described below.
- * - Otherwise, when `window.vscode` is undefined, installs a minimal shim with `ipcRenderer` methods (`invoke` rejects with `Wind preload fallback: no IPC bridge available` instead of resolving an empty ack; `on`/`once`/`removeListener` return `{}`; `removeAllListeners`/`send` are no-ops) and `process: { platform: "web" }`.
- * - In every branch, completes the installed surface without replacing an existing `window.vscode` object or an existing member: a missing `context` becomes `{ configuration: () => SafeConfiguration(), resolveConfiguration: async () => SafeConfiguration() }` (a partial `context` keeps its existing functions and gains the missing ones), a missing `webFrame` gets cached/no-op zoom methods (`getZoomLevel`/`readZoomLevel`/`setZoomLevel`), a missing `webUtils.getPathForFile` maps dropped files, a missing `ipcMessagePort.acquire` is a no-op, and missing `ipcRenderer`/`process` get the minimal shim / `{ platform: "web" }`.
+ * - Otherwise, when `window.vscode` is undefined, installs a minimal shim with `ipcRenderer` methods (`invoke` rejects with `Wind preload fallback: no IPC bridge available` instead of resolving an empty ack; `on`/`once`/`removeListener` return `{}`; `removeAllListeners`/`send` are no-ops) and a `process` whose `platform`/`arch` come from the webview's navigator (`MacIntel` -> `darwin`, `Win32` -> `win32`, `Linux x86_64` -> `linux`) rather than a hardcoded `"web"`.
+ * - In every branch, completes the installed surface without replacing an existing `window.vscode` object or an existing member: a missing `context` becomes `{ configuration: () => SafeConfiguration(), resolveConfiguration: async () => SafeConfiguration() }` (a partial `context` keeps its existing functions and gains the missing ones), a missing `webFrame` gets cached/no-op zoom methods (`getZoomLevel`/`readZoomLevel`/`setZoomLevel`), a missing `webUtils.getPathForFile` maps dropped files, a missing `ipcMessagePort.acquire` is a no-op, and missing `ipcRenderer`/`process` get the minimal shim / navigator-derived `{ platform, arch }`.
  * - Sets `window.preloadGlobals` to `{ ipcRenderer, process, configuration }` when it is null/undefined (or fills missing members of an existing object) so the workbench never observes a half-installed preload.
  *
  * ## Limits
@@ -21,6 +21,8 @@
 import type { ISandboxConfiguration } from "./CreateProcess.js";
 
 import { GetPathForFile } from "./PathForFile.js";
+
+import { DetectArch, DetectPlatform } from "./Platform.js";
 
 import SafeConfiguration from "./SafeConfiguration.js";
 
@@ -58,6 +60,13 @@ export default (): void => {
 
 	const Configuration = SafeConfiguration();
 
+	/** Minimal `process` surface with host facts the webview can observe. */
+	const CreateProcessShim = (): Record<string, string> => ({
+		arch: DetectArch(),
+
+		platform: DetectPlatform(),
+	});
+
 	let VSCode: unknown = Window.vscode;
 
 	if (typeof Window.legacyBridge !== "undefined") {
@@ -66,7 +75,7 @@ export default (): void => {
 		VSCode = {
 			ipcRenderer: CreateIpcRenderer(),
 
-			process: { platform: "web" },
+			process: CreateProcessShim(),
 		};
 	}
 
@@ -80,7 +89,7 @@ export default (): void => {
 		Target["ipcRenderer"] = CreateIpcRenderer();
 
 	if (Target["process"] === undefined || Target["process"] === null)
-		Target["process"] = { platform: "web" };
+		Target["process"] = CreateProcessShim();
 
 	const ExistingContext = Target["context"];
 

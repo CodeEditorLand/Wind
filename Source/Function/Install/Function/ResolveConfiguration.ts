@@ -11,6 +11,7 @@
  * - `ResolveConfiguration() -> Promise<ISandboxConfiguration>` fetches `/product.json` via `LoadProductJSON`, reads `_VSCODE_FILE_ROOT` (default `"/Static/Application/"`), strips its origin for `appRoot`, and polls up to 5 s for a Tauri invoke function.
  * - When invoke is available, calls `MountainIPCInvoke` with `Channel.NativeHostGetEnvironmentPaths` and `params: []` for `builtinExtensionsPath`, `homeDir`, `logsPath`, `tmpDir` and `userDataDir`, each with a string fallback; it also queries `Channel.WindowGetZoom` for the initial `zoomLevel` (falling back to `0`).
  * - When invoke is available, calls the `MountainGetWorkbenchConfiguration` Tauri command and adopts the host process facts it reports: `platform`, `arch`, `execPath`, `VSCODE_CWD` (falling back to `appRoot`) as `cwd`, string entries of `versions`, and `userEnv` merged over the constructed defaults.
+ * - When Mountain does not report `platform`/`arch` (command failed, timed out, or answered without them), derives them from the webview's `navigator.platform`/`navigator.userAgent` (`MacIntel` -> `darwin`, `Win32` -> `win32`, `Linux x86_64` -> `linux`) instead of leaving them absent; VS Code's `platform.js` reads `window.vscode.process.platform` and would otherwise treat a Mac build as non-macOS (Ctrl instead of Cmd shortcuts).
  * - Adopts the host `nls.language`/`nls.messages` reported by `MountainGetWorkbenchConfiguration` when present; otherwise resolves `nls.language` from `HostProcess.userEnv` (`VSCODE_NLS_CONFIG`/`VSLANG`/`LC_ALL`/`LANG`) or `navigator.language`, defaulting to `en`, using the same normalization as Mountain's `EnvironmentProvider::ResolveLanguage`.
  * - Resolves `product.urlProtocol` from the host `userEnv` `ProductUrlProtocol` override when present, else `product.json`'s `urlProtocol`, validated as an RFC 3986 scheme with `fiddee` as the fallback.
  * - Reads `?folder=` from `window.location.search`, strips trailing slashes (keeping `"/"`), and emits `workspace` in Tauri or `folderUri` in a browser so the two never coexist.
@@ -21,10 +22,15 @@
  * - Fetch or IPC failure falls back to defaults or empty paths so the workbench boots degraded rather than failing.
  * - Optional `product.json` fields (`quality`, `embedderIdentifier`) are included only when they are strings.
  * - Does not surface errors to the caller; diagnostics go through `DevLog` performance marks only.
- * - Degraded-mode path fallbacks (`/`, `/tmp`, `/tmp/.fiddee`) stay POSIX-shaped: the host OS is known (see `HostIsWindows`) but `%TEMP%`/`%USERPROFILE%` are not observable from the webview, and Mountain's IPC supplies the native paths whenever it answers. `userEnv.PATH` is the one host-specific value and is selected per host OS; when `MountainGetWorkbenchConfiguration` answers, its `userEnv` replaces the constructed one.
+ * - Degraded-mode path fallbacks (`/`, `/tmp`, `/tmp/.fiddee`) stay POSIX-shaped: the host OS is known (host-reported `platform` or `DetectPlatform`) but `%TEMP%`/`%USERPROFILE%` are not observable from the webview, and Mountain's IPC supplies the native paths whenever it answers. `userEnv.PATH` is the one host-specific value and is selected per host OS (host-reported platform first, navigator-derived platform otherwise); when `MountainGetWorkbenchConfiguration` answers, its `userEnv` replaces the constructed one.
  */
 
 import Channel from "../../../IPC/Channel.js";
+
+import {
+	DetectArch,
+	DetectPlatform,
+} from "./Platform.js";
 
 import type { ISandboxConfiguration } from "./CreateProcess.js";
 
@@ -33,18 +39,6 @@ const DevLog = (Tag: string, ..._Args: unknown[]): void => {
 	try {
 		performance.mark(`land:config:${Tag}`);
 	} catch {}
-};
-
-/**
- * Whether the webview/browser host is Windows, inferred from
- * `navigator.platform` (the same heuristic Wind's Preload uses). This module
- * runs before the sandbox `process` exists, so `process.platform` is not
- * available here.
- */
-const HostIsWindows = (): boolean => {
-	if (typeof navigator === "undefined") return false;
-
-	return (navigator.platform || "").toLowerCase().includes("win");
 };
 
 /** Normalizes a locale to the VS Code language-pack spelling; mirrors Mountain's `EnvironmentProvider::NormalizeLanguage`. */
@@ -467,6 +461,19 @@ export default async (): Promise<ISandboxConfiguration> => {
 		}
 	} catch (Error) {
 		DevLog("config", "MountainGetWorkbenchConfiguration failed:", Error);
+	}
+
+	// Mountain reports the real host OS/arch. When the command was unavailable
+	// or answered without them, derive the facts the webview can observe so
+	// `window.vscode.process.platform` is never left absent (VS Code's
+	// `platform.js` then falls back to `"web"` / non-macOS and uses Ctrl
+	// conventions on a Mac). A host-reported value always wins.
+	if (HostProcess.platform === undefined) {
+		HostProcess.platform = DetectPlatform();
+	}
+
+	if (HostProcess.arch === undefined) {
+		HostProcess.arch = DetectArch();
 	}
 
 	DevLog("config", "paths:", JSON.stringify(Paths));
@@ -956,7 +963,8 @@ export default async (): Promise<ISandboxConfiguration> => {
 
 			// Windows PATH entries are `;`-separated native directories; the
 			// POSIX list is only valid on POSIX hosts.
-			PATH: HostIsWindows()
+			PATH:
+				(HostProcess.platform ?? DetectPlatform()) === "win32"
 				? "C:\\Windows\\System32;C:\\Windows;C:\\Windows\\System32\\Wbem"
 				: "/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
 
