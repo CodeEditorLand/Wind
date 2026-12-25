@@ -167,7 +167,7 @@ export default ({
 	LanguageHandleInlineCompletionEndOfLifetime: "language:handleInlineCompletionEndOfLifetime",
 	LanguageHandleInlineCompletionPartialAccept: "language:handleInlineCompletionPartialAccept",
 	LanguageHandleInlineCompletionRejection: "language:handleInlineCompletionRejection",
-	LanguageHandleInlineCompletionSetCurrentModelId: "language:handleInlineCompletionSetCurrentModelId",
+	LanguageHandleInlineCompletionSetCurrentModelID: "language:handleInlineCompletionSetCurrentModelId",
 	LanguageHandleInlineCompletionSetProviderOption: "language:handleInlineCompletionSetProviderOption",
 	LanguagePrepareCallHierarchy: "language:prepareCallHierarchy",
 	LanguagePrepareDocumentPaste: "language:prepareDocumentPaste",

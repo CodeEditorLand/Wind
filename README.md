@@ -578,7 +578,7 @@ Wind/
 ├── Documentation/
 │   ├── GitHub/                     # README.md, Architecture.md, DeepDive.md
 │   ├── Rust/
-│   └── VscodeIntegration.md
+│   └── VSCodeIntegration.md
 ├── Model/                          # Services.md, Channels.md, Changes.md
 ├── Source/
 │   ├── Configuration/
@@ -912,7 +912,7 @@ Wind is designed to be compatible with:
   change record
 - [FileSystem](https://github.com/CodeEditorLand/Wind/tree/Current/Source/FileSystem/README.md) -
   the `FileSystemProvider` surface and `MountainCommands`
-- [VSCode Integration](https://github.com/CodeEditorLand/Wind/tree/Current/Documentation/VscodeIntegration.md) -
+- [VSCode Integration](https://github.com/CodeEditorLand/Wind/tree/Current/Documentation/VSCodeIntegration.md) -
   running the native workbench inside `Tauri` through Wind
 - [Polyfills](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/Polyfills.md) -
   `Source/Preload.ts` and `Source/Function/Install/Function/Install.ts` surface

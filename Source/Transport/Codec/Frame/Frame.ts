@@ -1,11 +1,11 @@
 /** Wrap one message in the gRPC 5-byte length-prefixed frame. */
 
-import GrpcFrameFlag from "../Status/GrpcFrameFlag.js";
+import gRPCFrameFlag from "../Status/gRPCFrameFlag.js";
 
 export default (
 	Bytes: Uint8Array,
 
-	Flag: number = GrpcFrameFlag.Message,
+	Flag: number = gRPCFrameFlag.Message,
 ): Uint8Array => {
 	const Out = new Uint8Array(5 + Bytes.length);
 

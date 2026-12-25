@@ -1,9 +1,9 @@
 /** One renderer `IMainProcessService` implementation owned by a scope. */
 
-import type { GrpcChannelClient } from "../../GrpcChannelClient.js";
+import type { gRPCChannelClient } from "../../gRPCChannelClient.js";
 
 import { TauriMainProcessService } from "../../TauriMainProcessService.js";
 
-type Type = TauriMainProcessService | GrpcChannelClient;
+type Type = TauriMainProcessService | gRPCChannelClient;
 
 export type { Type as default };

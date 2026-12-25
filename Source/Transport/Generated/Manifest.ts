@@ -45821,7 +45821,7 @@ export const ENTRIES_2 = [
 		"Handler": {
 			"Wire": "sky://editor/inset-set-html",
 			"Module": "SkyEvent",
-			"Function": "EditorInsetSetHtml"
+			"Function": "EditorInsetSetHTML"
 		},
 		"Cancellation": {
 			"Supported": false,

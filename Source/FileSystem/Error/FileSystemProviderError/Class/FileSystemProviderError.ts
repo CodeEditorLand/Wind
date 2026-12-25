@@ -13,7 +13,7 @@
  * `Unable to write file '.../output_<ts>/tasks.log' (Error: Failed to stat file ...)`.
  */
 
-import VsCodeErrorCodeToken from "../Value/VsCodeErrorCodeToken.js";
+import VSCodeErrorCodeToken from "../Value/VSCodeErrorCodeToken.js";
 
 import { FileSystemErrorCode } from "../../../Type/FileSystemType.js";
 
@@ -27,7 +27,7 @@ export default class Class extends Error {
 	constructor(message: string, code: FileSystemErrorCode, cause?: unknown) {
 		super(message, cause ? { cause } : undefined);
 
-		this.name = `${VsCodeErrorCodeToken[code] ?? "Unknown"} (FileSystemError)`;
+		this.name = `${VSCodeErrorCodeToken[code] ?? "Unknown"} (FileSystemError)`;
 
 		this._tag = "FileSystemProviderError";
 

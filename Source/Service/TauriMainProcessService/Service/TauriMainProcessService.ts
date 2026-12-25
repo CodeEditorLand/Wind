@@ -22,7 +22,7 @@ export default class Class {
 	/** Channels created by `getChannel`, keyed by name. */
 	private readonly Channels = new Map<string, TauriChannel>();
 
-	/** The request boundary: Tauri invoke by default, gRPC when constructed with a GrpcChannelClient dispatch. */
+	/** The request boundary: Tauri invoke by default, gRPC when constructed with a gRPCChannelClient dispatch. */
 	private readonly Dispatch: MountainDispatch;
 
 	/** Trace the window id and, when the build-time `Gate.IsEnabled` (`__LandTier_Shim__` define not `None`), load SwallowMap defaults and start the async shim modules. */

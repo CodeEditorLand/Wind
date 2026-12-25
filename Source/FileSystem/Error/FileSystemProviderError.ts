@@ -7,7 +7,7 @@
  *
  * ## Contract
  *
- * - `FileSystemProviderError(message, code, cause?) -> FileSystemProviderError`: sets `name` to `${token} (FileSystemError)` via `VsCodeErrorCodeToken` (`FileNotFound -> EntryNotFound`, `FileExists -> EntryExists`, `NoPermissions -> NoPermissions`, others -> `Unknown`), plus `_tag` and `code`.
+ * - `FileSystemProviderError(message, code, cause?) -> FileSystemProviderError`: sets `name` to `${token} (FileSystemError)` via `VSCodeErrorCodeToken` (`FileNotFound -> EntryNotFound`, `FileExists -> EntryExists`, `NoPermissions -> NoPermissions`, others -> `Unknown`), plus `_tag` and `code`.
  * - Each subclass (`FileNotFoundError`, `FileExistsError`, `PermissionError`, `InvalidPathError`, `NotSupportedError`, `UnknownFileSystemError`) fixes its message prefix, code and `_tag`.
  * - `toFileSystemProviderError(error, context, contextValue?) -> FileSystemProviderError`: returns an existing `FileSystemProviderError` unchanged, otherwise infers a subclass from lowercase message tokens (`not found`/`no such`, `exists`, `permission`/`denied`, `invalid`/`malformed`) or wraps as `UnknownFileSystemError` with `${context} (${contextValue}): ${message}`.
  * - `is*Error` guards check `instanceof` the matching class.

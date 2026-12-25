@@ -30,7 +30,7 @@
  *   `RouteCatalog` shapes as the source modules.
  * - `every generated Water combination passes ValidateRoute`: all 120 valid
  *   combinations validate, only `VineGRPC`/`VineGRPCWeb` select
- *   `GrpcChannelClient`, and `LegacyEvents` stays false per combination.
+ *   `gRPCChannelClient`, and `LegacyEvents` stays false per combination.
  * - `MUST` fail on any violation; no silent skip.
  *
  * ## Limits
@@ -446,12 +446,12 @@ describe("Wind Route parity", () => {
 
 			const Selection = SelectTransport(Shape as any);
 
-			const Grpc =
+			const gRPC =
 				Transport === "VineGRPC" || Transport === "VineGRPCWeb";
 
 			expect(Selection.LegacyEvents, Field(Block, "ID")).toBe(false);
 
-			if (Grpc) {
+			if (gRPC) {
 				expect(Selection.MainProcessService, Field(Block, "ID")).toBe(
 					"GrpcChannelClient",
 				);

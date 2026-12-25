@@ -4,7 +4,7 @@ import type ConnectEndStream from "./ConnectEndStream.js";
 
 import DecodeText from "../Support/DecodeText.js";
 
-import GrpcFrameFlag from "../Status/GrpcFrameFlag.js";
+import gRPCFrameFlag from "../Status/gRPCFrameFlag.js";
 
 import UnframeWithFlag from "../Frame/UnframeWithFlag.js";
 
@@ -15,7 +15,7 @@ export default (Bytes: Uint8Array): ConnectEndStream => {
 
 	if (
 		FrameMessage !== undefined &&
-		FrameMessage.Flag === GrpcFrameFlag.EndStream
+		FrameMessage.Flag === gRPCFrameFlag.EndStream
 	) {
 		Body = FrameMessage.Body;
 	}

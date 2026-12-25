@@ -42,7 +42,7 @@ export default ({
 	EditorInsetCreated: "sky://editor/inset-created",
 	EditorInsetDisposed: "sky://editor/inset-disposed",
 	EditorInsetMessage: "sky://editor/inset-message",
-	EditorInsetSetHtml: "sky://editor/inset-set-html",
+	EditorInsetSetHTML: "sky://editor/inset-set-html",
 	EditorInsetSetOptions: "sky://editor/inset-set-options",
 	EditorOpenDocument: "sky://editor/openDocument",
 	EditorRevealRange: "sky://editor/revealRange",

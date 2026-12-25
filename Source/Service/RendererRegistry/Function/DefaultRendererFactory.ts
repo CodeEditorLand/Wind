@@ -1,5 +1,5 @@
 /**
- * Default route-aware factory: gRPC routes create a `GrpcChannelClient`; Tauri
+ * Default route-aware factory: gRPC routes create a `gRPCChannelClient`; Tauri
  * routes create a `TauriMainProcessService`.
  */
 
@@ -9,7 +9,7 @@ import type { Route } from "../../../Configuration/Route.js";
 
 import { SelectTransport, WindRoute } from "../../../Configuration/Route.js";
 
-import { CreateGrpcChannelClient } from "../../GrpcChannelClient.js";
+import { CreategRPCChannelClient } from "../../gRPCChannelClient.js";
 
 import { MainProcessServiceFactory } from "../../TauriChannelClient.js";
 
@@ -20,7 +20,7 @@ export default (Route: Route = WindRoute): RendererFactory => {
 
 	return (_Key, _Kind, ID) => {
 		if (Selected === "GrpcChannelClient") {
-			return CreateGrpcChannelClient();
+			return CreategRPCChannelClient();
 		}
 
 		return new TauriMainProcessService(

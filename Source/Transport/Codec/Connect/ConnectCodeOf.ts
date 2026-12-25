@@ -1,55 +1,55 @@
 /** Map a numeric gRPC status to its Connect error code string. */
 
-import GrpcStatus from "../Status/GrpcStatus.js";
+import gRPCStatus from "../Status/gRPCStatus.js";
 
 export default (Status: number): string => {
 	switch (Status) {
-		case GrpcStatus.Canceled:
+		case gRPCStatus.Canceled:
 			return "canceled";
 
-		case GrpcStatus.Unknown:
+		case gRPCStatus.Unknown:
 			return "unknown";
 
-		case GrpcStatus.InvalidArgument:
+		case gRPCStatus.InvalidArgument:
 			return "invalid_argument";
 
-		case GrpcStatus.DeadlineExceeded:
+		case gRPCStatus.DeadlineExceeded:
 			return "deadline_exceeded";
 
-		case GrpcStatus.NotFound:
+		case gRPCStatus.NotFound:
 			return "not_found";
 
-		case GrpcStatus.AlreadyExists:
+		case gRPCStatus.AlreadyExists:
 			return "already_exists";
 
-		case GrpcStatus.PermissionDenied:
+		case gRPCStatus.PermissionDenied:
 			return "permission_denied";
 
-		case GrpcStatus.ResourceExhausted:
+		case gRPCStatus.ResourceExhausted:
 			return "resource_exhausted";
 
-		case GrpcStatus.FailedPrecondition:
+		case gRPCStatus.FailedPrecondition:
 			return "failed_precondition";
 
-		case GrpcStatus.Aborted:
+		case gRPCStatus.Aborted:
 			return "aborted";
 
-		case GrpcStatus.OutOfRange:
+		case gRPCStatus.OutOfRange:
 			return "out_of_range";
 
-		case GrpcStatus.Unimplemented:
+		case gRPCStatus.Unimplemented:
 			return "unimplemented";
 
-		case GrpcStatus.Internal:
+		case gRPCStatus.Internal:
 			return "internal";
 
-		case GrpcStatus.Unavailable:
+		case gRPCStatus.Unavailable:
 			return "unavailable";
 
-		case GrpcStatus.DataLoss:
+		case gRPCStatus.DataLoss:
 			return "data_loss";
 
-		case GrpcStatus.Unauthenticated:
+		case gRPCStatus.Unauthenticated:
 			return "unauthenticated";
 
 		default:

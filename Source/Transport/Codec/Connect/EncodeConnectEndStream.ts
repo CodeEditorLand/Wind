@@ -6,7 +6,7 @@ import EncodeText from "../Support/EncodeText.js";
 
 import Frame from "../Frame/Frame.js";
 
-import GrpcFrameFlag from "../Status/GrpcFrameFlag.js";
+import gRPCFrameFlag from "../Status/gRPCFrameFlag.js";
 
 export default (Error?: ConnectStreamError): Uint8Array => {
 	return Frame(
@@ -26,6 +26,6 @@ export default (Error?: ConnectStreamError): Uint8Array => {
 			),
 		),
 
-		GrpcFrameFlag.EndStream,
+		gRPCFrameFlag.EndStream,
 	);
 };

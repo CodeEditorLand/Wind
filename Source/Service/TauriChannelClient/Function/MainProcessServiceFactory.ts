@@ -1,7 +1,7 @@
 /**
  * Resolve the renderer `IMainProcessService` factory for a route selection:
  * `TauriChannelClient` (R5) for vanilla workbench routes, the legacy bridge
- * for `Sky`/`TauriEvents`, `GrpcChannelClient` for `VineGRPC`/`VineGRPCWeb`,
+ * for `Sky`/`TauriEvents`, `gRPCChannelClient` for `VineGRPC`/`VineGRPCWeb`,
  * and `null` when Wind is not the renderer transport.
  */
 

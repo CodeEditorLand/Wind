@@ -1,9 +1,9 @@
 /** Category router for Codec/Status. */
 
-export { default as GrpcFrameFlag } from "./Status/GrpcFrameFlag.js";
+export { default as gRPCFrameFlag } from "./Status/gRPCFrameFlag.js";
 
-export { default as GrpcStatus } from "./Status/GrpcStatus.js";
+export { default as gRPCStatus } from "./Status/gRPCStatus.js";
 
-export { default as GrpcStatusName } from "./Status/GrpcStatusName.js";
+export { default as gRPCStatusName } from "./Status/gRPCStatusName.js";
 
-export { default as GrpcError } from "./Status/GrpcError.js";
+export { default as gRPCError } from "./Status/gRPCError.js";

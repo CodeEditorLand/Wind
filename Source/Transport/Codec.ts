@@ -32,19 +32,19 @@
  * - `DrainFrames(Source)` splits every complete frame from a stream buffer
  *   into `Messages` (flag 0), `Trailers` (flag `0x80`, gRPC-Web trailers) and
  *   `EndStream` (flag `0x02`, Connect end-stream), returning the unread `Rest`.
- * - `GrpcFrameFlag` names the flags: `Message=0`, `EndStream=0x02`,
+ * - `gRPCFrameFlag` names the flags: `Message=0`, `EndStream=0x02`,
  *   `Trailers=0x80`.
- * - `EncodeGrpcWebTrailers(Status, Message?)` / `DecodeGrpcWebTrailers(Bytes)`
+ * - `EncodegRPCWebTrailers(Status, Message?)` / `DecodegRPCWebTrailers(Bytes)`
  *   build and parse the gRPC-Web trailer frame (`grpc-status`,
- *   percent-encoded `grpc-message`, CRLF headers); `DecodeGrpcMessage` decodes
+ *   percent-encoded `grpc-message`, CRLF headers); `DecodegRPCMessage` decodes
  *   the percent-encoded `grpc-message` header value.
  * - `EncodeConnectEndStream(Error?)` / `DecodeConnectEndStream(Bytes)` build
  *   and parse the Connect end-stream frame (`{}` on success,
  *   `{ "error": { "code", "message", "details"? } }` on failure);
- *   `ConnectCodeOf(Status)` and `GrpcStatusOfConnect(Code)` map between gRPC
+ *   `ConnectCodeOf(Status)` and `gRPCStatusOfConnect(Code)` map between gRPC
  *   numeric statuses and Connect's string codes.
- * - `GrpcStatus`, `GrpcStatusName` and `GrpcError` are the shared gRPC status
- *   vocabulary; `GrpcError` carries `Status` and `Message` and is the error
+ * - `gRPCStatus`, `gRPCStatusName` and `gRPCError` are the shared gRPC status
+ *   vocabulary; `gRPCError` carries `Status` and `Message` and is the error
  *   type Cocoon's server and Wind's client both throw.
  * - `MUST` be runtime-neutral: no `node:*` import and no `Buffer` dependency;
  *   bytes are `Uint8Array` so the same codec runs in Node, Cocoon, workers,
@@ -58,10 +58,10 @@
  *   rather than skipped (the generic wire contract uses only 0/2).
  * - `DecodeVarint` does not accept a non-canonical 10-byte varint beyond 64
  *   bits; it throws `Codec:Decode:varint_too_long`.
- * - `DecodeGrpcWebTrailers` accepts either a framed trailer or the raw
+ * - `DecodegRPCWebTrailers` accepts either a framed trailer or the raw
  *   header text; header names are lowercased.
  *
- * Because: `Protocol/Relay`, `Protocol/Server`, `Service/GrpcChannelClient`
+ * Because: `Protocol/Relay`, `Protocol/Server`, `Service/gRPCChannelClient`
  * and the Sky bridge all speak the same `Vine.proto` wire; one codec keeps
  * their framing, varints and trailer parsing byte-identical.
  */
@@ -74,6 +74,6 @@ export * from "./Codec/Message.js";
 
 export * from "./Codec/Frame.js";
 
-export * from "./Codec/GrpcWeb.js";
+export * from "./Codec/gRPCWeb.js";
 
 export * from "./Codec/Connect.js";

@@ -20,7 +20,7 @@
  *   and `Dispose` let a dispatch own event subscriptions and teardown.
  * - `CreateTauriMountainDispatch()` builds the unchanged Tauri default
  *   (`MountainIPCInvoke` through the intercepted Tauri invoke);
- *   `CreateGrpcMountainDispatch(Client)` in `Service/GrpcChannelClient` builds
+ *   `CreategRPCMountainDispatch(Client)` in `Service/gRPCChannelClient` builds
  *   the `RendererService.Call`/`Notify` arm so the route chooses invoke or
  *   gRPC without a second channel implementation.
  *

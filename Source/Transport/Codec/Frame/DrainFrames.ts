@@ -2,7 +2,7 @@
 
 import type DrainedFrames from "./DrainedFrames.js";
 
-import GrpcFrameFlag from "../Status/GrpcFrameFlag.js";
+import gRPCFrameFlag from "../Status/gRPCFrameFlag.js";
 
 export default (Source: Uint8Array): DrainedFrames => {
 	const Messages: Uint8Array[] = [];
@@ -30,9 +30,9 @@ export default (Source: Uint8Array): DrainedFrames => {
 
 		const Body = Source.subarray(Offset + 5, Offset + 5 + Length);
 
-		if (Flag === GrpcFrameFlag.Message) Messages.push(Body);
-		else if (Flag === GrpcFrameFlag.Trailers) Trailers.push(Body);
-		else if (Flag === GrpcFrameFlag.EndStream) EndStream.push(Body);
+		if (Flag === gRPCFrameFlag.Message) Messages.push(Body);
+		else if (Flag === gRPCFrameFlag.Trailers) Trailers.push(Body);
+		else if (Flag === gRPCFrameFlag.EndStream) EndStream.push(Body);
 
 		Offset += 5 + Length;
 	}

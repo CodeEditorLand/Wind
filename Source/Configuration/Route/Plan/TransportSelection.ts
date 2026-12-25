@@ -20,8 +20,8 @@ export default interface Interface {
 	 * `TauriChannelClient` = the R5 renderer (vanilla `IPCClient`/`ChannelClient`
 	 * over Tauri IPC binary framing, `TauriChannelClient.ts`) for vanilla
 	 * workbench routes; `TauriMainProcessService` = Wind's channel bridge for the
-	 * legacy `Sky` workbench / `TauriEvents` route; `GrpcChannelClient` = the
-	 * RendererService gRPC client (`GrpcChannelClient.ts`) for the `VineGRPC` and
+	 * legacy `Sky` workbench / `TauriEvents` route; `gRPCChannelClient` = the
+	 * RendererService gRPC client (`gRPCChannelClient.ts`) for the `VineGRPC` and
 	 * `VineGRPCWeb` routes; `None` = not Wind's path.
 	 */
 	readonly MainProcessService:

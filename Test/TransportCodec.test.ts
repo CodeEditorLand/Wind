@@ -18,8 +18,8 @@
  *   `DrainFrames` splits message, gRPC-Web trailer and Connect end-stream
  *   frames while returning the unread rest.
  * - `gRPC-Web trailers and Connect end-stream round-trip`: status and
- *   percent-encoded message survive `EncodeGrpcWebTrailers` ->
- *   `DecodeGrpcWebTrailers`; `EncodeConnectEndStream` success/failure decode
+ *   percent-encoded message survive `EncodegRPCWebTrailers` ->
+ *   `DecodegRPCWebTrailers`; `EncodeConnectEndStream` success/failure decode
  *   back with mapped Connect codes.
  * - `codec stays runtime-neutral`: the source imports no `node:*` module and
  *   does not reference `Buffer`.
@@ -50,8 +50,8 @@ import {
 	DecodeGenericNotification,
 	DecodeGenericRequest,
 	DecodeGenericResponse,
-	DecodeGrpcMessage,
-	DecodeGrpcWebTrailers,
+	DecodegRPCMessage,
+	DecodegRPCWebTrailers,
 	DecodeRPCError,
 	DecodeVarint,
 	DrainFrames,
@@ -62,13 +62,13 @@ import {
 	EncodeGenericNotification,
 	EncodeGenericRequest,
 	EncodeGenericResponse,
-	EncodeGrpcWebTrailers,
+	EncodegRPCWebTrailers,
 	EncodeRPCError,
 	EncodeVarint,
 	Frame,
-	GrpcFrameFlag,
-	GrpcStatus,
-	GrpcStatusOfConnect,
+	gRPCFrameFlag,
+	gRPCStatus,
+	gRPCStatusOfConnect,
 	Unframe,
 	UnframeWithFlag,
 } from "../Source/Transport/Codec.js";
@@ -276,15 +276,15 @@ describe("Wind shared proto3 codec", () => {
 
 		expect(
 			UnframeWithFlag(
-				Frame(Buffer.from("x", "utf8"), GrpcFrameFlag.Trailers),
+				Frame(Buffer.from("x", "utf8"), gRPCFrameFlag.Trailers),
 			)?.Flag,
-		).toBe(GrpcFrameFlag.Trailers);
+		).toBe(gRPCFrameFlag.Trailers);
 
 		expect(() =>
-			Unframe(Frame(Buffer.from("x", "utf8"), GrpcFrameFlag.Trailers)),
+			Unframe(Frame(Buffer.from("x", "utf8"), gRPCFrameFlag.Trailers)),
 		).toThrow("Codec:Frame:compressed_unsupported");
 
-		const Trailers = EncodeGrpcWebTrailers(GrpcStatus.Ok);
+		const Trailers = EncodegRPCWebTrailers(gRPCStatus.Ok);
 
 		const End = EncodeConnectEndStream();
 
@@ -314,15 +314,15 @@ describe("Wind shared proto3 codec", () => {
 	});
 
 	it("gRPC-Web trailers and Connect end-stream round-trip", () => {
-		const Trailers = DecodeGrpcWebTrailers(
-			EncodeGrpcWebTrailers(GrpcStatus.Unavailable, "backend down %"),
+		const Trailers = DecodegRPCWebTrailers(
+			EncodegRPCWebTrailers(gRPCStatus.Unavailable, "backend down %"),
 		);
 
-		expect(Trailers.Status).toBe(GrpcStatus.Unavailable);
+		expect(Trailers.Status).toBe(gRPCStatus.Unavailable);
 
 		expect(Trailers.Message).toBe("backend down %");
 
-		expect(DecodeGrpcMessage("a%20b")).toBe("a b");
+		expect(DecodegRPCMessage("a%20b")).toBe("a b");
 
 		expect(
 			DecodeConnectEndStream(EncodeConnectEndStream()).Error,
@@ -330,7 +330,7 @@ describe("Wind shared proto3 codec", () => {
 
 		const Failure = DecodeConnectEndStream(
 			EncodeConnectEndStream({
-				Code: ConnectCodeOf(GrpcStatus.NotFound),
+				Code: ConnectCodeOf(gRPCStatus.NotFound),
 
 				Message: "missing",
 			}),
@@ -340,10 +340,10 @@ describe("Wind shared proto3 codec", () => {
 
 		expect(Failure.Error?.Message).toBe("missing");
 
-		expect(GrpcStatusOfConnect("not_found")).toBe(GrpcStatus.NotFound);
+		expect(gRPCStatusOfConnect("not_found")).toBe(gRPCStatus.NotFound);
 
-		expect(GrpcStatusOfConnect("unauthenticated")).toBe(
-			GrpcStatus.Unauthenticated,
+		expect(gRPCStatusOfConnect("unauthenticated")).toBe(
+			gRPCStatus.Unauthenticated,
 		);
 	});
 

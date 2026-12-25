@@ -6,7 +6,7 @@ export type { default as ConnectEndStream } from "./Connect/ConnectEndStream.js"
 
 export { default as ConnectCodeOf } from "./Connect/ConnectCodeOf.js";
 
-export { default as GrpcStatusOfConnect } from "./Connect/GrpcStatusOfConnect.js";
+export { default as gRPCStatusOfConnect } from "./Connect/gRPCStatusOfConnect.js";
 
 export { default as EncodeConnectEndStream } from "./Connect/EncodeConnectEndStream.js";
 

@@ -2,7 +2,7 @@
  * Race one request against its cancellation sources.
  *
  * Shared by the Tauri invoke arm (`RequestWithCorrelation`) and the gRPC arm
- * (`GrpcChannelClient`): both mint a correlation id, send under it, and call
+ * (`gRPCChannelClient`): both mint a correlation id, send under it, and call
  * `OnAbandon` with the reason when `Signal`, `Token` or `TimeoutMs` fires.
  *
  * - No cancellation source: `Send` is awaited directly, no race.
