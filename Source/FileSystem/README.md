@@ -5,8 +5,8 @@ Mountain-backed file system provider for VSCode browser workbench.
 ## Overview
 
 This service enables the VSCode browser workbench to access the file system
-through Mountain's Tauri IPC handlers. It implements a VSCode-like
-`IFileSystemProvider` interface that communicates with Mountain's file system
+through [Mountain][Mountain] ⛰️'s Tauri IPC handlers. It implements a VSCode-like
+`IFileSystemProvider` interface that communicates with [Mountain][Mountain] ⛰️'s file system
 operations.
 
 ## Architecture
@@ -34,16 +34,16 @@ Native File System
 - **Error Handling**: Comprehensive error types for different failure modes
 - **File Watching**: The provider registers `file:watch` and disposes it through
   `file:unwatch`; `FileSystemProvider.watch(uri, options)` exposes the same
-  disposable on the service interface; Mountain emits changes as
+  disposable on the service interface; [Mountain][Mountain] ⛰️ emits changes as
   `sky://vfs/fileChange`
 - **Plain Async API**: File operations return plain `Promise`s and throw typed
   `FileSystemProviderError` subclasses
 
-## Mountain IPC Commands
+## [Mountain][Mountain] ⛰️ IPC Commands
 
-The service invokes these Mountain IPC commands. Channel names come from
+The service invokes these [Mountain][Mountain] ⛰️ IPC commands. Channel names come from
 `Element/Common/Configuration/Source/Workbench/IPC/Channel.rs`, mirrored by
-`Element/Wind/Source/IPC/Channel.ts`. Mountain handles them under
+`Element/Wind/Source/IPC/Channel.ts`. [Mountain][Mountain] ⛰️ handles them under
 `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Native/FileSystem/`.
 
 | Command                 | Description                          | Parameters                                                            |
@@ -176,7 +176,7 @@ FileSystem/
 
 ## Integration with VSCode Browser Workbench
 
-Wind's `WorkbenchIntegrationImplementation` wraps `FileSystemProvider.provider`
+[Wind][Wind] 🍃's `WorkbenchIntegrationImplementation` wraps `FileSystemProvider.provider`
 in a string-URI adapter. It exposes the wrapper as
 `window.__MOUNTAIN_FS_PROVIDER__` and stores the scheme in
 `window.__MOUNTAIN_FS_SCHEME__`.
@@ -199,7 +199,7 @@ window.__MOUNTAIN_FS_SCHEME__ = "file";
 ```
 
 The browser workbench exposes no provider registration or service collection, so
-Wind publishes the wrapper through these window globals. The workbench then uses
+[Wind][Wind] 🍃 publishes the wrapper through these window globals. The workbench then uses
 the provider for file operations.
 
 ## Future Enhancements
@@ -210,7 +210,7 @@ the provider for file operations.
 
 ## Verification Checklist
 
-- [x] Read files from Mountain via Tauri IPC
+- [x] Read files from [Mountain][Mountain] ⛰️ via Tauri IPC
 - [x] List directory contents
 - [x] Handle errors gracefully
 - [x] Convert URIs to paths correctly
@@ -226,3 +226,27 @@ the provider for file operations.
 - [Mountain IPC Handlers](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/IPC/WindServiceHandlers/FileSystem)
 - [Wind IPC Service](https://github.com/CodeEditorLand/Wind/tree/Current/Source/IPC/Channel.ts)
 - [Sky Browser Workbench](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Service/TauriMainProcessService.ts)
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

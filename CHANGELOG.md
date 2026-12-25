@@ -1,16 +1,16 @@
-# Changelog - Wind
+# Changelog - [Wind][Wind] 🍃
 
-Wind is our UI service layer - the Effect-TS-driven re-implementation of VS
-Code's workbench services that bridges the renderer to Mountain through Tauri
+[Wind][Wind] 🍃 is our UI service layer - the Effect-TS-driven re-implementation of VS
+Code's workbench services that bridges the renderer to [Mountain][Mountain] ⛰️ through Tauri
 IPC. This file records what we built in our voice, version by version. Format
 adapted from [Keep a Changelog](https://keepachangelog.com/).
 
 ## [v2.1] - Full Workbench Lift, Tauri IPC Bridge
 
-We finalised the substrate that lets the workbench talk to Mountain through our
+We finalised the substrate that lets the workbench talk to [Mountain][Mountain] ⛰️ through our
 Tauri IPC instead of Electron's. By the end of this cycle we had 24 channel
 routes wired, 5 streaming subscriptions, and a clean preload + bootstrap that
-brings the editor up against a live Cocoon.
+brings the editor up against a live [Cocoon][Cocoon] 🦋.
 
 ### Added
 
@@ -35,12 +35,12 @@ brings the editor up against a live Cocoon.
       bootstrap doesn't crash on a missing handler.
 - **MessageChannel for extension-host IPC** in `Preload.ts` (~+58 lines): init
   data → Initialized byte (`[1]`) → Ready byte (`[2]`) after 50 ms.
-- **Extension-host protocol message forwarding to Mountain** (~+85 lines).
+- **Extension-host protocol message forwarding to [Mountain][Mountain] ⛰️** (~+85 lines).
 - **`ResolveConfiguration`**: ~+111 lines covering `INativeWindowConfiguration`,
-  profiles, `colorScheme`, `accessibilitySupport`; ~+94 lines for Mountain path
+  profiles, `colorScheme`, `accessibilitySupport`; ~+94 lines for [Mountain][Mountain] ⛰️ path
   resolution via RPC.
 - **`Source/Function/DevLog.ts`** (~72 lines) - fire-and-forget dev logging with
-  short-mode formatting, mirrored to Mountain so renderer-side logs land in the
+  short-mode formatting, mirrored to [Mountain][Mountain] ⛰️ so renderer-side logs land in the
   same trace stream.
 
 ### Changed
@@ -87,7 +87,7 @@ restructures; module count stable.
 
 ## [v1.2] - Full-Stack Integration (Application Layer)
 
-We grew Wind from a UI shell into a 100+ module Effect-TS service layer
+We grew [Wind][Wind] 🍃 from a UI shell into a 100+ module Effect-TS service layer
 following our Define / Implement / Problem pattern.
 
 ### Added
@@ -163,3 +163,27 @@ We laid the SolidJS-era bones:
 
 - SolidJS 1.8.x, `monaco-editor` 0.51.x, `@playform/build` 0.1.x,
   `@modular-forms/solid`.
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

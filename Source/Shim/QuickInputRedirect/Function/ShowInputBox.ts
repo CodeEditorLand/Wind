@@ -9,11 +9,13 @@ import QuickInput from "../Value/QuickInput.js";
 export default async (Options: unknown): Promise<unknown> => {
 	const Raw = (Options ?? {}) as InputBoxOptionsLike;
 
-	const Prompt = String(Raw.Prompt ?? Raw.prompt ?? "");
+	const Prompt = String(Raw.Prompt ?? Raw.prompt ?? "").trim();
 
 	const PlaceHolder = String(
 		Raw.PlaceHolder ?? Raw.placeHolder ?? Raw.placeholder ?? "",
-	);
+	).trim();
+
+	const DefaultPrompt = "Enter a value:";
 
 	const Value = String(Raw.Value ?? Raw.value ?? "");
 
@@ -25,7 +27,7 @@ export default async (Options: unknown): Promise<unknown> => {
 
 			Box.placeholder = PlaceHolder;
 
-			Box.prompt = Prompt || PlaceHolder;
+			Box.prompt = Prompt || PlaceHolder || DefaultPrompt;
 
 			Box.value = Value;
 
@@ -75,7 +77,10 @@ export default async (Options: unknown): Promise<unknown> => {
 		return undefined;
 	}
 
-	const Answer = window.prompt(Prompt || PlaceHolder, Value);
+	const Answer = window.prompt(
+		Prompt || PlaceHolder || DefaultPrompt,
+		Value,
+	);
 
 	return Answer === null ? undefined : Answer;
 };

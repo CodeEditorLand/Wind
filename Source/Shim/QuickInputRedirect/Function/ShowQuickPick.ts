@@ -19,17 +19,20 @@ export default async (
 
 	const CanPickMany = !!(Raw.CanPickMany ?? Raw.canPickMany);
 
+	const Title = String(Raw.Title ?? Raw.title ?? "").trim() || "Select";
+
 	const QI = QuickInput();
 
 	if (QI && typeof QI.createQuickPick === "function") {
 		try {
 			const Picker = QI.createQuickPick();
 
-			Picker.placeholder = String(
-				Raw.PlaceHolder ?? Raw.placeHolder ?? Raw.placeholder ?? "",
-			);
+			Picker.placeholder =
+				String(
+					Raw.PlaceHolder ?? Raw.placeHolder ?? Raw.placeholder ?? "",
+				).trim() || "Select an item:";
 
-			Picker.title = String(Raw.Title ?? Raw.title ?? "");
+			Picker.title = Title;
 
 			const Step = Raw.Step ?? Raw.step;
 
@@ -97,7 +100,7 @@ export default async (
 	const Labels = List.map((Each) => NormalizeItem(Each).label);
 
 	const Answer = window.prompt(
-		`${Raw.Title ?? Raw.title ?? "Select"}: ${Labels.join(" / ")}`,
+		`${Title}: ${Labels.join(" / ")}`,
 
 		Labels[0] ?? "",
 	);

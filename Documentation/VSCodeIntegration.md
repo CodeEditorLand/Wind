@@ -3,7 +3,7 @@
 ## Overview
 
 This guide explains how to run the native VSCode workbench inside Tauri through
-the Wind element.
+the [Wind][Wind] 🍃 element.
 
 ## Architecture
 
@@ -45,7 +45,7 @@ Element/Wind/
 
 ## Build Steps
 
-### 1. Build Wind Preload Script
+### 1. Build [Wind][Wind] 🍃 Preload Script
 
 ```bash
 cd Element/Wind
@@ -56,7 +56,7 @@ pnpm run prepublishOnly
 `prepublishOnly.sh` (with its `Run.sh` dev-loop wrapper) drives `Rest Compile`
 and produces the preload bundle consumed by `Tauri`.
 
-### 2. Build Sky (Frontend)
+### 2. Build [Sky][Sky] 🌌 (Frontend)
 
 ```bash
 cd Element/Sky
@@ -64,9 +64,9 @@ pnpm install
 pnpm run prepublishOnly
 ```
 
-This builds the `Variant` shell that consumes Wind's `Target/` output.
+This builds the `Variant` shell that consumes [Wind][Wind] 🍃's `Target/` output.
 
-### 3. Build Mountain (Tauri Backend)
+### 3. Build [Mountain][Mountain] ⛰️ (Tauri Backend)
 
 ```bash
 cd Element/Mountain
@@ -122,7 +122,7 @@ The configuration includes VSCode-specific CSP directives:
 }
 ```
 
-## Required Mountain Backend Commands
+## Required [Mountain][Mountain] ⛰️ Backend Commands
 
 The following Tauri commands must be implemented in the Rust backend:
 
@@ -249,8 +249,8 @@ window.vscode;
 ###&#x2001;⚠️ DEPRECATED
 
 1. **Complete Service Layer Integration**
-    - Connect remaining channel routes to Mountain handlers
-    - Mirror Wind's route → tier map in Mountain's `WindServiceHandlers`
+    - Connect remaining channel routes to [Mountain][Mountain] ⛰️ handlers
+    - Mirror [Wind][Wind] 🍃's route → tier map in [Mountain][Mountain] ⛰️'s `WindServiceHandlers`
 
 2. **Implement Rust Backend Commands**
     - `mountain_get_workbench_configuration`
@@ -278,7 +278,7 @@ window.vscode;
 1. Verify `Preload.js` exists at `Wind/Configuration/Preload.js`
 2. Check Tauri configuration `preload` path is correct
 3. Enable devtools to see preload errors
-4. Check console for "[Wind Preload] Initializing Wind environment..."
+4. Check console for "[Wind Preload] Initializing [Wind][Wind] 🍃 environment..."
 
 ### Issue: Configuration not loading
 
@@ -287,7 +287,7 @@ window.vscode;
 **Solutions**:
 
 1. Implement `mountain_get_workbench_configuration` in Rust
-2. Check console for Mountain connection errors
+2. Check console for [Mountain][Mountain] ⛰️ connection errors
 3. Verify IPC communication is working
 4. Check network requests in devtools
 
@@ -304,7 +304,7 @@ window.vscode;
 
 ## Next Steps
 
-1. **Build Wind**:
+1. **Build [Wind][Wind] 🍃**:
 
     ```bash
     cd Element/Wind
@@ -317,9 +317,9 @@ window.vscode;
 
 3. **Test Tauri Integration**: Run `Maintain Build` and check console logs
 
-4. **Implement Backend Commands**: Add the required Rust commands in Mountain
+4. **Implement Backend Commands**: Add the required Rust commands in [Mountain][Mountain] ⛰️
 
-5. **Connect Routes**: Mirror Wind's route → tier map in Mountain's
+5. **Connect Routes**: Mirror [Wind][Wind] 🍃's route → tier map in [Mountain][Mountain] ⛰️'s
    `WindServiceHandlers`
 
 ## Resources
@@ -327,3 +327,27 @@ window.vscode;
 - [VSCode Source Code](https://github.com/CodeEditorLand/Wind/tree/Current/Dependency/Microsoft/Dependency/Editor/src)
 - [Wind README](https://github.com/CodeEditorLand/Wind/tree/Current/README.md)
 - [Tauri Documentation](https://tauri.app/guides/)
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

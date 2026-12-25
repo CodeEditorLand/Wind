@@ -319,7 +319,7 @@ export default async (): Promise<ISandboxConfiguration> => {
 
 	try {
 		if (typeof Invoke === "function") {
-			Paths = await (
+			const Returned = await (
 				Invoke as (
 					cmd: string,
 
@@ -329,6 +329,18 @@ export default async (): Promise<ISandboxConfiguration> => {
 				method: Channel.NativeHostGetEnvironmentPaths,
 				params: [],
 			});
+
+			// A Node-tier route can answer null for nativeHost methods. Keep
+			// the defaults object instead of assigning null and crashing later
+			// property reads (`Paths.homeDir` etc.) during preload.
+			if (Returned && typeof Returned === "object") {
+				Paths = { ...Paths, ...Returned };
+			} else {
+				DevLog(
+					"config",
+					"MountainIPCInvoke returned no environment paths; using defaults",
+				);
+			}
 		}
 	} catch (Error) {
 		DevLog("config", "MountainIPCInvoke failed:", Error);
