@@ -10,9 +10,7 @@ export default (Text: string): Record<string, string> => {
 
 		const Key = Line.slice(0, Index).trim().toLowerCase();
 
-		const Value = Line.slice(Index + 1).trim();
-
-		if (Key.length > 0) Out[Key] = Value;
+		if (Key.length > 0) Out[Key] = Line.slice(Index + 1).trim();
 	}
 
 	return Out;

@@ -7,4 +7,5 @@ type Type =
 	| "ExtensionHostWorker"
 	| "IPC"
 	| "Desktop";
+
 export type { Type as default };

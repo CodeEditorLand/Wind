@@ -11,4 +11,5 @@ type Type = {
 		Listener: (Event?: unknown) => void,
 	) => { dispose(): void } | undefined;
 };
+
 export type { Type as default };

@@ -398,17 +398,17 @@ describe("Wind Route parity", () => {
 	});
 
 	it("every generated Water combination passes ValidateRoute", () => {
-		const Text = fs.readFileSync(
-			path.join(
-				Element,
+		const Blocks = fs
+			.readFileSync(
+				path.join(
+					Element,
 
-				"Mountain/Configuration/Generated/Water/Route.rs",
-			),
+					"Mountain/Configuration/Generated/Water/Route.rs",
+				),
 
-			"utf8",
-		);
-
-		const Blocks = Text.split("\n    Row {")
+				"utf8",
+			)
+			.split("\n    Row {")
 			.slice(1)
 			.map((Block) => Block.split("},")[0]!);
 

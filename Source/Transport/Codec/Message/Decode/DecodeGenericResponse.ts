@@ -1,8 +1,11 @@
 /** Decode `Vine.GenericResponse`. */
 
 import DecodeRPCError from "./DecodeRPCError.js";
+
 import type GenericResponse from "../Type/GenericResponse.js";
+
 import type RPCError from "../Type/RPCError.js";
+
 import WalkFields from "../../Support/WalkFields.js";
 
 export default (Bytes: Uint8Array): GenericResponse => {

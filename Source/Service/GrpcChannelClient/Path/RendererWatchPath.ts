@@ -3,4 +3,5 @@
 import RendererServicePath from "./RendererServicePath.js";
 
 const Value = `${RendererServicePath}/Watch`;
+
 export default Value;

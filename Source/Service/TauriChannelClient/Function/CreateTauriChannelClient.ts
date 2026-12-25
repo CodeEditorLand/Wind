@@ -4,9 +4,13 @@
  */
 
 import CreateTauriChannelProtocol from "./CreateTauriChannelProtocol.js";
+
 import type TauriChannelClient from "../Type/TauriChannelClient.js";
+
 import type TauriChannelHandle from "../Type/TauriChannelHandle.js";
+
 import type TauriChannelOptions from "../Type/TauriChannelOptions.js";
+
 import type VSBufferLike from "../Type/VSBufferLike.js";
 
 export default async (

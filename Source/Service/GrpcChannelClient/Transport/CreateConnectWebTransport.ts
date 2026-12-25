@@ -1,14 +1,30 @@
 /** Build the browser gRPC-Web transport over `fetch`. */
 
 import ConcatBytes from "../Support/ConcatBytes.js";
+
 import type GrpcRequestOptions from "../Contract/Transport/GrpcRequestOptions.js";
+
 import type GrpcServerStream from "../Contract/Transport/GrpcServerStream.js";
+
 import GrpcTokenHeader from "../Path/GrpcTokenHeader.js";
+
 import type GrpcTransport from "../Contract/Transport/GrpcTransport.js";
+
 import type GrpcUnaryResult from "../Contract/Transport/GrpcUnaryResult.js";
+
 import RequestSignal from "../Support/RequestSignal.js";
+
 import StatusFromFrames from "./StatusFromFrames.js";
-import { DecodeConnectEndStream, DecodeGrpcWebTrailers, DrainFrames, Frame, GrpcError, GrpcStatus, GrpcStatusOfConnect } from "../../../Transport/Codec.js";
+
+import {
+	DecodeConnectEndStream,
+	DecodeGrpcWebTrailers,
+	DrainFrames,
+	Frame,
+	GrpcError,
+	GrpcStatus,
+	GrpcStatusOfConnect,
+} from "../../../Transport/Codec.js";
 
 export default (
 	Endpoint: string,
@@ -54,9 +70,9 @@ export default (
 		try {
 			const Response = await fetch(Url(Path), Init);
 
-			const Bytes = new Uint8Array(await Response.arrayBuffer());
-
-			const Frames = DrainFrames(Bytes);
+			const Frames = DrainFrames(
+				new Uint8Array(await Response.arrayBuffer()),
+			);
 
 			const Trailer = StatusFromFrames(Frames, Response);
 
@@ -146,11 +162,9 @@ export default (
 						{ Status: number; Message: string } | undefined;
 
 					if (!Body) {
-						const Bytes = new Uint8Array(
-							await Response.arrayBuffer(),
+						const Frames = DrainFrames(
+							new Uint8Array(await Response.arrayBuffer()),
 						);
-
-						const Frames = DrainFrames(Bytes);
 
 						for (const Item of Frames.Messages) Handler(Item);
 

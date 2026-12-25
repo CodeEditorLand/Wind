@@ -6,14 +6,16 @@
  */
 
 import State from "../State.js";
+
 import IsLeakTrackingEnabled from "./IsLeakTrackingEnabled.js";
+
 import RegisterDisposable from "./RegisterDisposable.js";
+
 import TrackDisposable from "./TrackDisposable.js";
+
 import type WarnLogger from "../Type/WarnLogger.js";
 
-export default (
-	LoggerOverride?: WarnLogger | null,
-): boolean => {
+export default (LoggerOverride?: WarnLogger | null): boolean => {
 	if (!IsLeakTrackingEnabled()) return false;
 
 	if (State.Installed) return true;

@@ -14,10 +14,15 @@
  */
 
 import type Cancellation from "../Type/Cancellation.js";
+
 import EmitCancel from "./EmitCancel.js";
+
 import type InvokeFn from "../Type/InvokeFn.js";
+
 import NextCorrelationID from "./NextCorrelationID.js";
+
 import REQUEST_COMMAND from "../Value/REQUEST_COMMAND.js";
+
 import RequestWithCancellation from "./RequestWithCancellation.js";
 
 export default async <T>(

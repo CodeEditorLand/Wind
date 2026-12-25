@@ -507,4 +507,5 @@ const Value: Readonly<Record<string, MappingRow>> = {
 		Workbench: "Server",
 	},
 };
+
 export default Value;

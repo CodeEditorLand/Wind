@@ -3,6 +3,7 @@
  */
 
 import FileSystemProviderError from "./FileSystemProviderError.js";
+
 import { FileSystemErrorCode } from "../../../Type/FileSystemType.js";
 
 export default class Class extends FileSystemProviderError {

@@ -8,4 +8,5 @@ type Type =
 	| "WebWorker"
 	| "ExtensionHostWorker"
 	| "None";
+
 export type { Type as default };

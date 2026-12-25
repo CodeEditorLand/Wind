@@ -65,4 +65,5 @@ const Value: Readonly<Record<string, MappingRow>> = {
 
 	Telemetry: { Flavor: ["Telemetry"] },
 };
+
 export default Value;

@@ -959,4 +959,5 @@ const Value: Readonly<Record<string, CatalogEntry>> = {
 		Title: "Tauri + static workbench + Cocoon in-process",
 	},
 };
+
 export default Value;

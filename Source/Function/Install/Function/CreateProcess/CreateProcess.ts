@@ -3,13 +3,14 @@
  */
 
 import type ISandboxConfiguration from "./ISandboxConfiguration.js";
+
 import type ISandboxNodeProcess from "./ISandboxNodeProcess.js";
+
 import MemoryNumber from "./MemoryNumber.js";
+
 import ResolveInvoke from "./ResolveInvoke.js";
 
-export default (
-	Configuration: ISandboxConfiguration,
-): ISandboxNodeProcess => {
+export default (Configuration: ISandboxConfiguration): ISandboxNodeProcess => {
 	const Env = Configuration.userEnv ?? {};
 
 	const HostVersions =
@@ -48,24 +49,22 @@ export default (
 
 			if (Type === "uncaughtException") {
 				window.addEventListener("error", (Event: ErrorEvent) => {
-					const Error_ =
+					Callback(
 						Event.error instanceof Error
 							? Event.error
-							: new Error(Event.message || "Uncaught exception");
-
-					Callback(Error_);
+							: new Error(Event.message || "Uncaught exception"),
+					);
 				});
 			} else if (Type === "unhandledRejection") {
 				window.addEventListener(
 					"unhandledrejection",
 
 					(Event: PromiseRejectionEvent) => {
-						const Reason =
+						Callback(
 							Event.reason instanceof Error
 								? Event.reason
-								: new Error(String(Event.reason));
-
-						Callback(Reason);
+								: new Error(String(Event.reason)),
+						);
 					},
 				);
 			}

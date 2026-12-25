@@ -5,7 +5,9 @@
  */
 
 import type RendererPlan from "./RendererPlanType.js";
+
 import type Route from "../Contract/Route.js";
+
 import SelectTransport from "./SelectTransport.js";
 
 export default (Route: Route): RendererPlan => {

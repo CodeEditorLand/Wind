@@ -13,7 +13,9 @@
  */
 
 import type Cancellation from "../Type/Cancellation.js";
+
 import CancelledError from "../Class/CancelledError.js";
+
 import type Outcome from "../Type/Outcome.js";
 
 export default async <T>(

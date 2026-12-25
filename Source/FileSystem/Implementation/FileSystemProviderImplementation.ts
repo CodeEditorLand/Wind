@@ -227,9 +227,11 @@ const createProvider = (
 			const path = uriToPath(uri);
 
 			try {
-				const result = await invoke(MountainCommands.READ, path);
+				return decodeReadResult(
+					await invoke(MountainCommands.READ, path),
 
-				return decodeReadResult(result, "file:read");
+					"file:read",
+				);
 			} catch (error) {
 				throw toFileSystemProviderError(error, "readFile", path);
 			}
@@ -239,9 +241,11 @@ const createProvider = (
 			const path = uriToPath(uri);
 
 			try {
-				const result = await invoke(MountainCommands.READBINARY, path);
+				return decodeReadResult(
+					await invoke(MountainCommands.READBINARY, path),
 
-				return decodeReadResult(result, "file:readBinary");
+					"file:readBinary",
+				);
 			} catch (error) {
 				throw toFileSystemProviderError(error, "readBinary", path);
 			}
@@ -297,9 +301,7 @@ const createProvider = (
 			const path = uriToPath(uri);
 
 			try {
-				const result = await invoke(MountainCommands.EXISTS, path);
-
-				return result === true;
+				return (await invoke(MountainCommands.EXISTS, path)) === true;
 			} catch (error) {
 				throw toFileSystemProviderError(error, "exists", path);
 			}

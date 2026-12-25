@@ -8,9 +8,9 @@ const Value = {
 
 			crypto.getRandomValues(Bytes);
 
-			return Array.from(Bytes, (B) => B.toString(16).padStart(2, "0")).join(
-				"",
-			);
+			return Array.from(Bytes, (B) =>
+				B.toString(16).padStart(2, "0"),
+			).join("");
 		} catch {
 			return Math.random().toString(16).slice(2, 10);
 		}

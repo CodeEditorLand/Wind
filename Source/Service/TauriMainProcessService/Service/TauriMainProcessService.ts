@@ -1,12 +1,19 @@
 /** Main-process channel service: caches one `TauriChannel` per requested name. */
 
 import type IChannel from "../Type/IChannel.js";
+
 import TauriChannel from "./TauriChannel.js";
+
 import TauriMountainDispatch from "../Dispatch/TauriMountainDispatch.js";
+
 import _Trace from "../Trace/_Trace.js";
+
 import ResolveRoute from "../../../IPC/ChannelRoute.js";
+
 import { IsEnabled } from "../../../Shim/Gate.js";
+
 import SwallowMap from "../../../Shim/SwallowMap.js";
+
 import type { MountainDispatch } from "../../../Transport/MountainDispatch.js";
 
 export default class Class {
@@ -32,7 +39,9 @@ export default class Class {
 
 			// Async shim modules - activate DOM event interception
 			// and async scheduling proxy (network is owned by Rest).
-			import("../../../Shim/EventInterceptor.js").then((m) => m.default?.());
+			import("../../../Shim/EventInterceptor.js").then((m) =>
+				m.default?.(),
+			);
 
 			import("../../../Shim/AsyncProxy.js").then((m) => m.default?.());
 
@@ -40,7 +49,9 @@ export default class Class {
 			// SwallowMap, so the shim swallows those calls before Mountain;
 			// this handler answers them through `__CEL_SERVICES__.QuickInput`
 			// instead of letting RedirectBus resolve them as `undefined`.
-			import("../../../Shim/QuickInputRedirect.js").then((m) => m.default?.());
+			import("../../../Shim/QuickInputRedirect.js").then((m) =>
+				m.default?.(),
+			);
 		}
 	}
 

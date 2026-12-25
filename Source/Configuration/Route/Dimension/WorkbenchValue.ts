@@ -9,4 +9,5 @@ type Type =
 	| "Desktop"
 	| "Embedded"
 	| "None";
+
 export type { Type as default };

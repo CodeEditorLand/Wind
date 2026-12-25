@@ -2,13 +2,11 @@
 
 export default (Key: string): string | undefined => {
 	try {
-		const Host = (
+		const Value = (
 			globalThis as unknown as {
 				__LAND_HOST__?: Record<string, unknown>;
 			}
-		).__LAND_HOST__;
-
-		const Value = Host?.[Key];
+		).__LAND_HOST__?.[Key];
 
 		return typeof Value === "string" && Value.trim().length > 0
 			? Value.trim()

@@ -144,11 +144,15 @@ const ForwardStatusBarMessage = (
 
 /** Map the swallowed `theme:*` / `workbenchTheme:*` families onto Mountain's `themes:*` handlers. */
 const ForwardTheme = (Method: string, Params: unknown[]): Promise<unknown> => {
-	const Suffix = Method.startsWith("workbenchTheme:")
-		? Method.slice("workbenchTheme:".length)
-		: Method.slice("theme:".length);
+	return InvokeMountain(
+		`themes:${
+			Method.startsWith("workbenchTheme:")
+				? Method.slice("workbenchTheme:".length)
+				: Method.slice("theme:".length)
+		}`,
 
-	return InvokeMountain(`themes:${Suffix}`, Params);
+		Params,
+	);
 };
 
 /** Register the Mountain-forwarding handlers for swallowed workbench families. */

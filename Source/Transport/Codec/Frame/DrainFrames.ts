@@ -1,6 +1,7 @@
 /** Split every complete frame from a stream buffer into messages, trailers and end-stream frames. */
 
 import type DrainedFrames from "./DrainedFrames.js";
+
 import GrpcFrameFlag from "../Status/GrpcFrameFlag.js";
 
 export default (Source: Uint8Array): DrainedFrames => {

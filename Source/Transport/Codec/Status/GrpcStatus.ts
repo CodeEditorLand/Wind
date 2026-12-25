@@ -35,4 +35,5 @@ const Value = {
 
 	Unknown: 2,
 } as const;
+
 export default Value;

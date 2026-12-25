@@ -15,4 +15,3 @@ export default interface Interface {
 	/** Timestamp when intercepted */
 	timestamp: number;
 }
-

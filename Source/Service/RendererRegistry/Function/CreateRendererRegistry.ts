@@ -4,13 +4,21 @@
  */
 
 import DefaultRendererFactory from "./DefaultRendererFactory.js";
+
 import HostKey from "../Value/HostKey.js";
+
 import type RendererFactory from "../Type/RendererFactory.js";
+
 import type RendererRegistry from "../Type/RendererRegistry.js";
+
 import type RendererScope from "../Type/RendererScope.js";
+
 import type RendererService from "../Type/RendererService.js";
+
 import WindowKey from "../Value/WindowKey.js";
+
 import type { Route } from "../../../Configuration/Route.js";
+
 import { RendererPlan, WindRoute } from "../../../Configuration/Route.js";
 
 export default (

@@ -4,13 +4,18 @@
  */
 
 import State from "../State.js";
+
 import CaptureStack from "./CaptureStack.js";
+
 import IsLeakTrackingEnabled from "./IsLeakTrackingEnabled.js";
+
 import ReportDelay from "../Value/ReportDelay.js";
+
 import Warn from "./Warn.js";
 
 export default <T extends object>(Value: T): T => {
-	if (!State.Installed || !IsLeakTrackingEnabled() || Value === null) return Value;
+	if (!State.Installed || !IsLeakTrackingEnabled() || Value === null)
+		return Value;
 
 	try {
 		if (typeof Value !== "object" && typeof Value !== "function") {

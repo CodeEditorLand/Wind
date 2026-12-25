@@ -2,9 +2,7 @@
 
 import type FileSystemErrorMark from "./FileSystemErrorMark.js";
 
-export default (
-	Message: string,
-): FileSystemErrorMark | null => {
+export default (Message: string): FileSystemErrorMark | null => {
 	if (
 		Message.includes("No such file or directory") ||
 		Message.includes("ENOENT") ||

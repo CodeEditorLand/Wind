@@ -86,15 +86,15 @@ const Here = path.dirname(fileURLToPath(import.meta.url));
 
 describe("Wind shared proto3 codec", () => {
 	it("proto3 messages round-trip", () => {
-		const Request = EncodeGenericRequest({
-			Method: "commands:execute",
+		const DecodedRequest = DecodeGenericRequest(
+			EncodeGenericRequest({
+				Method: "commands:execute",
 
-			Parameter: Buffer.from('[{"title":"x"}]', "utf8"),
+				Parameter: Buffer.from('[{"title":"x"}]', "utf8"),
 
-			RequestIdentifier: 7,
-		});
-
-		const DecodedRequest = DecodeGenericRequest(Request);
+				RequestIdentifier: 7,
+			}),
+		);
 
 		expect(DecodedRequest.RequestIdentifier).toBe(7);
 
@@ -140,17 +140,17 @@ describe("Wind shared proto3 codec", () => {
 
 		expect(Buffer.from(Failure.Error!.Data).toString("utf8")).toBe("d");
 
-		const Error = DecodeRPCError(
-			EncodeRPCError({
-				Code: 3,
+		expect(
+			DecodeRPCError(
+				EncodeRPCError({
+					Code: 3,
 
-				Data: Buffer.from("x", "utf8"),
+					Data: Buffer.from("x", "utf8"),
 
-				Message: "bad",
-			}),
-		);
-
-		expect(Error).toEqual({
+					Message: "bad",
+				}),
+			),
+		).toEqual({
 			Code: 3,
 
 			Data: expect.any(Uint8Array),
@@ -170,25 +170,27 @@ describe("Wind shared proto3 codec", () => {
 
 		expect(Buffer.from(Notification.Parameter).toString("utf8")).toBe("{}");
 
-		const Cancel = DecodeCancelOperation(
-			EncodeCancelOperation({ RequestIdentifierToCancel: 42 }),
-		);
-
-		expect(Cancel.RequestIdentifierToCancel).toBe(42);
+		expect(
+			DecodeCancelOperation(
+				EncodeCancelOperation({ RequestIdentifierToCancel: 42 }),
+			).RequestIdentifierToCancel,
+		).toBe(42);
 	});
 
 	it("envelopes carry one arm and ChannelId", () => {
-		const Request = EncodeGenericRequest({
-			Method: "m",
+		const Decoded = DecodeEnvelope(
+			EncodeEnvelopeRequest(
+				EncodeGenericRequest({
+					Method: "m",
 
-			Parameter: new Uint8Array(0),
+					Parameter: new Uint8Array(0),
 
-			RequestIdentifier: 1,
-		});
+					RequestIdentifier: 1,
+				}),
 
-		const Envelope = EncodeEnvelopeRequest(Request, 5);
-
-		const Decoded = DecodeEnvelope(Envelope);
+				5,
+			),
+		);
 
 		expect(Decoded.ChannelId).toBe(5);
 
@@ -230,17 +232,18 @@ describe("Wind shared proto3 codec", () => {
 			DecodeGenericResponse(ResponseEnvelope.Response!).RequestIdentifier,
 		).toBe(3);
 
-		const CancelEnvelope = DecodeEnvelope(
-			EncodeEnvelope({
-				Cancel: EncodeCancelOperation({ RequestIdentifierToCancel: 8 }),
-
-				ChannelId: 0,
-			}),
-		);
-
 		expect(
-			DecodeCancelOperation(CancelEnvelope.Cancel!)
-				.RequestIdentifierToCancel,
+			DecodeCancelOperation(
+				DecodeEnvelope(
+					EncodeEnvelope({
+						Cancel: EncodeCancelOperation({
+							RequestIdentifierToCancel: 8,
+						}),
+
+						ChannelId: 0,
+					}),
+				).Cancel!,
+			).RequestIdentifierToCancel,
 		).toBe(8);
 	});
 
@@ -271,11 +274,11 @@ describe("Wind shared proto3 codec", () => {
 
 		expect(Unframe(Uint8Array.from([1, 0, 0]))).toBeUndefined();
 
-		const WithFlag = UnframeWithFlag(
-			Frame(Buffer.from("x", "utf8"), GrpcFrameFlag.Trailers),
-		);
-
-		expect(WithFlag?.Flag).toBe(GrpcFrameFlag.Trailers);
+		expect(
+			UnframeWithFlag(
+				Frame(Buffer.from("x", "utf8"), GrpcFrameFlag.Trailers),
+			)?.Flag,
+		).toBe(GrpcFrameFlag.Trailers);
 
 		expect(() =>
 			Unframe(Frame(Buffer.from("x", "utf8"), GrpcFrameFlag.Trailers)),
@@ -321,9 +324,9 @@ describe("Wind shared proto3 codec", () => {
 
 		expect(DecodeGrpcMessage("a%20b")).toBe("a b");
 
-		const Success = DecodeConnectEndStream(EncodeConnectEndStream());
-
-		expect(Success.Error).toBeUndefined();
+		expect(
+			DecodeConnectEndStream(EncodeConnectEndStream()).Error,
+		).toBeUndefined();
 
 		const Failure = DecodeConnectEndStream(
 			EncodeConnectEndStream({

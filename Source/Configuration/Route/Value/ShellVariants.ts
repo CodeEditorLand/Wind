@@ -123,4 +123,5 @@ const Value: Readonly<Record<string, MappingRow>> = {
 		Workbench: "Sky",
 	},
 };
+
 export default Value;

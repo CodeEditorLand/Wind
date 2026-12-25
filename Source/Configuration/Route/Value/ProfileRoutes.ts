@@ -57,4 +57,5 @@ const Value: Readonly<Record<string, string>> = {
 
 	"release-sidecar": "R3",
 };
+
 export default Value;

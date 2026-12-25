@@ -5,6 +5,7 @@
  */
 
 import State from "../State.js";
+
 import ID_PREFIX from "../Value/ID_PREFIX.js";
 
 export default (): string => {

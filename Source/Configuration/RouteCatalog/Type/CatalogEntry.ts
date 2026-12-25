@@ -1,7 +1,9 @@
 /** One catalogued route. */
 
 import type CatalogShape from "./CatalogShape.js";
+
 import type CatalogStatus from "./CatalogStatus.js";
+
 import type { RouteAxes } from "../../Route.js";
 
 export default interface Interface {

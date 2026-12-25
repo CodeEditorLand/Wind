@@ -6,4 +6,5 @@ type Type = Pick<
 	Route,
 	"Shell" | "Workbench" | "ExtensionHost" | "Transport" | "Compile"
 >;
+
 export type { Type as default };

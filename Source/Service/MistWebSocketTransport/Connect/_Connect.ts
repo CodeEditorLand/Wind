@@ -1,11 +1,17 @@
 /** Open one WebSocket connection and wire its message, close and error handlers. */
 
 import State from "../State.js";
+
 import _ClearTimer from "../Timer/_ClearTimer.js";
+
 import _DrainPending from "../Timer/_DrainPending.js";
+
 import _ExtractID from "../Trace/_ExtractID.js";
+
 import _ScheduleReconnect from "../Timer/_ScheduleReconnect.js";
+
 import _Trace from "../Trace/_Trace.js";
+
 import _WarnMalformedReply from "../Trace/_WarnMalformedReply.js";
 
 export default (): void => {

@@ -1,16 +1,32 @@
 /** Build the native `node:http2` transport (the dynamic import keeps browser bundles clean). */
 
 import ConcatBytes from "../Support/ConcatBytes.js";
+
 import type GrpcBidiStream from "../Contract/Transport/GrpcBidiStream.js";
+
 import type GrpcRequestOptions from "../Contract/Transport/GrpcRequestOptions.js";
+
 import type GrpcServerStream from "../Contract/Transport/GrpcServerStream.js";
+
 import GrpcTokenHeader from "../Path/GrpcTokenHeader.js";
+
 import type GrpcTransport from "../Contract/Transport/GrpcTransport.js";
+
 import type GrpcUnaryResult from "../Contract/Transport/GrpcUnaryResult.js";
+
 import IsLoopbackGrpcEndpoint from "../Endpoint/IsLoopbackGrpcEndpoint.js";
+
 import RequestSignal from "../Support/RequestSignal.js";
+
 import type * as HTTP2 from "node:http2";
-import { DecodeGrpcMessage, DrainFrames, Frame, GrpcError, GrpcStatus } from "../../../Transport/Codec.js";
+
+import {
+	DecodeGrpcMessage,
+	DrainFrames,
+	Frame,
+	GrpcError,
+	GrpcStatus,
+} from "../../../Transport/Codec.js";
 
 export default (
 	Endpoint: string,
@@ -62,9 +78,7 @@ export default (
 			let Ca: Buffer | undefined;
 
 			if (CaPath) {
-				const Fs = await import("node:fs");
-
-				Ca = Fs.readFileSync(CaPath);
+				Ca = (await import("node:fs")).readFileSync(CaPath);
 			}
 
 			if (Ca) {
@@ -244,12 +258,13 @@ export default (
 							return;
 						}
 
-						const Drained = DrainFrames(
-							Buffer.concat(Chunks) as unknown as Uint8Array,
-						);
-
 						Resolve({
-							Body: Drained.Messages[0] ?? new Uint8Array(0),
+							Body:
+								DrainFrames(
+									Buffer.concat(
+										Chunks,
+									) as unknown as Uint8Array,
+								).Messages[0] ?? new Uint8Array(0),
 
 							Message: Text,
 

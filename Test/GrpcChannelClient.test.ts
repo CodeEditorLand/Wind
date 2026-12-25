@@ -136,26 +136,24 @@ function CreateFakeTransport(WithOpenStream = true): FakeTransportState {
 
 					const Request = DecodeGenericRequest(Message);
 
-					const Response = EncodeGenericResponse({
-						RequestIdentifier: Request.RequestIdentifier,
-
-						Result: Buffer.from(
-							JSON.stringify({
-								method: Request.Method,
-
-								params: JSON.parse(
-									Buffer.from(Request.Parameter).toString(
-										"utf8",
-									),
-								),
-							}),
-
-							"utf8",
-						),
-					});
-
 					return {
-						Body: Response,
+						Body: EncodeGenericResponse({
+							RequestIdentifier: Request.RequestIdentifier,
+
+							Result: Buffer.from(
+								JSON.stringify({
+									method: Request.Method,
+
+									params: JSON.parse(
+										Buffer.from(Request.Parameter).toString(
+											"utf8",
+										),
+									),
+								}),
+
+								"utf8",
+							),
+						}),
 
 						Message: "",
 
@@ -198,9 +196,10 @@ function CreateFakeTransport(WithOpenStream = true): FakeTransportState {
 			},
 
 			Watch: (Path, Message, Handler) => {
-				const Notification = DecodeGenericNotification(Message);
-
-				WatchCalls.push({ Method: Notification.Method, Path });
+				WatchCalls.push({
+					Method: DecodeGenericNotification(Message).Method,
+					Path,
+				});
 
 				WatchHandler = Handler;
 
@@ -318,15 +317,15 @@ describe("Wind RendererService gRPC client", () => {
 
 		let SeenCorrelation: string | undefined;
 
-		const Result = await Client.Call(
-			"commands:execute",
+		expect(
+			await Client.Call(
+				"commands:execute",
 
-			["arg"],
+				["arg"],
 
-			{ CorrelationID: "wind-test-1" },
-		);
-
-		expect(Result).toEqual({
+				{ CorrelationID: "wind-test-1" },
+			),
+		).toEqual({
 			method: "commands:execute",
 
 			params: ["arg"],
@@ -402,15 +401,13 @@ describe("Wind RendererService gRPC client", () => {
 	it("Notify sends RendererService.Notify", async () => {
 		const Fake = CreateFakeTransport();
 
-		const Client = CreateGrpcChannelClient({
+		await CreateGrpcChannelClient({
 			Endpoint: "http://127.0.0.1:1",
 
 			Strategy: "NativeH2",
 
 			Transport: Fake.Transport,
-		});
-
-		await Client.Notify("cocoon:notify", ["tree.releaseDragOperation", {}]);
+		}).Notify("cocoon:notify", ["tree.releaseDragOperation", {}]);
 
 		const Call = Fake.UnaryCalls.find(
 			(Each) => Each.Path === RendererNotifyPath,
@@ -451,9 +448,10 @@ describe("Wind RendererService gRPC client", () => {
 				Notifications.push({ ChannelId, Method, Payload }),
 		});
 
-		const Result = await Session.Call("file:stat", ["/a"]);
-
-		expect(Result).toEqual({ method: "file:stat", params: ["/a"] });
+		expect(await Session.Call("file:stat", ["/a"])).toEqual({
+			method: "file:stat",
+			params: ["/a"],
+		});
 
 		expect(Session.ChannelId).toBe(7);
 
@@ -489,12 +487,10 @@ describe("Wind RendererService gRPC client", () => {
 			expect(Fake.StreamWrites.length).toBeGreaterThanOrEqual(2),
 		);
 
-		const HeldEnvelope = DecodeEnvelope(
-			Unframe(Fake.StreamWrites[Fake.StreamWrites.length - 1]!)!,
-		);
-
 		const HeldIdentifier = DecodeGenericRequest(
-			HeldEnvelope.Request!,
+			DecodeEnvelope(
+				Unframe(Fake.StreamWrites[Fake.StreamWrites.length - 1]!)!,
+			).Request!,
 		).RequestIdentifier;
 
 		Controller.abort();
@@ -624,25 +620,23 @@ describe("Wind RendererService gRPC client", () => {
 	it("CreateGrpcMountainDispatch drives TauriMainProcessService", async () => {
 		const Fake = CreateFakeTransport();
 
-		const Client = CreateGrpcChannelClient({
-			Endpoint: "http://127.0.0.1:1",
-
-			Strategy: "NativeH2",
-
-			Transport: Fake.Transport,
-		});
-
 		const Service = new TauriMainProcessService(
 			1,
 
-			CreateGrpcMountainDispatch(Client),
+			CreateGrpcMountainDispatch(
+				CreateGrpcChannelClient({
+					Endpoint: "http://127.0.0.1:1",
+
+					Strategy: "NativeH2",
+
+					Transport: Fake.Transport,
+				}),
+			),
 		);
 
-		const Result = await Service.getChannel("commands").call("execute", [
-			"arg",
-		]);
-
-		expect(Result).toEqual({
+		expect(
+			await Service.getChannel("commands").call("execute", ["arg"]),
+		).toEqual({
 			method: "commands:execute",
 
 			params: ["arg"],

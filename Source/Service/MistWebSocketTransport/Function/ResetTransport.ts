@@ -1,6 +1,7 @@
 /** Clear the reconnect timer and dead flag, then reconnect to the configured target. */
 
 import State from "../State.js";
+
 import _Connect from "../Connect/_Connect.js";
 
 export default (): void => {

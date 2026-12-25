@@ -7,4 +7,5 @@ type Type = new (
 
 	Protocols?: string | string[],
 ) => WebSocketLike;
+
 export type { Type as default };

@@ -212,17 +212,17 @@ async function Run(): Promise<void> {
 				acquire: (ResponseChannel: string, Nonce: string) => {
 					_Trace(`acquire:${ResponseChannel}`);
 
-					const IsExtensionHost = ResponseChannel.includes(
-						"startExtensionHostMessagePortResult",
-					);
-
 					// Only the extension-host handshake is served here. The
 					// shared-process handshake is answered by the IPC renderer
 					// polyfill on
 					// `send("vscode:createSharedProcessChannelConnection", nonce)`;
 					// posting a dead port here would win the nonce race and
 					// leave the shared-process channel hanging.
-					if (!IsExtensionHost) {
+					if (
+						!ResponseChannel.includes(
+							"startExtensionHostMessagePortResult",
+						)
+					) {
 						return;
 					}
 

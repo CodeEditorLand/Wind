@@ -3,4 +3,5 @@
 import Level from "./Level.js";
 
 const Value: boolean = Level === "Proxy";
+
 export default Value;

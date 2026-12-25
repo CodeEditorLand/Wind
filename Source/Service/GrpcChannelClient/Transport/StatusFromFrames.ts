@@ -1,6 +1,13 @@
 /** Decode a response's gRPC-Web / Connect trailers into one status. */
 
-import { DecodeConnectEndStream, DecodeGrpcMessage, DecodeGrpcWebTrailers, DrainFrames, GrpcStatus, GrpcStatusOfConnect } from "../../../Transport/Codec.js";
+import {
+	DecodeConnectEndStream,
+	DecodeGrpcMessage,
+	DecodeGrpcWebTrailers,
+	DrainFrames,
+	GrpcStatus,
+	GrpcStatusOfConnect,
+} from "../../../Transport/Codec.js";
 
 export default (
 	Frames: ReturnType<typeof DrainFrames>,

@@ -10,4 +10,5 @@ type Type =
 	| "WebSocketDirect"
 	| "ElectronIPC"
 	| "None";
+
 export type { Type as default };

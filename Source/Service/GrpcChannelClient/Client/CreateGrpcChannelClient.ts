@@ -1,41 +1,86 @@
 /** Build the RendererService client over the selected transport strategy. */
 
 import CreateConnectWebTransport from "../Transport/CreateConnectWebTransport.js";
+
 import CreateGrpcMountainDispatch from "../Dispatch/CreateGrpcMountainDispatch.js";
+
 import CreateNativeH2Transport from "../Transport/CreateNativeH2Transport.js";
+
 import DecodeJson from "../Support/DecodeJson.js";
+
 import DecodeJsonValue from "../Support/DecodeJsonValue.js";
+
 import EncodeJson from "../Support/EncodeJson.js";
+
 import EnvValue from "../Endpoint/EnvValue.js";
+
 import type GrpcCallOptions from "../Contract/Channel/GrpcCallOptions.js";
+
 import type GrpcChannel from "../Contract/Channel/GrpcChannel.js";
+
 import type GrpcChannelClient from "../Contract/Channel/GrpcChannelClient.js";
+
 import type GrpcChannelClientOptions from "../Contract/Channel/GrpcChannelClientOptions.js";
+
 import GrpcEndpoint from "../Endpoint/GrpcEndpoint.js";
+
 import type GrpcRequestOptions from "../Contract/Transport/GrpcRequestOptions.js";
+
 import type GrpcStreamHandlers from "../Contract/Channel/GrpcStreamHandlers.js";
+
 import type GrpcStreamSession from "../Contract/Channel/GrpcStreamSession.js";
+
 import type GrpcSubscription from "../Contract/Channel/GrpcSubscription.js";
+
 import type GrpcWatchEvent from "../Contract/Channel/GrpcWatchEvent.js";
+
 import HostGrpcValue from "../Endpoint/HostGrpcValue.js";
+
 import InjectedValue from "../Endpoint/InjectedValue.js";
+
 import NextGrpcConnectionID from "../Endpoint/NextGrpcConnectionID.js";
+
 import RendererCallPath from "../Path/RendererCallPath.js";
+
 import RendererCancelPath from "../Path/RendererCancelPath.js";
+
 import RendererNotifyPath from "../Path/RendererNotifyPath.js";
+
 import RendererOpenStreamPath from "../Path/RendererOpenStreamPath.js";
+
 import RendererRpcError from "../Error/RendererRpcError.js";
+
 import RendererWatchPath from "../Path/RendererWatchPath.js";
+
 import ResolveGrpcStrategy from "../Endpoint/ResolveGrpcStrategy.js";
+
 import _GrpcTrace from "../Support/_GrpcTrace.js";
+
 import type { GenericResponse } from "../../../Transport/Codec.js";
-import { DecodeEnvelope, DecodeGenericNotification, DecodeGenericResponse, EncodeCancelOperation, EncodeEnvelopeCancel, EncodeEnvelopeNotification, EncodeEnvelopeRequest, EncodeGenericNotification, EncodeGenericRequest, Frame, GrpcError, GrpcStatus } from "../../../Transport/Codec.js";
-import { NextCorrelationID, RequestWithCancellation } from "../../Correlation.js";
+
+import {
+	DecodeEnvelope,
+	DecodeGenericNotification,
+	DecodeGenericResponse,
+	EncodeCancelOperation,
+	EncodeEnvelopeCancel,
+	EncodeEnvelopeNotification,
+	EncodeEnvelopeRequest,
+	EncodeGenericNotification,
+	EncodeGenericRequest,
+	Frame,
+	GrpcError,
+	GrpcStatus,
+} from "../../../Transport/Codec.js";
+
+import {
+	NextCorrelationID,
+	RequestWithCancellation,
+} from "../../Correlation.js";
+
 import { TauriMainProcessService } from "../../TauriMainProcessService.js";
 
-export default (
-	Options: GrpcChannelClientOptions = {},
-): GrpcChannelClient => {
+export default (Options: GrpcChannelClientOptions = {}): GrpcChannelClient => {
 	const Shell =
 		Options.Shell ??
 		InjectedValue("__LAND_GRPC_SHELL__") ??
@@ -126,13 +171,17 @@ export default (
 		Reason: string,
 	): Promise<void> => {
 		try {
-			const Body = EncodeCancelOperation({
-				RequestIdentifierToCancel: RequestIdentifier,
-			});
+			const Reply = await Transport.Unary(
+				RendererCancelPath,
 
-			const Reply = await Transport.Unary(RendererCancelPath, Body, {
-				TimeoutMs: 5000,
-			});
+				EncodeCancelOperation({
+					RequestIdentifierToCancel: RequestIdentifier,
+				}),
+
+				{
+					TimeoutMs: 5000,
+				},
+			);
 
 			if (Reply.Status !== GrpcStatus.Ok) {
 				_GrpcTrace(
@@ -223,16 +272,14 @@ export default (
 
 		Params: unknown = [],
 	): Promise<void> => {
-		const Body = EncodeGenericNotification({
-			Method,
-
-			Parameter: EncodeJson(Params),
-		});
-
 		const Reply = await Transport.Unary(
 			RendererNotifyPath,
 
-			Body,
+			EncodeGenericNotification({
+				Method,
+
+				Parameter: EncodeJson(Params),
+			}),
 
 			Options.TimeoutMs !== undefined
 				? { TimeoutMs: Options.TimeoutMs }
@@ -651,14 +698,18 @@ export default (
 					);
 				}
 
-				const Body = EncodeGenericNotification({
-					Method,
-
-					Parameter: EncodeJson(Params),
-				});
-
 				Stream.Write(
-					Frame(EncodeEnvelopeNotification(Body, ChannelId)),
+					Frame(
+						EncodeEnvelopeNotification(
+							EncodeGenericNotification({
+								Method,
+
+								Parameter: EncodeJson(Params),
+							}),
+
+							ChannelId,
+						),
+					),
 				);
 			},
 		};

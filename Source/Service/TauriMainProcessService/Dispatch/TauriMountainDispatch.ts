@@ -4,11 +4,19 @@
  */
 
 import _DevLogForward from "../Trace/_DevLogForward.js";
+
 import _ResolveInvoke from "../Tier/_ResolveInvoke.js";
+
 import { createInterceptedInvoke } from "../../../Shim/IPCInterceptor.js";
+
 import type { Cancellation, InvokeFn } from "../../Correlation.js";
+
 import { CancelledError, RequestWithCorrelation } from "../../Correlation.js";
-import type { MountainDispatch, MountainDispatchOptions } from "../../../Transport/MountainDispatch.js";
+
+import type {
+	MountainDispatch,
+	MountainDispatchOptions,
+} from "../../../Transport/MountainDispatch.js";
 
 export default class Class implements MountainDispatch {
 	constructor(

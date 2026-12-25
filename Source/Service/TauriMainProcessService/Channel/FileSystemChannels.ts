@@ -2,7 +2,6 @@
 
 import { LocalFileSystemChannel } from "../../Generated/IPCStat.js";
 
-const Value: ReadonlySet<string> = new Set([
-	LocalFileSystemChannel,
-]);
+const Value: ReadonlySet<string> = new Set([LocalFileSystemChannel]);
+
 export default Value;

@@ -53,11 +53,9 @@ const NormalizeLanguage = (Raw: string): string => {
 
 	if (Trimmed.length === 0) return "en";
 
-	const WithoutEncoding = Trimmed.split(".")[0] ?? "";
-
-	const WithoutModifier = WithoutEncoding.split("@")[0] ?? "";
-
-	const Normalized = WithoutModifier.replace(/_/g, "-").toLowerCase();
+	const Normalized = ((Trimmed.split(".")[0] ?? "").split("@")[0] ?? "")
+		.replace(/_/g, "-")
+		.toLowerCase();
 
 	if (Normalized.length === 0 || Normalized === "c" || Normalized === "posix")
 		return "en";
@@ -488,20 +486,41 @@ export default async (): Promise<ISandboxConfiguration> => {
 	// the workbench produces (which never carry a trailing slash on
 	// the parent directory part).
 	const FolderParam = FolderParamRaw
-		? FolderParamRaw.replace(/\/+$/, "") || "/"
+		? FolderParamRaw.replace(/[\\/]+$/, "") || "/"
 		: null;
 
-	const FolderURI = FolderParam
-		? { authority: "", path: FolderParam, scheme: "file" }
+	// VS Code's URI path is not the native filesystem path: it must start with
+	// `/` and use forward slashes. A Windows drive root therefore becomes
+	// `/D:/`, not `D:\`. Passing the native path straight into URI.revive()
+	// produces a relative path, which FileService rejects with
+	// "Unable to resolve filesystem provider with relative file path".
+	const ToFileUriPath = (NativePath: string): string => {
+		let Path = NativePath.replace(/\\/g, "/");
+
+		if (/^[A-Za-z]:$/.test(Path)) {
+			Path += "/";
+		}
+
+		if (/^[A-Za-z]:\//.test(Path)) {
+			Path = "/" + Path;
+		}
+
+		return Path;
+	};
+
+	const FolderUriPath = FolderParam ? ToFileUriPath(FolderParam) : undefined;
+
+	const FolderURI = FolderUriPath
+		? { authority: "", path: FolderUriPath, scheme: "file" }
 		: undefined;
 
 	// ISingleFolderWorkspaceIdentifier for the Electron (desktop) workbench.
 	// The browser workbench reads `folderUri` but DesktopMain reads `workspace`.
 	// reviveIdentifier() in desktop.main.ts calls URI.revive() on workspace.uri.
 	const Workspace =
-		FolderURI && FolderParam
+		FolderURI && FolderUriPath
 			? {
-					id: Array.from(FolderParam)
+					id: Array.from(FolderUriPath)
 						.reduce(
 							(Hash, Character) =>
 								((Hash << 5) - Hash + Character.charCodeAt(0)) |

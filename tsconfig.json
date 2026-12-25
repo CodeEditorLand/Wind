@@ -39,6 +39,9 @@
 		"outDir": "Target",
 		"paths": {
 			"@Function/*": ["../Common/TypeScript/Function/*"],
+			"@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/common/uri.js": [
+				"./Source/Types/Rest/Generated/base/common/uri.d.ts"
+			],
 			"@codeeditorland/rest/*": ["../Rest/*"]
 		},
 		"plugins": [

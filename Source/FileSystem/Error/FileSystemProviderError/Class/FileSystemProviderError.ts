@@ -14,6 +14,7 @@
  */
 
 import VsCodeErrorCodeToken from "../Value/VsCodeErrorCodeToken.js";
+
 import { FileSystemErrorCode } from "../../../Type/FileSystemType.js";
 
 export default class Class extends Error {

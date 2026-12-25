@@ -2,5 +2,7 @@
 
 import Level from "./Level.js";
 
-const Value: boolean = Level === "Replace" || Level === "Own" || Level === "Preempt";
+const Value: boolean =
+	Level === "Replace" || Level === "Own" || Level === "Preempt";
+
 export default Value;

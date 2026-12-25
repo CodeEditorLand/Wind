@@ -4,9 +4,13 @@
  */
 
 import ToBytes from "./ToBytes.js";
+
 import Trace from "./Trace.js";
+
 import type VSBufferLike from "../Type/VSBufferLike.js";
+
 import type WebSocketLike from "../Type/WebSocketLike.js";
+
 import type WebSocketSocketAdapter from "../Type/WebSocketSocketAdapter.js";
 
 export default (

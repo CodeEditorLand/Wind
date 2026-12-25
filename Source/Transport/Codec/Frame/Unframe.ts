@@ -1,6 +1,7 @@
 /** Extract the first uncompressed message from a gRPC frame stream. */
 
 import GrpcFrameFlag from "../Status/GrpcFrameFlag.js";
+
 import UnframeWithFlag from "./UnframeWithFlag.js";
 
 export default (Bytes: Uint8Array): Uint8Array | undefined => {

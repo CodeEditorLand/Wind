@@ -1,6 +1,7 @@
 /** Mark the first and every 100th dev-log sink failure on the tracing channel. */
 
 import State from "../State.js";
+
 import _SafeError from "./_SafeError.js";
 
 export default (Where: string, Err?: unknown): void => {
@@ -11,7 +12,10 @@ export default (Where: string, Err?: unknown): void => {
 
 		// First failure and every 100th thereafter - bounded regardless of
 		// volume; the running count rides in the mark detail.
-		if (State.DevLogSinkFailures !== 1 && State.DevLogSinkFailures % 100 !== 0)
+		if (
+			State.DevLogSinkFailures !== 1 &&
+			State.DevLogSinkFailures % 100 !== 0
+		)
 			return;
 
 		performance.mark(`land:devlog-sink-failure:${Where}`, {

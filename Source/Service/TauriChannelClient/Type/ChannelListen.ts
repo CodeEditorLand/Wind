@@ -5,4 +5,5 @@ type Type = (
 
 	Handler: (Event: { payload: unknown }) => void,
 ) => Promise<() => void>;
+
 export type { Type as default };

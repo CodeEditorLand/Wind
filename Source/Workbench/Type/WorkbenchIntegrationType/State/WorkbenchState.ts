@@ -27,4 +27,5 @@ enum Enum {
 	/** Integration failed */
 	Failed = "Failed",
 }
+
 export default Enum;

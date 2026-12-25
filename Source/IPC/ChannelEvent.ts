@@ -413,9 +413,9 @@ const Bridge: Record<string, Record<string, ChannelEventBridgeEntry>> = {};
 const AddRow = (Channel: string, Event: string, Wire: string): void => {
 	const Map = Reshapers[Channel]?.[Event];
 
-	const Out = (Bridge[Channel] ??= {});
-
-	Out[Event] = Map ? { Channel: Wire, Map } : { Channel: Wire };
+	(Bridge[Channel] ??= {})[Event] = Map
+		? { Channel: Wire, Map }
+		: { Channel: Wire };
 };
 
 for (const [Channel, Events] of Object.entries(ChannelEventRows)) {
@@ -430,9 +430,6 @@ for (const [Channel, Events] of Object.entries(ExtraRows)) {
 	}
 }
 
-const Value: Record<
-	string,
-	Record<string, ChannelEventBridgeEntry>
-> = Bridge;
+const Value: Record<string, Record<string, ChannelEventBridgeEntry>> = Bridge;
 
 export default Value;

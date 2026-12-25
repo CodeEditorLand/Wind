@@ -3,6 +3,7 @@
  */
 
 import type Workspace from "./Workspace.js";
+
 import type ProcessEnvironment from "../ProcessEnvironment.js";
 
 export default interface Interface {
@@ -21,4 +22,3 @@ export default interface Interface {
 	// Additional VSCode-specific config
 	readonly [key: string]: unknown;
 }
-

@@ -10,6 +10,7 @@
  */
 
 import Intercept from "./Intercept.js";
+
 import { IsEnabled } from "../Gate.js";
 
 export default (

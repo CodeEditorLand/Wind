@@ -1,6 +1,7 @@
 /** Decode `Vine.Envelope` into its raw arm bytes and `ChannelId`. */
 
 import type Envelope from "../Type/Envelope.js";
+
 import WalkFields from "../../Support/WalkFields.js";
 
 export default (Bytes: Uint8Array): Envelope => {

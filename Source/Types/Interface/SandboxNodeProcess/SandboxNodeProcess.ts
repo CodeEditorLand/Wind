@@ -3,6 +3,7 @@
  */
 
 import type ProcessMemoryInfo from "./ProcessMemoryInfo.js";
+
 import type ProcessEnvironment from "../ProcessEnvironment.js";
 
 export default interface Interface {
@@ -43,4 +44,3 @@ export default interface Interface {
 		callback: (error: Error) => void,
 	) => void;
 }
-

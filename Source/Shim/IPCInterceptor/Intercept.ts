@@ -8,9 +8,13 @@
  */
 
 import { IsEnabled } from "../Gate.js";
+
 import RedirectBus from "../RedirectBus.js";
+
 import SwallowMap from "../SwallowMap.js";
+
 import IPCChannelError from "../../Types/Error/IPCChannelError.js";
+
 import type { SwallowDecision } from "../Type.js";
 
 export default async (

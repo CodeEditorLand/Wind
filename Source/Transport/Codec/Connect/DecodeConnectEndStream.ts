@@ -1,8 +1,11 @@
 /** Decode a Connect end-stream frame (or its raw JSON text). */
 
 import type ConnectEndStream from "./ConnectEndStream.js";
+
 import DecodeText from "../Support/DecodeText.js";
+
 import GrpcFrameFlag from "../Status/GrpcFrameFlag.js";
+
 import UnframeWithFlag from "../Frame/UnframeWithFlag.js";
 
 export default (Bytes: Uint8Array): ConnectEndStream => {

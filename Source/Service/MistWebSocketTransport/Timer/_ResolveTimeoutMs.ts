@@ -1,6 +1,7 @@
 /** Resolve the effective deadline, degrading invalid inputs to the documented default. */
 
 import DEFAULT_TIMEOUT_MS from "../Value/DEFAULT_TIMEOUT_MS.js";
+
 import MAX_TIMEOUT_MS from "../Value/MAX_TIMEOUT_MS.js";
 
 export default (TimeoutMs: number | undefined): number => {

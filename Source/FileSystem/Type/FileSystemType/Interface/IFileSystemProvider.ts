@@ -4,10 +4,15 @@
  */
 
 import type IDisposable from "./IDisposable.js";
+
 import type IFileWriteOptions from "./IFileWriteOptions.js";
+
 import type IStat from "./IStat.js";
+
 import type IWatchOptions from "./IWatchOptions.js";
+
 import type FileType from "../../FileType.js";
+
 import type URI from "../../URI.js";
 
 export default interface Interface {

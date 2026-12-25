@@ -1,8 +1,11 @@
 /** Encode `Vine.Envelope` with exactly one payload arm (the first supplied). */
 
 import Concat from "../../Support/Concat.js";
+
 import type Envelope from "../Type/Envelope.js";
+
 import LengthField from "../../Support/LengthField.js";
+
 import VarintField from "../../Support/VarintField.js";
 
 export default (Message: Envelope): Uint8Array => {

@@ -2,7 +2,9 @@
 
 import type GrpcRequestOptions from "../Contract/Transport/GrpcRequestOptions.js";
 
-export default (Options: GrpcRequestOptions = {}): {
+export default (
+	Options: GrpcRequestOptions = {},
+): {
 	Signal: AbortSignal | undefined;
 
 	Cleanup: () => void;

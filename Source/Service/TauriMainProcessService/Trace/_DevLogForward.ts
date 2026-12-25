@@ -1,6 +1,7 @@
 /** Queue one dev-log line, dropping it when the buffer holds 20 entries, and schedule a flush. */
 
 import State from "../State.js";
+
 import _DevLogFlush from "./_DevLogFlush.js";
 
 export default (Tag: string, Message: string): void => {

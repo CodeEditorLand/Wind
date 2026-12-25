@@ -1,29 +1,53 @@
 /** `IChannel` implementation dispatching one workbench channel through the tier and stub tables. */
 
 import DecodeWireBytes from "../Dispatch/DecodeWireBytes.js";
+
 import FileSystemChannels from "../Channel/FileSystemChannels.js";
+
 import FileSystemThrowCommands from "../Channel/FileSystemThrowCommands.js";
+
 import FireAndForgetChannels from "../Channel/FireAndForgetChannels.js";
+
 import type IChannel from "../Type/IChannel.js";
+
 import TauriMountainDispatch from "../Dispatch/TauriMountainDispatch.js";
+
 import Transport from "../Tier/Transport.js";
+
 import type VSCodeEvent from "../Type/VSCodeEvent.js";
+
 import WarnFailure from "../Trace/WarnFailure.js";
+
 import WarnStub from "../Trace/WarnStub.js";
+
 import _DevLogForward from "../Trace/_DevLogForward.js";
+
 import _DispatchAvailable from "../Tier/_DispatchAvailable.js";
+
 import _InvokeViaNode from "../Dispatch/_InvokeViaNode.js";
+
 import _ResolveTierForRoute from "../Tier/_ResolveTierForRoute.js";
+
 import _TierIPC from "../Tier/_TierIPC.js";
+
 import _TierWebSocket from "../Tier/_TierWebSocket.js";
+
 import _TimedTrace from "../Trace/_TimedTrace.js";
+
 import _Trace from "../Trace/_Trace.js";
+
 import ChannelEventBridge from "../../../IPC/ChannelEvent.js";
+
 import StubChannels from "../../../IPC/ChannelStub.js";
+
 import { MarkFileSystemError } from "../../../IPC/FileSystemError.js";
+
 import type { Cancellation, CancellationTokenLike } from "../../Correlation.js";
+
 import type { MountainDispatch } from "../../../Transport/MountainDispatch.js";
+
 import IPCChannelError from "../../../Types/Error/IPCChannelError.js";
+
 import * as MistWS from "../../MistWebSocketTransport.js";
 
 export default class Class implements IChannel {
@@ -285,14 +309,12 @@ export default class Class implements IChannel {
 			_NoRouteTier === "Node" ||
 			_NoRouteTier === "NodeDeferred"
 		) {
-			const NodeMethod = `${this.ChannelName}:${Command}`;
-
 			// A Node fallback failure rejects with the real error (or
 			// `CancelledError`) instead of resolving `undefined`.
 			return (await _InvokeViaNode(
 				this.Dispatch,
 
-				NodeMethod,
+				`${this.ChannelName}:${Command}`,
 
 				Argument !== undefined
 					? Array.isArray(Argument)

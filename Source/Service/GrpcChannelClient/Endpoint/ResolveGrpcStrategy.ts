@@ -6,11 +6,8 @@ export default (Shell?: string): GrpcTransportStrategy => {
 	if (Shell !== undefined)
 		return Shell === "Node" ? "NativeH2" : "ConnectWeb";
 
-	const Process = (
-		globalThis as { process?: { versions?: { node?: string } } }
-	).process;
-
-	return typeof Process?.versions?.node === "string"
+	return typeof (globalThis as { process?: { versions?: { node?: string } } })
+		.process?.versions?.node === "string"
 		? "NativeH2"
 		: "ConnectWeb";
 };

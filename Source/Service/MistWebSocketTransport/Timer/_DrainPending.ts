@@ -1,6 +1,7 @@
 /** Fail every pending call with `Reason`, clearing its timer and method record. */
 
 import State from "../State.js";
+
 import _ClearTimer from "./_ClearTimer.js";
 
 export default (Reason: string): void => {
@@ -15,7 +16,8 @@ export default (Reason: string): void => {
 		State.methods.delete(ID);
 	}
 
-	for (const MethodName of State.pending.values()) MethodName(undefined, Reason);
+	for (const MethodName of State.pending.values())
+		MethodName(undefined, Reason);
 
 	State.pending.clear();
 };

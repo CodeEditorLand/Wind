@@ -5,11 +5,14 @@
  */
 
 import { ShimLevelOf, WindRoute } from "../../Configuration/Route.js";
+
 import type { ShimLevel } from "../Type.js";
 
 declare const __LandTier_Shim__: string;
 
-const Value: ShimLevel = typeof __LandTier_Shim__ === "string" && __LandTier_Shim__.length > 0
+const Value: ShimLevel =
+	typeof __LandTier_Shim__ === "string" && __LandTier_Shim__.length > 0
 		? (__LandTier_Shim__ as ShimLevel)
 		: ShimLevelOf(WindRoute);
+
 export default Value;

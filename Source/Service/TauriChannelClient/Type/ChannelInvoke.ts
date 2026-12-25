@@ -5,4 +5,5 @@ type Type = (
 
 	Args?: Record<string, unknown>,
 ) => Promise<unknown>;
+
 export type { Type as default };

@@ -11,4 +11,5 @@
 import { SelectTransport, WindRoute } from "../../../Configuration/Route.js";
 
 const Value = SelectTransport(WindRoute);
+
 export default Value;

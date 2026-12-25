@@ -1,7 +1,9 @@
 /** Extra route axes beyond the five core dimensions. */
 
 import type HostMode from "../Dimension/HostMode.js";
+
 import type WindowMode from "../Dimension/WindowMode.js";
+
 import type WorkspaceMode from "../Dimension/WorkspaceMode.js";
 
 export default interface Interface {

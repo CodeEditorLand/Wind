@@ -9,4 +9,5 @@ type Type = {
 
 	readonly TimeoutMs?: number;
 };
+
 export type { Type as default };

@@ -10,4 +10,5 @@ const Value = {
 	/** gRPC-Web trailer frame. */
 	Trailers: 0x80,
 } as const;
+
 export default Value;

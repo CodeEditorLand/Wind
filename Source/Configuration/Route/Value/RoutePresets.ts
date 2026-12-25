@@ -305,4 +305,5 @@ const Value: Readonly<Record<string, MappingRow>> = {
 		Workbench: "Static",
 	},
 };
+
 export default Value;

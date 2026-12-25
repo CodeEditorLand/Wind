@@ -1,9 +1,13 @@
 /** Schedule the next reconnect, or mark the transport dead after `_DeadAfterMs`. */
 
 import State from "../State.js";
+
 import _BackoffMs from "../Trace/_BackoffMs.js";
+
 import _Connect from "../Connect/_Connect.js";
+
 import _DeadAfterMs from "../Value/_DeadAfterMs.js";
+
 import _DrainPending from "./_DrainPending.js";
 
 export default (): void => {

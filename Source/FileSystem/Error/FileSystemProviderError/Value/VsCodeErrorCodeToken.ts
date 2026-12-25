@@ -22,4 +22,5 @@ const Value: Record<FileSystemErrorCode, string> = {
 
 	[FileSystemErrorCode.Unknown]: "Unknown",
 };
+
 export default Value;

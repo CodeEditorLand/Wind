@@ -300,4 +300,5 @@ const Value: readonly Tile[] = [
 		Surface: "WindBridge/Diagnostics",
 	},
 ];
+
 export default Value;

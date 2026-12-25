@@ -1,6 +1,7 @@
 /** Client construction options. */
 
 import type GrpcTransport from "../Transport/GrpcTransport.js";
+
 import type GrpcTransportStrategy from "../Transport/GrpcTransportStrategy.js";
 
 export default interface Interface {

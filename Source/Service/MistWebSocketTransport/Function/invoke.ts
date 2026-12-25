@@ -1,9 +1,13 @@
 /** Send one RPC and resolve with the peer's reply, or reject on timeout or send failure. */
 
 import State from "../State.js";
+
 import IsAvailable from "./IsAvailable.js";
+
 import MistTimeoutError from "../Error/MistTimeoutError.js";
+
 import _ClearTimer from "../Timer/_ClearTimer.js";
+
 import _ResolveTimeoutMs from "../Timer/_ResolveTimeoutMs.js";
 
 export default (
