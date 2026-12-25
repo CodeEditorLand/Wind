@@ -73,6 +73,8 @@ export default (): ISandboxConfiguration => {
 
 		appRoot: "/Static/Application/",
 
+		arch: DetectArch(),
+
 		autoDetectColorScheme: false,
 
 		autoDetectHighContrast: true,
@@ -114,8 +116,6 @@ export default (): ISandboxConfiguration => {
 		perfMarks: [],
 
 		platform: Platform,
-
-		arch: DetectArch(),
 
 		policiesData: undefined,
 

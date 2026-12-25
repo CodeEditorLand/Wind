@@ -29,7 +29,9 @@
 /** Minimal navigator surface read by the detectors. */
 export type NavigatorLike = {
 	platform?: string;
+
 	userAgent?: string;
+
 	userAgentData?: { architecture?: string; platform?: string };
 };
 
@@ -50,7 +52,8 @@ export const DetectPlatform = (Nav?: NavigatorLike): string => {
 
 	if (!Source) return "unknown";
 
-	const Hint = `${Source.platform ?? ""} ${Source.userAgent ?? ""} ${Source.userAgentData?.platform ?? ""}`.toLowerCase();
+	const Hint =
+		`${Source.platform ?? ""} ${Source.userAgent ?? ""} ${Source.userAgentData?.platform ?? ""}`.toLowerCase();
 
 	if (Hint.includes("win")) return "win32";
 
@@ -73,7 +76,8 @@ export const DetectArch = (Nav?: NavigatorLike): string => {
 
 	if (!Source) return "unknown";
 
-	const Hint = `${Source.userAgentData?.architecture ?? ""} ${Source.platform ?? ""} ${Source.userAgent ?? ""}`.toLowerCase();
+	const Hint =
+		`${Source.userAgentData?.architecture ?? ""} ${Source.platform ?? ""} ${Source.userAgent ?? ""}`.toLowerCase();
 
 	if (Hint.includes("arm64") || Hint.includes("aarch64")) return "arm64";
 

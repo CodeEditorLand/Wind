@@ -60,11 +60,11 @@ describe("Wind quick-input window.prompt fallbacks", () => {
 
 		expect(Prompt).toHaveBeenLastCalledWith("Enter a value:", "");
 
-		await ShowInputBox({ prompt: "   ", placeHolder: "  " });
+		await ShowInputBox({ placeHolder: "  ", prompt: "   " });
 
 		expect(Prompt).toHaveBeenLastCalledWith("Enter a value:", "");
 
-		await ShowInputBox({ prompt: "  ", placeHolder: "Your name" });
+		await ShowInputBox({ placeHolder: "Your name", prompt: "  " });
 
 		expect(Prompt).toHaveBeenLastCalledWith("Your name", "");
 
@@ -78,6 +78,7 @@ describe("Wind quick-input window.prompt fallbacks", () => {
 
 		expect(Prompt).toHaveBeenLastCalledWith(
 			"Enter the project name",
+
 			"Land",
 		);
 
@@ -104,7 +105,7 @@ describe("Wind quick-input window.prompt fallbacks", () => {
 		Prompt.mockReturnValueOnce("B");
 
 		expect(
-			await ShowQuickPick(Items, { title: "  ", placeHolder: "  " }),
+			await ShowQuickPick(Items, { placeHolder: "  ", title: "  " }),
 		).toBe("B");
 
 		expect(Prompt).toHaveBeenLastCalledWith("Select: A / B", "A");
@@ -129,6 +130,7 @@ describe("Wind quick-input window.prompt fallbacks", () => {
 
 		expect(await ShowQuickPick(Items, { canPickMany: true })).toEqual([
 			"A",
+
 			"B",
 		]);
 
@@ -175,7 +177,7 @@ describe("Wind quick-input workbench widget fallbacks", () => {
 
 		expect(Boxes[0]!.prompt).toBe("Enter a value:");
 
-		expect(await ShowInputBox({ prompt: "  ", placeHolder: "Name" })).toBe(
+		expect(await ShowInputBox({ placeHolder: "Name", prompt: "  " })).toBe(
 			"typed",
 		);
 

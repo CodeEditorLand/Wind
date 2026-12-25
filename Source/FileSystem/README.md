@@ -5,9 +5,9 @@ Mountain-backed file system provider for VSCode browser workbench.
 ## Overview
 
 This service enables the VSCode browser workbench to access the file system
-through [Mountain][Mountain] ⛰️'s Tauri IPC handlers. It implements a VSCode-like
-`IFileSystemProvider` interface that communicates with [Mountain][Mountain] ⛰️'s file system
-operations.
+through [Mountain][Mountain] ⛰️'s Tauri IPC handlers. It implements a
+VSCode-like `IFileSystemProvider` interface that communicates with
+[Mountain][Mountain] ⛰️'s file system operations.
 
 ## Architecture
 
@@ -41,9 +41,10 @@ Native File System
 
 ## [Mountain][Mountain] ⛰️ IPC Commands
 
-The service invokes these [Mountain][Mountain] ⛰️ IPC commands. Channel names come from
-`Element/Common/Configuration/Source/Workbench/IPC/Channel.rs`, mirrored by
-`Element/Wind/Source/IPC/Channel.ts`. [Mountain][Mountain] ⛰️ handles them under
+The service invokes these [Mountain][Mountain] ⛰️ IPC commands. Channel names
+come from `Element/Common/Configuration/Source/Workbench/IPC/Channel.rs`,
+mirrored by `Element/Wind/Source/IPC/Channel.ts`. [Mountain][Mountain] ⛰️
+handles them under
 `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Native/FileSystem/`.
 
 | Command                 | Description                          | Parameters                                                            |
@@ -176,8 +177,8 @@ FileSystem/
 
 ## Integration with VSCode Browser Workbench
 
-[Wind][Wind] 🍃's `WorkbenchIntegrationImplementation` wraps `FileSystemProvider.provider`
-in a string-URI adapter. It exposes the wrapper as
+[Wind][Wind] 🍃's `WorkbenchIntegrationImplementation` wraps
+`FileSystemProvider.provider` in a string-URI adapter. It exposes the wrapper as
 `window.__MOUNTAIN_FS_PROVIDER__` and stores the scheme in
 `window.__MOUNTAIN_FS_SCHEME__`.
 
@@ -199,8 +200,8 @@ window.__MOUNTAIN_FS_SCHEME__ = "file";
 ```
 
 The browser workbench exposes no provider registration or service collection, so
-[Wind][Wind] 🍃 publishes the wrapper through these window globals. The workbench then uses
-the provider for file operations.
+[Wind][Wind] 🍃 publishes the wrapper through these window globals. The
+workbench then uses the provider for file operations.
 
 ## Future Enhancements
 

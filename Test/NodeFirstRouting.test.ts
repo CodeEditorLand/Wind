@@ -25,15 +25,20 @@
  */
 
 import fs from "node:fs";
+
 import path from "node:path";
+
 import { fileURLToPath } from "node:url";
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const LandRoot = path.resolve(
 	path.dirname(fileURLToPath(import.meta.url)),
+
 	"..",
+
 	"..",
+
 	"..",
 );
 
@@ -75,6 +80,7 @@ describe("NodeFirst Mountain-owned native routing", () => {
 	it("NodeFirst overlay keeps nativeHost on Mountain while application tiers stay Node", () => {
 		const Text = fs.readFileSync(
 			path.join(LandRoot, ".env.Land.NodeFirst"),
+
 			"utf8",
 		);
 
@@ -88,7 +94,9 @@ describe("NodeFirst Mountain-owned native routing", () => {
 			const At = Trimmed.indexOf("=");
 
 			if (At > 0)
-				Rows[Trimmed.slice(0, At).trim()] = Trimmed.slice(At + 1).trim();
+				Rows[Trimmed.slice(0, At).trim()] = Trimmed.slice(
+					At + 1,
+				).trim();
 		}
 
 		expect(Rows["TierIPC"]).toBe("Node");

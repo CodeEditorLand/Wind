@@ -123,9 +123,7 @@ describe("NodeFirst preload install fallback", () => {
 
 		expect(Window.vscode.webFrame.getZoomLevel()).toBe(0);
 
-		expect(
-			typeof Window.vscode.webUtils.getPathForFile,
-		).toBe("function");
+		expect(typeof Window.vscode.webUtils.getPathForFile).toBe("function");
 
 		expect(typeof Window.vscode.ipcMessagePort.acquire).toBe("function");
 
@@ -204,9 +202,9 @@ describe("NodeFirst preload install fallback", () => {
 			"function",
 		);
 
-		expect(await Window.vscode.context.resolveConfiguration()).toMatchObject(
-			{ nls: { language: "en", messages: [] } },
-		);
+		expect(
+			await Window.vscode.context.resolveConfiguration(),
+		).toMatchObject({ nls: { language: "en", messages: [] } });
 
 		expect(Window.preloadGlobals).not.toBeNull();
 

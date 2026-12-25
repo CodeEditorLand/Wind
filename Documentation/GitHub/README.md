@@ -1,10 +1,10 @@
 # [Wind][Wind] 🍃 - Renderer-Side Electron → Tauri Compatibility Layer
 
-[`Wind`][Wind] 🍃 is the renderer-side `Electron` → `Tauri` compatibility layer of the
-[**Land**][Land] 🏞️ Code Editor. It supplies the surface the compiled `VS Code` workbench
-assumes on `Electron` and translates it onto `Tauri`: `window.vscode`, the
-`IMainProcessService` / `IChannel` bridge, route and tier selection, the
-renderer transports, and the optional shim layer.
+[`Wind`][Wind] 🍃 is the renderer-side `Electron` → `Tauri` compatibility layer
+of the [**Land**][Land] 🏞️ Code Editor. It supplies the surface the compiled
+`VS Code` workbench assumes on `Electron` and translates it onto `Tauri`:
+`window.vscode`, the `IMainProcessService` / `IChannel` bridge, route and tier
+selection, the renderer transports, and the optional shim layer.
 
 Refer to [Architecture.md](./Architecture.md) for the layer diagram and module
 map, and [DeepDive.md](./DeepDive.md) for component-level detail.
@@ -24,16 +24,16 @@ map, and [DeepDive.md](./DeepDive.md) for component-level detail.
 
 ## Overview 📋
 
-| Attribute      | Value                                                                                                                                                 |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Package        | `@codeeditorland/wind`                                                                                                                                |
-| Language       | `TypeScript`                                                                                                                                          |
-| Host           | `Tauri` v2 (`@tauri-apps/api` `invoke`, `emit`, `listen`); browser and `Node` hosts for `ServerWS`, `WebSocketDirect` and `VineGRPCWeb`               |
+| Attribute      | Value                                                                                                                                                            |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Package        | `@codeeditorland/wind`                                                                                                                                           |
+| Language       | `TypeScript`                                                                                                                                                     |
+| Host           | `Tauri` v2 (`@tauri-apps/api` `invoke`, `emit`, `listen`); browser and `Node` hosts for `ServerWS`, `WebSocketDirect` and `VineGRPCWeb`                          |
 | Wire           | `MountainIPCInvoke`, `MountainIPCReceiveMessage`, `MountainChannelFrame`, `Vine.RendererService`, `ServerWS`, [`Mist`][Mist] 🌫️ WebSocket, `sky://` Tauri events |
-| Dependencies   | `@codeeditorland/rest`, `@tauri-apps/api`, `typescript`                                                                                               |
-| Consumed by    | [`Sky`][Sky] 🌌 via `@codeeditorland/wind`; [`Mountain`][Mountain] ⛰️ serves the routed channel prefixes and the `cocoon:request` relay                                        |
-| Route manifest | `Source/Configuration/Route.ts`, `Source/Configuration/RouteCatalog.ts` (`R1`-`R43`)                                                                  |
-| Build scripts  | `Source/prepublishOnly.sh`, `Source/Run.sh`; `Maintain Build --Variant <name>` and `Maintain Build --Profile <name>`                                  |
+| Dependencies   | `@codeeditorland/rest`, `@tauri-apps/api`, `typescript`                                                                                                          |
+| Consumed by    | [`Sky`][Sky] 🌌 via `@codeeditorland/wind`; [`Mountain`][Mountain] ⛰️ serves the routed channel prefixes and the `cocoon:request` relay                          |
+| Route manifest | `Source/Configuration/Route.ts`, `Source/Configuration/RouteCatalog.ts` (`R1`-`R43`)                                                                             |
+| Build scripts  | `Source/prepublishOnly.sh`, `Source/Run.sh`; `Maintain Build --Variant <name>` and `Maintain Build --Profile <name>`                                             |
 
 ---
 
@@ -59,18 +59,20 @@ map, and [DeepDive.md](./DeepDive.md) for component-level detail.
   `Hosts` flags.
 - **Channel bridge.** `TauriMainProcessService` implements `IMainProcessService`
   / `IChannel`. `ResolveRoute` maps a channel id to its wire prefix; `TierIPC`
-  and per-subsystem `Tier*` values decide between [`Mountain`][Mountain] ⛰️, [`Cocoon`][Cocoon] 🦋 through
-  `cocoon:request` (`Node` / `NodeDeferred`) and the `WebSocket` peer ([`Mist`][Mist] 🌫️).
-  Every [`Mountain`][Mountain] ⛰️ request crosses the `MountainDispatch` seam
-  (`MountainIPCInvoke` by default, `Vine.RendererService` for gRPC routes).
-  `ChannelEventBridge` maps events to `sky://` wires, and `Correlation` mints
-  correlation ids and sends `MountainIPCReceiveMessage` cancel envelopes.
+  and per-subsystem `Tier*` values decide between [`Mountain`][Mountain] ⛰️,
+  [`Cocoon`][Cocoon] 🦋 through `cocoon:request` (`Node` / `NodeDeferred`) and
+  the `WebSocket` peer ([`Mist`][Mist] 🌫️). Every [`Mountain`][Mountain] ⛰️
+  request crosses the `MountainDispatch` seam (`MountainIPCInvoke` by default,
+  `Vine.RendererService` for gRPC routes). `ChannelEventBridge` maps events to
+  `sky://` wires, and `Correlation` mints correlation ids and sends
+  `MountainIPCReceiveMessage` cancel envelopes.
 - **Renderer transports.** `TauriChannelClient` speaks R5 `MountainChannelFrame`
   binary framing; `GrpcChannelClient` speaks `Vine.RendererService` (`NativeH2`
   / `ConnectWeb`, loopback endpoint, token, optional TLS);
   `ServerWebSocketClient` speaks `ServerWS` over the vanilla IPC net wire;
-  `MistWebSocketTransport` speaks WebSocket RPC to [Mist][Mist] 🌫️ with a 5 s default / 15
-  s ceiling deadline, 100 ms to 5 s backoff and a 30 s dead threshold.
+  `MistWebSocketTransport` speaks WebSocket RPC to [Mist][Mist] 🌫️ with a 5 s
+  default / 15 s ceiling deadline, 100 ms to 5 s backoff and a 30 s dead
+  threshold.
 - **Workbench services.** `Source/FileSystem/` implements the Mountain-backed
   `FileSystemProvider` (`file:*` commands, `file:watch` / `file:unwatch`,
   `sky://vfs/fileChange`). `WorkbenchIntegration` exposes the provider on
@@ -83,8 +85,8 @@ map, and [DeepDive.md](./DeepDive.md) for component-level detail.
   swallowed events; `ServiceRedirects` and `QuickInputRedirect` answer the
   swallowed families; `IPCInterceptor`, `EventInterceptor`, `AsyncProxy` and
   `Gate` perform the interception; `NetworkProxy` is an inert module because
-  [`Rest`][Rest] ⛱️ owns the telemetry endpoint rewrite and the `vscode-file://` polyfill.
-  `TierShim` defaults to `None`.
+  [`Rest`][Rest] ⛱️ owns the telemetry endpoint rewrite and the `vscode-file://`
+  polyfill. `TierShim` defaults to `None`.
 - **Registry and export.** `Source/Registry/Tiles.ts` holds the bridge tile rows
   (`Native`, `Relay`, `Discard`, `Upstream`) and the `Known` / `Handle` /
   `Evidence_Of` / `Evidence_Errors` / `Path_Errors` registry. `Source/Export.ts`
@@ -92,10 +94,10 @@ map, and [DeepDive.md](./DeepDive.md) for component-level detail.
   [`Exchange`][Exchange] 🔁.
 - **Build and telemetry.** `Source/prepublishOnly.sh` drives the three-stage
   `Rest Compile` build and `Source/Run.sh` wraps it for the development loop;
-  [`Maintain`][Maintain] 💪🏻 owns the build, update and format CLI. Telemetry is `OTLP`-only and
-  dev-opt-in; [Wind][Wind] 🍃 contributes renderer `performance.mark()` /
-  `performance.measure()` families; release builds ship with zero telemetry and
-  span timestamps are Unix-epoch nanoseconds.
+  [`Maintain`][Maintain] 💪🏻 owns the build, update and format CLI. Telemetry is
+  `OTLP`-only and dev-opt-in; [Wind][Wind] 🍃 contributes renderer
+  `performance.mark()` / `performance.measure()` families; release builds ship
+  with zero telemetry and span timestamps are Unix-epoch nanoseconds.
 
 ---
 
@@ -116,7 +118,7 @@ map, and [DeepDive.md](./DeepDive.md) for component-level detail.
 | `Source/Service/TauriChannelClient.ts`                                     | R5 `MountainChannelFrame` binary IPC renderer                                                                                                                    |
 | `Source/Service/GrpcChannelClient.ts`                                      | `Vine.RendererService` gRPC renderer (`NativeH2` / `ConnectWeb`)                                                                                                 |
 | `Source/Service/ServerWebSocketClient.ts`                                  | `ServerWS` renderer over the vanilla IPC net wire                                                                                                                |
-| `Source/Service/MistWebSocketTransport.ts`                                 | [Mist][Mist] 🌫️ WebSocket RPC transport                                                                                                                                     |
+| `Source/Service/MistWebSocketTransport.ts`                                 | [Mist][Mist] 🌫️ WebSocket RPC transport                                                                                                                          |
 | `Source/Service/Correlation.ts`                                            | `correlationId` minting, cancel envelope, `CancelledError`                                                                                                       |
 | `Source/Service/RendererRegistry.ts`                                       | Per-window and per-host renderer instances                                                                                                                       |
 | `Source/Service/OfflineCache.ts`                                           | `__INCREMENT__` cache naming and service-worker registration                                                                                                     |
@@ -148,7 +150,7 @@ map, and [DeepDive.md](./DeepDive.md) for component-level detail.
 | `Source/Types/`                                                            | Sandbox interfaces, IPC message types, tagged errors                                                                                                             |
 | `Source/Utility/Tier.ts`                                                   | Generated tier defaults and reader                                                                                                                               |
 | `Source/Service/Generated/IPCStat.ts`                                      | Generated `LocalFileSystemChannel` and `FileStat`                                                                                                                |
-| `Source/prepublishOnly.sh`                                                 | [`Rest`][Rest] ⛱️ compile build entrypoint                                                                                                                                  |
+| `Source/prepublishOnly.sh`                                                 | [`Rest`][Rest] ⛱️ compile build entrypoint                                                                                                                       |
 | `Source/Run.sh`                                                            | Dev-loop wrapper for `Source/prepublishOnly.sh`                                                                                                                  |
 | `Test/`                                                                    | `vitest` suite (`RouteFamilies`, `Route`, `Shim`, `GrpcChannelClient`, `TauriChannelClient`, `ServerWebSocketClient`, `Preload`, `Install`, `Tiles`, `Boundary`) |
 | `Model/Channels.md`                                                        | Generated channel and service inventory                                                                                                                          |
@@ -161,38 +163,40 @@ map, and [DeepDive.md](./DeepDive.md) for component-level detail.
 
 ## Boundaries 🧱
 
-**[Wind][Wind] 🍃 owns** the renderer-side `Electron` → `Tauri` surface: `window.vscode`,
-the `IMainProcessService` / `IChannel` bridge, the Route manifest and `R1`-`R43`
-catalog, the renderer transports (`TauriMainProcessService`,
-`TauriChannelClient`, `GrpcChannelClient`, `ServerWebSocketClient`,
-`MistWebSocketTransport`), channel routing, tier selection, stubs, correlation
-and cancellation, the shim layer, the file-system provider, workbench
-integration, the renderer registry, offline cache naming, the transport codec,
-the bridge tile registry and the export dialect.
+**[Wind][Wind] 🍃 owns** the renderer-side `Electron` → `Tauri` surface:
+`window.vscode`, the `IMainProcessService` / `IChannel` bridge, the Route
+manifest and `R1`-`R43` catalog, the renderer transports
+(`TauriMainProcessService`, `TauriChannelClient`, `GrpcChannelClient`,
+`ServerWebSocketClient`, `MistWebSocketTransport`), channel routing, tier
+selection, stubs, correlation and cancellation, the shim layer, the file-system
+provider, workbench integration, the renderer registry, offline cache naming,
+the transport codec, the bridge tile registry and the export dialect.
 
 **[Wind][Wind] 🍃 does not own**:
 
-- **The compiled `VS Code` tree.** [`Rest`][Rest] ⛱️ owns it and its shell polyfills
-  (`IPCRenderer`, `FileProtocol`, `Process`, telemetry). [Wind][Wind] 🍃 consumes
-  `@codeeditorland/rest` and dynamically imports the vanilla `IPCClient` and
-  `VSBuffer` for the R5 renderer.
-- **The extension host.** [`Cocoon`][Cocoon] 🦋 hosts the vanilla `VS Code` extension host;
-  [Wind][Wind] 🍃 reaches it through [`Mountain`][Mountain] ⛰️'s `cocoon:request` relay or the [Mist][Mist] 🌫️
-  WebSocket.
-- **The native backend and gRPC server.** [`Mountain`][Mountain] ⛰️ answers `MountainIPCInvoke`
-  / `MountainChannelFrame` and hosts the [`Vine`][Vine] 🌿 gRPC server; [`Vine`][Vine] 🌿 gRPC is
-  loopback + token + optional TLS.
+- **The compiled `VS Code` tree.** [`Rest`][Rest] ⛱️ owns it and its shell
+  polyfills (`IPCRenderer`, `FileProtocol`, `Process`, telemetry).
+  [Wind][Wind] 🍃 consumes `@codeeditorland/rest` and dynamically imports the
+  vanilla `IPCClient` and `VSBuffer` for the R5 renderer.
+- **The extension host.** [`Cocoon`][Cocoon] 🦋 hosts the vanilla `VS Code`
+  extension host; [Wind][Wind] 🍃 reaches it through [`Mountain`][Mountain] ⛰️'s
+  `cocoon:request` relay or the [Mist][Mist] 🌫️ WebSocket.
+- **The native backend and gRPC server.** [`Mountain`][Mountain] ⛰️ answers
+  `MountainIPCInvoke` / `MountainChannelFrame` and hosts the [`Vine`][Vine] 🌿
+  gRPC server; [`Vine`][Vine] 🌿 gRPC is loopback + token + optional TLS.
 - **Channel ids, route aliases, event wires and tier capability rows.** These
-  are generated from [`Common`][Common] 🧑🏻‍🏭; [Wind][Wind] 🍃 tracks the mirrors under `Source/`.
-- **The workbench surface.** [`Sky`][Sky] 🌌 resolves its workbench surface locally; [Wind][Wind] 🍃
-  tracks no generated surface tree.
-- **The build, update and format CLI.** [`Maintain`][Maintain] 💪🏻 owns it; [Wind][Wind] 🍃 keeps its own
-  build/smoke scripts (`Source/Run.sh`, `Source/prepublishOnly.sh`).
+  are generated from [`Common`][Common] 🧑🏻‍🏭; [Wind][Wind] 🍃 tracks the mirrors
+  under `Source/`.
+- **The workbench surface.** [`Sky`][Sky] 🌌 resolves its workbench surface
+  locally; [Wind][Wind] 🍃 tracks no generated surface tree.
+- **The build, update and format CLI.** [`Maintain`][Maintain] 💪🏻 owns it;
+  [Wind][Wind] 🍃 keeps its own build/smoke scripts (`Source/Run.sh`,
+  `Source/prepublishOnly.sh`).
 - **Telemetry.** Telemetry is `OTLP`-only and dev-opt-in; the shared
   [.env.Land.Telemetry](https://github.com/CodeEditorLand/Land/tree/Current/.env.Land.Telemetry)
-  configures `Pipe`, `Emit`, `Capture` and `Trace`, `Record` gates [`Mountain`][Mountain] ⛰️'s
-  dev-log file sink, release builds ship with zero telemetry, and span
-  timestamps are Unix-epoch nanoseconds.
+  configures `Pipe`, `Emit`, `Capture` and `Trace`, `Record` gates
+  [`Mountain`][Mountain] ⛰️'s dev-log file sink, release builds ship with zero
+  telemetry, and span timestamps are Unix-epoch nanoseconds.
 
 Boundary is audited by `Maintain::Boundary` (`MaintainBoundary` /
 `ElementBoundary` gates) and by `Test/Boundary.test.ts`, `Test/Tiles.test.ts`.
@@ -206,9 +210,9 @@ Boundary is audited by `Maintain::Boundary` (`MaintainBoundary` /
 | Tier: `TierShim=Own` or `TierShim=Preempt`              | Tier: `TierShim=Proxy` or `TierShim=Replace`                   |
 | `EventInterceptor` prototype hooks (`addEventListener`) | Service routing and audit through `SwallowMap` / `RedirectBus` |
 
-> [Wind][Wind] 🍃 supports the Land deep-shim interception system. Gated behind `TierShim`
-> (default: `None` - zero overhead). A `None` build folds `Gate.IsEnabled` to
-> `false` and dead-code-eliminates the shim modules.
+> [Wind][Wind] 🍃 supports the Land deep-shim interception system. Gated behind
+> `TierShim` (default: `None` - zero overhead). A `None` build folds
+> `Gate.IsEnabled` to `false` and dead-code-eliminates the shim modules.
 
 ---
 

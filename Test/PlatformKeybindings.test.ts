@@ -90,41 +90,46 @@ afterEach(() => {
 /** Webview navigator fixtures for the three desktop platforms. */
 const HOSTS = [
 	{
+		Arch: "arm64",
+
 		Name: "darwin",
+
 		Nav: {
 			platform: "MacIntel",
+
+			userAgent:
+				"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko)",
 
 			// WKWebView user agents say "Intel Mac OS X" even on Apple Silicon;
 			// userAgentData is the only reliable arm hint when present.
 			userAgentData: { architecture: "arm", platform: "macOS" },
-
-			userAgent:
-				"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko)",
 		},
-
-		Arch: "arm64",
 	},
+
 	{
+		Arch: "x64",
+
 		Name: "win32",
+
 		Nav: {
 			platform: "Win32",
 
 			userAgent:
 				"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
 		},
-
-		Arch: "x64",
 	},
+
 	{
+		Arch: "x64",
+
 		Name: "linux",
+
 		Nav: {
 			platform: "Linux x86_64",
 
 			userAgent:
 				"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko)",
 		},
-
-		Arch: "x64",
 	},
 ] as const;
 
@@ -161,7 +166,8 @@ describe("Wind ResolveConfiguration platform facts", () => {
 		})) as unknown as typeof fetch;
 
 		const Invoke = vi.fn(async (Command: string, Args?: any) => {
-			if (Command === "MountainGetWorkbenchConfiguration") return HostConfig;
+			if (Command === "MountainGetWorkbenchConfiguration")
+				return HostConfig;
 
 			if (Args?.["method"] === "nativeHost:getEnvironmentPaths")
 				return {
@@ -198,7 +204,9 @@ describe("Wind ResolveConfiguration platform facts", () => {
 			expect(Config.arch).toBe(Host.Arch);
 
 			expect(
-				Config.userEnv.PATH.startsWith("C:\\Windows") ? "win32" : "posix",
+				Config.userEnv.PATH.startsWith("C:\\Windows")
+					? "win32"
+					: "posix",
 			).toBe(Host.Name === "win32" ? "win32" : "posix");
 		});
 	}
@@ -207,9 +215,9 @@ describe("Wind ResolveConfiguration platform facts", () => {
 		SetNavigator(HOSTS[0].Nav);
 
 		const Config = await Resolve({
-			platform: "win32",
-
 			arch: "x64",
+
+			platform: "win32",
 
 			userEnv: {},
 		});
@@ -244,7 +252,10 @@ describe("Wind CreateProcess platform facts", () => {
 		const { CreateProcess } =
 			await import("../Source/Function/Install/Function/CreateProcess.js");
 
-		const Process = CreateProcess({ platform: "linux", arch: "ia32" } as any);
+		const Process = CreateProcess({
+			arch: "ia32",
+			platform: "linux",
+		} as any);
 
 		expect(Process.platform).toBe("linux");
 

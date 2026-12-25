@@ -64,7 +64,8 @@ pnpm install
 pnpm run prepublishOnly
 ```
 
-This builds the `Variant` shell that consumes [Wind][Wind] 🍃's `Target/` output.
+This builds the `Variant` shell that consumes [Wind][Wind] 🍃's `Target/`
+output.
 
 ### 3. Build [Mountain][Mountain] ⛰️ (Tauri Backend)
 
@@ -250,7 +251,8 @@ window.vscode;
 
 1. **Complete Service Layer Integration**
     - Connect remaining channel routes to [Mountain][Mountain] ⛰️ handlers
-    - Mirror [Wind][Wind] 🍃's route → tier map in [Mountain][Mountain] ⛰️'s `WindServiceHandlers`
+    - Mirror [Wind][Wind] 🍃's route → tier map in [Mountain][Mountain] ⛰️'s
+      `WindServiceHandlers`
 
 2. **Implement Rust Backend Commands**
     - `mountain_get_workbench_configuration`
@@ -278,7 +280,8 @@ window.vscode;
 1. Verify `Preload.js` exists at `Wind/Configuration/Preload.js`
 2. Check Tauri configuration `preload` path is correct
 3. Enable devtools to see preload errors
-4. Check console for "[Wind Preload] Initializing [Wind][Wind] 🍃 environment..."
+4. Check console for "[Wind Preload] Initializing [Wind][Wind] 🍃
+   environment..."
 
 ### Issue: Configuration not loading
 
@@ -317,10 +320,11 @@ window.vscode;
 
 3. **Test Tauri Integration**: Run `Maintain Build` and check console logs
 
-4. **Implement Backend Commands**: Add the required Rust commands in [Mountain][Mountain] ⛰️
+4. **Implement Backend Commands**: Add the required Rust commands in
+   [Mountain][Mountain] ⛰️
 
-5. **Connect Routes**: Mirror [Wind][Wind] 🍃's route → tier map in [Mountain][Mountain] ⛰️'s
-   `WindServiceHandlers`
+5. **Connect Routes**: Mirror [Wind][Wind] 🍃's route → tier map in
+   [Mountain][Mountain] ⛰️'s `WindServiceHandlers`
 
 ## Resources
 

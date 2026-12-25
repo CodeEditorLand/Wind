@@ -79,6 +79,7 @@ export default async (Options: unknown): Promise<unknown> => {
 
 	const Answer = window.prompt(
 		Prompt || PlaceHolder || DefaultPrompt,
+
 		Value,
 	);
 

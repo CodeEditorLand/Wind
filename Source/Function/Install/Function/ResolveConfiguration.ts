@@ -27,10 +27,7 @@
 
 import Channel from "../../../IPC/Channel.js";
 
-import {
-	DetectArch,
-	DetectPlatform,
-} from "./Platform.js";
+import { DetectArch, DetectPlatform } from "./Platform.js";
 
 import type { ISandboxConfiguration } from "./CreateProcess.js";
 
@@ -332,6 +329,7 @@ export default async (): Promise<ISandboxConfiguration> => {
 			} else {
 				DevLog(
 					"config",
+
 					"MountainIPCInvoke returned no environment paths; using defaults",
 				);
 			}
@@ -965,8 +963,8 @@ export default async (): Promise<ISandboxConfiguration> => {
 			// POSIX list is only valid on POSIX hosts.
 			PATH:
 				(HostProcess.platform ?? DetectPlatform()) === "win32"
-				? "C:\\Windows\\System32;C:\\Windows;C:\\Windows\\System32\\Wbem"
-				: "/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+					? "C:\\Windows\\System32;C:\\Windows;C:\\Windows\\System32\\Wbem"
+					: "/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
 
 			USER: UserName,
 

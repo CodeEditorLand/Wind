@@ -1,8 +1,9 @@
 # [**Wind**][Wind] 🍃 Architecture
 
-[`Wind`][Wind] 🍃 is the renderer-side `Electron` → `Tauri` compatibility layer of the
-[**Land**][Land] 🏞️ Code Editor. It supplies the surface the compiled `VS Code` workbench
-assumes it is running against, and translates that surface onto `Tauri`:
+[`Wind`][Wind] 🍃 is the renderer-side `Electron` → `Tauri` compatibility layer
+of the [**Land**][Land] 🏞️ Code Editor. It supplies the surface the compiled
+`VS Code` workbench assumes it is running against, and translates that surface
+onto `Tauri`:
 
 - [`Wind`][Wind] 🍃 makes the workbench believe it runs on `Electron`'s
   `IMainProcessService`.
@@ -10,13 +11,14 @@ assumes it is running against, and translates that surface onto `Tauri`:
   `ipcRenderer`, `process`, `webFrame`, `webUtils`) only when the host is
   `Tauri` (`window.__TAURI__` defined); on any other host it records a
   `preload-shim` skip diagnostic and installs nothing.
-- It routes channel ids to [`Mountain`][Mountain] ⛰️, [`Cocoon`][Cocoon] 🦋 (through [`Mountain`][Mountain] ⛰️'s
-  `cocoon:request` relay) or a `WebSocket` peer ([`Mist`][Mist] 🌫️).
+- It routes channel ids to [`Mountain`][Mountain] ⛰️, [`Cocoon`][Cocoon] 🦋
+  (through [`Mountain`][Mountain] ⛰️'s `cocoon:request` relay) or a `WebSocket`
+  peer ([`Mist`][Mist] 🌫️).
 - It selects one renderer transport per route: `TauriMainProcessService` for
-  `TauriIPC` or `TauriChannel` with the [`Sky`][Sky] 🌌 workbench or for `TauriEvents`,
-  `TauriChannelClient` for vanilla workbench routes, `GrpcChannelClient` for
-  `VineGRPC` and `VineGRPCWeb`, `ServerWebSocketClient` for `ServerWS`, and
-  `MistWebSocketTransport` for the `WebSocket` tier.
+  `TauriIPC` or `TauriChannel` with the [`Sky`][Sky] 🌌 workbench or for
+  `TauriEvents`, `TauriChannelClient` for vanilla workbench routes,
+  `GrpcChannelClient` for `VineGRPC` and `VineGRPCWeb`, `ServerWebSocketClient`
+  for `ServerWS`, and `MistWebSocketTransport` for the `WebSocket` tier.
 - It reads the single Route/Variant manifest through
   `Source/Configuration/Route.ts` and `Source/Configuration/RouteCatalog.ts`
   (`R1`-`R43`).
@@ -43,9 +45,9 @@ assumes it is running against, and translates that surface onto `Tauri`:
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Language          | `TypeScript`                                                                                                                                                                                                                                                                                                                                 |
 | Host              | `Tauri` v2 (`@tauri-apps/api` `invoke`, `emit`, `listen`); browser and `Node` hosts for `ServerWS`, `WebSocketDirect` and `VineGRPCWeb`                                                                                                                                                                                                      |
-| Wire              | `MountainIPCInvoke`, `MountainIPCReceiveMessage`, `MountainChannelFrame`, `Vine.RendererService`, `ServerWS`, [`Mist`][Mist] 🌫️ WebSocket, `sky://` Tauri events                                                                                                                                                                                        |
+| Wire              | `MountainIPCInvoke`, `MountainIPCReceiveMessage`, `MountainChannelFrame`, `Vine.RendererService`, `ServerWS`, [`Mist`][Mist] 🌫️ WebSocket, `sky://` Tauri events                                                                                                                                                                             |
 | Dependencies      | `@codeeditorland/rest`, `@tauri-apps/api`, `typescript`                                                                                                                                                                                                                                                                                      |
-| Consumed by       | [`Sky`][Sky] 🌌 via `@codeeditorland/wind`; [`Mountain`][Mountain] ⛰️ serves the routed channel prefixes and the `cocoon:request` relay                                                                                                                                                                                                                               |
+| Consumed by       | [`Sky`][Sky] 🌌 via `@codeeditorland/wind`; [`Mountain`][Mountain] ⛰️ serves the routed channel prefixes and the `cocoon:request` relay                                                                                                                                                                                                      |
 | Route manifest    | `Source/Configuration/Route.ts`, `Source/Configuration/RouteCatalog.ts` (`R1`-`R43`)                                                                                                                                                                                                                                                         |
 | Generated mirrors | `Source/IPC/Channel.ts`, `Source/IPC/ChannelRouteMap.ts`, `Source/IPC/ChannelStubMap.ts`, `Source/IPC/SkyEvent.ts`, `Source/IPC/Generated/ChannelEvent.ts`, `Source/Configuration/Defines.ts`, `Source/Generated/SwallowRules.ts`, `Source/Utility/Tier.ts`, `Source/Service/Generated/IPCStat.ts`, `Source/Transport/Generated/Manifest.ts` |
 
@@ -118,18 +120,18 @@ graph TB
 
 **Connection paths:**
 
-| Path                      | Protocol / Mechanism                                     | Use Case                                                    |
-| ------------------------- | -------------------------------------------------------- | ----------------------------------------------------------- |
-| Workbench → `Preload`     | `window.vscode` + `land-preload-ready`                   | Expose the preload globals before the workbench boots       |
-| `Preload` → [`Mountain`][Mountain] ⛰️    | Tauri `invoke("MountainIPCInvoke")`                      | Channel calls, configuration fetch                          |
-| [`Mountain`][Mountain] ⛰️ → Workbench    | Tauri `emit("sky://...")` + `ChannelEventBridge`         | Configuration, extensions, debug and decoration events      |
-| Service → [`Cocoon`][Cocoon] 🦋        | `cocoon:request` relay (`Node` / `NodeDeferred` tiers)   | Extension-host namespaces and workspace state               |
-| Service → [`Mist`][Mist] 🌫️          | `MistWebSocketTransport` WebSocket                       | `WebSocket` tier calls to the [Mist][Mist] peer                     |
-| Service → [`Vine`][Vine] 🌿          | `GrpcChannelClient` (`Vine.RendererService`)             | `VineGRPC` and `VineGRPCWeb` renderer routes                |
-| Workbench → [`Mountain`][Mountain] ⛰️    | `TauriChannelClient` (`MountainChannelFrame`)            | R5 vanilla workbench IPC binary framing                     |
-| Workbench → `Node` server | `ServerWebSocketClient` (`ServerWS`)                     | `ServerWS` routes where the vanilla workbench owns the wire |
-| Service → `RenderDevLog`  | Tauri `invoke("RenderDevLog")`, 20 entries per 100 ms    | Dev-log sink for channel and preload diagnostics            |
-| Service → `Cancel`        | `invoke("MountainIPCReceiveMessage")` + `Kind: "Cancel"` | Cancel an in-flight request by `correlationId`              |
+| Path                                  | Protocol / Mechanism                                     | Use Case                                                    |
+| ------------------------------------- | -------------------------------------------------------- | ----------------------------------------------------------- |
+| Workbench → `Preload`                 | `window.vscode` + `land-preload-ready`                   | Expose the preload globals before the workbench boots       |
+| `Preload` → [`Mountain`][Mountain] ⛰️ | Tauri `invoke("MountainIPCInvoke")`                      | Channel calls, configuration fetch                          |
+| [`Mountain`][Mountain] ⛰️ → Workbench | Tauri `emit("sky://...")` + `ChannelEventBridge`         | Configuration, extensions, debug and decoration events      |
+| Service → [`Cocoon`][Cocoon] 🦋       | `cocoon:request` relay (`Node` / `NodeDeferred` tiers)   | Extension-host namespaces and workspace state               |
+| Service → [`Mist`][Mist] 🌫️           | `MistWebSocketTransport` WebSocket                       | `WebSocket` tier calls to the [Mist][Mist] peer             |
+| Service → [`Vine`][Vine] 🌿           | `GrpcChannelClient` (`Vine.RendererService`)             | `VineGRPC` and `VineGRPCWeb` renderer routes                |
+| Workbench → [`Mountain`][Mountain] ⛰️ | `TauriChannelClient` (`MountainChannelFrame`)            | R5 vanilla workbench IPC binary framing                     |
+| Workbench → `Node` server             | `ServerWebSocketClient` (`ServerWS`)                     | `ServerWS` routes where the vanilla workbench owns the wire |
+| Service → `RenderDevLog`              | Tauri `invoke("RenderDevLog")`, 20 entries per 100 ms    | Dev-log sink for channel and preload diagnostics            |
+| Service → `Cancel`                    | `invoke("MountainIPCReceiveMessage")` + `Kind: "Cancel"` | Cancel an in-flight request by `correlationId`              |
 
 ### Module Map 🗺️
 
@@ -148,7 +150,7 @@ graph TB
 | `Source/Service/TauriChannelClient.ts`                                     | R5 `MountainChannelFrame` binary IPC renderer                                                                                                                    |
 | `Source/Service/GrpcChannelClient.ts`                                      | `Vine.RendererService` gRPC renderer (`NativeH2` / `ConnectWeb`)                                                                                                 |
 | `Source/Service/ServerWebSocketClient.ts`                                  | `ServerWS` renderer over the vanilla IPC net wire                                                                                                                |
-| `Source/Service/MistWebSocketTransport.ts`                                 | [Mist][Mist] 🌫️ WebSocket RPC transport                                                                                                                                     |
+| `Source/Service/MistWebSocketTransport.ts`                                 | [Mist][Mist] 🌫️ WebSocket RPC transport                                                                                                                          |
 | `Source/Service/Correlation.ts`                                            | `correlationId` minting, cancel envelope, `CancelledError`                                                                                                       |
 | `Source/Service/RendererRegistry.ts`                                       | Per-window and per-host renderer instances                                                                                                                       |
 | `Source/Service/OfflineCache.ts`                                           | `__INCREMENT__` cache naming and service-worker registration                                                                                                     |
@@ -180,7 +182,7 @@ graph TB
 | `Source/Types/`                                                            | Sandbox interfaces, IPC message types, tagged errors                                                                                                             |
 | `Source/Utility/Tier.ts`                                                   | Generated tier defaults and reader                                                                                                                               |
 | `Source/Service/Generated/IPCStat.ts`                                      | Generated `LocalFileSystemChannel` and `FileStat`                                                                                                                |
-| `Source/prepublishOnly.sh`                                                 | [`Rest`][Rest] ⛱️ compile build entrypoint                                                                                                                                  |
+| `Source/prepublishOnly.sh`                                                 | [`Rest`][Rest] ⛱️ compile build entrypoint                                                                                                                       |
 | `Source/Run.sh`                                                            | Dev-loop wrapper for `Source/prepublishOnly.sh`                                                                                                                  |
 
 ---
@@ -199,8 +201,8 @@ diagnostic and installs nothing.
 - `ipcMessagePort.acquire` creates a `MessageChannel`, posts `port2` under the
   nonce, drives the Ready (byte 2) / Initialized (byte 1) handshake, forwards
   init data and extension-host RPC to [`Mountain`][Mountain] ⛰️ as
-  `cocoon:extensionHostMessage`, and receives [`Cocoon`][Cocoon] 🦋 replies on the
-  `cocoon:extensionHostReply` Tauri event.
+  `cocoon:extensionHostMessage`, and receives [`Cocoon`][Cocoon] 🦋 replies on
+  the `cocoon:extensionHostReply` Tauri event.
 - `context.configuration()` caches `MountainGetWorkbenchConfiguration`; the
   `process` surface adopts `platform`, `arch`, `userEnv`, `versions` and `cwd`
   from it. `webFrame` caches zoom, writes the `--zoom-level` CSS custom property
@@ -221,8 +223,8 @@ the served product document, resolves `NativeHostGetEnvironmentPaths`,
 workspace from `?folder=`; `CreateProcess` turns the host facts into the sandbox
 `process` surface. `Source/Function/Install/Function/Install.ts` answers only
 the extension-host handshake (`startExtensionHostMessagePortResult`) and sets
-`__LAND_EXTHOST_SHIM__`; the shared-process handshake is answered by the [`Rest`][Rest] ⛱️
-IPC renderer polyfill.
+`__LAND_EXTHOST_SHIM__`; the shared-process handshake is answered by the
+[`Rest`][Rest] ⛱️ IPC renderer polyfill.
 
 ---
 
@@ -235,16 +237,18 @@ call through the stub table, the resolved tier and the `MountainDispatch` seam:
 
 - `channel.call()` answers a stub-listed command from `StubChannels` (warn-once,
   no invoke); the `logger` channel is fire-and-forget. Otherwise it resolves the
-  route prefix's tier: `Node` sends the call to [`Cocoon`][Cocoon] 🦋 through [`Mountain`][Mountain] ⛰️'s
-  `cocoon:request` relay; `WebSocket` sends it to [`Mist`][Mist] 🌫️ when `TierWebSocket` is
-  not `Disabled` and [Mist][Mist] 🌫️ is available, otherwise to [`Mountain`][Mountain] ⛰️; `NodeDeferred`
-  tries [`Mountain`][Mountain] ⛰️ first and falls through to [`Cocoon`][Cocoon] 🦋 on `undefined` or error;
-  every other tier calls [`Mountain`][Mountain] ⛰️ through `MountainDispatch`. A missing route,
-  stub or dispatch rejects with `IPCChannelError`.
+  route prefix's tier: `Node` sends the call to [`Cocoon`][Cocoon] 🦋 through
+  [`Mountain`][Mountain] ⛰️'s `cocoon:request` relay; `WebSocket` sends it to
+  [`Mist`][Mist] 🌫️ when `TierWebSocket` is not `Disabled` and [Mist][Mist] 🌫️
+  is available, otherwise to [`Mountain`][Mountain] ⛰️; `NodeDeferred` tries
+  [`Mountain`][Mountain] ⛰️ first and falls through to [`Cocoon`][Cocoon] 🦋 on
+  `undefined` or error; every other tier calls [`Mountain`][Mountain] ⛰️ through
+  `MountainDispatch`. A missing route, stub or dispatch rejects with
+  `IPCChannelError`.
 - `channel.listen()` resolves through `ChannelEventBridge` when the route
-  selects the `sky://` event bridge ([`Sky`][Sky] 🌌 workbench or `TauriEvents`), through
-  the dispatch's `Listen` (gRPC `Watch`) when available, through
-  `readFileStream` for `localFilesystem`, or a traced no-op.
+  selects the `sky://` event bridge ([`Sky`][Sky] 🌌 workbench or
+  `TauriEvents`), through the dispatch's `Listen` (gRPC `Watch`) when available,
+  through `readFileStream` for `localFilesystem`, or a traced no-op.
 - `LocalFileSystemChannel` is built from the generated
   `Source/Service/Generated/IPCStat.ts`; `readFile` and `read` results are
   reshaped into `VSBuffer`-shaped objects and file-system errors are marked with
@@ -270,31 +274,31 @@ caller that is already cancelled sends nothing.
 
 ### Transport Clients 🚦
 
-| Client                    | Selection                                                                   | Wire                                                                                |
-| ------------------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| `TauriMainProcessService` | `TauriIPC` or `TauriChannel` with `Workbench=Sky`, or `TauriEvents`         | `MountainIPCInvoke`, `MountainIPCReceiveMessage`, `sky://` events                   |
-| `TauriChannelClient`      | Vanilla workbench routes (`TauriIPC` or `TauriChannel`, `Workbench != Sky`) | `MountainChannelFrame` binary framing; vanilla `IPCClient` / `ChannelClient` frames |
-| `GrpcChannelClient`       | `VineGRPC` or `VineGRPCWeb`                                                 | `Vine.RendererService` `/Call`, `/Notify`, `/Cancel`, `/OpenStream`, `/Watch`       |
-| `ServerWebSocketClient`   | `ServerWS` routes                                                           | Vanilla IPC net wire over WebSocket to the Node server                              |
-| `MistWebSocketTransport`  | `WebSocket` tier (`TierWebSocket` not `Disabled`, [Mist][Mist] 🌫️ available)           | `ws://127.0.0.1:<port>/?secret=<secret>` JSON RPC                                   |
+| Client                    | Selection                                                                    | Wire                                                                                |
+| ------------------------- | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `TauriMainProcessService` | `TauriIPC` or `TauriChannel` with `Workbench=Sky`, or `TauriEvents`          | `MountainIPCInvoke`, `MountainIPCReceiveMessage`, `sky://` events                   |
+| `TauriChannelClient`      | Vanilla workbench routes (`TauriIPC` or `TauriChannel`, `Workbench != Sky`)  | `MountainChannelFrame` binary framing; vanilla `IPCClient` / `ChannelClient` frames |
+| `GrpcChannelClient`       | `VineGRPC` or `VineGRPCWeb`                                                  | `Vine.RendererService` `/Call`, `/Notify`, `/Cancel`, `/OpenStream`, `/Watch`       |
+| `ServerWebSocketClient`   | `ServerWS` routes                                                            | Vanilla IPC net wire over WebSocket to the Node server                              |
+| `MistWebSocketTransport`  | `WebSocket` tier (`TierWebSocket` not `Disabled`, [Mist][Mist] 🌫️ available) | `ws://127.0.0.1:<port>/?secret=<secret>` JSON RPC                                   |
 
 - `TauriChannelClient` (`Source/Service/TauriChannelClient.ts`) dynamically
-  imports the vanilla `IPCClient` and `VSBuffer` from [`Rest`][Rest] ⛱️ and speaks the R5
-  `MountainChannelFrame` command/event. The first frame is the serialized client
-  `ctx`, followed by `ChannelClient` request frames and `ChannelServer`
-  response/event frames; no Wind-private framing.
+  imports the vanilla `IPCClient` and `VSBuffer` from [`Rest`][Rest] ⛱️ and
+  speaks the R5 `MountainChannelFrame` command/event. The first frame is the
+  serialized client `ctx`, followed by `ChannelClient` request frames and
+  `ChannelServer` response/event frames; no Wind-private framing.
 - `GrpcChannelClient` (`Source/Service/GrpcChannelClient.ts`) selects `NativeH2`
-  for `Node`/`Server`/[`Cocoon`][Cocoon] 🦋/worker-`Node` runtimes and `ConnectWeb` for
-  `Browser`/`Tauri` webviews. `NativeH2` supports cleartext HTTP/2 and TLS; a
-  non-loopback `https://` endpoint without `CaPath` is refused before connect.
-  Endpoint and token resolution order is explicit options, renderer globals
-  injected by [`Mountain`][Mountain] ⛰️ (`__LAND_GRPC_ENDPOINT__`, `__LAND_GRPC_TOKEN__`,
-  `__LAND_GRPC_SHELL__`, `__LAND_GRPC_CA__`), `__LAND_HOST__` fields,
-  `process.env` (`LAND_MOUNTAIN_GRPC`, `VINE_AUTH_TOKEN`,
-  `LAND_MOUNTAIN_GRPC_CA`) and the loopback default. The token travels in the
-  `x-vine-auth-token` metadata header. `ConnectWeb` speaks gRPC-Web unary and
-  server-streaming `Watch`; bidirectional `OpenStream` falls back to unary
-  `Call` plus `Watch`.
+  for `Node`/`Server`/[`Cocoon`][Cocoon] 🦋/worker-`Node` runtimes and
+  `ConnectWeb` for `Browser`/`Tauri` webviews. `NativeH2` supports cleartext
+  HTTP/2 and TLS; a non-loopback `https://` endpoint without `CaPath` is refused
+  before connect. Endpoint and token resolution order is explicit options,
+  renderer globals injected by [`Mountain`][Mountain] ⛰️
+  (`__LAND_GRPC_ENDPOINT__`, `__LAND_GRPC_TOKEN__`, `__LAND_GRPC_SHELL__`,
+  `__LAND_GRPC_CA__`), `__LAND_HOST__` fields, `process.env`
+  (`LAND_MOUNTAIN_GRPC`, `VINE_AUTH_TOKEN`, `LAND_MOUNTAIN_GRPC_CA`) and the
+  loopback default. The token travels in the `x-vine-auth-token` metadata
+  header. `ConnectWeb` speaks gRPC-Web unary and server-streaming `Watch`;
+  bidirectional `OpenStream` falls back to unary `Call` plus `Watch`.
 - `ServerWebSocketClient` (`Source/Service/ServerWebSocketClient.ts`) wraps the
   vanilla `Protocol` and `IPCClient` over a binary WebSocket; the 13-byte
   `ProtocolMessage` header and VQL payloads stay vanilla.
@@ -321,10 +325,11 @@ flush.
 ## Channel Routing 🧭
 
 Channel ids come from the generated `Source/IPC/Channel.ts` registry (the
-`TypeScript` mirror of [`Common`][Common] 🧑🏻‍🏭's channel registry); aliases and predicate
-prefixes come from the generated `Source/IPC/ChannelRouteMap.ts`, which also
-carries `ChannelRouteTier` (the route prefix → tier capability table projected
-from [`Common`][Common] 🧑🏻‍🏭's `Route::Tier`). No route is authored in [Wind][Wind] 🍃.
+`TypeScript` mirror of [`Common`][Common] 🧑🏻‍🏭's channel registry); aliases and
+predicate prefixes come from the generated `Source/IPC/ChannelRouteMap.ts`,
+which also carries `ChannelRouteTier` (the route prefix → tier capability table
+projected from [`Common`][Common] 🧑🏻‍🏭's `Route::Tier`). No route is authored in
+[Wind][Wind] 🍃.
 
 - `ResolveRoute` returns `ChannelRouteAlias[ChannelName]` when present, else
   `ChannelName` when it is in the generated route prefixes or predicate
@@ -333,8 +338,8 @@ from [`Common`][Common] 🧑🏻‍🏭's `Route::Tier`). No route is authored
   stub-listed command locally with warn-once. The current `StubRows` table is
   empty, so every command falls through to route/tier dispatch or an explicit
   `IPCChannelError`.
-- `TierIPC` accepts [`Mountain`][Mountain] ⛰️ (default), `NodeDeferred` and `Node`.
-  Per-subsystem overrides exist for `Terminal`, `SCM`, `Debug`,
+- `TierIPC` accepts [`Mountain`][Mountain] ⛰️ (default), `NodeDeferred` and
+  `Node`. Per-subsystem overrides exist for `Terminal`, `SCM`, `Debug`,
   `LanguageFeatures`, `Search`, `OutputChannel`, `NativeHost`, `TreeView`,
   `Storage`, `Model`, `Tasks`, `Auth`, `Encryption`, `ExtensionHost` and
   `WebSocket`. `Tasks` and `Auth` default to `Node`; `TierWebSocket` defaults to
@@ -354,18 +359,19 @@ from [`Common`][Common] 🧑🏻‍🏭's `Route::Tier`). No route is authored
   `Source/IPC/Generated/ChannelEvent.ts`; authored extras and reshapers live in
   `Source/IPC/ChannelEvent.ts`. One table, two readers: this service and
   [`Rest`][Rest] ⛱️'s `IPCRenderer` polyfill.
-- The `sky://` event bridge is active only for the [`Sky`][Sky] 🌌 workbench or an
-  explicit `TauriEvents` route; vanilla workbench routes use the dispatch's
+- The `sky://` event bridge is active only for the [`Sky`][Sky] 🌌 workbench or
+  an explicit `TauriEvents` route; vanilla workbench routes use the dispatch's
   `Listen` (gRPC `Watch`) when present, otherwise a traced no-op.
 
 ---
 
 ## Route Catalog 🧬
 
-[Wind][Wind] 🍃 tracks no generated surface tree: [`Sky`][Sky] 🌌 resolves its workbench surface
-locally. [Wind][Wind] 🍃's route reader is `Source/Configuration/Route.ts` (the single
-`Route` record and `ResolveRoute`) plus `Source/Configuration/RouteCatalog.ts`
-and `Source/Configuration/RouteCatalog/Value/RouteCatalog.ts` (the `R1`-`R43`
+[Wind][Wind] 🍃 tracks no generated surface tree: [`Sky`][Sky] 🌌 resolves its
+workbench surface locally. [Wind][Wind] 🍃's route reader is
+`Source/Configuration/Route.ts` (the single `Route` record and `ResolveRoute`)
+plus `Source/Configuration/RouteCatalog.ts` and
+`Source/Configuration/RouteCatalog/Value/RouteCatalog.ts` (the `R1`-`R43`
 catalog).
 
 - `Route` carries `Name`, `Variant`, `Shell`, `Workbench`, `ExtensionHost`,
@@ -384,10 +390,10 @@ catalog).
   `None`.
 - `RouteCatalog` maps every route id `R1`..`R43` to one `CatalogEntry` (`ID`,
   `Title`, `Shape`, optional `Axes`, `Status`, `Notes`). `Status` (a
-  `CatalogStatus` value) describes [Wind][Wind] 🍃's renderer readiness, not [`Mountain`][Mountain] ⛰️'s
-  route branch. `ResolveRoute({ LandRoute: "R30" })` resolves the catalog shape
-  through the single Route manifest, and `Test/RouteFamilies.test.ts` proves the
-  ids are unique and complete.
+  `CatalogStatus` value) describes [Wind][Wind] 🍃's renderer readiness, not
+  [`Mountain`][Mountain] ⛰️'s route branch. `ResolveRoute({ LandRoute: "R30" })`
+  resolves the catalog shape through the single Route manifest, and
+  `Test/RouteFamilies.test.ts` proves the ids are unique and complete.
 - Generated mirrors [Wind][Wind] 🍃 tracks under `Source/` are checked by
   `Maintain Codegen <Operation> --Check`: `Source/IPC/Channel.ts`,
   `Source/IPC/ChannelRouteMap.ts`, `Source/IPC/ChannelStubMap.ts`,
@@ -403,9 +409,10 @@ catalog).
 
 `Source/Shim/Type.ts` defines the shared contract: `ShimLevel` (`None`, `Proxy`,
 `Replace`, `Own`, `Preempt`), `SwallowAction` (`SWALLOW`, `PASSTHROUGH`,
-`MIXED`, `DISCARD`) and `RedirectTarget` ([`Wind`][Wind] 🍃, [`Cocoon`][Cocoon] 🦋, [`Mountain`][Mountain] ⛰️, [`Sky`][Sky] 🌌,
-`None`), plus `SwallowRule`, `SwallowDecision`, `RedirectHandler`,
-`FlowDirection` and `ShimEvent`.
+`MIXED`, `DISCARD`) and `RedirectTarget` ([`Wind`][Wind] 🍃,
+[`Cocoon`][Cocoon] 🦋, [`Mountain`][Mountain] ⛰️, [`Sky`][Sky] 🌌, `None`), plus
+`SwallowRule`, `SwallowDecision`, `RedirectHandler`, `FlowDirection` and
+`ShimEvent`.
 
 `Gate` derives the flags from the build-time `__LandTier_Shim__` define when the
 compiler substituted it, else `ShimLevelOf(WindRoute)`, else `None`: `IsEnabled`
@@ -423,19 +430,21 @@ is `Level !== "None"`, `IsProxy` is `Proxy`, `IsReplace` covers
   `extensionsGallery:*` families to [`Mountain`][Mountain] ⛰️; dialogs map to
   `UserInterface.ShowOpenDialog` / `UserInterface.ShowSaveDialog`;
   `statusbar:*`, `$setStatusBarMessage` and `$disposeStatusBarMessage` forward
-  through [`Mountain`][Mountain] ⛰️'s `DispatchFrontendCommand` frontend-command router;
-  `theme:*` and `workbenchTheme:*` alias [`Mountain`][Mountain] ⛰️'s `themes:*` handlers.
+  through [`Mountain`][Mountain] ⛰️'s `DispatchFrontendCommand` frontend-command
+  router; `theme:*` and `workbenchTheme:*` alias [`Mountain`][Mountain] ⛰️'s
+  `themes:*` handlers.
 - `QuickInputRedirect` answers `quickInput:showQuickPick` and
   `quickInput:showInputBox` through `__CEL_SERVICES__.QuickInput` with a
   `window.prompt` fallback.
 - `IPCInterceptor` wraps `MountainIPCInvoke` when enabled and routes `SWALLOW`
-  to [`Wind`][Wind] 🍃/[`Sky`][Sky] 🌌 (through `RedirectBus`), [`Mountain`][Mountain] ⛰️ (original invoke),
-  [`Cocoon`][Cocoon] 🦋 (`cocoon:request`) or `MIXED`/`DISCARD`/`PASSTHROUGH`.
+  to [`Wind`][Wind] 🍃/[`Sky`][Sky] 🌌 (through `RedirectBus`),
+  [`Mountain`][Mountain] ⛰️ (original invoke), [`Cocoon`][Cocoon] 🦋
+  (`cocoon:request`) or `MIXED`/`DISCARD`/`PASSTHROUGH`.
 - `EventInterceptor` registers the service redirects and, at `Own`/`Preempt`,
   replaces `EventTarget.prototype.addEventListener` for event types matched by
   `SwallowMap`. `AsyncProxy` batches zero-delay timers at `IsEnabled`.
-- `NetworkProxy` is an inert module: [`Rest`][Rest] ⛱️ owns the telemetry endpoint rewrite
-  and the `vscode-file://` polyfill.
+- `NetworkProxy` is an inert module: [`Rest`][Rest] ⛱️ owns the telemetry
+  endpoint rewrite and the `vscode-file://` polyfill.
 
 > [!NOTE]
 >
@@ -452,23 +461,24 @@ is `Level !== "None"`, `IsProxy` is `Proxy`, `IsReplace` covers
   declarations with `tsc -p tsconfig.json` into `Target/`. `Source/Run.sh`
   re-executes it for the development loop. The script requires the
   `Source/Service/Generated/IPCStat.ts` intake (run
-  `cargo run -p Maintain -- Codegen Contract` if it is missing). [Wind][Wind] 🍃 keeps its
-  own build/smoke scripts (`Source/Run.sh`, `Source/prepublishOnly.sh`);
-  [`Maintain`][Maintain] 💪🏻 owns the build, update and format CLI. Builds are single-Variant
-  through `Maintain Build --Variant <name>` and
-  `Maintain Build --Profile <name>`.
-- **Defines:** `Source/Configuration/Defines.ts` is generated from [`Common`][Common] 🧑🏻‍🏭's
-  define table and consumed by the [`Rest`][Rest] ⛱️ compile. `Configuration/` is compiled
-  output; `Target/` is build output.
+  `cargo run -p Maintain -- Codegen Contract` if it is missing). [Wind][Wind] 🍃
+  keeps its own build/smoke scripts (`Source/Run.sh`,
+  `Source/prepublishOnly.sh`); [`Maintain`][Maintain] 💪🏻 owns the build, update
+  and format CLI. Builds are single-Variant through
+  `Maintain Build --Variant <name>` and `Maintain Build --Profile <name>`.
+- **Defines:** `Source/Configuration/Defines.ts` is generated from
+  [`Common`][Common] 🧑🏻‍🏭's define table and consumed by the [`Rest`][Rest] ⛱️
+  compile. `Configuration/` is compiled output; `Target/` is build output.
 - **Telemetry:** Telemetry is `OTLP`-only and dev-opt-in. The shared
   [.env.Land.Telemetry](https://github.com/CodeEditorLand/Land/tree/Current/.env.Land.Telemetry)
   configures `Pipe` (default `http://127.0.0.1:4318`), `Emit`, `Capture` and
   `Trace`; the current sample sets `Emit=false`, `Capture=false` and an empty
-  `Trace`. `Record` gates [`Mountain`][Mountain] ⛰️'s dev-log file sink. Release builds ship
-  with zero telemetry. Span timestamps are Unix-epoch nanoseconds. [Wind][Wind] 🍃
-  contributes renderer `performance.mark()` / `performance.measure()` families
-  (`land:config:*`, `land:install:*`, `land:exthost:*`, `land:<Tag>:<Message>`)
-  observed by the renderer telemetry bridge.
+  `Trace`. `Record` gates [`Mountain`][Mountain] ⛰️'s dev-log file sink. Release
+  builds ship with zero telemetry. Span timestamps are Unix-epoch nanoseconds.
+  [Wind][Wind] 🍃 contributes renderer `performance.mark()` /
+  `performance.measure()` families (`land:config:*`, `land:install:*`,
+  `land:exthost:*`, `land:<Tag>:<Message>`) observed by the renderer telemetry
+  bridge.
 - **Diagnostics:** `DisposableLeakTracker` is compiled out unless
   `__TRACK_DISPOSABLES__` is `true`; every export is a strict no-op otherwise.
   `RenderDevLog` is the buffered dev-log sink (20 entries per 100 ms window).
