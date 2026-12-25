@@ -1,4 +1,15 @@
-/** `IChannel` implementation dispatching one workbench channel through the tier and stub tables. */
+/**
+ * `IChannel` implementation dispatching one workbench channel through the tier and stub tables.
+ *
+ * ## Contract
+ *
+ * - `call(Command, Argument, CancellationToken)` answers stub-listed commands locally, then dispatches routed channels by `_ResolveTierForRoute(RoutePrefix)`: `Node` through `_InvokeViaNode` (`cocoon:request`), `WebSocket` through Mist when enabled, otherwise `MountainIPCInvoke`; `NodeDeferred` keeps Mountain first and falls back to Cocoon on `undefined`/error.
+ * - Mountain-owned native prefixes (`nativeHost`, `window`, `nativeDialog`, `dialog`) are pinned to `"Mountain"` by `_ResolveTierForRoute` even when `TierIPC`/`TierNativeHost` is `"Node"`: `nativeHost:getEnvironmentPaths`, `nativeHost:showMessageBox`, `nativeHost:getOSProperties`, `nativeHost:getOSColorScheme`, `window:getZoom`/`setZoom` and native dialogs always reach Mountain's native handlers instead of being answered `null` by Cocoon. Application channels (search, terminal, tasks, auth, model, git, storage, ...) keep their Node routing.
+ *
+ * ## Limits
+ *
+ * - Native methods are never served by Cocoon; a missing Mountain handler rejects rather than resolving `null`.
+ */
 
 import DecodeWireBytes from "../Dispatch/DecodeWireBytes.js";
 

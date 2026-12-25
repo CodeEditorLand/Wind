@@ -8,8 +8,9 @@
  * - `Fallback uses window.legacyBridge when defined`: assigns it to
  *   `window.vscode` and returns.
  * - `Fallback installs the minimal shim only when vscode is undefined`: no-op
- *   `ipcRenderer` whose `invoke` resolves `{}`, `process.platform` `"web"`;
- *   an existing `window.vscode` is never replaced.
+ *   `ipcRenderer` whose `invoke` rejects with the documented fallback error,
+ *   `process.platform` `"web"`; an existing `window.vscode` is never replaced
+ *   (it is only completed with missing members).
  * - `CreateProcess exposes browser-safe constants`: `platform`/`arch` `"web"`,
  *   `type` `"renderer"`, `execPath` `"/"`, `cwd()` `"/"`, `env` from
  *   `userEnv`, versions `node: "20.0.0"`, `electron: "0.0.0"`, `chrome` parsed
@@ -107,7 +108,9 @@ describe("Wind install pipeline", () => {
 
 		expect(VSCode.process).toEqual({ platform: "web" });
 
-		await expect(VSCode.ipcRenderer.invoke("any")).resolves.toEqual({});
+		await expect(VSCode.ipcRenderer.invoke("any")).rejects.toThrow(
+			"Wind preload fallback: no IPC bridge available",
+		);
 
 		expect(() => VSCode.ipcRenderer.on("x", () => {})).not.toThrow();
 
@@ -190,7 +193,7 @@ describe("Wind install pipeline", () => {
 			"webUtils",
 		]);
 
-		expect(Window.vscode.process.platform).toBe("web");
+		expect(Window.vscode.process.platform).toBe("darwin");
 
 		expect(Window.vscode.process.env).toEqual({ X: "1" });
 
@@ -247,7 +250,7 @@ describe("Wind install pipeline", () => {
 
 		expect(Window.polyfillInstalled).toBe(true);
 
-		expect(Window.vscode.process.platform).toBe("web");
+		expect(Window.vscode.process.platform).toBe("linux");
 
 		expect(Window.vscode.context.configuration()).toEqual({
 			arch: "arm64",

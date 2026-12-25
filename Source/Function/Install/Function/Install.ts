@@ -7,11 +7,11 @@
  *
  * - `Install() -> Promise<void>`: returns resolved when `window` is undefined or `polyfillInstalled` is set; otherwise single-flights `Run()`, sets `polyfillInstalled = true` on success, clears `Pending` on failure so a later caller retries, and never rejects.
  * - `Run()` resolves configuration via `ResolveConfiguration()`, installs `InstallDisposableLeakTracker()` when `IsLeakTrackingEnabled()`, assigns `window.preloadGlobals` and `window.vscode` (getter/setter `ipcRenderer` falling back to `window.__IPC_RENDERER__`, `process`, `context`, `webFrame`, `webUtils`, `ipcMessagePort.acquire`), then sets `window.__WIND_PRELOAD_READY__ = true`. Serving the extension-host handshake sets `globalThis.__LAND_EXTHOST_SHIM__ = true` so workbench patches know the shim cannot answer extension-host RPC.
- * - On error `Run()` marks `land:install:error`, calls `Fallback()`, and rethrows; `_Trace(Message)` records `performance.mark("land:install:<Message>")` and swallows mark failures.
+ * - On error `Run()` marks `land:install:error`, calls `Fallback()` (which completes any partially installed `window.vscode` with safe `context`/`webFrame`/`webUtils`/`ipcMessagePort` defaults so the workbench never sees `context.resolveConfiguration` undefined), and rethrows so `Install` clears its barrier for a later retry; `_Trace(Message)` records `performance.mark("land:install:<Message>")` and swallows mark failures.
  *
  * ## Limits
  *
- * - No `console.*` output; failures are observable only through performance marks, the fallback shim and a retry.
+ * - No `console.*` output; failures are observable only through performance marks, the fallback shim and a retry. The fallback context returns static safe defaults, not the real host configuration.
  * - `webFrame.setZoomLevel(level)` caches the level, writes the `--zoom-level` CSS custom property on `document.documentElement`, and forwards `window:setZoom` to Mountain when Tauri invoke is reachable; `webFrame.getZoomLevel()` returns the cached level and `webFrame.readZoomLevel()` queries `window:getZoom`. `webUtils.getPathForFile(file)` returns the host path recorded from Tauri's `tauri://drag-drop` event when its basename matches `file.name`, else `file://<name>`; `Run()` installs that listener once.
  */
 

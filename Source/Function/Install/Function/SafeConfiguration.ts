@@ -1,0 +1,166 @@
+/**
+ * # Wind/Source/Function/Install/Function/SafeConfiguration.ts: degraded sandbox configuration for a failed preload install.
+ *
+ * @module Function/Install/Function/SafeConfiguration
+ *
+ * @see {@link Function/Install/Function/Fallback} Consumer of the safe defaults
+ * @category Function
+ *
+ * ## Contract
+ *
+ * - `SafeConfiguration() -> ISandboxConfiguration`: returns a fresh FIDDEE-default configuration with the fields the desktop workbench entry reads while mounting: `product` identity, `nls` (`en`, empty messages), `colorScheme`, `profiles`, `appRoot`, `homeDir`, `logsPath`, `tmpDir`, `userDataDir`, `extensionsPath`, `builtinExtensionsPath`, `userEnv`, `windowId` and `zoomLevel`.
+ * - `userEnv.PATH` follows the host OS heuristic (`navigator.platform` contains `win`); all other paths stay POSIX-shaped defaults.
+ *
+ * ## Limits
+ *
+ * - Static defaults only: does not fetch `/product.json` or contact Mountain, so native paths and product facts are not the real host values. Used only when `Install` fails, so the workbench can still mount instead of throwing on an undefined `context.resolveConfiguration`.
+ */
+
+import type { ISandboxConfiguration } from "./CreateProcess.js";
+
+const UserDataScheme = "vscode-userdata";
+
+/** One `vscode-userdata` resource descriptor. */
+const Resource = (Path: string): { path: string; scheme: string } => ({
+	path: Path,
+
+	scheme: UserDataScheme,
+});
+
+/** The default user-data profile descriptor read by `DesktopMain`. */
+const DefaultProfile = (): Record<string, unknown> => ({
+	agentPluginsHome: Resource("/User/agent-plugins"),
+
+	cacheHome: Resource("/User/caches"),
+
+	extensionsResource: Resource("/User/extensions.json"),
+
+	globalStorageHome: Resource("/User/globalStorage"),
+
+	id: "__default__profile__",
+
+	isDefault: true,
+
+	keybindingsResource: Resource("/User/keybindings.json"),
+
+	languageModelsResource: Resource("/User/chatLanguageModels.json"),
+
+	location: Resource("/User/profiles/__default__profile__"),
+
+	mcpResource: Resource("/User/mcp.json"),
+
+	name: "Default",
+
+	promptsHome: Resource("/User/prompts"),
+
+	settingsResource: Resource("/User/settings.json"),
+
+	snippetsHome: Resource("/User/snippets"),
+
+	tasksResource: Resource("/User/tasks.json"),
+});
+
+/** Fresh degraded configuration safe to hand to the workbench entry. */
+export default (): ISandboxConfiguration => {
+	const IsWindows =
+		typeof navigator !== "undefined" &&
+		(navigator.platform || "").toLowerCase().includes("win");
+
+	return {
+		accessibilitySupport: false,
+
+		appRoot: "/Static/Application/",
+
+		autoDetectColorScheme: false,
+
+		autoDetectHighContrast: true,
+
+		backupPath: undefined,
+
+		builtinExtensionsPath: "/Static/extensions",
+
+		colorScheme: { dark: true, highContrast: false },
+
+		extensionsPath: "/tmp/.fiddee/extensions",
+
+		filesToDiff: undefined,
+
+		filesToMerge: undefined,
+
+		filesToOpenOrCreate: undefined,
+
+		filesToWait: undefined,
+
+		folderUri: undefined,
+
+		fullscreen: false,
+
+		homeDir: "/",
+
+		isInitialStartup: true,
+
+		logLevel: undefined,
+
+		loggers: [],
+
+		logsPath: "/tmp/.fiddee/logs",
+
+		nls: { language: "en", messages: [] },
+
+		os: { release: "24.0.0" },
+
+		perfMarks: [],
+
+		policiesData: undefined,
+
+		product: {
+			applicationName: "fiddee",
+
+			commit: "dev",
+
+			dataFolderName: ".fiddee",
+
+			date: new Date().toISOString(),
+
+			nameLong: "FIDDEE",
+
+			nameShort: "FIDDEE",
+
+			serverApplicationName: "fiddee-server",
+
+			urlProtocol: "fiddee",
+
+			version: "1.118.0",
+		},
+
+		profiles: {
+			all: [DefaultProfile()],
+
+			home: Resource("/User"),
+
+			profile: DefaultProfile(),
+		},
+
+		tmpDir: "/tmp",
+
+		userDataDir: "/tmp/.fiddee",
+
+		userEnv: {
+			HOME: "/",
+
+			PATH: IsWindows
+				? "C:\\Windows\\System32;C:\\Windows;C:\\Windows\\System32\\Wbem"
+				: "/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+
+			USER: "user",
+
+			VSCODE_DEV: "true",
+		},
+
+		windowId: 1,
+
+		workspace: undefined,
+
+		zoomLevel: 0,
+	};
+};
