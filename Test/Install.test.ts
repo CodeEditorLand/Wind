@@ -16,6 +16,12 @@
  *   `userEnv`, versions `node: "20.0.0"`, `electron: "0.0.0"`, `chrome` parsed
  *   from `navigator.userAgent`, no-op `on`, zeroed `getProcessMemoryInfo` when
  *   no Tauri invoke is reachable, `shellEnv` resolving `userEnv`.
+ * - `Install bridges extension-host RPC frames through Cocoon`: the
+ *   `ipcMessagePort.acquire` installed on `window.vscode` forwards the init
+ *   frame and post-handshake RPC frames to `MountainIPCInvoke`
+ *   `cocoon:extensionHostMessage`, replies Initialized, relays
+ *   `cocoon:extensionHostReply` bytes back to the workbench port, and never
+ *   sets the retired `__LAND_EXTHOST_SHIM__` marker.
  * - `Install single-flights, installs window.vscode and sets
  *   polyfillInstalled`: `window.vscode` has `ipcRenderer`/`process`/`context`/
  *   `webFrame`/`webUtils`/`ipcMessagePort`, `window.preloadGlobals` is set,

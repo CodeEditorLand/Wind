@@ -6,7 +6,7 @@
  * ## Contract
  *
  * - `Install() -> Promise<void>`: returns resolved when `window` is undefined or `polyfillInstalled` is set; otherwise single-flights `Run()`, sets `polyfillInstalled = true` on success, clears `Pending` on failure so a later caller retries, and never rejects.
- * - `Run()` resolves configuration via `ResolveConfiguration()`, installs `InstallDisposableLeakTracker()` when `IsLeakTrackingEnabled()`, assigns `window.preloadGlobals` and `window.vscode` (getter/setter `ipcRenderer` falling back to `window.__IPC_RENDERER__`, `process`, `context`, `webFrame`, `webUtils`, `ipcMessagePort.acquire`), then sets `window.__WIND_PRELOAD_READY__ = true`. Serving the extension-host handshake sets `globalThis.__LAND_EXTHOST_SHIM__ = true` so workbench patches know the shim cannot answer extension-host RPC.
+ * - `Run()` resolves configuration via `ResolveConfiguration()`, installs `InstallDisposableLeakTracker()` when `IsLeakTrackingEnabled()`, assigns `window.preloadGlobals` and `window.vscode` (getter/setter `ipcRenderer` falling back to `window.__IPC_RENDERER__`, `process`, `context`, `webFrame`, `webUtils`, `ipcMessagePort.acquire`), then sets `window.__WIND_PRELOAD_READY__ = true`. `ipcMessagePort.acquire` is the real Cocoon-backed extension-host relay, not a handshake-only stub.
  * - On error `Run()` marks `land:install:error`, calls `Fallback()` (which completes any partially installed `window.vscode` with safe `context`/`webFrame`/`webUtils`/`ipcMessagePort` defaults so the workbench never sees `context.resolveConfiguration` undefined), and rethrows so `Install` clears its barrier for a later retry; `_Trace(Message)` records `performance.mark("land:install:<Message>")` and swallows mark failures.
  *
  * ## Limits
@@ -27,6 +27,8 @@ import { CreateProcess } from "./CreateProcess.js";
 import Fallback from "./Fallback.js";
 
 import { GetPathForFile, InstallPathForFileListener } from "./PathForFile.js";
+
+import AcquireExtensionHostPort from "../../MessagePort/AcquireExtensionHostPort.js";
 
 import ResolveConfiguration from "./ResolveConfiguration.js";
 
@@ -208,66 +210,7 @@ async function Run(): Promise<void> {
 
 			webUtils: { getPathForFile: (file: File) => GetPathForFile(file) },
 
-			ipcMessagePort: {
-				acquire: (ResponseChannel: string, Nonce: string) => {
-					_Trace(`acquire:${ResponseChannel}`);
-
-					// Only the extension-host handshake is served here. The
-					// shared-process handshake is answered by the IPC renderer
-					// polyfill on
-					// `send("vscode:createSharedProcessChannelConnection", nonce)`;
-					// posting a dead port here would win the nonce race and
-					// leave the shared-process channel hanging.
-					if (
-						!ResponseChannel.includes(
-							"startExtensionHostMessagePortResult",
-						)
-					) {
-						return;
-					}
-
-					// This shim fakes the Ready/Initialized handshake and does
-					// not answer extension-host RPC; mark the shim so workbench
-					// patches (e.g. the save participant) skip RPC waits.
-					(
-						globalThis as unknown as {
-							__LAND_EXTHOST_SHIM__?: boolean;
-						}
-					).__LAND_EXTHOST_SHIM__ = true;
-
-					const { port1, port2 } = new MessageChannel();
-
-					window.postMessage(Nonce, "*", [port2]);
-
-					port1.start();
-
-					{
-						let Done = false;
-
-						port1.onmessage = (Event: MessageEvent) => {
-							if (Done) return;
-
-							const Data = Event.data;
-
-							if (
-								(Data instanceof ArrayBuffer
-									? Data.byteLength
-									: Data instanceof Uint8Array
-										? Data.byteLength
-										: 0) > 1
-							) {
-								Done = true;
-
-								port1.postMessage(new Uint8Array([1]));
-							}
-						};
-
-						setTimeout(() => {
-							port1.postMessage(new Uint8Array([2]));
-						}, 50);
-					}
-				},
-			},
+			ipcMessagePort: { acquire: AcquireExtensionHostPort },
 		};
 
 		(window as any).vscode = Globals;
