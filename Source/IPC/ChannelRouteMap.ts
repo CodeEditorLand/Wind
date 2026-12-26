@@ -83,7 +83,22 @@ export const ChannelRouteSwallow: readonly (readonly [
 		"Wind"
 	],
 	[
+		"file:cloneFile",
+		"Native",
+		"Mountain"
+	],
+	[
+		"file:copy",
+		"Native",
+		"Mountain"
+	],
+	[
 		"file:delete",
+		"Native",
+		"Mountain"
+	],
+	[
+		"file:exists",
 		"Native",
 		"Mountain"
 	],
@@ -93,12 +108,32 @@ export const ChannelRouteSwallow: readonly (readonly [
 		"Mountain"
 	],
 	[
+		"file:move",
+		"Native",
+		"Mountain"
+	],
+	[
 		"file:read",
 		"Native",
 		"Mountain"
 	],
 	[
+		"file:readFile",
+		"Native",
+		"Mountain"
+	],
+	[
 		"file:readdir",
+		"Native",
+		"Mountain"
+	],
+	[
+		"file:realpath",
+		"Native",
+		"Mountain"
+	],
+	[
+		"file:rename",
 		"Native",
 		"Mountain"
 	],
@@ -109,6 +144,11 @@ export const ChannelRouteSwallow: readonly (readonly [
 	],
 	[
 		"file:write",
+		"Native",
+		"Mountain"
+	],
+	[
+		"file:writeFile",
 		"Native",
 		"Mountain"
 	],

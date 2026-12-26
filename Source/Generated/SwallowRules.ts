@@ -51,7 +51,22 @@ export const Rules = [
 		redirectTo: "Wind"
 	},
 	{
+		pattern: "file:cloneFile",
+		action: "SWALLOW",
+		redirectTo: "Mountain"
+	},
+	{
+		pattern: "file:copy",
+		action: "SWALLOW",
+		redirectTo: "Mountain"
+	},
+	{
 		pattern: "file:delete",
+		action: "SWALLOW",
+		redirectTo: "Mountain"
+	},
+	{
+		pattern: "file:exists",
 		action: "SWALLOW",
 		redirectTo: "Mountain"
 	},
@@ -61,12 +76,32 @@ export const Rules = [
 		redirectTo: "Mountain"
 	},
 	{
+		pattern: "file:move",
+		action: "SWALLOW",
+		redirectTo: "Mountain"
+	},
+	{
 		pattern: "file:read",
 		action: "SWALLOW",
 		redirectTo: "Mountain"
 	},
 	{
+		pattern: "file:readFile",
+		action: "SWALLOW",
+		redirectTo: "Mountain"
+	},
+	{
 		pattern: "file:readdir",
+		action: "SWALLOW",
+		redirectTo: "Mountain"
+	},
+	{
+		pattern: "file:realpath",
+		action: "SWALLOW",
+		redirectTo: "Mountain"
+	},
+	{
+		pattern: "file:rename",
 		action: "SWALLOW",
 		redirectTo: "Mountain"
 	},
@@ -77,6 +112,11 @@ export const Rules = [
 	},
 	{
 		pattern: "file:write",
+		action: "SWALLOW",
+		redirectTo: "Mountain"
+	},
+	{
+		pattern: "file:writeFile",
 		action: "SWALLOW",
 		redirectTo: "Mountain"
 	},
