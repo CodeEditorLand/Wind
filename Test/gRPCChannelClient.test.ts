@@ -56,11 +56,14 @@ import {
 	EncodeGenericNotification,
 	EncodeGenericResponse,
 	Frame,
+	gRPCError,
 	gRPCStatus,
 	Unframe,
 } from "../Source/Transport/Codec.js";
 
 import { CancelledError } from "../Source/Service/Correlation.js";
+
+import { CoverageUnavailableError } from "../Source/IPC/CoverageUnavailable.js";
 
 import {
 	CreategRPCChannelClient,
@@ -72,6 +75,7 @@ import {
 	ResolvegRPCStrategy,
 	IsLoopbackgRPCEndpoint,
 	IsLoopbackgRPCHost,
+	RendererRPCError,
 	type gRPCTransport,
 } from "../Source/Service/gRPCChannelClient.js";
 
@@ -92,6 +96,14 @@ interface FakeTransportState {
 
 	SetHoldCall(Hold: boolean): void;
 
+	SetCallError(
+		Error: { Code: number; Message: string; Data?: Uint8Array } | undefined,
+	): void;
+
+	SetNotifyFailure(
+		Failure: { Status: number; Message: string } | undefined,
+	): void;
+
 	Transport: gRPCTransport;
 }
 
@@ -110,15 +122,36 @@ function CreateFakeTransport(WithOpenStream = true): FakeTransportState {
 
 	let HoldCall = false;
 
+	let CallError:
+		{ Code: number; Message: string; Data?: Uint8Array } | undefined;
+
+	let NotifyFailure: { Status: number; Message: string } | undefined;
+
 	const State: FakeTransportState = {
 		CancelCalls,
 
-		EmitStream: (EnvelopeBytes) => StreamHandler?.(EnvelopeBytes),
+		EmitStream: (EnvelopeBytes) => {
+			const Unframed = Unframe(EnvelopeBytes);
 
-		EmitWatch: (EnvelopeBytes) => WatchHandler?.(EnvelopeBytes),
+			if (Unframed) StreamHandler?.(Unframed);
+		},
+
+		EmitWatch: (EnvelopeBytes) => {
+			const Unframed = Unframe(EnvelopeBytes);
+
+			if (Unframed) WatchHandler?.(Unframed);
+		},
+
+		SetCallError: (Error) => {
+			CallError = Error;
+		},
 
 		SetHoldCall: (Hold) => {
 			HoldCall = Hold;
+		},
+
+		SetNotifyFailure: (Failure) => {
+			NotifyFailure = Failure;
 		},
 
 		StreamWrites,
@@ -135,6 +168,28 @@ function CreateFakeTransport(WithOpenStream = true): FakeTransportState {
 					if (HoldCall) return new Promise(() => {});
 
 					const Request = DecodeGenericRequest(Message);
+
+					if (CallError !== undefined) {
+						return {
+							Body: EncodeGenericResponse({
+								Error: {
+									Code: CallError.Code,
+
+									Data: CallError.Data ?? new Uint8Array(0),
+
+									Message: CallError.Message,
+								},
+
+								RequestIdentifier: Request.RequestIdentifier,
+
+								Result: new Uint8Array(0),
+							}),
+
+							Message: "",
+
+							Status: gRPCStatus.Ok,
+						};
+					}
 
 					return {
 						Body: EncodeGenericResponse({
@@ -177,6 +232,16 @@ function CreateFakeTransport(WithOpenStream = true): FakeTransportState {
 				}
 
 				if (Path === RendererNotifyPath) {
+					if (NotifyFailure !== undefined) {
+						return {
+							Body: new Uint8Array(0),
+
+							Message: NotifyFailure.Message,
+
+							Status: NotifyFailure.Status,
+						};
+					}
+
 					return {
 						Body: new Uint8Array(0),
 
@@ -212,6 +277,10 @@ function CreateFakeTransport(WithOpenStream = true): FakeTransportState {
 				};
 			},
 		},
+
+		UnaryCalls,
+
+		WatchCalls,
 	};
 
 	if (WithOpenStream) {
@@ -261,13 +330,11 @@ function CreateFakeTransport(WithOpenStream = true): FakeTransportState {
 
 						queueMicrotask(() =>
 							StreamHandler?.(
-								Frame(
-									EncodeEnvelope({
-										ChannelId: 7,
+								EncodeEnvelope({
+									ChannelId: 7,
 
-										Response,
-									}),
-								),
+									Response,
+								}),
 							),
 						);
 					}
@@ -422,6 +489,140 @@ describe("Wind RendererService gRPC client", () => {
 		expect(
 			JSON.parse(Buffer.from(Notification.Parameter).toString("utf8")),
 		).toEqual(["tree.releaseDragOperation", {}]);
+	});
+
+	it("Call surfaces RendererRPCError with the JSON-RPC code, message and structured data", async () => {
+		const Fake = CreateFakeTransport();
+
+		const Coverage =
+			"IPC coverage unavailable: method='file:move' route=Unavailable requested=Native fell_back=true reason='NoNativeHandler' confidence=Low channel=known:FileMove claim=file.move water_gap=none priority=Normal flags=0x1 gap_total=3";
+
+		const Data = Buffer.from(
+			JSON.stringify({ detail: Coverage, method: "file:move" }),
+
+			"utf8",
+		);
+
+		Fake.SetCallError({ Code: -32000, Data, Message: Coverage });
+
+		const Client = CreategRPCChannelClient({
+			Endpoint: "http://127.0.0.1:1",
+
+			Strategy: "NativeH2",
+
+			Transport: Fake.Transport,
+		});
+
+		const Failure = await Client.Call("file:move", ["/a", "/b"]).catch(
+			(Error: unknown) => Error,
+		);
+
+		expect(Failure).toBeInstanceOf(RendererRPCError);
+
+		const RPC = Failure as RendererRPCError;
+
+		expect(RPC.Code).toBe(-32000);
+
+		expect(RPC.Message).toBe(Coverage);
+
+		expect(RPC.Detail).toBe(Coverage);
+
+		expect(RPC.Method).toBe("file:move");
+
+		expect(RPC.DataJSON).toEqual({ detail: Coverage, method: "file:move" });
+
+		Fake.SetCallError({
+			Code: -32601,
+
+			Message: "Method 'missing:method' not found",
+		});
+
+		const Unknown = await Client.Call("missing:method", []).catch(
+			(Error: unknown) => Error,
+		);
+
+		expect(Unknown).toBeInstanceOf(RendererRPCError);
+
+		expect((Unknown as RendererRPCError).Code).toBe(-32601);
+
+		expect((Unknown as RendererRPCError).Message).toBe(
+			"Method 'missing:method' not found",
+		);
+
+		expect((Unknown as RendererRPCError).Detail).toBeUndefined();
+
+		expect((Unknown as RendererRPCError).Method).toBeUndefined();
+	});
+
+	it("Notify propagates a state-changing notification failure as gRPCError", async () => {
+		const Fake = CreateFakeTransport();
+
+		Fake.SetNotifyFailure({
+			Message: "Notification 'writeFile' failed: disk full",
+
+			Status: gRPCStatus.Internal,
+		});
+
+		const Client = CreategRPCChannelClient({
+			Endpoint: "http://127.0.0.1:1",
+
+			Strategy: "NativeH2",
+
+			Transport: Fake.Transport,
+		});
+
+		const Failure = await Client.Notify("writeFile", ["/a", [1]]).catch(
+			(Error: unknown) => Error,
+		);
+
+		expect(Failure).toBeInstanceOf(gRPCError);
+
+		expect((Failure as gRPCError).Status).toBe(gRPCStatus.Internal);
+
+		expect((Failure as gRPCError).message).toBe(
+			"Notification 'writeFile' failed: disk full",
+		);
+	});
+
+	it("gRPC coverage errors surface as CoverageUnavailableError through the channel bridge", async () => {
+		const Fake = CreateFakeTransport();
+
+		const Coverage =
+			"IPC coverage unavailable: method='file:move' route=Unavailable requested=Native fell_back=true reason='No native handler' confidence=Low channel=known:FileMove claim=file.move water_gap=none priority=Normal flags=0x1 gap_total=2";
+
+		Fake.SetCallError({
+			Code: -32000,
+
+			Data: Buffer.from(
+				JSON.stringify({ detail: Coverage, method: "file:move" }),
+
+				"utf8",
+			),
+
+			Message: Coverage,
+		});
+
+		const Client = CreategRPCChannelClient({
+			Endpoint: "http://127.0.0.1:1",
+
+			Strategy: "NativeH2",
+
+			Transport: Fake.Transport,
+		});
+
+		const Failure = await Client.getChannel("localFilesystem")
+			.call("move", ["/a", "/b"])
+			.catch((Error: unknown) => Error);
+
+		expect(Failure).toBeInstanceOf(CoverageUnavailableError);
+
+		expect((Failure as CoverageUnavailableError).Method).toBe("file:move");
+
+		expect((Failure as CoverageUnavailableError).Route).toBe("Unavailable");
+
+		expect((Failure as CoverageUnavailableError).GapTotal).toBe(2);
+
+		Client.dispose();
 	});
 
 	it("OpenStream multiplexes request/notification envelopes", async () => {

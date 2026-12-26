@@ -8,7 +8,6 @@ const Pattern =
 	/^IPC coverage unavailable: method='(?<Method>.*?)' route=(?<Route>\S+) requested=(?<Requested>\S+) fell_back=(?<FellBack>true|false) reason='(?<Reason>.*)' confidence=(?<Confidence>\S+) channel=(?<Channel>\S+) claim=(?<Claim>\S+) water_gap=(?<WaterGap>\S+) priority=(?<Priority>\S+) flags=0x(?<Flags>[0-9A-Fa-f]+) gap_total=(?<GapTotal>\d+)$/;
 
 export default (Message: string): CoverageUnavailableReport | null => {
-
 	const Start = Message.indexOf(Marker);
 
 	if (Start < 0) return null;

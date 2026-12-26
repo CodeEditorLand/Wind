@@ -2,11 +2,7 @@
 
 import type CoverageUnavailableReport from "./CoverageUnavailableReport.js";
 
-export default class Class
-	extends Error
-	implements CoverageUnavailableReport
-{
-
+export default class Class extends Error implements CoverageUnavailableReport {
 	/** Discriminant tag naming this error kind. */
 	readonly _tag = "CoverageUnavailableError";
 

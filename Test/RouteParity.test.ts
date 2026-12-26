@@ -30,7 +30,9 @@
  *   `RouteCatalog` shapes as the source modules.
  * - `every generated Water combination passes ValidateRoute`: all 120 valid
  *   combinations validate, only `VineGRPC`/`VineGRPCWeb` select
- *   `gRPCChannelClient`, and `LegacyEvents` stays false per combination.
+ *   `gRPCChannelClient`, and `LegacyEvents` is true only for the legacy `Sky`
+ *   workbench on a Tauri channel transport (`SelectTransport`'s contract);
+ *   every other combination retires the legacy bridge.
  * - `MUST` fail on any violation; no silent skip.
  *
  * ## Limits
@@ -426,6 +428,8 @@ describe("Wind Route parity", () => {
 
 			const Transport = Field(Block, "Transport");
 
+			const Workbench = Field(Block, "Workbench");
+
 			if (Transport === "VineGRPCWeb") Web += 1;
 
 			const Shape = {
@@ -449,7 +453,13 @@ describe("Wind Route parity", () => {
 			const gRPC =
 				Transport === "VineGRPC" || Transport === "VineGRPCWeb";
 
-			expect(Selection.LegacyEvents, Field(Block, "ID")).toBe(false);
+			const Legacy =
+				Workbench === "Sky" &&
+				(Transport === "TauriIPC" ||
+					Transport === "TauriChannel" ||
+					Transport === "TauriEvents");
+
+			expect(Selection.LegacyEvents, Field(Block, "ID")).toBe(Legacy);
 
 			if (gRPC) {
 				expect(Selection.MainProcessService, Field(Block, "ID")).toBe(

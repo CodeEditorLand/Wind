@@ -149,11 +149,22 @@ export interface TransportClassifiedRow {
 	readonly Reason: string;
 }
 
-export const ENTRY_COUNT = 2088;
+export const ENTRY_COUNT = 2121;
 
 export const CHANNEL_COUNT = 266;
 
 export const CLASSIFIED_COUNT = 3425;
+
+export const ENTRIES: readonly TransportEntryRow[] = [
+	...([] satisfies readonly TransportEntryRow[]),
+	...([] satisfies readonly TransportEntryRow[]),
+	...([] satisfies readonly TransportEntryRow[]),
+	...([] satisfies readonly TransportEntryRow[]),
+	...([] satisfies readonly TransportEntryRow[]),
+	...([] satisfies readonly TransportEntryRow[]),
+	...([] satisfies readonly TransportEntryRow[]),
+	...([] satisfies readonly TransportEntryRow[]),
+];
 
 export const CHANNELS: readonly TransportChannelRow[] = [
 	{
@@ -162,11 +173,7 @@ export const CHANNELS: readonly TransportChannelRow[] = [
 		"NumericId": 0,
 		"Kind": "Duplex",
 		"Methods": [
-			"$acceptDirtyStateChanged",
-			"$acceptEncodingChanged",
-			"$acceptModelLanguageChanged",
 			"$acceptProcessRequestLatency",
-			"$acceptReadonlyStateChanged",
 			"$activate",
 			"$activateByEvent",
 			"$canOpenUri",
@@ -174,6 +181,7 @@ export const CHANNELS: readonly TransportChannelRow[] = [
 			"$captureCustomTextEditorViewState",
 			"$clearCache",
 			"$createCommentThreadTemplate",
+			"$createContributedProfileTerminal",
 			"$createLinkPresentationWatcher",
 			"$createSession",
 			"$createSessionFromChallenges",
@@ -201,23 +209,55 @@ export const CHANNELS: readonly TransportChannelRow[] = [
 			"$provideCallHierarchyIncomingCalls",
 			"$provideCallHierarchyOutgoingCalls",
 			"$provideCanonicalUri",
+			"$provideCodeActions",
+			"$provideCodeLenses",
 			"$provideColorPresentations",
 			"$provideCommentingRanges",
+			"$provideCompletionItems",
+			"$provideDeclaration",
+			"$provideDefinition",
+			"$provideDocumentColors",
+			"$provideDocumentFormattingEdits",
+			"$provideDocumentHighlights",
+			"$provideDocumentLinks",
 			"$provideDocumentOnDropEdits",
+			"$provideDocumentRangeFormattingEdits",
+			"$provideDocumentRangeSemanticTokens",
 			"$provideDocumentRangesFormattingEdits",
+			"$provideDocumentSemanticTokens",
+			"$provideDocumentSymbols",
+			"$provideEvaluatableExpression",
 			"$provideFileDecoration",
 			"$provideFileSearchResults",
+			"$provideFoldingRanges",
+			"$provideHover",
+			"$provideImplementation",
+			"$provideInlayHints",
 			"$provideInlineCompletions",
+			"$provideInlineValues",
 			"$provideKernelSourceActions",
+			"$provideLinkedEditingRanges",
+			"$provideLinks",
 			"$provideMultiDocumentHighlights",
+			"$provideNewSymbolNames",
+			"$provideOnTypeFormattingEdits",
 			"$providePasteEdits",
+			"$provideReferences",
+			"$provideRenameEdits",
+			"$provideSelectionRanges",
 			"$provideShare",
+			"$provideSignatureHelp",
+			"$provideStructuralDiff",
+			"$provideTerminalCompletions",
+			"$provideTerminalQuickFixes",
 			"$provideTextDocumentContent",
 			"$provideTextSearchResults",
 			"$provideTreeChildren",
+			"$provideTypeDefinition",
 			"$provideTypeHierarchySubtypes",
 			"$provideTypeHierarchySupertypes",
 			"$provideVariables",
+			"$provideWorkspaceSymbols",
 			"$readProfile",
 			"$registerDynamicAuthProvider",
 			"$registerXaaAuthProvider",
@@ -486,11 +526,13 @@ export const CHANNELS: readonly TransportChannelRow[] = [
 			"$acceptDidDeleteFiles",
 			"$acceptDidExecuteCommand",
 			"$acceptDidRenameFiles",
+			"$acceptDirtyStateChanged",
 			"$acceptDocumentAndEditorsDelta",
 			"$acceptEditorTabModel",
 			"$acceptEditorViewColumns",
 			"$acceptEditorVisibleRangesChanged",
 			"$acceptEmbeddingModels",
+			"$acceptEncodingChanged",
 			"$acceptExecutedTerminalCommand",
 			"$acceptInlineCompletionsUnificationState",
 			"$acceptKernelMessageFromRenderer",
@@ -500,6 +542,7 @@ export const CHANNELS: readonly TransportChannelRow[] = [
 			"$acceptMarkersChange",
 			"$acceptModelAdded",
 			"$acceptModelChanged",
+			"$acceptModelLanguageChanged",
 			"$acceptModelRemoved",
 			"$acceptModelSaved",
 			"$acceptNotebookAssociation",
@@ -509,6 +552,7 @@ export const CHANNELS: readonly TransportChannelRow[] = [
 			"$acceptProcessRequestInitialCwd",
 			"$acceptProcessResize",
 			"$acceptProcessShutdown",
+			"$acceptReadonlyStateChanged",
 			"$acceptSourceControlDiffInformation",
 			"$acceptStaticEntries",
 			"$acceptSyntaxHighlightingThemeChanged",
@@ -25686,7 +25730,7 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	}
 ];
 
-export const ENTRIES_0: readonly TransportEntryRow[] = [
+export const ENTRIES_0 = [
 	{
 		"ID": "IPC/cocoon:extensionHostMessage",
 		"Kind": "ChannelCall",
@@ -33154,10 +33198,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"GrpcWeb",
 			"GrpcNative"
 		]
-	}
-];
-
-export const ENTRIES_1: readonly TransportEntryRow[] = [
+	},
 	{
 		"ID": "IPC/commands:executeCommand",
 		"Kind": "ChannelCall",
@@ -33309,7 +33350,10 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"GrpcWeb",
 			"GrpcNative"
 		]
-	},
+	}
+];
+
+export const ENTRIES_1 = [
 	{
 		"ID": "IPC/commands:unregisterCommand",
 		"Kind": "ChannelCall",
@@ -40697,10 +40741,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"GrpcWeb",
 			"GrpcNative"
 		]
-	}
-];
-
-export const ENTRIES_2: readonly TransportEntryRow[] = [
+	},
 	{
 		"ID": "IPC/nativeHost:onDidChangeMaximizeState",
 		"Kind": "ChannelCall",
@@ -40980,7 +41021,10 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"GrpcWeb",
 			"GrpcNative"
 		]
-	},
+	}
+];
+
+export const ENTRIES_2 = [
 	{
 		"ID": "IPC/nativeHost:positionWindow",
 		"Kind": "ChannelCall",
@@ -47821,10 +47865,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"GrpcWeb",
 			"GrpcNative"
 		]
-	}
-];
-
-export const ENTRIES_3: readonly TransportEntryRow[] = [
+	},
 	{
 		"ID": "SkyEvent/sky://webview/create",
 		"Kind": "Event",
@@ -48229,7 +48270,10 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"GrpcWeb",
 			"GrpcNative"
 		]
-	},
+	}
+];
+
+export const ENTRIES_3 = [
 	{
 		"ID": "SkyEvent/sky://workspaces/changed",
 		"Kind": "Event",
@@ -50401,8 +50445,8 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 		"Transports": ["GrpcNative", "GrpcWeb"]
 	},
 	{
-		"ID": "Reverse/$acceptDirtyStateChanged/Request",
-		"Kind": "ChannelCall",
+		"ID": "Reverse/$acceptDirtyStateChanged/Notification",
+		"Kind": "ChannelEvent",
 		"Direction": "Bidirectional",
 		"Wire": "GrpcNative",
 		"Shape": {
@@ -50569,8 +50613,8 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 		"Transports": ["GrpcNative", "GrpcWeb"]
 	},
 	{
-		"ID": "Reverse/$acceptEncodingChanged/Request",
-		"Kind": "ChannelCall",
+		"ID": "Reverse/$acceptEncodingChanged/Notification",
+		"Kind": "ChannelEvent",
 		"Direction": "Bidirectional",
 		"Wire": "GrpcNative",
 		"Shape": {
@@ -50849,8 +50893,8 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 		"Transports": ["GrpcNative", "GrpcWeb"]
 	},
 	{
-		"ID": "Reverse/$acceptModelLanguageChanged/Request",
-		"Kind": "ChannelCall",
+		"ID": "Reverse/$acceptModelLanguageChanged/Notification",
+		"Kind": "ChannelEvent",
 		"Direction": "Bidirectional",
 		"Wire": "GrpcNative",
 		"Shape": {
@@ -51157,8 +51201,8 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 		"Transports": ["GrpcNative", "GrpcWeb"]
 	},
 	{
-		"ID": "Reverse/$acceptReadonlyStateChanged/Request",
-		"Kind": "ChannelCall",
+		"ID": "Reverse/$acceptReadonlyStateChanged/Notification",
+		"Kind": "ChannelEvent",
 		"Direction": "Bidirectional",
 		"Wire": "GrpcNative",
 		"Shape": {
@@ -52330,6 +52374,38 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Wire": "$createCommentThreadTemplate",
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$createCommentThreadTemplate"
+		},
+		"ChannelId": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["GrpcNative", "GrpcWeb"]
+	},
+	{
+		"ID": "Reverse/$createContributedProfileTerminal/Request",
+		"Kind": "ChannelCall",
+		"Direction": "Bidirectional",
+		"Wire": "GrpcNative",
+		"Shape": {
+			"Name": "ExtHostTerminalService",
+			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostTerminalServiceShape",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostTerminalService",
+			"Interface": "ExtHostTerminalServiceShape"
+		},
+		"Handler": {
+			"Wire": "$createContributedProfileTerminal",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "$createContributedProfileTerminal"
+		},
+		"EffectClaim": {
+			"Domain": "Terminal",
+			"Method": "$terminal:createContributedProfileTerminal"
 		},
 		"ChannelId": "Reverse",
 		"Cancellation": {
@@ -54489,6 +54565,70 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 		"Transports": ["GrpcNative", "GrpcWeb"]
 	},
 	{
+		"ID": "Reverse/$provideCodeActions/Request",
+		"Kind": "ChannelCall",
+		"Direction": "Bidirectional",
+		"Wire": "GrpcNative",
+		"Shape": {
+			"Name": "ExtHostLanguageFeatures",
+			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostLanguageFeatures",
+			"Interface": "ExtHostLanguageFeaturesShape"
+		},
+		"Handler": {
+			"Wire": "$provideCodeActions",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "$provideCodeActions"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "provideCodeActions"
+		},
+		"ChannelId": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["GrpcNative", "GrpcWeb"]
+	},
+	{
+		"ID": "Reverse/$provideCodeLenses/Request",
+		"Kind": "ChannelCall",
+		"Direction": "Bidirectional",
+		"Wire": "GrpcNative",
+		"Shape": {
+			"Name": "ExtHostLanguageFeatures",
+			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostLanguageFeatures",
+			"Interface": "ExtHostLanguageFeaturesShape"
+		},
+		"Handler": {
+			"Wire": "$provideCodeLenses",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "$provideCodeLenses"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "provideCodeLenses"
+		},
+		"ChannelId": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["GrpcNative", "GrpcWeb"]
+	},
+	{
 		"ID": "Reverse/$provideColorPresentations/Request",
 		"Kind": "ChannelCall",
 		"Direction": "Bidirectional",
@@ -54549,6 +54689,230 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 		"Transports": ["GrpcNative", "GrpcWeb"]
 	},
 	{
+		"ID": "Reverse/$provideCompletionItems/Request",
+		"Kind": "ChannelCall",
+		"Direction": "Bidirectional",
+		"Wire": "GrpcNative",
+		"Shape": {
+			"Name": "ExtHostLanguageFeatures",
+			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostLanguageFeatures",
+			"Interface": "ExtHostLanguageFeaturesShape"
+		},
+		"Handler": {
+			"Wire": "$provideCompletionItems",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "$provideCompletionItems"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "provideCompletionItems"
+		},
+		"ChannelId": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["GrpcNative", "GrpcWeb"]
+	},
+	{
+		"ID": "Reverse/$provideDeclaration/Request",
+		"Kind": "ChannelCall",
+		"Direction": "Bidirectional",
+		"Wire": "GrpcNative",
+		"Shape": {
+			"Name": "ExtHostLanguageFeatures",
+			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostLanguageFeatures",
+			"Interface": "ExtHostLanguageFeaturesShape"
+		},
+		"Handler": {
+			"Wire": "$provideDeclaration",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "$provideDeclaration"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "provideDeclaration"
+		},
+		"ChannelId": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["GrpcNative", "GrpcWeb"]
+	},
+	{
+		"ID": "Reverse/$provideDefinition/Request",
+		"Kind": "ChannelCall",
+		"Direction": "Bidirectional",
+		"Wire": "GrpcNative",
+		"Shape": {
+			"Name": "ExtHostLanguageFeatures",
+			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostLanguageFeatures",
+			"Interface": "ExtHostLanguageFeaturesShape"
+		},
+		"Handler": {
+			"Wire": "$provideDefinition",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "$provideDefinition"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "provideDefinition"
+		},
+		"ChannelId": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["GrpcNative", "GrpcWeb"]
+	},
+	{
+		"ID": "Reverse/$provideDocumentColors/Request",
+		"Kind": "ChannelCall",
+		"Direction": "Bidirectional",
+		"Wire": "GrpcNative",
+		"Shape": {
+			"Name": "ExtHostLanguageFeatures",
+			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostLanguageFeatures",
+			"Interface": "ExtHostLanguageFeaturesShape"
+		},
+		"Handler": {
+			"Wire": "$provideDocumentColors",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "$provideDocumentColors"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "provideDocumentColors"
+		},
+		"ChannelId": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["GrpcNative", "GrpcWeb"]
+	},
+	{
+		"ID": "Reverse/$provideDocumentFormattingEdits/Request",
+		"Kind": "ChannelCall",
+		"Direction": "Bidirectional",
+		"Wire": "GrpcNative",
+		"Shape": {
+			"Name": "ExtHostLanguageFeatures",
+			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostLanguageFeatures",
+			"Interface": "ExtHostLanguageFeaturesShape"
+		},
+		"Handler": {
+			"Wire": "$provideDocumentFormattingEdits",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "$provideDocumentFormattingEdits"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "provideDocumentFormattingEdits"
+		},
+		"ChannelId": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["GrpcNative", "GrpcWeb"]
+	},
+	{
+		"ID": "Reverse/$provideDocumentHighlights/Request",
+		"Kind": "ChannelCall",
+		"Direction": "Bidirectional",
+		"Wire": "GrpcNative",
+		"Shape": {
+			"Name": "ExtHostLanguageFeatures",
+			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostLanguageFeatures",
+			"Interface": "ExtHostLanguageFeaturesShape"
+		},
+		"Handler": {
+			"Wire": "$provideDocumentHighlights",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "$provideDocumentHighlights"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "provideDocumentHighlights"
+		},
+		"ChannelId": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["GrpcNative", "GrpcWeb"]
+	},
+	{
+		"ID": "Reverse/$provideDocumentLinks/Request",
+		"Kind": "ChannelCall",
+		"Direction": "Bidirectional",
+		"Wire": "GrpcNative",
+		"Shape": {
+			"Name": "ExtHostLanguageFeatures",
+			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostLanguageFeatures",
+			"Interface": "ExtHostLanguageFeaturesShape"
+		},
+		"Handler": {
+			"Wire": "$provideDocumentLinks",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "$provideDocumentLinks"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "provideDocumentLinks"
+		},
+		"ChannelId": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["GrpcNative", "GrpcWeb"]
+	},
+	{
 		"ID": "Reverse/$provideDocumentOnDropEdits/Request",
 		"Kind": "ChannelCall",
 		"Direction": "Bidirectional",
@@ -54581,6 +54945,70 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 		"Transports": ["GrpcNative", "GrpcWeb"]
 	},
 	{
+		"ID": "Reverse/$provideDocumentRangeFormattingEdits/Request",
+		"Kind": "ChannelCall",
+		"Direction": "Bidirectional",
+		"Wire": "GrpcNative",
+		"Shape": {
+			"Name": "ExtHostLanguageFeatures",
+			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostLanguageFeatures",
+			"Interface": "ExtHostLanguageFeaturesShape"
+		},
+		"Handler": {
+			"Wire": "$provideDocumentRangeFormattingEdits",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "$provideDocumentRangeFormattingEdits"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "provideDocumentRangeFormattingEdits"
+		},
+		"ChannelId": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["GrpcNative", "GrpcWeb"]
+	},
+	{
+		"ID": "Reverse/$provideDocumentRangeSemanticTokens/Request",
+		"Kind": "ChannelCall",
+		"Direction": "Bidirectional",
+		"Wire": "GrpcNative",
+		"Shape": {
+			"Name": "ExtHostLanguageFeatures",
+			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostLanguageFeatures",
+			"Interface": "ExtHostLanguageFeaturesShape"
+		},
+		"Handler": {
+			"Wire": "$provideDocumentRangeSemanticTokens",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "$provideDocumentRangeSemanticTokens"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "provideDocumentRangeSemanticTokens"
+		},
+		"ChannelId": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["GrpcNative", "GrpcWeb"]
+	},
+	{
 		"ID": "Reverse/$provideDocumentRangesFormattingEdits/Request",
 		"Kind": "ChannelCall",
 		"Direction": "Bidirectional",
@@ -54602,6 +55030,102 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 		"EffectClaim": {
 			"Domain": "MainThread",
 			"Method": "provideDocumentRangesFormattingEdits"
+		},
+		"ChannelId": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["GrpcNative", "GrpcWeb"]
+	},
+	{
+		"ID": "Reverse/$provideDocumentSemanticTokens/Request",
+		"Kind": "ChannelCall",
+		"Direction": "Bidirectional",
+		"Wire": "GrpcNative",
+		"Shape": {
+			"Name": "ExtHostLanguageFeatures",
+			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostLanguageFeatures",
+			"Interface": "ExtHostLanguageFeaturesShape"
+		},
+		"Handler": {
+			"Wire": "$provideDocumentSemanticTokens",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "$provideDocumentSemanticTokens"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "provideDocumentSemanticTokens"
+		},
+		"ChannelId": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["GrpcNative", "GrpcWeb"]
+	},
+	{
+		"ID": "Reverse/$provideDocumentSymbols/Request",
+		"Kind": "ChannelCall",
+		"Direction": "Bidirectional",
+		"Wire": "GrpcNative",
+		"Shape": {
+			"Name": "ExtHostLanguageFeatures",
+			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostLanguageFeatures",
+			"Interface": "ExtHostLanguageFeaturesShape"
+		},
+		"Handler": {
+			"Wire": "$provideDocumentSymbols",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "$provideDocumentSymbols"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "provideDocumentSymbols"
+		},
+		"ChannelId": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["GrpcNative", "GrpcWeb"]
+	},
+	{
+		"ID": "Reverse/$provideEvaluatableExpression/Request",
+		"Kind": "ChannelCall",
+		"Direction": "Bidirectional",
+		"Wire": "GrpcNative",
+		"Shape": {
+			"Name": "ExtHostLanguageFeatures",
+			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostLanguageFeatures",
+			"Interface": "ExtHostLanguageFeaturesShape"
+		},
+		"Handler": {
+			"Wire": "$provideEvaluatableExpression",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "$provideEvaluatableExpression"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "provideEvaluatableExpression"
 		},
 		"ChannelId": "Reverse",
 		"Cancellation": {
@@ -54669,6 +55193,134 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 		"Transports": ["GrpcNative", "GrpcWeb"]
 	},
 	{
+		"ID": "Reverse/$provideFoldingRanges/Request",
+		"Kind": "ChannelCall",
+		"Direction": "Bidirectional",
+		"Wire": "GrpcNative",
+		"Shape": {
+			"Name": "ExtHostLanguageFeatures",
+			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostLanguageFeatures",
+			"Interface": "ExtHostLanguageFeaturesShape"
+		},
+		"Handler": {
+			"Wire": "$provideFoldingRanges",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "$provideFoldingRanges"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "provideFoldingRanges"
+		},
+		"ChannelId": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["GrpcNative", "GrpcWeb"]
+	},
+	{
+		"ID": "Reverse/$provideHover/Request",
+		"Kind": "ChannelCall",
+		"Direction": "Bidirectional",
+		"Wire": "GrpcNative",
+		"Shape": {
+			"Name": "ExtHostLanguageFeatures",
+			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostLanguageFeatures",
+			"Interface": "ExtHostLanguageFeaturesShape"
+		},
+		"Handler": {
+			"Wire": "$provideHover",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "$provideHover"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "provideHover"
+		},
+		"ChannelId": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["GrpcNative", "GrpcWeb"]
+	},
+	{
+		"ID": "Reverse/$provideImplementation/Request",
+		"Kind": "ChannelCall",
+		"Direction": "Bidirectional",
+		"Wire": "GrpcNative",
+		"Shape": {
+			"Name": "ExtHostLanguageFeatures",
+			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostLanguageFeatures",
+			"Interface": "ExtHostLanguageFeaturesShape"
+		},
+		"Handler": {
+			"Wire": "$provideImplementation",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "$provideImplementation"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "provideImplementation"
+		},
+		"ChannelId": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["GrpcNative", "GrpcWeb"]
+	},
+	{
+		"ID": "Reverse/$provideInlayHints/Request",
+		"Kind": "ChannelCall",
+		"Direction": "Bidirectional",
+		"Wire": "GrpcNative",
+		"Shape": {
+			"Name": "ExtHostLanguageFeatures",
+			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostLanguageFeatures",
+			"Interface": "ExtHostLanguageFeaturesShape"
+		},
+		"Handler": {
+			"Wire": "$provideInlayHints",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "$provideInlayHints"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "provideInlayHints"
+		},
+		"ChannelId": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["GrpcNative", "GrpcWeb"]
+	},
+	{
 		"ID": "Reverse/$provideInlineCompletions/Request",
 		"Kind": "ChannelCall",
 		"Direction": "Bidirectional",
@@ -54697,6 +55349,38 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 		"Transports": ["GrpcNative", "GrpcWeb"]
 	},
 	{
+		"ID": "Reverse/$provideInlineValues/Request",
+		"Kind": "ChannelCall",
+		"Direction": "Bidirectional",
+		"Wire": "GrpcNative",
+		"Shape": {
+			"Name": "ExtHostLanguageFeatures",
+			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostLanguageFeatures",
+			"Interface": "ExtHostLanguageFeaturesShape"
+		},
+		"Handler": {
+			"Wire": "$provideInlineValues",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "$provideInlineValues"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "provideInlineValues"
+		},
+		"ChannelId": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["GrpcNative", "GrpcWeb"]
+	},
+	{
 		"ID": "Reverse/$provideKernelSourceActions/Request",
 		"Kind": "ChannelCall",
 		"Direction": "Bidirectional",
@@ -54714,6 +55398,70 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Wire": "$provideKernelSourceActions",
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$provideKernelSourceActions"
+		},
+		"ChannelId": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["GrpcNative", "GrpcWeb"]
+	},
+	{
+		"ID": "Reverse/$provideLinkedEditingRanges/Request",
+		"Kind": "ChannelCall",
+		"Direction": "Bidirectional",
+		"Wire": "GrpcNative",
+		"Shape": {
+			"Name": "ExtHostLanguageFeatures",
+			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostLanguageFeatures",
+			"Interface": "ExtHostLanguageFeaturesShape"
+		},
+		"Handler": {
+			"Wire": "$provideLinkedEditingRanges",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "$provideLinkedEditingRanges"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "provideLinkedEditingRanges"
+		},
+		"ChannelId": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["GrpcNative", "GrpcWeb"]
+	},
+	{
+		"ID": "Reverse/$provideLinks/Request",
+		"Kind": "ChannelCall",
+		"Direction": "Bidirectional",
+		"Wire": "GrpcNative",
+		"Shape": {
+			"Name": "ExtHostTerminalService",
+			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostTerminalServiceShape",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostTerminalService",
+			"Interface": "ExtHostTerminalServiceShape"
+		},
+		"Handler": {
+			"Wire": "$provideLinks",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "$provideLinks"
+		},
+		"EffectClaim": {
+			"Domain": "Terminal",
+			"Method": "$terminal:provideLinks"
 		},
 		"ChannelId": "Reverse",
 		"Cancellation": {
@@ -54757,6 +55505,70 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 		"Transports": ["GrpcNative", "GrpcWeb"]
 	},
 	{
+		"ID": "Reverse/$provideNewSymbolNames/Request",
+		"Kind": "ChannelCall",
+		"Direction": "Bidirectional",
+		"Wire": "GrpcNative",
+		"Shape": {
+			"Name": "ExtHostLanguageFeatures",
+			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostLanguageFeatures",
+			"Interface": "ExtHostLanguageFeaturesShape"
+		},
+		"Handler": {
+			"Wire": "$provideNewSymbolNames",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "$provideNewSymbolNames"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "provideNewSymbolNames"
+		},
+		"ChannelId": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["GrpcNative", "GrpcWeb"]
+	},
+	{
+		"ID": "Reverse/$provideOnTypeFormattingEdits/Request",
+		"Kind": "ChannelCall",
+		"Direction": "Bidirectional",
+		"Wire": "GrpcNative",
+		"Shape": {
+			"Name": "ExtHostLanguageFeatures",
+			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostLanguageFeatures",
+			"Interface": "ExtHostLanguageFeaturesShape"
+		},
+		"Handler": {
+			"Wire": "$provideOnTypeFormattingEdits",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "$provideOnTypeFormattingEdits"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "provideOnTypeFormattingEdits"
+		},
+		"ChannelId": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["GrpcNative", "GrpcWeb"]
+	},
+	{
 		"ID": "Reverse/$providePasteEdits/Request",
 		"Kind": "ChannelCall",
 		"Direction": "Bidirectional",
@@ -54778,6 +55590,102 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 		"EffectClaim": {
 			"Domain": "MainThread",
 			"Method": "providePasteEdits"
+		},
+		"ChannelId": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["GrpcNative", "GrpcWeb"]
+	},
+	{
+		"ID": "Reverse/$provideReferences/Request",
+		"Kind": "ChannelCall",
+		"Direction": "Bidirectional",
+		"Wire": "GrpcNative",
+		"Shape": {
+			"Name": "ExtHostLanguageFeatures",
+			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostLanguageFeatures",
+			"Interface": "ExtHostLanguageFeaturesShape"
+		},
+		"Handler": {
+			"Wire": "$provideReferences",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "$provideReferences"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "provideReferences"
+		},
+		"ChannelId": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["GrpcNative", "GrpcWeb"]
+	},
+	{
+		"ID": "Reverse/$provideRenameEdits/Request",
+		"Kind": "ChannelCall",
+		"Direction": "Bidirectional",
+		"Wire": "GrpcNative",
+		"Shape": {
+			"Name": "ExtHostLanguageFeatures",
+			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostLanguageFeatures",
+			"Interface": "ExtHostLanguageFeaturesShape"
+		},
+		"Handler": {
+			"Wire": "$provideRenameEdits",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "$provideRenameEdits"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "provideRenameEdits"
+		},
+		"ChannelId": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["GrpcNative", "GrpcWeb"]
+	},
+	{
+		"ID": "Reverse/$provideSelectionRanges/Request",
+		"Kind": "ChannelCall",
+		"Direction": "Bidirectional",
+		"Wire": "GrpcNative",
+		"Shape": {
+			"Name": "ExtHostLanguageFeatures",
+			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostLanguageFeatures",
+			"Interface": "ExtHostLanguageFeaturesShape"
+		},
+		"Handler": {
+			"Wire": "$provideSelectionRanges",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "$provideSelectionRanges"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "provideSelectionRanges"
 		},
 		"ChannelId": "Reverse",
 		"Cancellation": {
@@ -54816,6 +55724,137 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 		"Owner": "ExtHostMain",
 		"Transports": ["GrpcNative", "GrpcWeb"]
 	},
+	{
+		"ID": "Reverse/$provideSignatureHelp/Request",
+		"Kind": "ChannelCall",
+		"Direction": "Bidirectional",
+		"Wire": "GrpcNative",
+		"Shape": {
+			"Name": "ExtHostLanguageFeatures",
+			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostLanguageFeatures",
+			"Interface": "ExtHostLanguageFeaturesShape"
+		},
+		"Handler": {
+			"Wire": "$provideSignatureHelp",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "$provideSignatureHelp"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "provideSignatureHelp"
+		},
+		"ChannelId": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["GrpcNative", "GrpcWeb"]
+	},
+	{
+		"ID": "Reverse/$provideStructuralDiff/Request",
+		"Kind": "ChannelCall",
+		"Direction": "Bidirectional",
+		"Wire": "GrpcNative",
+		"Shape": {
+			"Name": "ExtHostLanguageFeatures",
+			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostLanguageFeatures",
+			"Interface": "ExtHostLanguageFeaturesShape"
+		},
+		"Handler": {
+			"Wire": "$provideStructuralDiff",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "$provideStructuralDiff"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "provideStructuralDiff"
+		},
+		"ChannelId": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["GrpcNative", "GrpcWeb"]
+	},
+	{
+		"ID": "Reverse/$provideTerminalCompletions/Request",
+		"Kind": "ChannelCall",
+		"Direction": "Bidirectional",
+		"Wire": "GrpcNative",
+		"Shape": {
+			"Name": "ExtHostTerminalService",
+			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostTerminalServiceShape",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostTerminalService",
+			"Interface": "ExtHostTerminalServiceShape"
+		},
+		"Handler": {
+			"Wire": "$provideTerminalCompletions",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "$provideTerminalCompletions"
+		},
+		"EffectClaim": {
+			"Domain": "Terminal",
+			"Method": "$terminal:provideTerminalCompletions"
+		},
+		"ChannelId": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["GrpcNative", "GrpcWeb"]
+	},
+	{
+		"ID": "Reverse/$provideTerminalQuickFixes/Request",
+		"Kind": "ChannelCall",
+		"Direction": "Bidirectional",
+		"Wire": "GrpcNative",
+		"Shape": {
+			"Name": "ExtHostTerminalService",
+			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostTerminalServiceShape",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostTerminalService",
+			"Interface": "ExtHostTerminalServiceShape"
+		},
+		"Handler": {
+			"Wire": "$provideTerminalQuickFixes",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "$provideTerminalQuickFixes"
+		},
+		"EffectClaim": {
+			"Domain": "Terminal",
+			"Method": "$terminal:provideTerminalQuickFixes"
+		},
+		"ChannelId": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["GrpcNative", "GrpcWeb"]
+	}
+];
+
+export const ENTRIES_4 = [
 	{
 		"ID": "Reverse/$provideTextDocumentContent/Request",
 		"Kind": "ChannelCall",
@@ -54890,6 +55929,38 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Wire": "$provideTreeChildren",
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$provideTreeChildren"
+		},
+		"ChannelId": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["GrpcNative", "GrpcWeb"]
+	},
+	{
+		"ID": "Reverse/$provideTypeDefinition/Request",
+		"Kind": "ChannelCall",
+		"Direction": "Bidirectional",
+		"Wire": "GrpcNative",
+		"Shape": {
+			"Name": "ExtHostLanguageFeatures",
+			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostLanguageFeatures",
+			"Interface": "ExtHostLanguageFeaturesShape"
+		},
+		"Handler": {
+			"Wire": "$provideTypeDefinition",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "$provideTypeDefinition"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "provideTypeDefinition"
 		},
 		"ChannelId": "Reverse",
 		"Cancellation": {
@@ -54982,6 +56053,38 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Wire": "$provideVariables",
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$provideVariables"
+		},
+		"ChannelId": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["GrpcNative", "GrpcWeb"]
+	},
+	{
+		"ID": "Reverse/$provideWorkspaceSymbols/Request",
+		"Kind": "ChannelCall",
+		"Direction": "Bidirectional",
+		"Wire": "GrpcNative",
+		"Shape": {
+			"Name": "ExtHostLanguageFeatures",
+			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostLanguageFeaturesShape",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostLanguageFeatures",
+			"Interface": "ExtHostLanguageFeaturesShape"
+		},
+		"Handler": {
+			"Wire": "$provideWorkspaceSymbols",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "$provideWorkspaceSymbols"
+		},
+		"EffectClaim": {
+			"Domain": "MainThread",
+			"Method": "provideWorkspaceSymbols"
 		},
 		"ChannelId": "Reverse",
 		"Cancellation": {
@@ -55131,10 +56234,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "ExtHostMain",
 		"Transports": ["GrpcNative", "GrpcWeb"]
-	}
-];
-
-export const ENTRIES_4: readonly TransportEntryRow[] = [
+	},
 	{
 		"ID": "Reverse/$releaseCodeActions/Notification",
 		"Kind": "ChannelEvent",
@@ -62230,7 +63330,10 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "ExtHostMain",
 		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
+	}
+];
+
+export const ENTRIES_5 = [
 	{
 		"ID": "Reverse/ExtHostSCM$provideSecondaryOriginalResource/Request",
 		"Kind": "ChannelCall",
@@ -62454,10 +63557,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "ExtHostMain",
 		"Transports": ["GrpcNative", "GrpcWeb"]
-	}
-];
-
-export const ENTRIES_5: readonly TransportEntryRow[] = [
+	},
 	{
 		"ID": "Reverse/ExtHostStatusBar$ProvideStatusbarTooltip/Request",
 		"Kind": "ChannelCall",
@@ -69725,7 +70825,10 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "Tauri",
 		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
+	}
+];
+
+export const ENTRIES_6 = [
 	{
 		"ID": "Water/Dispatch/ExtHostRPC/MainThreadChatAgentsShape2/$provideInstructions",
 		"Kind": "ChannelCall",
@@ -69809,10 +70912,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "Tauri",
 		"Transports": ["GrpcNative", "GrpcWeb"]
-	}
-];
-
-export const ENTRIES_6: readonly TransportEntryRow[] = [
+	},
 	{
 		"ID": "Water/Dispatch/ExtHostRPC/MainThreadChatAgentsShape2/$provideSlashCommands",
 		"Kind": "ChannelCall",
@@ -77068,10 +78168,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "Tauri",
 		"Transports": ["GrpcNative", "GrpcWeb"]
-	}
-];
-
-export const ENTRIES_7: readonly TransportEntryRow[] = [
+	},
 	{
 		"ID": "Water/Dispatch/ExtHostRPC/MainThreadLoggerShape/$log",
 		"Kind": "ChannelCall",
@@ -77127,7 +78224,10 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "Tauri",
 		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
+	}
+];
+
+export const ENTRIES_7 = [
 	{
 		"ID": "Water/Dispatch/ExtHostRPC/MainThreadLoggerShape/$setVisibility",
 		"Kind": "ChannelCall",
@@ -84336,15 +85436,4 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 		"Owner": "Tauri",
 		"Transports": ["GrpcNative", "GrpcWeb"]
 	}
-];
-
-export const ENTRIES: readonly TransportEntryRow[] = [
-	...ENTRIES_0,
-	...ENTRIES_1,
-	...ENTRIES_2,
-	...ENTRIES_3,
-	...ENTRIES_4,
-	...ENTRIES_5,
-	...ENTRIES_6,
-	...ENTRIES_7,
 ];
