@@ -3,7 +3,6 @@
 import type FramedMessage from "./FramedMessage.js";
 
 export default (Bytes: Uint8Array): FramedMessage | undefined => {
-
 	if (Bytes.length < 5) return undefined;
 
 	const Flag = Bytes[0]!;

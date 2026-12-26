@@ -14,7 +14,6 @@ export default (
 
 	Response: Response,
 ): { Status: number; Message: string } => {
-
 	if (Frames.Trailers.length > 0) {
 		return DecodegRPCWebTrailers(
 			Frames.Trailers[Frames.Trailers.length - 1]!,
@@ -28,7 +27,6 @@ export default (
 
 		return End.Error === undefined
 			? { Message: "", Status: gRPCStatus.Ok }
-
 			: {
 					Message: End.Error.Message,
 

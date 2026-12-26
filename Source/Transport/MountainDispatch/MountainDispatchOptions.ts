@@ -3,7 +3,6 @@
 import type { CancellationTokenLike } from "../../Service/Correlation.js";
 
 export default interface Interface {
-
 	readonly Signal?: AbortSignal;
 
 	readonly Token?: CancellationTokenLike;

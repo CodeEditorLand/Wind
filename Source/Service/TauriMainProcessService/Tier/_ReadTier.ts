@@ -9,6 +9,5 @@
 import { TierOf, WindRoute } from "../../../Configuration/Route.js";
 
 export default (Name: string): string | undefined => {
-
 	return TierOf(WindRoute, Name);
 };

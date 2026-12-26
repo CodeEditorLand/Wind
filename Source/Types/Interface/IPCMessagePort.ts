@@ -18,7 +18,6 @@
  * Message port acquisition surface used by VS Code's `acquirePort()` handshake.
  */
 export default interface Interface {
-
 	/** Create the port and post it to the window under `nonce`. */
 	readonly acquire: (responseChannel: string, nonce: string) => void;
 }

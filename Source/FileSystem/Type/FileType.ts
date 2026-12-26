@@ -15,7 +15,6 @@
  */
 
 enum Enum {
-
 	/** Entry kind is unknown. */
 	Unknown = 0,
 

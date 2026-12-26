@@ -3,7 +3,6 @@
  */
 
 export default interface Interface {
-
 	/** Dispose of the resource */
 	readonly dispose: () => void | Promise<void>;
 }

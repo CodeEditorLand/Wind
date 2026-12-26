@@ -7,7 +7,6 @@ import type GenericRequest from "../Type/GenericRequest.js";
 import WalkFields from "../../Support/WalkFields.js";
 
 export default (Bytes: Uint8Array): GenericRequest => {
-
 	let RequestIdentifier = 0;
 
 	let Method = "";
@@ -17,7 +16,6 @@ export default (Bytes: Uint8Array): GenericRequest => {
 	WalkFields(Bytes, {
 		Bytes(Field, Value) {
 			if (Field === 2) Method = DecodeText(Value);
-
 			else if (Field === 3) Parameter = Value.slice();
 		},
 

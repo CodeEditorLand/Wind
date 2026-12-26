@@ -27,7 +27,6 @@ export default (
 
 	contextValue?: string,
 ): FileSystemProviderError => {
-
 	// Check if it's already a FileSystemProviderError
 	if (isFileSystemProviderError(error)) {
 		return error;

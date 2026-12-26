@@ -26,7 +26,6 @@ export default (
 
 	Create: RendererFactory = DefaultRendererFactory(Route),
 ): RendererRegistry => {
-
 	const Plan = RendererPlan(Route);
 
 	const Instances = new Map<string, RendererService>();

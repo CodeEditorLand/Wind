@@ -18,7 +18,6 @@ import VSCodeErrorCodeToken from "../Value/VSCodeErrorCodeToken.js";
 import { FileSystemErrorCode } from "../../../Type/FileSystemType.js";
 
 export default class Class extends Error {
-
 	/** Discriminator naming the concrete error subclass. */
 	_tag: string;
 

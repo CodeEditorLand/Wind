@@ -3,6 +3,5 @@
 import type { MountainDispatch } from "../../../Transport/MountainDispatch.js";
 
 export default (Dispatch: MountainDispatch): boolean => {
-
 	return Dispatch.Available !== undefined ? Dispatch.Available() : true;
 };

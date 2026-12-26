@@ -7,6 +7,8 @@ const Value = new Set([
 
 	"readFile",
 
+	"exists",
+
 	"writeFile",
 
 	"readdir",
@@ -16,6 +18,8 @@ const Value = new Set([
 	"delete",
 
 	"rename",
+
+	"move",
 
 	"renameFileAtomic",
 

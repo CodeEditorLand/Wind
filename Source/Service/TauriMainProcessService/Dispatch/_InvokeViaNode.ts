@@ -29,7 +29,6 @@ export default async (
 
 	Options: Cancellation = {},
 ): Promise<unknown> => {
-
 	if (!_DispatchAvailable(Dispatch)) {
 		throw new IPCChannelError(
 			Method,

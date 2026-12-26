@@ -9,7 +9,6 @@ import LengthField from "../../Support/LengthField.js";
 import VarintField from "../../Support/VarintField.js";
 
 export default (Message: Envelope): Uint8Array => {
-
 	const Parts: Uint8Array[] = [];
 
 	if (Message.Notification !== undefined) {

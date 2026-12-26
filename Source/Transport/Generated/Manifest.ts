@@ -155,17 +155,6 @@ export const CHANNEL_COUNT = 266;
 
 export const CLASSIFIED_COUNT = 3425;
 
-export const ENTRIES: readonly TransportEntryRow[] = [
-	...([] satisfies readonly TransportEntryRow[]),
-	...([] satisfies readonly TransportEntryRow[]),
-	...([] satisfies readonly TransportEntryRow[]),
-	...([] satisfies readonly TransportEntryRow[]),
-	...([] satisfies readonly TransportEntryRow[]),
-	...([] satisfies readonly TransportEntryRow[]),
-	...([] satisfies readonly TransportEntryRow[]),
-	...([] satisfies readonly TransportEntryRow[]),
-];
-
 export const CHANNELS: readonly TransportChannelRow[] = [
 	{
 		"ID": "Reverse",
@@ -25697,7 +25686,7 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	}
 ];
 
-export const ENTRIES_0 = [
+export const ENTRIES_0: readonly TransportEntryRow[] = [
 	{
 		"ID": "IPC/cocoon:extensionHostMessage",
 		"Kind": "ChannelCall",
@@ -33168,7 +33157,7 @@ export const ENTRIES_0 = [
 	}
 ];
 
-export const ENTRIES_1 = [
+export const ENTRIES_1: readonly TransportEntryRow[] = [
 	{
 		"ID": "IPC/commands:executeCommand",
 		"Kind": "ChannelCall",
@@ -40711,7 +40700,7 @@ export const ENTRIES_1 = [
 	}
 ];
 
-export const ENTRIES_2 = [
+export const ENTRIES_2: readonly TransportEntryRow[] = [
 	{
 		"ID": "IPC/nativeHost:onDidChangeMaximizeState",
 		"Kind": "ChannelCall",
@@ -47835,7 +47824,7 @@ export const ENTRIES_2 = [
 	}
 ];
 
-export const ENTRIES_3 = [
+export const ENTRIES_3: readonly TransportEntryRow[] = [
 	{
 		"ID": "SkyEvent/sky://webview/create",
 		"Kind": "Event",
@@ -55145,7 +55134,7 @@ export const ENTRIES_3 = [
 	}
 ];
 
-export const ENTRIES_4 = [
+export const ENTRIES_4: readonly TransportEntryRow[] = [
 	{
 		"ID": "Reverse/$releaseCodeActions/Notification",
 		"Kind": "ChannelEvent",
@@ -62468,7 +62457,7 @@ export const ENTRIES_4 = [
 	}
 ];
 
-export const ENTRIES_5 = [
+export const ENTRIES_5: readonly TransportEntryRow[] = [
 	{
 		"ID": "Reverse/ExtHostStatusBar$ProvideStatusbarTooltip/Request",
 		"Kind": "ChannelCall",
@@ -69823,7 +69812,7 @@ export const ENTRIES_5 = [
 	}
 ];
 
-export const ENTRIES_6 = [
+export const ENTRIES_6: readonly TransportEntryRow[] = [
 	{
 		"ID": "Water/Dispatch/ExtHostRPC/MainThreadChatAgentsShape2/$provideSlashCommands",
 		"Kind": "ChannelCall",
@@ -77082,7 +77071,7 @@ export const ENTRIES_6 = [
 	}
 ];
 
-export const ENTRIES_7 = [
+export const ENTRIES_7: readonly TransportEntryRow[] = [
 	{
 		"ID": "Water/Dispatch/ExtHostRPC/MainThreadLoggerShape/$log",
 		"Kind": "ChannelCall",
@@ -84347,4 +84336,15 @@ export const ENTRIES_7 = [
 		"Owner": "Tauri",
 		"Transports": ["GrpcNative", "GrpcWeb"]
 	}
+];
+
+export const ENTRIES: readonly TransportEntryRow[] = [
+	...ENTRIES_0,
+	...ENTRIES_1,
+	...ENTRIES_2,
+	...ENTRIES_3,
+	...ENTRIES_4,
+	...ENTRIES_5,
+	...ENTRIES_6,
+	...ENTRIES_7,
 ];

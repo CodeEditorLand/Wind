@@ -13,7 +13,6 @@ import { DetectArch, DetectPlatform } from "../Platform.js";
 import ResolveInvoke from "./ResolveInvoke.js";
 
 export default (Configuration: ISandboxConfiguration): ISandboxNodeProcess => {
-
 	const Env = Configuration.userEnv ?? {};
 
 	const HostVersions =
@@ -52,7 +51,6 @@ export default (Configuration: ISandboxConfiguration): ISandboxNodeProcess => {
 				typeof window === "undefined" ||
 				typeof window.addEventListener !== "function"
 			)
-
 				return;
 
 			if (Type === "uncaughtException") {

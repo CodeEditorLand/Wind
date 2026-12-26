@@ -13,7 +13,6 @@ import type {
 import type { CancellationTokenLike } from "../../Correlation.js";
 
 export default (Client: gRPCChannelClient): MountainDispatch => {
-
 	const ToOptions = (Options: MountainDispatchOptions): gRPCCallOptions => {
 		const Out: {
 			Signal?: AbortSignal;

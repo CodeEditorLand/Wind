@@ -19,7 +19,6 @@
  * Message envelope sent through the IPC channel.
  */
 export default interface Interface {
-
 	/** Channel the message is addressed to. */
 	readonly channel: string;
 

@@ -34,7 +34,6 @@ import ResolveConfiguration from "./ResolveConfiguration.js";
 
 /** Records a `land:install:<Message>` performance mark, ignoring failures. */
 const _Trace = (Message: string): void => {
-
 	try {
 		performance.mark(`land:install:${Message}`);
 	} catch {}
@@ -43,9 +42,7 @@ const _Trace = (Message: string): void => {
 /** Resolve the bridge-installed host invoke, or the Tauri invoke outside the host seam. */
 const ResolveInvoke = ():
 	| ((Command: string, Args?: Record<string, unknown>) => Promise<unknown>)
-
 	| undefined => {
-
 	if (typeof window === "undefined") return undefined;
 
 	const BridgeHost = (globalThis as any).__LAND_HOST__;
@@ -88,7 +85,6 @@ const InvokeWindowZoom = (
 
 	Params: unknown[],
 ): Promise<unknown> => {
-
 	const Invoke = ResolveInvoke();
 
 	if (Invoke === undefined) return Promise.resolve(undefined);
@@ -104,7 +100,6 @@ const InvokeWindowZoom = (
 
 /** Resolves configuration, attaches the globals, and falls back on failure before rethrowing. */
 async function Run(): Promise<void> {
-
 	try {
 		_Trace("start");
 
@@ -133,7 +128,6 @@ async function Run(): Promise<void> {
 		let CachedZoomLevel =
 			typeof InitialZoomLevel === "number" &&
 			Number.isFinite(InitialZoomLevel)
-
 				? InitialZoomLevel
 				: 0;
 
@@ -253,7 +247,6 @@ let Pending: Promise<void> | undefined;
  * is set only once the globals are attached.
  */
 export default (): Promise<void> => {
-
 	if (typeof window === "undefined") return Promise.resolve();
 
 	const Flag = window as unknown as { polyfillInstalled?: boolean };

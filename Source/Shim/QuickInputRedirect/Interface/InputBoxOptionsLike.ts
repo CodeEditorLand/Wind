@@ -1,7 +1,6 @@
 /** Options accepted by `quickInput:showInputBox` (camelCase and PascalCase). */
 
 export default interface Interface {
-
 	Prompt?: string;
 
 	prompt?: string;

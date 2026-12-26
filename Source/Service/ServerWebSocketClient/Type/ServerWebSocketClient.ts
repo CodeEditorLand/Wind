@@ -3,7 +3,6 @@
 import type WebSocketLike from "./WebSocketLike.js";
 
 export default interface Interface {
-
 	getChannel(ChannelName: string): {
 		call<T>(
 			Command: string,

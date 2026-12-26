@@ -1,7 +1,6 @@
 /** Encode one unsigned proto3 varint (negative numbers as 64-bit two's complement). */
 
 export default (Value: number | bigint): Uint8Array => {
-
 	const Bytes: number[] = [];
 
 	let Remaining =

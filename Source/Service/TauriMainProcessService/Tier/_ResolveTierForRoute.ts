@@ -18,7 +18,6 @@ import _TierIPC from "./_TierIPC.js";
 import _IsMountainOwnedRoute from "./_IsMountainOwnedRoute.js";
 
 export default (RoutePrefix: string | null): string => {
-
 	if (_IsMountainOwnedRoute(RoutePrefix)) return "Mountain";
 
 	if (!RoutePrefix) return _TierIPC;

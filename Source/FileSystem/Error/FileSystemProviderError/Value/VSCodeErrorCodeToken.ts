@@ -10,7 +10,6 @@
 import { FileSystemErrorCode } from "../../../Type/FileSystemType.js";
 
 const Value: Record<FileSystemErrorCode, string> = {
-
 	[FileSystemErrorCode.FileNotFound]: "EntryNotFound",
 
 	[FileSystemErrorCode.FileExists]: "EntryExists",

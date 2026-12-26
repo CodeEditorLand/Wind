@@ -3,7 +3,6 @@
 import type CompileValue from "../Dimension/CompileValue.js";
 
 export default (Value: string | undefined): CompileValue[] => {
-
 	if (!Value) return [];
 
 	const Known: CompileValue[] = [

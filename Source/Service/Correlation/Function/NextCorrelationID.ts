@@ -9,7 +9,6 @@ import State from "../State.js";
 import ID_PREFIX from "../Value/ID_PREFIX.js";
 
 export default (): string => {
-
 	State.Counter += 1;
 
 	return `${ID_PREFIX}-${State.Salt}-${State.Counter}`;

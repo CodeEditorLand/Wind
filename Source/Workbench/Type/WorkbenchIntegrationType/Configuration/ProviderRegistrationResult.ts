@@ -3,7 +3,6 @@
  */
 
 export default interface Interface {
-
 	/** Whether registration was successful */
 	readonly success: boolean;
 

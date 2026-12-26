@@ -19,7 +19,6 @@ vi.mock("../Source/Function/Install/Function/ResolveConfiguration.js", () => ({
 }));
 
 type FakePort = {
-
 	postMessage: ReturnType<typeof vi.fn>;
 
 	start: ReturnType<typeof vi.fn>;
@@ -30,7 +29,6 @@ type FakePort = {
 const Channels: { port1: FakePort; port2: object }[] = [];
 
 class FakeMessageChannel {
-
 	port1: FakePort;
 
 	port2: object = {};
@@ -187,7 +185,9 @@ describe("Wind extension-host MessagePort bridge", () => {
 
 		OnReply({ payload: { data: [7, 8, 9] } });
 
-		expect(Port.postMessage).toHaveBeenCalledWith(new Uint8Array([7, 8, 9]));
+		expect(Port.postMessage).toHaveBeenCalledWith(
+			new Uint8Array([7, 8, 9]),
+		);
 
 		expect((globalThis as any).__LAND_EXTHOST_SHIM__).toBeUndefined();
 

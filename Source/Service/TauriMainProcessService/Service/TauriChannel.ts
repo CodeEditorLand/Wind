@@ -4,6 +4,7 @@
  * ## Contract
  *
  * - `call(Command, Argument, CancellationToken)` answers stub-listed commands locally, then dispatches routed channels by `_ResolveTierForRoute(RoutePrefix)`: `Node` through `_InvokeViaNode` (`cocoon:request`), `WebSocket` through Mist when enabled, otherwise `MountainIPCInvoke`; `NodeDeferred` keeps Mountain first and falls back to Cocoon on `undefined`/error.
+ * - A Mountain rejection whose text is the structured `IPC coverage unavailable: ...` gap from `ReactorCoverage::Dispatch::Unavailable` is thrown as a typed `CoverageUnavailableError` (fields parsed by `IPC/CoverageUnavailable`); other rejections keep the existing file-system classification and rethrow behavior, and `NodeDeferred` still falls back to Cocoon.
  * - Mountain-owned native prefixes (`nativeHost`, `window`, `nativeDialog`, `dialog`) are pinned to `"Mountain"` by `_ResolveTierForRoute` even when `TierIPC`/`TierNativeHost` is `"Node"`: `nativeHost:getEnvironmentPaths`, `nativeHost:showMessageBox`, `nativeHost:getOSProperties`, `nativeHost:getOSColorScheme`, `window:getZoom`/`setZoom` and native dialogs always reach Mountain's native handlers instead of being answered `null` by Cocoon. Application channels (search, terminal, tasks, auth, model, git, storage, ...) keep their Node routing.
  *
  * ## Limits
@@ -51,6 +52,8 @@ import StubChannels from "../../../IPC/ChannelStub.js";
 
 import { MarkFileSystemError } from "../../../IPC/FileSystemError.js";
 
+import { CoverageUnavailableOf } from "../../../IPC/CoverageUnavailable.js";
+
 import type { Cancellation, CancellationTokenLike } from "../../Correlation.js";
 
 import type { MountainDispatch } from "../../../Transport/MountainDispatch.js";
@@ -60,7 +63,6 @@ import IPCChannelError from "../../../Types/Error/IPCChannelError.js";
 import * as MistWS from "../../MistWebSocketTransport.js";
 
 export default class Class implements IChannel {
-
 	constructor(
 		private readonly ChannelName: string,
 
@@ -85,7 +87,6 @@ export default class Class implements IChannel {
 		const Abandonment: Cancellation =
 			CancellationToken === undefined
 				? {}
-
 				: { Token: CancellationToken as CancellationTokenLike };
 
 		if (FireAndForgetChannels.has(this.ChannelName)) {
@@ -145,7 +146,6 @@ export default class Class implements IChannel {
 			const Params =
 				Argument !== undefined
 					? Array.isArray(Argument)
-
 						? Argument
 						: [Argument]
 					: [];
@@ -225,7 +225,6 @@ export default class Class implements IChannel {
 				) {
 					const Raw = Result as
 						| { buffer: string | number[]; bytesRead?: number }
-
 						| number[]
 						| null
 						| undefined;
@@ -273,6 +272,12 @@ export default class Class implements IChannel {
 
 				return Result as T;
 			} catch (RawError) {
+				// Mountain's ReactorCoverage fallback returns a structured
+				// string naming the routing decision; expose it as a typed
+				// error instead of an opaque rejection. A non-matching error
+				// keeps the existing file-system classification and rethrow.
+				const CoverageError = CoverageUnavailableOf(RawError);
+
 				if (
 					FileSystemChannels.has(this.ChannelName) &&
 					FileSystemThrowCommands.has(Command)
@@ -280,7 +285,7 @@ export default class Class implements IChannel {
 					// One classifier (`IPC/FileSystemError`) owns the VS Code
 					// `FileSystemProviderError` token names so `mkdirp` /
 					// `validateWriteFile` recognise a missing path.
-					throw MarkFileSystemError(RawError);
+					throw CoverageError ?? MarkFileSystemError(RawError);
 				}
 
 				_Trace("ipc", `error:${this.ChannelName}.${Command}`);
@@ -304,7 +309,7 @@ export default class Class implements IChannel {
 				// seeping into `.map`/`.forEach`. The workbench's channel
 				// clients handle rejection; known undefined-intolerant
 				// callers are covered by StubChannels above.
-				throw RawError;
+				throw CoverageError ?? RawError;
 			}
 		}
 
@@ -379,7 +384,6 @@ export default class Class implements IChannel {
 						// filter per-watcher/session (file changes).
 						const Mapped = SkyEventBridge.Map
 							? SkyEventBridge.Map(Payload, Argument)
-
 							: Payload;
 
 						if (Mapped !== undefined) Listener(Mapped);
@@ -413,7 +417,6 @@ export default class Class implements IChannel {
 
 										Argument,
 									)
-
 								: TauriEvent.payload;
 
 							if (Mapped !== undefined) Listener(Mapped);
@@ -422,7 +425,6 @@ export default class Class implements IChannel {
 					.then((Result) => {
 						if (typeof Result === "function") {
 							if (Disposed) Result();
-
 							else Unlisten = Result;
 						}
 					})
@@ -448,7 +450,6 @@ export default class Class implements IChannel {
 				const Params =
 					Argument !== undefined
 						? Array.isArray(Argument)
-
 							? Argument
 							: [Argument]
 						: [];
@@ -496,7 +497,6 @@ export default class Class implements IChannel {
 					.then(([VSBuffer, Result]) => {
 						const Raw = Result as
 							| { buffer: string | number[] }
-
 							| number[]
 							| null
 							| undefined;

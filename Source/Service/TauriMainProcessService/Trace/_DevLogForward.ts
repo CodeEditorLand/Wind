@@ -5,7 +5,6 @@ import State from "../State.js";
 import _DevLogFlush from "./_DevLogFlush.js";
 
 export default (Tag: string, Message: string): void => {
-
 	if (State.DevLogBuffer.length >= 20) {
 		State.DevLogDropped += 1;
 	} else {

@@ -5,7 +5,6 @@ import State from "../State.js";
 import _SafeError from "./_SafeError.js";
 
 export default (Where: string, Err?: unknown): void => {
-
 	try {
 		if (!(import.meta as any).env?.DEV) return;
 
@@ -17,7 +16,6 @@ export default (Where: string, Err?: unknown): void => {
 			State.DevLogSinkFailures !== 1 &&
 			State.DevLogSinkFailures % 100 !== 0
 		)
-
 			return;
 
 		performance.mark(`land:devlog-sink-failure:${Where}`, {

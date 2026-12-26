@@ -5,7 +5,6 @@ import State from "../State.js";
 import _DevLogForward from "./_DevLogForward.js";
 
 export default (Channel: string, Method: string): void => {
-
 	try {
 		if (!(import.meta as any).env?.DEV) return;
 

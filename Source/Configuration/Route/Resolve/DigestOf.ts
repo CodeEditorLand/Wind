@@ -1,7 +1,6 @@
 /** FNV-1a 32-bit hex digest, deterministic across runtimes. */
 
 export default (Text: string): string => {
-
 	let Hash = 0x811c9dc5;
 
 	for (let Index = 0; Index < Text.length; Index += 1) {

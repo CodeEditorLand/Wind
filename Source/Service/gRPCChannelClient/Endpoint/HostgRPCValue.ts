@@ -1,7 +1,6 @@
 /** Read a host-object gRPC field (`globalThis.__LAND_HOST__`). */
 
 export default (Key: string): string | undefined => {
-
 	try {
 		const Value = (
 			globalThis as unknown as {
@@ -11,7 +10,6 @@ export default (Key: string): string | undefined => {
 
 		return typeof Value === "string" && Value.trim().length > 0
 			? Value.trim()
-
 			: undefined;
 	} catch {
 		return undefined;

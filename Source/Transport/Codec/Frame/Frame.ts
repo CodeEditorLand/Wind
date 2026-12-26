@@ -7,7 +7,6 @@ export default (
 
 	Flag: number = gRPCFrameFlag.Message,
 ): Uint8Array => {
-
 	const Out = new Uint8Array(5 + Bytes.length);
 
 	Out[0] = Flag;

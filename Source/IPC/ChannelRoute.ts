@@ -33,7 +33,6 @@ const RoutePrefixes: ReadonlySet<string> = new Set(
  * call as a miss instead of sending it to an unknown Mountain command.
  */
 export default (ChannelName: string): string | null => {
-
 	const Alias = ChannelRouteAlias[ChannelName];
 
 	if (Alias !== undefined) {

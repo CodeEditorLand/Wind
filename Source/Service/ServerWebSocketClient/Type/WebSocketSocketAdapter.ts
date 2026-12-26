@@ -3,7 +3,6 @@
 import type VSBufferLike from "./VSBufferLike.js";
 
 export default interface Interface {
-
 	write(Buffer: VSBufferLike): boolean;
 
 	drain(): Promise<void>;

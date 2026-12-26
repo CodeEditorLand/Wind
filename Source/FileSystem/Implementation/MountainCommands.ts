@@ -17,7 +17,6 @@ import Channel from "../../IPC/Channel.js";
 
 /** Mountain IPC command names keyed by file-system operation. */
 const Value = {
-
 	COPY: Channel.FileCopy,
 
 	DELETE: Channel.FileDelete,

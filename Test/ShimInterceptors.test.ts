@@ -39,7 +39,6 @@ const RealSetInterval = globalThis.setInterval;
 const RealClearInterval = globalThis.clearInterval;
 
 class FakeXHR {
-
 	originalOpen = vi.fn();
 
 	originalSend = vi.fn();
@@ -54,12 +53,10 @@ class FakeXHR {
 }
 
 async function LoadEnabled(): Promise<{
-
 	NetworkProxy: typeof import("../Source/Shim/NetworkProxy.js").default;
 
 	AsyncProxy: typeof import("../Source/Shim/AsyncProxy.js").default;
 }> {
-
 	vi.resetModules();
 
 	vi.doMock("../Source/Shim/Gate.js", () => ({ IsEnabled: true }));

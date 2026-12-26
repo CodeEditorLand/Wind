@@ -8,7 +8,6 @@ import State from "./State.js";
 import Basename from "./Basename.js";
 
 export default (File: { name?: unknown }): string => {
-
 	const Name = typeof File?.name === "string" ? File.name : "";
 
 	if (Name.length > 0) {

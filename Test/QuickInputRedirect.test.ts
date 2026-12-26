@@ -32,24 +32,19 @@ const OriginalWindow = (globalThis as any).window;
 const OriginalServices = (globalThis as any).__CEL_SERVICES__;
 
 const InstallWindow = (Prompt: (...Args: any[]) => unknown): void => {
-
 	(globalThis as any).window = { prompt: Prompt };
 };
 
 const InstallQuickInput = (QuickInput: unknown): void => {
-
 	(globalThis as any).__CEL_SERVICES__ = { QuickInput };
 };
 
 afterEach(() => {
 	if (OriginalWindow === undefined) delete (globalThis as any).window;
-
 	else (globalThis as any).window = OriginalWindow;
 
 	if (OriginalServices === undefined)
-
 		delete (globalThis as any).__CEL_SERVICES__;
-
 	else (globalThis as any).__CEL_SERVICES__ = OriginalServices;
 });
 

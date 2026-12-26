@@ -36,7 +36,9 @@
  *   needs `Shell=Tauri` and `Workbench=Static|Bundled|Sky|Embedded`;
  *   `Transport=VineGRPCWeb` needs `Shell=Tauri|Browser` and
  *   `Workbench=Static|Bundled|Sky|Embedded`; `ExtensionHost=None` forbids
- *   `Compile` including `ExtensionHost`. `ResolveRoute` throws
+ *   `Compile` including `ExtensionHost` on those windowed workbenches (a
+ *   headless `Workbench=None` route may still compile the extension-host
+ *   bundle, matching Mountain's route validator). `ResolveRoute` throws
  *   `Route.Refused: ...` on any violation.
  * - `SelectTransport(Route)` returns `{ Renderer, LegacyEvents }`: `TauriEvents`
  *   selects the legacy `sky://` bridge (`LegacyEvents: true`); `TauriIPC` and

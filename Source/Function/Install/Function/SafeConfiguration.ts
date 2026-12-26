@@ -64,7 +64,6 @@ const DefaultProfile = (): Record<string, unknown> => ({
 
 /** Fresh degraded configuration safe to hand to the workbench entry. */
 export default (): ISandboxConfiguration => {
-
 	const Platform = DetectPlatform();
 
 	const IsWindows = Platform === "win32";

@@ -31,7 +31,6 @@ const InvokeMountain = async (
 
 	Params: unknown[],
 ): Promise<unknown> => {
-
 	try {
 		return await (
 			TauriInvoke as unknown as (
@@ -51,7 +50,6 @@ const InvokeTauri = async (
 
 	Args: Record<string, unknown>,
 ): Promise<unknown> => {
-
 	try {
 		return await (
 			TauriInvoke as unknown as (
@@ -67,7 +65,6 @@ const InvokeTauri = async (
 
 /** Mountain method names for the dialog channel methods the workbench calls. */
 const DialogMethods: Readonly<Record<string, string>> = {
-
 	"dialog:showOpenDialog": "UserInterface.ShowOpenDialog",
 
 	"dialog:showSaveDialog": "UserInterface.ShowSaveDialog",
@@ -79,7 +76,6 @@ const DialogMethods: Readonly<Record<string, string>> = {
 
 /** Status-bar methods mapped onto the `$statusBar:*` effects Mountain actually implements. */
 const StatusBarMethods: Readonly<Record<string, string>> = {
-
 	"statusbar:create": "$statusBar:set-entry",
 
 	"statusbar:dispose": "$statusBar:dispose-entry",
@@ -107,7 +103,6 @@ const ForwardStatusBar = (
 
 	Params: unknown[],
 ): Promise<unknown> => {
-
 	const Target =
 		StatusBarMethods[Method] ??
 		`$statusBar:${Method.slice("statusbar:".length)}`;
@@ -117,7 +112,6 @@ const ForwardStatusBar = (
 		Params[0] !== null &&
 		typeof Params[0] === "object" &&
 		!Array.isArray(Params[0])
-
 			? Params[0]
 			: Params;
 
@@ -150,7 +144,6 @@ const ForwardStatusBarMessage = (
 
 /** Map the swallowed `theme:*` / `workbenchTheme:*` families onto Mountain's `themes:*` handlers. */
 const ForwardTheme = (Method: string, Params: unknown[]): Promise<unknown> => {
-
 	return InvokeMountain(
 		`themes:${
 			Method.startsWith("workbenchTheme:")
@@ -164,7 +157,6 @@ const ForwardTheme = (Method: string, Params: unknown[]): Promise<unknown> => {
 
 /** Register the Mountain-forwarding handlers for swallowed workbench families. */
 export default (): void => {
-
 	for (const Pattern of [
 		"configuration:",
 

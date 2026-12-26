@@ -20,7 +20,6 @@ let ActivePort: MessagePort | undefined;
 let ReplyListenerInstalled = false;
 
 const Forward = (ResponseChannel: string, Data: Uint8Array): void => {
-
 	const Host = window as any;
 
 	const Invoke =
@@ -48,7 +47,6 @@ const Forward = (ResponseChannel: string, Data: Uint8Array): void => {
 };
 
 const OnReply = (Event: { payload?: { data?: number[] } }): void => {
-
 	const Data = Event?.payload?.data;
 
 	if (!ActivePort || !Array.isArray(Data)) return;
@@ -59,7 +57,6 @@ const OnReply = (Event: { payload?: { data?: number[] } }): void => {
 };
 
 const InstallReplyListener = (): void => {
-
 	if (ReplyListenerInstalled) return;
 
 	ReplyListenerInstalled = true;
@@ -95,7 +92,6 @@ export default function AcquireExtensionHostPort(
 
 	Nonce: string,
 ): void {
-
 	if (!ResponseChannel.includes("startExtensionHostMessagePortResult")) {
 		return;
 	}
@@ -120,7 +116,6 @@ export default function AcquireExtensionHostPort(
 				? Data
 				: Data instanceof ArrayBuffer
 					? new Uint8Array(Data)
-
 					: undefined;
 
 		const Length = Bytes?.byteLength ?? 0;

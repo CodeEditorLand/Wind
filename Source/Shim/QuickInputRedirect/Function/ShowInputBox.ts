@@ -7,7 +7,6 @@ import type InputBoxOptionsLike from "../Interface/InputBoxOptionsLike.js";
 import QuickInput from "../Value/QuickInput.js";
 
 export default async (Options: unknown): Promise<unknown> => {
-
 	const Raw = (Options ?? {}) as InputBoxOptionsLike;
 
 	const Prompt = String(Raw.Prompt ?? Raw.prompt ?? "").trim();

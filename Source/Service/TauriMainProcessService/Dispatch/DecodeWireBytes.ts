@@ -4,7 +4,6 @@
  */
 
 export default (Value: unknown): Uint8Array | null => {
-
 	if (Array.isArray(Value)) return new Uint8Array(Value as number[]);
 
 	if (typeof Value === "string") {

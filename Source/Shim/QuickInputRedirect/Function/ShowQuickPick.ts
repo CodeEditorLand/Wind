@@ -13,7 +13,6 @@ export default async (
 
 	Options: unknown,
 ): Promise<unknown> => {
-
 	const List = Array.isArray(Items) ? Items : [];
 
 	const Raw = (Options ?? {}) as QuickPickOptionsLike;

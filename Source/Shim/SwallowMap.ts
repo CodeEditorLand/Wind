@@ -22,7 +22,6 @@ import { Rules as GeneratedRules } from "../Generated/SwallowRules.js";
 import type { SwallowAction, SwallowDecision, SwallowRule } from "./Type.js";
 
 export default class Class {
-
 	private static rules: SwallowRule[] = [];
 
 	/**

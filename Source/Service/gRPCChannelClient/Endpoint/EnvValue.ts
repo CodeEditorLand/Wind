@@ -1,7 +1,6 @@
 /** Read one environment value without assuming `process` exists. */
 
 export default (Key: string): string | undefined => {
-
 	try {
 		const Value = (
 			globalThis as {

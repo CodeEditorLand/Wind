@@ -27,7 +27,6 @@ import SkyEvent from "./SkyEvent.js";
 
 /** One channel event and the Tauri event wire that feeds it. */
 type ChannelEventBridgeEntry = {
-
 	/** `sky://` wire name emitted by Mountain. */
 	Channel: string;
 
@@ -37,7 +36,6 @@ type ChannelEventBridgeEntry = {
 
 /** Extract the watcher filter token from a channel `listen` argument. */
 function WatchFilterToken(Argument: unknown): string | undefined {
-
 	if (typeof Argument === "string" && Argument) return Argument;
 
 	if (typeof Argument === "number") return String(Argument);
@@ -54,7 +52,6 @@ function WatchFilterToken(Argument: unknown): string | undefined {
 		if (typeof Obj.handle === "number") return String(Obj.handle);
 
 		if (typeof Obj.sessionId === "string" && Obj.sessionId)
-
 			return Obj.sessionId;
 	}
 
@@ -67,7 +64,6 @@ function MatchesWatchFilter(
 
 	Argument: unknown,
 ): boolean {
-
 	const Token = WatchFilterToken(Argument);
 
 	if (!Token) return true;
@@ -84,7 +80,6 @@ function MatchesWatchFilter(
 			? Payload.handle
 			: typeof Payload.handle === "number"
 				? String(Payload.handle)
-
 				: undefined;
 
 	if (Handle === undefined) return true;
@@ -94,7 +89,6 @@ function MatchesWatchFilter(
 
 /** Map a `sky://vfs/fileChange` payload to VS Code's `IFileChange[]`. */
 function MapFileChanges(Payload: unknown, Argument?: unknown): unknown {
-
 	if (!Payload || typeof Payload !== "object") return undefined;
 
 	const Obj = Payload as {
@@ -142,7 +136,6 @@ function MapFileChanges(Payload: unknown, Argument?: unknown): unknown {
 
 /** Numeric Mountain terminal property ids mapped to VS Code's string enum. */
 const TerminalPropertyNames: Record<number, string> = {
-
 	0: "cwd",
 
 	2: "title",
@@ -156,7 +149,6 @@ const TerminalPropertyNames: Record<number, string> = {
 
 /** Map `sky://terminal/property-changed` to `IPtyService.onDidChangeProperty`. */
 function MapProcessProperty(Payload: unknown): unknown {
-
 	if (!Payload || typeof Payload !== "object") return undefined;
 
 	const Obj = Payload as {
@@ -204,7 +196,6 @@ function MapProcessProperty(Payload: unknown): unknown {
 
 /** Map `sky://storage/changed` to VS Code's `ISerializableItemsChangeEvent`. */
 function MapStorageChange(Payload: unknown): unknown {
-
 	if (!Payload || typeof Payload !== "object") return undefined;
 
 	const Obj = Payload as {
@@ -220,7 +211,6 @@ function MapStorageChange(Payload: unknown): unknown {
 	// Already in the workbench shape (e.g. forwarded `storage:onDidChangeItems`
 	// arguments).
 	if (Array.isArray(Obj.changed) || Array.isArray(Obj.deleted))
-
 		return Payload;
 
 	// Mountain's `StorageProvider` emits one key per event:
@@ -243,7 +233,6 @@ function MapStorageChange(Payload: unknown): unknown {
 
 /** Normalize an extension identifier (`string` or `{ id }`) to `{ id }`. */
 function ExtensionIdentifier(Value: unknown): { id: string } | undefined {
-
 	if (typeof Value === "string" && Value) return { id: Value };
 
 	if (Value && typeof Value === "object") {
@@ -257,7 +246,6 @@ function ExtensionIdentifier(Value: unknown): { id: string } | undefined {
 
 /** Map `sky://extensions/installed` to `InstallExtensionEvent`. */
 function MapInstallExtensionEvent(Payload: unknown): unknown {
-
 	if (!Payload || typeof Payload !== "object") return undefined;
 
 	const Obj = Payload as {
@@ -285,7 +273,6 @@ function MapInstallExtensionEvent(Payload: unknown): unknown {
 
 /** Map `sky://extensions/installed` to `readonly InstallExtensionResult[]`. */
 function MapInstallExtensionsEvent(Payload: unknown): unknown {
-
 	const Event = MapInstallExtensionEvent(Payload);
 
 	if (!Event) return undefined;
@@ -302,7 +289,6 @@ function MapInstallExtensionsEvent(Payload: unknown): unknown {
 
 /** Map `sky://extensions/uninstalled` to `UninstallExtensionEvent`. */
 function MapUninstallExtensionEvent(Payload: unknown): unknown {
-
 	if (!Payload || typeof Payload !== "object") return undefined;
 
 	const Identifier = ExtensionIdentifier(
@@ -317,10 +303,8 @@ function MapUninstallExtensionEvent(Payload: unknown): unknown {
 /** Authored payload reshapers keyed by channel → event method. */
 const Reshapers: Record<
 	string,
-
 	Record<string, (Payload: unknown, Argument?: unknown) => unknown>
 > = {
-
 	extensions: {
 		onDidInstallExtension: MapInstallExtensionEvent,
 
@@ -401,7 +385,6 @@ const Reshapers: Record<
  * Wires are existing `SkyEvent` entries, so no new `sky://` name is invented.
  */
 const ExtraRows: Record<string, Record<string, string>> = {
-
 	extensions: {
 		onDidInstallExtensions: SkyEvent.ExtensionsInstalled,
 
@@ -428,24 +411,20 @@ const Bridge: Record<string, Record<string, ChannelEventBridgeEntry>> = {};
 
 /** Insert one channel-event row, attaching its authored reshaper when present. */
 const AddRow = (Channel: string, Event: string, Wire: string): void => {
-
 	const Map = Reshapers[Channel]?.[Event];
 
 	(Bridge[Channel] ??= {})[Event] = Map
 		? { Channel: Wire, Map }
-
 		: { Channel: Wire };
 };
 
 for (const [Channel, Events] of Object.entries(ChannelEventRows)) {
-
 	for (const [Event, Row] of Object.entries(Events)) {
 		AddRow(Channel, Event, Row.Channel);
 	}
 }
 
 for (const [Channel, Events] of Object.entries(ExtraRows)) {
-
 	for (const [Event, Wire] of Object.entries(Events)) {
 		AddRow(Channel, Event, Wire);
 	}

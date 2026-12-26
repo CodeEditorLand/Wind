@@ -68,8 +68,11 @@
  *   keeps the API shape) and cannot send HTTP/2 trailers, so trailer status
  *   comes from the gRPC-Web trailer frame.
  * - A `Call` error response (`GenericResponse.error`) rejects with
- *   `RendererRPCError` carrying the JSON-RPC `Code`, `Message` and `Data`; a
- *   non-zero transport status rejects with `gRPCError`.
+ *   `RendererRPCError` carrying the JSON-RPC `Code`, `Message`, raw `Data`,
+ *   the decoded `DataJSON`, and the structured `Detail`/`Method` fields
+ *   Mountain's renderer error frame places in `data`; a non-zero transport
+ *   status rejects with `gRPCError` (including a state-changing notification
+ *   failure returned as an `internal` status by ReactorRpc).
  * - Watch has no automatic reconnect; a closed stream calls its end handler
  *   and stays closed until the caller subscribes again.
  * - No live Mountain/Vine server is exercised by this module; the transport

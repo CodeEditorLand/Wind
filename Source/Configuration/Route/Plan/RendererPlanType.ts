@@ -9,7 +9,6 @@ import type WindowMode from "../Dimension/WindowMode.js";
 import type WorkspaceMode from "../Dimension/WorkspaceMode.js";
 
 export default interface Interface {
-
 	/** The renderer transport selected by `SelectTransport`. */
 	readonly Renderer: TransportSelection["Renderer"];
 

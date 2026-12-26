@@ -10,13 +10,11 @@ import type RouteAxes from "../Contract/RouteAxes.js";
 export default (
 	Route: Pick<
 		Route,
-
 		"Shell" | "Workbench" | "ExtensionHost" | "Transport" | "Compile"
 	> & {
 		readonly Axes?: RouteAxes;
 	},
 ): string[] => {
-
 	const Errors: string[] = [];
 
 	if (Route.Workbench === "Server") {
@@ -99,6 +97,10 @@ export default (
 	}
 
 	if (
+		(Route.Workbench === "Static" ||
+			Route.Workbench === "Bundled" ||
+			Route.Workbench === "Sky" ||
+			Route.Workbench === "Embedded") &&
 		Route.ExtensionHost === "None" &&
 		(Route.Compile.includes("ExtensionHost") ||
 			Route.Compile.includes("ExtensionHostWorker"))

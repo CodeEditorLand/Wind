@@ -1,7 +1,6 @@
 /** A per-call RPC deadline elapsed with no reply from the peer. */
 
 export default class Class extends Error {
-
 	/** Method name of the timed-out request. */
 	readonly Method: string;
 

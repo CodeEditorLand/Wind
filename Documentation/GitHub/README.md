@@ -31,7 +31,7 @@ map, and [DeepDive.md](./DeepDive.md) for component-level detail.
 | Host           | `Tauri` v2 (`@tauri-apps/api` `invoke`, `emit`, `listen`); browser and `Node` hosts for `ServerWS`, `WebSocketDirect` and `VineGRPCWeb`                          |
 | Wire           | `MountainIPCInvoke`, `MountainIPCReceiveMessage`, `MountainChannelFrame`, `Vine.RendererService`, `ServerWS`, [`Mist`][Mist] 🌫️ WebSocket, `sky://` Tauri events |
 | Dependencies   | `@codeeditorland/rest`, `@tauri-apps/api`, `typescript`                                                                                                          |
-| Consumed by    | [`Sky`][Sky] 🌌 via `@codeeditorland/wind`; [`Mountain`][Mountain] ⛰️ serves the routed channel prefixes and the `cocoon:request` relay                           |
+| Consumed by    | [`Sky`][Sky] 🌌 via `@codeeditorland/wind`; [`Mountain`][Mountain] ⛰️ serves the routed channel prefixes and the `cocoon:request` relay                          |
 | Route manifest | `Source/Configuration/Route.ts`, `Source/Configuration/RouteCatalog.ts` (`R1`-`R43`)                                                                             |
 | Build scripts  | `Source/prepublishOnly.sh`, `Source/Run.sh`; `Maintain Build --Variant <name>` and `Maintain Build --Profile <name>`                                             |
 
@@ -205,7 +205,7 @@ Boundary is audited by `Maintain::Boundary` (`MaintainBoundary` /
 
 ## Shim Compatibility 🛡️
 
-| 🟠 Low-Level Shim                                        | 🔵 Coverage Shim                                                |
+| 🟠 Low-Level Shim                                       | 🔵 Coverage Shim                                               |
 | ------------------------------------------------------- | -------------------------------------------------------------- |
 | Tier: `TierShim=Own` or `TierShim=Preempt`              | Tier: `TierShim=Proxy` or `TierShim=Replace`                   |
 | `EventInterceptor` prototype hooks (`addEventListener`) | Service routing and audit through `SwallowMap` / `RedirectBus` |

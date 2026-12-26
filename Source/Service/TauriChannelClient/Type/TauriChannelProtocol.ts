@@ -3,7 +3,6 @@
 import type VSBufferLike from "./VSBufferLike.js";
 
 export default interface Interface {
-
 	send(Message: VSBufferLike): void;
 
 	onMessage(Listener: (Message: VSBufferLike) => void): { dispose(): void };

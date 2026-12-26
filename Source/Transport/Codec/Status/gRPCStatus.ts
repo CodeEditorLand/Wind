@@ -1,7 +1,6 @@
 /** gRPC status codes used across the wire. */
 
 const Value = {
-
 	Aborted: 10,
 
 	AlreadyExists: 6,

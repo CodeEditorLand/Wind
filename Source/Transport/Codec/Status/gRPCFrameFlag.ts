@@ -1,7 +1,6 @@
 /** gRPC frame flags. */
 
 const Value = {
-
 	/** Connect end-stream JSON frame. */
 	EndStream: 0x02,
 

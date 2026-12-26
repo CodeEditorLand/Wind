@@ -1,6 +1,5 @@
 /** Per-connection id state: monotonic counter and random salt. */
 const Value = {
-
 	Counter: 0,
 
 	Salt: ((): string => {

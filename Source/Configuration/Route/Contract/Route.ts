@@ -13,7 +13,6 @@ import type TransportValue from "../Dimension/TransportValue.js";
 import type WorkbenchValue from "../Dimension/WorkbenchValue.js";
 
 export default interface Interface {
-
 	/** Route name (`Server`, `Sidecar`, `Static`, `IPC`, `Bundled`, `Remote`, `Legacy`, ...). */
 	readonly Name: string;
 

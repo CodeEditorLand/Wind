@@ -11,7 +11,6 @@ import type Route from "../Contract/Route.js";
 import type TransportSelection from "./TransportSelection.js";
 
 export default (Route: Route): TransportSelection => {
-
 	if (Route.Transport === "TauriEvents") {
 		return {
 			LegacyEvents: true,

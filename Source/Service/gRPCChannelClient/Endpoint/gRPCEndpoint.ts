@@ -7,7 +7,6 @@ import HostgRPCValue from "./HostgRPCValue.js";
 import InjectedValue from "./InjectedValue.js";
 
 export default (): string => {
-
 	const Full =
 		InjectedValue("__LAND_GRPC_ENDPOINT__") ??
 		HostgRPCValue("GrpcEndpoint") ??
