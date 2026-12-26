@@ -18,6 +18,7 @@
  * Environment variables accessible from the sandboxed process.
  */
 export default interface Interface {
+
 	/** Value for a variable name, or `undefined` when unset. */
 	readonly [key: string]: string | undefined;
 }

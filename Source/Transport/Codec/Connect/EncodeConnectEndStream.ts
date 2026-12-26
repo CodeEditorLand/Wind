@@ -9,6 +9,7 @@ import Frame from "../Frame/Frame.js";
 import gRPCFrameFlag from "../Status/gRPCFrameFlag.js";
 
 export default (Error?: ConnectStreamError): Uint8Array => {
+
 	return Frame(
 		EncodeText(
 			JSON.stringify(

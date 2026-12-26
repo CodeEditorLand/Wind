@@ -82,6 +82,7 @@ afterEach(() => {
 async function Load(): Promise<
 	typeof import("../Source/Function/Install/Function/ResolveConfiguration.js").default
 > {
+
 	return (
 		await import("../Source/Function/Install/Function/ResolveConfiguration.js")
 	).default;

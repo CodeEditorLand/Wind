@@ -16,6 +16,7 @@ export default (
 
 	ID?: number | null,
 ): void => {
+
 	const Now = Date.now();
 
 	if (Now - State.ParseWarnStart >= _ParseWarnWindowMs) {

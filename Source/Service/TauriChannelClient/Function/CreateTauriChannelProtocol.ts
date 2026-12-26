@@ -19,6 +19,7 @@ import Trace from "./Trace.js";
 import type VSBufferLike from "../Type/VSBufferLike.js";
 
 export default (Options: TauriChannelOptions = {}): TauriChannelProtocol => {
+
 	const Listeners = new Set<(Message: VSBufferLike) => void>();
 
 	let Disposed = false;
@@ -73,6 +74,7 @@ export default (Options: TauriChannelOptions = {}): TauriChannelProtocol => {
 		})
 			.then((Release) => {
 				if (Disposed) Release();
+
 				else Unlisten = Release;
 			})
 			.catch((Failure) =>

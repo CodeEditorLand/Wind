@@ -3,6 +3,7 @@
 import type { GenericResponse } from "../../../../Transport/Codec.js";
 
 export default interface Interface {
+
 	readonly OnNotification?: (
 		Method: string,
 

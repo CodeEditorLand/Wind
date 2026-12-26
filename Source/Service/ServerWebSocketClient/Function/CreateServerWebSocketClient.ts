@@ -20,10 +20,11 @@ export default async (
 
 	Options: ServerWebSocketOptions = {},
 ): Promise<ServerWebSocketClient> => {
+
 	// The Rest `out/` tree is generated and outside Wind's `rootDir`; a computed
 	// specifier keeps the TypeScript program from following it (TS6059/TS6307)
 	// while the runtime resolves the same path.
-	const RestOut = "../../../Rest/Target/Microsoft/VSCode/out/vs/base";
+	const RestOut = "../../../../Rest/Target/Microsoft/VSCode/out/vs/base";
 
 	const { VSBuffer } = (await import(
 		/* @vite-ignore */

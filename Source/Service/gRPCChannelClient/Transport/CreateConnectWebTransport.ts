@@ -31,6 +31,7 @@ export default (
 
 	Token?: string,
 ): gRPCTransport => {
+
 	const Url = (Path: string): string =>
 		`${Endpoint.replace(/\/$/, "")}${Path}`;
 
@@ -137,6 +138,7 @@ export default (
 
 		if (Signal) {
 			if (Signal.aborted) Controller.abort();
+
 			else
 				Signal.addEventListener("abort", OnCallerAbort, { once: true });
 		}
@@ -209,6 +211,7 @@ export default (
 							LastTrailer =
 								End.Error === undefined
 									? { Message: "", Status: gRPCStatus.Ok }
+
 									: {
 											Message: End.Error.Message,
 

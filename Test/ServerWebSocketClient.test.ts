@@ -37,6 +37,7 @@ import {
 } from "../Source/Service/ServerWebSocketClient.js";
 
 class FakeWebSocket {
+
 	binaryType = "blob";
 
 	readyState = 0;

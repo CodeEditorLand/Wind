@@ -5,6 +5,7 @@ import State from "../State.js";
 import _Connect from "../Connect/_Connect.js";
 
 export default (): void => {
+
 	if (!State.config) return;
 
 	if (State.reconnectTimer !== null) {

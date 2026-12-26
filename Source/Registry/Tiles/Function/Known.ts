@@ -3,5 +3,6 @@
 import ByKey from "../Value/ByKey.js";
 
 export default (Surface: string, Method: string): boolean => {
+
 	return ByKey.has(`${Surface}/${Method}`);
 };

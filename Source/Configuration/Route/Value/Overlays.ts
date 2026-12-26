@@ -3,6 +3,7 @@
 import type MappingRow from "../Contract/MappingRow.js";
 
 const Value: Readonly<Record<string, MappingRow>> = {
+
 	Bundled: { Flavor: ["Bundled"], Tiers: { Shim: "None" } },
 
 	Diagnostics: { Flavor: ["Diagnostics"] },

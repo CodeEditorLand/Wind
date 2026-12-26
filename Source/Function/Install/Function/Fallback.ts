@@ -10,12 +10,12 @@
  *
  * - `Fallback() -> void`: when `window.legacyBridge` is defined, assigns it to `window.vscode` and then completes the surface described below.
  * - Otherwise, when `window.vscode` is undefined, installs a minimal shim with `ipcRenderer` methods (`invoke` rejects with `Wind preload fallback: no IPC bridge available` instead of resolving an empty ack; `on`/`once`/`removeListener` return `{}`; `removeAllListeners`/`send` are no-ops) and a `process` whose `platform`/`arch` come from the webview's navigator (`MacIntel` -> `darwin`, `Win32` -> `win32`, `Linux x86_64` -> `linux`) rather than a hardcoded `"web"`.
- * - In every branch, completes the installed surface without replacing an existing `window.vscode` object or an existing member: a missing `context` becomes `{ configuration: () => SafeConfiguration(), resolveConfiguration: async () => SafeConfiguration() }` (a partial `context` keeps its existing functions and gains the missing ones), a missing `webFrame` gets cached/no-op zoom methods (`getZoomLevel`/`readZoomLevel`/`setZoomLevel`), a missing `webUtils.getPathForFile` maps dropped files, a missing `ipcMessagePort.acquire` is a no-op, and missing `ipcRenderer`/`process` get the minimal shim / navigator-derived `{ platform, arch }`.
+ * - In every branch, completes the installed surface without replacing an existing `window.vscode` object or an existing member: a missing `context` becomes `{ configuration: () => SafeConfiguration(), resolveConfiguration: async () => SafeConfiguration() }` (a partial `context` keeps its existing functions and gains the missing ones), a missing `webFrame` gets cached/no-op zoom methods (`getZoomLevel`/`readZoomLevel`/`setZoomLevel`), a missing `webUtils.getPathForFile` maps dropped files, a missing `ipcMessagePort.acquire` gets the Cocoon-backed extension-host relay, and missing `ipcRenderer`/`process` get the minimal shim / navigator-derived `{ platform, arch }`.
  * - Sets `window.preloadGlobals` to `{ ipcRenderer, process, configuration }` when it is null/undefined (or fills missing members of an existing object) so the workbench never observes a half-installed preload.
  *
  * ## Limits
  *
- * - Does not replace an existing `window.vscode` object; the safe context is static defaults and the fallback shim never delivers events or reaches Mountain, so every fallback `invoke` rejects. `Install` clears its single-flight barrier after a failure, so a later call can retry and replace the fallback surface with the real globals.
+ * - Does not replace an existing `window.vscode` object; the safe context is static defaults and the fallback `ipcRenderer` never delivers events or reaches Mountain, so every fallback `invoke` rejects. The extension-host port still relays through `MountainIPCInvoke` when Tauri is reachable. `Install` clears its single-flight barrier after a failure, so a later call can retry and replace the fallback surface with the real globals.
  */
 
 import type { ISandboxConfiguration } from "./CreateProcess.js";
@@ -25,6 +25,8 @@ import { GetPathForFile } from "./PathForFile.js";
 import { DetectArch, DetectPlatform } from "./Platform.js";
 
 import SafeConfiguration from "./SafeConfiguration.js";
+
+import AcquireExtensionHostPort from "../../MessagePort/AcquireExtensionHostPort.js";
 
 /** Minimal `ipcRenderer` shim whose `invoke` rejects instead of resolving an empty ack. */
 const CreateIpcRenderer = (): Record<string, unknown> => ({
@@ -56,6 +58,7 @@ const CreateContext = (
  * Installs the legacy bridge as `window.vscode`, or a minimal no-op VSCode shim when neither exists.
  */
 export default (): void => {
+
 	const Window = window as any;
 
 	const Configuration = SafeConfiguration();
@@ -86,9 +89,11 @@ export default (): void => {
 	const Target = VSCode as Record<string, unknown>;
 
 	if (Target["ipcRenderer"] === undefined || Target["ipcRenderer"] === null)
+
 		Target["ipcRenderer"] = CreateIpcRenderer();
 
 	if (Target["process"] === undefined || Target["process"] === null)
+
 		Target["process"] = CreateProcessShim();
 
 	const ExistingContext = Target["context"];
@@ -97,9 +102,11 @@ export default (): void => {
 		const Context = ExistingContext as Record<string, unknown>;
 
 		if (typeof Context["configuration"] !== "function")
+
 			Context["configuration"] = () => Configuration;
 
 		if (typeof Context["resolveConfiguration"] !== "function")
+
 			Context["resolveConfiguration"] = async () => Configuration;
 	} else {
 		Target["context"] = CreateContext(Configuration);
@@ -111,12 +118,15 @@ export default (): void => {
 		const Frame = ExistingFrame as Record<string, unknown>;
 
 		if (typeof Frame["getZoomLevel"] !== "function")
+
 			Frame["getZoomLevel"] = () => 0;
 
 		if (typeof Frame["readZoomLevel"] !== "function")
+
 			Frame["readZoomLevel"] = async () => 0;
 
 		if (typeof Frame["setZoomLevel"] !== "function")
+
 			Frame["setZoomLevel"] = () => {};
 	} else {
 		Target["webFrame"] = {
@@ -134,6 +144,7 @@ export default (): void => {
 		const WebUtils = ExistingWebUtils as Record<string, unknown>;
 
 		if (typeof WebUtils["getPathForFile"] !== "function")
+
 			WebUtils["getPathForFile"] = (File: File) => GetPathForFile(File);
 	} else {
 		Target["webUtils"] = {
@@ -146,9 +157,11 @@ export default (): void => {
 	if (ExistingPort && typeof ExistingPort === "object") {
 		const Port = ExistingPort as Record<string, unknown>;
 
-		if (typeof Port["acquire"] !== "function") Port["acquire"] = () => {};
+		if (typeof Port["acquire"] !== "function") {
+			Port["acquire"] = AcquireExtensionHostPort;
+		}
 	} else {
-		Target["ipcMessagePort"] = { acquire: () => {} };
+		Target["ipcMessagePort"] = { acquire: AcquireExtensionHostPort };
 	}
 
 	const ExistingPreload = Window.preloadGlobals;
@@ -167,9 +180,11 @@ export default (): void => {
 		const Preload = ExistingPreload as Record<string, unknown>;
 
 		if (Preload["configuration"] === undefined)
+
 			Preload["configuration"] = Configuration;
 
 		if (Preload["process"] === undefined)
+
 			Preload["process"] = Target["process"];
 	}
 };

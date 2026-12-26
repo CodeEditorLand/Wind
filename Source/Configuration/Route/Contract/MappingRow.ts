@@ -5,6 +5,7 @@ import type RouteAxes from "./RouteAxes.js";
 import type RouteShape from "./RouteShape.js";
 
 export default interface Interface extends Partial<RouteShape> {
+
 	readonly Name?: string;
 
 	readonly ProductFlavor?: string;

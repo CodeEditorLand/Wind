@@ -11,6 +11,7 @@ import _DeadAfterMs from "../Value/_DeadAfterMs.js";
 import _DrainPending from "./_DrainPending.js";
 
 export default (): void => {
+
 	if (State.dead || !State.config) return;
 
 	if (State.reconnectAttempts === 0) State.reconnectStart = Date.now();

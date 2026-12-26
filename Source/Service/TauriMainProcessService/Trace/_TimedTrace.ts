@@ -9,6 +9,7 @@ export default async <T>(
 
 	MethodName: () => Promise<T>,
 ): Promise<T> => {
+
 	const MarkName = `land:${Tag}:${Label}`;
 
 	const StartMark = `${MarkName}:start`;

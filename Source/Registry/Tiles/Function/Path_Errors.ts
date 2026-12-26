@@ -5,6 +5,7 @@ import type Tile from "../Type/Tile.js";
 import WindTiles from "../Value/WindTiles.js";
 
 export default (): string[] => {
+
 	const Errors: string[] = [];
 
 	const Seen = new Set<string>();

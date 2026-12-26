@@ -3,6 +3,7 @@
 import type CancellationTokenLike from "./CancellationTokenLike.js";
 
 type Type = {
+
 	readonly Signal?: AbortSignal;
 
 	readonly Token?: CancellationTokenLike;

@@ -3,6 +3,7 @@
  */
 
 enum Enum {
+
 	/** Workbench not yet initialized */
 	NotInitialized = "NotInitialized",
 

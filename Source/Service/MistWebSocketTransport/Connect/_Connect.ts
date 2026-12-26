@@ -15,6 +15,7 @@ import _Trace from "../Trace/_Trace.js";
 import _WarnMalformedReply from "../Trace/_WarnMalformedReply.js";
 
 export default (): void => {
+
 	if (!State.config || State.dead) return;
 
 	const { port, secret } = State.config;
@@ -90,7 +91,9 @@ export default (): void => {
 				_ClearTimer(DispatchID);
 
 				if (Envelope.error !== undefined)
+
 					MethodName(undefined, String(Envelope.error));
+
 				else MethodName(Envelope.result ?? null);
 			} catch (_DispatchError) {
 				// A dispatch/callback fault keeps the socket alive; warn, no reconnect.

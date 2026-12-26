@@ -7,6 +7,7 @@ import type WindowMode from "../Dimension/WindowMode.js";
 import type WorkspaceMode from "../Dimension/WorkspaceMode.js";
 
 export default interface Interface {
+
 	/** Window count mode: `Multi` = R35 multi-window. */
 	readonly Windows: WindowMode;
 

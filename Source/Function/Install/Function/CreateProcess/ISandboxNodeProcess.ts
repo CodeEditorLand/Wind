@@ -1,6 +1,7 @@
 /** Minimal VSCode-compatible `process` surface backed by browser-safe values. */
 
 export default interface Interface {
+
 	platform: string;
 
 	arch: string;

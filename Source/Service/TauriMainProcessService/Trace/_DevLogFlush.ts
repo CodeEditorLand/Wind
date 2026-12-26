@@ -5,6 +5,7 @@ import State from "../State.js";
 import _WarnDevLogSinkFailure from "./_WarnDevLogSinkFailure.js";
 
 export default (): void => {
+
 	State.DevLogFlushTimer = null;
 
 	const Batch = State.DevLogBuffer.splice(0, State.DevLogBuffer.length);
@@ -43,6 +44,7 @@ export default (): void => {
 			const Lines = ByTag.get(Entry.Tag);
 
 			if (Lines) Lines.push(Entry.Message);
+
 			else ByTag.set(Entry.Tag, [Entry.Message]);
 		}
 

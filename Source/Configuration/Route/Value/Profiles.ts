@@ -3,6 +3,7 @@
 import type MappingRow from "../Contract/MappingRow.js";
 
 const Value: Readonly<Record<string, MappingRow>> = {
+
 	"bundler-preparation": {
 		Compile: ["Static"],
 

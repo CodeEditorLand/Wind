@@ -11,6 +11,7 @@ import LengthField from "../../Support/LengthField.js";
 import VarintField from "../../Support/VarintField.js";
 
 export default (Response: GenericResponse): Uint8Array => {
+
 	const Parts: Uint8Array[] = [
 		VarintField(1, Response.RequestIdentifier),
 

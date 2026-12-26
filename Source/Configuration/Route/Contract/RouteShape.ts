@@ -4,6 +4,7 @@ import type Route from "./Route.js";
 
 type Type = Pick<
 	Route,
+
 	"Shell" | "Workbench" | "ExtensionHost" | "Transport" | "Compile"
 >;
 

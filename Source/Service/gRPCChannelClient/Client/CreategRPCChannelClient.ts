@@ -81,6 +81,7 @@ import {
 import { TauriMainProcessService } from "../../TauriMainProcessService.js";
 
 export default (Options: gRPCChannelClientOptions = {}): gRPCChannelClient => {
+
 	const Shell =
 		Options.Shell ??
 		InjectedValue("__LAND_GRPC_SHELL__") ??
@@ -327,6 +328,7 @@ export default (Options: gRPCChannelClientOptions = {}): gRPCChannelClient => {
 				}
 
 				if (Envelope.ChannelId !== 0)
+
 					LastChannelID = Envelope.ChannelId;
 
 				if (Envelope.Notification === undefined) return;
@@ -414,6 +416,7 @@ export default (Options: gRPCChannelClientOptions = {}): gRPCChannelClient => {
 									"gRPCChannelClient:stream-disposed",
 								),
 							)
+
 						: Call<T>(Method, Params, SessionOptions),
 
 				Dispose: () => {
@@ -435,6 +438,7 @@ export default (Options: gRPCChannelClientOptions = {}): gRPCChannelClient => {
 									"gRPCChannelClient:stream-disposed",
 								),
 							)
+
 						: Notify(Method, Params),
 			};
 
@@ -449,6 +453,7 @@ export default (Options: gRPCChannelClientOptions = {}): gRPCChannelClient => {
 
 		const Pending = new Map<
 			number,
+
 			{
 				Resolve: (Value: unknown) => void;
 
@@ -456,6 +461,7 @@ export default (Options: gRPCChannelClientOptions = {}): gRPCChannelClient => {
 
 				CorrelationID: string;
 			}
+
 		>();
 
 		const Stream = Transport.OpenStream(
@@ -544,6 +550,7 @@ export default (Options: gRPCChannelClientOptions = {}): gRPCChannelClient => {
 
 							"gRPCChannelClient:stream-closed",
 						)
+
 					: new gRPCError(Status, Message);
 
 			for (const [Identifier, Entry] of Pending) {

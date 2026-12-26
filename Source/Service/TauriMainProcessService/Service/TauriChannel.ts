@@ -23,8 +23,6 @@ import type IChannel from "../Type/IChannel.js";
 
 import TauriMountainDispatch from "../Dispatch/TauriMountainDispatch.js";
 
-import Transport from "../Tier/Transport.js";
-
 import type VSCodeEvent from "../Type/VSCodeEvent.js";
 
 import WarnFailure from "../Trace/WarnFailure.js";
@@ -62,6 +60,7 @@ import IPCChannelError from "../../../Types/Error/IPCChannelError.js";
 import * as MistWS from "../../MistWebSocketTransport.js";
 
 export default class Class implements IChannel {
+
 	constructor(
 		private readonly ChannelName: string,
 
@@ -86,6 +85,7 @@ export default class Class implements IChannel {
 		const Abandonment: Cancellation =
 			CancellationToken === undefined
 				? {}
+
 				: { Token: CancellationToken as CancellationTokenLike };
 
 		if (FireAndForgetChannels.has(this.ChannelName)) {
@@ -145,6 +145,7 @@ export default class Class implements IChannel {
 			const Params =
 				Argument !== undefined
 					? Array.isArray(Argument)
+
 						? Argument
 						: [Argument]
 					: [];
@@ -224,6 +225,7 @@ export default class Class implements IChannel {
 				) {
 					const Raw = Result as
 						| { buffer: string | number[]; bytesRead?: number }
+
 						| number[]
 						| null
 						| undefined;
@@ -364,24 +366,9 @@ export default class Class implements IChannel {
 		// subscription.
 		const SkyEventBridge = ChannelEventBridge[this.ChannelName]?.[Event];
 
-		// Legacy `sky://` bridge: active only when the resolved Route selects it
-		// (`SelectTransport(Route).LegacyEvents` - the legacy `Sky` workbench or an
-		// explicit `TauriEvents` route). Vanilla workbench routes (`Static`/`Bundled`)
-		// retire it; the miss is traced, never silent.
-		if (
-			SkyEventBridge &&
-			!Transport.LegacyEvents &&
-			this.Dispatch.Listen === undefined
-		) {
-			_Trace(
-				"ipc",
-
-				`legacy-events-retired:${this.ChannelName}.${Event}`,
-			);
-
-			return (() => ({ dispose: () => {} })) as unknown as VSCodeEvent<T>;
-		}
-
+		// Channel events route through the dispatch bridge when it exposes
+		// `Listen`; otherwise fall through to Tauri's event API. Never replace
+		// a live subscription with a silent no-op.
 		if (SkyEventBridge && this.Dispatch.Listen) {
 			return ((Listener: (Payload: unknown) => void) => {
 				const Subscription = this.Dispatch.Listen!(
@@ -392,6 +379,7 @@ export default class Class implements IChannel {
 						// filter per-watcher/session (file changes).
 						const Mapped = SkyEventBridge.Map
 							? SkyEventBridge.Map(Payload, Argument)
+
 							: Payload;
 
 						if (Mapped !== undefined) Listener(Mapped);
@@ -425,6 +413,7 @@ export default class Class implements IChannel {
 
 										Argument,
 									)
+
 								: TauriEvent.payload;
 
 							if (Mapped !== undefined) Listener(Mapped);
@@ -433,6 +422,7 @@ export default class Class implements IChannel {
 					.then((Result) => {
 						if (typeof Result === "function") {
 							if (Disposed) Result();
+
 							else Unlisten = Result;
 						}
 					})
@@ -458,6 +448,7 @@ export default class Class implements IChannel {
 				const Params =
 					Argument !== undefined
 						? Array.isArray(Argument)
+
 							? Argument
 							: [Argument]
 						: [];
@@ -479,7 +470,7 @@ export default class Class implements IChannel {
 					// Computed specifier: the Rest `out/` tree is outside Wind's
 					// `rootDir`, so TypeScript must not follow the import.
 					const RestOut =
-						"../../../Rest/Target/Microsoft/VSCode/out/vs/base";
+						"../../../../Rest/Target/Microsoft/VSCode/out/vs/base";
 
 					const Module = (await import(
 						/* @vite-ignore */
@@ -505,6 +496,7 @@ export default class Class implements IChannel {
 					.then(([VSBuffer, Result]) => {
 						const Raw = Result as
 							| { buffer: string | number[] }
+
 							| number[]
 							| null
 							| undefined;

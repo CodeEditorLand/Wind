@@ -3,6 +3,7 @@
 import type Kind from "./Kind.js";
 
 export default interface Interface {
+
 	readonly ID: string;
 
 	readonly Surface: string;

@@ -36,10 +36,12 @@ function Shape(
 	Overrides: Partial<
 		Pick<
 			Route,
+
 			"Shell" | "Workbench" | "ExtensionHost" | "Transport" | "Compile"
 		>
 	> = {},
 ) {
+
 	return {
 		Compile: ["Static"] as Route["Compile"],
 
@@ -60,6 +62,7 @@ function gRPCRoute(
 
 	Shell: "Tauri" | "Browser" = "Tauri",
 ): Route {
+
 	return ResolveRoute({
 		LandCompile: "Static",
 

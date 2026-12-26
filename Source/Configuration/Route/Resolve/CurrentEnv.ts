@@ -1,6 +1,7 @@
 /** The environment `ResolveRoute` reads when no explicit `Env` is passed. */
 
 export default (): Record<string, string | undefined> => {
+
 	const ImportMetaEnv =
 		(import.meta as unknown as { env?: Record<string, string | undefined> })
 			.env ?? {};

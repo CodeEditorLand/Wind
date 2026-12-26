@@ -7,6 +7,7 @@
  */
 
 const Value: Readonly<Record<string, string>> = {
+
 	"debug-electron": "R7",
 
 	"debug-electron-bundled": "R7",

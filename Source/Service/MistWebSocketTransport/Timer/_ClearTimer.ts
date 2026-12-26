@@ -3,6 +3,7 @@
 import State from "../State.js";
 
 export default (ID: number): void => {
+
 	const Timer = State.timers.get(ID);
 
 	if (Timer !== undefined) {

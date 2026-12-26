@@ -1,6 +1,7 @@
 /** Configuration accepted by `CreateProcess`; `userEnv` seeds the sandbox environment. */
 
 export default interface Interface {
+
 	userEnv?: Record<string, string>;
 
 	zoomLevel?: number;

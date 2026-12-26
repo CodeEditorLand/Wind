@@ -11,6 +11,7 @@
 import type { InvokeFn } from "../../Correlation.js";
 
 export default (): InvokeFn | undefined => {
+
 	const Host = (globalThis as any).window;
 
 	if (Host === undefined) return undefined;

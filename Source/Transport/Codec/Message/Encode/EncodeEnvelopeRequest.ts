@@ -7,5 +7,6 @@ export default (
 
 	ChannelId = 0,
 ): Uint8Array => {
+
 	return EncodeEnvelope({ ChannelId, Request });
 };

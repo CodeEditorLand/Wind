@@ -3,6 +3,7 @@
 import ClassifyFileSystemError from "./ClassifyFileSystemError.js";
 
 export default <T>(Cause: T): T => {
+
 	const Message: string =
 		Cause instanceof Error
 			? Cause.message

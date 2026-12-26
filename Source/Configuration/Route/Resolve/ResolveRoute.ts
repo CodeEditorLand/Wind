@@ -54,6 +54,7 @@ import { RouteCatalog } from "../../RouteCatalog.js";
 export default (
 	Env: Record<string, string | undefined> = CurrentEnv(),
 ): Route => {
+
 	const Manifest =
 		Env["LandShell"] !== undefined ||
 		Env["LandWorkbench"] !== undefined ||
@@ -69,6 +70,7 @@ export default (
 	const Preset = Env["LandRoute"]
 		? (RoutePresets[Env["LandRoute"]!] ??
 			RouteCatalog[Env["LandRoute"]!]?.Shape)
+
 		: undefined;
 
 	const CatalogEntry = Env["LandRoute"]
@@ -102,6 +104,7 @@ export default (
 
 				...(Profile ? (Profiles[Profile] ?? {}) : {}),
 			}
+
 		: {
 				...(NamedVariant ?? ShellVariants[DefaultVariant]!),
 
@@ -156,8 +159,10 @@ export default (
 	const Compile =
 		Env["LandCompile"] !== undefined
 			? CompileOf(Env["LandCompile"])
+
 			: ExtensionHost === "None" && !Manifest
 				? LegacyCompile.filter((Each) => Each !== "ExtensionHost")
+
 				: LegacyCompile;
 
 	// Route-inherent ExtensionHost tier: a route without an extension host

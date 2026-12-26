@@ -7,6 +7,7 @@ import type ProcessMemoryInfo from "./ProcessMemoryInfo.js";
 import type ProcessEnvironment from "../ProcessEnvironment.js";
 
 export default interface Interface {
+
 	/** Host platform identifier. */
 	readonly platform: NodeJS.Platform;
 

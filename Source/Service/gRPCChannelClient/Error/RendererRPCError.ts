@@ -3,6 +3,7 @@
 import type { RPCError } from "../../../Transport/Codec.js";
 
 export default class Class extends Error {
+
 	/** JSON-RPC code from `RPCError.Code`. */
 	readonly Code: number;
 

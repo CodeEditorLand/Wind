@@ -5,6 +5,7 @@ import type MountainDispatchOptions from "./MountainDispatchOptions.js";
 import type MountainDispatchSubscription from "./MountainDispatchSubscription.js";
 
 export default interface Interface {
+
 	/** Send one request and resolve its result. */
 	Request<T = unknown>(
 		Method: string,

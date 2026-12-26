@@ -1,6 +1,7 @@
 /** Human-readable name for each numeric gRPC status. */
 
 const Value: Readonly<Record<number, string>> = {
+
 	0: "OK",
 
 	1: "CANCELLED",

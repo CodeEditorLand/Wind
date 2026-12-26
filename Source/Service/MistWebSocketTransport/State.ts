@@ -1,5 +1,6 @@
 /** Module state for the Mist WebSocket transport. */
 const Value = {
+
 	ParseWarnCount: 0,
 
 	ParseWarnStart: 0,

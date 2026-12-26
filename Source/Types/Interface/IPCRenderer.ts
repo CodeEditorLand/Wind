@@ -21,6 +21,7 @@
  * IPC renderer surface exposed to the workbench as `window.vscode.ipcRenderer`.
  */
 export default interface Interface {
+
 	/** Emit a message on `channel` without awaiting a reply. */
 	readonly send: (channel: string, ...args: unknown[]) => void;
 

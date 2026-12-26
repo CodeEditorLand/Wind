@@ -3,6 +3,7 @@
 import type VSCodeEvent from "./VSCodeEvent.js";
 
 export default interface Interface {
+
 	call<T>(
 		Command: string,
 

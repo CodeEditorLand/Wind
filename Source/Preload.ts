@@ -25,6 +25,8 @@ import { emit, listen } from "@tauri-apps/api/event";
 
 import IPCChannel from "./IPC/Channel.js";
 
+import AcquireExtensionHostPort from "./Function/MessagePort/AcquireExtensionHostPort.js";
+
 import {
 	GetPathForFile,
 	InstallPathForFileListener,
@@ -41,6 +43,7 @@ import {
 
 /** One registered listener, tracked by identity so disposal is exact. */
 type Subscription = {
+
 	Channel: string;
 
 	Listener: (event: unknown, ...args: unknown[]) => void;
@@ -56,6 +59,7 @@ const Subscriptions = new Set<Subscription>();
 /// Dispose one subscription. Idempotent, and a disposal requested before
 /// registration resolves is honoured when it does.
 const Dispose = (Each: Subscription) => {
+
 	if (Each.Disposed) return;
 
 	Each.Disposed = true;
@@ -78,6 +82,7 @@ const Register = (
 
 	Once: boolean,
 ): Subscription => {
+
 	const Each: Subscription = {
 		Channel,
 
@@ -111,7 +116,9 @@ const Register = (
 
 /** True when the page is running inside the Tauri host. */
 const IsTauri =
-	typeof window !== "undefined" && (window as any).__TAURI__ !== undefined;
+	typeof window !== "undefined" &&
+	((window as any).__TAURI__ !== undefined ||
+		(window as any).__TAURI_INTERNALS__ !== undefined);
 
 // ============================================================================
 // Atom: IPC Renderer (minimal wrapper)
@@ -119,6 +126,7 @@ const IsTauri =
 
 /** Channel-based IPC surface backed by Tauri's `invoke`, `emit` and `listen`. */
 const ipcRenderer = {
+
 	/** Forward one `invoke` to Tauri, passing zero, one or many positional arguments. */
 	invoke: async (channel: string, ...args: unknown[]): Promise<unknown> => {
 		return tauriInvoke(
@@ -180,183 +188,9 @@ const ipcRenderer = {
 
 /** MessagePort handshake used by the workbench's extension host bootstrap. */
 const ipcMessagePort = {
-	/** Create a port pair, post `port2` under `nonce`, and drive the Ready/Initialized handshake on `port1`. */
-	acquire: (responseChannel: string, nonce: string) => {
-		// Create an in-memory MessageChannel.
-		// port2 is posted to the window so acquirePort() (ipc.mp.ts) picks it up
-		// via its window 'message' listener (filters e.data === nonce && e.ports[0]).
-		// port1 implements a minimal extension host handshake so VS Code
-		// does not hang for 60 s waiting for Ready / Initialized.
-		const { port1, port2 } = new MessageChannel();
 
-		// acquirePort() filters: e.data === nonce && e.source === window
-		window.postMessage(nonce, "*", [port2]);
-
-		port1.start();
-
-		let HandshakeComplete = false;
-
-		let MessageCount = 0;
-
-		const ForwardToMountain = (Data: ArrayBuffer | Uint8Array) => {
-			// Forward binary extension host protocol messages to Mountain
-			// for relay to Cocoon via gRPC. Mountain will handle decoding.
-			const Invoke =
-				(window as any).__TAURI__?.core?.invoke ??
-				(window as any).__TAURI__?.invoke ??
-				(window as any).__TAURI_INTERNALS__?.invoke;
-
-			if (typeof Invoke === "function") {
-				Invoke("MountainIPCInvoke", {
-					method: "cocoon:extensionHostMessage",
-					params: [
-						{
-							data:
-								Data instanceof Uint8Array
-									? Array.from(Data)
-									: Array.from(new Uint8Array(Data)),
-							responseChannel,
-						},
-					],
-				}).catch(() => {});
-			}
-		};
-
-		port1.onmessage = (Event: MessageEvent) => {
-			const Data = Event.data;
-
-			const Length =
-				Data instanceof ArrayBuffer
-					? Data.byteLength
-					: Data instanceof Uint8Array
-						? Data.byteLength
-						: typeof Data === "object" && Data?.byteLength
-							? Data.byteLength
-							: 0;
-
-			if (!HandshakeComplete) {
-				// The first large message from VS Code is the init data
-				// (JSON-encoded IExtensionHostInitData wrapped in VSBuffer).
-				// Any message with byteLength > 1 is init data; single-byte
-				// messages are control (Ready=2, Initialized=1, Terminate=3).
-				if (Length > 1) {
-					HandshakeComplete = true;
-
-					try {
-						performance.mark(
-							"land:exthost:handshake:init-data-received",
-
-							{
-								detail: { bytes: Length },
-							},
-						);
-					} catch {}
-
-					// Log init data summary for debugging
-					try {
-						const Bytes =
-							Data instanceof Uint8Array
-								? Data
-								: new Uint8Array(Data);
-
-						_PreloadShimLog(
-							`[Extension Host] Init data received: ${Length} bytes, preview: ${new TextDecoder()
-								.decode(Bytes.slice(0, 500))
-								.slice(0, 200)}`,
-						);
-					} catch {}
-
-					// Forward init data to Mountain for Cocoon
-					ForwardToMountain(
-						Data instanceof Uint8Array
-							? Data
-							: new Uint8Array(Data),
-					);
-
-					// MessageType.Initialized → byte 1
-					port1.postMessage(new Uint8Array([1]));
-
-					try {
-						performance.mark(
-							"land:exthost:handshake:initialized-sent",
-						);
-					} catch {}
-
-					_PreloadShimLog(
-						"[Extension Host] Handshake complete - Initialized sent",
-					);
-				} else {
-					_PreloadShimLog(
-						`[Extension Host] Handshake: ignoring control byte ${Length > 0 ? new Uint8Array(Data instanceof ArrayBuffer ? Data : Data)[0] : "empty"}`,
-					);
-				}
-
-				return;
-			}
-
-			// Post-handshake: forward extension host protocol messages (RPC)
-			MessageCount++;
-
-			try {
-				performance.mark(`land:exthost:rpc:${MessageCount}`, {
-					detail: { bytes: Length },
-				});
-			} catch {}
-
-			if (MessageCount <= 5) {
-				// Log first few RPC messages for debugging
-				try {
-					const Bytes =
-						Data instanceof Uint8Array
-							? Data
-							: new Uint8Array(Data);
-
-					_PreloadShimLog(
-						`[Extension Host] RPC #${MessageCount}: ${Length} bytes, preview: ${new TextDecoder()
-							.decode(Bytes.slice(0, 200))
-							.slice(0, 150)}`,
-					);
-				} catch {}
-			}
-
-			if (Length > 0) {
-				ForwardToMountain(
-					Data instanceof Uint8Array ? Data : new Uint8Array(Data),
-				);
-			}
-		};
-
-		// Listen for Cocoon → workbench messages via Tauri events. The global
-		// `__TAURI__.event.listen` exists only with `withGlobalTauri`; the
-		// imported `listen` reaches `__TAURI_INTERNALS__` in every Tauri v2 page.
-		const TauriListen = (window as any).__TAURI__?.event?.listen;
-
-		const OnReply = (Event: { payload?: { data?: number[] } }) => {
-			if (Event?.payload?.data) {
-				port1.postMessage(new Uint8Array(Event.payload.data));
-			}
-		};
-
-		if (typeof TauriListen === "function") {
-			TauriListen("cocoon:extensionHostReply", OnReply).catch(() => {});
-		} else {
-			listen("cocoon:extensionHostReply", OnReply as any).catch(() => {});
-		}
-
-		// Send Ready after a tick so VS Code's onMessage listener is registered.
-		// MessageType.Ready → byte 2
-		setTimeout(() => {
-			port1.postMessage(new Uint8Array([2]));
-
-			try {
-				performance.mark("land:exthost:handshake:ready-sent");
-			} catch {}
-
-			_PreloadShimLog(
-				"[Extension Host] Ready sent on MessagePort, waiting for init data...",
-			);
-		}, 50);
-	},
+	/** Create the Cocoon-backed extension-host port and relay its RPC frames. */
+	acquire: AcquireExtensionHostPort,
 };
 
 // ============================================================================
@@ -368,6 +202,7 @@ let CachedZoomLevel = 0;
 
 /** Zoom control surface: native `window:setZoom` through Mountain with the `--zoom-level` CSS custom property as fallback. */
 const webFrame = {
+
 	getZoomLevel: () => CachedZoomLevel,
 
 	readZoomLevel: async () => {
@@ -418,6 +253,7 @@ const webFrame = {
 
 /** Map `navigator.platform` to a Node platform name (`win32`, `darwin`, `linux` or `unknown`). */
 const DetectPlatform = (): string => {
+
 	const Raw = (navigator.platform || "").toLowerCase();
 
 	if (Raw.includes("win")) return "win32";
@@ -431,6 +267,7 @@ const DetectPlatform = (): string => {
 
 /** Process surface seeded from browser-observable values until the host configuration resolves. */
 const process = {
+
 	arch: "unknown",
 
 	cwd: () => "/",
@@ -514,6 +351,7 @@ let CachedConfiguration: any = null;
 /// Adopt the runtime facts Mountain reports once the sandbox configuration
 /// resolves: platform, architecture, versions and the working directory.
 const AdoptConfiguration = (Config: any): void => {
+
 	if (!Config || typeof Config !== "object") return;
 
 	if (typeof Config.platform === "string" && Config.platform) {
@@ -557,6 +395,7 @@ const AdoptConfiguration = (Config: any): void => {
 
 /** Configuration accessors backed by `MountainGetWorkbenchConfiguration`. */
 const context = {
+
 	/** Fetch and cache the workbench configuration, adopting it into `process` on first success. */
 	configuration: async () => {
 		if (CachedConfiguration) return CachedConfiguration;
@@ -588,6 +427,7 @@ const context = {
 
 /** File helper surface that fabricates `file://<name>` paths. */
 const webUtils = {
+
 	getPathForFile: (file: File): string => GetPathForFile(file),
 };
 
@@ -597,6 +437,7 @@ const webUtils = {
 
 /** The object installed on `window.vscode` when the Tauri host is present. */
 const Globals = {
+
 	context,
 
 	ipcMessagePort,
@@ -621,6 +462,7 @@ const Globals = {
 // emitting there would claim preload success in the Astro SSR pass where
 // `window` is a Node polyfill and the shim isn't really in effect.
 const _PreloadShimLog = (Message: string): void => {
+
 	try {
 		const Internals = (window as any).__TAURI_INTERNALS__;
 
@@ -641,9 +483,12 @@ const _PreloadShimLog = (Message: string): void => {
 };
 
 if (IsTauri) {
+
 	InstallPathForFileListener();
 
 	(window as any).vscode = Globals;
+
+	(globalThis as any).__LAND_EXTHOST_NATIVE_RPC__ = true;
 
 	_PreloadShimLog(
 		`[Preload] window.vscode installed keys=${Object.keys(Globals).join(",")}`,
@@ -652,6 +497,7 @@ if (IsTauri) {
 	// Dispatch ready event
 	window.dispatchEvent(new Event("land-preload-ready"));
 } else {
+
 	_PreloadShimLog("[Preload] skipped non-Tauri host");
 }
 

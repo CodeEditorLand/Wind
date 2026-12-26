@@ -5,6 +5,7 @@ import State from "../State.js";
 import IsAvailable from "./IsAvailable.js";
 
 export default (method: string, params: unknown[]): void => {
+
 	if (!IsAvailable() || !State.ws) return;
 
 	try {

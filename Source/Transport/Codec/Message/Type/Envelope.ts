@@ -4,6 +4,7 @@
  */
 
 export default interface Interface {
+
 	readonly Notification?: Uint8Array;
 
 	readonly Request?: Uint8Array;

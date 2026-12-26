@@ -5,6 +5,7 @@ import type gRPCTransport from "../Transport/gRPCTransport.js";
 import type gRPCTransportStrategy from "../Transport/gRPCTransportStrategy.js";
 
 export default interface Interface {
+
 	/** Endpoint URL or `host:port`; defaults to `LAND_MOUNTAIN_GRPC` or `127.0.0.1:50051`. */
 	readonly Endpoint?: string;
 

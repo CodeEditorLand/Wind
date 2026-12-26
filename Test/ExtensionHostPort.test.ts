@@ -19,25 +19,29 @@ vi.mock("../Source/Function/Install/Function/ResolveConfiguration.js", () => ({
 }));
 
 type FakePort = {
+
 	postMessage: ReturnType<typeof vi.fn>;
+
 	start: ReturnType<typeof vi.fn>;
+
 	onmessage: ((Event: { data: unknown }) => void) | null;
 };
 
 const Channels: { port1: FakePort; port2: object }[] = [];
 
 class FakeMessageChannel {
+
 	port1: FakePort;
 
 	port2: object = {};
 
 	constructor() {
 		this.port1 = {
+			onmessage: null,
+
 			postMessage: vi.fn(),
 
 			start: vi.fn(),
-
-			onmessage: null,
 		};
 
 		Channels.push(this);
@@ -95,13 +99,13 @@ describe("Wind extension-host MessagePort bridge", () => {
 		const Listen = vi.fn(async () => vi.fn());
 
 		const Window: any = {
-			postMessage: vi.fn(),
-
 			__TAURI__: {
 				core: { invoke: Invoke },
 
 				event: { listen: Listen },
 			},
+
+			postMessage: vi.fn(),
 		};
 
 		(globalThis as any).window = Window;
@@ -190,6 +194,7 @@ describe("Wind extension-host MessagePort bridge", () => {
 		// Other Electron ports are not hijacked by the extension-host bridge.
 		Window.vscode.ipcMessagePort.acquire(
 			"vscode:createUtilityProcessWorkerMessageChannelResult",
+
 			"nonce-2",
 		);
 

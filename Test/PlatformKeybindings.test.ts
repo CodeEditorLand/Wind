@@ -37,6 +37,7 @@ const RealWindow = Object.getOwnPropertyDescriptor(globalThis, "window");
 
 /** Install a navigator-like global for one test. */
 const SetNavigator = (Nav: Record<string, unknown>): void => {
+
 	Object.defineProperty(globalThis, "navigator", {
 		configurable: true,
 
@@ -74,10 +75,13 @@ afterEach(() => {
 	});
 
 	if (RealNavigator)
+
 		Object.defineProperty(globalThis, "navigator", RealNavigator);
+
 	else delete (globalThis as any).navigator;
 
 	if (RealWindow) Object.defineProperty(globalThis, "window", RealWindow);
+
 	else delete (globalThis as any).window;
 
 	delete (globalThis as any)._VSCODE_FILE_ROOT;
@@ -90,6 +94,7 @@ afterEach(() => {
 /** Webview navigator fixtures for the three desktop platforms. */
 const HOSTS = [
 	{
+
 		Arch: "arm64",
 
 		Name: "darwin",
@@ -107,6 +112,7 @@ const HOSTS = [
 	},
 
 	{
+
 		Arch: "x64",
 
 		Name: "win32",
@@ -120,6 +126,7 @@ const HOSTS = [
 	},
 
 	{
+
 		Arch: "x64",
 
 		Name: "linux",
@@ -167,9 +174,11 @@ describe("Wind ResolveConfiguration platform facts", () => {
 
 		const Invoke = vi.fn(async (Command: string, Args?: any) => {
 			if (Command === "MountainGetWorkbenchConfiguration")
+
 				return HostConfig;
 
 			if (Args?.["method"] === "nativeHost:getEnvironmentPaths")
+
 				return {
 					homeDir: "/home/tester",
 					tmpDir: "/tmp",

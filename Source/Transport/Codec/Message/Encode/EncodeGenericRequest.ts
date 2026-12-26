@@ -11,6 +11,7 @@ import LengthField from "../../Support/LengthField.js";
 import VarintField from "../../Support/VarintField.js";
 
 export default (Request: GenericRequest): Uint8Array => {
+
 	return Concat([
 		VarintField(1, Request.RequestIdentifier),
 

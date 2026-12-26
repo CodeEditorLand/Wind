@@ -3,6 +3,7 @@
 import type FileType from "../../FileType.js";
 
 export default interface Interface {
+
 	/** Entry kind from `FileType`. */
 	type: FileType;
 

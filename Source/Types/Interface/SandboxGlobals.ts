@@ -36,6 +36,7 @@ import type WebUtils from "./WebUtils.js";
  * Complete set of globals installed on `window.vscode`.
  */
 export default interface Interface {
+
 	/** Channel-based IPC surface. */
 	readonly ipcRenderer: IPCRenderer;
 

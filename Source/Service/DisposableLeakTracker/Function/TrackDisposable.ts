@@ -14,7 +14,9 @@ import ReportDelay from "../Value/ReportDelay.js";
 import Warn from "./Warn.js";
 
 export default <T extends object>(Value: T): T => {
+
 	if (!State.Installed || !IsLeakTrackingEnabled() || Value === null)
+
 		return Value;
 
 	try {

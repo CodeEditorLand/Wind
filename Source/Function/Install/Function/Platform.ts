@@ -28,6 +28,7 @@
 
 /** Minimal navigator surface read by the detectors. */
 export type NavigatorLike = {
+
 	platform?: string;
 
 	userAgent?: string;
@@ -37,6 +38,7 @@ export type NavigatorLike = {
 
 /** Read the ambient navigator when one exists. */
 const AmbientNavigator = (): NavigatorLike | undefined => {
+
 	try {
 		return typeof navigator === "undefined"
 			? undefined
@@ -48,6 +50,7 @@ const AmbientNavigator = (): NavigatorLike | undefined => {
 
 /** Map browser-observable platform hints to a Node platform identifier. */
 export const DetectPlatform = (Nav?: NavigatorLike): string => {
+
 	const Source = Nav ?? AmbientNavigator();
 
 	if (!Source) return "unknown";
@@ -62,9 +65,11 @@ export const DetectPlatform = (Nav?: NavigatorLike): string => {
 		Hint.includes("iphone") ||
 		Hint.includes("ipad")
 	)
+
 		return "darwin";
 
 	if (Hint.includes("linux") || Hint.includes("x11") || Hint.includes("cros"))
+
 		return "linux";
 
 	return "unknown";
@@ -72,6 +77,7 @@ export const DetectPlatform = (Nav?: NavigatorLike): string => {
 
 /** Best-effort CPU architecture from browser-observable hints. */
 export const DetectArch = (Nav?: NavigatorLike): string => {
+
 	const Source = Nav ?? AmbientNavigator();
 
 	if (!Source) return "unknown";
@@ -91,6 +97,7 @@ export const DetectArch = (Nav?: NavigatorLike): string => {
 		Hint.includes("amd64") ||
 		Hint.includes("intel")
 	)
+
 		return "x64";
 
 	if (Hint.includes("i386") || Hint.includes("i686")) return "ia32";

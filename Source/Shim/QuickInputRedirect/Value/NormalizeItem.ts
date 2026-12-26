@@ -3,6 +3,7 @@
 import type QuickPickItemLike from "../Interface/QuickPickItemLike.js";
 
 export default (Item: unknown): QuickPickItemLike => {
+
 	const Raw = (Item ?? {}) as {
 		label?: unknown;
 

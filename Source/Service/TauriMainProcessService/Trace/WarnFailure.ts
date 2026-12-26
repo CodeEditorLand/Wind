@@ -5,6 +5,7 @@ import _DevLogForward from "./_DevLogForward.js";
 import _SafeError from "./_SafeError.js";
 
 export default (Operation: string, Error: unknown): void => {
+
 	try {
 		if (!(import.meta as any).env?.DEV) return;
 
