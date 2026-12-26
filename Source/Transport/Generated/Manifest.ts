@@ -149,7 +149,7 @@ export interface TransportClassifiedRow {
 	readonly Reason: string;
 }
 
-export const ENTRY_COUNT = 2121;
+export const ENTRY_COUNT = 2133;
 
 export const CHANNEL_COUNT = 266;
 
@@ -1172,6 +1172,7 @@ export const CHANNELS: readonly TransportChannelRow[] = [
 			"getSessions",
 			"getBreakpoints",
 			"addBreakpoints",
+			"asDebugSourceUri",
 			"removeBreakpoints"
 		],
 		"Cancellation": {
@@ -1977,20 +1978,25 @@ export const CHANNELS: readonly TransportChannelRow[] = [
 			"setShellIntegrationActive",
 			"shellExecutionEnd",
 			"shellExecutionStart",
+			"acceptDetachInstanceReply",
 			"acknowledgeDataEvent",
 			"attachToProcess",
+			"clearBuffer",
 			"createProcess",
 			"detachFromProcess",
 			"dispose",
 			"freePortKillProcess",
 			"getBackendOS",
+			"getCwd",
 			"getDefaultSystemShell",
 			"getEnvironment",
+			"getInitialCwd",
 			"getLatency",
 			"getPerformanceMarks",
 			"getProfiles",
 			"getRevivedPtyNewId",
 			"getTerminalLayoutInfo",
+			"getWslPath",
 			"input",
 			"installAutoReply",
 			"listProcesses",
@@ -1998,11 +2004,17 @@ export const CHANNELS: readonly TransportChannelRow[] = [
 			"processBinary",
 			"reduceConnectionGraceTime",
 			"refreshProperty",
+			"requestDetachInstance",
 			"resize",
 			"reviveTerminalProcesses",
+			"sendSignal",
 			"serializeTerminalState",
+			"setNextCommandId",
+			"setParentWindow",
 			"setTerminalLayoutInfo",
+			"setUnicodeVersion",
 			"shutdown",
+			"shutdownAll",
 			"spawn",
 			"start",
 			"uninstallAllAutoReplies",
@@ -32513,6 +32525,34 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 		]
 	},
 	{
+		"ID": "IPC/debug:asDebugSourceUri",
+		"Kind": "ChannelCall",
+		"Direction": "ClientToHost",
+		"Wire": "TauriIPC",
+		"Shape": {
+			"Name": "",
+			"SchemaId": "",
+			"Source": "None"
+		},
+		"Handler": {
+			"Wire": "debug:asDebugSourceUri",
+			"Module": "Unhandled",
+			"Function": "Unhandled"
+		},
+		"ChannelId": "IPC/debug",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "Tauri",
+		"Transports": [
+			"TauriIPC",
+			"GrpcWeb",
+			"GrpcNative"
+		]
+	},
+	{
 		"ID": "IPC/debug:removeBreakpoints",
 		"Kind": "ChannelCall",
 		"Direction": "ClientToHost",
@@ -38704,6 +38744,34 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 		]
 	},
 	{
+		"ID": "IPC/localPty:acceptDetachInstanceReply",
+		"Kind": "ChannelCall",
+		"Direction": "ClientToHost",
+		"Wire": "TauriIPC",
+		"Shape": {
+			"Name": "",
+			"SchemaId": "",
+			"Source": "None"
+		},
+		"Handler": {
+			"Wire": "localPty:acceptDetachInstanceReply",
+			"Module": "Unhandled",
+			"Function": "Unhandled"
+		},
+		"ChannelId": "IPC/localPty",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "Tauri",
+		"Transports": [
+			"TauriIPC",
+			"GrpcWeb",
+			"GrpcNative"
+		]
+	},
+	{
 		"ID": "IPC/localPty:acknowledgeDataEvent",
 		"Kind": "ChannelCall",
 		"Direction": "ClientToHost",
@@ -38743,6 +38811,34 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "localPty:attachToProcess",
+			"Module": "Unhandled",
+			"Function": "Unhandled"
+		},
+		"ChannelId": "IPC/localPty",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "Tauri",
+		"Transports": [
+			"TauriIPC",
+			"GrpcWeb",
+			"GrpcNative"
+		]
+	},
+	{
+		"ID": "IPC/localPty:clearBuffer",
+		"Kind": "ChannelCall",
+		"Direction": "ClientToHost",
+		"Wire": "TauriIPC",
+		"Shape": {
+			"Name": "",
+			"SchemaId": "",
+			"Source": "None"
+		},
+		"Handler": {
+			"Wire": "localPty:clearBuffer",
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
@@ -38904,6 +39000,34 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 		]
 	},
 	{
+		"ID": "IPC/localPty:getCwd",
+		"Kind": "ChannelCall",
+		"Direction": "ClientToHost",
+		"Wire": "TauriIPC",
+		"Shape": {
+			"Name": "",
+			"SchemaId": "",
+			"Source": "None"
+		},
+		"Handler": {
+			"Wire": "localPty:getCwd",
+			"Module": "Unhandled",
+			"Function": "Unhandled"
+		},
+		"ChannelId": "IPC/localPty",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "Tauri",
+		"Transports": [
+			"TauriIPC",
+			"GrpcWeb",
+			"GrpcNative"
+		]
+	},
+	{
 		"ID": "IPC/localPty:getDefaultSystemShell",
 		"Kind": "ChannelCall",
 		"Direction": "ClientToHost",
@@ -38945,6 +39069,34 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Wire": "localPty:getEnvironment",
 			"Module": "Native::Terminal::LocalPTY::LocalPTYGetEnvironment",
 			"Function": "Fn"
+		},
+		"ChannelId": "IPC/localPty",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "Tauri",
+		"Transports": [
+			"TauriIPC",
+			"GrpcWeb",
+			"GrpcNative"
+		]
+	},
+	{
+		"ID": "IPC/localPty:getInitialCwd",
+		"Kind": "ChannelCall",
+		"Direction": "ClientToHost",
+		"Wire": "TauriIPC",
+		"Shape": {
+			"Name": "",
+			"SchemaId": "",
+			"Source": "None"
+		},
+		"Handler": {
+			"Wire": "localPty:getInitialCwd",
+			"Module": "Unhandled",
+			"Function": "Unhandled"
 		},
 		"ChannelId": "IPC/localPty",
 		"Cancellation": {
@@ -39083,6 +39235,34 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "localPty:getTerminalLayoutInfo",
+			"Module": "Unhandled",
+			"Function": "Unhandled"
+		},
+		"ChannelId": "IPC/localPty",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "Tauri",
+		"Transports": [
+			"TauriIPC",
+			"GrpcWeb",
+			"GrpcNative"
+		]
+	},
+	{
+		"ID": "IPC/localPty:getWslPath",
+		"Kind": "ChannelCall",
+		"Direction": "ClientToHost",
+		"Wire": "TauriIPC",
+		"Shape": {
+			"Name": "",
+			"SchemaId": "",
+			"Source": "None"
+		},
+		"Handler": {
+			"Wire": "localPty:getWslPath",
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
@@ -39300,6 +39480,34 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 		]
 	},
 	{
+		"ID": "IPC/localPty:requestDetachInstance",
+		"Kind": "ChannelCall",
+		"Direction": "ClientToHost",
+		"Wire": "TauriIPC",
+		"Shape": {
+			"Name": "",
+			"SchemaId": "",
+			"Source": "None"
+		},
+		"Handler": {
+			"Wire": "localPty:requestDetachInstance",
+			"Module": "Unhandled",
+			"Function": "Unhandled"
+		},
+		"ChannelId": "IPC/localPty",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "Tauri",
+		"Transports": [
+			"TauriIPC",
+			"GrpcWeb",
+			"GrpcNative"
+		]
+	},
+	{
 		"ID": "IPC/localPty:resize",
 		"Kind": "ChannelCall",
 		"Direction": "ClientToHost",
@@ -39356,6 +39564,34 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 		]
 	},
 	{
+		"ID": "IPC/localPty:sendSignal",
+		"Kind": "ChannelCall",
+		"Direction": "ClientToHost",
+		"Wire": "TauriIPC",
+		"Shape": {
+			"Name": "",
+			"SchemaId": "",
+			"Source": "None"
+		},
+		"Handler": {
+			"Wire": "localPty:sendSignal",
+			"Module": "Unhandled",
+			"Function": "Unhandled"
+		},
+		"ChannelId": "IPC/localPty",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "Tauri",
+		"Transports": [
+			"TauriIPC",
+			"GrpcWeb",
+			"GrpcNative"
+		]
+	},
+	{
 		"ID": "IPC/localPty:serializeTerminalState",
 		"Kind": "ChannelCall",
 		"Direction": "ClientToHost",
@@ -39367,6 +39603,62 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "localPty:serializeTerminalState",
+			"Module": "Unhandled",
+			"Function": "Unhandled"
+		},
+		"ChannelId": "IPC/localPty",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "Tauri",
+		"Transports": [
+			"TauriIPC",
+			"GrpcWeb",
+			"GrpcNative"
+		]
+	},
+	{
+		"ID": "IPC/localPty:setNextCommandId",
+		"Kind": "ChannelCall",
+		"Direction": "ClientToHost",
+		"Wire": "TauriIPC",
+		"Shape": {
+			"Name": "",
+			"SchemaId": "",
+			"Source": "None"
+		},
+		"Handler": {
+			"Wire": "localPty:setNextCommandId",
+			"Module": "Unhandled",
+			"Function": "Unhandled"
+		},
+		"ChannelId": "IPC/localPty",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "Tauri",
+		"Transports": [
+			"TauriIPC",
+			"GrpcWeb",
+			"GrpcNative"
+		]
+	},
+	{
+		"ID": "IPC/localPty:setParentWindow",
+		"Kind": "ChannelCall",
+		"Direction": "ClientToHost",
+		"Wire": "TauriIPC",
+		"Shape": {
+			"Name": "",
+			"SchemaId": "",
+			"Source": "None"
+		},
+		"Handler": {
+			"Wire": "localPty:setParentWindow",
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
@@ -39412,6 +39704,34 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 		]
 	},
 	{
+		"ID": "IPC/localPty:setUnicodeVersion",
+		"Kind": "ChannelCall",
+		"Direction": "ClientToHost",
+		"Wire": "TauriIPC",
+		"Shape": {
+			"Name": "",
+			"SchemaId": "",
+			"Source": "None"
+		},
+		"Handler": {
+			"Wire": "localPty:setUnicodeVersion",
+			"Module": "Unhandled",
+			"Function": "Unhandled"
+		},
+		"ChannelId": "IPC/localPty",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "Tauri",
+		"Transports": [
+			"TauriIPC",
+			"GrpcWeb",
+			"GrpcNative"
+		]
+	},
+	{
 		"ID": "IPC/localPty:shutdown",
 		"Kind": "ChannelCall",
 		"Direction": "ClientToHost",
@@ -39423,6 +39743,34 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "localPty:shutdown",
+			"Module": "Unhandled",
+			"Function": "Unhandled"
+		},
+		"ChannelId": "IPC/localPty",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "Tauri",
+		"Transports": [
+			"TauriIPC",
+			"GrpcWeb",
+			"GrpcNative"
+		]
+	},
+	{
+		"ID": "IPC/localPty:shutdownAll",
+		"Kind": "ChannelCall",
+		"Direction": "ClientToHost",
+		"Wire": "TauriIPC",
+		"Shape": {
+			"Name": "",
+			"SchemaId": "",
+			"Source": "None"
+		},
+		"Handler": {
+			"Wire": "localPty:shutdownAll",
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
@@ -40730,7 +41078,10 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"GrpcWeb",
 			"GrpcNative"
 		]
-	},
+	}
+];
+
+export const ENTRIES_2: readonly TransportEntryRow[] = [
 	{
 		"ID": "IPC/nativeHost:onDidChangeMaximizeState",
 		"Kind": "ChannelCall",
@@ -41010,10 +41361,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"GrpcWeb",
 			"GrpcNative"
 		]
-	}
-];
-
-export const ENTRIES_2: readonly TransportEntryRow[] = [
+	},
 	{
 		"ID": "IPC/nativeHost:positionWindow",
 		"Kind": "ChannelCall",
@@ -48016,7 +48364,10 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"GrpcWeb",
 			"GrpcNative"
 		]
-	},
+	}
+];
+
+export const ENTRIES_3: readonly TransportEntryRow[] = [
 	{
 		"ID": "SkyEvent/sky://webview/post-message",
 		"Kind": "Event",
@@ -48259,10 +48610,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"GrpcWeb",
 			"GrpcNative"
 		]
-	}
-];
-
-export const ENTRIES_3: readonly TransportEntryRow[] = [
+	},
 	{
 		"ID": "SkyEvent/sky://workspaces/changed",
 		"Kind": "Event",
@@ -55588,7 +55936,10 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "ExtHostMain",
 		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
+	}
+];
+
+export const ENTRIES_4: readonly TransportEntryRow[] = [
 	{
 		"ID": "Reverse/$provideReferences/Request",
 		"Kind": "ChannelCall",
@@ -55840,10 +56191,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "ExtHostMain",
 		"Transports": ["GrpcNative", "GrpcWeb"]
-	}
-];
-
-export const ENTRIES_4: readonly TransportEntryRow[] = [
+	},
 	{
 		"ID": "Reverse/$provideTextDocumentContent/Request",
 		"Kind": "ChannelCall",
@@ -63123,7 +63471,10 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "ExtHostMain",
 		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
+	}
+];
+
+export const ENTRIES_5: readonly TransportEntryRow[] = [
 	{
 		"ID": "Reverse/ExtHostQuickDiff$acceptSourceControlDiffInformation/Notification",
 		"Kind": "ChannelEvent",
@@ -63319,10 +63670,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "ExtHostMain",
 		"Transports": ["GrpcNative", "GrpcWeb"]
-	}
-];
-
-export const ENTRIES_5: readonly TransportEntryRow[] = [
+	},
 	{
 		"ID": "Reverse/ExtHostSCM$provideSecondaryOriginalResource/Request",
 		"Kind": "ChannelCall",
@@ -70646,7 +70994,10 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "Tauri",
 		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
+	}
+];
+
+export const ENTRIES_6: readonly TransportEntryRow[] = [
 	{
 		"ID": "Water/Dispatch/ExtHostRPC/MainThreadBulkEditsShape/$tryApplyWorkspaceEdit",
 		"Kind": "ChannelCall",
@@ -70814,10 +71165,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "Tauri",
 		"Transports": ["GrpcNative", "GrpcWeb"]
-	}
-];
-
-export const ENTRIES_6: readonly TransportEntryRow[] = [
+	},
 	{
 		"ID": "Water/Dispatch/ExtHostRPC/MainThreadChatAgentsShape2/$provideInstructions",
 		"Kind": "ChannelCall",
@@ -78073,7 +78421,10 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "Tauri",
 		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
+	}
+];
+
+export const ENTRIES_7: readonly TransportEntryRow[] = [
 	{
 		"ID": "Water/Dispatch/ExtHostRPC/MainThreadLoggerShape/$createLogger",
 		"Kind": "ChannelCall",
@@ -78213,10 +78564,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "Tauri",
 		"Transports": ["GrpcNative", "GrpcWeb"]
-	}
-];
-
-export const ENTRIES_7: readonly TransportEntryRow[] = [
+	},
 	{
 		"ID": "Water/Dispatch/ExtHostRPC/MainThreadLoggerShape/$setVisibility",
 		"Kind": "ChannelCall",
