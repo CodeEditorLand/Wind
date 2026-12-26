@@ -10,7 +10,7 @@
  *
  * - `WorkbenchIntegration` is the single service instance built by `buildWorkbenchIntegrationService()` and is also the default export.
  * - `initialize(config)` waits for `window.vscode` and `window.monaco` within `config.initTimeout` (default 30000 ms), optionally marks default providers overridden, installs the provider wrapper for `config.fileScheme ?? "file"`, configures the workspace from `config.workspaceRootUri` and reaches `IntegrationComplete`.
- * - `registerProvider(scheme)` wraps `FileSystemProvider.provider` in a string-URI adapter and stores it on `window.__MOUNTAIN_FS_PROVIDER__` with `window.__MOUNTAIN_FS_SCHEME__ = scheme`.
+ * - `registerProvider(scheme)` wraps `FileSystemProvider.provider` in a string-URI adapter (including `watch`, forwarding `excludes`/`recursive` and returning the Mountain watcher disposable) and stores it on `window.__MOUNTAIN_FS_PROVIDER__` with `window.__MOUNTAIN_FS_SCHEME__ = scheme`.
  * - `configureWorkSpace(context)` stores the context on `window.__WORKSPACE_CONTEXT__`; `reset()` removes all three globals and resets state without notifying listeners.
  * - `pollUntil` rejects with `WorkbenchIntegrationErrorCode.InitTimeout` after `timeout` ms.
  *
@@ -159,6 +159,16 @@ interface VSCodeFileSystemProvider {
 
 		permissions?: number;
 	}>;
+
+	/**
+	 * Watch a file or directory for changes (VS Code `FileSystemProvider.watch`
+	 * contract: `excludes` and `recursive` are forwarded to Mountain).
+	 */
+	readonly watch?: (
+		uri: string,
+
+		options?: { excludes?: string[]; recursive?: boolean },
+	) => IDisposable;
 }
 
 /**
@@ -467,6 +477,13 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 			rmdir: (uriStr: string) => provider.rmdir(ParseURI(uriStr)),
 
 			stat: (uriStr: string) => provider.stat(ParseURI(uriStr)),
+
+			watch: (uriStr: string, options) =>
+				provider.watch?.(ParseURI(uriStr), {
+					excludes: options?.excludes ?? [],
+
+					recursive: options?.recursive ?? true,
+				}) ?? { dispose: () => {} },
 
 			writeFile: (uriStr: string, content: Uint8Array, options) =>
 				provider.writeFile(

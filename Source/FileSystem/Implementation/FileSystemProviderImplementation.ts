@@ -10,14 +10,14 @@
  *
  * - Default export `FileSystemProvider` is built by `buildFileSystemService()`: URI-string methods parse via `URI.parse`, call `MountainFileSystemProvider`, and rethrow failures through `toFileSystemProviderError`.
  * - Every Mountain call goes through `TauriInvoke("MountainIPCInvoke", { method, params })`; `params` is the single argument when one is passed, otherwise the argument array.
- * - `writeFile` sends the bytes as `{ buffer: number[] }` so binary content survives; `writeBinary` sends `{ buffer: number[] }` over `file:writeBinary` and `readBinary` decodes `file:readBinary`'s `{ buffer: <base64> }` envelope; `mkdir` defaults `recursive` to `true`; `exists` sends `file:exists` and returns `result === true`; `rename` sends `file:rename` with source and destination paths; `renameFileAtomic` sends `file:renameFileAtomic` with `{ overwrite }` (default `true`); `realpath` sends `file:realpath` and revives the returned URI components; `watch` registers via `WATCH` with `excludes: []` and `recursive: options?.recursive ?? true`, and `dispose()` sends `UNWATCH` once with the returned token.
+ * - `writeFile` sends the bytes as `{ buffer: number[] }` so binary content survives; `writeBinary` sends `{ buffer: number[] }` over `file:writeBinary` and `readBinary` decodes `file:readBinary`'s `{ buffer: <base64> }` envelope; `mkdir` defaults `recursive` to `true`; `exists` sends `file:exists` and returns `result === true`; `rename` sends `file:rename` with source and destination paths; `renameFileAtomic` sends `file:renameFileAtomic` with `{ overwrite }` (default `true`); `realpath` sends `file:realpath` and revives the returned URI components; `watch` registers via `WATCH` with `{ excludes: options?.excludes ?? [], recursive: options?.recursive ?? true }` (so VS Code's required `excludes` and `recursive` watch options reach Mountain), and `dispose()` sends `UNWATCH` once with the returned token.
  * - `MountainCommands` lives in `Implementation/MountainCommands.ts`.
  *
  * ## Limits
  *
  * - `writeFile` ignores `IFileWriteOptions` (Mountain's `file:write` always creates parents and overwrites).
  * - `readFile` and `readBinary` accept a base64 `{ buffer }` envelope (legacy string, `Uint8Array` or number array also accepted) and throw `UnknownFileSystemError` for other shapes; `readdir` and `stat` validate only the top-level result shape.
- * - `watch` swallows a synchronous `WATCH` failure by setting its handle to `null`; asynchronous watch errors are not surfaced.
+ * - `watch` lets synchronous URI/path validation errors propagate so the service maps them to a `FileSystemProviderError`; a rejected `WATCH` promise is swallowed (no unhandled rejection) and the returned disposable becomes a no-op because there is no handle to unwatch.
  */
 
 import { invoke as TauriInvoke } from "@tauri-apps/api/core";
@@ -516,17 +516,19 @@ const createProvider = (
 			// `sky://vfs/fileChange` carrying that handle.
 			let Disposed = false;
 
-			let Handle: Promise<string> | null = null;
+			// Validate the path before creating anything: an invalid URI is a
+			// caller error the service wrapper maps to a provider error.
+			const Path = uriToPath(uri);
 
-			try {
-				Handle = invoke(MountainCommands.WATCH, uriToPath(uri), {
-					excludes: [],
+			let Handle: Promise<string | undefined> | null = null;
+
+			Handle = (
+				invoke(MountainCommands.WATCH, Path, {
+					excludes: [...(options?.excludes ?? [])],
 
 					recursive: options?.recursive ?? true,
-				}) as Promise<string>;
-			} catch {
-				Handle = null;
-			}
+				}) as Promise<string>
+			).catch(() => undefined);
 
 			return {
 				dispose: () => {
@@ -536,9 +538,12 @@ const createProvider = (
 
 					if (!Handle) return;
 
-					Handle.then((Token) =>
-						invoke(MountainCommands.UNWATCH, Token),
-					).catch(() => {});
+					Handle.then((Token) => {
+						if (typeof Token !== "string" || Token.length === 0)
+							return;
+
+						return invoke(MountainCommands.UNWATCH, Token);
+					}).catch(() => {});
 				},
 			};
 		}

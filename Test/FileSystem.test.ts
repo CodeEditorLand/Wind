@@ -203,6 +203,44 @@ describe("Wind file system provider", () => {
 		);
 	});
 
+	it("watch forwards excludes/recursive and a rejected WATCH stays disposable", async () => {
+		Invoke.mockImplementationOnce(async () =>
+			Promise.reject(new Error("watch unavailable")),
+		);
+
+		const Watcher = FileSystemProvider.watch("file:///a", {
+			excludes: ["**/node_modules/**"],
+
+			recursive: false,
+		});
+
+		await vi.waitFor(() =>
+			expect(Invoke).toHaveBeenCalledWith("MountainIPCInvoke", {
+				method: Channel.FileWatch,
+
+				params: [
+					"/a",
+
+					{
+						excludes: ["**/node_modules/**"],
+
+						recursive: false,
+					},
+				],
+			}),
+		);
+
+		expect(() => Watcher.dispose()).not.toThrow();
+
+		await Promise.resolve();
+
+		expect(Invoke).not.toHaveBeenCalledWith("MountainIPCInvoke", {
+			method: Channel.FileUnwatch,
+
+			params: expect.anything(),
+		});
+	});
+
 	it("stat and readdir map Mountain shapes to VS Code shapes", async () => {
 		const Stat = await FileSystemProvider.stat("file:///a/b.txt");
 
