@@ -18,6 +18,11 @@
  *   `exists` returns the boolean result, `rename` sends both paths, and
  *   `watch` registers with `{ excludes: [], recursive: true }` while
  *   `dispose()` sends `file:unwatch` with the returned handle.
+ * - `watch records handle metadata in the watch registry and dispose removes
+ *   it`: once `file:watch` resolves, `LookupWatchHandle(handle)` returns the
+ *   registration with the watched root URI, `recursive` and `excludes`;
+ *   `dispose()` forgets it. A watch disposed before its handle resolves
+ *   records no metadata and still sends `file:unwatch` for the late token.
  * - `stat and readdir map Mountain shapes to VS Code shapes`: `is_file` ->
  *   `FileType.File`, `is_directory` -> `FileType.Directory`, `size`/`created`/
  *   `modified` -> `size`/`ctime`/`mtime`; directory entries become
@@ -52,6 +57,11 @@ import {
 import FileSystemProvider from "../Source/FileSystem/Implementation/FileSystemProviderImplementation.js";
 
 import MountainCommands from "../Source/FileSystem/Implementation/MountainCommands.js";
+
+import {
+	LookupWatchHandle,
+	ResetWatchRegistry,
+} from "../Source/FileSystem/Implementation/WatchRegistry.js";
 
 import FileType from "../Source/FileSystem/Type/FileType.js";
 
@@ -106,6 +116,8 @@ vi.mock("@tauri-apps/api/core", () => ({
 
 beforeEach(() => {
 	Invoke.mockClear();
+
+	ResetWatchRegistry();
 });
 
 describe("Wind file system provider", () => {
@@ -239,6 +251,67 @@ describe("Wind file system provider", () => {
 
 			params: expect.anything(),
 		});
+	});
+
+	it("watch records handle metadata in the watch registry and dispose removes it", async () => {
+		const Watcher = FileSystemProvider.watch("file:///a/b", {
+			excludes: ["**/node_modules/**"],
+
+			recursive: false,
+		});
+
+		await vi.waitFor(() => expect(LookupWatchHandle("7")).toBeDefined());
+
+		const Registration = LookupWatchHandle("7");
+
+		expect(Registration?.root.scheme).toBe("file");
+
+		expect(Registration?.root.path).toBe("/a/b");
+
+		expect(Registration?.recursive).toBe(false);
+
+		expect(Registration?.excludes).toEqual(["**/node_modules/**"]);
+
+		Watcher.dispose();
+
+		expect(LookupWatchHandle("7")).toBeUndefined();
+
+		await vi.waitFor(() =>
+			expect(Invoke).toHaveBeenCalledWith("MountainIPCInvoke", {
+				method: Channel.FileUnwatch,
+
+				params: "7",
+			}),
+		);
+	});
+
+	it("watch disposed before its handle resolves records no metadata and still unwatches", async () => {
+		let ResolveWatch: ((Handle: string) => void) | undefined;
+
+		Invoke.mockImplementationOnce(
+			() =>
+				new Promise<string>((Resolve) => {
+					ResolveWatch = Resolve;
+				}),
+		);
+
+		const Watcher = FileSystemProvider.watch("file:///a/b");
+
+		expect(ResolveWatch).toBeDefined();
+
+		Watcher.dispose();
+
+		ResolveWatch!("9");
+
+		await vi.waitFor(() =>
+			expect(Invoke).toHaveBeenCalledWith("MountainIPCInvoke", {
+				method: Channel.FileUnwatch,
+
+				params: "9",
+			}),
+		);
+
+		expect(LookupWatchHandle("9")).toBeUndefined();
 	});
 
 	it("stat and readdir map Mountain shapes to VS Code shapes", async () => {

@@ -19,6 +19,14 @@ export default interface Interface {
 
 	password?: boolean;
 
+	/** `InputBox::Struct` serializes the flag as `isPassword`. */
+	isPassword?: boolean;
+
+	/** Selection range of the prefilled value (`[start, end]`). */
+	valueSelection?: [number, number];
+
+	ValueSelection?: [number, number];
+
 	Title?: string;
 
 	title?: string;

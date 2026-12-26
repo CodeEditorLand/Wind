@@ -186,6 +186,68 @@ describe("Wind quick-input workbench widget fallbacks", () => {
 		expect(Boxes[1]!.placeholder).toBe("Name");
 	});
 
+	it("forwards valueSelection and isPassword on the created input box", async () => {
+		const Boxes: any[] = [];
+
+		InstallQuickInput({
+			createInputBox: () => {
+				let Accept: (() => void) | undefined;
+
+				const Box: any = {
+					accept: () => Accept?.(),
+					dispose: vi.fn(),
+					onDidAccept: (Callback: () => void) => {
+						Accept = Callback;
+					},
+					onDidHide: () => undefined,
+					password: false,
+					prompt: "",
+					show: () => {
+						Box.accept();
+					},
+					title: "",
+					value: "",
+					valueSelection: undefined,
+				};
+
+				Boxes.push(Box);
+
+				return Box;
+			},
+		});
+
+		InstallWindow(vi.fn());
+
+		expect(
+			await ShowInputBox({
+				ValueSelection: [2, 4],
+
+				isPassword: true,
+
+				value: "hello",
+			}),
+		).toBe("hello");
+
+		expect(Boxes[0]!.password).toBe(true);
+
+		expect(Boxes[0]!.valueSelection).toEqual([2, 4]);
+
+		// Malformed pairs are refused and the camelCase selection is applied.
+		expect(
+			await ShowInputBox({ value: "hello", valueSelection: [1] }),
+		).toBe("hello");
+
+		expect(Boxes[1]!.password).toBe(false);
+
+		expect(Boxes[1]!.valueSelection).toBeUndefined();
+
+		expect(
+			await ShowInputBox({ value: "hello", valueSelection: [0, 3] }),
+		).toBe("hello");
+
+		expect(Boxes[2]!.valueSelection).toEqual([0, 3]);
+	});
+
 	it("sets a non-empty title and placeholder on the created quick pick", async () => {
 		const Pickers: any[] = [];
 

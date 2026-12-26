@@ -31,7 +31,22 @@ export default async (Options: unknown): Promise<unknown> => {
 
 			Box.value = Value;
 
-			Box.password = !!(Raw.Password ?? Raw.password);
+			Box.password = !!(Raw.Password ?? Raw.password ?? Raw.isPassword);
+
+			const ValueSelection = Raw.ValueSelection ?? Raw.valueSelection;
+
+			if (
+				Array.isArray(ValueSelection) &&
+				ValueSelection.length === 2 &&
+				ValueSelection.every(
+					(Offset: unknown) =>
+						typeof Offset === "number" &&
+						Number.isInteger(Offset) &&
+						Offset >= 0,
+				)
+			) {
+				Box.valueSelection = ValueSelection as [number, number];
+			}
 
 			Box.title = String(Raw.Title ?? Raw.title ?? "");
 

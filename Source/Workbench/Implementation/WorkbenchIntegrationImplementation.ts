@@ -12,21 +12,29 @@
  * - `initialize(config)` waits for `window.vscode` and `window.monaco` within `config.initTimeout` (default 30000 ms), optionally overrides default providers, installs the provider wrapper for `config.fileScheme ?? "file"`, configures the workspace from `config.workspaceRootUri` and reaches `IntegrationComplete`.
  * - `unregisterDefaultProviders()` performs a real override when the workbench exposes `IFileService` through `__CEL_SERVICES__.File`/`FileService`: it removes the default `file` provider from `FileService.provider` (the browser workbench registers its HTML/IndexedDB provider there) and remembers it so `reset()` can restore it. Without the hook it keeps the documented globals-only fallback.
  * - `registerProvider(scheme)` wraps `FileSystemProvider.provider` in a string-URI adapter (including `watch`, forwarding `excludes`/`recursive` and returning the Mountain watcher disposable) and stores it on `window.__MOUNTAIN_FS_PROVIDER__` with `window.__MOUNTAIN_FS_SCHEME__ = scheme`. When `IFileService.registerProvider` is exposed it also registers a workbench `IFileSystemProvider` adapter (capabilities `FileReadWrite`, `stat`/`readFile`/`writeFile`/`delete`/`mkdir`/`readdir`/`rename`/`copy`/`watch`) for `scheme`, displacing any existing provider for that scheme and remembering it for `reset()`.
+ * - The workbench adapter's `onDidChangeFile` subscribes to Mountain's `sky://vfs/fileChange` watcher stream (Tauri event listen via `__TAURI__.event.listen` or the `@tauri-apps/api/event` fallback) and emits workbench `IFileChange[]` through `FileSystem/Implementation/WatchRegistry.ts` (`MapWatchFileChanges`): every watch registered through the provider records its handle, root URI and `recursive`/`excludes` options; while any handle metadata exists, `{ handle, kind, path }` events are mapped to resources relative to the matching handle's watch root (dropping unknown handles, paths outside the root, excluded globs and nested paths for non-recursive watches), `rename`/`moved` events carrying an old path emit delete (2) plus create (1), and `{ handle, changes }` provider batches are filtered to the matching watch root and the registered `scheme`. Identical `resource`/`type` changes within 100 ms are coalesced per subscription so aliased/overlapping watchers do not deliver the same change twice. When no handle metadata exists at all (legacy hosts), the fallback forwards `file`-scheme path events and scheme-filtered batches as before.
  * - `configureWorkSpace(context)` stores the context on `window.__WORKSPACE_CONTEXT__`; `reset()` disposes the workbench provider registration, restores displaced default providers, removes all three globals and resets state without notifying listeners.
  * - `pollUntil` rejects with `WorkbenchIntegrationErrorCode.InitTimeout` after `timeout` ms.
  *
  * ## Limits
  *
  * - Without `__CEL_SERVICES__.File`, the workbench exposes no provider registration hook: the provider is exposed only through the `window` globals and `unregisterDefaultProviders` only records a message and a flag; `serviceCollectionAccessible` is always `false`.
- * - The workbench adapter's `onDidChangeFile` event stays silent (Wind's provider has no file-change event stream yet; `watch` still registers the Mountain watcher), and `unregisterDefaultProviders` only targets the default `file` scheme.
+ * - File changes only reach `onDidChangeFile` on a Tauri host (without `__TAURI__.event.listen` or `__TAURI_INTERNALS__` the subscription is a no-op). Correlation relies on metadata recorded when `file:watch` resolves: events arriving before that (or for watchers registered outside Wind) are forwarded by the legacy fallback while the registry is empty and dropped while other watchers have metadata. Excludes support `**`, `*` and `?` globs only, and a rename payload without an old path is emitted as a single create. `unregisterDefaultProviders` only targets the default `file` scheme.
  * - `isWorkbenchReady` requires `window.vscode.workspace` and `window.monaco`, not a service collection.
  */
 
 import FileSystemProvider from "../../FileSystem/Implementation/FileSystemProviderImplementation.js";
 
+import {
+	MapWatchFileChanges,
+	type WatchFileChange,
+} from "../../FileSystem/Implementation/WatchRegistry.js";
+
 import type { IDisposable } from "../../FileSystem/Type/FileSystemType.js";
 
 import URI from "../../FileSystem/Type/URI.js";
+
+import SkyEvent from "../../IPC/SkyEvent.js";
 
 import type WorkbenchIntegrationService from "../Interface/WorkbenchIntegrationService.js";
 
@@ -58,6 +66,13 @@ const ParseURI = (Value: string): URI => URI.parse(Value);
 /** Default timeout for `initialize`, in milliseconds. */
 // 30 seconds
 const DEFAULT_INIT_TIMEOUT = 30000;
+
+/**
+ * Window within which an identical `resource`/`type` change is treated as a
+ * duplicate watcher event (aliased handles or overlapping watch roots), in
+ * milliseconds. Matches Mountain's per-handle 100 ms debounce.
+ */
+const DUPLICATE_EVENT_WINDOW_MS = 100;
 
 // ============================================================================
 // Types for VSCode API (Browser Workbench)
@@ -286,13 +301,15 @@ const getWorkbenchFileService = (): WorkbenchFileServiceLike | undefined => {
 		const Services =
 			Global.__CEL_SERVICES__ ??
 			(typeof window !== "undefined"
-				? (window as unknown as { __CEL_SERVICES__?: Record<string, unknown> })
-						.__CEL_SERVICES__
+				? (
+						window as unknown as {
+							__CEL_SERVICES__?: Record<string, unknown>;
+						}
+					).__CEL_SERVICES__
 				: undefined);
 
 		const FileService = (Services?.File ?? Services?.FileService) as
-			| WorkbenchFileServiceLike
-			| undefined;
+			WorkbenchFileServiceLike | undefined;
 
 		if (
 			FileService &&
@@ -353,6 +370,142 @@ const takeRegisteredProvider = (
 	return undefined;
 };
 
+/** One workbench `IFileChange` emitted by the Mountain-backed provider. */
+type WorkbenchFileChange = WatchFileChange;
+
+/**
+ * Subscribe to Mountain's `sky://vfs/fileChange` stream for `Scheme`.
+ * Returns a no-op disposable outside a Tauri host.
+ */
+const SubscribeFileChanges = (
+	Scheme: string,
+
+	Listener: (Changes: readonly WorkbenchFileChange[]) => void,
+): IDisposable => {
+	let Disposed = false;
+
+	let Unlisten: (() => void) | undefined;
+
+	/**
+	 * Recently delivered `type|resource` keys. Mountain fans one physical
+	 * event out to every aliased handle and overlapping watch roots can both
+	 * report it; coalescing identical changes within the debounce window
+	 * keeps the workbench from applying the same change twice.
+	 */
+	const Recent = new Map<string, number>();
+
+	const Deliver = (Payload: unknown): void => {
+		if (Disposed) return;
+
+		try {
+			const Changes = MapWatchFileChanges(Payload, Scheme);
+
+			if (Changes.length === 0) return;
+
+			const Now = Date.now();
+
+			const Fresh: WorkbenchFileChange[] = [];
+
+			for (const Change of Changes) {
+				const Key = `${Change.type}|${Change.resource.toString()}`;
+
+				const Last = Recent.get(Key);
+
+				if (
+					Last !== undefined &&
+					Now >= Last &&
+					Now - Last < DUPLICATE_EVENT_WINDOW_MS
+				) {
+					continue;
+				}
+
+				Recent.set(Key, Now);
+
+				Fresh.push(Change);
+			}
+
+			if (Recent.size > 512) {
+				for (const [Key, At] of Recent) {
+					if (Now < At || Now - At >= DUPLICATE_EVENT_WINDOW_MS) {
+						Recent.delete(Key);
+					}
+				}
+			}
+
+			if (Fresh.length > 0) Listener(Fresh);
+		} catch {
+			/* malformed events must not break the workbench listener */
+		}
+	};
+
+	const Attach = (
+		Listen: (
+			Event: string,
+
+			Handler: (Event: { payload?: unknown }) => void,
+		) => unknown,
+	): void => {
+		try {
+			Promise.resolve(
+				Listen(SkyEvent.VFSFileChange, (Event) =>
+					Deliver(Event?.payload ?? Event),
+				),
+			)
+				.then((Stop) => {
+					if (typeof Stop === "function") {
+						if (Disposed) (Stop as () => void)();
+						else Unlisten = Stop as () => void;
+					}
+				})
+				.catch(() => {});
+		} catch {
+			/* host event API rejected the subscription */
+		}
+	};
+
+	const Global = globalThis as any;
+
+	const WindowTauri =
+		typeof window !== "undefined" ? (window as any).__TAURI__ : undefined;
+
+	const WindowInternals =
+		typeof window !== "undefined"
+			? (window as any).__TAURI_INTERNALS__
+			: undefined;
+
+	const TauriListen =
+		Global.__TAURI__?.event?.listen ?? WindowTauri?.event?.listen;
+
+	if (typeof TauriListen === "function") {
+		Attach(TauriListen as any);
+	} else if (
+		Global.__TAURI_INTERNALS__ !== undefined ||
+		WindowInternals !== undefined
+	) {
+		// Tauri v2 may expose only `__TAURI_INTERNALS__`; mirror TauriChannel's
+		// dynamic import fallback.
+		void import("@tauri-apps/api/event")
+			.then(({ listen }) => {
+				if (!Disposed) Attach(listen as any);
+			})
+			.catch(() => {});
+	}
+
+	return {
+		dispose: () => {
+			Disposed = true;
+
+			try {
+				Unlisten?.();
+			} catch {
+				/* already unlistened */
+			}
+
+			Unlisten = undefined;
+		},
+	};
+};
+
 /**
  * Adapts Wind's URI-object `IFileSystemProvider` to the workbench
  * `IFileSystemProvider` contract (`capabilities`, `onDidChangeFile`, `stat`
@@ -363,6 +516,8 @@ const takeRegisteredProvider = (
  */
 const createWorkbenchFileSystemProvider = (
 	provider: IFileSystemProvider,
+
+	Scheme: string,
 ): Record<string, unknown> => {
 	const UriText = (Resource: unknown): string =>
 		typeof Resource === "string"
@@ -407,17 +562,20 @@ const createWorkbenchFileSystemProvider = (
 			await provider.mkdir(ToURI(Resource), { recursive: true });
 		},
 
-		// Wind's provider has no file-change event stream yet; `watch` still
-		// registers the Mountain watcher, and this event stays silent.
-		onDidChangeFile: (_Listener: (Changes: readonly unknown[]) => void) => ({
-			dispose: () => {},
-		}),
+		// Forward Mountain's `sky://vfs/fileChange` watcher stream as workbench
+		// `IFileChange[]`, correlated to the watch roots recorded by `watch`;
+		// `watch` still registers the Mountain watcher.
+		onDidChangeFile: (Listener: (Changes: readonly unknown[]) => void) =>
+			SubscribeFileChanges(
+				Scheme,
+
+				Listener as (Changes: readonly WorkbenchFileChange[]) => void,
+			),
 
 		readFile: async (Resource: unknown): Promise<Uint8Array> =>
 			ToBytes(await provider.readFile(ToURI(Resource))),
 
-		readdir: async (Resource: unknown) =>
-			provider.readdir(ToURI(Resource)),
+		readdir: async (Resource: unknown) => provider.readdir(ToURI(Resource)),
 
 		rename: async (Resource: unknown, Target: unknown): Promise<void> => {
 			await provider.rename(ToURI(Resource), ToURI(Target));
@@ -746,10 +904,10 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 				),
 		};
 
-		// Override VSCode's file operations by intercepting calls
-		// Since browser workbench doesn't provide direct access to file service registration,
-		// we override the global window object's file-related methods
-		// This is Option A from the integration approach
+		// Legacy fallback: expose the string-URI adapter through the window
+		// globals for hosts that do not expose `IFileService`. When the
+		// workbench bag is available, the same Mountain provider is also
+		// registered with `IFileService.registerProvider` below.
 
 		if (!getVSCodeAPI()) {
 			throw new WorkbenchIntegrationError(
@@ -794,7 +952,7 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 				const Disposable = FileService.registerProvider(
 					scheme,
 
-					createWorkbenchFileSystemProvider(provider),
+					createWorkbenchFileSystemProvider(provider, scheme),
 				);
 
 				if (Disposable && typeof Disposable.dispose === "function") {
@@ -815,7 +973,8 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 								Entry.provider === Replaced,
 						);
 
-						if (Index >= 0) removedDefaultProviders.splice(Index, 1);
+						if (Index >= 0)
+							removedDefaultProviders.splice(Index, 1);
 					} catch {
 						/* default cannot be restored; reported below */
 					}

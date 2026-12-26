@@ -7,6 +7,8 @@ export default interface Interface {
 
 	value?: string;
 
+	valueSelection?: [number, number];
+
 	password?: boolean;
 
 	title?: string;

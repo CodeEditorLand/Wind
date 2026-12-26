@@ -1,0 +1,685 @@
+/**
+ * # Wind/Source/FileSystem/Implementation/WatchRegistry.ts: handle -> watch root registry and file-change mapper for Mountain watchers.
+ *
+ * @module FileSystem/Implementation/WatchRegistry
+ *
+ * ## Contract
+ *
+ * - `RecordWatchHandle(handle, root, options)` stores one `WatchRegistration` keyed by the normalized handle (`string`, or finite `number` as string) with the watched root URI, its normalized URI path, and `recursive`/`excludes` options; re-recording a handle replaces its entry. `ForgetWatchHandle(registration)` removes only the exact registration it is given, `LookupWatchHandle(handle)` returns the current registration, `HasWatchMetadata()` reports whether any registration exists, and `ListWatchHandles()` returns the current registrations.
+ * - `MapWatchFileChanges(payload, scheme)` maps one `sky://vfs/fileChange` payload to workbench `{ resource, type }` changes:
+ *   - `{ handle, changes }` batches revive each `{ resource, type }` (URI string, URI components, or filesystem path string), keep only finite numeric types for `scheme`, and, when the handle has a registration, only resources inside that watch root (respecting `recursive`/`excludes`); a batch for an unknown handle is dropped while any registration exists.
+ *   - `{ handle, kind, path }` events map `create`/`change`/`delete` to types 1/0/2 and build the resource relative to the registered watch root (root scheme/authority preserved, path replaced by the event path); paths outside the root, nested paths for a non-recursive watch, and excluded globs are dropped. A `rename`/`moved` event carrying an old path (`oldPath`/`from`/`fromPath`/`previousPath`/`oldUri`/`sourcePath`) emits delete (2) for the old path and create (1) for the new path, dropping whichever side is outside the root; a rename without an old path emits only create (1).
+ *   - When the registry is empty (legacy hosts or registrations predating metadata), `{ handle, kind, path }` events fall back to the previous behavior: `file` scheme only, paths converted with `FileURIOfPath`; batch changes are filtered by `scheme` only.
+ * - Containment is computed on normalized URI paths (`/` separators, trailing slash removed except filesystem roots) and is case-insensitive for Windows drive/UNC roots. Excludes are VS Code-style globs (`**`, `*`, `?`) matched against the path relative to the watch root.
+ *
+ * ## Limits
+ *
+ * - Handle metadata is in-memory and per Wind module instance; it is not persisted or sent to Mountain. Events arriving before the asynchronous `file:watch` registration resolves see an empty registry and use the legacy fallback.
+ * - Glob matching supports `**`, `*` and `?`; brace alternation and character classes are treated as literals.
+ * - Duplicate suppression across events is the subscriber's job (`Workbench/Implementation/WorkbenchIntegrationImplementation.ts` coalesces identical `resource`/`type` changes within 100 ms); this module only deduplicates identical entries inside one `{ changes }` batch or rename result.
+ */
+
+import URI from "../Type/URI.js";
+
+// ============================================================================
+// Types
+// ============================================================================
+
+/** Watch options recorded alongside a handle (`file:watch` options). */
+export interface WatchRegistrationOptions {
+	/** Whether the watcher recurses into subdirectories. */
+	readonly recursive?: boolean;
+
+	/** Glob patterns excluded from the watch. */
+	readonly excludes?: readonly string[];
+}
+
+/** One live Mountain watcher handle correlated with its watch root. */
+export interface WatchRegistration {
+	/** Normalized Mountain handle (`string` form). */
+	readonly handle: string;
+
+	/** URI passed to `watch` (root scheme/authority/path). */
+	readonly root: URI;
+
+	/** Normalized URI path of `root`, used for containment checks. */
+	readonly rootPath: string;
+
+	/** Whether events in subdirectories of the root are delivered. */
+	readonly recursive: boolean;
+
+	/** Non-empty exclude glob patterns. */
+	readonly excludes: readonly string[];
+}
+
+/** One workbench `IFileChange` (`FileChangeType`: 0 updated, 1 added, 2 deleted). */
+export interface WatchFileChange {
+	/** Resource URI of the changed file or directory. */
+	readonly resource: URI;
+
+	/** VS Code `FileChangeType` value. */
+	readonly type: number;
+}
+
+// ============================================================================
+// Registry State
+// ============================================================================
+
+const Registry = new Map<string, WatchRegistration>();
+
+const GlobCache = new Map<string, RegExp>();
+
+const MAX_GLOB_CACHE = 256;
+
+// ============================================================================
+// Handle Registry
+// ============================================================================
+
+/**
+ * Normalize a Mountain handle (`string` or finite `number`) to its registry key.
+ */
+export const NormalizeWatchHandle = (Value: unknown): string | undefined => {
+	if (typeof Value === "string") return Value.length > 0 ? Value : undefined;
+
+	if (typeof Value === "number" && Number.isFinite(Value)) {
+		return String(Value);
+	}
+
+	return undefined;
+};
+
+/**
+ * Record `handle -> { root, recursive, excludes }` for one `file:watch`
+ * registration. Returns the stored registration (used to forget exactly this
+ * entry on dispose) or `undefined` when the handle or root is unusable.
+ */
+export const RecordWatchHandle = (
+	Handle: unknown,
+
+	Root: URI,
+
+	Options?: WatchRegistrationOptions,
+): WatchRegistration | undefined => {
+	const Key = NormalizeWatchHandle(Handle);
+
+	if (Key === undefined) return undefined;
+
+	let RootPath: string;
+
+	try {
+		RootPath = NormalizeUriPath(Root.path);
+	} catch {
+		return undefined;
+	}
+
+	const Registration: WatchRegistration = {
+		excludes: [...(Options?.excludes ?? [])].filter(
+			(Pattern): Pattern is string =>
+				typeof Pattern === "string" && Pattern.length > 0,
+		),
+
+		handle: Key,
+
+		recursive: Options?.recursive ?? true,
+
+		root: Root,
+
+		rootPath: RootPath,
+	};
+
+	Registry.set(Key, Registration);
+
+	return Registration;
+};
+
+/**
+ * Remove a watch registration. Accepts the exact `WatchRegistration` returned
+ * by `RecordWatchHandle` (removes only when it is still current, so a stale
+ * disposal cannot evict a newer watcher that reused the handle) or a raw
+ * handle string/number.
+ */
+export const ForgetWatchHandle = (
+	RegistrationOrHandle: WatchRegistration | string | number | undefined,
+): boolean => {
+	if (RegistrationOrHandle === undefined) return false;
+
+	if (typeof RegistrationOrHandle === "object") {
+		const Current = Registry.get(RegistrationOrHandle.handle);
+
+		if (Current !== RegistrationOrHandle) return false;
+
+		return Registry.delete(RegistrationOrHandle.handle);
+	}
+
+	const Key = NormalizeWatchHandle(RegistrationOrHandle);
+
+	return Key !== undefined ? Registry.delete(Key) : false;
+};
+
+/** Look up the watch registration for a raw or normalized handle. */
+export const LookupWatchHandle = (
+	Handle: unknown,
+): WatchRegistration | undefined => {
+	const Key = NormalizeWatchHandle(Handle);
+
+	return Key !== undefined ? Registry.get(Key) : undefined;
+};
+
+/** Whether any watch handle metadata is currently registered. */
+export const HasWatchMetadata = (): boolean => Registry.size > 0;
+
+/** Snapshot of all current watch registrations. */
+export const ListWatchHandles = (): readonly WatchRegistration[] => [
+	...Registry.values(),
+];
+
+/** Clear all registrations and cached globs (tests and host teardown). */
+export const ResetWatchRegistry = (): void => {
+	Registry.clear();
+
+	GlobCache.clear();
+};
+
+// ============================================================================
+// Path / Glob Helpers
+// ============================================================================
+
+const IsWindowsDriveUriPath = (Path: string): boolean =>
+	/^\/[A-Za-z]:(\/|$)/.test(Path);
+
+const IsAbsolutePath = (Path: string): boolean =>
+	Path.startsWith("/") ||
+	Path.startsWith("\\\\") ||
+	/^[A-Za-z]:[\\/]/.test(Path);
+
+const NormalizeSlashes = (Value: string): string => {
+	let Path = Value.replace(/\\/g, "/");
+
+	const Unc = Path.startsWith("//");
+
+	Path = Path.replace(/\/{2,}/g, "/");
+
+	if (Unc) Path = `/${Path}`;
+
+	return Path;
+};
+
+/** Normalize a URI path for containment/relative-path comparisons. */
+const NormalizeUriPath = (Value: string): string => {
+	let Path = NormalizeSlashes(Value);
+
+	if (Path.length === 0) return "/";
+
+	if (Path.length > 1 && Path.endsWith("/")) {
+		// Keep filesystem roots (`/`, `/C:/`) as-is; strip trailing slashes
+		// from ordinary directories.
+		if (!/^\/[A-Za-z]:\/$/.test(Path)) Path = Path.slice(0, -1);
+	}
+
+	return Path;
+};
+
+const JoinFsPath = (Base: string, Relative: string): string => {
+	const Slashed = Base.replace(/\\/g, "/").replace(/\/+$/, "");
+
+	const Suffix = Relative.replace(/\\/g, "/").replace(/^\/+/, "");
+
+	return `${Slashed}/${Suffix}`;
+};
+
+const IgnoreCaseForRoot = (Root: URI): boolean =>
+	IsWindowsDriveUriPath(Root.path) || Root.authority !== "";
+
+const PathHasPrefix = (
+	Path: string,
+
+	Root: string,
+
+	IgnoreCase: boolean,
+): boolean => {
+	const Candidate = IgnoreCase ? Path.toLowerCase() : Path;
+
+	const Base = IgnoreCase ? Root.toLowerCase() : Root;
+
+	if (Candidate === Base) return true;
+
+	const Prefix = Base.endsWith("/") ? Base : `${Base}/`;
+
+	return Candidate.startsWith(Prefix);
+};
+
+const RelativeToRoot = (Path: string, Root: string): string => {
+	if (Path.length <= Root.length) return "";
+
+	const Offset = Root.endsWith("/") ? Root.length : Root.length + 1;
+
+	return Path.slice(Offset);
+};
+
+/** Compile a VS Code-style `**`/`*`/`?` glob into an anchored RegExp. */
+const GlobToRegExp = (Pattern: string, IgnoreCase: boolean): RegExp => {
+	const CacheKey = `${IgnoreCase ? "i" : "s"}:${Pattern}`;
+
+	const Cached = GlobCache.get(CacheKey);
+
+	if (Cached !== undefined) return Cached;
+
+	let Source = "^";
+
+	for (let Index = 0; Index < Pattern.length; Index += 1) {
+		const Char = Pattern[Index]!;
+
+		if (Char === "*") {
+			if (Pattern[Index + 1] === "*") {
+				while (Pattern[Index + 1] === "*") Index += 1;
+
+				if (Pattern[Index + 1] === "/") {
+					Index += 1;
+
+					// `**/` matches zero or more directory segments.
+					Source += "(?:.*/)?";
+				} else {
+					Source += ".*";
+				}
+			} else {
+				Source += "[^/]*";
+			}
+		} else if (Char === "?") {
+			Source += "[^/]";
+		} else if ("\\^$+?.()|[]{}".includes(Char)) {
+			Source += `\\${Char}`;
+		} else {
+			Source += Char;
+		}
+	}
+
+	Source += "$";
+
+	const Regex = new RegExp(Source, IgnoreCase ? "i" : "");
+
+	if (GlobCache.size >= MAX_GLOB_CACHE) GlobCache.clear();
+
+	GlobCache.set(CacheKey, Regex);
+
+	return Regex;
+};
+
+const IsExcluded = (
+	RelativePath: string,
+
+	Excludes: readonly string[],
+
+	IgnoreCase: boolean,
+): boolean => {
+	if (RelativePath.length === 0 || Excludes.length === 0) return false;
+
+	for (const Raw of Excludes) {
+		const Pattern = Raw.replace(/\\/g, "/").replace(/^\.\//, "");
+
+		if (Pattern.length === 0) continue;
+
+		if (GlobToRegExp(Pattern, IgnoreCase).test(RelativePath)) return true;
+	}
+
+	return false;
+};
+
+/** Build a `file:` URI for an absolute Mountain watcher path. */
+const FileURIOfPath = (Path: string): URI | undefined => {
+	const Slashed = Path.replace(/\\/g, "/");
+
+	try {
+		if (/^[A-Za-z]:\//.test(Slashed)) {
+			return URI.parse(`file:///${Slashed}`);
+		}
+
+		if (Slashed.startsWith("//")) {
+			return URI.parse(`file:${Slashed}`);
+		}
+
+		if (Slashed.startsWith("/")) {
+			return URI.parse(`file://${Slashed}`);
+		}
+
+		return URI.file(Path);
+	} catch {
+		return undefined;
+	}
+};
+
+// ============================================================================
+// Payload Mapping
+// ============================================================================
+
+const FileChangeTypeOf = (Kind: string): number | undefined => {
+	switch (Kind) {
+		case "change":
+		case "changed":
+		case "updated":
+			return 0;
+
+		case "create":
+		case "created":
+		case "added":
+			return 1;
+
+		case "delete":
+		case "deleted":
+		case "removed":
+			return 2;
+
+		default:
+			return undefined;
+	}
+};
+
+const IsRenameKind = (Kind: string): boolean =>
+	Kind === "rename" ||
+	Kind === "renamed" ||
+	Kind === "move" ||
+	Kind === "moved";
+
+const ReadString = (...Values: unknown[]): string | undefined => {
+	for (const Value of Values) {
+		if (typeof Value === "string" && Value.length > 0) return Value;
+	}
+
+	return undefined;
+};
+
+/**
+ * Map a filesystem path to a URI resource relative to `Registration.root`,
+ * dropping paths outside the watch root, nested paths for non-recursive
+ * watches and excluded globs.
+ */
+const MapPathToResource = (
+	Path: string,
+
+	Registration: WatchRegistration,
+): URI | undefined => {
+	const Absolute = IsAbsolutePath(Path)
+		? Path
+		: JoinFsPath(Registration.root.fsPath, Path);
+
+	const EventUri = FileURIOfPath(Absolute);
+
+	if (EventUri === undefined) return undefined;
+
+	const ResourcePath = NormalizeUriPath(EventUri.path);
+
+	const RootPath = Registration.rootPath;
+
+	const IgnoreCase = IgnoreCaseForRoot(Registration.root);
+
+	if (!PathHasPrefix(ResourcePath, RootPath, IgnoreCase)) return undefined;
+
+	const Relative = RelativeToRoot(ResourcePath, RootPath);
+
+	if (!Registration.recursive && Relative.includes("/")) return undefined;
+
+	if (IsExcluded(Relative, Registration.excludes, IgnoreCase)) {
+		return undefined;
+	}
+
+	try {
+		// Keep the watched root's scheme/authority; only the path changes.
+		return Registration.root.with({ path: ResourcePath });
+	} catch {
+		return EventUri;
+	}
+};
+
+const ResourceWithinRegistration = (
+	Resource: URI,
+
+	Registration: WatchRegistration,
+): boolean => {
+	const Root = Registration.root;
+
+	if (Resource.scheme !== Root.scheme) return false;
+
+	if (Resource.authority.toLowerCase() !== Root.authority.toLowerCase()) {
+		return false;
+	}
+
+	const ResourcePath = NormalizeUriPath(Resource.path);
+
+	const RootPath = Registration.rootPath;
+
+	const IgnoreCase = IgnoreCaseForRoot(Root);
+
+	if (!PathHasPrefix(ResourcePath, RootPath, IgnoreCase)) return false;
+
+	const Relative = RelativeToRoot(ResourcePath, RootPath);
+
+	if (!Registration.recursive && Relative.includes("/")) return false;
+
+	if (IsExcluded(Relative, Registration.excludes, IgnoreCase)) {
+		return false;
+	}
+
+	return true;
+};
+
+/** Whether a string carries a URI scheme (not a Windows drive letter). */
+const HasURIScheme = (Value: string): boolean =>
+	/^[A-Za-z][A-Za-z0-9+.-]*:/.test(Value) && !/^[A-Za-z]:[\\/]/.test(Value);
+
+/** Revive one `IFileChange.resource` (URI string, URIComponents or path). */
+const ReviveChangeResource = (
+	Resource: unknown,
+
+	Registration: WatchRegistration | undefined,
+): URI | undefined => {
+	if (typeof Resource === "string" && Resource.length > 0) {
+		if (IsAbsolutePath(Resource) || /^[A-Za-z]:[\\/]/.test(Resource)) {
+			return Registration !== undefined
+				? MapPathToResource(Resource, Registration)
+				: FileURIOfPath(Resource);
+		}
+
+		if (!HasURIScheme(Resource)) {
+			return Registration !== undefined
+				? MapPathToResource(Resource, Registration)
+				: undefined;
+		}
+
+		try {
+			return URI.parse(Resource);
+		} catch {
+			return undefined;
+		}
+	}
+
+	if (Resource && typeof Resource === "object") {
+		try {
+			return URI.revive(Resource as any) ?? URI.from(Resource as any);
+		} catch {
+			try {
+				return URI.from(Resource as any);
+			} catch {
+				return undefined;
+			}
+		}
+	}
+
+	return undefined;
+};
+
+const DedupeChanges = (
+	Changes: readonly WatchFileChange[],
+): WatchFileChange[] => {
+	const Seen = new Set<string>();
+
+	const Unique: WatchFileChange[] = [];
+
+	for (const Change of Changes) {
+		const Key = `${Change.type}|${Change.resource.toString()}`;
+
+		if (Seen.has(Key)) continue;
+
+		Seen.add(Key);
+
+		Unique.push(Change);
+	}
+
+	return Unique;
+};
+
+/**
+ * Map one `sky://vfs/fileChange` payload to workbench `IFileChange`s for
+ * `Scheme`, correlating watcher events with the watch root registered for
+ * their handle. See the module contract for the legacy fallback.
+ */
+export const MapWatchFileChanges = (
+	Payload: unknown,
+
+	Scheme: string,
+): WatchFileChange[] => {
+	if (!Payload || typeof Payload !== "object") return [];
+
+	const Obj = Payload as Record<string, unknown>;
+
+	const Handle = NormalizeWatchHandle(Obj["handle"]);
+
+	const Registration =
+		Handle !== undefined ? Registry.get(Handle) : undefined;
+
+	const HasMetadata = Registry.size > 0;
+
+	const Mapped: WatchFileChange[] = [];
+
+	// Provider batch: `{ handle, changes: [{ resource, type }] }`.
+	const RawChanges = Obj["changes"];
+
+	if (Array.isArray(RawChanges)) {
+		// While metadata exists, only events for a known watcher handle are
+		// forwarded; an unknown handle belongs to another watcher.
+		if (HasMetadata && Registration === undefined) return [];
+
+		const Seen = new Set<string>();
+
+		for (const Change of RawChanges) {
+			if (!Change || typeof Change !== "object") continue;
+
+			const Raw = Change as { resource?: unknown; type?: unknown };
+
+			if (typeof Raw.type !== "number" || !Number.isFinite(Raw.type)) {
+				continue;
+			}
+
+			const Resource = ReviveChangeResource(Raw.resource, Registration);
+
+			if (Resource === undefined || Resource.scheme !== Scheme) {
+				continue;
+			}
+
+			if (
+				Registration !== undefined &&
+				!ResourceWithinRegistration(Resource, Registration)
+			) {
+				continue;
+			}
+
+			const Key = `${Raw.type}|${Resource.toString()}`;
+
+			if (Seen.has(Key)) continue;
+
+			Seen.add(Key);
+
+			Mapped.push({ resource: Resource, type: Raw.type });
+		}
+
+		return Mapped;
+	}
+
+	// While metadata exists, only events for a known watcher handle are
+	// forwarded; an unknown handle belongs to another watcher. With an empty
+	// registry, fall through to the legacy uncorrelated mapping.
+	if (HasMetadata && Registration === undefined) return [];
+
+	// Watcher event: `{ handle, kind, path }` (optionally with rename fields).
+	const Kind =
+		typeof Obj["kind"] === "string" ? Obj["kind"].toLowerCase() : "";
+
+	const MapPath = (Path: string): URI | undefined => {
+		if (Registration !== undefined) {
+			const Resource = MapPathToResource(Path, Registration);
+
+			if (Resource === undefined || Resource.scheme !== Scheme) {
+				return undefined;
+			}
+
+			return Resource;
+		}
+
+		// Legacy fallback: no handle metadata exists anywhere.
+		if (Scheme !== "file") return undefined;
+
+		return FileURIOfPath(Path);
+	};
+
+	if (IsRenameKind(Kind)) {
+		const OldPath = ReadString(
+			Obj["oldPath"],
+
+			Obj["from"],
+
+			Obj["fromPath"],
+
+			Obj["previousPath"],
+
+			Obj["oldUri"],
+
+			Obj["sourcePath"],
+		);
+
+		const NewPath = ReadString(
+			Obj["path"],
+
+			Obj["to"],
+
+			Obj["toPath"],
+
+			Obj["newPath"],
+
+			Obj["newUri"],
+
+			Obj["destinationPath"],
+		);
+
+		if (OldPath !== undefined) {
+			const OldResource = MapPath(OldPath);
+
+			if (OldResource !== undefined) {
+				Mapped.push({ resource: OldResource, type: 2 });
+			}
+		}
+
+		if (NewPath !== undefined) {
+			const NewResource = MapPath(NewPath);
+
+			if (NewResource !== undefined) {
+				Mapped.push({ resource: NewResource, type: 1 });
+			}
+		}
+
+		return DedupeChanges(Mapped);
+	}
+
+	const Type = FileChangeTypeOf(Kind);
+
+	if (Type === undefined) return [];
+
+	const Path = ReadString(Obj["path"], Obj["oldPath"], Obj["fromPath"]);
+
+	if (Path === undefined) return [];
+
+	const Resource = MapPath(Path);
+
+	if (Resource !== undefined) {
+		Mapped.push({ resource: Resource, type: Type });
+	}
+
+	return Mapped;
+};
