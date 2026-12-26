@@ -9,15 +9,16 @@
  * ## Contract
  *
  * - `WorkbenchIntegration` is the single service instance built by `buildWorkbenchIntegrationService()` and is also the default export.
- * - `initialize(config)` waits for `window.vscode` and `window.monaco` within `config.initTimeout` (default 30000 ms), optionally marks default providers overridden, installs the provider wrapper for `config.fileScheme ?? "file"`, configures the workspace from `config.workspaceRootUri` and reaches `IntegrationComplete`.
- * - `registerProvider(scheme)` wraps `FileSystemProvider.provider` in a string-URI adapter (including `watch`, forwarding `excludes`/`recursive` and returning the Mountain watcher disposable) and stores it on `window.__MOUNTAIN_FS_PROVIDER__` with `window.__MOUNTAIN_FS_SCHEME__ = scheme`.
- * - `configureWorkSpace(context)` stores the context on `window.__WORKSPACE_CONTEXT__`; `reset()` removes all three globals and resets state without notifying listeners.
+ * - `initialize(config)` waits for `window.vscode` and `window.monaco` within `config.initTimeout` (default 30000 ms), optionally overrides default providers, installs the provider wrapper for `config.fileScheme ?? "file"`, configures the workspace from `config.workspaceRootUri` and reaches `IntegrationComplete`.
+ * - `unregisterDefaultProviders()` performs a real override when the workbench exposes `IFileService` through `__CEL_SERVICES__.File`/`FileService`: it removes the default `file` provider from `FileService.provider` (the browser workbench registers its HTML/IndexedDB provider there) and remembers it so `reset()` can restore it. Without the hook it keeps the documented globals-only fallback.
+ * - `registerProvider(scheme)` wraps `FileSystemProvider.provider` in a string-URI adapter (including `watch`, forwarding `excludes`/`recursive` and returning the Mountain watcher disposable) and stores it on `window.__MOUNTAIN_FS_PROVIDER__` with `window.__MOUNTAIN_FS_SCHEME__ = scheme`. When `IFileService.registerProvider` is exposed it also registers a workbench `IFileSystemProvider` adapter (capabilities `FileReadWrite`, `stat`/`readFile`/`writeFile`/`delete`/`mkdir`/`readdir`/`rename`/`copy`/`watch`) for `scheme`, displacing any existing provider for that scheme and remembering it for `reset()`.
+ * - `configureWorkSpace(context)` stores the context on `window.__WORKSPACE_CONTEXT__`; `reset()` disposes the workbench provider registration, restores displaced default providers, removes all three globals and resets state without notifying listeners.
  * - `pollUntil` rejects with `WorkbenchIntegrationErrorCode.InitTimeout` after `timeout` ms.
  *
  * ## Limits
  *
- * - The browser workbench exposes no provider registration or service collection; the provider is exposed only through the `window` globals, and `serviceCollectionAccessible` is always `false`.
- * - `unregisterDefaultProviders` only records a message and a flag; it unregisters nothing.
+ * - Without `__CEL_SERVICES__.File`, the workbench exposes no provider registration hook: the provider is exposed only through the `window` globals and `unregisterDefaultProviders` only records a message and a flag; `serviceCollectionAccessible` is always `false`.
+ * - The workbench adapter's `onDidChangeFile` event stays silent (Wind's provider has no file-change event stream yet; `watch` still registers the Mountain watcher), and `unregisterDefaultProviders` only targets the default `file` scheme.
  * - `isWorkbenchReady` requires `window.vscode.workspace` and `window.monaco`, not a service collection.
  */
 
@@ -257,6 +258,201 @@ const getVSCodeAPI = (): VSCodeAPI | undefined => {
 };
 
 /**
+ * Minimal workbench `IFileService` surface used to override file system
+ * providers. The workbench's `FileService` (`vs/platform/files/common/fileService.js`)
+ * exposes `registerProvider(scheme, provider)`, `getProvider(scheme)` and the
+ * public `provider: Map<string, IFileSystemProvider>`; there is no
+ * `unregisterProvider`, so overriding a default removes it from that map.
+ */
+interface WorkbenchFileServiceLike {
+	readonly provider?: Map<string, unknown>;
+
+	readonly registerProvider?: (
+		scheme: string,
+
+		provider: unknown,
+	) => IDisposable;
+
+	readonly getProvider?: (scheme: string) => unknown;
+}
+
+/** Reads the workbench `IFileService` from the exposed `__CEL_SERVICES__` bag. */
+const getWorkbenchFileService = (): WorkbenchFileServiceLike | undefined => {
+	try {
+		const Global = globalThis as {
+			__CEL_SERVICES__?: Record<string, unknown>;
+		};
+
+		const Services =
+			Global.__CEL_SERVICES__ ??
+			(typeof window !== "undefined"
+				? (window as unknown as { __CEL_SERVICES__?: Record<string, unknown> })
+						.__CEL_SERVICES__
+				: undefined);
+
+		const FileService = (Services?.File ?? Services?.FileService) as
+			| WorkbenchFileServiceLike
+			| undefined;
+
+		if (
+			FileService &&
+			(typeof FileService.registerProvider === "function" ||
+				FileService.provider instanceof Map ||
+				typeof FileService.getProvider === "function")
+		) {
+			return FileService;
+		}
+	} catch {
+		/* service bag not readable */
+	}
+
+	return undefined;
+};
+
+/** Reads the provider currently registered for `scheme` in the workbench. */
+const getRegisteredProvider = (
+	FileService: WorkbenchFileServiceLike,
+
+	scheme: string,
+): unknown => {
+	try {
+		if (typeof FileService.getProvider === "function") {
+			return FileService.getProvider(scheme);
+		}
+
+		return FileService.provider?.get(scheme);
+	} catch {
+		return undefined;
+	}
+};
+
+/**
+ * Removes the workbench's provider registration for `scheme` from the public
+ * `provider` map and returns it (so `reset()` can put it back). Returns
+ * `undefined` when no provider was registered or the map is not exposed.
+ */
+const takeRegisteredProvider = (
+	FileService: WorkbenchFileServiceLike,
+
+	scheme: string,
+): unknown => {
+	const Existing = getRegisteredProvider(FileService, scheme);
+
+	if (Existing === undefined) return undefined;
+
+	try {
+		if (FileService.provider instanceof Map) {
+			FileService.provider.delete(scheme);
+
+			return Existing;
+		}
+	} catch {
+		/* provider map not writable */
+	}
+
+	return undefined;
+};
+
+/**
+ * Adapts Wind's URI-object `IFileSystemProvider` to the workbench
+ * `IFileSystemProvider` contract (`capabilities`, `onDidChangeFile`, `stat`
+ * returning `IStat`, `readFile` returning bytes, `writeFile` receiving a
+ * `VSBuffer`, `readdir` returning `[name, FileType][]`). Capabilities are
+ * `FileReadWrite` (2); no read-stream/open-handle capabilities are advertised,
+ * so `FileService` uses the buffered read/write paths.
+ */
+const createWorkbenchFileSystemProvider = (
+	provider: IFileSystemProvider,
+): Record<string, unknown> => {
+	const UriText = (Resource: unknown): string =>
+		typeof Resource === "string"
+			? Resource
+			: ((Resource as { toString?: () => string })?.toString?.() ??
+				String(Resource ?? ""));
+
+	const ToURI = (Resource: unknown): URI => ParseURI(UriText(Resource));
+
+	const ToBytes = (Content: unknown): Uint8Array => {
+		if (Content instanceof Uint8Array) return Content;
+
+		const BufferValue = (Content as { buffer?: unknown } | undefined)
+			?.buffer;
+
+		if (BufferValue instanceof Uint8Array) return BufferValue;
+
+		if (BufferValue instanceof ArrayBuffer) {
+			return new Uint8Array(BufferValue);
+		}
+
+		if (Content instanceof ArrayBuffer) return new Uint8Array(Content);
+
+		if (Array.isArray(Content)) return Uint8Array.from(Content as number[]);
+
+		return new Uint8Array(0);
+	};
+
+	return {
+		// `FileSystemProviderCapabilities.FileReadWrite`
+		capabilities: 2,
+
+		copy: async (Source: unknown, Target: unknown): Promise<void> => {
+			await provider.copy(ToURI(Source), ToURI(Target));
+		},
+
+		delete: async (Resource: unknown): Promise<void> => {
+			await provider.delete(ToURI(Resource));
+		},
+
+		mkdir: async (Resource: unknown): Promise<void> => {
+			await provider.mkdir(ToURI(Resource), { recursive: true });
+		},
+
+		// Wind's provider has no file-change event stream yet; `watch` still
+		// registers the Mountain watcher, and this event stays silent.
+		onDidChangeFile: (_Listener: (Changes: readonly unknown[]) => void) => ({
+			dispose: () => {},
+		}),
+
+		readFile: async (Resource: unknown): Promise<Uint8Array> =>
+			ToBytes(await provider.readFile(ToURI(Resource))),
+
+		readdir: async (Resource: unknown) =>
+			provider.readdir(ToURI(Resource)),
+
+		rename: async (Resource: unknown, Target: unknown): Promise<void> => {
+			await provider.rename(ToURI(Resource), ToURI(Target));
+		},
+
+		stat: async (Resource: unknown) => provider.stat(ToURI(Resource)),
+
+		watch: (
+			Resource: unknown,
+
+			Options?: { excludes?: string[]; recursive?: boolean },
+		) =>
+			provider.watch?.(ToURI(Resource), {
+				excludes: Options?.excludes ?? [],
+
+				recursive: Options?.recursive ?? true,
+			}) ?? { dispose: () => {} },
+
+		writeFile: async (
+			Resource: unknown,
+
+			Content: unknown,
+
+			Options?: { create?: boolean; overwrite?: boolean },
+		): Promise<void> => {
+			await provider.writeFile(ToURI(Resource), ToBytes(Content), {
+				create: Options?.create ?? true,
+
+				overwrite: Options?.overwrite ?? true,
+			});
+		},
+	};
+};
+
+/**
  * Poll until a condition is met.
  * Checks immediately, then every `interval` ms via `setInterval`; the
  * pending interval and timeout are released through an `AbortController`
@@ -360,6 +556,13 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 
 	let defaultProvidersUnregistered = false;
 
+	/** Disposable returned by the workbench `FileService` for the Mountain provider. */
+	let workbenchProviderDisposable: IDisposable | undefined;
+
+	/** Default providers removed from the workbench `FileService`, restored by `reset()`. */
+	let removedDefaultProviders: Array<{ provider: unknown; scheme: string }> =
+		[];
+
 	/** Replace the current state and notify every registered listener. */
 	const updateState = (state: WorkbenchState): WorkbenchInitState => {
 		const newState: WorkbenchInitState = {
@@ -426,14 +629,57 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 
 	const unregisterDefaultProviders: WorkbenchIntegrationService["unregisterDefaultProviders"] =
 		() => {
-			// Note: In browser workbench, we can't directly unregister providers
-			// Instead, we'll override the workspace API routes them to Mountain
-			// This is logged for diagnostic purposes
-			addMessage(
-				"info",
+			// Real override when the workbench exposes `IFileService` through
+			// `__CEL_SERVICES__.File`: the browser workbench registers its
+			// default `file` provider (HTMLFileSystemProvider/IndexedDB in
+			// `web.main.js`) in `FileService.provider`. `FileService` has no
+			// `unregisterProvider`, so remove that entry from the public map and
+			// remember it for `reset()`; `registerProvider(scheme)` then
+			// registers the Mountain adapter on the same service.
+			const FileService = getWorkbenchFileService();
 
-				"Default providers will be overridden by Mountain provider",
-			);
+			let Removed = 0;
+
+			if (FileService) {
+				for (const Scheme of ["file"]) {
+					const Existing = takeRegisteredProvider(
+						FileService,
+
+						Scheme,
+					);
+
+					if (Existing !== undefined) {
+						removedDefaultProviders.push({
+							provider: Existing,
+
+							scheme: Scheme,
+						});
+
+						Removed += 1;
+					}
+				}
+			}
+
+			if (Removed > 0) {
+				addMessage(
+					"info",
+
+					`Unregistered ${Removed} default workbench file provider(s) for scheme: file`,
+				);
+			} else if (FileService) {
+				addMessage(
+					"info",
+
+					"No default workbench file provider registered for scheme: file",
+				);
+			} else {
+				// No exposed IFileService: keep the documented globals fallback.
+				addMessage(
+					"info",
+
+					"Default providers will be overridden by Mountain provider",
+				);
+			}
 
 			defaultProvidersUnregistered = true;
 
@@ -521,9 +767,75 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 
 		globalWindow["__MOUNTAIN_FS_SCHEME__"] = scheme;
 
+		// Register the same Mountain-backed provider with the workbench's
+		// `IFileService` when it is exposed, so the workbench actually routes
+		// `file:` operations through Mountain (not just the globals above).
+		let WorkbenchRegistered = false;
+
+		const FileService = getWorkbenchFileService();
+
+		if (typeof FileService?.registerProvider === "function") {
+			let Replaced: unknown;
+
+			try {
+				// `FileService.registerProvider` throws when the scheme is
+				// already registered; take over the existing entry (default or
+				// previous registration) and remember it for `reset()`.
+				Replaced = takeRegisteredProvider(FileService, scheme);
+
+				if (Replaced !== undefined) {
+					removedDefaultProviders.push({
+						provider: Replaced,
+
+						scheme,
+					});
+				}
+
+				const Disposable = FileService.registerProvider(
+					scheme,
+
+					createWorkbenchFileSystemProvider(provider),
+				);
+
+				if (Disposable && typeof Disposable.dispose === "function") {
+					workbenchProviderDisposable = Disposable;
+				}
+
+				WorkbenchRegistered = true;
+			} catch (Error) {
+				// Restore the provider we displaced so a failed registration
+				// does not leave the scheme without a provider.
+				if (Replaced !== undefined) {
+					try {
+						FileService.registerProvider(scheme, Replaced);
+
+						const Index = removedDefaultProviders.findIndex(
+							(Entry) =>
+								Entry.scheme === scheme &&
+								Entry.provider === Replaced,
+						);
+
+						if (Index >= 0) removedDefaultProviders.splice(Index, 1);
+					} catch {
+						/* default cannot be restored; reported below */
+					}
+				}
+
+				addMessage(
+					"warning",
+
+					`Workbench IFileService.registerProvider failed for scheme ${scheme}: ${
+						Error instanceof Error ? Error.message : String(Error)
+					}`,
+				);
+			}
+		}
+
 		const result: ProviderRegistrationResult = {
 			details: {
-				method: "API override (Option A)",
+				method: WorkbenchRegistered
+					? "IFileService.registerProvider + globals"
+					: "API override (Option A)",
 
 				timestamp: Date.now(),
 			},
@@ -670,6 +982,35 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 		messages = [];
 
 		defaultProvidersUnregistered = false;
+
+		// Undo the workbench IFileService registration and restore any default
+		// providers that were displaced, newest-first is unnecessary because
+		// each entry is a distinct scheme.
+		try {
+			workbenchProviderDisposable?.dispose?.();
+		} catch {
+			/* registration already disposed */
+		}
+
+		workbenchProviderDisposable = undefined;
+
+		if (removedDefaultProviders.length > 0) {
+			const FileService = getWorkbenchFileService();
+
+			for (const Entry of removedDefaultProviders) {
+				try {
+					FileService?.registerProvider?.(
+						Entry.scheme,
+
+						Entry.provider,
+					);
+				} catch {
+					/* default cannot be restored on this host */
+				}
+			}
+
+			removedDefaultProviders = [];
+		}
 
 		// Clear global overrides
 		const globalWindow = window as unknown as Record<string, unknown>;

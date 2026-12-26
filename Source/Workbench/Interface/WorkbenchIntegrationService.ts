@@ -14,7 +14,7 @@
  *
  * ## Limits
  *
- * - Interface only; it does not guarantee that a provider registration reaches the workbench's service collection.
+ * - Interface only; when the workbench does not expose `IFileService` through `__CEL_SERVICES__`, registration only reaches the `window` globals.
  */
 
 import type { IDisposable } from "../../FileSystem/Type/FileSystemType.js";
@@ -72,8 +72,9 @@ export default interface Interface {
 	readonly registerProvider: (scheme: string) => ProviderRegistrationResult;
 
 	/**
-	 * Record that VSCode's default file system providers are overridden by the
-	 * Mountain provider.
+	 * Override VSCode's default file system providers with the Mountain
+	 * provider: removes the default `file` provider from the exposed workbench
+	 * `IFileService` (when available) and records the override for diagnostics.
 	 * @throws WorkbenchIntegrationError
 	 */
 	readonly unregisterDefaultProviders: () => void;
