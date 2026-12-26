@@ -69,8 +69,6 @@ const Registry = new Map<string, WatchRegistration>();
 
 const GlobCache = new Map<string, RegExp>();
 
-const MAX_GLOB_CACHE = 256;
-
 // ============================================================================
 // Handle Registry
 // ============================================================================
@@ -144,9 +142,8 @@ export const ForgetWatchHandle = (
 	if (RegistrationOrHandle === undefined) return false;
 
 	if (typeof RegistrationOrHandle === "object") {
-		const Current = Registry.get(RegistrationOrHandle.handle);
-
-		if (Current !== RegistrationOrHandle) return false;
+		if (Registry.get(RegistrationOrHandle.handle) !== RegistrationOrHandle)
+			return false;
 
 		return Registry.delete(RegistrationOrHandle.handle);
 	}
@@ -220,11 +217,7 @@ const NormalizeUriPath = (Value: string): string => {
 };
 
 const JoinFsPath = (Base: string, Relative: string): string => {
-	const Slashed = Base.replace(/\\/g, "/").replace(/\/+$/, "");
-
-	const Suffix = Relative.replace(/\\/g, "/").replace(/^\/+/, "");
-
-	return `${Slashed}/${Suffix}`;
+	return `${Base.replace(/\\/g, "/").replace(/\/+$/, "")}/${Relative.replace(/\\/g, "/").replace(/^\/+/, "")}`;
 };
 
 const IgnoreCaseForRoot = (Root: URI): boolean =>
@@ -243,17 +236,13 @@ const PathHasPrefix = (
 
 	if (Candidate === Base) return true;
 
-	const Prefix = Base.endsWith("/") ? Base : `${Base}/`;
-
-	return Candidate.startsWith(Prefix);
+	return Candidate.startsWith(Base.endsWith("/") ? Base : `${Base}/`);
 };
 
 const RelativeToRoot = (Path: string, Root: string): string => {
 	if (Path.length <= Root.length) return "";
 
-	const Offset = Root.endsWith("/") ? Root.length : Root.length + 1;
-
-	return Path.slice(Offset);
+	return Path.slice(Root.endsWith("/") ? Root.length : Root.length + 1);
 };
 
 /** Compile a VS Code-style `**`/`*`/`?` glob into an anchored RegExp. */
@@ -297,7 +286,7 @@ const GlobToRegExp = (Pattern: string, IgnoreCase: boolean): RegExp => {
 
 	const Regex = new RegExp(Source, IgnoreCase ? "i" : "");
 
-	if (GlobCache.size >= MAX_GLOB_CACHE) GlobCache.clear();
+	if (GlobCache.size >= 256) GlobCache.clear();
 
 	GlobCache.set(CacheKey, Regex);
 
@@ -397,11 +386,11 @@ const MapPathToResource = (
 
 	Registration: WatchRegistration,
 ): URI | undefined => {
-	const Absolute = IsAbsolutePath(Path)
-		? Path
-		: JoinFsPath(Registration.root.fsPath, Path);
-
-	const EventUri = FileURIOfPath(Absolute);
+	const EventUri = FileURIOfPath(
+		IsAbsolutePath(Path)
+			? Path
+			: JoinFsPath(Registration.root.fsPath, Path),
+	);
 
 	if (EventUri === undefined) return undefined;
 

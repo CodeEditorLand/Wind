@@ -175,13 +175,9 @@ describe("Wind extension-host MessagePort bridge", () => {
 			).toBe(true),
 		);
 
-		const ReplyCall = Listen.mock.calls.find(
+		const OnReply = Listen.mock.calls.find(
 			([Channel]) => Channel === "cocoon:extensionHostReply",
-		);
-
-		const OnReply = ReplyCall?.[1] as unknown as (Event: {
-			payload: { data: number[] };
-		}) => void;
+		)?.[1] as unknown as (Event: { payload: { data: number[] } }) => void;
 
 		OnReply({ payload: { data: [7, 8, 9] } });
 

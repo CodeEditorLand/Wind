@@ -563,17 +563,15 @@ describe("Wind RendererService gRPC client", () => {
 			Status: gRPCStatus.Internal,
 		});
 
-		const Client = CreategRPCChannelClient({
+		const Failure = await CreategRPCChannelClient({
 			Endpoint: "http://127.0.0.1:1",
 
 			Strategy: "NativeH2",
 
 			Transport: Fake.Transport,
-		});
-
-		const Failure = await Client.Notify("writeFile", ["/a", [1]]).catch(
-			(Error: unknown) => Error,
-		);
+		})
+			.Notify("writeFile", ["/a", [1]])
+			.catch((Error: unknown) => Error);
 
 		expect(Failure).toBeInstanceOf(gRPCError);
 

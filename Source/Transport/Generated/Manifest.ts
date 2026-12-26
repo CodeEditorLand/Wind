@@ -149,7 +149,7 @@ export interface TransportClassifiedRow {
 	readonly Reason: string;
 }
 
-export const ENTRY_COUNT = 2133;
+export const ENTRY_COUNT = 2123;
 
 export const CHANNEL_COUNT = 266;
 
@@ -330,7 +330,6 @@ export const CHANNELS: readonly TransportChannelRow[] = [
 			"ExtHostDebug$provideDebugConfigurations",
 			"ExtHostDebug$resolveDebugConfiguration",
 			"ExtHostDebug$resolveDebugConfigurationWithSubstitutedVariables",
-			"ExtHostDebug$sendDAPRequest",
 			"ExtHostDebug$startDASession",
 			"ExtHostDebug$stopDASession",
 			"ExtHostDebug$substituteVariables",
@@ -340,16 +339,9 @@ export const CHANNELS: readonly TransportChannelRow[] = [
 			"ExtHostDebugService$editVisualizerTreeItem",
 			"ExtHostDebugService$getVisualizerTreeItem",
 			"ExtHostDebugService$getVisualizerTreeItemChildren",
-			"ExtHostDebugService$provideDebugAdapter",
-			"ExtHostDebugService$provideDebugConfigurations",
 			"ExtHostDebugService$provideDebugVisualizers",
-			"ExtHostDebugService$resolveDebugConfiguration",
-			"ExtHostDebugService$resolveDebugConfigurationWithSubstitutedVariables",
 			"ExtHostDebugService$resolveDebugVisualizer",
 			"ExtHostDebugService$sendDAMessage",
-			"ExtHostDebugService$startDASession",
-			"ExtHostDebugService$stopDASession",
-			"ExtHostDebugService$substituteVariables",
 			"ExtHostDocumentContentProviders$provideTextDocumentContent",
 			"ExtHostEmbeddings$provideEmbeddings",
 			"ExtHostFileSystemEventService$onWillRunFileOperation",
@@ -506,7 +498,6 @@ export const CHANNELS: readonly TransportChannelRow[] = [
 		],
 		"Events": [
 			"$acceptActiveColorTheme",
-			"$acceptActiveTerminalChanged",
 			"$acceptConfigurationChanged",
 			"$acceptDebugSessionNameChanged",
 			"$acceptDefaultProfile",
@@ -561,9 +552,7 @@ export const CHANNELS: readonly TransportChannelRow[] = [
 			"$acceptTerminalShellExecutionEnd",
 			"$acceptTerminalShellExecutionStart",
 			"$acceptTerminalShellIntegrationActivated",
-			"$acceptTerminalShellType",
 			"$acceptTerminalStateChanged",
-			"$acceptTerminalTitleChange",
 			"$acceptTextEditorDiffInformationChanged",
 			"$acceptTextEditorOptionsChanged",
 			"$acceptTextEditorViewColumnChanged",
@@ -692,6 +681,7 @@ export const CHANNELS: readonly TransportChannelRow[] = [
 			"ExtHostDebug$onDidStartDebugSession",
 			"ExtHostDebug$onDidTerminateDebugSession",
 			"ExtHostDebug$sendDAMessage",
+			"ExtHostDebug$sendDAPRequest",
 			"ExtHostDebugService$acceptBreakpointsDelta",
 			"ExtHostDebugService$acceptDebugSessionActiveChanged",
 			"ExtHostDebugService$acceptDebugSessionCustomEvent",
@@ -33347,7 +33337,10 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"GrpcWeb",
 			"GrpcNative"
 		]
-	},
+	}
+];
+
+export const ENTRIES_1: readonly TransportEntryRow[] = [
 	{
 		"ID": "IPC/commands:registerCommand",
 		"Kind": "ChannelCall",
@@ -33379,10 +33372,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"GrpcWeb",
 			"GrpcNative"
 		]
-	}
-];
-
-export const ENTRIES_1: readonly TransportEntryRow[] = [
+	},
 	{
 		"ID": "IPC/commands:unregisterCommand",
 		"Kind": "ChannelCall",
@@ -41022,7 +41012,10 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"GrpcWeb",
 			"GrpcNative"
 		]
-	},
+	}
+];
+
+export const ENTRIES_2: readonly TransportEntryRow[] = [
 	{
 		"ID": "IPC/nativeHost:newWindowTab",
 		"Kind": "ChannelCall",
@@ -41078,10 +41071,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"GrpcWeb",
 			"GrpcNative"
 		]
-	}
-];
-
-export const ENTRIES_2: readonly TransportEntryRow[] = [
+	},
 	{
 		"ID": "IPC/nativeHost:onDidChangeMaximizeState",
 		"Kind": "ChannelCall",
@@ -48283,7 +48273,10 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"GrpcWeb",
 			"GrpcNative"
 		]
-	},
+	}
+];
+
+export const ENTRIES_3: readonly TransportEntryRow[] = [
 	{
 		"ID": "SkyEvent/sky://webview/disposed",
 		"Kind": "Event",
@@ -48364,10 +48357,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"GrpcWeb",
 			"GrpcNative"
 		]
-	}
-];
-
-export const ENTRIES_3: readonly TransportEntryRow[] = [
+	},
 	{
 		"ID": "SkyEvent/sky://webview/post-message",
 		"Kind": "Event",
@@ -50530,34 +50520,6 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 		"Transports": ["GrpcNative", "GrpcWeb"]
 	},
 	{
-		"ID": "Reverse/$acceptActiveTerminalChanged/Notification",
-		"Kind": "ChannelEvent",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostTerminalService",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostTerminalServiceShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostTerminalService",
-			"Interface": "ExtHostTerminalServiceShape"
-		},
-		"Handler": {
-			"Wire": "$acceptActiveTerminalChanged",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "$acceptActiveTerminalChanged"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
 		"ID": "Reverse/$acceptConfigurationChanged/Notification",
 		"Kind": "ChannelEvent",
 		"Direction": "Bidirectional",
@@ -52098,34 +52060,6 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 		"Transports": ["GrpcNative", "GrpcWeb"]
 	},
 	{
-		"ID": "Reverse/$acceptTerminalShellType/Notification",
-		"Kind": "ChannelEvent",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostTerminalService",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostTerminalServiceShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostTerminalService",
-			"Interface": "ExtHostTerminalServiceShape"
-		},
-		"Handler": {
-			"Wire": "$acceptTerminalShellType",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "$acceptTerminalShellType"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
 		"ID": "Reverse/$acceptTerminalStateChanged/Notification",
 		"Kind": "ChannelEvent",
 		"Direction": "Bidirectional",
@@ -52143,34 +52077,6 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Wire": "$acceptTerminalStateChanged",
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptTerminalStateChanged"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
-		"ID": "Reverse/$acceptTerminalTitleChange/Notification",
-		"Kind": "ChannelEvent",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostTerminalService",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostTerminalServiceShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostTerminalService",
-			"Interface": "ExtHostTerminalServiceShape"
-		},
-		"Handler": {
-			"Wire": "$acceptTerminalTitleChange",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "$acceptTerminalTitleChange"
 		},
 		"ChannelId": "Reverse",
 		"Cancellation": {
@@ -55904,7 +55810,10 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "ExtHostMain",
 		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
+	}
+];
+
+export const ENTRIES_4: readonly TransportEntryRow[] = [
 	{
 		"ID": "Reverse/$providePasteEdits/Request",
 		"Kind": "ChannelCall",
@@ -55936,10 +55845,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "ExtHostMain",
 		"Transports": ["GrpcNative", "GrpcWeb"]
-	}
-];
-
-export const ENTRIES_4: readonly TransportEntryRow[] = [
+	},
 	{
 		"ID": "Reverse/$provideReferences/Request",
 		"Kind": "ChannelCall",
@@ -60673,8 +60579,8 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 		"Transports": ["GrpcNative", "GrpcWeb"]
 	},
 	{
-		"ID": "Reverse/ExtHostDebug$sendDAPRequest/Request",
-		"Kind": "ChannelCall",
+		"ID": "Reverse/ExtHostDebug$sendDAPRequest/Notification",
+		"Kind": "ChannelEvent",
 		"Direction": "Bidirectional",
 		"Wire": "GrpcNative",
 		"Shape": {
@@ -61233,62 +61139,6 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 		"Transports": ["GrpcNative", "GrpcWeb"]
 	},
 	{
-		"ID": "Reverse/ExtHostDebugService$provideDebugAdapter/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostDebugService",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostDebugServiceShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostDebugService",
-			"Interface": "ExtHostDebugServiceShape"
-		},
-		"Handler": {
-			"Wire": "ExtHostDebugService$provideDebugAdapter",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "ExtHostDebugService$provideDebugAdapter"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
-		"ID": "Reverse/ExtHostDebugService$provideDebugConfigurations/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostDebugService",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostDebugServiceShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostDebugService",
-			"Interface": "ExtHostDebugServiceShape"
-		},
-		"Handler": {
-			"Wire": "ExtHostDebugService$provideDebugConfigurations",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "ExtHostDebugService$provideDebugConfigurations"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
 		"ID": "Reverse/ExtHostDebugService$provideDebugVisualizers/Request",
 		"Kind": "ChannelCall",
 		"Direction": "Bidirectional",
@@ -61306,62 +61156,6 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Wire": "ExtHostDebugService$provideDebugVisualizers",
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDebugService$provideDebugVisualizers"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
-		"ID": "Reverse/ExtHostDebugService$resolveDebugConfiguration/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostDebugService",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostDebugServiceShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostDebugService",
-			"Interface": "ExtHostDebugServiceShape"
-		},
-		"Handler": {
-			"Wire": "ExtHostDebugService$resolveDebugConfiguration",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "ExtHostDebugService$resolveDebugConfiguration"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
-		"ID": "Reverse/ExtHostDebugService$resolveDebugConfigurationWithSubstitutedVariables/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostDebugService",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostDebugServiceShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostDebugService",
-			"Interface": "ExtHostDebugServiceShape"
-		},
-		"Handler": {
-			"Wire": "ExtHostDebugService$resolveDebugConfigurationWithSubstitutedVariables",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "ExtHostDebugService$resolveDebugConfigurationWithSubstitutedVariables"
 		},
 		"ChannelId": "Reverse",
 		"Cancellation": {
@@ -61446,90 +61240,6 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Wire": "ExtHostDebugService$sendDAMessage",
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDebugService$sendDAMessage"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
-		"ID": "Reverse/ExtHostDebugService$startDASession/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostDebugService",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostDebugServiceShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostDebugService",
-			"Interface": "ExtHostDebugServiceShape"
-		},
-		"Handler": {
-			"Wire": "ExtHostDebugService$startDASession",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "ExtHostDebugService$startDASession"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
-		"ID": "Reverse/ExtHostDebugService$stopDASession/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostDebugService",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostDebugServiceShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostDebugService",
-			"Interface": "ExtHostDebugServiceShape"
-		},
-		"Handler": {
-			"Wire": "ExtHostDebugService$stopDASession",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "ExtHostDebugService$stopDASession"
-		},
-		"ChannelId": "Reverse",
-		"Cancellation": {
-			"Supported": false,
-			"Method": ""
-		},
-		"Priority": "Normal",
-		"Owner": "ExtHostMain",
-		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
-	{
-		"ID": "Reverse/ExtHostDebugService$substituteVariables/Request",
-		"Kind": "ChannelCall",
-		"Direction": "Bidirectional",
-		"Wire": "GrpcNative",
-		"Shape": {
-			"Name": "ExtHostDebugService",
-			"SchemaId": "vs/workbench/api/common/extHost.protocol.ts#ExtHostDebugServiceShape",
-			"Source": "Rest"
-		},
-		"Proxy": {
-			"ID": "ExtHostDebugService",
-			"Interface": "ExtHostDebugServiceShape"
-		},
-		"Handler": {
-			"Wire": "ExtHostDebugService$substituteVariables",
-			"Module": "Protocol/Reverse.ts",
-			"Function": "ExtHostDebugService$substituteVariables"
 		},
 		"ChannelId": "Reverse",
 		"Cancellation": {
@@ -63471,10 +63181,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "ExtHostMain",
 		"Transports": ["GrpcNative", "GrpcWeb"]
-	}
-];
-
-export const ENTRIES_5: readonly TransportEntryRow[] = [
+	},
 	{
 		"ID": "Reverse/ExtHostQuickDiff$acceptSourceControlDiffInformation/Notification",
 		"Kind": "ChannelEvent",
@@ -63614,7 +63321,10 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "ExtHostMain",
 		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
+	}
+];
+
+export const ENTRIES_5: readonly TransportEntryRow[] = [
 	{
 		"ID": "Reverse/ExtHostSCM$provideHistoryItemRefs/Request",
 		"Kind": "ChannelCall",
@@ -70994,10 +70704,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "Tauri",
 		"Transports": ["GrpcNative", "GrpcWeb"]
-	}
-];
-
-export const ENTRIES_6: readonly TransportEntryRow[] = [
+	},
 	{
 		"ID": "Water/Dispatch/ExtHostRPC/MainThreadBulkEditsShape/$tryApplyWorkspaceEdit",
 		"Kind": "ChannelCall",
@@ -71109,7 +70816,10 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "Tauri",
 		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
+	}
+];
+
+export const ENTRIES_6: readonly TransportEntryRow[] = [
 	{
 		"ID": "Water/Dispatch/ExtHostRPC/MainThreadChatAgentsShape2/$provideCustomAgents",
 		"Kind": "ChannelCall",
@@ -78421,10 +78131,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "Tauri",
 		"Transports": ["GrpcNative", "GrpcWeb"]
-	}
-];
-
-export const ENTRIES_7: readonly TransportEntryRow[] = [
+	},
 	{
 		"ID": "Water/Dispatch/ExtHostRPC/MainThreadLoggerShape/$createLogger",
 		"Kind": "ChannelCall",
@@ -78508,7 +78215,10 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "Tauri",
 		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
+	}
+];
+
+export const ENTRIES_7: readonly TransportEntryRow[] = [
 	{
 		"ID": "Water/Dispatch/ExtHostRPC/MainThreadLoggerShape/$log",
 		"Kind": "ChannelCall",

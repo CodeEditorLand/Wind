@@ -20,13 +20,11 @@ import type { ISandboxConfiguration } from "./CreateProcess.js";
 
 import { DetectArch, DetectPlatform } from "./Platform.js";
 
-const UserDataScheme = "vscode-userdata";
-
 /** One `vscode-userdata` resource descriptor. */
 const Resource = (Path: string): { path: string; scheme: string } => ({
 	path: Path,
 
-	scheme: UserDataScheme,
+	scheme: "vscode-userdata",
 });
 
 /** The default user-data profile descriptor read by `DesktopMain`. */

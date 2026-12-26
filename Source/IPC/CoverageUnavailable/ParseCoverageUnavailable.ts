@@ -2,19 +2,15 @@
 
 import type CoverageUnavailableReport from "./CoverageUnavailableReport.js";
 
-const Marker = "IPC coverage unavailable: ";
-
-const Pattern =
-	/^IPC coverage unavailable: method='(?<Method>.*?)' route=(?<Route>\S+) requested=(?<Requested>\S+) fell_back=(?<FellBack>true|false) reason='(?<Reason>.*)' confidence=(?<Confidence>\S+) channel=(?<Channel>\S+) claim=(?<Claim>\S+) water_gap=(?<WaterGap>\S+) priority=(?<Priority>\S+) flags=0x(?<Flags>[0-9A-Fa-f]+) gap_total=(?<GapTotal>\d+)$/;
-
 export default (Message: string): CoverageUnavailableReport | null => {
-	const Start = Message.indexOf(Marker);
+	const Start = Message.indexOf("IPC coverage unavailable: ");
 
 	if (Start < 0) return null;
 
-	const Match = Pattern.exec(Message.slice(Start));
-
-	const Groups = Match?.groups;
+	const Groups =
+		/^IPC coverage unavailable: method='(?<Method>.*?)' route=(?<Route>\S+) requested=(?<Requested>\S+) fell_back=(?<FellBack>true|false) reason='(?<Reason>.*)' confidence=(?<Confidence>\S+) channel=(?<Channel>\S+) claim=(?<Claim>\S+) water_gap=(?<WaterGap>\S+) priority=(?<Priority>\S+) flags=0x(?<Flags>[0-9A-Fa-f]+) gap_total=(?<GapTotal>\d+)$/.exec(
+			Message.slice(Start),
+		)?.groups;
 
 	if (Groups === undefined) return null;
 

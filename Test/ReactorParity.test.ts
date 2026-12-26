@@ -123,16 +123,6 @@ function Pairs(File: string): [string, string][] {
 	);
 }
 
-function Triples(File: string): [string, string, string][] {
-	return Array.from(
-		ConstBody(File).matchAll(
-			/\(\s*"([^"]+)"\s*,\s*"([^"]+)"\s*,\s*"([^"]+)"\s*\)/g,
-		),
-
-		(Match) => [Match[1]!, Match[2]!, Match[3]!],
-	);
-}
-
 function Sorted(Values: Iterable<string>): string[] {
 	return [...Values].sort();
 }
@@ -184,10 +174,10 @@ describe("Wind reactor parity", () => {
 
 		const At = Protocols.indexOf("const Provider_Reverse_Request_Wires");
 
-		const Body = Protocols.slice(At, Protocols.indexOf("];", At));
-
 		const Wires = Array.from(
-			Body.matchAll(/"([^"]+)"/g),
+			Protocols.slice(At, Protocols.indexOf("];", At)).matchAll(
+				/"([^"]+)"/g,
+			),
 
 			(Match) => Match[1]!,
 		);
@@ -200,37 +190,39 @@ describe("Wind reactor parity", () => {
 	});
 
 	it("Channel and SkyEvent mirrors agree with Common", () => {
-		const ChannelSource = fs.readFileSync(
-			path.join(CommonIpc, "Channel.rs"),
+		expect(
+			Sorted(
+				Array.from(
+					fs
+						.readFileSync(
+							path.join(CommonIpc, "Channel.rs"),
 
-			"utf8",
-		);
+							"utf8",
+						)
+						.matchAll(/^\s*[A-Za-z0-9_]+\s*=>\s*"([^"]+)"/gm),
 
-		const RustChannels = Array.from(
-			ChannelSource.matchAll(/^\s*[A-Za-z0-9_]+\s*=>\s*"([^"]+)"/gm),
+					(Match) => Match[1]!,
+				),
+			),
+		).toEqual(Sorted(Object.values(Channel) as string[]));
 
-			(Match) => Match[1]!,
-		);
+		expect(
+			Sorted(
+				Array.from(
+					fs
+						.readFileSync(
+							path.join(CommonIpc, "SkyEvent.rs"),
 
-		expect(Sorted(RustChannels)).toEqual(
-			Sorted(Object.values(Channel) as string[]),
-		);
+							"utf8",
+						)
+						.matchAll(
+							/^\s*[A-Za-z0-9_]+\s*=>\s*"(sky:\/\/[^"]+)"/gm,
+						),
 
-		const SkySource = fs.readFileSync(
-			path.join(CommonIpc, "SkyEvent.rs"),
-
-			"utf8",
-		);
-
-		const RustSky = Array.from(
-			SkySource.matchAll(/^\s*[A-Za-z0-9_]+\s*=>\s*"(sky:\/\/[^"]+)"/gm),
-
-			(Match) => Match[1]!,
-		);
-
-		expect(Sorted(RustSky)).toEqual(
-			Sorted(Object.values(SkyEvent) as string[]),
-		);
+					(Match) => Match[1]!,
+				),
+			),
+		).toEqual(Sorted(Object.values(SkyEvent) as string[]));
 	});
 
 	it("ChannelRouteMap mirrors Common Route tables", () => {
@@ -238,10 +230,10 @@ describe("Wind reactor parity", () => {
 			Object.fromEntries(Pairs(path.join(RouteTables, "Alias.rs"))),
 		).toEqual(ChannelRouteAlias);
 
-		const Predicate = ConstBody(path.join(RouteTables, "Predicate.rs"));
-
 		const Predicates = Array.from(
-			Predicate.matchAll(/"([^"]+)"/g),
+			ConstBody(path.join(RouteTables, "Predicate.rs")).matchAll(
+				/"([^"]+)"/g,
+			),
 
 			(Match) => Match[1]!,
 		);
@@ -257,7 +249,17 @@ describe("Wind reactor parity", () => {
 		): string[] => Rows.map((Row) => Row.join("|")).sort();
 
 		expect(SortTriples(ChannelRouteSwallow)).toEqual(
-			SortTriples(Triples(path.join(RouteTables, "Swallow.rs"))),
+			SortTriples(
+				((File: string): [string, string, string][] => {
+					return Array.from(
+						ConstBody(File).matchAll(
+							/\(\s*"([^"]+)"\s*,\s*"([^"]+)"\s*,\s*"([^"]+)"\s*\)/g,
+						),
+
+						(Match) => [Match[1]!, Match[2]!, Match[3]!],
+					);
+				})(path.join(RouteTables, "Swallow.rs")),
+			),
 		);
 	});
 
@@ -292,9 +294,7 @@ describe("Wind reactor parity", () => {
 	});
 
 	it("coverage gap strings parse into typed errors", async () => {
-		const Report = ParseCoverageUnavailable(CoverageText);
-
-		expect(Report).toEqual({
+		expect(ParseCoverageUnavailable(CoverageText)).toEqual({
 			Channel: "known:FileMove",
 
 			Claim: "file.move",
@@ -336,12 +336,14 @@ describe("Wind reactor parity", () => {
 
 		expect(Prefixed?.Method).toBe("file:move");
 
-		const Invoke = vi.fn(async () => {
-			throw CoverageText;
-		});
-
 		(globalThis as any).window = {
-			__TAURI__: { core: { invoke: Invoke } },
+			__TAURI__: {
+				core: {
+					invoke: vi.fn(async () => {
+						throw CoverageText;
+					}),
+				},
+			},
 		};
 
 		const Failure = await new TauriMainProcessService(1)
@@ -367,12 +369,14 @@ describe("Wind reactor parity", () => {
 
 		expect(Typed.GapTotal).toBe(7);
 
-		const FileInvoke = vi.fn(async () => {
-			throw "No such file or directory (os error 2)";
-		});
-
 		(globalThis as any).window = {
-			__TAURI__: { core: { invoke: FileInvoke } },
+			__TAURI__: {
+				core: {
+					invoke: vi.fn(async () => {
+						throw "No such file or directory (os error 2)";
+					}),
+				},
+			},
 		};
 
 		const FileFailure = await new TauriMainProcessService(1)

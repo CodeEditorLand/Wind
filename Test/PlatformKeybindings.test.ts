@@ -165,24 +165,24 @@ describe("Wind ResolveConfiguration platform facts", () => {
 			status: 404,
 		})) as unknown as typeof fetch;
 
-		const Invoke = vi.fn(async (Command: string, Args?: any) => {
-			if (Command === "MountainGetWorkbenchConfiguration")
-				return HostConfig;
-
-			if (Args?.["method"] === "nativeHost:getEnvironmentPaths")
-				return {
-					homeDir: "/home/tester",
-					tmpDir: "/tmp",
-					userDataDir: "/home/tester/.fiddee",
-				};
-
-			if (Args?.["method"] === "window:getZoom") return 0;
-
-			return undefined;
-		});
-
 		(globalThis as any).window = {
-			__TAURI_INTERNALS__: { invoke: Invoke },
+			__TAURI_INTERNALS__: {
+				invoke: vi.fn(async (Command: string, Args?: any) => {
+					if (Command === "MountainGetWorkbenchConfiguration")
+						return HostConfig;
+
+					if (Args?.["method"] === "nativeHost:getEnvironmentPaths")
+						return {
+							homeDir: "/home/tester",
+							tmpDir: "/tmp",
+							userDataDir: "/home/tester/.fiddee",
+						};
+
+					if (Args?.["method"] === "window:getZoom") return 0;
+
+					return undefined;
+				}),
+			},
 
 			location: { href: "http://localhost/", search: "" },
 		};
