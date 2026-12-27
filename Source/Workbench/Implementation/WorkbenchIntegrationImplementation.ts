@@ -30,7 +30,10 @@ import {
 	type WatchFileChange,
 } from "../../FileSystem/Implementation/WatchRegistry.js";
 
-import type { IDisposable } from "../../FileSystem/Type/FileSystemType.js";
+import type {
+	IDisposable,
+	IFileSystemProvider,
+} from "../../FileSystem/Type/FileSystemType.js";
 
 import URI from "../../FileSystem/Type/URI.js";
 
@@ -308,8 +311,8 @@ const getWorkbenchFileService = (): WorkbenchFileServiceLike | undefined => {
 					).__CEL_SERVICES__
 				: undefined);
 
-		const FileService = (Services?.File ?? Services?.FileService) as
-			WorkbenchFileServiceLike | undefined;
+		const FileService = (Services?.["File"] ??
+			Services?.["FileService"]) as WorkbenchFileServiceLike | undefined;
 
 		if (
 			FileService &&
@@ -960,7 +963,7 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 				}
 
 				WorkbenchRegistered = true;
-			} catch (Error) {
+			} catch (Cause) {
 				// Restore the provider we displaced so a failed registration
 				// does not leave the scheme without a provider.
 				if (Replaced !== undefined) {
@@ -984,7 +987,7 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 					"warning",
 
 					`Workbench IFileService.registerProvider failed for scheme ${scheme}: ${
-						Error instanceof Error ? Error.message : String(Error)
+						Cause instanceof Error ? Cause.message : String(Cause)
 					}`,
 				);
 			}
