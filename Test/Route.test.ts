@@ -237,7 +237,7 @@ describe("Wind Route manifest consumption", () => {
 		expect(Object.keys(RoutePresets).sort()).toEqual([
 			"Bundled",
 
-			"BundledVineGRPCWeb",
+			"BundledVinegRPCWeb",
 
 			"Electron",
 
@@ -271,19 +271,19 @@ describe("Wind Route manifest consumption", () => {
 
 			"Sky",
 
-			"SkyVineGRPCWeb",
+			"SkyVinegRPCWeb",
 
 			"Static",
 
-			"VineGRPC",
+			"VinegRPC",
 
-			"VineGRPCWeb",
+			"VinegRPCWeb",
 
 			"Worker",
 
 			"WorkerBrowser",
 
-			"WorkerVineGRPCWeb",
+			"WorkerVinegRPCWeb",
 		]);
 	});
 

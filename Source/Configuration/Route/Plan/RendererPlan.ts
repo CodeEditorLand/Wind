@@ -15,8 +15,8 @@ export default (Route: Route): RendererPlan => {
 
 	const Bridge: RendererPlan["Bridge"] =
 		Selection.MainProcessService === "gRPCChannelClient" ||
-		Selection.Renderer === "VineGRPC" ||
-		Selection.Renderer === "VineGRPCWeb"
+		Selection.Renderer === "VinegRPC" ||
+		Selection.Renderer === "VinegRPCWeb"
 			? "gRPCChannelClient"
 			: Selection.Renderer === "TauriChannel" ||
 				  Selection.Renderer === "TauriEvents"

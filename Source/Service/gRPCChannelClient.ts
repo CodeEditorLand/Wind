@@ -55,7 +55,7 @@
  *   `Envelope.ChannelID` it echoes on outbound frames.
  * - `MUST` keep the Tauri default unchanged: this module is only selected when
  *   `SelectTransport(Route).MainProcessService === "gRPCChannelClient"`
- *   (`Transport=VineGRPC|VineGRPCWeb`).
+ *   (`Transport=VinegRPC|VinegRPCWeb`).
  *
  * ## Limits
  *

@@ -17,7 +17,7 @@ onto `Tauri`:
 - It selects one renderer transport per route: `TauriMainProcessService` for
   `TauriIPC` or `TauriChannel` with the [`Sky`][Sky] 🌌 workbench or for
   `TauriEvents`, `TauriChannelClient` for vanilla workbench routes,
-  `gRPCChannelClient` for `VineGRPC` and `VineGRPCWeb`, `ServerWebSocketClient`
+  `gRPCChannelClient` for `VinegRPC` and `VinegRPCWeb`, `ServerWebSocketClient`
   for `ServerWS`, and `MistWebSocketTransport` for the `WebSocket` tier.
 - It reads the single Route/Variant manifest through
   `Source/Configuration/Route.ts` and `Source/Configuration/RouteCatalog.ts`
@@ -44,7 +44,7 @@ onto `Tauri`:
 | Attribute         | Value                                                                                                                                                                                                                                                                                                                                        |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Language          | `TypeScript`                                                                                                                                                                                                                                                                                                                                 |
-| Host              | `Tauri` v2 (`@tauri-apps/api` `invoke`, `emit`, `listen`); browser and `Node` hosts for `ServerWS`, `WebSocketDirect` and `VineGRPCWeb`                                                                                                                                                                                                      |
+| Host              | `Tauri` v2 (`@tauri-apps/api` `invoke`, `emit`, `listen`); browser and `Node` hosts for `ServerWS`, `WebSocketDirect` and `VinegRPCWeb`                                                                                                                                                                                                      |
 | Wire              | `MountainIPCInvoke`, `MountainIPCReceiveMessage`, `MountainChannelFrame`, `Vine.RendererService`, `ServerWS`, [`Mist`][Mist] 🌫️ WebSocket, `sky://` Tauri events                                                                                                                                                                             |
 | Dependencies      | `@codeeditorland/rest`, `@tauri-apps/api`, `typescript`                                                                                                                                                                                                                                                                                      |
 | Consumed by       | [`Sky`][Sky] 🌌 via `@codeeditorland/wind`; [`Mountain`][Mountain] ⛰️ serves the routed channel prefixes and the `cocoon:request` relay                                                                                                                                                                                                      |
@@ -127,7 +127,7 @@ graph TB
 | [`Mountain`][Mountain] ⛰️ → Workbench | Tauri `emit("sky://...")` + `ChannelEventBridge`         | Configuration, extensions, debug and decoration events      |
 | Service → [`Cocoon`][Cocoon] 🦋       | `cocoon:request` relay (`Node` / `NodeDeferred` tiers)   | Extension-host namespaces and workspace state               |
 | Service → [`Mist`][Mist] 🌫️           | `MistWebSocketTransport` WebSocket                       | `WebSocket` tier calls to the [Mist][Mist] peer             |
-| Service → [`Vine`][Vine] 🌿           | `gRPCChannelClient` (`Vine.RendererService`)             | `VineGRPC` and `VineGRPCWeb` renderer routes                |
+| Service → [`Vine`][Vine] 🌿           | `gRPCChannelClient` (`Vine.RendererService`)             | `VinegRPC` and `VinegRPCWeb` renderer routes                |
 | Workbench → [`Mountain`][Mountain] ⛰️ | `TauriChannelClient` (`MountainChannelFrame`)            | R5 vanilla workbench IPC binary framing                     |
 | Workbench → `Node` server             | `ServerWebSocketClient` (`ServerWS`)                     | `ServerWS` routes where the vanilla workbench owns the wire |
 | Service → `RenderDevLog`              | Tauri `invoke("RenderDevLog")`, 20 entries per 100 ms    | Dev-log sink for channel and preload diagnostics            |
@@ -278,7 +278,7 @@ caller that is already cancelled sends nothing.
 | ------------------------- | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | `TauriMainProcessService` | `TauriIPC` or `TauriChannel` with `Workbench=Sky`, or `TauriEvents`          | `MountainIPCInvoke`, `MountainIPCReceiveMessage`, `sky://` events                   |
 | `TauriChannelClient`      | Vanilla workbench routes (`TauriIPC` or `TauriChannel`, `Workbench != Sky`)  | `MountainChannelFrame` binary framing; vanilla `IPCClient` / `ChannelClient` frames |
-| `gRPCChannelClient`       | `VineGRPC` or `VineGRPCWeb`                                                  | `Vine.RendererService` `/Call`, `/Notify`, `/Cancel`, `/OpenStream`, `/Watch`       |
+| `gRPCChannelClient`       | `VinegRPC` or `VinegRPCWeb`                                                  | `Vine.RendererService` `/Call`, `/Notify`, `/Cancel`, `/OpenStream`, `/Watch`       |
 | `ServerWebSocketClient`   | `ServerWS` routes                                                            | Vanilla IPC net wire over WebSocket to the Node server                              |
 | `MistWebSocketTransport`  | `WebSocket` tier (`TierWebSocket` not `Disabled`, [Mist][Mist] 🌫️ available) | `ws://127.0.0.1:<port>/?secret=<secret>` JSON RPC                                   |
 
@@ -309,7 +309,7 @@ caller that is already cancelled sends nothing.
 
 `RendererRegistry` creates one renderer instance per `window:<WindowID>` or
 `host:<HostID>` scope for multi-window (R35) and multi-host (R16/R37) routes: a
-`gRPCChannelClient` for `VineGRPC`/`VineGRPCWeb`, otherwise a
+`gRPCChannelClient` for `VinegRPC`/`VinegRPCWeb`, otherwise a
 `TauriMainProcessService`. A headless route (R33/R34) refuses to create a
 renderer. `OfflineCache` derives the service-worker cache name
 `land-workbench-<increment>` from `__INCREMENT__` and registers the worker for

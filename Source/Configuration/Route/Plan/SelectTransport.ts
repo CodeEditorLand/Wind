@@ -21,14 +21,14 @@ export default (Route: Route): TransportSelection => {
 		};
 	}
 
-	if (Route.Transport === "VineGRPC" || Route.Transport === "VineGRPCWeb") {
+	if (Route.Transport === "VinegRPC" || Route.Transport === "VinegRPCWeb") {
 		return {
 			LegacyEvents: false,
 
 			MainProcessService: "gRPCChannelClient",
 
 			Renderer:
-				Route.Transport === "VineGRPC" ? "VineGRPC" : "VineGRPCWeb",
+				Route.Transport === "VinegRPC" ? "VinegRPC" : "VinegRPCWeb",
 		};
 	}
 

@@ -19,7 +19,7 @@
  *   throw `RendererRegistry: headless route has no renderer` and create nothing.
  * - `Create is called once per key`: a custom factory receives the scope key,
  *   kind and id once per key.
- * - `a VineGRPC route creates the gRPC RendererService client`: the default
+ * - `a VinegRPC route creates the gRPC RendererService client`: the default
  *   factory follows `SelectTransport`/`MainProcessServiceFactory` and returns a
  *   client whose `getChannel` is the shared channel bridge over gRPC.
  * - `MUST` fail on any violation; no silent skip.
@@ -175,9 +175,9 @@ describe("Wind renderer registry", () => {
 		expect(Create).toHaveBeenCalledWith("host:h1", "Host", "h1");
 	});
 
-	it("a VineGRPC route creates the gRPC RendererService client", () => {
+	it("a VinegRPC route creates the gRPC RendererService client", () => {
 		const Registry = CreateRendererRegistry(
-			ResolveRoute({ LandRoute: "VineGRPC" }),
+			ResolveRoute({ LandRoute: "VinegRPC" }),
 		);
 
 		const Service = Registry.ForWindow(1) as unknown as {

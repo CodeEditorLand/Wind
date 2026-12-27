@@ -10,7 +10,7 @@
  *   `Flavor`, `Tiers` and `Digest`. Shell is `Tauri|Browser|Node|Electron`,
  *   Workbench is `Server|Static|Bundled|Sky|RemoteWeb`, ExtensionHost is
  *   `ServerNode|CocoonNode|GroveWASM|WebWorker|None`, Transport is
- *   `ServerWS|TauriIPC|TauriChannel|TauriEvents|VineGRPC|VineGRPCWeb|WebSocketDirect|ElectronIPC|None`,
+ *   `ServerWS|TauriIPC|TauriChannel|TauriEvents|VinegRPC|VinegRPCWeb|WebSocketDirect|ElectronIPC|None`,
  *   Compile is a list of `Server|Static|ExtensionHost|IPC`.
  * - `ResolveRoute(Env?)` reads the flat manifest fields `LandRoute`, `LandShell`,
  *   `LandWorkbench`, `LandExtensionHost`, `LandTransport`, `LandCompile`,
@@ -32,9 +32,9 @@
  *   and `Compile` including `Server`; `Transport=ServerWS` needs
  *   `Workbench=Server|RemoteWeb`; `Transport=TauriIPC|TauriChannel|TauriEvents`
  *   needs `Shell=Tauri`; `Shell=Electron` needs `Transport=ElectronIPC`;
- *   `Shell!=Tauri` forbids `TauriIPC|TauriChannel|TauriEvents`; `Transport=VineGRPC`
+ *   `Shell!=Tauri` forbids `TauriIPC|TauriChannel|TauriEvents`; `Transport=VinegRPC`
  *   needs `Shell=Tauri` and `Workbench=Static|Bundled|Sky|Embedded`;
- *   `Transport=VineGRPCWeb` needs `Shell=Tauri|Browser` and
+ *   `Transport=VinegRPCWeb` needs `Shell=Tauri|Browser` and
  *   `Workbench=Static|Bundled|Sky|Embedded`; `ExtensionHost=None` forbids
  *   `Compile` including `ExtensionHost` on those windowed workbenches (a
  *   headless `Workbench=None` route may still compile the extension-host
@@ -45,8 +45,8 @@
  *   `TauriChannel` select the channel renderer (`TauriChannel`) with
  *   `LegacyEvents` true only for the legacy `Sky` workbench and false for the
  *   vanilla workbench routes (`Static`/`Bundled`), retiring the legacy bridge
- *   there; `VineGRPC` selects `VineGRPC` and `VineGRPCWeb` selects
- *   `VineGRPCWeb`, both with `MainProcessService: "gRPCChannelClient"` and
+ *   there; `VinegRPC` selects `VinegRPC` and `VinegRPCWeb` selects
+ *   `VinegRPCWeb`, both with `MainProcessService: "gRPCChannelClient"` and
  *   `Bridge: "gRPCChannelClient"` (the RendererService gRPC client);
  *   `ServerWS` selects `ServerWS`; `ElectronIPC` selects `ElectronIPC`;
  *   `None` selects `None`.

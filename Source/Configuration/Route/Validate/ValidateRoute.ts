@@ -56,24 +56,24 @@ export default (
 		);
 	}
 
-	if (Route.Transport === "VineGRPC" && Route.Shell !== "Tauri") {
+	if (Route.Transport === "VinegRPC" && Route.Shell !== "Tauri") {
 		Errors.push(
-			`Transport=VineGRPC requires Shell=Tauri (got ${Route.Shell})`,
+			`Transport=VinegRPC requires Shell=Tauri (got ${Route.Shell})`,
 		);
 	}
 
 	if (
-		Route.Transport === "VineGRPCWeb" &&
+		Route.Transport === "VinegRPCWeb" &&
 		Route.Shell !== "Tauri" &&
 		Route.Shell !== "Browser"
 	) {
 		Errors.push(
-			`Transport=VineGRPCWeb requires Shell=Tauri|Browser (got ${Route.Shell})`,
+			`Transport=VinegRPCWeb requires Shell=Tauri|Browser (got ${Route.Shell})`,
 		);
 	}
 
 	if (
-		(Route.Transport === "VineGRPC" || Route.Transport === "VineGRPCWeb") &&
+		(Route.Transport === "VinegRPC" || Route.Transport === "VinegRPCWeb") &&
 		Route.Workbench !== "Static" &&
 		Route.Workbench !== "Bundled" &&
 		Route.Workbench !== "Sky" &&

@@ -1,17 +1,17 @@
 /**
- * # Wind/Test/VineGRPCRoute.test.ts: VineGRPC/VineGRPCWeb transport selection gate.
+ * # Wind/Test/VinegRPCRoute.test.ts: VinegRPC/VinegRPCWeb transport selection gate.
  *
- * @module Test/VineGRPCRoute
+ * @module Test/VinegRPCRoute
  *
  * ## Contract
  *
- * - `ValidateRoute accepts VineGRPC with Shell=Tauri and a Static/Bundled/Sky/Embedded workbench`
- *   and `VineGRPCWeb with Shell=Tauri|Browser` for the same workbenches.
- * - `ValidateRoute refuses VineGRPC with Shell!=Tauri` and `VineGRPCWeb with
+ * - `ValidateRoute accepts VinegRPC with Shell=Tauri and a Static/Bundled/Sky/Embedded workbench`
+ *   and `VinegRPCWeb with Shell=Tauri|Browser` for the same workbenches.
+ * - `ValidateRoute refuses VinegRPC with Shell!=Tauri` and `VinegRPCWeb with
  *   Shell=Node|Electron`, naming the offending field.
  * - `ValidateRoute refuses both transports for Workbench=Server|RemoteWeb|Desktop|None`,
  *   naming `Workbench`.
- * - `SelectTransport maps VineGRPC/VineGRPCWeb to their renderer with
+ * - `SelectTransport maps VinegRPC/VinegRPCWeb to their renderer with
  *   LegacyEvents false and MainProcessService gRPCChannelClient`.
  * - `RendererPlan maps both to Bridge gRPCChannelClient` and keeps the Tauri
  *   default routes unchanged.
@@ -47,7 +47,7 @@ function Shape(
 
 		Shell: "Tauri" as Route["Shell"],
 
-		Transport: "VineGRPC" as Route["Transport"],
+		Transport: "VinegRPC" as Route["Transport"],
 
 		Workbench: "Static" as Route["Workbench"],
 
@@ -56,7 +56,7 @@ function Shape(
 }
 
 function gRPCRoute(
-	Transport: "VineGRPC" | "VineGRPCWeb",
+	Transport: "VinegRPC" | "VinegRPCWeb",
 
 	Shell: "Tauri" | "Browser" = "Tauri",
 ): Route {
@@ -73,18 +73,18 @@ function gRPCRoute(
 	});
 }
 
-describe("Wind VineGRPC route transport", () => {
-	it("ValidateRoute accepts VineGRPC and VineGRPCWeb on supported shapes", () => {
+describe("Wind VinegRPC route transport", () => {
+	it("ValidateRoute accepts VinegRPC and VinegRPCWeb on supported shapes", () => {
 		expect(ValidateRoute(Shape())).toEqual([]);
 
 		expect(
 			ValidateRoute(
-				Shape({ Shell: "Browser", Transport: "VineGRPCWeb" }),
+				Shape({ Shell: "Browser", Transport: "VinegRPCWeb" }),
 			),
 		).toEqual([]);
 
 		expect(
-			ValidateRoute(Shape({ Shell: "Tauri", Transport: "VineGRPCWeb" })),
+			ValidateRoute(Shape({ Shell: "Tauri", Transport: "VinegRPCWeb" })),
 		).toEqual([]);
 
 		for (const Workbench of [
@@ -111,27 +111,27 @@ describe("Wind VineGRPC route transport", () => {
 		}
 	});
 
-	it("ValidateRoute refuses VineGRPC and VineGRPCWeb on invalid shells", () => {
+	it("ValidateRoute refuses VinegRPC and VinegRPCWeb on invalid shells", () => {
 		expect(
-			ValidateRoute(Shape({ Shell: "Browser", Transport: "VineGRPC" })),
-		).toContain("Transport=VineGRPC requires Shell=Tauri (got Browser)");
+			ValidateRoute(Shape({ Shell: "Browser", Transport: "VinegRPC" })),
+		).toContain("Transport=VinegRPC requires Shell=Tauri (got Browser)");
 
 		expect(
-			ValidateRoute(Shape({ Shell: "Node", Transport: "VineGRPC" })),
-		).toContain("Transport=VineGRPC requires Shell=Tauri (got Node)");
+			ValidateRoute(Shape({ Shell: "Node", Transport: "VinegRPC" })),
+		).toContain("Transport=VinegRPC requires Shell=Tauri (got Node)");
 
 		expect(
-			ValidateRoute(Shape({ Shell: "Node", Transport: "VineGRPCWeb" })),
+			ValidateRoute(Shape({ Shell: "Node", Transport: "VinegRPCWeb" })),
 		).toContain(
-			"Transport=VineGRPCWeb requires Shell=Tauri|Browser (got Node)",
+			"Transport=VinegRPCWeb requires Shell=Tauri|Browser (got Node)",
 		);
 
 		expect(
 			ValidateRoute(
-				Shape({ Shell: "Electron", Transport: "VineGRPCWeb" }),
+				Shape({ Shell: "Electron", Transport: "VinegRPCWeb" }),
 			),
 		).toContain(
-			"Transport=VineGRPCWeb requires Shell=Tauri|Browser (got Electron)",
+			"Transport=VinegRPCWeb requires Shell=Tauri|Browser (got Electron)",
 		);
 	});
 
@@ -145,7 +145,7 @@ describe("Wind VineGRPC route transport", () => {
 
 			"None",
 		] as const) {
-			for (const Transport of ["VineGRPC", "VineGRPCWeb"] as const) {
+			for (const Transport of ["VinegRPC", "VinegRPCWeb"] as const) {
 				expect(
 					ValidateRoute(
 						Shape({
@@ -166,27 +166,27 @@ describe("Wind VineGRPC route transport", () => {
 	});
 
 	it("SelectTransport maps both gRPC transports to gRPCChannelClient", () => {
-		expect(SelectTransport(gRPCRoute("VineGRPC"))).toEqual({
+		expect(SelectTransport(gRPCRoute("VinegRPC"))).toEqual({
 			LegacyEvents: false,
 
 			MainProcessService: "gRPCChannelClient",
 
-			Renderer: "VineGRPC",
+			Renderer: "VinegRPC",
 		});
 
-		expect(SelectTransport(gRPCRoute("VineGRPCWeb", "Browser"))).toEqual({
+		expect(SelectTransport(gRPCRoute("VinegRPCWeb", "Browser"))).toEqual({
 			LegacyEvents: false,
 
 			MainProcessService: "gRPCChannelClient",
 
-			Renderer: "VineGRPCWeb",
+			Renderer: "VinegRPCWeb",
 		});
 
-		expect(RendererPlan(gRPCRoute("VineGRPC")).Bridge).toBe(
+		expect(RendererPlan(gRPCRoute("VinegRPC")).Bridge).toBe(
 			"gRPCChannelClient",
 		);
 
-		expect(RendererPlan(gRPCRoute("VineGRPCWeb", "Browser")).Bridge).toBe(
+		expect(RendererPlan(gRPCRoute("VinegRPCWeb", "Browser")).Bridge).toBe(
 			"gRPCChannelClient",
 		);
 	});

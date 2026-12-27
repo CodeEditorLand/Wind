@@ -29,7 +29,7 @@
  *   export the same `Profiles`/`Overlays`/`RoutePresets` keys and the same 43
  *   `RouteCatalog` shapes as the source modules.
  * - `every generated Water combination passes ValidateRoute`: all 120 valid
- *   combinations validate, only `VineGRPC`/`VineGRPCWeb` select
+ *   combinations validate, only `VinegRPC`/`VinegRPCWeb` select
  *   `gRPCChannelClient`, and `LegacyEvents` is true only for the legacy `Sky`
  *   workbench on a Tauri channel transport (`SelectTransport`'s contract);
  *   every other combination retires the legacy bridge.
@@ -430,7 +430,7 @@ describe("Wind Route parity", () => {
 
 			const Workbench = Field(Block, "Workbench");
 
-			if (Transport === "VineGRPCWeb") Web += 1;
+			if (Transport === "VinegRPCWeb") Web += 1;
 
 			const Shape = {
 				Compile: Field(Block, "Compile")
@@ -451,7 +451,7 @@ describe("Wind Route parity", () => {
 			const Selection = SelectTransport(Shape as any);
 
 			const gRPC =
-				Transport === "VineGRPC" || Transport === "VineGRPCWeb";
+				Transport === "VinegRPC" || Transport === "VinegRPCWeb";
 
 			const Legacy =
 				Workbench === "Sky" &&

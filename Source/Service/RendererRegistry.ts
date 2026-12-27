@@ -18,8 +18,8 @@
  *   R34) has no window renderer: `ForWindow`/`ForHost` throw
  *   `RendererRegistry: headless route has no renderer` instead of creating one.
  * - `Create(Key, Kind, ID)` defaults to the route selection through
- *   `SelectTransport(Route)` + `MainProcessServiceFactory`: a `VineGRPC` /
- *   `VineGRPCWeb` route creates one `gRPCChannelClient` per scope key (its
+ *   `SelectTransport(Route)` + `MainProcessServiceFactory`: a `VinegRPC` /
+ *   `VinegRPCWeb` route creates one `gRPCChannelClient` per scope key (its
  *   `getChannel` delegates to the shared `TauriMainProcessService` over the
  *   gRPC `MountainDispatch`); every other route creates
  *   `new TauriMainProcessService(ID)` (a numeric window id; string ids map to

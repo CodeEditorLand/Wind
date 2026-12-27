@@ -28,7 +28,7 @@ map, and [DeepDive.md](./DeepDive.md) for component-level detail.
 | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Package        | `@codeeditorland/wind`                                                                                                                                           |
 | Language       | `TypeScript`                                                                                                                                                     |
-| Host           | `Tauri` v2 (`@tauri-apps/api` `invoke`, `emit`, `listen`); browser and `Node` hosts for `ServerWS`, `WebSocketDirect` and `VineGRPCWeb`                          |
+| Host           | `Tauri` v2 (`@tauri-apps/api` `invoke`, `emit`, `listen`); browser and `Node` hosts for `ServerWS`, `WebSocketDirect` and `VinegRPCWeb`                          |
 | Wire           | `MountainIPCInvoke`, `MountainIPCReceiveMessage`, `MountainChannelFrame`, `Vine.RendererService`, `ServerWS`, [`Mist`][Mist] 🌫️ WebSocket, `sky://` Tauri events |
 | Dependencies   | `@codeeditorland/rest`, `@tauri-apps/api`, `typescript`                                                                                                          |
 | Consumed by    | [`Sky`][Sky] 🌌 via `@codeeditorland/wind`; [`Mountain`][Mountain] ⛰️ serves the routed channel prefixes and the `cocoon:request` relay                          |

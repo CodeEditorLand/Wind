@@ -270,7 +270,7 @@ export default async (): Promise<ISandboxConfiguration> => {
 		(window as any).__TAURI__?.core?.invoke ??
 		(window as any).__TAURI__?.invoke;
 
-	// Prefer the bridge-installed host seam: on a Tauri+VineGRPC route the
+	// Prefer the bridge-installed host seam: on a Tauri+VinegRPC route the
 	// workbench boot config must travel over gRPC, not Tauri IPC.
 	const ResolveInvoke = (): unknown => {
 		const Host = (globalThis as any).__LAND_HOST__;

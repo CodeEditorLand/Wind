@@ -226,7 +226,7 @@ const Value: Readonly<Record<string, MappingRow>> = {
 
 		Shell: "Tauri",
 
-		Transport: "VineGRPC",
+		Transport: "VinegRPC",
 
 		Workbench: "Static",
 	},
@@ -238,7 +238,7 @@ const Value: Readonly<Record<string, MappingRow>> = {
 
 		Shell: "Tauri",
 
-		Transport: "VineGRPCWeb",
+		Transport: "VinegRPCWeb",
 
 		Workbench: "Static",
 	},

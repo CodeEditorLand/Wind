@@ -59,7 +59,7 @@ gates) and the local gates `Test/Boundary.test.ts`, `Test/Tiles.test.ts`,
 `Test/RendererRegistry.test.ts`, `Test/NoopChannels.test.ts`,
 `Test/Redirects.test.ts`, `Test/KnowledgeEnvironment.test.ts`,
 `Test/TransportCodec.test.ts`, `Test/gRPCChannelClient.test.ts`,
-`Test/VineGRPCRoute.test.ts` and `Test/DisposableLeakTracker.test.ts`.
+`Test/VinegRPCRoute.test.ts` and `Test/DisposableLeakTracker.test.ts`.
 
 The `Electron` → `Tauri` Compatibility Layer for [`Land`][Land] 🏞️ 🍃
 
@@ -385,7 +385,7 @@ each call to the right backend and carries events back to the UI.
     `Source/Service/RendererRegistry.ts` owns one renderer instance per
     `window:<WindowID>` or `host:<HostID>` scope for multi-window (R35) and
     multi-host (R16/R37) routes: a `gRPCChannelClient` for
-    `VineGRPC`/`VineGRPCWeb`, otherwise a `TauriMainProcessService`; a headless
+    `VinegRPC`/`VinegRPCWeb`, otherwise a `TauriMainProcessService`; a headless
     route (R33/R34) refuses to create a renderer.
     `Source/Service/OfflineCache.ts` derives the service-worker cache name
     `land-workbench-<increment>` from `__INCREMENT__` and registers the worker
@@ -454,7 +454,7 @@ each call to the right backend and carries events back to the UI.
 | Principle                                  | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **VS Code Names the Channels**             | Channel ids come from the generated `Source/IPC/Channel.ts` registry (the `TypeScript` mirror of `Element/Common/Configuration/Source/Workbench/IPC/Channel.rs`); aliases and predicate prefixes come from the generated `Source/IPC/ChannelRouteMap.ts`. Route prefix → tier capability comes from `ChannelRouteTier` in the same generated file. No route is authored in [Wind][Wind] 🍃.                                                                                                                                                                |
-| **Route Selects the Wire**                 | `SelectTransport(Route)` chooses the renderer: `TauriMainProcessService` for `TauriIPC` or `TauriChannel` with `Workbench=Sky` or for `TauriEvents`, `TauriChannelClient` for vanilla workbench routes, `gRPCChannelClient` for `VineGRPC` / `VineGRPCWeb`, `ServerWebSocketClient` for `ServerWS`, and no [Wind][Wind] 🍃 channel bridge for `WebSocketDirect` / `ElectronIPC` / `None`. Every [`Mountain`][Mountain] ⛰️ request crosses one `MountainDispatch` seam: Tauri `MountainIPCInvoke` by default or `Vine.RendererService` for the gRPC routes. |
+| **Route Selects the Wire**                 | `SelectTransport(Route)` chooses the renderer: `TauriMainProcessService` for `TauriIPC` or `TauriChannel` with `Workbench=Sky` or for `TauriEvents`, `TauriChannelClient` for vanilla workbench routes, `gRPCChannelClient` for `VinegRPC` / `VinegRPCWeb`, `ServerWebSocketClient` for `ServerWS`, and no [Wind][Wind] 🍃 channel bridge for `WebSocketDirect` / `ElectronIPC` / `None`. Every [`Mountain`][Mountain] ⛰️ request crosses one `MountainDispatch` seam: Tauri `MountainIPCInvoke` by default or `Vine.RendererService` for the gRPC routes. |
 | **Tier Is Data**                           | `TierIPC` and the per-subsystem `Tier*` values resolve from the generated `Source/Utility/Tier.ts` defaults, `globalThis.__LandTiers` and the `Tier*` keys of the resolved environment. An explicit environment key wins over the injected map, which wins over the generated default. A prefix with no mapping falls back to `TierIPC`.                                                                                                                                                                                                                   |
 | **No Silent Drops**                        | Unroutable commands reject with `IPCChannelError`; stub channels warn once; failed [Cocoon][Cocoon] 🦋 fallbacks reject with the real error; a cancelled call rejects with `CancelledError`. Nothing returns `undefined` to stand in for a failure that was swallowed.                                                                                                                                                                                                                                                                                     |
 | **[Wind][Wind] 🍃 Owns the Route Catalog** | `Source/Configuration/Route.ts` and `Source/Configuration/RouteCatalog.ts` are the single Route/Variant reader and the `R1`-`R43` catalog. [Wind][Wind] tracks no generated surface tree; [`Sky`][Sky] 🌌 resolves its workbench surface locally.                                                                                                                                                                                                                                                                                                          |
@@ -537,7 +537,7 @@ graph TB
 | [`Mountain`][Mountain] ⛰️ → Workbench    | Tauri `emit("sky://...")` + `ChannelEventBridge`         | Configuration, extensions, debug and decoration events      |
 | Service 🍃 → [`Cocoon`][Cocoon] 🦋       | `cocoon:request` relay (`Node` / `NodeDeferred` tiers)   | Extension-host namespaces and workspace state               |
 | Service 🍃 → [`Mist`][Mist] 🌫️           | `MistWebSocketTransport` WebSocket                       | `WebSocket` tier calls to the [`Mist`][Mist] peer           |
-| Service 🍃 → [`Vine`][Vine] 🌿           | `gRPCChannelClient` (`Vine.RendererService`)             | `VineGRPC` and `VineGRPCWeb` renderer routes                |
+| Service 🍃 → [`Vine`][Vine] 🌿           | `gRPCChannelClient` (`Vine.RendererService`)             | `VinegRPC` and `VinegRPCWeb` renderer routes                |
 | Workbench 📄 → [`Mountain`][Mountain] ⛰️ | `TauriChannelClient` (`MountainChannelFrame`)            | R5 vanilla workbench IPC binary framing                     |
 | Workbench 📄 → Node server 🟢            | `ServerWebSocketClient` (`ServerWS`)                     | `ServerWS` routes where the vanilla workbench owns the wire |
 | Service 🍃 → `RenderDevLog`              | Tauri `invoke("RenderDevLog")`, 20 entries per 100 ms    | Dev-log sink for channel and preload diagnostics            |
@@ -680,7 +680,7 @@ WebSocket peer) and [**Vine**][Vine] 🌿 (the gRPC protocol layer).
 | [**Rest**][Rest] ⛱️         | Supplies the compiled `VS Code` tree and the shared build pipeline; [Wind][Wind] 🍃 imports `URI` from `@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/common/uri.js` and dynamically imports the vanilla `IPCClient`, `VSBuffer`, `Protocol` and `Client`; [Rest][Rest] owns the `IPCRenderer` polyfill, the telemetry endpoint rewrite and the `vscode-file://` polyfill. |
 | [**Worker**][Worker] 🍩     | Caches the `/Static/Application/*` assets that carry the preload and workbench bundles into the page.                                                                                                                                                                                                                                                                                 |
 | [**Mist**][Mist] 🌫️         | WebSocket peer reached through `MistWebSocketTransport` when the route prefix tier is `WebSocket` and `TierWebSocket` is not `Disabled`.                                                                                                                                                                                                                                              |
-| [**Vine**][Vine] 🌿         | gRPC server answering `Vine.RendererService` for `VineGRPC` and `VineGRPCWeb` routes; loopback endpoint, `x-vine-auth-token`, optional TLS.                                                                                                                                                                                                                                           |
+| [**Vine**][Vine] 🌿         | gRPC server answering `Vine.RendererService` for `VinegRPC` and `VinegRPCWeb` routes; loopback endpoint, `x-vine-auth-token`, optional TLS.                                                                                                                                                                                                                                           |
 | **Tauri** ⚙️                | Host: provides `@tauri-apps/api` `invoke`/`emit`/`listen` and `window.__TAURI__`; `window.vscode` is installed only when `IsTauri` is true.                                                                                                                                                                                                                                           |
 
 ---
@@ -696,7 +696,7 @@ WebSocket peer) and [**Vine**][Vine] 🌿 (the gRPC protocol layer).
 - [**Mountain**][Mountain] ⛰️ running with handlers for the routed channels and
   the `cocoon:request` relay
 - [**Mist**][Mist] 🌫️ for `WebSocket`-tier routes and [**Vine**][Vine] 🌿 for
-  `VineGRPC` / `VineGRPCWeb` routes
+  `VinegRPC` / `VinegRPCWeb` routes
 
 ### Build 📦
 
@@ -909,7 +909,7 @@ await new Promise<void>((Resolve) => {
 | [**Common**][Common] 🧑🏻‍🏭     | Supplies the `Channel` and `SkyEvent` registries, route aliases, predicate prefixes and tier capability rows the generated tables mirror.                                                                                                     |
 | [**Rest**][Rest] ⛱️         | Provides the compiled `VS Code` tree and build pipeline; [Wind][Wind] 🍃 imports `URI` and the vanilla IPC modules from [Rest][Rest]; [Rest][Rest] owns the `IPCRenderer` polyfill, telemetry endpoint rewrite and `vscode-file://` polyfill. |
 | [**Mist**][Mist] 🌫️         | WebSocket peer reached through `MistWebSocketTransport` when the route prefix tier is `WebSocket` and `TierWebSocket` is not `Disabled`.                                                                                                      |
-| [**Vine**][Vine] 🌿         | gRPC server answering `Vine.RendererService` for `VineGRPC` and `VineGRPCWeb` routes; loopback endpoint, `x-vine-auth-token`, optional TLS.                                                                                                   |
+| [**Vine**][Vine] 🌿         | gRPC server answering `Vine.RendererService` for `VinegRPC` and `VinegRPCWeb` routes; loopback endpoint, `x-vine-auth-token`, optional TLS.                                                                                                   |
 | **Tauri** ⚙️                | Host runtime (`@tauri-apps/api` v2.13.0); `window.vscode` is installed only when `IsTauri` is true.                                                                                                                                           |
 
 ---

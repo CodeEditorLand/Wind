@@ -5,8 +5,8 @@ type Type =
 	| "TauriIPC"
 	| "TauriChannel"
 	| "TauriEvents"
-	| "VineGRPC"
-	| "VineGRPCWeb"
+	| "VinegRPC"
+	| "VinegRPCWeb"
 	| "WebSocketDirect"
 	| "ElectronIPC"
 	| "None";

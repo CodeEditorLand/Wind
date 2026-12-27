@@ -15,14 +15,14 @@ const Value: Readonly<Record<string, MappingRow>> = {
 		Workbench: "Bundled",
 	},
 
-	BundledVineGRPCWeb: {
+	BundledVinegRPCWeb: {
 		Compile: ["Static", "ExtensionHost"],
 
 		ExtensionHost: "CocoonNode",
 
 		Shell: "Tauri",
 
-		Transport: "VineGRPCWeb",
+		Transport: "VinegRPCWeb",
 
 		Workbench: "Bundled",
 	},
@@ -221,14 +221,14 @@ const Value: Readonly<Record<string, MappingRow>> = {
 		Workbench: "Sky",
 	},
 
-	SkyVineGRPCWeb: {
+	SkyVinegRPCWeb: {
 		Compile: ["Static", "ExtensionHost"],
 
 		ExtensionHost: "CocoonNode",
 
 		Shell: "Tauri",
 
-		Transport: "VineGRPCWeb",
+		Transport: "VinegRPCWeb",
 
 		Workbench: "Sky",
 	},
@@ -245,26 +245,26 @@ const Value: Readonly<Record<string, MappingRow>> = {
 		Workbench: "Static",
 	},
 
-	VineGRPC: {
+	VinegRPC: {
 		Compile: ["Static", "ExtensionHost"],
 
 		ExtensionHost: "CocoonNode",
 
 		Shell: "Tauri",
 
-		Transport: "VineGRPC",
+		Transport: "VinegRPC",
 
 		Workbench: "Static",
 	},
 
-	VineGRPCWeb: {
+	VinegRPCWeb: {
 		Compile: ["Static", "ExtensionHost"],
 
 		ExtensionHost: "CocoonNode",
 
 		Shell: "Tauri",
 
-		Transport: "VineGRPCWeb",
+		Transport: "VinegRPCWeb",
 
 		Workbench: "Static",
 	},
@@ -293,14 +293,14 @@ const Value: Readonly<Record<string, MappingRow>> = {
 		Workbench: "Bundled",
 	},
 
-	WorkerVineGRPCWeb: {
+	WorkerVinegRPCWeb: {
 		Compile: ["Static", "ExtensionHostWorker"],
 
 		ExtensionHost: "WebWorker",
 
 		Shell: "Tauri",
 
-		Transport: "VineGRPCWeb",
+		Transport: "VinegRPCWeb",
 
 		Workbench: "Static",
 	},
