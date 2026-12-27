@@ -3,9 +3,11 @@
  *
  * ## Contract
  *
- * - `AcquireExtensionHostPort` drives Ready/Initialized and forwards every init
- *   and RPC frame to Mountain as `cocoon:extensionHostMessage`, then posts
- *   `cocoon:extensionHostReply` bytes back to the workbench port.
+ * - `AcquireExtensionHostPort` drives Ready/Initialized locally, consumes the
+ *   renderer's init-data frame without forwarding it to Cocoon, and forwards
+ *   only post-handshake RPC frames to Mountain as
+ *   `cocoon:extensionHostMessage`; early Cocoon replies are queued until
+ *   `Initialized` and then relayed in order.
  * - Non-extension-host Electron channels are left untouched.
  * - The retired handshake-only `__LAND_EXTHOST_SHIM__` marker is never set.
  */
@@ -91,7 +93,7 @@ afterEach(() => {
 });
 
 describe("Wind extension-host MessagePort bridge", () => {
-	it("forwards init and RPC frames and relays Cocoon replies", async () => {
+	it("consumes init data locally, queues early replies, and forwards only post-handshake RPC frames", async () => {
 		const Invoke = vi.fn(async () => undefined);
 
 		const Listen = vi.fn(async () => vi.fn());
@@ -129,31 +131,46 @@ describe("Wind extension-host MessagePort bridge", () => {
 
 		expect(Port.start).toHaveBeenCalledTimes(1);
 
+		const OnReply = Listen.mock.calls.find(
+			([Registered]) => Registered === "cocoon:extensionHostReply",
+		)?.[1] as unknown as (Event: { payload: { data: number[] } }) => void;
+
+		expect(typeof OnReply).toBe("function");
+
 		vi.advanceTimersByTime(50);
 
 		expect(Port.postMessage).toHaveBeenCalledWith(new Uint8Array([2]));
 
-		// First frame larger than one byte is VS Code's init data.
+		// Cocoon's ext host starts RPC independently, so a frame can arrive
+		// before the renderer's init data has completed the handshake. It must
+		// be queued, not posted ahead of `Initialized`.
+		OnReply({ payload: { data: [9, 9] } });
+
+		expect(Port.postMessage).toHaveBeenCalledTimes(1);
+
+		// The renderer's init-data frame is consumed locally: it is not an RPC
+		// frame and must never be forwarded to Cocoon's ext host.
 		Port.onmessage?.({ data: new Uint8Array([10, 20, 30]) });
 
-		expect(Invoke).toHaveBeenCalledWith("MountainIPCInvoke", {
-			method: "cocoon:extensionHostMessage",
-
-			params: [
-				{
-					data: [10, 20, 30],
-
-					responseChannel: Channel,
-				},
-			],
-		});
+		expect(Invoke).not.toHaveBeenCalled();
 
 		expect(Port.postMessage).toHaveBeenCalledWith(new Uint8Array([1]));
 
-		// Post-handshake RPC frames keep flowing through the same relay.
+		// `Initialized` is posted before the queued reply is flushed.
+		const Posted = Port.postMessage.mock.calls.map(([Value]) => Value);
+
+		expect(Posted).toEqual([
+			new Uint8Array([2]),
+
+			new Uint8Array([1]),
+
+			new Uint8Array([9, 9]),
+		]);
+
+		// Post-handshake renderer RPC frames flow through the same relay.
 		Port.onmessage?.({ data: new Uint8Array([4, 5, 6]) });
 
-		expect(Invoke).toHaveBeenCalledTimes(2);
+		expect(Invoke).toHaveBeenCalledTimes(1);
 
 		expect(Invoke).toHaveBeenLastCalledWith("MountainIPCInvoke", {
 			method: "cocoon:extensionHostMessage",
@@ -167,23 +184,15 @@ describe("Wind extension-host MessagePort bridge", () => {
 			],
 		});
 
-		await vi.waitFor(() =>
-			expect(
-				Listen.mock.calls.some(
-					([Channel]) => Channel === "cocoon:extensionHostReply",
-				),
-			).toBe(true),
-		);
-
-		const OnReply = Listen.mock.calls.find(
-			([Channel]) => Channel === "cocoon:extensionHostReply",
-		)?.[1] as unknown as (Event: { payload: { data: number[] } }) => void;
-
+		// Replies arriving after the handshake are delivered immediately and
+		// are never echoed back to Cocoon as renderer RPC.
 		OnReply({ payload: { data: [7, 8, 9] } });
 
 		expect(Port.postMessage).toHaveBeenCalledWith(
 			new Uint8Array([7, 8, 9]),
 		);
+
+		expect(Invoke).toHaveBeenCalledTimes(1);
 
 		expect((globalThis as any).__LAND_EXTHOST_SHIM__).toBeUndefined();
 

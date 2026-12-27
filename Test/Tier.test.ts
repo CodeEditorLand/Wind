@@ -192,7 +192,10 @@ describe("Wind tier routing", () => {
 			new TauriMainProcessService(1)
 				.getChannel("commands")
 				.call("execute", ["arg"], Token),
-		).rejects.toMatchObject({ name: "CancelledError", Reason: "cancelled" });
+		).rejects.toMatchObject({
+			Reason: "cancelled",
+			name: "CancelledError",
+		});
 
 		expect(
 			Invoke.mock.calls.some(
@@ -218,7 +221,10 @@ describe("Wind tier routing", () => {
 			new TauriMainProcessService(1)
 				.getChannel("commands")
 				.call("execute", ["arg"], Token),
-		).rejects.toMatchObject({ name: "CancelledError", Reason: "cancelled" });
+		).rejects.toMatchObject({
+			Reason: "cancelled",
+			name: "CancelledError",
+		});
 
 		expect(Invoke).not.toHaveBeenCalled();
 	});

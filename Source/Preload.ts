@@ -7,7 +7,7 @@
  *
  * - On a Tauri host (`window.__TAURI__` defined), installs `window.vscode = Globals` and dispatches `land-preload-ready`; on any other host it logs a skip and installs nothing.
  * - `ipcRenderer.invoke` forwards to Tauri's `invoke`; `on`/`once` register a listener per call tracked by identity; `removeListener` and `removeAllListeners` dispose the matching registrations.
- * - `ipcMessagePort.acquire(responseChannel, nonce)` creates a `MessageChannel`, posts `port2` to the window under `nonce`, sends Ready (byte 2), treats a message longer than 1 byte as the init data, forwards it to Mountain as `cocoon:extensionHostMessage`, and replies Initialized (byte 1). Replies from Cocoon arrive on the `cocoon:extensionHostReply` Tauri event, subscribed through `__TAURI__.event.listen` or the imported `listen` when only `__TAURI_INTERNALS__` exists.
+ * - `ipcMessagePort.acquire(responseChannel, nonce)` creates a `MessageChannel`, posts `port2` to the window under `nonce`, sends Ready (byte 2), treats a message longer than 1 byte as the renderer's init data, replies Initialized (byte 1) locally, and forwards only post-handshake RPC frames to Mountain as `cocoon:extensionHostMessage`. Replies from Cocoon arrive on the `cocoon:extensionHostReply` Tauri event, subscribed through `__TAURI__.event.listen` or the imported `listen` when only `__TAURI_INTERNALS__` exists; frames that arrive before Initialized are queued and delivered after it.
  * - `process` starts from `navigator` observations and adopts `platform`, `arch`, `userEnv`, `versions` and `cwd` from `MountainGetWorkbenchConfiguration` when `context.configuration()` resolves.
  * - `_PreloadShimLog` sends one `RenderDevLog` invoke tagged `preload-shim` when a Tauri invoke is reachable.
  *

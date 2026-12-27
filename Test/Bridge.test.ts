@@ -256,9 +256,9 @@ describe("Wind bridge surfaces", () => {
 		});
 
 		expect(
-			ChannelEventBridge["extensions"]?.["onDidInstallExtension"]?.Map?.(
-				{ identifier: { id: "publisher.extension" } },
-			),
+			ChannelEventBridge["extensions"]?.["onDidInstallExtension"]?.Map?.({
+				identifier: { id: "publisher.extension" },
+			}),
 		).toMatchObject({
 			identifier: { id: "publisher.extension" },
 
@@ -266,9 +266,9 @@ describe("Wind bridge surfaces", () => {
 		});
 
 		expect(
-			ChannelEventBridge["extensions"]?.["onDidUninstallExtension"]?.Map?.(
-				{ identifier: { id: "publisher.extension" } },
-			),
+			ChannelEventBridge["extensions"]?.[
+				"onDidUninstallExtension"
+			]?.Map?.({ identifier: { id: "publisher.extension" } }),
 		).toEqual({
 			identifier: { id: "publisher.extension" },
 
@@ -276,9 +276,9 @@ describe("Wind bridge surfaces", () => {
 		});
 
 		expect(
-			ChannelEventBridge["extensions"]?.["onUninstallExtension"]?.Map?.(
-				{ identifier: { id: "publisher.extension" } },
-			),
+			ChannelEventBridge["extensions"]?.["onUninstallExtension"]?.Map?.({
+				identifier: { id: "publisher.extension" },
+			}),
 		).toEqual({
 			identifier: { id: "publisher.extension" },
 

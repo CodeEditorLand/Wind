@@ -297,6 +297,8 @@ describe("Wind flavor overlay tier routing", () => {
 
 		expect(Env["Auth"]).toBe("Node");
 
-		expect(ResolveRoute({ Flavor: "Full" }).Tiers["WebSocket"]).toBe("Mist");
+		expect(ResolveRoute({ Flavor: "Full" }).Tiers["WebSocket"]).toBe(
+			"Mist",
+		);
 	});
 });

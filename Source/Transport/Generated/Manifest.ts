@@ -149,7 +149,7 @@ export interface TransportClassifiedRow {
 	readonly Reason: string;
 }
 
-export const ENTRY_COUNT = 2123;
+export const ENTRY_COUNT = 2125;
 
 export const CHANNEL_COUNT = 266;
 
@@ -2928,7 +2928,9 @@ export const CHANNELS: readonly TransportChannelRow[] = [
 			"selectionChanged",
 			"collapseElement",
 			"expandElement",
-			"visibilityChanged"
+			"visibilityChanged",
+			"checkboxChanged",
+			"hasResolve"
 		],
 		"Cancellation": {
 			"Supported": false,
@@ -32279,6 +32281,62 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 		]
 	},
 	{
+		"ID": "IPC/tree:checkboxChanged",
+		"Kind": "ChannelCall",
+		"Direction": "ClientToHost",
+		"Wire": "TauriIPC",
+		"Shape": {
+			"Name": "",
+			"SchemaId": "",
+			"Source": "None"
+		},
+		"Handler": {
+			"Wire": "tree:checkboxChanged",
+			"Module": "Unhandled",
+			"Function": "Unhandled"
+		},
+		"ChannelId": "IPC/tree",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "Tauri",
+		"Transports": [
+			"TauriIPC",
+			"GrpcWeb",
+			"GrpcNative"
+		]
+	},
+	{
+		"ID": "IPC/tree:hasResolve",
+		"Kind": "ChannelCall",
+		"Direction": "ClientToHost",
+		"Wire": "TauriIPC",
+		"Shape": {
+			"Name": "",
+			"SchemaId": "",
+			"Source": "None"
+		},
+		"Handler": {
+			"Wire": "tree:hasResolve",
+			"Module": "Unhandled",
+			"Function": "Unhandled"
+		},
+		"ChannelId": "IPC/tree",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "Tauri",
+		"Transports": [
+			"TauriIPC",
+			"GrpcWeb",
+			"GrpcNative"
+		]
+	},
+	{
 		"ID": "IPC/scm:createSourceControl",
 		"Kind": "ChannelCall",
 		"Direction": "ClientToHost",
@@ -33281,7 +33339,10 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"GrpcWeb",
 			"GrpcNative"
 		]
-	},
+	}
+];
+
+export const ENTRIES_1: readonly TransportEntryRow[] = [
 	{
 		"ID": "IPC/commands:onDidExecuteCommand",
 		"Kind": "ChannelCall",
@@ -33337,10 +33398,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"GrpcWeb",
 			"GrpcNative"
 		]
-	}
-];
-
-export const ENTRIES_1: readonly TransportEntryRow[] = [
+	},
 	{
 		"ID": "IPC/commands:registerCommand",
 		"Kind": "ChannelCall",
@@ -40956,7 +41014,10 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"GrpcWeb",
 			"GrpcNative"
 		]
-	},
+	}
+];
+
+export const ENTRIES_2: readonly TransportEntryRow[] = [
 	{
 		"ID": "IPC/nativeHost:moveWindowTabToNewWindow",
 		"Kind": "ChannelCall",
@@ -41012,10 +41073,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"GrpcWeb",
 			"GrpcNative"
 		]
-	}
-];
-
-export const ENTRIES_2: readonly TransportEntryRow[] = [
+	},
 	{
 		"ID": "IPC/nativeHost:newWindowTab",
 		"Kind": "ChannelCall",
@@ -48219,7 +48277,10 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"GrpcWeb",
 			"GrpcNative"
 		]
-	},
+	}
+];
+
+export const ENTRIES_3: readonly TransportEntryRow[] = [
 	{
 		"ID": "SkyEvent/sky://webview/created",
 		"Kind": "Event",
@@ -48273,10 +48334,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"GrpcWeb",
 			"GrpcNative"
 		]
-	}
-];
-
-export const ENTRIES_3: readonly TransportEntryRow[] = [
+	},
 	{
 		"ID": "SkyEvent/sky://webview/disposed",
 		"Kind": "Event",
@@ -55746,7 +55804,10 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "ExtHostMain",
 		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
+	}
+];
+
+export const ENTRIES_4: readonly TransportEntryRow[] = [
 	{
 		"ID": "Reverse/$provideNewSymbolNames/Request",
 		"Kind": "ChannelCall",
@@ -55810,10 +55871,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "ExtHostMain",
 		"Transports": ["GrpcNative", "GrpcWeb"]
-	}
-];
-
-export const ENTRIES_4: readonly TransportEntryRow[] = [
+	},
 	{
 		"ID": "Reverse/$providePasteEdits/Request",
 		"Kind": "ChannelCall",
@@ -63265,7 +63323,10 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "ExtHostMain",
 		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
+	}
+];
+
+export const ENTRIES_5: readonly TransportEntryRow[] = [
 	{
 		"ID": "Reverse/ExtHostSCM$onInputBoxValueChange/Notification",
 		"Kind": "ChannelEvent",
@@ -63321,10 +63382,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "ExtHostMain",
 		"Transports": ["GrpcNative", "GrpcWeb"]
-	}
-];
-
-export const ENTRIES_5: readonly TransportEntryRow[] = [
+	},
 	{
 		"ID": "Reverse/ExtHostSCM$provideHistoryItemRefs/Request",
 		"Kind": "ChannelCall",
@@ -70760,7 +70818,10 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "Tauri",
 		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
+	}
+];
+
+export const ENTRIES_6: readonly TransportEntryRow[] = [
 	{
 		"ID": "Water/Dispatch/ExtHostRPC/MainThreadChatAgentsShape2/$onDidChangeCustomizations",
 		"Kind": "ChannelCall",
@@ -70816,10 +70877,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "Tauri",
 		"Transports": ["GrpcNative", "GrpcWeb"]
-	}
-];
-
-export const ENTRIES_6: readonly TransportEntryRow[] = [
+	},
 	{
 		"ID": "Water/Dispatch/ExtHostRPC/MainThreadChatAgentsShape2/$provideCustomAgents",
 		"Kind": "ChannelCall",
@@ -78159,7 +78217,10 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "Tauri",
 		"Transports": ["GrpcNative", "GrpcWeb"]
-	},
+	}
+];
+
+export const ENTRIES_7: readonly TransportEntryRow[] = [
 	{
 		"ID": "Water/Dispatch/ExtHostRPC/MainThreadLoggerShape/$deregisterLogger",
 		"Kind": "ChannelCall",
@@ -78215,10 +78276,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "Tauri",
 		"Transports": ["GrpcNative", "GrpcWeb"]
-	}
-];
-
-export const ENTRIES_7: readonly TransportEntryRow[] = [
+	},
 	{
 		"ID": "Water/Dispatch/ExtHostRPC/MainThreadLoggerShape/$log",
 		"Kind": "ChannelCall",

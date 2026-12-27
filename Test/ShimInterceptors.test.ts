@@ -213,6 +213,7 @@ describe("Wind shim interceptors", () => {
 
 		const DelayedHandle = globalThis.setTimeout(
 			() => Calls.push("delayed"),
+
 			25,
 		);
 
