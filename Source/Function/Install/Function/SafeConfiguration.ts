@@ -8,7 +8,7 @@
  *
  * ## Contract
  *
- * - `SafeConfiguration() -> ISandboxConfiguration`: returns a fresh FIDDEE-default configuration with the fields the desktop workbench entry reads while mounting: `product` identity, `nls` (`en`, empty messages), `colorScheme`, `profiles`, `appRoot`, `homeDir`, `logsPath`, `tmpDir`, `userDataDir`, `extensionsPath`, `builtinExtensionsPath`, `userEnv`, `windowId` and `zoomLevel`, plus `platform`/`arch` derived from the webview's navigator (`MacIntel` -> `darwin`, `Win32` -> `win32`, `Linux x86_64` -> `linux`; `arch` is best-effort) so a failed preload does not leave VS Code on Windows conventions on macOS.
+ * - `SafeConfiguration() -> ISandboxConfiguration`: returns a fresh configuration whose product identity and degraded user-data paths come from the generated `ProductIdentity` module, with the fields the desktop workbench entry reads while mounting: `product` identity, `nls` (`en`, empty messages), `colorScheme`, `profiles`, `appRoot`, `homeDir`, `logsPath`, `tmpDir`, `userDataDir`, `extensionsPath`, `builtinExtensionsPath`, `userEnv`, `windowId` and `zoomLevel`, plus `platform`/`arch` derived from the webview's navigator (`MacIntel` -> `darwin`, `Win32` -> `win32`, `Linux x86_64` -> `linux`; `arch` is best-effort) so a failed preload does not leave VS Code on Windows conventions on macOS.
  * - `userEnv.PATH` follows the same navigator-derived host OS; all other paths stay POSIX-shaped defaults.
  *
  * ## Limits
@@ -18,7 +18,21 @@
 
 import type { ISandboxConfiguration } from "./CreateProcess.js";
 
+import {
+	ProductApplicationName,
+	ProductCommit,
+	ProductDataFolderName,
+	ProductNameLong,
+	ProductNameShort,
+	ProductServerApplicationName,
+	ProductUrlProtocol,
+	ProductVersion,
+} from "../../Generated/ProductIdentity.js";
+
 import { DetectArch, DetectPlatform } from "./Platform.js";
+
+/** POSIX-shaped degraded user-data root derived from the generated product identity. */
+const FallbackUserDataDir = `/tmp${ProductDataFolderName}`;
 
 /** One `vscode-userdata` resource descriptor. */
 const Resource = (Path: string): { path: string; scheme: string } => ({
@@ -83,7 +97,7 @@ export default (): ISandboxConfiguration => {
 
 		colorScheme: { dark: true, highContrast: false },
 
-		extensionsPath: "/tmp/.fiddee/extensions",
+		extensionsPath: `${FallbackUserDataDir}/extensions`,
 
 		filesToDiff: undefined,
 
@@ -105,7 +119,7 @@ export default (): ISandboxConfiguration => {
 
 		loggers: [],
 
-		logsPath: "/tmp/.fiddee/logs",
+		logsPath: `${FallbackUserDataDir}/logs`,
 
 		nls: { language: "en", messages: [] },
 
@@ -118,23 +132,23 @@ export default (): ISandboxConfiguration => {
 		policiesData: undefined,
 
 		product: {
-			applicationName: "fiddee",
+			applicationName: ProductApplicationName,
 
-			commit: "dev",
+			commit: ProductCommit,
 
-			dataFolderName: ".fiddee",
+			dataFolderName: ProductDataFolderName,
 
 			date: new Date().toISOString(),
 
-			nameLong: "FIDDEE",
+			nameLong: ProductNameLong,
 
-			nameShort: "FIDDEE",
+			nameShort: ProductNameShort,
 
-			serverApplicationName: "fiddee-server",
+			serverApplicationName: ProductServerApplicationName,
 
-			urlProtocol: "fiddee",
+			urlProtocol: ProductUrlProtocol,
 
-			version: "1.118.0",
+			version: ProductVersion,
 		},
 
 		profiles: {
@@ -147,7 +161,7 @@ export default (): ISandboxConfiguration => {
 
 		tmpDir: "/tmp",
 
-		userDataDir: "/tmp/.fiddee",
+		userDataDir: FallbackUserDataDir,
 
 		userEnv: {
 			HOME: "/",

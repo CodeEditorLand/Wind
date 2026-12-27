@@ -13,8 +13,12 @@ export const ChannelEventRows: Readonly<
 	"configuration": { "onDidChangeConfiguration": { "Channel": "sky://configuration/changed" } },
 	"extensions": {
 		"onDidInstallExtension": { "Channel": "sky://extensions/installed" },
-		"onDidUninstallExtension": { "Channel": "sky://extensions/uninstalled" }
+		"onDidUninstallExtension": { "Channel": "sky://extensions/uninstalled" },
+		"onDidInstallExtensions": { "Channel": "sky://extensions/installed" },
+		"onInstallExtension": { "Channel": "sky://extensions/installed" },
+		"onUninstallExtension": { "Channel": "sky://extensions/uninstalled" }
 	},
+	"file": { "fileChange": { "Channel": "sky://vfs/fileChange" } },
 	"lifecycle": {
 		"onDidChangePhase": { "Channel": "sky://lifecycle/phaseChanged" },
 		"onWillShutdown": { "Channel": "sky://lifecycle/willShutdown" }
@@ -23,8 +27,10 @@ export const ChannelEventRows: Readonly<
 	"localPty": {
 		"onProcessData": { "Channel": "sky://terminal/data" },
 		"onProcessExit": { "Channel": "sky://terminal/exit" },
-		"onProcessReady": { "Channel": "sky://terminal/create" }
+		"onProcessReady": { "Channel": "sky://terminal/create" },
+		"onDidChangeProperty": { "Channel": "sky://terminal/property-changed" }
 	},
+	"storage": { "onDidChangeStorage": { "Channel": "sky://storage/changed" } },
 	"terminal": {
 		"onTerminalCreate": { "Channel": "sky://terminal/create" },
 		"onTerminalData": { "Channel": "sky://terminal/data" },

@@ -13,7 +13,7 @@
  * - When invoke is available, calls the `MountainGetWorkbenchConfiguration` Tauri command and adopts the host process facts it reports: `platform`, `arch`, `execPath`, `VSCODE_CWD` (falling back to `appRoot`) as `cwd`, string entries of `versions`, and `userEnv` merged over the constructed defaults.
  * - When Mountain does not report `platform`/`arch` (command failed, timed out, or answered without them), derives them from the webview's `navigator.platform`/`navigator.userAgent` (`MacIntel` -> `darwin`, `Win32` -> `win32`, `Linux x86_64` -> `linux`) instead of leaving them absent; VS Code's `platform.js` reads `window.vscode.process.platform` and would otherwise treat a Mac build as non-macOS (Ctrl instead of Cmd shortcuts).
  * - Adopts the host `nls.language`/`nls.messages` reported by `MountainGetWorkbenchConfiguration` when present; otherwise resolves `nls.language` from `HostProcess.userEnv` (`VSCODE_NLS_CONFIG`/`VSLANG`/`LC_ALL`/`LANG`) or `navigator.language`, defaulting to `en`, using the same normalization as Mountain's `EnvironmentProvider::ResolveLanguage`.
- * - Resolves `product.urlProtocol` from the host `userEnv` `ProductUrlProtocol` override when present, else `product.json`'s `urlProtocol`, validated as an RFC 3986 scheme with `fiddee` as the fallback.
+ * - Resolves `product.urlProtocol` from the host `userEnv` `ProductUrlProtocol` override when present, else `product.json`'s `urlProtocol`, validated as an RFC 3986 scheme with the generated `ProductUrlProtocol` identity as the fallback.
  * - Reads `?folder=` from `window.location.search`, strips trailing slashes (keeping `"/"`), and emits `workspace` in Tauri or `folderUri` in a browser so the two never coexist.
  * - Returns an object cast to `ISandboxConfiguration & Record<string, unknown>` including the extra fields read by `DesktopMain` (`workspace`, `product`, `profiles`, `userEnv`, etc.).
  *
@@ -22,16 +22,30 @@
  * - Fetch or IPC failure falls back to defaults or empty paths so the workbench boots degraded rather than failing.
  * - Optional `product.json` fields (`quality`, `embedderIdentifier`) are included only when they are strings.
  * - Does not surface errors to the caller; diagnostics go through `DevLog` performance marks only.
- * - Degraded-mode path fallbacks (`/`, `/tmp`, `/tmp/.fiddee`) stay POSIX-shaped: the host OS is known (host-reported `platform` or `DetectPlatform`) but `%TEMP%`/`%USERPROFILE%` are not observable from the webview, and Mountain's IPC supplies the native paths whenever it answers. `userEnv.PATH` is the one host-specific value and is selected per host OS (host-reported platform first, navigator-derived platform otherwise); when `MountainGetWorkbenchConfiguration` answers, its `userEnv` replaces the constructed one.
+ * - Degraded-mode path fallbacks (`/`, `/tmp`, `/tmp<GeneratedProductDataFolderName>`) stay POSIX-shaped and derive the dotfile leaf from the generated `ProductDataFolderName`: the host OS is known (host-reported `platform` or `DetectPlatform`) but `%TEMP%`/`%USERPROFILE%` are not observable from the webview, and Mountain's IPC supplies the native paths whenever it answers. `userEnv.PATH` is the one host-specific value and is selected per host OS (host-reported platform first, navigator-derived platform otherwise); when `MountainGetWorkbenchConfiguration` answers, its `userEnv` replaces the constructed one.
  */
 
 import Channel from "../../../IPC/Channel.js";
+
+import {
+	ProductApplicationName,
+	ProductCommit,
+	ProductDataFolderName,
+	ProductNameLong,
+	ProductNameShort,
+	ProductServerApplicationName,
+	ProductUrlProtocol,
+	ProductVersion,
+} from "../../Generated/ProductIdentity.js";
 
 import { DetectArch, DetectPlatform } from "./Platform.js";
 
 import type { ISandboxConfiguration } from "./CreateProcess.js";
 
 declare const __DEV__: boolean | undefined;
+
+/** POSIX-shaped degraded user-data root derived from the generated product identity. */
+const FallbackUserDataDir = `/tmp${ProductDataFolderName}`;
 
 /** Records a `land:config:<Tag>` performance mark, ignoring failures; extra arguments are ignored. */
 const DevLog = (Tag: string, ..._Args: unknown[]): void => {
@@ -143,27 +157,29 @@ const ResolveUriScheme = (
 
 	const Normalized = typeof Raw === "string" ? Raw.trim().toLowerCase() : "";
 
-	return /^[a-z][a-z0-9+.-]*$/.test(Normalized) ? Normalized : "fiddee";
+	return /^[a-z][a-z0-9+.-]*$/.test(Normalized)
+		? Normalized
+		: ProductUrlProtocol;
 };
 
-/** Fetches `/product.json` and merges it over FIDDEE defaults; returns defaults on non-ok or thrown fetch. */
+/** Fetches `/product.json` and merges it over the generated ProductIdentity defaults; returns defaults on non-ok or thrown fetch. */
 const LoadProductJSON = async (): Promise<LandProduct> => {
 	const Base: LandProduct = {
-		applicationName: "fiddee",
+		applicationName: ProductApplicationName,
 
-		commit: "dev",
+		commit: ProductCommit,
 
-		dataFolderName: ".fiddee",
+		dataFolderName: ProductDataFolderName,
 
-		nameLong: "FIDDEE",
+		nameLong: ProductNameLong,
 
-		nameShort: "FIDDEE",
+		nameShort: ProductNameShort,
 
-		serverApplicationName: "fiddee-server",
+		serverApplicationName: ProductServerApplicationName,
 
-		urlProtocol: "fiddee",
+		urlProtocol: ProductUrlProtocol,
 
-		version: "1.118.0",
+		version: ProductVersion,
 	};
 
 	try {
@@ -620,7 +636,7 @@ export default async (): Promise<ISandboxConfiguration> => {
 
 		colorScheme: { dark: true, highContrast: false },
 
-		extensionsPath: `${Paths.userDataDir || "/tmp/.fiddee"}/extensions`,
+		extensionsPath: `${Paths.userDataDir || FallbackUserDataDir}/extensions`,
 
 		filesToDiff: undefined,
 
@@ -662,7 +678,7 @@ export default async (): Promise<ISandboxConfiguration> => {
 
 		loggers: [],
 
-		logsPath: LogsLocation || "/tmp/.fiddee/logs",
+		logsPath: LogsLocation || `${FallbackUserDataDir}/logs`,
 
 		nls: {
 			language: NormalizeLanguage(
@@ -962,7 +978,7 @@ export default async (): Promise<ISandboxConfiguration> => {
 
 		tmpDir: Paths.tmpDir || "/tmp",
 
-		userDataDir: Paths.userDataDir || "/tmp/.fiddee",
+		userDataDir: Paths.userDataDir || FallbackUserDataDir,
 
 		userEnv: {
 			HOME: Paths.homeDir || "/",

@@ -6,7 +6,7 @@
  * ## Contract
  *
  * - `ChannelEventBridge` maps a channel name to its event methods, each holding a `sky://` wire name and an optional `Map(Payload, Argument?) -> unknown`.
- * - The channel → event → wire rows come from `Generated/ChannelEvent.ts` (`ChannelEventRows`), derived by `Maintain Codegen Sync` from `SkyEvent.rs`, `Channel.rs` and the Mountain `sky://` emit sites, merged with the authored `ExtraRows` for Mountain-emitted events the generated bindings do not yet carry: `extensions.onDidInstallExtensions`/`onInstallExtension`/`onUninstallExtension`, `file.fileChange`, `localPty.onDidChangeProperty` and `storage.onDidChangeStorage`.
+ * - The channel → event → wire rows come from `Generated/ChannelEvent.ts` (`ChannelEventRows`), derived by `Maintain Codegen Sync` from `SkyEvent.rs`, `Channel.rs`, the Route aliases/predicates and the Mountain `sky://` emit sites; every emitted event, including `extensions.onDidInstallExtensions`/`onInstallExtension`/`onUninstallExtension`, `file.fileChange`, `localPty.onDidChangeProperty` and `storage.onDidChangeStorage`, is generated from the authored semantic bindings in `Codegen::Sync::Registry::ChannelEvent::Bindings` (no hand-maintained rows here).
  * - Only payload reshapers are authored here (`Reshapers`): `localPty` maps Mountain payloads to VS Code shapes: `onProcessData` maps `{ id, data }` to `{ id, event: data ?? "" }`, `onProcessExit` maps `{ id, code }` to `{ id, event: code ?? 0 }`, `onProcessReady` maps `{ id, pid, cwd? }` to `{ id, event: { cwd: cwd ?? "", pid: pid ?? 0, windowsPty: undefined } }`, and `onDidChangeProperty` maps `{ id, property, value }` to `{ id, property: { type, value } }`.
  * - `localFilesystem.fileChange`/`file.fileChange` maps `sky://vfs/fileChange` to VS Code's `IFileChange[]`: `{ kind, path }` becomes `[{ resource: { scheme: "file", path }, type }]` (`change`/`updated`=0, `create`/`created`/`added`=1, `delete`/`deleted`=2), and a payload that already carries a `changes` array is passed through.
  * - When `listen(event, argument)` supplies a watcher filter (a sessionId, a handle, or `{ handle }`/`{ sessionId }`), file-change payloads are filtered: a payload `sessionId` must equal the token, a payload `handle` must equal the token or start with `<token>:`; payloads without either field pass through. Mountain's session-scoped `file:watch` handles are `<sessionId>:<requestId>`.
@@ -22,8 +22,6 @@
  */
 
 import { ChannelEventRows } from "./Generated/ChannelEvent.js";
-
-import SkyEvent from "./SkyEvent.js";
 
 /** One channel event and the Tauri event wire that feeds it. */
 type ChannelEventBridgeEntry = {
@@ -451,33 +449,7 @@ const Reshapers: Record<
 	},
 };
 
-/**
- * Mountain-emitted channel events the generated bindings do not yet carry.
- * Wires are existing `SkyEvent` entries, so no new `sky://` name is invented.
- */
-const ExtraRows: Record<string, Record<string, string>> = {
-	extensions: {
-		onDidInstallExtensions: SkyEvent.ExtensionsInstalled,
-
-		onInstallExtension: SkyEvent.ExtensionsInstalled,
-
-		onUninstallExtension: SkyEvent.ExtensionsUninstalled,
-	},
-
-	file: {
-		fileChange: SkyEvent.VFSFileChange,
-	},
-
-	localPty: {
-		onDidChangeProperty: SkyEvent.TerminalPropertyChanged,
-	},
-
-	storage: {
-		onDidChangeStorage: SkyEvent.StorageChanged,
-	},
-};
-
-/** Channel name → event name → wire, joined from the generated rows, authored extras and reshapers. */
+/** Channel name → event name → wire, joined from the generated rows and authored reshapers. */
 const Bridge: Record<string, Record<string, ChannelEventBridgeEntry>> = {};
 
 /** Insert one channel-event row, attaching its authored reshaper when present. */
@@ -492,12 +464,6 @@ const AddRow = (Channel: string, Event: string, Wire: string): void => {
 for (const [Channel, Events] of Object.entries(ChannelEventRows)) {
 	for (const [Event, Row] of Object.entries(Events)) {
 		AddRow(Channel, Event, Row.Channel);
-	}
-}
-
-for (const [Channel, Events] of Object.entries(ExtraRows)) {
-	for (const [Event, Wire] of Object.entries(Events)) {
-		AddRow(Channel, Event, Wire);
 	}
 }
 
