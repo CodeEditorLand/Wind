@@ -350,8 +350,8 @@ optional `Map` that reshapes the payload:
   through or maps [Mountain][Mountain] ⛰️'s key-level payload; `extensions`
   install/uninstall events reshape to `VS Code`'s event shapes.
 - When `listen(event, argument)` supplies a watcher filter (a session id, a
-  handle, or `{ handle }` / `{ sessionID }`), file-change payloads are filtered:
-  a payload `sessionID` must equal the token, a payload `handle` must equal the
+  handle, or `{ handle }` / `{ sessionId }`), file-change payloads are filtered:
+  a payload `sessionId` must equal the token, a payload `handle` must equal the
   token or start with `<token>:`; payloads without either field pass through.
 - One table, two readers: this service and [`Rest`][Rest] ⛱️'s `IPCRenderer`
   polyfill.
