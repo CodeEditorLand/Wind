@@ -12,7 +12,7 @@
  *   after the response; the JSON result resolves.
  * - `Call cancellation sends RendererService.Cancel for the mapped identifier`:
  *   an aborted `Signal` rejects with `CancelledError` and sends `/Cancel` with
- *   the same numeric identifier; `Cancel(correlationId)` does the same
+ *   the same numeric identifier; `Cancel(correlationID)` does the same
  *   explicitly.
  * - `Notify sends RendererService.Notify`: a `GenericNotification` reaches
  *   `/Vine.RendererService/Notify`.

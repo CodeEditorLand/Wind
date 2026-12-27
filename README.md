@@ -326,7 +326,7 @@ each call to the right backend and carries events back to the UI.
 
 - **Cancellation.**
 
-    `Source/Service/Correlation.ts` mints a `correlationId` for every outbound
+    `Source/Service/Correlation.ts` mints a `correlationID` for every outbound
     `MountainIPCInvoke` and places it beside `method`/`params`, never inside
     `params`. A caller that walks away (abort signal, cancellation token or
     timeout) sends a `MountainIPCReceiveMessage` envelope with
@@ -541,7 +541,7 @@ graph TB
 | Workbench 📄 → [`Mountain`][Mountain] ⛰️ | `TauriChannelClient` (`MountainChannelFrame`)            | R5 vanilla workbench IPC binary framing                     |
 | Workbench 📄 → Node server 🟢            | `ServerWebSocketClient` (`ServerWS`)                     | `ServerWS` routes where the vanilla workbench owns the wire |
 | Service 🍃 → `RenderDevLog`              | Tauri `invoke("RenderDevLog")`, 20 entries per 100 ms    | Dev-log sink for channel and preload diagnostics            |
-| Service 🍃 → `Cancel`                    | `invoke("MountainIPCReceiveMessage")` + `Kind: "Cancel"` | Cancel an in-flight request by `correlationId`              |
+| Service 🍃 → `Cancel`                    | `invoke("MountainIPCReceiveMessage")` + `Kind: "Cancel"` | Cancel an in-flight request by `correlationID`              |
 
 ---
 
@@ -797,12 +797,12 @@ Per-subsystem keys: `TierTerminal`, `TierSCM`, `TierDebug`,
 
 ### Wire Format 📋
 
-A channel call is the `MountainIPCInvoke` command; `correlationId` rides beside
+A channel call is the `MountainIPCInvoke` command; `correlationID` rides beside
 `method` and `params`, never inside `params`:
 
 ```jsonc
 // invoke args of the Tauri command `MountainIPCInvoke`
-{ "method": "search:findInFiles", "params": [ ... ], "correlationId": "wind-1a2b3c4d-17" }
+{ "method": "search:findInFiles", "params": [ ... ], "correlationID": "wind-1a2b3c4d-17" }
 ```
 
 A cancellation is a `MountainIPCReceiveMessage` envelope:
@@ -813,7 +813,7 @@ A cancellation is a `MountainIPCReceiveMessage` envelope:
 	"message": {
 		"channel": "wind",
 		"data": {
-			"CorrelationId": "wind-1a2b3c4d-17",
+			"CorrelationID": "wind-1a2b3c4d-17",
 			"Kind": "Cancel",
 			"Type": "cancel",
 			"Reason": "aborted",
@@ -867,7 +867,7 @@ await new Promise<void>((Resolve) => {
 - **The correlation id never enters `params`.** It is a sibling of `method` and
   `params`, so a handler that reads the positional argument array never sees it.
   The cancel envelope is a separate `MountainIPCReceiveMessage` command scoped
-  by `(channel, correlationId)`.
+  by `(channel, correlationID)`.
 - **WebSocket authentication is explicit.** `MistWebSocketTransport` sends the
   secret as both `?secret=` and the WebSocket subprotocol, enforces a 5 s
   default deadline with a 15 s ceiling, reconnects with exponential backoff (100
