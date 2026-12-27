@@ -45672,7 +45672,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 		"Handler": {
 			"Wire": "sky://debug/dap-message",
 			"Module": "SkyEvent",
-			"Function": "DebugDapMessage"
+			"Function": "DebugDAPMessage"
 		},
 		"Cancellation": {
 			"Supported": false,
@@ -48780,7 +48780,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 		"Handler": {
 			"Wire": "sky://aiSettingsSearch/providerRegistered",
 			"Module": "SkyEvent",
-			"Function": "AiSettingsSearchProviderRegistered"
+			"Function": "AISettingsSearchProviderRegistered"
 		},
 		"Cancellation": {
 			"Supported": false,
@@ -48807,7 +48807,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 		"Handler": {
 			"Wire": "sky://aiSettingsSearch/providerUnregistered",
 			"Module": "SkyEvent",
-			"Function": "AiSettingsSearchProviderUnregistered"
+			"Function": "AISettingsSearchProviderUnregistered"
 		},
 		"Cancellation": {
 			"Supported": false,
@@ -48834,7 +48834,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 		"Handler": {
 			"Wire": "sky://aiSettingsSearch/result",
 			"Module": "SkyEvent",
-			"Function": "AiSettingsSearchResult"
+			"Function": "AISettingsSearchResult"
 		},
 		"Cancellation": {
 			"Supported": false,
@@ -48861,7 +48861,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 		"Handler": {
 			"Wire": "sky://aiSettingsSearch/started",
 			"Module": "SkyEvent",
-			"Function": "AiSettingsSearchStarted"
+			"Function": "AISettingsSearchStarted"
 		},
 		"Cancellation": {
 			"Supported": false,
