@@ -31,8 +31,12 @@ import { DetectArch, DetectPlatform } from "./Platform.js";
 
 import type { ISandboxConfiguration } from "./CreateProcess.js";
 
+declare const __DEV__: boolean | undefined;
+
 /** Records a `land:config:<Tag>` performance mark, ignoring failures; extra arguments are ignored. */
 const DevLog = (Tag: string, ..._Args: unknown[]): void => {
+	if (!(typeof __DEV__ !== "undefined" && __DEV__)) return;
+
 	try {
 		performance.mark(`land:config:${Tag}`);
 	} catch {}
@@ -474,7 +478,9 @@ export default async (): Promise<ISandboxConfiguration> => {
 		HostProcess.arch = DetectArch();
 	}
 
-	DevLog("config", "paths:", JSON.stringify(Paths));
+	if (typeof __DEV__ !== "undefined" && __DEV__) {
+		DevLog("config", "paths:", JSON.stringify(Paths));
+	}
 
 	// Pass Trace from Mountain environment to browser.
 	if ((Paths as any).devLog) {
@@ -552,13 +558,15 @@ export default async (): Promise<ISandboxConfiguration> => {
 				}
 			: undefined;
 
-	DevLog("config", "url:", window.location.href);
+	if (typeof __DEV__ !== "undefined" && __DEV__) {
+		DevLog("config", "url:", window.location.href);
 
-	DevLog("config", "folderUri:", JSON.stringify(FolderURI));
+		DevLog("config", "folderUri:", JSON.stringify(FolderURI));
 
-	DevLog("config", "workspace:", JSON.stringify(Workspace));
+		DevLog("config", "workspace:", JSON.stringify(Workspace));
 
-	DevLog("config", "isTauri:", String(IsTauri));
+		DevLog("config", "isTauri:", String(IsTauri));
+	}
 
 	// Mountain returns logsPath as a session-timestamped directory
 	// (e.g., .../logs/20260410T105248) with window1/ already created.
