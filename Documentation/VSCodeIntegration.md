@@ -36,7 +36,7 @@ Element/Wind/
 │   ├── Preload.ts              # Preload script for Tauri (window.vscode surface)
 │   ├── Service/
 │   │   ├── TauriMainProcessService.ts  # IMainProcessService over MountainIPCInvoke
-│   │   └── Correlation.ts              # correlationId + cancel envelope
+│   │   └── Correlation.ts              # correlationID + cancel envelope
 │   ├── IPC/                    # Channel registry, routes, stubs, events
 │   ├── Shim/                   # Optional interception layer (TierShim=None default)
 │   └── Configuration/          # Build-time configuration modules

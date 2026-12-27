@@ -28,7 +28,7 @@ shim and the Route manifest and catalog (`Source/Configuration/Route.ts`,
 | Principle                                  | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | Key Components Involved                                                                                                                          |
 | :----------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------- |
 | **VS Code Names the Channels**             | Channel ids come from the generated `Source/IPC/Channel.ts` registry (the `TypeScript` mirror of [`Common`][Common] 🧑🏻‍🏭's channel registry); aliases and predicate prefixes come from the generated `Source/IPC/ChannelRouteMap.ts`. Route prefix → tier capability comes from `ChannelRouteTier` in the same generated file. No route is authored in [Wind][Wind] 🍃.                                                                                                                                                                                    | `Source/IPC/Channel.ts`, `Source/IPC/ChannelRoute.ts`, `Source/IPC/ChannelRouteMap.ts`                                                           |
-| **Route Selects the Wire**                 | `SelectTransport(Route)` chooses the renderer: `TauriMainProcessService` for `TauriIPC` or `TauriChannel` with `Workbench=Sky` or for `TauriEvents`, `TauriChannelClient` for vanilla workbench routes, `GrpcChannelClient` for `VineGRPC` / `VineGRPCWeb`, `ServerWebSocketClient` for `ServerWS`, and no [Wind][Wind] 🍃 channel bridge for `WebSocketDirect` / `ElectronIPC` / `None`. Every [Mountain][Mountain] ⛰️ request crosses one `MountainDispatch` seam: Tauri `MountainIPCInvoke` by default or `Vine.RendererService` for the gRPC routes. | `Source/Configuration/Route/Plan/SelectTransport.ts`, `Source/Transport/MountainDispatch.ts`, `Source/Service/TauriMainProcessService.ts`        |
+| **Route Selects the Wire**                 | `SelectTransport(Route)` chooses the renderer: `TauriMainProcessService` for `TauriIPC` or `TauriChannel` with `Workbench=Sky` or for `TauriEvents`, `TauriChannelClient` for vanilla workbench routes, `gRPCChannelClient` for `VineGRPC` / `VineGRPCWeb`, `ServerWebSocketClient` for `ServerWS`, and no [Wind][Wind] 🍃 channel bridge for `WebSocketDirect` / `ElectronIPC` / `None`. Every [Mountain][Mountain] ⛰️ request crosses one `MountainDispatch` seam: Tauri `MountainIPCInvoke` by default or `Vine.RendererService` for the gRPC routes. | `Source/Configuration/Route/Plan/SelectTransport.ts`, `Source/Transport/MountainDispatch.ts`, `Source/Service/TauriMainProcessService.ts`        |
 | **Tier Is Data**                           | `TierIPC` and the per-subsystem `Tier*` values resolve from the generated `Source/Utility/Tier.ts` defaults, `globalThis.__LandTiers` and the `Tier*` keys of the resolved environment. An explicit environment key wins over the injected map, which wins over the generated default. A prefix with no mapping falls back to `TierIPC`.                                                                                                                                                                                                                 | `Source/Utility/Tier.ts`, `Source/Configuration/Route/Resolve/TiersOf.ts`, `Source/Service/TauriMainProcessService/Tier/_ResolveTierForRoute.ts` |
 | **No Silent Drops**                        | Unroutable commands reject with `IPCChannelError`; stub channels warn once; failed [Cocoon][Cocoon] 🦋 fallbacks reject with the real error; a cancelled call rejects with `CancelledError`. Nothing returns `undefined` to stand in for a failure that was swallowed.                                                                                                                                                                                                                                                                                   | `Source/IPC/ChannelStub.ts`, `Source/Service/Correlation.ts`, `Source/Service/TauriMainProcessService/Service/TauriChannel.ts`                   |
 | **[Wind][Wind] 🍃 Owns the Route Catalog** | `Source/Configuration/Route.ts` and `Source/Configuration/RouteCatalog.ts` are the single Route/Variant reader and the `R1`-`R43` catalog. [Wind][Wind] tracks no generated surface tree; [`Sky`][Sky] 🌌 resolves its workbench surface locally.                                                                                                                                                                                                                                                                                                        | `Source/Configuration/Route.ts`, `Source/Configuration/RouteCatalog.ts`                                                                          |
@@ -136,13 +136,13 @@ channel name and resolves its wire prefix with `ResolveRoute`.
 `MountainDispatch` (`Source/Transport/MountainDispatch.ts`) is the one request
 boundary. The default `TauriMountainDispatch` sends `MountainIPCInvoke` through
 `RequestWithCorrelation`, wrapped by `IPCInterceptor` when the shim is enabled.
-`CreateGrpcMountainDispatch(Client)` in `Source/Service/GrpcChannelClient.ts`
+`CreategRPCMountainDispatch(Client)` in `Source/Service/gRPCChannelClient.ts`
 adapts the same seam to `Vine.RendererService.Call` and `Notify`, so stubs,
 tiers, routing and file-system shaping are shared.
 
 ```jsonc
 // invoke args of the Tauri command `MountainIPCInvoke`
-{ "method": "search:findInFiles", "params": [ ... ], "correlationId": "wind-1a2b3c4d-17" }
+{ "method": "search:findInFiles", "params": [ ... ], "correlationID": "wind-1a2b3c4d-17" }
 ```
 
 ### 3. `Correlation` and Cancellation
@@ -151,14 +151,14 @@ tiers, routing and file-system shaping are shared.
 
 - `NextCorrelationID()` returns `<ID_PREFIX>-<salt>-<counter>`, monotonic within
   the document and salted once per document with four random bytes.
-- `RequestWithCorrelation` sends `MountainIPCInvoke` with `correlationId` as a
+- `RequestWithCorrelation` sends `MountainIPCInvoke` with `correlationID` as a
   sibling of `method` and `params`, never inside `params`, so a handler that
   reads the positional argument array never sees it.
 - `RequestWithCancellation` is the shared cancellation race. The Tauri arm
   passes `EmitCancel`; the gRPC arm passes `RendererService.Cancel`. An
   already-cancelled caller sends nothing.
 - A caller that walks away (abort signal, cancellation token or timeout) sends a
-  `MountainIPCReceiveMessage` envelope scoped by `(channel, correlationId)` and
+  `MountainIPCReceiveMessage` envelope scoped by `(channel, correlationID)` and
   is rejected with `CancelledError`:
 
 ```jsonc
@@ -167,7 +167,7 @@ tiers, routing and file-system shaping are shared.
 	"message": {
 		"channel": "wind",
 		"data": {
-			"CorrelationId": "wind-1a2b3c4d-17",
+			"CorrelationID": "wind-1a2b3c4d-17",
 			"Kind": "Cancel",
 			"Type": "cancel",
 			"Reason": "aborted",
@@ -214,9 +214,9 @@ over `Tauri` IPC binary framing:
   bootstrap; `RendererRegistry` keeps the `TauriMainProcessService` bridge for
   that route.
 
-### 5. `GrpcChannelClient` (The [Vine][Vine] 🌿 RendererService Client)
+### 5. `gRPCChannelClient` (The [Vine][Vine] 🌿 RendererService Client)
 
-`Source/Service/GrpcChannelClient.ts` is the [Wind][Wind] 🍃
+`Source/Service/gRPCChannelClient.ts` is the [Wind][Wind] 🍃
 `IMainProcessService` over `Vine.RendererService`:
 
 - `RendererServicePath` is `/Vine.RendererService`; the five gRPC paths are
@@ -224,7 +224,7 @@ over `Tauri` IPC binary framing:
   (`GenericNotification` → `Empty`), `/Cancel` (`CancelOperationRequest` →
   `Empty`), `/OpenStream` (bidirectional `Envelope` stream) and `/Watch`
   (server-streaming `Envelope` notification subscription).
-- `CreateGrpcChannelClient(Options)` selects a strategy: `NativeH2` for
+- `CreategRPCChannelClient(Options)` selects a strategy: `NativeH2` for
   `Node`/`Server`/[`Cocoon`][Cocoon] 🦋/worker-`Node` runtimes (dynamic
   `node:http2`; unary `Call`/`Notify`/`Cancel`, bidirectional `OpenStream`,
   server-streaming `Watch`) and `ConnectWeb` for `Browser`/`Tauri` webviews
@@ -254,13 +254,13 @@ over `Tauri` IPC binary framing:
   notification `Method` (`*` or empty means every channel) and delivers
   `{ Method, Payload, ChannelId }` for each `Envelope` notification frame.
 - `getChannel(Name)` delegates to one `TauriMainProcessService` constructed with
-  `CreateGrpcMountainDispatch(this)`; stubs, tiers, route-prefix routing,
+  `CreategRPCMountainDispatch(this)`; stubs, tiers, route-prefix routing,
   file-system shaping and `listen` reshaping stay in the single channel bridge.
   `registerChannel` is a no-op; `dispose()` closes channels, streams, watches
   and the transport. Each client mints one `ConnectionId`
   (`wind-grpc-<salt>-<n>`).
 - The client is selected only when
-  `SelectTransport(Route).MainProcessService === "GrpcChannelClient"`
+  `SelectTransport(Route).MainProcessService === "gRPCChannelClient"`
   (`Transport` is `VineGRPC` or `VineGRPCWeb`).
 - `Source/Transport/Codec.ts` is the shared proto3 wire codec and gRPC framing
   for every Land transport (`Vine.proto` generic messages, varints, gRPC
@@ -268,8 +268,8 @@ over `Tauri` IPC binary framing:
   runtime-neutral (`Uint8Array`, no `node:*` import, no `Buffer`).
 - Limits: `ConnectWeb` is binary gRPC-Web only and does not implement
   bidirectional `OpenStream` on the wire; `Call` error responses reject with
-  `RendererRpcError` carrying the JSON-RPC `Code`, `Message` and `Data`, while a
-  non-zero transport status rejects with `GrpcError`; `Watch` has no automatic
+  `RendererRPCError` carrying the JSON-RPC `Code`, `Message` and `Data`, while a
+  non-zero transport status rejects with `gRPCError`; `Watch` has no automatic
   reconnect; the module's tests are static/fake-transport only.
 
 ### 6. `ServerWebSocketClient` (The ServerWS Renderer)
@@ -350,8 +350,8 @@ optional `Map` that reshapes the payload:
   through or maps [Mountain][Mountain] ⛰️'s key-level payload; `extensions`
   install/uninstall events reshape to `VS Code`'s event shapes.
 - When `listen(event, argument)` supplies a watcher filter (a session id, a
-  handle, or `{ handle }` / `{ sessionId }`), file-change payloads are filtered:
-  a payload `sessionId` must equal the token, a payload `handle` must equal the
+  handle, or `{ handle }` / `{ sessionID }`), file-change payloads are filtered:
+  a payload `sessionID` must equal the token, a payload `handle` must equal the
   token or start with `<token>:`; payloads without either field pass through.
 - One table, two readers: this service and [`Rest`][Rest] ⛱️'s `IPCRenderer`
   polyfill.
@@ -486,7 +486,7 @@ the provider for the browser workbench:
 
 - `RendererRegistry` (`Source/Service/RendererRegistry.ts`) owns one renderer
   instance per renderer scope key: `window:<WindowID>` (`ForWindow`) and
-  `host:<HostID>` (`ForHost`). The default factory creates a `GrpcChannelClient`
+  `host:<HostID>` (`ForHost`). The default factory creates a `gRPCChannelClient`
   for `VineGRPC`/`VineGRPCWeb`, otherwise a `TauriMainProcessService`. The same
   key returns the same instance; different keys return distinct instances, so
   multi-window (R35) and multi-host (R16/R37) routes never share a channel cache
@@ -619,7 +619,7 @@ globalThis.__LandTiers = { TierIPC: "NodeDeferred", TierTerminal: "Node" };
   `TauriChannel` throws `IPCChannelError` when no route, stub or dispatch is
   available.
 - **The correlation id never enters `params`.** It is a sibling of `method` and
-  `params`; cancel envelopes are scoped by `(channel, correlationId)`.
+  `params`; cancel envelopes are scoped by `(channel, correlationID)`.
 - **WebSocket authentication is explicit.** [Mist][Mist] 🌫️ uses the secret as
   both `?secret=` and the WebSocket subprotocol, with deadlines and backoff.
   `ServerWS` fails loudly on an unavailable WebSocket or a closed connection.
@@ -676,7 +676,7 @@ pnpm run type-check
 `__INCREMENT__="test"`, includes `Test/**/*.test.ts` and pins the transform
 tsconfig to `tsconfig.check.json`. `Test/RouteFamilies.test.ts` proves the
 `R1`-`R43` catalog is unique and complete; `Test/Route.test.ts`,
-`Test/RouteTier.test.ts`, `Test/Shim.test.ts`, `Test/GrpcChannelClient.test.ts`,
+`Test/RouteTier.test.ts`, `Test/Shim.test.ts`, `Test/gRPCChannelClient.test.ts`,
 `Test/TauriChannelClient.test.ts`, `Test/ServerWebSocketClient.test.ts`,
 `Test/Preload.test.ts` and `Test/Install.test.ts` cover the current surfaces.
 `pnpm run Run` maps to `sh Source/Run.sh`; `pnpm run prepublishOnly` maps to

@@ -17,7 +17,7 @@ onto `Tauri`:
 - It selects one renderer transport per route: `TauriMainProcessService` for
   `TauriIPC` or `TauriChannel` with the [`Sky`][Sky] 🌌 workbench or for
   `TauriEvents`, `TauriChannelClient` for vanilla workbench routes,
-  `GrpcChannelClient` for `VineGRPC` and `VineGRPCWeb`, `ServerWebSocketClient`
+  `gRPCChannelClient` for `VineGRPC` and `VineGRPCWeb`, `ServerWebSocketClient`
   for `ServerWS`, and `MistWebSocketTransport` for the `WebSocket` tier.
 - It reads the single Route/Variant manifest through
   `Source/Configuration/Route.ts` and `Source/Configuration/RouteCatalog.ts`
@@ -63,7 +63,7 @@ graph TB
         PLAN["Route.ts / RouteCatalog.ts - ResolveRoute / RendererPlan"]
         SERVICE["TauriMainProcessService - IMainProcessService / IChannel"]
         CHANNEL["TauriChannelClient - R5 binary framing"]
-        GRPC["GrpcChannelClient - Vine.RendererService"]
+        gRPC["gRPCChannelClient - Vine.RendererService"]
         SERVERWS["ServerWebSocketClient - ServerWS"]
         ROUTE["ChannelRoute - ResolveRoute"]
         TIER["Tier - Mountain / Node / NodeDeferred / WebSocket"]
@@ -92,7 +92,7 @@ graph TB
     PRELOAD --> PLAN
     PLAN --> SERVICE
     PLAN --> CHANNEL
-    PLAN --> GRPC
+    PLAN --> gRPC
     PLAN --> SERVERWS
     SERVICE --> SHIM
     SHIM --> ROUTE
@@ -105,7 +105,7 @@ graph TB
     SERVICE --> MIST
     CHANNEL --> FRAME
     FRAME --> MOUNTAIN
-    GRPC --> VINE
+    gRPC --> VINE
     SERVERWS --> NODESERVER
     MOUNTAIN --> EMIT
     EMIT --> EVENT
@@ -127,11 +127,11 @@ graph TB
 | [`Mountain`][Mountain] ⛰️ → Workbench | Tauri `emit("sky://...")` + `ChannelEventBridge`         | Configuration, extensions, debug and decoration events      |
 | Service → [`Cocoon`][Cocoon] 🦋       | `cocoon:request` relay (`Node` / `NodeDeferred` tiers)   | Extension-host namespaces and workspace state               |
 | Service → [`Mist`][Mist] 🌫️           | `MistWebSocketTransport` WebSocket                       | `WebSocket` tier calls to the [Mist][Mist] peer             |
-| Service → [`Vine`][Vine] 🌿           | `GrpcChannelClient` (`Vine.RendererService`)             | `VineGRPC` and `VineGRPCWeb` renderer routes                |
+| Service → [`Vine`][Vine] 🌿           | `gRPCChannelClient` (`Vine.RendererService`)             | `VineGRPC` and `VineGRPCWeb` renderer routes                |
 | Workbench → [`Mountain`][Mountain] ⛰️ | `TauriChannelClient` (`MountainChannelFrame`)            | R5 vanilla workbench IPC binary framing                     |
 | Workbench → `Node` server             | `ServerWebSocketClient` (`ServerWS`)                     | `ServerWS` routes where the vanilla workbench owns the wire |
 | Service → `RenderDevLog`              | Tauri `invoke("RenderDevLog")`, 20 entries per 100 ms    | Dev-log sink for channel and preload diagnostics            |
-| Service → `Cancel`                    | `invoke("MountainIPCReceiveMessage")` + `Kind: "Cancel"` | Cancel an in-flight request by `correlationId`              |
+| Service → `Cancel`                    | `invoke("MountainIPCReceiveMessage")` + `Kind: "Cancel"` | Cancel an in-flight request by `correlationID`              |
 
 ### Module Map 🗺️
 
@@ -148,10 +148,10 @@ graph TB
 | `Source/Service/TauriMainProcessService/Dispatch/TauriMountainDispatch.ts` | Default `MountainDispatch`: `MountainIPCInvoke` through `RequestWithCorrelation`                                                                                 |
 | `Source/Service/TauriMainProcessService/Tier/_ResolveTierForRoute.ts`      | Route prefix → tier capability resolution                                                                                                                        |
 | `Source/Service/TauriChannelClient.ts`                                     | R5 `MountainChannelFrame` binary IPC renderer                                                                                                                    |
-| `Source/Service/GrpcChannelClient.ts`                                      | `Vine.RendererService` gRPC renderer (`NativeH2` / `ConnectWeb`)                                                                                                 |
+| `Source/Service/gRPCChannelClient.ts`                                      | `Vine.RendererService` gRPC renderer (`NativeH2` / `ConnectWeb`)                                                                                                 |
 | `Source/Service/ServerWebSocketClient.ts`                                  | `ServerWS` renderer over the vanilla IPC net wire                                                                                                                |
 | `Source/Service/MistWebSocketTransport.ts`                                 | [Mist][Mist] 🌫️ WebSocket RPC transport                                                                                                                          |
-| `Source/Service/Correlation.ts`                                            | `correlationId` minting, cancel envelope, `CancelledError`                                                                                                       |
+| `Source/Service/Correlation.ts`                                            | `correlationID` minting, cancel envelope, `CancelledError`                                                                                                       |
 | `Source/Service/RendererRegistry.ts`                                       | Per-window and per-host renderer instances                                                                                                                       |
 | `Source/Service/OfflineCache.ts`                                           | `__INCREMENT__` cache naming and service-worker registration                                                                                                     |
 | `Source/Service/DisposableLeakTracker.ts`                                  | Dev-only `__TRACK_DISPOSABLES__` tracker                                                                                                                         |
@@ -257,11 +257,11 @@ call through the stub table, the resolved tier and the `MountainDispatch` seam:
 `MountainDispatch` is the single request boundary. The default
 `TauriMountainDispatch` sends `MountainIPCInvoke` through
 `RequestWithCorrelation`, wrapped by `IPCInterceptor` when the shim is enabled.
-`CreateGrpcMountainDispatch(Client)` in `Source/Service/GrpcChannelClient.ts`
+`CreategRPCMountainDispatch(Client)` in `Source/Service/gRPCChannelClient.ts`
 adapts the same seam to `Vine.RendererService.Call` and `Notify`, so stubs,
 tiers, routing and file-system shaping are shared.
 
-`Correlation` mints a `correlationId` for every outbound `MountainIPCInvoke` and
+`Correlation` mints a `correlationID` for every outbound `MountainIPCInvoke` and
 places it beside `method` / `params`, never inside `params`. Cancellation sends
 a `MountainIPCReceiveMessage` envelope with `channel: "wind"`, `Kind: "Cancel"`,
 `Type: "cancel"` and a `Reason`, and rejects the caller with `CancelledError`. A
@@ -269,7 +269,7 @@ caller that is already cancelled sends nothing.
 
 ```jsonc
 // invoke args of the Tauri command `MountainIPCInvoke`
-{ "method": "search:findInFiles", "params": [ ... ], "correlationId": "wind-1a2b3c4d-17" }
+{ "method": "search:findInFiles", "params": [ ... ], "correlationID": "wind-1a2b3c4d-17" }
 ```
 
 ### Transport Clients 🚦
@@ -278,7 +278,7 @@ caller that is already cancelled sends nothing.
 | ------------------------- | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | `TauriMainProcessService` | `TauriIPC` or `TauriChannel` with `Workbench=Sky`, or `TauriEvents`          | `MountainIPCInvoke`, `MountainIPCReceiveMessage`, `sky://` events                   |
 | `TauriChannelClient`      | Vanilla workbench routes (`TauriIPC` or `TauriChannel`, `Workbench != Sky`)  | `MountainChannelFrame` binary framing; vanilla `IPCClient` / `ChannelClient` frames |
-| `GrpcChannelClient`       | `VineGRPC` or `VineGRPCWeb`                                                  | `Vine.RendererService` `/Call`, `/Notify`, `/Cancel`, `/OpenStream`, `/Watch`       |
+| `gRPCChannelClient`       | `VineGRPC` or `VineGRPCWeb`                                                  | `Vine.RendererService` `/Call`, `/Notify`, `/Cancel`, `/OpenStream`, `/Watch`       |
 | `ServerWebSocketClient`   | `ServerWS` routes                                                            | Vanilla IPC net wire over WebSocket to the Node server                              |
 | `MistWebSocketTransport`  | `WebSocket` tier (`TierWebSocket` not `Disabled`, [Mist][Mist] 🌫️ available) | `ws://127.0.0.1:<port>/?secret=<secret>` JSON RPC                                   |
 
@@ -287,7 +287,7 @@ caller that is already cancelled sends nothing.
   speaks the R5 `MountainChannelFrame` command/event. The first frame is the
   serialized client `ctx`, followed by `ChannelClient` request frames and
   `ChannelServer` response/event frames; no Wind-private framing.
-- `GrpcChannelClient` (`Source/Service/GrpcChannelClient.ts`) selects `NativeH2`
+- `gRPCChannelClient` (`Source/Service/gRPCChannelClient.ts`) selects `NativeH2`
   for `Node`/`Server`/[`Cocoon`][Cocoon] 🦋/worker-`Node` runtimes and
   `ConnectWeb` for `Browser`/`Tauri` webviews. `NativeH2` supports cleartext
   HTTP/2 and TLS; a non-loopback `https://` endpoint without `CaPath` is refused
@@ -309,7 +309,7 @@ caller that is already cancelled sends nothing.
 
 `RendererRegistry` creates one renderer instance per `window:<WindowID>` or
 `host:<HostID>` scope for multi-window (R35) and multi-host (R16/R37) routes: a
-`GrpcChannelClient` for `VineGRPC`/`VineGRPCWeb`, otherwise a
+`gRPCChannelClient` for `VineGRPC`/`VineGRPCWeb`, otherwise a
 `TauriMainProcessService`. A headless route (R33/R34) refuses to create a
 renderer. `OfflineCache` derives the service-worker cache name
 `land-workbench-<increment>` from `__INCREMENT__` and registers the worker for

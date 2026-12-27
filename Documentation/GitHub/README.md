@@ -54,7 +54,7 @@ map, and [DeepDive.md](./DeepDive.md) for component-level detail.
   `ExtensionHost`, `Transport`, `Compile`, `Axes`, `Tiers`, `Digest`);
   `Source/Configuration/RouteCatalog.ts` maps `R1`-`R43`; `SelectTransport` and
   `RendererPlan` select `TauriMainProcessService`, `TauriChannelClient`,
-  `GrpcChannelClient`, `ServerWebSocketClient` or a non-Wind renderer, plus the
+  `gRPCChannelClient`, `ServerWebSocketClient` or a non-Wind renderer, plus the
   `Headless`, `Embedded`, `Remote`, `Offline`, `Windows`, `Workspace` and
   `Hosts` flags.
 - **Channel bridge.** `TauriMainProcessService` implements `IMainProcessService`
@@ -67,7 +67,7 @@ map, and [DeepDive.md](./DeepDive.md) for component-level detail.
   `sky://` wires, and `Correlation` mints correlation ids and sends
   `MountainIPCReceiveMessage` cancel envelopes.
 - **Renderer transports.** `TauriChannelClient` speaks R5 `MountainChannelFrame`
-  binary framing; `GrpcChannelClient` speaks `Vine.RendererService` (`NativeH2`
+  binary framing; `gRPCChannelClient` speaks `Vine.RendererService` (`NativeH2`
   / `ConnectWeb`, loopback endpoint, token, optional TLS);
   `ServerWebSocketClient` speaks `ServerWS` over the vanilla IPC net wire;
   `MistWebSocketTransport` speaks WebSocket RPC to [Mist][Mist] 🌫️ with a 5 s
@@ -116,10 +116,10 @@ map, and [DeepDive.md](./DeepDive.md) for component-level detail.
 | `Source/Service/TauriMainProcessService/Dispatch/TauriMountainDispatch.ts` | Default `MountainDispatch`: `MountainIPCInvoke` through `RequestWithCorrelation`                                                                                 |
 | `Source/Service/TauriMainProcessService/Tier/_ResolveTierForRoute.ts`      | Route prefix → tier capability resolution                                                                                                                        |
 | `Source/Service/TauriChannelClient.ts`                                     | R5 `MountainChannelFrame` binary IPC renderer                                                                                                                    |
-| `Source/Service/GrpcChannelClient.ts`                                      | `Vine.RendererService` gRPC renderer (`NativeH2` / `ConnectWeb`)                                                                                                 |
+| `Source/Service/gRPCChannelClient.ts`                                      | `Vine.RendererService` gRPC renderer (`NativeH2` / `ConnectWeb`)                                                                                                 |
 | `Source/Service/ServerWebSocketClient.ts`                                  | `ServerWS` renderer over the vanilla IPC net wire                                                                                                                |
 | `Source/Service/MistWebSocketTransport.ts`                                 | [Mist][Mist] 🌫️ WebSocket RPC transport                                                                                                                          |
-| `Source/Service/Correlation.ts`                                            | `correlationId` minting, cancel envelope, `CancelledError`                                                                                                       |
+| `Source/Service/Correlation.ts`                                            | `correlationID` minting, cancel envelope, `CancelledError`                                                                                                       |
 | `Source/Service/RendererRegistry.ts`                                       | Per-window and per-host renderer instances                                                                                                                       |
 | `Source/Service/OfflineCache.ts`                                           | `__INCREMENT__` cache naming and service-worker registration                                                                                                     |
 | `Source/Service/DisposableLeakTracker.ts`                                  | Dev-only `__TRACK_DISPOSABLES__` tracker                                                                                                                         |
@@ -152,7 +152,7 @@ map, and [DeepDive.md](./DeepDive.md) for component-level detail.
 | `Source/Service/Generated/IPCStat.ts`                                      | Generated `LocalFileSystemChannel` and `FileStat`                                                                                                                |
 | `Source/prepublishOnly.sh`                                                 | [`Rest`][Rest] ⛱️ compile build entrypoint                                                                                                                       |
 | `Source/Run.sh`                                                            | Dev-loop wrapper for `Source/prepublishOnly.sh`                                                                                                                  |
-| `Test/`                                                                    | `vitest` suite (`RouteFamilies`, `Route`, `Shim`, `GrpcChannelClient`, `TauriChannelClient`, `ServerWebSocketClient`, `Preload`, `Install`, `Tiles`, `Boundary`) |
+| `Test/`                                                                    | `vitest` suite (`RouteFamilies`, `Route`, `Shim`, `gRPCChannelClient`, `TauriChannelClient`, `ServerWebSocketClient`, `Preload`, `Install`, `Tiles`, `Boundary`) |
 | `Model/Channels.md`                                                        | Generated channel and service inventory                                                                                                                          |
 | `Model/Services.md`                                                        | Generated service inventory                                                                                                                                      |
 | `vitest.config.ts`                                                         | Test defines (`__DEV__`, `__TRACK_DISPOSABLES__`, `__INCREMENT__`) and `Test/**/*.test.ts` inclusion                                                             |
@@ -166,7 +166,7 @@ map, and [DeepDive.md](./DeepDive.md) for component-level detail.
 **[Wind][Wind] 🍃 owns** the renderer-side `Electron` → `Tauri` surface:
 `window.vscode`, the `IMainProcessService` / `IChannel` bridge, the Route
 manifest and `R1`-`R43` catalog, the renderer transports
-(`TauriMainProcessService`, `TauriChannelClient`, `GrpcChannelClient`,
+(`TauriMainProcessService`, `TauriChannelClient`, `gRPCChannelClient`,
 `ServerWebSocketClient`, `MistWebSocketTransport`), channel routing, tier
 selection, stubs, correlation and cancellation, the shim layer, the file-system
 provider, workbench integration, the renderer registry, offline cache naming,
