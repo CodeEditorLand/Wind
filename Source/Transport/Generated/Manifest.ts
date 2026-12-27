@@ -106,7 +106,7 @@ export interface TransportEntryRow {
 
 	readonly EffectClaim?: TransportEffectClaimRef;
 
-	readonly ChannelId?: string;
+	readonly ChannelID?: string;
 
 	readonly Cancellation: TransportCancellation;
 
@@ -25739,7 +25739,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "ExtensionManagement::Cocoon::ExtensionHostMessage",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/cocoon",
+		"ChannelID": "IPC/cocoon",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -25767,7 +25767,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "ExtensionManagement::Cocoon::Notify",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/cocoon",
+		"ChannelID": "IPC/cocoon",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -25795,7 +25795,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "ExtensionManagement::Cocoon::Request",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/cocoon",
+		"ChannelID": "IPC/cocoon",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -25823,7 +25823,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Dispatch::Commands::Execute",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/commands",
+		"ChannelID": "IPC/commands",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -25851,7 +25851,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Dispatch::Commands::GetAll",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/commands",
+		"ChannelID": "IPC/commands",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -25879,7 +25879,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::Configuration::Get",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/configuration",
+		"ChannelID": "IPC/configuration",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -25907,7 +25907,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/configuration",
+		"ChannelID": "IPC/configuration",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -25935,7 +25935,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/configuration",
+		"ChannelID": "IPC/configuration",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -25963,7 +25963,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::Configuration::Update",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/configuration",
+		"ChannelID": "IPC/configuration",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -25991,7 +25991,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::UI::Decorations::DecorationsClear",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/decorations",
+		"ChannelID": "IPC/decorations",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -26019,7 +26019,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::UI::Decorations::DecorationsGet",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/decorations",
+		"ChannelID": "IPC/decorations",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -26047,7 +26047,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::UI::Decorations::DecorationsGetMany",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/decorations",
+		"ChannelID": "IPC/decorations",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -26075,7 +26075,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::UI::Decorations::DecorationsSet",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/decorations",
+		"ChannelID": "IPC/decorations",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -26107,7 +26107,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "log"
 		},
-		"ChannelId": "IPC/diagnostic",
+		"ChannelID": "IPC/diagnostic",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -26135,7 +26135,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Shared::Encryption::Decrypt",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/encryption",
+		"ChannelID": "IPC/encryption",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -26163,7 +26163,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Shared::Encryption::Encrypt",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/encryption",
+		"ChannelID": "IPC/encryption",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -26191,7 +26191,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::Configuration::EnvironmentGet",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/environment",
+		"ChannelID": "IPC/environment",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -26219,7 +26219,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/extensionhostdebugservice",
+		"ChannelID": "IPC/extensionhostdebugservice",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -26247,7 +26247,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "ExtensionManagement::ExtensionHost::DebugServiceClose::Dispatch::Fn",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/extensionhostdebugservice",
+		"ChannelID": "IPC/extensionhostdebugservice",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -26275,7 +26275,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "ExtensionManagement::ExtensionHost::DebugServiceReload::Dispatch::Fn",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/extensionhostdebugservice",
+		"ChannelID": "IPC/extensionhostdebugservice",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -26303,7 +26303,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/extensionhostdebugservice",
+		"ChannelID": "IPC/extensionhostdebugservice",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -26331,7 +26331,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "ExtensionManagement::ExtensionLock::Acquire::Dispatch::Fn",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/extensionLock",
+		"ChannelID": "IPC/extensionLock",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -26359,7 +26359,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "ExtensionManagement::ExtensionLock::Release::Fn",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/extensionLock",
+		"ChannelID": "IPC/extensionLock",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -26391,7 +26391,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "download"
 		},
-		"ChannelId": "IPC/download",
+		"ChannelID": "IPC/download",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -26419,7 +26419,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/extensions",
+		"ChannelID": "IPC/extensions",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -26451,7 +26451,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "download"
 		},
-		"ChannelId": "IPC/extensions",
+		"ChannelID": "IPC/extensions",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -26479,7 +26479,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "ExtensionManagement::Extensions::ExtensionsGet",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/extensions",
+		"ChannelID": "IPC/extensions",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -26507,7 +26507,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "ExtensionManagement::Extensions::ExtensionsGetAll",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/extensions",
+		"ChannelID": "IPC/extensions",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -26535,7 +26535,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/extensions",
+		"ChannelID": "IPC/extensions",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -26563,7 +26563,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/extensions",
+		"ChannelID": "IPC/extensions",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -26591,7 +26591,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "ExtensionManagement::Extensions::ExtensionsGetInstalled::Dispatch::Fn",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/extensions",
+		"ChannelID": "IPC/extensions",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -26619,7 +26619,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/extensions",
+		"ChannelID": "IPC/extensions",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -26647,7 +26647,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/extensions",
+		"ChannelID": "IPC/extensions",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -26675,7 +26675,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/extensions",
+		"ChannelID": "IPC/extensions",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -26703,7 +26703,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/extensions",
+		"ChannelID": "IPC/extensions",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -26731,7 +26731,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/extensions",
+		"ChannelID": "IPC/extensions",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -26759,7 +26759,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/extensions",
+		"ChannelID": "IPC/extensions",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -26787,7 +26787,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "ExtensionManagement::Extensions::ExtensionsIsActive",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/extensions",
+		"ChannelID": "IPC/extensions",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -26815,7 +26815,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/extensions",
+		"ChannelID": "IPC/extensions",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -26843,7 +26843,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/extensions",
+		"ChannelID": "IPC/extensions",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -26871,7 +26871,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/extensions",
+		"ChannelID": "IPC/extensions",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -26899,7 +26899,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/extensions",
+		"ChannelID": "IPC/extensions",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -26927,7 +26927,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/extensions",
+		"ChannelID": "IPC/extensions",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -26955,7 +26955,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/extensions",
+		"ChannelID": "IPC/extensions",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -26983,7 +26983,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/extensions",
+		"ChannelID": "IPC/extensions",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -27011,7 +27011,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/extensions",
+		"ChannelID": "IPC/extensions",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -27039,7 +27039,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "ExtensionManagement::Extension::ExtensionZIP::Fn",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/extension",
+		"ChannelID": "IPC/extension",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -27067,7 +27067,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/file",
+		"ChannelID": "IPC/file",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -27095,7 +27095,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/file",
+		"ChannelID": "IPC/file",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -27123,7 +27123,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Native::FileSystem::Managed::Write::FileCopy",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/file",
+		"ChannelID": "IPC/file",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -27151,7 +27151,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Native::FileSystem::Managed::Write::FileDelete",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/file",
+		"ChannelID": "IPC/file",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -27179,7 +27179,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Native::FileSystem::Managed::Read::FileExists",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/file",
+		"ChannelID": "IPC/file",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -27207,7 +27207,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Native::FileSystem::Managed::Write::FileMkdir",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/file",
+		"ChannelID": "IPC/file",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -27235,7 +27235,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Native::FileSystem::Managed::Write::FileMove",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/file",
+		"ChannelID": "IPC/file",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -27263,7 +27263,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/file",
+		"ChannelID": "IPC/file",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -27291,7 +27291,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Native::FileSystem::Managed::Read::FileRead",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/file",
+		"ChannelID": "IPC/file",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -27319,7 +27319,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Native::FileSystem::Managed::Read::FileReadBinary",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/file",
+		"ChannelID": "IPC/file",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -27347,7 +27347,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Native::FileSystem::Managed::Read::FileReaddir",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/file",
+		"ChannelID": "IPC/file",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -27379,7 +27379,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "FileSystem",
 			"Method": "readFile"
 		},
-		"ChannelId": "IPC/file",
+		"ChannelID": "IPC/file",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -27407,7 +27407,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Native::FileSystem::Native::File::FileRealpath",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/file",
+		"ChannelID": "IPC/file",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -27435,7 +27435,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/file",
+		"ChannelID": "IPC/file",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -27467,7 +27467,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "FileSystem",
 			"Method": "stat"
 		},
-		"ChannelId": "IPC/file",
+		"ChannelID": "IPC/file",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -27499,7 +27499,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "FileWatcher",
 			"Method": "unwatch"
 		},
-		"ChannelId": "IPC/file",
+		"ChannelID": "IPC/file",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -27531,7 +27531,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "FileWatcher",
 			"Method": "watch"
 		},
-		"ChannelId": "IPC/file",
+		"ChannelID": "IPC/file",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -27559,7 +27559,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Native::FileSystem::Managed::Write::FileWrite",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/file",
+		"ChannelID": "IPC/file",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -27587,7 +27587,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Native::FileSystem::Managed::Write::FileWriteBinary",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/file",
+		"ChannelID": "IPC/file",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -27615,7 +27615,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/file",
+		"ChannelID": "IPC/file",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -27643,7 +27643,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/fileManagedSettings",
+		"ChannelID": "IPC/fileManagedSettings",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -27671,7 +27671,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/fileManagedSettings",
+		"ChannelID": "IPC/fileManagedSettings",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -27699,7 +27699,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/git",
+		"ChannelID": "IPC/git",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -27727,7 +27727,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/git",
+		"ChannelID": "IPC/git",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -27755,7 +27755,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/git",
+		"ChannelID": "IPC/git",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -27783,7 +27783,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/git",
+		"ChannelID": "IPC/git",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -27811,7 +27811,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/git",
+		"ChannelID": "IPC/git",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -27839,7 +27839,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/git",
+		"ChannelID": "IPC/git",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -27867,7 +27867,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/git",
+		"ChannelID": "IPC/git",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -27895,7 +27895,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/git",
+		"ChannelID": "IPC/git",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -27923,7 +27923,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/git",
+		"ChannelID": "IPC/git",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -27951,7 +27951,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/git",
+		"ChannelID": "IPC/git",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -27979,7 +27979,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Workspace::Navigation::History::HistoryCanGoBack",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/history",
+		"ChannelID": "IPC/history",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -28007,7 +28007,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Workspace::Navigation::History::HistoryCanGoForward",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/history",
+		"ChannelID": "IPC/history",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -28035,7 +28035,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Workspace::Navigation::History::HistoryClear",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/history",
+		"ChannelID": "IPC/history",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -28063,7 +28063,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Workspace::Navigation::History::HistoryGetStack",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/history",
+		"ChannelID": "IPC/history",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -28091,7 +28091,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Workspace::Navigation::History::HistoryGoBack",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/history",
+		"ChannelID": "IPC/history",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -28119,7 +28119,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Workspace::Navigation::History::HistoryGoForward",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/history",
+		"ChannelID": "IPC/history",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -28147,7 +28147,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Workspace::Navigation::History::HistoryPush",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/history",
+		"ChannelID": "IPC/history",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -28175,7 +28175,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::UI::Keybinding::KeybindingAdd",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/keybinding",
+		"ChannelID": "IPC/keybinding",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -28203,7 +28203,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::UI::Keybinding::KeybindingEvaluateWhen",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/keybinding",
+		"ChannelID": "IPC/keybinding",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -28231,7 +28231,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::UI::Keybinding::KeybindingGetAll",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/keybinding",
+		"ChannelID": "IPC/keybinding",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -28259,7 +28259,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::UI::Keybinding::KeybindingLookup",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/keybinding",
+		"ChannelID": "IPC/keybinding",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -28287,7 +28287,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::UI::Keybinding::KeybindingRemove",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/keybinding",
+		"ChannelID": "IPC/keybinding",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -28315,7 +28315,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::UI::Keybinding::KeybindingResolve::Fn",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/keybinding",
+		"ChannelID": "IPC/keybinding",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -28343,7 +28343,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Workspace::Navigation::Label::LabelGetBase",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/label",
+		"ChannelID": "IPC/label",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -28371,7 +28371,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Workspace::Navigation::Label::LabelGetURI",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/label",
+		"ChannelID": "IPC/label",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -28399,7 +28399,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Workspace::Navigation::Label::LabelGetWorkSpace",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/label",
+		"ChannelID": "IPC/label",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -28427,7 +28427,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Workspace::Lifecycle::LifecycleAdvancePhase",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/lifecycle",
+		"ChannelID": "IPC/lifecycle",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -28455,7 +28455,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::UI::Lifecycle::LifecycleGetPhase",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/lifecycle",
+		"ChannelID": "IPC/lifecycle",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -28483,7 +28483,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::UI::Lifecycle::LifecycleRequestShutdown",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/lifecycle",
+		"ChannelID": "IPC/lifecycle",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -28511,7 +28511,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/lifecycle",
+		"ChannelID": "IPC/lifecycle",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -28539,7 +28539,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::UI::Lifecycle::LifecycleWhenPhase",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/lifecycle",
+		"ChannelID": "IPC/lifecycle",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -28571,7 +28571,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "createLogger"
 		},
-		"ChannelId": "IPC/log",
+		"ChannelID": "IPC/log",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -28603,7 +28603,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerLogger"
 		},
-		"ChannelId": "IPC/log",
+		"ChannelID": "IPC/log",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -28635,7 +28635,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "createLogger"
 		},
-		"ChannelId": "IPC/logger",
+		"ChannelID": "IPC/logger",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -28663,7 +28663,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/logger",
+		"ChannelID": "IPC/logger",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -28691,7 +28691,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/logger",
+		"ChannelID": "IPC/logger",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -28723,7 +28723,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "deregisterLogger"
 		},
-		"ChannelId": "IPC/logger",
+		"ChannelID": "IPC/logger",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -28751,7 +28751,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/logger",
+		"ChannelID": "IPC/logger",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -28783,7 +28783,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "flush"
 		},
-		"ChannelId": "IPC/logger",
+		"ChannelID": "IPC/logger",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -28811,7 +28811,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/logger",
+		"ChannelID": "IPC/logger",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -28839,7 +28839,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/logger",
+		"ChannelID": "IPC/logger",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -28867,7 +28867,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/logger",
+		"ChannelID": "IPC/logger",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -28899,7 +28899,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "log"
 		},
-		"ChannelId": "IPC/logger",
+		"ChannelID": "IPC/logger",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -28931,7 +28931,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerLogger"
 		},
-		"ChannelId": "IPC/logger",
+		"ChannelID": "IPC/logger",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -28959,7 +28959,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/logger",
+		"ChannelID": "IPC/logger",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -28991,7 +28991,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "setVisibility"
 		},
-		"ChannelId": "IPC/logger",
+		"ChannelID": "IPC/logger",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -29019,7 +29019,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/logger",
+		"ChannelID": "IPC/logger",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -29047,7 +29047,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/logger",
+		"ChannelID": "IPC/logger",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -29075,7 +29075,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/menubar",
+		"ChannelID": "IPC/menubar",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -29103,7 +29103,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::Model::Document::ModelClose",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/model",
+		"ChannelID": "IPC/model",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -29131,7 +29131,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::Model::Document::ModelGet",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/model",
+		"ChannelID": "IPC/model",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -29159,7 +29159,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::Model::Document::ModelGetAll",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/model",
+		"ChannelID": "IPC/model",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -29187,7 +29187,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::Model::Document::ModelOpen",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/model",
+		"ChannelID": "IPC/model",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -29215,7 +29215,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::Model::Document::ModelRevert",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/model",
+		"ChannelID": "IPC/model",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -29243,7 +29243,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::Model::Document::ModelSetEncoding",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/model",
+		"ChannelID": "IPC/model",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -29271,7 +29271,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::Model::Document::ModelSetReadonly",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/model",
+		"ChannelID": "IPC/model",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -29299,7 +29299,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::Model::Document::ModelUpdateContent::Fn",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/model",
+		"ChannelID": "IPC/model",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -29327,7 +29327,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/native",
+		"ChannelID": "IPC/native",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -29355,7 +29355,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/native",
+		"ChannelID": "IPC/native",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -29383,7 +29383,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Native::NativeHost::Window::Chrome::CloseWindow",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -29411,7 +29411,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Native::NativeHost::Host::Info::GetEnvironmentPaths",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -29439,7 +29439,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Native::NativeHost::Host::Info::GetWebSocketConfig",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -29467,7 +29467,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeManagedSettings",
+		"ChannelID": "IPC/nativeManagedSettings",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -29495,7 +29495,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeManagedSettings",
+		"ChannelID": "IPC/nativeManagedSettings",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -29523,7 +29523,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::UI::Notification::NotificationEndProgress",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/notification",
+		"ChannelID": "IPC/notification",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -29555,7 +29555,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "Webview",
 			"Method": "$show"
 		},
-		"ChannelId": "IPC/notification",
+		"ChannelID": "IPC/notification",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -29583,7 +29583,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::UI::Notification::NotificationShowProgress",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/notification",
+		"ChannelID": "IPC/notification",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -29611,7 +29611,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::UI::Notification::NotificationUpdateProgress",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/notification",
+		"ChannelID": "IPC/notification",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -29639,7 +29639,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::Output::OutputAppend",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/output",
+		"ChannelID": "IPC/output",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -29667,7 +29667,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::Output::OutputAppendLine",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/output",
+		"ChannelID": "IPC/output",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -29695,7 +29695,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::Output::OutputClear",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/output",
+		"ChannelID": "IPC/output",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -29723,7 +29723,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::Output::OutputCreate",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/output",
+		"ChannelID": "IPC/output",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -29755,7 +29755,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "WindowUI",
 			"Method": "dispose"
 		},
-		"ChannelId": "IPC/output",
+		"ChannelID": "IPC/output",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -29783,7 +29783,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::Output::OutputReplace",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/output",
+		"ChannelID": "IPC/output",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -29815,7 +29815,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "Webview",
 			"Method": "$show"
 		},
-		"ChannelId": "IPC/output",
+		"ChannelID": "IPC/output",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -29843,7 +29843,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/process",
+		"ChannelID": "IPC/process",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -29871,7 +29871,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/process",
+		"ChannelID": "IPC/process",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -29899,7 +29899,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/process",
+		"ChannelID": "IPC/process",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -29927,7 +29927,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/process",
+		"ChannelID": "IPC/process",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -29955,7 +29955,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::UI::Progress::ProgressBegin",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/progress",
+		"ChannelID": "IPC/progress",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -29983,7 +29983,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::UI::Progress::ProgressEnd",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/progress",
+		"ChannelID": "IPC/progress",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -30011,7 +30011,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::UI::Progress::ProgressReport",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/progress",
+		"ChannelID": "IPC/progress",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -30043,7 +30043,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "Search",
 			"Method": "findFiles"
 		},
-		"ChannelId": "IPC/search",
+		"ChannelID": "IPC/search",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -30071,7 +30071,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::Search::FindInFiles::Fn",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/search",
+		"ChannelID": "IPC/search",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -30099,7 +30099,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/search",
+		"ChannelID": "IPC/search",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -30127,7 +30127,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/search",
+		"ChannelID": "IPC/search",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -30155,7 +30155,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/storage",
+		"ChannelID": "IPC/storage",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -30183,7 +30183,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::Storage::Operations::StorageDelete",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/storage",
+		"ChannelID": "IPC/storage",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -30211,7 +30211,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::Storage::Operations::StorageGet",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/storage",
+		"ChannelID": "IPC/storage",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -30239,7 +30239,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::Storage::Operations::StorageGetItems",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/storage",
+		"ChannelID": "IPC/storage",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -30267,7 +30267,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::Storage::Operations::StorageIsUsed::Fn",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/storage",
+		"ChannelID": "IPC/storage",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -30295,7 +30295,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::Storage::Operations::StorageKeys",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/storage",
+		"ChannelID": "IPC/storage",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -30323,7 +30323,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/storage",
+		"ChannelID": "IPC/storage",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -30351,7 +30351,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::Storage::Operations::StorageSet",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/storage",
+		"ChannelID": "IPC/storage",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -30379,7 +30379,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/storage",
+		"ChannelID": "IPC/storage",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -30407,7 +30407,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::Storage::Operations::StorageUpdateItems",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/storage",
+		"ChannelID": "IPC/storage",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -30435,7 +30435,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/storage",
+		"ChannelID": "IPC/storage",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -30463,7 +30463,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/storage",
+		"ChannelID": "IPC/storage",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -30495,7 +30495,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "UserInterface",
 			"Method": "showInputBox"
 		},
-		"ChannelId": "IPC/quickInput",
+		"ChannelID": "IPC/quickInput",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -30527,7 +30527,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "UserInterface",
 			"Method": "showQuickPick"
 		},
-		"ChannelId": "IPC/quickInput",
+		"ChannelID": "IPC/quickInput",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -30555,7 +30555,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::Model::Textfile::TextfileRead",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/textFile",
+		"ChannelID": "IPC/textFile",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -30583,7 +30583,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::Model::Textfile::TextfileWrite",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/textFile",
+		"ChannelID": "IPC/textFile",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -30615,7 +30615,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "Workspace",
 			"Method": "save"
 		},
-		"ChannelId": "IPC/textFile",
+		"ChannelID": "IPC/textFile",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -30643,7 +30643,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::UI::WorkingCopy::WorkingCopyGetAllDirty",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/workingCopy",
+		"ChannelID": "IPC/workingCopy",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -30671,7 +30671,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::UI::WorkingCopy::WorkingCopyGetDirtyCount",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/workingCopy",
+		"ChannelID": "IPC/workingCopy",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -30699,7 +30699,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::UI::WorkingCopy::WorkingCopyIsDirty",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/workingCopy",
+		"ChannelID": "IPC/workingCopy",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -30727,7 +30727,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::UI::WorkingCopy::WorkingCopySetDirty",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/workingCopy",
+		"ChannelID": "IPC/workingCopy",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -30759,7 +30759,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "Terminal",
 			"Method": "$terminal:create"
 		},
-		"ChannelId": "IPC/terminal",
+		"ChannelID": "IPC/terminal",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -30791,7 +30791,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "Terminal",
 			"Method": "$terminal:dispose"
 		},
-		"ChannelId": "IPC/terminal",
+		"ChannelID": "IPC/terminal",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -30823,7 +30823,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "Terminal",
 			"Method": "$terminal:hide"
 		},
-		"ChannelId": "IPC/terminal",
+		"ChannelID": "IPC/terminal",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -30855,7 +30855,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "Terminal",
 			"Method": "$terminal:sendText"
 		},
-		"ChannelId": "IPC/terminal",
+		"ChannelID": "IPC/terminal",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -30887,7 +30887,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "Terminal",
 			"Method": "$terminal:show"
 		},
-		"ChannelId": "IPC/terminal",
+		"ChannelID": "IPC/terminal",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -30915,7 +30915,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -30943,7 +30943,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -30971,7 +30971,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -30999,7 +30999,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -31027,7 +31027,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -31055,7 +31055,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -31083,7 +31083,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::UI::Themes::ThemesGetActive",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/themes",
+		"ChannelID": "IPC/themes",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -31111,7 +31111,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/themes",
+		"ChannelID": "IPC/themes",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -31139,7 +31139,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::UI::Themes::ThemesList",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/themes",
+		"ChannelID": "IPC/themes",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -31167,7 +31167,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::UI::Themes::ThemesSet",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/themes",
+		"ChannelID": "IPC/themes",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -31195,7 +31195,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "UserData::Update::ApplyUpdate",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/update",
+		"ChannelID": "IPC/update",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -31223,7 +31223,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "UserData::Update::CheckForUpdates",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/update",
+		"ChannelID": "IPC/update",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -31251,7 +31251,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "UserData::Update::DownloadUpdate",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/update",
+		"ChannelID": "IPC/update",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -31279,7 +31279,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "UserData::Update::GetInitialState",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/update",
+		"ChannelID": "IPC/update",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -31307,7 +31307,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "UserData::Update::IsLatestVersion",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/update",
+		"ChannelID": "IPC/update",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -31335,7 +31335,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "UserData::Update::QuitAndInstall",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/update",
+		"ChannelID": "IPC/update",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -31363,7 +31363,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/url",
+		"ChannelID": "IPC/url",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -31391,7 +31391,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/workbench",
+		"ChannelID": "IPC/workbench",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -31419,7 +31419,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::UI::Workspaces::WorkSpacesAddFolder",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/workspaces",
+		"ChannelID": "IPC/workspaces",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -31447,7 +31447,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/workspaces",
+		"ChannelID": "IPC/workspaces",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -31475,7 +31475,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/workspaces",
+		"ChannelID": "IPC/workspaces",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -31503,7 +31503,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::Workspaces::CreateUntitledWorkSpace",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/workspaces",
+		"ChannelID": "IPC/workspaces",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -31531,7 +31531,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::Workspaces::DeleteUntitledWorkSpace",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/workspaces",
+		"ChannelID": "IPC/workspaces",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -31559,7 +31559,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::Workspaces::EnterWorkSpace",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/workspaces",
+		"ChannelID": "IPC/workspaces",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -31587,7 +31587,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/workspaces",
+		"ChannelID": "IPC/workspaces",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -31615,7 +31615,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::UI::Workspaces::WorkSpacesGetFolders",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/workspaces",
+		"ChannelID": "IPC/workspaces",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -31643,7 +31643,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::UI::Workspaces::WorkSpacesGetName",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/workspaces",
+		"ChannelID": "IPC/workspaces",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -31671,7 +31671,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/workspaces",
+		"ChannelID": "IPC/workspaces",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -31699,7 +31699,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/workspaces",
+		"ChannelID": "IPC/workspaces",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -31727,7 +31727,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Editor::UI::Workspaces::WorkSpacesRemoveFolder",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/workspaces",
+		"ChannelID": "IPC/workspaces",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -31755,7 +31755,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/workspaces",
+		"ChannelID": "IPC/workspaces",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -31783,7 +31783,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/workspaces",
+		"ChannelID": "IPC/workspaces",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -31811,7 +31811,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/workspaces",
+		"ChannelID": "IPC/workspaces",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -31839,7 +31839,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/workspaces",
+		"ChannelID": "IPC/workspaces",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -31867,7 +31867,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/workspaces",
+		"ChannelID": "IPC/workspaces",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -31895,7 +31895,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/workspaces",
+		"ChannelID": "IPC/workspaces",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -31923,7 +31923,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/workspaces",
+		"ChannelID": "IPC/workspaces",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -31951,7 +31951,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/workspace",
+		"ChannelID": "IPC/workspace",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -31983,7 +31983,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "Search",
 			"Method": "findFiles"
 		},
-		"ChannelId": "IPC/workspace",
+		"ChannelID": "IPC/workspace",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -32011,7 +32011,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/languages",
+		"ChannelID": "IPC/languages",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -32039,7 +32039,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/languages",
+		"ChannelID": "IPC/languages",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -32067,7 +32067,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/languages",
+		"ChannelID": "IPC/languages",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -32095,7 +32095,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -32123,7 +32123,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/tree",
+		"ChannelID": "IPC/tree",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -32155,7 +32155,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "TreeView",
 			"Method": "$tree:reveal"
 		},
-		"ChannelId": "IPC/tree",
+		"ChannelID": "IPC/tree",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -32183,7 +32183,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/tree",
+		"ChannelID": "IPC/tree",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -32211,7 +32211,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/tree",
+		"ChannelID": "IPC/tree",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -32239,7 +32239,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/tree",
+		"ChannelID": "IPC/tree",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -32267,7 +32267,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/tree",
+		"ChannelID": "IPC/tree",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -32295,7 +32295,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/tree",
+		"ChannelID": "IPC/tree",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -32323,7 +32323,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/tree",
+		"ChannelID": "IPC/tree",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -32355,7 +32355,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "SCM",
 			"Method": "$scm:createSourceControl"
 		},
-		"ChannelId": "IPC/scm",
+		"ChannelID": "IPC/scm",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -32383,7 +32383,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/scm",
+		"ChannelID": "IPC/scm",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -32411,7 +32411,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/scm",
+		"ChannelID": "IPC/scm",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -32443,7 +32443,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "Debug",
 			"Method": "startDebugging"
 		},
-		"ChannelId": "IPC/debug",
+		"ChannelID": "IPC/debug",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -32475,7 +32475,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "Debug",
 			"Method": "stopDebugging"
 		},
-		"ChannelId": "IPC/debug",
+		"ChannelID": "IPC/debug",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -32503,7 +32503,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/debug",
+		"ChannelID": "IPC/debug",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -32531,7 +32531,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/debug",
+		"ChannelID": "IPC/debug",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -32559,7 +32559,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/debug",
+		"ChannelID": "IPC/debug",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -32587,7 +32587,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/debug",
+		"ChannelID": "IPC/debug",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -32615,7 +32615,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/debug",
+		"ChannelID": "IPC/debug",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -32647,7 +32647,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "Task",
 			"Method": "executeTask"
 		},
-		"ChannelId": "IPC/tasks",
+		"ChannelID": "IPC/tasks",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -32675,7 +32675,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/tasks",
+		"ChannelID": "IPC/tasks",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -32707,7 +32707,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "Task",
 			"Method": "getTaskExecution"
 		},
-		"ChannelId": "IPC/tasks",
+		"ChannelID": "IPC/tasks",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -32735,7 +32735,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/auth",
+		"ChannelID": "IPC/auth",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -32763,7 +32763,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/auth",
+		"ChannelID": "IPC/auth",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -32795,7 +32795,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "Authentication",
 			"Method": "removeSession"
 		},
-		"ChannelId": "IPC/auth",
+		"ChannelID": "IPC/auth",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -32823,7 +32823,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/auth",
+		"ChannelID": "IPC/auth",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -32851,7 +32851,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/mountain_get_status",
+		"ChannelID": "IPC/mountain_get_status",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -32883,7 +32883,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "UserInterface",
 			"Method": "UserInterface.ShowOpenDialog"
 		},
-		"ChannelId": "IPC/UserInterface.ShowOpenDialog",
+		"ChannelID": "IPC/UserInterface.ShowOpenDialog",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -32915,7 +32915,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "UserInterface",
 			"Method": "UserInterface.ShowSaveDialog"
 		},
-		"ChannelId": "IPC/UserInterface.ShowSaveDialog",
+		"ChannelID": "IPC/UserInterface.ShowSaveDialog",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -32947,7 +32947,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "UserInterface",
 			"Method": "showOpenDialog"
 		},
-		"ChannelId": "IPC/dialog",
+		"ChannelID": "IPC/dialog",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -32979,7 +32979,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "UserInterface",
 			"Method": "showSaveDialog"
 		},
-		"ChannelId": "IPC/dialog",
+		"ChannelID": "IPC/dialog",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -33007,7 +33007,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Native::NativeDialog::ParseDialogFilters",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/nativeDialog",
+		"ChannelID": "IPC/nativeDialog",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -33039,7 +33039,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "UserInterface",
 			"Method": "showOpenDialog"
 		},
-		"ChannelId": "IPC/nativeDialog",
+		"ChannelID": "IPC/nativeDialog",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -33067,7 +33067,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/browserView",
+		"ChannelID": "IPC/browserView",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -33095,7 +33095,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/browserView",
+		"ChannelID": "IPC/browserView",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -33123,7 +33123,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/browserView",
+		"ChannelID": "IPC/browserView",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -33151,7 +33151,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/browserView",
+		"ChannelID": "IPC/browserView",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -33179,7 +33179,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/browserView",
+		"ChannelID": "IPC/browserView",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -33207,7 +33207,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/browserView",
+		"ChannelID": "IPC/browserView",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -33235,7 +33235,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/browserView",
+		"ChannelID": "IPC/browserView",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -33263,7 +33263,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/meteredConnection",
+		"ChannelID": "IPC/meteredConnection",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -33295,7 +33295,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "Commands",
 			"Method": "executeCommand"
 		},
-		"ChannelId": "IPC/commands",
+		"ChannelID": "IPC/commands",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -33327,7 +33327,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"Domain": "Commands",
 			"Method": "getCommands"
 		},
-		"ChannelId": "IPC/commands",
+		"ChannelID": "IPC/commands",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -33358,7 +33358,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/commands",
+		"ChannelID": "IPC/commands",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -33386,7 +33386,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/commands",
+		"ChannelID": "IPC/commands",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -33418,7 +33418,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "Commands",
 			"Method": "registerCommand"
 		},
-		"ChannelId": "IPC/commands",
+		"ChannelID": "IPC/commands",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -33450,7 +33450,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "Commands",
 			"Method": "unregisterCommand"
 		},
-		"ChannelId": "IPC/commands",
+		"ChannelID": "IPC/commands",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -33478,7 +33478,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/configuration",
+		"ChannelID": "IPC/configuration",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -33506,7 +33506,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/configuration",
+		"ChannelID": "IPC/configuration",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -33534,7 +33534,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/configuration",
+		"ChannelID": "IPC/configuration",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -33562,7 +33562,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/diagnostic",
+		"ChannelID": "IPC/diagnostic",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -33590,7 +33590,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/diagnostic",
+		"ChannelID": "IPC/diagnostic",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -33618,7 +33618,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/editor",
+		"ChannelID": "IPC/editor",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -33646,7 +33646,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/env",
+		"ChannelID": "IPC/env",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -33674,7 +33674,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/env",
+		"ChannelID": "IPC/env",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -33702,7 +33702,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/file",
+		"ChannelID": "IPC/file",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -33730,7 +33730,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -33758,7 +33758,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -33790,7 +33790,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "prepareCallHierarchy"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -33822,7 +33822,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "prepareDocumentPaste"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -33854,7 +33854,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "prepareRename"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -33886,7 +33886,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "prepareTypeHierarchy"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -33918,7 +33918,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideCallHierarchyIncomingCalls"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -33950,7 +33950,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideCallHierarchyOutgoingCalls"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -33982,7 +33982,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideCodeActions"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -34014,7 +34014,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideCodeLenses"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -34046,7 +34046,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideColorPresentations"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -34074,7 +34074,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -34106,7 +34106,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideDeclaration"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -34138,7 +34138,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideDefinition"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -34170,7 +34170,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideDocumentColors"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -34202,7 +34202,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideDocumentFormattingEdits"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -34234,7 +34234,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideDocumentHighlights"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -34266,7 +34266,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideDocumentLinks"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -34298,7 +34298,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideDocumentOnDropEdits"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -34330,7 +34330,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideDocumentRangeFormattingEdits"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -34362,7 +34362,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideDocumentRangeSemanticTokens"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -34394,7 +34394,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideDocumentRangesFormattingEdits"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -34426,7 +34426,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideDocumentSymbols"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -34458,7 +34458,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideEvaluatableExpression"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -34490,7 +34490,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideFoldingRanges"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -34522,7 +34522,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideHover"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -34554,7 +34554,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideImplementation"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -34586,7 +34586,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideInlayHints"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -34618,7 +34618,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideInlineValues"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -34650,7 +34650,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideLinkedEditingRanges"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -34682,7 +34682,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideMultiDocumentHighlights"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -34714,7 +34714,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideNewSymbolNames"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -34746,7 +34746,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideOnTypeFormattingEdits"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -34778,7 +34778,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "providePasteEdits"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -34810,7 +34810,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideReferences"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -34842,7 +34842,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideRenameEdits"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -34874,7 +34874,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideSelectionRanges"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -34902,7 +34902,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -34934,7 +34934,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideSignatureHelp"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -34966,7 +34966,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideStructuralDiff"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -34998,7 +34998,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideTypeDefinition"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -35030,7 +35030,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideTypeHierarchySubtypes"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -35062,7 +35062,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideTypeHierarchySupertypes"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -35094,7 +35094,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideWorkspaceSymbols"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -35122,7 +35122,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -35150,7 +35150,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -35178,7 +35178,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -35206,7 +35206,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -35234,7 +35234,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -35262,7 +35262,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -35290,7 +35290,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -35318,7 +35318,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -35346,7 +35346,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -35374,7 +35374,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -35402,7 +35402,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -35430,7 +35430,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -35458,7 +35458,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -35486,7 +35486,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -35514,7 +35514,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -35542,7 +35542,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -35570,7 +35570,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -35598,7 +35598,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -35626,7 +35626,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -35654,7 +35654,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -35682,7 +35682,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -35710,7 +35710,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -35738,7 +35738,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -35766,7 +35766,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -35794,7 +35794,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -35822,7 +35822,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -35850,7 +35850,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -35878,7 +35878,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/language",
+		"ChannelID": "IPC/language",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -35906,7 +35906,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/logger",
+		"ChannelID": "IPC/logger",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -35934,7 +35934,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/process",
+		"ChannelID": "IPC/process",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -35962,7 +35962,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/process",
+		"ChannelID": "IPC/process",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -35990,7 +35990,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/process",
+		"ChannelID": "IPC/process",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -36018,7 +36018,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/process",
+		"ChannelID": "IPC/process",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -36046,7 +36046,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/process",
+		"ChannelID": "IPC/process",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -36074,7 +36074,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "UserData::Update::ApplySpecificUpdate",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/update",
+		"ChannelID": "IPC/update",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -36102,7 +36102,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/update",
+		"ChannelID": "IPC/update",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -36130,7 +36130,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/update",
+		"ChannelID": "IPC/update",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -36158,7 +36158,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/window",
+		"ChannelID": "IPC/window",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -36186,7 +36186,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/window",
+		"ChannelID": "IPC/window",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -36214,7 +36214,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/window",
+		"ChannelID": "IPC/window",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -36246,7 +36246,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "Webview",
 			"Method": "$setTitle"
 		},
-		"ChannelId": "IPC/window",
+		"ChannelID": "IPC/window",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -36274,7 +36274,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/window",
+		"ChannelID": "IPC/window",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -36302,7 +36302,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/workspace",
+		"ChannelID": "IPC/workspace",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -36330,7 +36330,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/keyboardLayout",
+		"ChannelID": "IPC/keyboardLayout",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -36358,7 +36358,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/externalTerminal",
+		"ChannelID": "IPC/externalTerminal",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -36386,7 +36386,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/sign",
+		"ChannelID": "IPC/sign",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -36414,7 +36414,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/sign",
+		"ChannelID": "IPC/sign",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -36442,7 +36442,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/sign",
+		"ChannelID": "IPC/sign",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -36470,7 +36470,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/userDataProfiles",
+		"ChannelID": "IPC/userDataProfiles",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -36498,7 +36498,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/watcher",
+		"ChannelID": "IPC/watcher",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -36526,7 +36526,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/urlHandler",
+		"ChannelID": "IPC/urlHandler",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -36554,7 +36554,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/urlHandler",
+		"ChannelID": "IPC/urlHandler",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -36582,7 +36582,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/urlHandler",
+		"ChannelID": "IPC/urlHandler",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -36610,7 +36610,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/mcpManagement",
+		"ChannelID": "IPC/mcpManagement",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -36638,7 +36638,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/mcpManagement",
+		"ChannelID": "IPC/mcpManagement",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -36666,7 +36666,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/mcpManagement",
+		"ChannelID": "IPC/mcpManagement",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -36694,7 +36694,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/mcpManagement",
+		"ChannelID": "IPC/mcpManagement",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -36722,7 +36722,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/mcpManagement",
+		"ChannelID": "IPC/mcpManagement",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -36750,7 +36750,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/mcpWorkbenchManagement",
+		"ChannelID": "IPC/mcpWorkbenchManagement",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -36778,7 +36778,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/mcpWorkbenchManagement",
+		"ChannelID": "IPC/mcpWorkbenchManagement",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -36806,7 +36806,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/mcpWorkbenchManagement",
+		"ChannelID": "IPC/mcpWorkbenchManagement",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -36834,7 +36834,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/mcpWorkbenchManagement",
+		"ChannelID": "IPC/mcpWorkbenchManagement",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -36862,7 +36862,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/mcpGalleryManifest",
+		"ChannelID": "IPC/mcpGalleryManifest",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -36890,7 +36890,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/mcpGalleryManifest",
+		"ChannelID": "IPC/mcpGalleryManifest",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -36918,7 +36918,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/NativeMcpDiscoveryHelper",
+		"ChannelID": "IPC/NativeMcpDiscoveryHelper",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -36946,7 +36946,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/webview",
+		"ChannelID": "IPC/webview",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -36974,7 +36974,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/webview",
+		"ChannelID": "IPC/webview",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -37002,7 +37002,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/webview",
+		"ChannelID": "IPC/webview",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -37030,7 +37030,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/webview",
+		"ChannelID": "IPC/webview",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -37058,7 +37058,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/profileStorageListener",
+		"ChannelID": "IPC/profileStorageListener",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -37086,7 +37086,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/checksum",
+		"ChannelID": "IPC/checksum",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -37118,7 +37118,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "log"
 		},
-		"ChannelId": "IPC/telemetryAppender",
+		"ChannelID": "IPC/telemetryAppender",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -37150,7 +37150,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "flush"
 		},
-		"ChannelId": "IPC/telemetryAppender",
+		"ChannelID": "IPC/telemetryAppender",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -37182,7 +37182,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "publicLog"
 		},
-		"ChannelId": "IPC/customEndpointTelemetry",
+		"ChannelID": "IPC/customEndpointTelemetry",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -37210,7 +37210,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/customEndpointTelemetry",
+		"ChannelID": "IPC/customEndpointTelemetry",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -37238,7 +37238,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/test",
+		"ChannelID": "IPC/test",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -37266,7 +37266,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/test",
+		"ChannelID": "IPC/test",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -37294,7 +37294,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/test",
+		"ChannelID": "IPC/test",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -37322,7 +37322,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/browserViewGroup",
+		"ChannelID": "IPC/browserViewGroup",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -37350,7 +37350,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/extensionGalleryManifest",
+		"ChannelID": "IPC/extensionGalleryManifest",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -37378,7 +37378,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/v8InspectProfiling",
+		"ChannelID": "IPC/v8InspectProfiling",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -37406,7 +37406,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/v8InspectProfiling",
+		"ChannelID": "IPC/v8InspectProfiling",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -37434,7 +37434,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/diagnostics",
+		"ChannelID": "IPC/diagnostics",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -37462,7 +37462,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/diagnostics",
+		"ChannelID": "IPC/diagnostics",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -37490,7 +37490,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/diagnostics",
+		"ChannelID": "IPC/diagnostics",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -37518,7 +37518,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/diagnostics",
+		"ChannelID": "IPC/diagnostics",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -37546,7 +37546,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/diagnostics",
+		"ChannelID": "IPC/diagnostics",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -37574,7 +37574,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/languagePacks",
+		"ChannelID": "IPC/languagePacks",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -37602,7 +37602,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/languagePacks",
+		"ChannelID": "IPC/languagePacks",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -37630,7 +37630,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/languagePacks",
+		"ChannelID": "IPC/languagePacks",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -37658,7 +37658,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/extensionTipsService",
+		"ChannelID": "IPC/extensionTipsService",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -37686,7 +37686,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/extensionTipsService",
+		"ChannelID": "IPC/extensionTipsService",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -37714,7 +37714,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/extensionTipsService",
+		"ChannelID": "IPC/extensionTipsService",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -37742,7 +37742,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/extensionTipsService",
+		"ChannelID": "IPC/extensionTipsService",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -37770,7 +37770,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/extensionTipsService",
+		"ChannelID": "IPC/extensionTipsService",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -37798,7 +37798,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/languageDetection",
+		"ChannelID": "IPC/languageDetection",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -37826,7 +37826,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/languageDetection",
+		"ChannelID": "IPC/languageDetection",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -37854,7 +37854,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/userDataSyncUtil",
+		"ChannelID": "IPC/userDataSyncUtil",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -37882,7 +37882,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/userDataSyncUtil",
+		"ChannelID": "IPC/userDataSyncUtil",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -37910,7 +37910,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/userDataSyncUtil",
+		"ChannelID": "IPC/userDataSyncUtil",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -37938,7 +37938,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/sharedWebContentExtractor",
+		"ChannelID": "IPC/sharedWebContentExtractor",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -37966,7 +37966,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/userDataSync",
+		"ChannelID": "IPC/userDataSync",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -37994,7 +37994,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/userDataSyncAccount",
+		"ChannelID": "IPC/userDataSyncAccount",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -38022,7 +38022,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/userDataSyncStoreManagement",
+		"ChannelID": "IPC/userDataSyncStoreManagement",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -38050,7 +38050,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/userDataAutoSync",
+		"ChannelID": "IPC/userDataAutoSync",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -38078,7 +38078,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/userDataSyncMachines",
+		"ChannelID": "IPC/userDataSyncMachines",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -38106,7 +38106,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/IUserDataSyncResourceProviderService",
+		"ChannelID": "IPC/IUserDataSyncResourceProviderService",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -38134,7 +38134,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/utilityProcessWorker",
+		"ChannelID": "IPC/utilityProcessWorker",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -38162,7 +38162,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/utilityProcessWorker",
+		"ChannelID": "IPC/utilityProcessWorker",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -38190,7 +38190,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/process",
+		"ChannelID": "IPC/process",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -38218,7 +38218,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/process",
+		"ChannelID": "IPC/process",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -38246,7 +38246,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/remoteTunnel",
+		"ChannelID": "IPC/remoteTunnel",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -38274,7 +38274,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/remoteTunnel",
+		"ChannelID": "IPC/remoteTunnel",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -38302,7 +38302,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/playwright",
+		"ChannelID": "IPC/playwright",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -38330,7 +38330,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/playwright",
+		"ChannelID": "IPC/playwright",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -38358,7 +38358,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/policy",
+		"ChannelID": "IPC/policy",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -38386,7 +38386,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/policy",
+		"ChannelID": "IPC/policy",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -38414,7 +38414,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/MountainIPCInvoke",
+		"ChannelID": "IPC/MountainIPCInvoke",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -38442,7 +38442,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/extensions",
+		"ChannelID": "IPC/extensions",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -38470,7 +38470,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/extensions",
+		"ChannelID": "IPC/extensions",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -38498,7 +38498,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/search",
+		"ChannelID": "IPC/search",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -38526,7 +38526,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/search",
+		"ChannelID": "IPC/search",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -38554,7 +38554,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/search",
+		"ChannelID": "IPC/search",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -38582,7 +38582,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/search",
+		"ChannelID": "IPC/search",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -38610,7 +38610,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/search",
+		"ChannelID": "IPC/search",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -38638,7 +38638,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/workspaces",
+		"ChannelID": "IPC/workspaces",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -38666,7 +38666,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/extensionHostStarter",
+		"ChannelID": "IPC/extensionHostStarter",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -38694,7 +38694,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "ExtensionManagement::ExtensionHost::StarterGetExitInfo",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/extensionHostStarter",
+		"ChannelID": "IPC/extensionHostStarter",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -38722,7 +38722,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "ExtensionManagement::ExtensionHost::StarterKill",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/extensionHostStarter",
+		"ChannelID": "IPC/extensionHostStarter",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -38750,7 +38750,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "ExtensionManagement::ExtensionHost::StarterStart",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/extensionHostStarter",
+		"ChannelID": "IPC/extensionHostStarter",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -38778,7 +38778,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "ExtensionManagement::ExtensionHost::StarterWaitForExit::Fn",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/extensionHostStarter",
+		"ChannelID": "IPC/extensionHostStarter",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -38806,7 +38806,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -38834,7 +38834,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -38862,7 +38862,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -38890,7 +38890,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -38918,7 +38918,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Native::Terminal::LocalPTY::LocalPTYCreateProcess",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -38946,7 +38946,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -38978,7 +38978,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "WindowUI",
 			"Method": "dispose"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -39006,7 +39006,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Native::Terminal::LocalPTY::LocalPTYFreePortKillProcess",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -39034,7 +39034,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -39062,7 +39062,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -39090,7 +39090,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -39118,7 +39118,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Native::Terminal::LocalPTY::LocalPTYGetEnvironment",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -39146,7 +39146,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -39174,7 +39174,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -39202,7 +39202,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -39230,7 +39230,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Native::Terminal::LocalPTY::LocalPTYGetProfiles",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -39258,7 +39258,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -39286,7 +39286,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -39314,7 +39314,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -39346,7 +39346,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "WindowUI",
 			"Method": "input"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -39374,7 +39374,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -39402,7 +39402,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -39430,7 +39430,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -39458,7 +39458,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -39486,7 +39486,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -39514,7 +39514,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -39542,7 +39542,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -39570,7 +39570,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Native::Terminal::LocalPTY::LocalPTYResize",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -39598,7 +39598,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -39626,7 +39626,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -39654,7 +39654,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -39682,7 +39682,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -39710,7 +39710,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -39738,7 +39738,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -39766,7 +39766,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -39794,7 +39794,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -39822,7 +39822,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -39850,7 +39850,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -39878,7 +39878,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -39906,7 +39906,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -39934,7 +39934,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -39962,7 +39962,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -39990,7 +39990,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -40018,7 +40018,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/localPty",
+		"ChannelID": "IPC/localPty",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -40046,7 +40046,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Native::NativeHost::Host::Process::Exit",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -40074,7 +40074,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Native::NativeHost::Shell::Port::FindFreePort",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -40102,7 +40102,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Native::NativeHost::Window::Chrome::FocusWindow",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -40130,7 +40130,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -40162,7 +40162,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "getCurrentThermalState"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -40190,7 +40190,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -40218,7 +40218,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -40246,7 +40246,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -40274,7 +40274,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -40302,7 +40302,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -40330,7 +40330,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -40362,7 +40362,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "getSystemIdleState"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -40394,7 +40394,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "getSystemIdleTime"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -40422,7 +40422,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -40450,7 +40450,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Native::NativeHost::Window::Chrome::GetWindows",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -40478,7 +40478,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -40506,7 +40506,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Native::NativeHost::Host::Info::HasWSLFeatureInstalled",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -40534,7 +40534,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Native::NativeHost::Shell::Install::InstallShellCommand::Dispatch::Fn",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -40562,7 +40562,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -40590,7 +40590,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Native::NativeHost::Window::Geometry::IsFullscreen",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -40618,7 +40618,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Native::NativeHost::Window::Geometry::IsMaximized",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -40650,7 +40650,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "isOnBatteryPower"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -40678,7 +40678,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Native::NativeHost::Shell::Port::IsPortFree",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -40710,7 +40710,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "isPowerSaveBlockerStarted"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -40738,7 +40738,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Native::NativeHost::Host::Info::IsRunningUnderARM64Translation",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -40766,7 +40766,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -40794,7 +40794,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Native::NativeHost::Host::Process::KillProcess",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -40826,7 +40826,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "Workspace",
 			"Method": "loadCertificates"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -40858,7 +40858,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "Workspace",
 			"Method": "lookupAuthorization"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -40890,7 +40890,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Domain": "Workspace",
 			"Method": "lookupKerberosAuthorization"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -40918,7 +40918,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Native::NativeHost::Window::Geometry::MaximizeWindow",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -40946,7 +40946,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -40974,7 +40974,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Native::NativeHost::Window::Geometry::MinimizeWindow",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -41002,7 +41002,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"Module": "Native::NativeHost::Shell::Open::MoveItemToTrash",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -41033,7 +41033,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -41061,7 +41061,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -41089,7 +41089,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -41117,7 +41117,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -41145,7 +41145,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Native::NativeHost::Window::Chrome::OnDidChangeMaximizeState",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -41173,7 +41173,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -41201,7 +41201,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Native::NativeHost::Window::Chrome::OpenAuxiliaryWindow::Fn",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -41229,7 +41229,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Native::NativeHost::Shell::Open::OpenDevTools",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -41257,7 +41257,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -41285,7 +41285,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Native::NativeHost::Shell::Open::OpenExternal::Dispatch::Fn",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -41313,7 +41313,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -41341,7 +41341,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -41369,7 +41369,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -41397,7 +41397,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -41425,7 +41425,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Native::NativeHost::Window::Geometry::PositionWindow",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -41453,7 +41453,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Native::NativeHost::Host::Process::Quit",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -41481,7 +41481,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -41509,7 +41509,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -41537,7 +41537,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -41565,7 +41565,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -41593,7 +41593,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Native::NativeHost::Host::Process::Relaunch",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -41621,7 +41621,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Native::NativeHost::Host::Process::Reload::Fn",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -41653,7 +41653,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Domain": "Workspace",
 			"Method": "resolveProxy"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -41681,7 +41681,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -41709,7 +41709,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -41737,7 +41737,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Native::NativeHost::Window::Chrome::SetDocumentEdited",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -41765,7 +41765,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Native::NativeHost::Window::Geometry::SetMinimumSize",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -41793,7 +41793,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Native::NativeHost::Window::Chrome::SetRepresentedFilename",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -41825,7 +41825,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Domain": "Webview",
 			"Method": "$setTitle"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -41853,7 +41853,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Native::NativeHost::Window::Chrome::SetWindowAlwaysOnTop",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -41881,7 +41881,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Native::NativeHost::Shell::Open::ShowItemInFolder",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -41909,7 +41909,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Native::NativeHost::Shell::Dialog::ShowMessageBox",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -41937,7 +41937,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -41969,7 +41969,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Domain": "UserInterface",
 			"Method": "showOpenDialog"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -41997,7 +41997,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -42029,7 +42029,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Domain": "UserInterface",
 			"Method": "showSaveDialog"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -42061,7 +42061,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "startPowerSaveBlocker"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -42093,7 +42093,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "stopPowerSaveBlocker"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -42121,7 +42121,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Native::NativeHost::Shell::Open::ToggleDevTools",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -42149,7 +42149,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Native::NativeHost::Window::Geometry::ToggleFullScreen",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -42177,7 +42177,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Native::NativeHost::Window::Chrome::ToggleWindowAlwaysOnTop",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -42205,7 +42205,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -42233,7 +42233,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -42261,7 +42261,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Native::NativeHost::Shell::Install::UninstallShellCommand::Fn",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -42289,7 +42289,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Native::NativeHost::Window::Geometry::UnmaximizeWindow",
 			"Function": "Fn"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -42317,7 +42317,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -42345,7 +42345,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -42373,7 +42373,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -42401,7 +42401,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -42429,7 +42429,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -42457,7 +42457,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/nativeHost",
+		"ChannelID": "IPC/nativeHost",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -42485,7 +42485,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/terminal",
+		"ChannelID": "IPC/terminal",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -42513,7 +42513,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/text",
+		"ChannelID": "IPC/text",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -42541,7 +42541,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"Module": "Unhandled",
 			"Function": "Unhandled"
 		},
-		"ChannelId": "IPC/url",
+		"ChannelID": "IPC/url",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -50568,7 +50568,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptActiveColorTheme"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -50596,7 +50596,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptConfigurationChanged"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -50624,7 +50624,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptDebugSessionNameChanged"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -50652,7 +50652,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptDefaultProfile"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -50680,7 +50680,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptDiagnosticsChanged"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -50708,7 +50708,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptDidCreateFiles"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -50736,7 +50736,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptDidDeleteFiles"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -50764,7 +50764,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptDidExecuteCommand"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -50792,7 +50792,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptDidRenameFiles"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -50820,7 +50820,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptDirtyStateChanged"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -50848,7 +50848,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptDocumentAndEditorsDelta"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -50876,7 +50876,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptEditorTabModel"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -50904,7 +50904,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptEditorViewColumns"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -50932,7 +50932,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptEditorVisibleRangesChanged"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -50960,7 +50960,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptEmbeddingModels"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -50988,7 +50988,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptEncodingChanged"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -51016,7 +51016,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptExecutedTerminalCommand"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -51044,7 +51044,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptInlineCompletionsUnificationState"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -51072,7 +51072,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptKernelMessageFromRenderer"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -51100,7 +51100,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptLanguageIds"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -51128,7 +51128,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptLinkPresentation"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -51156,7 +51156,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptLinkPresentationRules"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -51184,7 +51184,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptMarkersChange"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -51212,7 +51212,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptModelAdded"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -51240,7 +51240,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptModelChanged"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -51268,7 +51268,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptModelLanguageChanged"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -51296,7 +51296,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptModelRemoved"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -51324,7 +51324,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptModelSaved"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -51352,7 +51352,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptNotebookAssociation"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -51380,7 +51380,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptProcessAckDataEvent"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -51408,7 +51408,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptProcessInput"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -51436,7 +51436,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptProcessRequestCwd"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -51464,7 +51464,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptProcessRequestInitialCwd"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -51492,7 +51492,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptProcessRequestLatency"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -51520,7 +51520,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptProcessResize"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -51548,7 +51548,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptProcessShutdown"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -51576,7 +51576,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptReadonlyStateChanged"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -51604,7 +51604,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptSourceControlDiffInformation"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -51632,7 +51632,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptStaticEntries"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -51660,7 +51660,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptSyntaxHighlightingThemeChanged"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -51688,7 +51688,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptTabGroupUpdate"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -51716,7 +51716,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptTabOperation"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -51744,7 +51744,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptTabsChanged"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -51772,7 +51772,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptTerminalClosed"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -51800,7 +51800,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptTerminalCwdChange"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -51828,7 +51828,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptTerminalDimensions"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -51856,7 +51856,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptTerminalInteraction"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -51884,7 +51884,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptTerminalMaximumDimensions"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -51912,7 +51912,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptTerminalOpened"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -51940,7 +51940,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptTerminalProcessData"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -51968,7 +51968,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptTerminalProcessExit"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -51996,7 +51996,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptTerminalProcessId"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -52024,7 +52024,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptTerminalSelection"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -52052,7 +52052,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptTerminalShellExecutionEnd"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -52080,7 +52080,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptTerminalShellExecutionStart"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -52108,7 +52108,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptTerminalShellIntegrationActivated"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -52136,7 +52136,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptTerminalStateChanged"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -52164,7 +52164,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptTextEditorDiffInformationChanged"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -52192,7 +52192,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptTextEditorOptionsChanged"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -52220,7 +52220,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptTextEditorViewColumnChanged"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -52248,7 +52248,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptValue"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -52276,7 +52276,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptVisibleEditorsChanged"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -52304,7 +52304,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptVisibleRangesChanged"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -52332,7 +52332,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptWorkspaceData"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -52360,7 +52360,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$acceptWorkspaceFolderLocations"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -52388,7 +52388,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$activate"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -52416,7 +52416,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$activateByEvent"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -52448,7 +52448,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "Terminal",
 			"Method": "$terminal:activateLink"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -52476,7 +52476,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$canOpenUri"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -52504,7 +52504,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$cancelCells"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -52532,7 +52532,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$captureCustomTextEditorViewState"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -52560,7 +52560,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$changeCheckboxState"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -52588,7 +52588,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$clearCache"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -52616,7 +52616,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$closeTerminal"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -52648,7 +52648,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "closeTunnel"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -52676,7 +52676,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$createCommentThreadTemplate"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -52708,7 +52708,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "Terminal",
 			"Method": "$terminal:createContributedProfileTerminal"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -52740,7 +52740,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "createLinkPresentationWatcher"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -52768,7 +52768,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$createSession"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -52796,7 +52796,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$createSessionFromChallenges"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -52824,7 +52824,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$cwdChange"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -52856,7 +52856,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "deleteCommentThread"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -52884,7 +52884,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$deltaExtensions"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -52912,7 +52912,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$deltaWorkSpaceFolders"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -52940,7 +52940,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$disposeCustomTextEditorNavigation"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -52972,7 +52972,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "disposeLinkPresentationWatcher"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -53000,7 +53000,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$enableExtensionHostSearch"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -53028,7 +53028,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$executeCells"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -53060,7 +53060,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "SCM",
 			"Method": "$scm:executeResourceCommand"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -53088,7 +53088,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$expandEnvironmentVariables"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -53116,7 +53116,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$extensionTestsExecute"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -53144,7 +53144,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$fileWatcher:event"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -53172,7 +53172,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$findExecutable"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -53200,7 +53200,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$freeInlineCompletionsList"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -53228,7 +53228,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$getAIName"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -53256,7 +53256,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$getChildren"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -53284,7 +53284,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$getSessions"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -53312,7 +53312,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$getSessionsFromChallenges"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -53340,7 +53340,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$handleInlineCompletionDidShow"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -53368,7 +53368,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$handleInlineCompletionEndOfLifetime"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -53396,7 +53396,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$handleInlineCompletionPartialAccept"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -53424,7 +53424,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$handleInlineCompletionRejection"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -53452,7 +53452,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$handleInlineCompletionSetCurrentModelId"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -53480,7 +53480,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$handleInlineCompletionSetProviderOption"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -53508,7 +53508,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$handleTextSearchResult"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -53536,7 +53536,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$hasResolve"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -53564,7 +53564,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$initEnvironmentVariableCollections"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -53592,7 +53592,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$initializeConfiguration"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -53620,7 +53620,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$initializeTelemetryLevel"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -53648,7 +53648,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$jsonTasksSupported"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -53676,7 +53676,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$onDidChangeActiveNativeWindowHandle"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -53704,7 +53704,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$onDidChangeAuthenticationSessions"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -53732,7 +53732,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$onDidChangeBreakpoints"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -53760,7 +53760,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$onDidChangeDynamicAuthProviderTokens"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -53788,7 +53788,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$onDidChangeMcpServerDefinitions"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -53816,7 +53816,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$onDidChangeOnBatteryPower"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -53844,7 +53844,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$onDidChangePassword"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -53872,7 +53872,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$onDidChangeSpeedLimit"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -53900,7 +53900,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$onDidChangeTelemetryLevel"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -53928,7 +53928,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$onDidChangeThermalState"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -53956,7 +53956,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$onDidChangeWindowActive"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -53984,7 +53984,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$onDidChangeWindowFocus"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -54012,7 +54012,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$onDidChangeWorkspaceTrustedFolders"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -54040,7 +54040,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$onDidDispose"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -54068,7 +54068,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$onDidEndTaskProblemMatchers"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -54096,7 +54096,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$onDidGrantWorkspaceTrust"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -54124,7 +54124,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$onDidLockScreen"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -54152,7 +54152,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$onDidReceiveData"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -54184,7 +54184,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "onDidReceiveMessage"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -54212,7 +54212,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$onDidResume"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -54240,7 +54240,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$onDidStartTaskProblemMatchers"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -54268,7 +54268,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$onDidSuspend"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -54296,7 +54296,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$onDidTunnelsChange"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -54324,7 +54324,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$onDidUnlockScreen"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -54352,7 +54352,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$onDidUnregisterAuthenticationProvider"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -54380,7 +54380,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$onFileEvent"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -54412,7 +54412,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "SCM",
 			"Method": "$scm:onInputBoxValueChange"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -54440,7 +54440,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$onMessage"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -54468,7 +54468,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$onMissingCsp"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -54496,7 +54496,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$onWillRunFileOperation"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -54524,7 +54524,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$onWillShutdown"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -54556,7 +54556,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "WindowUI",
 			"Method": "Window.OpenUri"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -54584,7 +54584,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$postRendererMessage"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -54616,7 +54616,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "prepareCallHierarchy"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -54644,7 +54644,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$prepareCallHierarchyItems"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -54676,7 +54676,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "prepareDocumentPaste"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -54708,7 +54708,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "prepareTypeHierarchy"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -54736,7 +54736,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$prepareTypeHierarchyItems"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -54764,7 +54764,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$provideAITextSearchResults"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -54796,7 +54796,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideCallHierarchyIncomingCalls"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -54828,7 +54828,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideCallHierarchyOutgoingCalls"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -54856,7 +54856,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$provideCanonicalUri"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -54888,7 +54888,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideCodeActions"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -54920,7 +54920,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideCodeLenses"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -54952,7 +54952,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideColorPresentations"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -54980,7 +54980,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$provideCommentingRanges"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -55012,7 +55012,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideCompletionItems"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -55044,7 +55044,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideDeclaration"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -55076,7 +55076,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideDefinition"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -55108,7 +55108,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideDocumentColors"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -55140,7 +55140,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideDocumentFormattingEdits"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -55172,7 +55172,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideDocumentHighlights"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -55204,7 +55204,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideDocumentLinks"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -55236,7 +55236,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideDocumentOnDropEdits"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -55268,7 +55268,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideDocumentRangeFormattingEdits"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -55300,7 +55300,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideDocumentRangeSemanticTokens"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -55332,7 +55332,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideDocumentRangesFormattingEdits"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -55364,7 +55364,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideDocumentSemanticTokens"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -55396,7 +55396,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideDocumentSymbols"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -55428,7 +55428,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideEvaluatableExpression"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -55456,7 +55456,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$provideFileDecoration"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -55484,7 +55484,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$provideFileSearchResults"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -55516,7 +55516,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideFoldingRanges"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -55548,7 +55548,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideHover"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -55580,7 +55580,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideImplementation"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -55612,7 +55612,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideInlayHints"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -55640,7 +55640,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$provideInlineCompletions"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -55672,7 +55672,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideInlineValues"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -55700,7 +55700,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$provideKernelSourceActions"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -55732,7 +55732,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideLinkedEditingRanges"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -55764,7 +55764,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "Terminal",
 			"Method": "$terminal:provideLinks"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -55796,7 +55796,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideMultiDocumentHighlights"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -55831,7 +55831,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideNewSymbolNames"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -55863,7 +55863,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideOnTypeFormattingEdits"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -55895,7 +55895,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "providePasteEdits"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -55927,7 +55927,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideReferences"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -55959,7 +55959,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideRenameEdits"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -55991,7 +55991,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideSelectionRanges"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -56019,7 +56019,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$provideShare"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -56051,7 +56051,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideSignatureHelp"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -56083,7 +56083,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideStructuralDiff"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -56115,7 +56115,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Domain": "Terminal",
 			"Method": "$terminal:provideTerminalCompletions"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -56147,7 +56147,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Domain": "Terminal",
 			"Method": "$terminal:provideTerminalQuickFixes"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -56175,7 +56175,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$provideTextDocumentContent"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -56203,7 +56203,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$provideTextSearchResults"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -56231,7 +56231,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$provideTreeChildren"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -56263,7 +56263,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideTypeDefinition"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -56295,7 +56295,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideTypeHierarchySubtypes"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -56327,7 +56327,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideTypeHierarchySupertypes"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -56355,7 +56355,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$provideVariables"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -56387,7 +56387,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideWorkspaceSymbols"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -56415,7 +56415,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$readProfile"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -56443,7 +56443,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$registerCandidateFinder"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -56471,7 +56471,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$registerDynamicAuthProvider"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -56499,7 +56499,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$registerXaaAuthProvider"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -56527,7 +56527,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$releaseCallHierarchy"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -56555,7 +56555,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$releaseCodeActions"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -56583,7 +56583,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$releaseCodeLenses"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -56611,7 +56611,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$releaseCompletionItems"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -56639,7 +56639,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$releaseCustomTextEditorViewState"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -56667,7 +56667,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$releaseDocumentLinks"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -56695,7 +56695,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$releaseDocumentOnDropEdits"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -56723,7 +56723,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$releaseDocumentSemanticTokens"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -56751,7 +56751,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$releaseHover"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -56779,7 +56779,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$releaseInlayHints"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -56807,7 +56807,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$releasePasteEdits"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -56835,7 +56835,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$releaseSignatureHelp"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -56863,7 +56863,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$releaseTypeHierarchy"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -56891,7 +56891,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$releaseWorkspaceSymbols"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -56923,7 +56923,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Domain": "Authentication",
 			"Method": "removeSession"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -56951,7 +56951,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$resolveCodeAction"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -56979,7 +56979,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$resolveCodeLens"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -57007,7 +57007,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$resolveCompletionItem"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -57035,7 +57035,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$resolveCustomTextEditorNavigation"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -57063,7 +57063,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$resolveDocumentLink"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -57091,7 +57091,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$resolveDropEdit"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -57119,7 +57119,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$resolveInlayHint"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -57147,7 +57147,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$resolveMcpLaunch"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -57175,7 +57175,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$resolveMcpPolicyVariables"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -57203,7 +57203,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$resolvePasteEdit"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -57231,7 +57231,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$resolveRenameLocation"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -57259,7 +57259,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$resolveTask"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -57287,7 +57287,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$resolveVariables"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -57315,7 +57315,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$resolveWorkspaceSymbol"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -57343,7 +57343,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$restoreCustomTextEditorViewState"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -57371,7 +57371,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$revealCustomEditorOutlineSymbol"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -57399,7 +57399,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$revealCustomTextEditorRange"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -57427,7 +57427,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$saveNotebook"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -57455,7 +57455,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$saveProfile"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -57483,7 +57483,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$searchInNotebooks"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -57511,7 +57511,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$sendMessage"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -57539,7 +57539,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$setActiveComment"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -57567,7 +57567,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$setLogLevel"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -57599,7 +57599,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Domain": "SCM",
 			"Method": "$scm:setSelectedSourceControl"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -57627,7 +57627,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$setVisibleChannel"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -57655,7 +57655,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$setWordDefinitions"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -57683,7 +57683,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$shellEnvChange"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -57711,7 +57711,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$shellExecutionData"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -57739,7 +57739,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$shellExecutionEnd"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -57767,7 +57767,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$shellExecutionStart"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -57795,7 +57795,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$shellIntegrationChange"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -57823,7 +57823,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$shutdown"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -57851,7 +57851,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$startExtensionTerminal"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -57879,7 +57879,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$startMcp"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -57907,7 +57907,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$startSearch"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -57935,7 +57935,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$stopMcp"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -57963,7 +57963,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$substituteVariables"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -57991,7 +57991,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$supportsAutomaticNewSymbolNamesTriggerKind"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -58019,7 +58019,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$test_down"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -58047,7 +58047,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$test_latency"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -58075,7 +58075,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$test_up"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -58103,7 +58103,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$toggleReaction"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -58131,7 +58131,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$treeView:checkboxChanged"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -58159,7 +58159,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$treeView:collapseElement"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -58187,7 +58187,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$treeView:expandElement"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -58215,7 +58215,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$treeView:selectionChanged"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -58243,7 +58243,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$treeView:visibilityChanged"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -58275,7 +58275,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "updateCommentThread"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -58303,7 +58303,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$updateCommentThreadTemplate"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -58331,7 +58331,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "$waitForInitialCollectionProviders"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -58359,7 +58359,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostAiEmbeddingVector$provideAiEmbeddingVector"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -58387,7 +58387,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostAiRelatedInformation$provideAiRelatedInformation"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -58415,7 +58415,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostAiSettingsSearch$startSearch"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -58443,7 +58443,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostAuthentication$createSession"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -58471,7 +58471,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostAuthentication$createSessionFromChallenges"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -58499,7 +58499,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostAuthentication$getAccounts"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -58527,7 +58527,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostAuthentication$getSession"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -58555,7 +58555,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostAuthentication$getSessions"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -58583,7 +58583,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostAuthentication$getSessionsFromChallenges"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -58611,7 +58611,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostAuthentication$onDidChangeDynamicAuthProviderTokens"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -58639,7 +58639,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostAuthentication$onDidUnregisterAuthenticationProvider"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -58667,7 +58667,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostAuthentication$registerDynamicAuthProvider"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -58695,7 +58695,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostAuthentication$registerXaaAuthProvider"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -58723,7 +58723,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostAuthentication$removeSession"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -58751,7 +58751,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostBrowsers$onCDPSessionClosed"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -58779,7 +58779,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostBrowsers$onCDPSessionMessage"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -58807,7 +58807,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostBrowsers$onDidChangeActiveBrowserTab"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -58835,7 +58835,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostBrowsers$onDidChangeBrowserTabState"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -58863,7 +58863,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostBrowsers$onDidCloseBrowserTab"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -58891,7 +58891,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostBrowsers$onDidOpenBrowserTab"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -58919,7 +58919,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostChatAgents2$onDidChangeCustomAgents"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -58947,7 +58947,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostChatAgents2$onDidChangeHooks"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -58975,7 +58975,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostChatAgents2$onDidChangeInstructions"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -59003,7 +59003,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostChatAgents2$onDidChangePlugins"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -59031,7 +59031,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostChatAgents2$onDidChangeSkills"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -59059,7 +59059,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostChatAgents2$onDidChangeSlashCommands"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -59087,7 +59087,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostChatAgents2$providePromptFiles"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -59115,7 +59115,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostChatProvider$acceptResponseDone"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -59143,7 +59143,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostChatProvider$acceptResponsePart"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -59171,7 +59171,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostChatProvider$cancelLanguageModelChatRequest"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -59199,7 +59199,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostChatProvider$isFileIgnored"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -59227,7 +59227,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostChatProvider$onChatModelsChange"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -59255,7 +59255,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostChatProvider$provideLanguageModelChatInfo"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -59283,7 +59283,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostChatProvider$providePromptFiles"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -59311,7 +59311,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostChatProvider$provideTokenLength"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -59339,7 +59339,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostChatProvider$startChatRequest"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -59367,7 +59367,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostChatProvider$updateModelAccesslist"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -59395,7 +59395,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostChatSkills$invokeTool"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -59423,7 +59423,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostCommands$ExecuteContributedCommand"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -59451,7 +59451,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostComments$createCommentThreadTemplate"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -59479,7 +59479,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostComments$deleteCommentThread"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -59507,7 +59507,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostComments$provideCommentingRanges"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -59535,7 +59535,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostComments$setActiveComment"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -59563,7 +59563,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostComments$toggleReaction"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -59591,7 +59591,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostComments$updateCommentThread"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -59619,7 +59619,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostComments$updateCommentThreadTemplate"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -59647,7 +59647,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostCustomEditors$backup"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -59675,7 +59675,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostCustomEditors$captureCustomTextEditorViewState"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -59703,7 +59703,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostCustomEditors$createCustomDocument"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -59731,7 +59731,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostCustomEditors$disposeCustomDocument"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -59759,7 +59759,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostCustomEditors$disposeCustomTextEditorNavigation"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -59787,7 +59787,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostCustomEditors$disposeEdits"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -59815,7 +59815,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostCustomEditors$onMoveCustomEditor"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -59843,7 +59843,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostCustomEditors$onSave"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -59871,7 +59871,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostCustomEditors$onSaveAs"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -59899,7 +59899,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostCustomEditors$onSaveCustomDocument"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -59927,7 +59927,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostCustomEditors$redo"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -59955,7 +59955,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostCustomEditors$releaseCustomTextEditorViewState"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -59983,7 +59983,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostCustomEditors$resolveCustomEditor"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -60011,7 +60011,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostCustomEditors$resolveCustomEditorInlineDiff"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -60039,7 +60039,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostCustomEditors$resolveCustomEditorOutline"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -60067,7 +60067,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostCustomEditors$resolveCustomEditorSideBySideDiff"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -60095,7 +60095,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostCustomEditors$resolveCustomTextEditorNavigation"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -60123,7 +60123,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostCustomEditors$restoreCustomTextEditorViewState"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -60151,7 +60151,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostCustomEditors$revealCustomEditorOutlineSymbol"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -60179,7 +60179,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostCustomEditors$revealCustomTextEditorRange"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -60207,7 +60207,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostCustomEditors$revert"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -60235,7 +60235,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostCustomEditors$undo"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -60263,7 +60263,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDataChannels$acceptLinkPresentation"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -60291,7 +60291,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDataChannels$acceptLinkPresentationRules"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -60319,7 +60319,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDataChannels$createLinkPresentationWatcher"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -60347,7 +60347,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDataChannels$disposeLinkPresentationWatcher"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -60375,7 +60375,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDataChannels$onDidReceiveData"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -60403,7 +60403,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDebug$createDebugAdapterDescriptor"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -60431,7 +60431,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDebug$onDidChangeActiveDebugSession"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -60459,7 +60459,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDebug$onDidReceiveDebugSessionCustomEvent"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -60487,7 +60487,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDebug$onDidStartDebugSession"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -60515,7 +60515,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDebug$onDidTerminateDebugSession"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -60543,7 +60543,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDebug$provideDebugConfigurations"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -60571,7 +60571,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDebug$resolveDebugConfiguration"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -60599,7 +60599,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDebug$resolveDebugConfigurationWithSubstitutedVariables"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -60627,7 +60627,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDebug$sendDAMessage"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -60655,7 +60655,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDebug$sendDAPRequest"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -60683,7 +60683,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDebug$startDASession"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -60711,7 +60711,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDebug$stopDASession"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -60739,7 +60739,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDebug$substituteVariables"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -60767,7 +60767,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDebugService$acceptBreakpointsDelta"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -60795,7 +60795,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDebugService$acceptDebugSessionActiveChanged"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -60823,7 +60823,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDebugService$acceptDebugSessionCustomEvent"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -60851,7 +60851,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDebugService$acceptDebugSessionNameChanged"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -60879,7 +60879,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDebugService$acceptDebugSessionStarted"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -60907,7 +60907,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDebugService$acceptDebugSessionStarted"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -60935,7 +60935,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDebugService$acceptDebugSessionTerminated"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -60963,7 +60963,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDebugService$acceptDebugSessionTerminated"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -60991,7 +60991,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDebugService$acceptStackFrameFocus"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -61019,7 +61019,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDebugService$acceptStackFrameFocus"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -61047,7 +61047,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDebugService$disposeDebugVisualizers"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -61075,7 +61075,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDebugService$disposeVisualizedTree"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -61103,7 +61103,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDebugService$editVisualizerTreeItem"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -61131,7 +61131,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDebugService$executeDebugVisualizerCommand"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -61159,7 +61159,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDebugService$getVisualizerTreeItem"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -61187,7 +61187,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDebugService$getVisualizerTreeItemChildren"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -61215,7 +61215,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDebugService$provideDebugVisualizers"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -61243,7 +61243,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDebugService$resolveDebugVisualizer"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -61271,7 +61271,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDebugService$sendDAMessage"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -61299,7 +61299,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDebugService$sendDAMessage"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -61327,7 +61327,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDocumentContentProviders$provideTextDocumentContent"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -61355,7 +61355,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDocuments$acceptDirtyStateChanged"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -61383,7 +61383,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDocuments$acceptEncodingChanged"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -61411,7 +61411,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDocuments$acceptModelLanguageChanged"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -61439,7 +61439,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDocuments$acceptReadonlyStateChanged"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -61467,7 +61467,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostDocumentsAndEditors$acceptDocumentsAndEditorsDelta"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -61495,7 +61495,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostEditorInsets$onDidDispose"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -61523,7 +61523,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostEditorInsets$onDidReceiveMessage"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -61551,7 +61551,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostEditorTabs$acceptEditorTabModel"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -61579,7 +61579,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostEditorTabs$acceptTabGroupUpdate"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -61607,7 +61607,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostEditorTabs$acceptTabOperation"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -61635,7 +61635,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostEditors$acceptEditorDiffInformation"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -61663,7 +61663,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostEditors$acceptEditorPositionData"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -61691,7 +61691,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostEditors$acceptEditorPropertiesChanged"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -61719,7 +61719,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostEditors$acceptEditorVisibleRangesChanged"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -61747,7 +61747,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostEmbeddings$acceptEmbeddingModels"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -61775,7 +61775,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostEmbeddings$provideEmbeddings"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -61803,7 +61803,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostFileSystemEventService$onWillRunFileOperation"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -61831,7 +61831,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostLanguageFeatures$acceptInlineCompletionsUnificationState"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -61859,7 +61859,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostLanguageFeatures$setWordDefinitions"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -61887,7 +61887,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostLanguageFeatures$supportsAutomaticNewSymbolNamesTriggerKind"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -61915,7 +61915,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostLanguageModelTools$countTokensForInvocation"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -61943,7 +61943,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostLanguageModelTools$handleToolStream"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -61971,7 +61971,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostLanguageModelTools$invokeTool"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -61999,7 +61999,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostLanguageModelTools$onDidChangeTools"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -62027,7 +62027,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostLanguageModelTools$prepareToolInvocation"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -62055,7 +62055,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostLanguages$acceptLanguageIds"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -62083,7 +62083,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostLanguages$acceptSyntaxHighlightingThemeChanged"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -62111,7 +62111,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostLogLevelServiceShape$setLogLevel"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -62139,7 +62139,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostLoggerService$setLogLevel"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -62167,7 +62167,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostMcp$expandEnvironmentVariables"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -62195,7 +62195,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostMcp$onDidChangeMcpServerDefinitions"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -62223,7 +62223,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostMcp$resolveMcpLaunch"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -62251,7 +62251,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostMcp$resolveMcpPolicyVariables"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -62279,7 +62279,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostMcp$sendMessage"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -62307,7 +62307,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostMcp$startMcp"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -62335,7 +62335,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostMcp$stopMcp"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -62363,7 +62363,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostMcp$substituteVariables"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -62391,7 +62391,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostMcp$waitForInitialCollectionProviders"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -62419,7 +62419,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostNotebook$acceptDocumentAndEditorsDelta"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -62447,7 +62447,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostNotebook$dataToNotebook"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -62475,7 +62475,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostNotebook$notebookToData"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -62503,7 +62503,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostNotebook$provideNotebookCellStatusBarItems"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -62531,7 +62531,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostNotebook$releaseNotebookCellStatusBarItems"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -62559,7 +62559,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostNotebook$saveNotebook"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -62587,7 +62587,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostNotebook$searchInNotebooks"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -62615,7 +62615,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostNotebookDocuments$acceptDirtyStateChanged"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -62643,7 +62643,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostNotebookDocuments$acceptModelChanged"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -62671,7 +62671,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostNotebookDocuments$acceptModelSaved"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -62699,7 +62699,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostNotebookEditors$acceptEditorPropertiesChanged"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -62727,7 +62727,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostNotebookEditors$acceptEditorViewColumns"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -62755,7 +62755,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostNotebookKernels$acceptKernelMessageFromRenderer"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -62783,7 +62783,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostNotebookKernels$acceptNotebookAssociation"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -62811,7 +62811,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostNotebookKernels$cancelCells"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -62839,7 +62839,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostNotebookKernels$executeCells"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -62867,7 +62867,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostNotebookKernels$provideKernelSourceActions"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -62895,7 +62895,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostNotebookKernels$provideVariables"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -62923,7 +62923,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostNotebookRenderers$postRendererMessage"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -62951,7 +62951,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostOutputService$setVisibleChannel"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -62979,7 +62979,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostPower$onDidChangeOnBatteryPower"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -63007,7 +63007,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostPower$onDidChangeSpeedLimit"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -63035,7 +63035,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostPower$onDidChangeThermalState"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -63063,7 +63063,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostPower$onDidLockScreen"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -63091,7 +63091,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostPower$onDidResume"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -63119,7 +63119,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostPower$onDidSuspend"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -63147,7 +63147,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostPower$onDidUnlockScreen"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -63175,7 +63175,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostPower$onWillShutdown"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -63203,7 +63203,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostProfileContentHandlers$readProfile"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -63231,7 +63231,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostProfileContentHandlers$saveProfile"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -63259,7 +63259,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostQuickDiff$acceptSourceControlDiffInformation"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -63287,7 +63287,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostQuickDiff$provideOriginalResource"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -63315,7 +63315,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostSCM$executeResourceCommand"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -63346,7 +63346,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostSCM$onInputBoxValueChange"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -63374,7 +63374,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostSCM$provideHistoryItemChanges"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -63402,7 +63402,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostSCM$provideHistoryItemRefs"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -63430,7 +63430,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostSCM$provideOriginalResource"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -63458,7 +63458,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostSCM$provideSecondaryOriginalResource"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -63486,7 +63486,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostSCM$resolveHistoryItem"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -63514,7 +63514,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostSCM$resolveHistoryItemChangeRangeChatContext"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -63542,7 +63542,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostSCM$resolveHistoryItemChatContext"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -63570,7 +63570,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostSCM$resolveHistoryItemRefsCommonAncestor"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -63598,7 +63598,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostSCM$setSelectedSourceControl"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -63626,7 +63626,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostSecretState$onDidChangePassword"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -63654,7 +63654,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostShare$provideShare"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -63682,7 +63682,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostStatusBar$ProvideStatusbarTooltip"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -63710,7 +63710,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostStatusBar$acceptStaticEntries"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -63738,7 +63738,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostStorage$acceptValue"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -63766,7 +63766,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTask$OnDidEndTask"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -63794,7 +63794,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTask$executeTask"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -63822,7 +63822,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTask$fetchTasks"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -63850,7 +63850,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTask$findExecutable"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -63878,7 +63878,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTask$getTaskExecution"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -63906,7 +63906,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTask$jsonTasksSupported"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -63934,7 +63934,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTask$onDidEndTask"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -63962,7 +63962,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTask$onDidEndTaskProblemMatchers"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -63990,7 +63990,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTask$onDidEndTaskProcess"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -64018,7 +64018,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTask$onDidStartTask"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -64046,7 +64046,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTask$onDidStartTaskProblemMatchers"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -64074,7 +64074,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTask$onDidStartTaskProcess"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -64102,7 +64102,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTask$onWillStartTask"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -64130,7 +64130,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTask$provideTasks"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -64158,7 +64158,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTask$resolveTask"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -64186,7 +64186,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTask$resolveVariables"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -64214,7 +64214,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTask$terminateTask"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -64242,7 +64242,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTaskService$OnDidEndTask"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -64270,7 +64270,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTaskService$executeTask"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -64298,7 +64298,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTaskService$fetchTasks"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -64326,7 +64326,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTaskService$findExecutable"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -64354,7 +64354,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTaskService$getTaskExecution"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -64382,7 +64382,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTaskService$jsonTasksSupported"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -64410,7 +64410,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTaskService$onDidEndTask"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -64438,7 +64438,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTaskService$onDidEndTaskProblemMatchers"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -64466,7 +64466,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTaskService$onDidEndTaskProcess"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -64494,7 +64494,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTaskService$onDidStartTask"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -64522,7 +64522,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTaskService$onDidStartTaskProblemMatchers"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -64550,7 +64550,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTaskService$onDidStartTaskProcess"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -64578,7 +64578,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTaskService$onWillStartTask"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -64606,7 +64606,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTaskService$resolveTask"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -64634,7 +64634,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTaskService$resolveVariables"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -64662,7 +64662,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTaskService$terminateTask"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -64690,7 +64690,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTelemetry$initializeTelemetryLevel"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -64718,7 +64718,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTelemetry$onDidChangeTelemetryLevel"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -64746,7 +64746,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTerminalService$acceptActiveTerminalChanged"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -64774,7 +64774,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTerminalService$acceptDefaultProfile"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -64802,7 +64802,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTerminalService$acceptDidExecuteCommand"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -64830,7 +64830,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTerminalService$acceptProcessAckDataEvent"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -64858,7 +64858,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTerminalService$acceptProcessInput"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -64886,7 +64886,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTerminalService$acceptProcessRequestCwd"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -64914,7 +64914,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTerminalService$acceptProcessRequestInitialCwd"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -64942,7 +64942,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTerminalService$acceptProcessRequestLatency"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -64970,7 +64970,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTerminalService$acceptProcessResize"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -64998,7 +64998,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTerminalService$acceptProcessShutdown"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -65026,7 +65026,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTerminalService$acceptTerminalClosed"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -65054,7 +65054,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTerminalService$acceptTerminalDimensions"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -65082,7 +65082,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTerminalService$acceptTerminalInteraction"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -65110,7 +65110,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTerminalService$acceptTerminalMaximumDimensions"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -65138,7 +65138,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTerminalService$acceptTerminalOpened"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -65166,7 +65166,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTerminalService$acceptTerminalProcessData"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -65194,7 +65194,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTerminalService$acceptTerminalProcessId"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -65222,7 +65222,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTerminalService$acceptTerminalSelection"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -65250,7 +65250,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTerminalService$acceptTerminalShellType"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -65278,7 +65278,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTerminalService$acceptTerminalTitleChange"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -65306,7 +65306,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTerminalService$activateLink"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -65334,7 +65334,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTerminalService$createContributedProfileTerminal"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -65362,7 +65362,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTerminalService$initEnvironmentVariableCollections"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -65390,7 +65390,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTerminalService$provideLinks"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -65418,7 +65418,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTerminalService$provideTerminalCompletions"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -65446,7 +65446,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTerminalService$provideTerminalQuickFixes"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -65474,7 +65474,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTerminalService$startExtensionTerminal"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -65502,7 +65502,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTerminalShellIntegration$closeTerminal"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -65530,7 +65530,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTerminalShellIntegration$cwdChange"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -65558,7 +65558,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTerminalShellIntegration$shellEnvChange"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -65586,7 +65586,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTerminalShellIntegration$shellExecutionData"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -65614,7 +65614,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTerminalShellIntegration$shellExecutionEnd"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -65642,7 +65642,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTerminalShellIntegration$shellExecutionStart"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -65670,7 +65670,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTerminalShellIntegration$shellIntegrationChange"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -65698,7 +65698,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTesting$acceptDiff"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -65726,7 +65726,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTesting$cancelExtensionTestRun"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -65754,7 +65754,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTesting$disposeRun"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -65782,7 +65782,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTesting$disposeTestFollowups"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -65810,7 +65810,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTesting$executeTestFollowup"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -65838,7 +65838,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTesting$getCoverageDetails"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -65866,7 +65866,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTesting$getTestsRelatedToCode"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -65894,7 +65894,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTesting$provideTestFollowups"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -65922,7 +65922,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTesting$publishTestResults"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -65950,7 +65950,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTesting$runControllerTests"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -65978,7 +65978,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTesting$runTests"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -66006,7 +66006,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTesting$setDefaultRunProfiles"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -66034,7 +66034,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTreeView$getChildren"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -66062,7 +66062,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTreeView$getTreeItem"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -66090,7 +66090,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTreeViews$changeCheckboxState"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -66118,7 +66118,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTreeViews$hasResolve"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -66146,7 +66146,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTunnelService$applyCandidateFilter"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -66174,7 +66174,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTunnelService$closeTunnel"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -66202,7 +66202,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTunnelService$forwardPort"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -66230,7 +66230,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTunnelService$onDidTunnelsChange"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -66258,7 +66258,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTunnelService$providePortAttributes"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -66286,7 +66286,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostTunnelService$registerCandidateFinder"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -66314,7 +66314,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostUriOpeners$canOpenUri"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -66342,7 +66342,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostUriOpeners$openUri"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -66370,7 +66370,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostWebviewPanels$deserializeWebviewPanel"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -66398,7 +66398,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostWebviews$onMissingCsp"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -66426,7 +66426,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostWindow$onDidChangeActiveNativeWindowHandle"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -66454,7 +66454,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostWindow$onDidChangeWindowActive"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -66482,7 +66482,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostWindow$onDidChangeWindowFocus"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -66510,7 +66510,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostWorkspace$acceptWorkspaceFolderLocations"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -66538,7 +66538,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostWorkspace$getEditSessionIdentifier"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -66566,7 +66566,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostWorkspace$handleTextSearchResult"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -66594,7 +66594,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostWorkspace$onDidChangeWorkspaceTrustedFolders"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -66622,7 +66622,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostWorkspace$onDidGrantWorkspaceTrust"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -66650,7 +66650,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostWorkspace$onWillCreateEditSessionIdentity"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -66678,7 +66678,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostWorkspace$provideCanonicalUri"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -66706,7 +66706,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostWorkspace$provideEditSessionIdentityMatch"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -66734,7 +66734,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "comments.createCommentThreadTemplate"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -66766,7 +66766,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "deleteCommentThread"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -66794,7 +66794,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "comments.provideCommentingRanges"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -66822,7 +66822,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "comments.setActiveComment"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -66850,7 +66850,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "comments.toggleReaction"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -66882,7 +66882,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "updateCommentThread"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -66910,7 +66910,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "comments.updateCommentThreadTemplate"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -66938,7 +66938,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "configuration.change"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -66966,7 +66966,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "configuration.changed"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -66994,7 +66994,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "dataChannels.onDidReceiveData"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -67022,7 +67022,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "debug.focusStackFrame"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -67050,7 +67050,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "decorations.provide"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -67078,7 +67078,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "document.willSave"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -67106,7 +67106,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "editorInsets.onDidDispose"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -67138,7 +67138,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "onDidReceiveMessage"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -67166,7 +67166,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "extensionHost.close"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -67194,7 +67194,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "extensionHost.reload"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -67222,7 +67222,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "fs.acceptProviderInfos"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -67250,7 +67250,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "fs.close"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -67278,7 +67278,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "fs.copy"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -67306,7 +67306,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "fs.delete"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -67334,7 +67334,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "fs.mkdir"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -67362,7 +67362,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "fs.open"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -67390,7 +67390,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "fs.read"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -67422,7 +67422,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "FileSystem",
 			"Method": "readFile"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -67450,7 +67450,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "fs.readdir"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -67478,7 +67478,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "fs.rename"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -67510,7 +67510,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "FileSystem",
 			"Method": "stat"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -67542,7 +67542,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "FileWatcher",
 			"Method": "unwatch"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -67574,7 +67574,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "FileWatcher",
 			"Method": "watch"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -67602,7 +67602,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "fs.write"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -67630,7 +67630,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "fs.writeFile"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -67658,7 +67658,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "notebook.cancelCells"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -67686,7 +67686,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "notebook.dataToNotebook"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -67714,7 +67714,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "notebook.executeCells"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -67742,7 +67742,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "notebook.notebookToData"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -67770,7 +67770,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "notebook.postRendererMessage"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -67798,7 +67798,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "notebook.provideKernelSourceActions"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -67826,7 +67826,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "notebook.provideNotebookCellStatusBarItems"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -67854,7 +67854,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "notebook.provideVariables"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -67882,7 +67882,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "notebook.releaseNotebookCellStatusBarItems"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -67910,7 +67910,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "notebook.saveNotebook"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -67938,7 +67938,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "notebook.searchInNotebooks"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -67966,7 +67966,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "profileContent.readProfile"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -67994,7 +67994,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "profileContent.saveProfile"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -68022,7 +68022,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "progress.cancel"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -68050,7 +68050,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "quickDiff.acceptSourceControlDiffInformation"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -68078,7 +68078,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "quickDiff.provideOriginalResource"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -68106,7 +68106,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "quickInput.onDidAccept"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -68134,7 +68134,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "quickInput.onDidChangeActive"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -68162,7 +68162,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "quickInput.onDidChangeSelection"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -68190,7 +68190,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "quickInput.onDidChangeValue"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -68218,7 +68218,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "quickInput.onDidHide"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -68246,7 +68246,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "quickInput.onDidTriggerButton"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -68274,7 +68274,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "quickInput.onDidTriggerItemButton"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -68302,7 +68302,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "quickInput.onItemSelected"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -68330,7 +68330,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "quickInput.poll"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -68358,7 +68358,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "quickInput.resolveInput"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -68386,7 +68386,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "quickInput.resolveShow"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -68414,7 +68414,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "quickInput.validate"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -68442,7 +68442,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "scm.provideArtifactGroups"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -68470,7 +68470,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "scm.provideArtifacts"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -68498,7 +68498,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "scm.provideHistoryItemChanges"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -68526,7 +68526,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "scm.provideHistoryItemRefs"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -68554,7 +68554,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "scm.provideHistoryItems"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -68582,7 +68582,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "scm.provideOriginalResource"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -68610,7 +68610,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "scm.provideSecondaryOriginalResource"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -68638,7 +68638,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "scm.resolveHistoryItem"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -68666,7 +68666,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "scm.resolveHistoryItemChangeRangeChatContext"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -68694,7 +68694,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "scm.resolveHistoryItemChatContext"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -68722,7 +68722,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "scm.resolveHistoryItemRefsCommonAncestor"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -68750,7 +68750,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "scm.validateInput"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -68778,7 +68778,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "search.clearCache"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -68806,7 +68806,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "search.enableExtensionHostSearch"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -68834,7 +68834,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "search.getAIName"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -68862,7 +68862,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "search.provideAITextSearchResults"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -68890,7 +68890,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "search.provideFileSearchResults"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -68918,7 +68918,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "search.provideTextSearchResults"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -68946,7 +68946,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "test.acceptDiff"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -68978,7 +68978,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "cancelExtensionTestRun"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -69006,7 +69006,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "test.configureRunProfile"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -69034,7 +69034,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "test.disposeRun"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -69062,7 +69062,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "test.disposeTestFollowups"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -69090,7 +69090,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "test.executeTestFollowup"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -69118,7 +69118,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "test.expandTest"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -69150,7 +69150,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "getCoverageDetails"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -69178,7 +69178,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "test.getRelatedCode"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -69206,7 +69206,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "test.getTestsRelatedToCode"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -69234,7 +69234,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "test.poll"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -69262,7 +69262,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "test.provideTestFollowups"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -69290,7 +69290,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "test.publishTestResults"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -69318,7 +69318,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "test.refreshTests"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -69350,7 +69350,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "runTests"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -69378,7 +69378,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "test.setDefaultRunProfiles"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -69406,7 +69406,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "test.startContinuousRun"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -69434,7 +69434,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "test.syncTests"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -69462,7 +69462,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "tree.handleDrag"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -69490,7 +69490,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "tree.handleDrop"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -69518,7 +69518,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "tree.releaseDragOperation"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -69546,7 +69546,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "tunnel.forwardPort"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -69574,7 +69574,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "uri.handle"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -69602,7 +69602,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "url:openExternal"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -69630,7 +69630,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "webview.deserialize"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -69662,7 +69662,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "Webview",
 			"Method": "webview.dispose"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -69690,7 +69690,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "webview.message"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -69718,7 +69718,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "webview.resolveView"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -69746,7 +69746,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "webview.viewState"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -69774,7 +69774,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "window.didChangeActiveTextEditor"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -69802,7 +69802,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Module": "Protocol/Reverse.ts",
 			"Function": "window.didChangeTextEditorSelection"
 		},
-		"ChannelId": "Reverse",
+		"ChannelID": "Reverse",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -69830,7 +69830,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerAiEmbeddingVectorProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadAiEmbeddingVectorShape",
+		"ChannelID": "ExtHostRPC/MainThreadAiEmbeddingVectorShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -69858,7 +69858,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "unregisterAiEmbeddingVectorProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadAiEmbeddingVectorShape",
+		"ChannelID": "ExtHostRPC/MainThreadAiEmbeddingVectorShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -69886,7 +69886,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "getAiRelatedInformation"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadAiRelatedInformationShape",
+		"ChannelID": "ExtHostRPC/MainThreadAiRelatedInformationShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -69914,7 +69914,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerAiRelatedInformationProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadAiRelatedInformationShape",
+		"ChannelID": "ExtHostRPC/MainThreadAiRelatedInformationShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -69942,7 +69942,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "unregisterAiRelatedInformationProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadAiRelatedInformationShape",
+		"ChannelID": "ExtHostRPC/MainThreadAiRelatedInformationShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -69970,7 +69970,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "handleSearchResult"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadAiSettingsSearchShape",
+		"ChannelID": "ExtHostRPC/MainThreadAiSettingsSearchShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -69998,7 +69998,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerAiSettingsSearchProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadAiSettingsSearchShape",
+		"ChannelID": "ExtHostRPC/MainThreadAiSettingsSearchShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -70026,7 +70026,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "unregisterAiSettingsSearchProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadAiSettingsSearchShape",
+		"ChannelID": "ExtHostRPC/MainThreadAiSettingsSearchShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -70054,7 +70054,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "Authentication",
 			"Method": "ensureProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadAuthenticationShape",
+		"ChannelID": "ExtHostRPC/MainThreadAuthenticationShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -70082,7 +70082,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "Authentication",
 			"Method": "Authentication.GetAccounts"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadAuthenticationShape",
+		"ChannelID": "ExtHostRPC/MainThreadAuthenticationShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -70110,7 +70110,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "Authentication",
 			"Method": "Authentication.GetSession"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadAuthenticationShape",
+		"ChannelID": "ExtHostRPC/MainThreadAuthenticationShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -70138,7 +70138,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "Authentication",
 			"Method": "getSessionsForDynamicAuthProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadAuthenticationShape",
+		"ChannelID": "ExtHostRPC/MainThreadAuthenticationShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -70166,7 +70166,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "Authentication",
 			"Method": "promptForClientRegistration"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadAuthenticationShape",
+		"ChannelID": "ExtHostRPC/MainThreadAuthenticationShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -70194,7 +70194,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "Authentication",
 			"Method": "promptForResourceClientSecret"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadAuthenticationShape",
+		"ChannelID": "ExtHostRPC/MainThreadAuthenticationShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -70222,7 +70222,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "Authentication",
 			"Method": "registerAuthenticationProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadAuthenticationShape",
+		"ChannelID": "ExtHostRPC/MainThreadAuthenticationShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -70250,7 +70250,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "Authentication",
 			"Method": "registerDynamicAuthenticationProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadAuthenticationShape",
+		"ChannelID": "ExtHostRPC/MainThreadAuthenticationShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -70278,7 +70278,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "Authentication",
 			"Method": "removeSession"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadAuthenticationShape",
+		"ChannelID": "ExtHostRPC/MainThreadAuthenticationShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -70306,7 +70306,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "Authentication",
 			"Method": "sendDidChangeDynamicProviderInfo"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadAuthenticationShape",
+		"ChannelID": "ExtHostRPC/MainThreadAuthenticationShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -70334,7 +70334,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "Authentication",
 			"Method": "sendDidChangeSessions"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadAuthenticationShape",
+		"ChannelID": "ExtHostRPC/MainThreadAuthenticationShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -70362,7 +70362,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "Authentication",
 			"Method": "setSessionsForDynamicAuthProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadAuthenticationShape",
+		"ChannelID": "ExtHostRPC/MainThreadAuthenticationShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -70390,7 +70390,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "Authentication",
 			"Method": "showContinueNotification"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadAuthenticationShape",
+		"ChannelID": "ExtHostRPC/MainThreadAuthenticationShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -70418,7 +70418,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "Authentication",
 			"Method": "showDeviceCodeModal"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadAuthenticationShape",
+		"ChannelID": "ExtHostRPC/MainThreadAuthenticationShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -70446,7 +70446,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "Authentication",
 			"Method": "unregisterAuthenticationProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadAuthenticationShape",
+		"ChannelID": "ExtHostRPC/MainThreadAuthenticationShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -70474,7 +70474,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "Authentication",
 			"Method": "waitForUriHandler"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadAuthenticationShape",
+		"ChannelID": "ExtHostRPC/MainThreadAuthenticationShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -70502,7 +70502,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "closeNetworkConnection"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadBrowserTunnelProxyShape",
+		"ChannelID": "ExtHostRPC/MainThreadBrowserTunnelProxyShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -70530,7 +70530,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "endNetworkConnection"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadBrowserTunnelProxyShape",
+		"ChannelID": "ExtHostRPC/MainThreadBrowserTunnelProxyShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -70558,7 +70558,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "openNetworkConnection"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadBrowserTunnelProxyShape",
+		"ChannelID": "ExtHostRPC/MainThreadBrowserTunnelProxyShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -70586,7 +70586,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "readNetworkConnection"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadBrowserTunnelProxyShape",
+		"ChannelID": "ExtHostRPC/MainThreadBrowserTunnelProxyShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -70614,7 +70614,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "writeNetworkConnection"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadBrowserTunnelProxyShape",
+		"ChannelID": "ExtHostRPC/MainThreadBrowserTunnelProxyShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -70642,7 +70642,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "closeBrowserTab"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadBrowsersShape",
+		"ChannelID": "ExtHostRPC/MainThreadBrowsersShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -70670,7 +70670,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "closeCDPSession"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadBrowsersShape",
+		"ChannelID": "ExtHostRPC/MainThreadBrowsersShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -70698,7 +70698,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "openBrowserTab"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadBrowsersShape",
+		"ChannelID": "ExtHostRPC/MainThreadBrowsersShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -70726,7 +70726,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "sendCDPMessage"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadBrowsersShape",
+		"ChannelID": "ExtHostRPC/MainThreadBrowsersShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -70754,7 +70754,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "startCDPSession"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadBrowsersShape",
+		"ChannelID": "ExtHostRPC/MainThreadBrowsersShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -70782,7 +70782,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "tryApplyWorkspaceEdit"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadBulkEditsShape",
+		"ChannelID": "ExtHostRPC/MainThreadBulkEditsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -70810,7 +70810,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "tryApplyWorkspaceEditSequence"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadBulkEditsShape",
+		"ChannelID": "ExtHostRPC/MainThreadBulkEditsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -70841,7 +70841,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "onDidChangeCustomizations"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
+		"ChannelID": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -70869,7 +70869,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "onDidChangePromptFiles"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
+		"ChannelID": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -70897,7 +70897,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideCustomAgents"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
+		"ChannelID": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -70925,7 +70925,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideHooks"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
+		"ChannelID": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -70953,7 +70953,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideInstructions"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
+		"ChannelID": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -70981,7 +70981,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "providePlugins"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
+		"ChannelID": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -71009,7 +71009,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideSkills"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
+		"ChannelID": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -71037,7 +71037,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "provideSlashCommands"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
+		"ChannelID": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -71065,7 +71065,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerAgent"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
+		"ChannelID": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -71093,7 +71093,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerAgentCompletionsProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
+		"ChannelID": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -71121,7 +71121,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerChatParticipantDetectionProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
+		"ChannelID": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -71149,7 +71149,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerChatSessionCustomizationProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
+		"ChannelID": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -71177,7 +71177,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerPromptFileProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
+		"ChannelID": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -71205,7 +71205,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "transferActiveChatSession"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
+		"ChannelID": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -71233,7 +71233,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "unregisterAgent"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
+		"ChannelID": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -71261,7 +71261,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "unregisterAgentCompletionsProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
+		"ChannelID": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -71289,7 +71289,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "unregisterChatParticipantDetectionProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
+		"ChannelID": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -71317,7 +71317,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "unregisterChatSessionCustomizationProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
+		"ChannelID": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -71345,7 +71345,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "unregisterPromptFileProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
+		"ChannelID": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -71373,7 +71373,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "updateAgent"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatAgentsShape2",
+		"ChannelID": "ExtHostRPC/MainThreadChatAgentsShape2",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -71401,7 +71401,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "disableAutomation"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatArtifactIntegrationsShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatArtifactIntegrationsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -71429,7 +71429,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "onDidChangeDetails"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatArtifactIntegrationsShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatArtifactIntegrationsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -71457,7 +71457,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "onDidChangeIntegration"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatArtifactIntegrationsShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatArtifactIntegrationsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -71485,7 +71485,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "onDidChangeProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatArtifactIntegrationsShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatArtifactIntegrationsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -71513,7 +71513,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "reconcileAutomationRun"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatArtifactIntegrationsShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatArtifactIntegrationsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -71541,7 +71541,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatArtifactIntegrationsShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatArtifactIntegrationsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -71569,7 +71569,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "runAutomation"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatArtifactIntegrationsShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatArtifactIntegrationsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -71593,7 +71593,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatArtifactIntegrationsShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatArtifactIntegrationsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -71621,7 +71621,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "writeAutomationState"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatArtifactIntegrationsShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatArtifactIntegrationsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -71649,7 +71649,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "executeChatContextItemCommand"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatContextShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatContextShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -71677,7 +71677,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerChatExplicitContextProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatContextShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatContextShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -71705,7 +71705,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerChatResourceContextProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatContextShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatContextShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -71733,7 +71733,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerChatWorkspaceContextProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatContextShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatContextShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -71761,7 +71761,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "unregisterChatContextProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatContextShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatContextShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -71789,7 +71789,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "updateWorkspaceContextItems"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatContextShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatContextShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -71817,7 +71817,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "acceptChatDebugEvent"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatDebugShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatDebugShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -71845,7 +71845,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerChatDebugLogProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatDebugShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatDebugShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -71873,7 +71873,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "subscribeToCoreDebugEvents"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatDebugShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatDebugShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -71901,7 +71901,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "unregisterChatDebugLogProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatDebugShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatDebugShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -71929,7 +71929,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "unsubscribeFromCoreDebugEvents"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatDebugShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatDebugShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -71957,7 +71957,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "disposeNotification"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatInputNotificationShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatInputNotificationShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -71985,7 +71985,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "setNotification"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatInputNotificationShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatInputNotificationShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -72013,7 +72013,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerChatOutputRenderer"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatOutputRendererShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatOutputRendererShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -72041,7 +72041,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "unregisterChatOutputRenderer"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatOutputRendererShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatOutputRendererShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -72069,7 +72069,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "updateQuotas"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatQuotaShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatQuotaShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -72097,7 +72097,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "addOrUpdateChatSessionItem"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatSessionsShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatSessionsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -72125,7 +72125,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "handleAnchorResolve"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatSessionsShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatSessionsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -72153,7 +72153,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "handleProgressChunk"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatSessionsShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatSessionsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -72181,7 +72181,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "handleProgressComplete"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatSessionsShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatSessionsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -72209,7 +72209,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "onDidChangeChatSessionOptions"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatSessionsShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatSessionsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -72237,7 +72237,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "onDidChangeChatSessionProviderOptions"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatSessionsShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatSessionsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -72265,7 +72265,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "onDidCommitChatSessionItem"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatSessionsShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatSessionsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -72293,7 +72293,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerChatSessionContentProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatSessionsShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatSessionsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -72321,7 +72321,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerChatSessionItemController"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatSessionsShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatSessionsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -72349,7 +72349,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "unregisterChatSessionContentProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatSessionsShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatSessionsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -72377,7 +72377,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "unregisterChatSessionItemController"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatSessionsShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatSessionsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -72405,7 +72405,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "updateChatSessionInputState"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatSessionsShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatSessionsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -72433,7 +72433,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "updateChatSessionItemControllerCapabilities"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatSessionsShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatSessionsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -72461,7 +72461,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "updateChatSessionItems"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatSessionsShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatSessionsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -72489,7 +72489,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "disposeEntry"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatStatusShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatStatusShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -72517,7 +72517,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "setEntry"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadChatStatusShape",
+		"ChannelID": "ExtHostRPC/MainThreadChatStatusShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -72545,7 +72545,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Clipboard",
 			"Method": "readText"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadClipboardShape",
+		"ChannelID": "ExtHostRPC/MainThreadClipboardShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -72573,7 +72573,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Clipboard",
 			"Method": "writeText"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadClipboardShape",
+		"ChannelID": "ExtHostRPC/MainThreadClipboardShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -72601,7 +72601,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "handleProgress"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadCodeMapperShape",
+		"ChannelID": "ExtHostRPC/MainThreadCodeMapperShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -72629,7 +72629,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerCodeMapperProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadCodeMapperShape",
+		"ChannelID": "ExtHostRPC/MainThreadCodeMapperShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -72657,7 +72657,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "unregisterCodeMapperProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadCodeMapperShape",
+		"ChannelID": "ExtHostRPC/MainThreadCodeMapperShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -72685,7 +72685,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Commands",
 			"Method": "executeCommand"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadCommandsShape",
+		"ChannelID": "ExtHostRPC/MainThreadCommandsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -72713,7 +72713,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Commands",
 			"Method": "fireCommandActivationEvent"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadCommandsShape",
+		"ChannelID": "ExtHostRPC/MainThreadCommandsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -72741,7 +72741,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Commands",
 			"Method": "getCommands"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadCommandsShape",
+		"ChannelID": "ExtHostRPC/MainThreadCommandsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -72769,7 +72769,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Commands",
 			"Method": "registerCommand"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadCommandsShape",
+		"ChannelID": "ExtHostRPC/MainThreadCommandsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -72797,7 +72797,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Commands",
 			"Method": "unregisterCommand"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadCommandsShape",
+		"ChannelID": "ExtHostRPC/MainThreadCommandsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -72825,7 +72825,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "createCommentThread"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadCommentThreadsViewShape",
+		"ChannelID": "ExtHostRPC/MainThreadCommentThreadsViewShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -72853,7 +72853,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "createCommentThreadsView"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadCommentThreadsViewShape",
+		"ChannelID": "ExtHostRPC/MainThreadCommentThreadsViewShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -72881,7 +72881,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "disposeCommentThreadsView"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadCommentThreadsViewShape",
+		"ChannelID": "ExtHostRPC/MainThreadCommentThreadsViewShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -72909,7 +72909,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "runCommentThreadAction"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadCommentThreadsViewShape",
+		"ChannelID": "ExtHostRPC/MainThreadCommentThreadsViewShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -72937,7 +72937,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "createCommentThread"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadCommentsShape",
+		"ChannelID": "ExtHostRPC/MainThreadCommentsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -72965,7 +72965,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "deleteCommentThread"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadCommentsShape",
+		"ChannelID": "ExtHostRPC/MainThreadCommentsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -72993,7 +72993,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "hideCommentThread"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadCommentsShape",
+		"ChannelID": "ExtHostRPC/MainThreadCommentsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -73021,7 +73021,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerCommentController"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadCommentsShape",
+		"ChannelID": "ExtHostRPC/MainThreadCommentsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -73049,7 +73049,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "revealCommentThread"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadCommentsShape",
+		"ChannelID": "ExtHostRPC/MainThreadCommentsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -73077,7 +73077,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "unregisterCommentController"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadCommentsShape",
+		"ChannelID": "ExtHostRPC/MainThreadCommentsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -73105,7 +73105,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "updateCommentControllerFeatures"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadCommentsShape",
+		"ChannelID": "ExtHostRPC/MainThreadCommentsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -73133,7 +73133,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "updateCommentThread"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadCommentsShape",
+		"ChannelID": "ExtHostRPC/MainThreadCommentsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -73161,7 +73161,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "updateCommentingRanges"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadCommentsShape",
+		"ChannelID": "ExtHostRPC/MainThreadCommentsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -73189,7 +73189,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Configuration",
 			"Method": "$removeConfigurationOption"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadConfigurationShape",
+		"ChannelID": "ExtHostRPC/MainThreadConfigurationShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -73217,7 +73217,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Configuration",
 			"Method": "$updateConfigurationOption"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadConfigurationShape",
+		"ChannelID": "ExtHostRPC/MainThreadConfigurationShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -73245,7 +73245,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "logExtensionHostMessage"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadConsoleShape",
+		"ChannelID": "ExtHostRPC/MainThreadConsoleShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -73273,7 +73273,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "onContentChange"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadCustomEditorsShape",
+		"ChannelID": "ExtHostRPC/MainThreadCustomEditorsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -73301,7 +73301,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "onDidChangeCustomEditorOutline"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadCustomEditorsShape",
+		"ChannelID": "ExtHostRPC/MainThreadCustomEditorsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -73329,7 +73329,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "onDidChangeCustomTextEditorSelection"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadCustomEditorsShape",
+		"ChannelID": "ExtHostRPC/MainThreadCustomEditorsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -73357,7 +73357,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "onDidEdit"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadCustomEditorsShape",
+		"ChannelID": "ExtHostRPC/MainThreadCustomEditorsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -73385,7 +73385,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Webview",
 			"Method": "$registerCustomEditorProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadCustomEditorsShape",
+		"ChannelID": "ExtHostRPC/MainThreadCustomEditorsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -73413,7 +73413,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerTextEditorProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadCustomEditorsShape",
+		"ChannelID": "ExtHostRPC/MainThreadCustomEditorsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -73441,7 +73441,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Webview",
 			"Method": "$unregisterEditorProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadCustomEditorsShape",
+		"ChannelID": "ExtHostRPC/MainThreadCustomEditorsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -73469,7 +73469,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "acceptLinkPresentationProviderData"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDataChannelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadDataChannelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -73497,7 +73497,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "createLinkPresentationWatcher"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDataChannelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadDataChannelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -73525,7 +73525,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "disposeLinkPresentationWatcher"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDataChannelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadDataChannelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -73553,7 +73553,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerLinkPresentationProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDataChannelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadDataChannelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -73581,7 +73581,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "unregisterLinkPresentationProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDataChannelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadDataChannelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -73609,7 +73609,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Debug",
 			"Method": "acceptDAError"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDebugServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadDebugServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -73637,7 +73637,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Debug",
 			"Method": "acceptDAExit"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDebugServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadDebugServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -73665,7 +73665,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Debug",
 			"Method": "acceptDAMessage"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDebugServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadDebugServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -73693,7 +73693,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Debug",
 			"Method": "appendDebugConsole"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDebugServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadDebugServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -73721,7 +73721,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Debug",
 			"Method": "customDebugAdapterRequest"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDebugServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadDebugServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -73749,7 +73749,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Debug",
 			"Method": "getDebugProtocolBreakpoint"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDebugServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadDebugServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -73777,7 +73777,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Debug",
 			"Method": "registerBreakpoints"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDebugServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadDebugServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -73805,7 +73805,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Debug",
 			"Method": "registerDebugAdapterDescriptorFactory"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDebugServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadDebugServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -73833,7 +73833,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Debug",
 			"Method": "registerDebugConfigurationProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDebugServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadDebugServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -73861,7 +73861,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Debug",
 			"Method": "registerDebugTypes"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDebugServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadDebugServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -73889,7 +73889,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Debug",
 			"Method": "registerDebugVisualizer"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDebugServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadDebugServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -73917,7 +73917,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Debug",
 			"Method": "registerDebugVisualizerTree"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDebugServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadDebugServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -73945,7 +73945,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Debug",
 			"Method": "sessionCached"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDebugServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadDebugServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -73973,7 +73973,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Debug",
 			"Method": "setDebugSessionName"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDebugServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadDebugServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -74001,7 +74001,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Debug",
 			"Method": "startDebugging"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDebugServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadDebugServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -74029,7 +74029,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Debug",
 			"Method": "stopDebugging"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDebugServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadDebugServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -74057,7 +74057,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Debug",
 			"Method": "unregisterBreakpoints"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDebugServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadDebugServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -74085,7 +74085,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Debug",
 			"Method": "unregisterDebugAdapterDescriptorFactory"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDebugServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadDebugServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -74113,7 +74113,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Debug",
 			"Method": "unregisterDebugConfigurationProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDebugServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadDebugServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -74141,7 +74141,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Debug",
 			"Method": "unregisterDebugVisualizer"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDebugServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadDebugServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -74169,7 +74169,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Debug",
 			"Method": "unregisterDebugVisualizerTree"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDebugServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadDebugServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -74193,7 +74193,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDecorationsShape",
+		"ChannelID": "ExtHostRPC/MainThreadDecorationsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -74217,7 +74217,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDecorationsShape",
+		"ChannelID": "ExtHostRPC/MainThreadDecorationsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -74241,7 +74241,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDecorationsShape",
+		"ChannelID": "ExtHostRPC/MainThreadDecorationsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -74269,7 +74269,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "UserInterface",
 			"Method": "UserInterface.ShowOpenDialog"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDiaglogsShape",
+		"ChannelID": "ExtHostRPC/MainThreadDiaglogsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -74297,7 +74297,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "UserInterface",
 			"Method": "UserInterface.ShowSaveDialog"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDiaglogsShape",
+		"ChannelID": "ExtHostRPC/MainThreadDiaglogsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -74321,7 +74321,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDiagnosticsShape",
+		"ChannelID": "ExtHostRPC/MainThreadDiagnosticsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -74345,7 +74345,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDiagnosticsShape",
+		"ChannelID": "ExtHostRPC/MainThreadDiagnosticsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -74373,7 +74373,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "onVirtualDocumentChange"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDocumentContentProvidersShape",
+		"ChannelID": "ExtHostRPC/MainThreadDocumentContentProvidersShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -74397,7 +74397,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDocumentContentProvidersShape",
+		"ChannelID": "ExtHostRPC/MainThreadDocumentContentProvidersShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -74421,7 +74421,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDocumentContentProvidersShape",
+		"ChannelID": "ExtHostRPC/MainThreadDocumentContentProvidersShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -74449,7 +74449,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "computeDocumentDiff"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDocumentDiffShape",
+		"ChannelID": "ExtHostRPC/MainThreadDocumentDiffShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -74477,7 +74477,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Documents",
 			"Method": "tryCreateDocument"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDocumentsShape",
+		"ChannelID": "ExtHostRPC/MainThreadDocumentsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -74505,7 +74505,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Documents",
 			"Method": "tryOpenDocument"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDocumentsShape",
+		"ChannelID": "ExtHostRPC/MainThreadDocumentsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -74533,7 +74533,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Documents",
 			"Method": "trySaveDocument"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDocumentsShape",
+		"ChannelID": "ExtHostRPC/MainThreadDocumentsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -74561,7 +74561,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "download"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadDownloadServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadDownloadServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -74589,7 +74589,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "createEditorInset"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadEditorInsetsShape",
+		"ChannelID": "ExtHostRPC/MainThreadEditorInsetsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -74617,7 +74617,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "disposeEditorInset"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadEditorInsetsShape",
+		"ChannelID": "ExtHostRPC/MainThreadEditorInsetsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -74645,7 +74645,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "MainThreadEditorInsetsShape.postMessage"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadEditorInsetsShape",
+		"ChannelID": "ExtHostRPC/MainThreadEditorInsetsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -74673,7 +74673,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "MainThreadEditorInsetsShape.setHtml"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadEditorInsetsShape",
+		"ChannelID": "ExtHostRPC/MainThreadEditorInsetsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -74701,7 +74701,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "MainThreadEditorInsetsShape.setOptions"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadEditorInsetsShape",
+		"ChannelID": "ExtHostRPC/MainThreadEditorInsetsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -74729,7 +74729,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "closeGroup"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadEditorTabsShape",
+		"ChannelID": "ExtHostRPC/MainThreadEditorTabsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -74757,7 +74757,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "closeTab"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadEditorTabsShape",
+		"ChannelID": "ExtHostRPC/MainThreadEditorTabsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -74785,7 +74785,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "moveTab"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadEditorTabsShape",
+		"ChannelID": "ExtHostRPC/MainThreadEditorTabsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -74813,7 +74813,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "computeEmbeddings"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadEmbeddingsShape",
+		"ChannelID": "ExtHostRPC/MainThreadEmbeddingsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -74841,7 +74841,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerEmbeddingProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadEmbeddingsShape",
+		"ChannelID": "ExtHostRPC/MainThreadEmbeddingsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -74869,7 +74869,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "unregisterEmbeddingProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadEmbeddingsShape",
+		"ChannelID": "ExtHostRPC/MainThreadEmbeddingsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -74897,7 +74897,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "onUnexpectedError"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadErrorsShape",
+		"ChannelID": "ExtHostRPC/MainThreadErrorsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -74925,7 +74925,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "acquireExtensionLock"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadExtensionServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadExtensionServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -74953,7 +74953,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "activateExtension"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadExtensionServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadExtensionServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -74981,7 +74981,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "asBrowserUri"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadExtensionServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadExtensionServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -75009,7 +75009,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "getExtension"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadExtensionServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadExtensionServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -75037,7 +75037,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "onDidActivateExtension"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadExtensionServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadExtensionServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -75065,7 +75065,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "onExtensionActivationError"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadExtensionServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadExtensionServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -75093,7 +75093,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "onExtensionRuntimeError"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadExtensionServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadExtensionServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -75121,7 +75121,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "onWillActivateExtension"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadExtensionServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadExtensionServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -75149,7 +75149,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "releaseExtensionLock"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadExtensionServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadExtensionServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -75177,7 +75177,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "setPerformanceMarks"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadExtensionServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadExtensionServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -75205,7 +75205,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "FileWatcher",
 			"Method": "FileWatcher.Unwatch"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadFileSystemEventServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadFileSystemEventServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -75233,7 +75233,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "FileWatcher",
 			"Method": "FileWatcher.Watch"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadFileSystemEventServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadFileSystemEventServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -75261,7 +75261,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "FileSystem",
 			"Method": "FileSystem.Copy"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadFileSystemShape",
+		"ChannelID": "ExtHostRPC/MainThreadFileSystemShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -75289,7 +75289,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "FileSystem",
 			"Method": "FileSystem.Delete"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadFileSystemShape",
+		"ChannelID": "ExtHostRPC/MainThreadFileSystemShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -75317,7 +75317,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "FileSystem",
 			"Method": "ensureActivation"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadFileSystemShape",
+		"ChannelID": "ExtHostRPC/MainThreadFileSystemShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -75341,7 +75341,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadFileSystemShape",
+		"ChannelID": "ExtHostRPC/MainThreadFileSystemShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -75369,7 +75369,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "FileSystem",
 			"Method": "onFileSystemChange"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadFileSystemShape",
+		"ChannelID": "ExtHostRPC/MainThreadFileSystemShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -75397,7 +75397,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "FileSystem",
 			"Method": "FileSystem.ReadFile"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadFileSystemShape",
+		"ChannelID": "ExtHostRPC/MainThreadFileSystemShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -75421,7 +75421,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadFileSystemShape",
+		"ChannelID": "ExtHostRPC/MainThreadFileSystemShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -75445,7 +75445,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadFileSystemShape",
+		"ChannelID": "ExtHostRPC/MainThreadFileSystemShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -75473,7 +75473,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "FileSystem",
 			"Method": "FileSystem.Rename"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadFileSystemShape",
+		"ChannelID": "ExtHostRPC/MainThreadFileSystemShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -75501,7 +75501,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "FileSystem",
 			"Method": "FileSystem.Stat"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadFileSystemShape",
+		"ChannelID": "ExtHostRPC/MainThreadFileSystemShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -75525,7 +75525,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadFileSystemShape",
+		"ChannelID": "ExtHostRPC/MainThreadFileSystemShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -75553,7 +75553,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "FileSystem",
 			"Method": "FileSystem.WriteFile"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadFileSystemShape",
+		"ChannelID": "ExtHostRPC/MainThreadFileSystemShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -75581,7 +75581,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "createGist"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadGitHubShape",
+		"ChannelID": "ExtHostRPC/MainThreadGitHubShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -75609,7 +75609,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "createGitHubPullRequest"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadGitHubShape",
+		"ChannelID": "ExtHostRPC/MainThreadGitHubShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -75637,7 +75637,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "createGitHubRepository"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadGitHubShape",
+		"ChannelID": "ExtHostRPC/MainThreadGitHubShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -75665,7 +75665,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "forkGitHubRepository"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadGitHubShape",
+		"ChannelID": "ExtHostRPC/MainThreadGitHubShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -75693,7 +75693,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "getAnonymousClient"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadGitHubShape",
+		"ChannelID": "ExtHostRPC/MainThreadGitHubShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -75721,7 +75721,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "getClient"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadGitHubShape",
+		"ChannelID": "ExtHostRPC/MainThreadGitHubShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -75749,7 +75749,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "getGist"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadGitHubShape",
+		"ChannelID": "ExtHostRPC/MainThreadGitHubShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -75777,7 +75777,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "getGitHubCommitAuthor"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadGitHubShape",
+		"ChannelID": "ExtHostRPC/MainThreadGitHubShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -75805,7 +75805,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "getGitHubRepository"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadGitHubShape",
+		"ChannelID": "ExtHostRPC/MainThreadGitHubShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -75833,7 +75833,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "getGitHubRepositoryViewerInfo"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadGitHubShape",
+		"ChannelID": "ExtHostRPC/MainThreadGitHubShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -75861,7 +75861,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "getGitHubUser"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadGitHubShape",
+		"ChannelID": "ExtHostRPC/MainThreadGitHubShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -75889,7 +75889,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "listGitHubAssignableUsers"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadGitHubShape",
+		"ChannelID": "ExtHostRPC/MainThreadGitHubShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -75917,7 +75917,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "listGitHubBranches"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadGitHubShape",
+		"ChannelID": "ExtHostRPC/MainThreadGitHubShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -75945,7 +75945,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "listGitHubPullRequests"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadGitHubShape",
+		"ChannelID": "ExtHostRPC/MainThreadGitHubShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -75973,7 +75973,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "listGitHubRepositories"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadGitHubShape",
+		"ChannelID": "ExtHostRPC/MainThreadGitHubShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -76001,7 +76001,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "listGitHubRulesetConnection"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadGitHubShape",
+		"ChannelID": "ExtHostRPC/MainThreadGitHubShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -76029,7 +76029,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "releaseClient"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadGitHubShape",
+		"ChannelID": "ExtHostRPC/MainThreadGitHubShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -76057,7 +76057,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "searchGitHubRepositories"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadGitHubShape",
+		"ChannelID": "ExtHostRPC/MainThreadGitHubShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -76085,7 +76085,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerResourceLabelFormatter"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLabelServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadLabelServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -76113,7 +76113,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "unregisterResourceLabelFormatter"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLabelServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadLabelServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -76141,7 +76141,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "emitCodeLensEvent"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -76169,7 +76169,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "emitDocumentRangeSemanticTokensEvent"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -76197,7 +76197,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "emitDocumentSemanticTokensEvent"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -76225,7 +76225,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "emitFoldingRangeEvent"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -76253,7 +76253,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "emitInlayHintsEvent"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -76281,7 +76281,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "emitInlineCompletionModelInfoChange"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -76309,7 +76309,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "emitInlineCompletionProviderOptionsChange"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -76337,7 +76337,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "emitInlineCompletionsChange"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -76365,7 +76365,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "emitInlineValuesEvent"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -76393,7 +76393,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerCallHierarchyProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -76421,7 +76421,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerCodeActionSupport"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -76449,7 +76449,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerCodeLensSupport"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -76477,7 +76477,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerCompletionsProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -76505,7 +76505,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerDeclarationSupport"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -76533,7 +76533,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerDefinitionSupport"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -76561,7 +76561,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerDocumentColorProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -76589,7 +76589,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerDocumentFormattingSupport"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -76617,7 +76617,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerDocumentHighlightProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -76645,7 +76645,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerDocumentLinkProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -76673,7 +76673,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerDocumentOnDropEditProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -76701,7 +76701,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerDocumentRangeSemanticTokensProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -76729,7 +76729,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerDocumentSemanticTokensProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -76757,7 +76757,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerDocumentSymbolProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -76785,7 +76785,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerEvaluatableExpressionProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -76813,7 +76813,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerFoldingRangeProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -76841,7 +76841,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerHoverProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -76869,7 +76869,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerImplementationSupport"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -76897,7 +76897,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerInlayHintsProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -76925,7 +76925,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerInlineCompletionsSupport"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -76953,7 +76953,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerInlineValuesProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -76981,7 +76981,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerLinkedEditingRangeProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -77009,7 +77009,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerMultiDocumentHighlightProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -77037,7 +77037,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerNavigateTypeSupport"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -77065,7 +77065,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerNewSymbolNamesProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -77093,7 +77093,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerOnTypeFormattingSupport"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -77121,7 +77121,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerPasteEditProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -77149,7 +77149,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerRangeFormattingSupport"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -77177,7 +77177,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerReferenceSupport"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -77205,7 +77205,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerRenameSupport"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -77233,7 +77233,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerSelectionRangeProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -77261,7 +77261,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerSignatureHelpProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -77289,7 +77289,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerStructuralDiffProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -77317,7 +77317,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerTypeDefinitionSupport"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -77345,7 +77345,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerTypeHierarchyProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -77373,7 +77373,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "resolveDocumentOnDropFileData"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -77401,7 +77401,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "resolvePasteFileData"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -77429,7 +77429,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Languages",
 			"Method": "setLanguageConfiguration"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -77457,7 +77457,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "FileWatcher",
 			"Method": "FileWatcher.Unregister"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageFeaturesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageFeaturesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -77485,7 +77485,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "acceptToolProgress"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageModelToolsShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageModelToolsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -77513,7 +77513,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "countTokensForInvocation"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageModelToolsShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageModelToolsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -77541,7 +77541,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "getTools"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageModelToolsShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageModelToolsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -77569,7 +77569,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "invokeTool"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageModelToolsShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageModelToolsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -77597,7 +77597,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerTool"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageModelToolsShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageModelToolsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -77625,7 +77625,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerToolWithDefinition"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageModelToolsShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageModelToolsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -77653,7 +77653,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "unregisterTool"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageModelToolsShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageModelToolsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -77681,7 +77681,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "cancelLanguageModelChatRequest"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageModelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageModelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -77709,7 +77709,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "countTokens"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageModelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageModelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -77737,7 +77737,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "fileIsIgnored"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageModelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageModelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -77765,7 +77765,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "onLMProviderChange"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageModelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageModelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -77793,7 +77793,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerFileIgnoreProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageModelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageModelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -77821,7 +77821,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerLanguageModelProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageModelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageModelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -77849,7 +77849,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "reportResponseDone"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageModelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageModelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -77877,7 +77877,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "reportResponsePart"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageModelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageModelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -77905,7 +77905,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "selectChatModels"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageModelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageModelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -77933,7 +77933,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "tryStartChatRequest"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageModelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageModelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -77961,7 +77961,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "unregisterFileIgnoreProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageModelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageModelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -77985,7 +77985,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguageModelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguageModelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -78013,7 +78013,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Languages",
 			"Method": "changeLanguage"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguagesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguagesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -78041,7 +78041,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Languages",
 			"Method": "computeFullSyntaxHighlighting"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguagesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguagesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -78069,7 +78069,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Languages",
 			"Method": "removeLanguageStatus"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguagesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguagesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -78097,7 +78097,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Languages",
 			"Method": "setLanguageStatus"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguagesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguagesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -78125,7 +78125,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "Languages",
 			"Method": "tokensAtPosition"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLanguagesShape",
+		"ChannelID": "ExtHostRPC/MainThreadLanguagesShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -78153,7 +78153,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "fetchBuiltInBundleUri"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLocalizationShape",
+		"ChannelID": "ExtHostRPC/MainThreadLocalizationShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -78181,7 +78181,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "fetchBundleContents"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLocalizationShape",
+		"ChannelID": "ExtHostRPC/MainThreadLocalizationShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -78209,7 +78209,7 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "createLogger"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLoggerShape",
+		"ChannelID": "ExtHostRPC/MainThreadLoggerShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -78240,7 +78240,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "deregisterLogger"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLoggerShape",
+		"ChannelID": "ExtHostRPC/MainThreadLoggerShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -78268,7 +78268,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "flush"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLoggerShape",
+		"ChannelID": "ExtHostRPC/MainThreadLoggerShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -78296,7 +78296,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "log"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLoggerShape",
+		"ChannelID": "ExtHostRPC/MainThreadLoggerShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -78324,7 +78324,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerLogger"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLoggerShape",
+		"ChannelID": "ExtHostRPC/MainThreadLoggerShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -78352,7 +78352,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "setVisibility"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadLoggerShape",
+		"ChannelID": "ExtHostRPC/MainThreadLoggerShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -78380,7 +78380,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "onDidManagedSocketClose"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadManagedSocketsShape",
+		"ChannelID": "ExtHostRPC/MainThreadManagedSocketsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -78408,7 +78408,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "onDidManagedSocketEnd"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadManagedSocketsShape",
+		"ChannelID": "ExtHostRPC/MainThreadManagedSocketsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -78436,7 +78436,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "onDidManagedSocketHaveData"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadManagedSocketsShape",
+		"ChannelID": "ExtHostRPC/MainThreadManagedSocketsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -78464,7 +78464,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerSocketFactory"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadManagedSocketsShape",
+		"ChannelID": "ExtHostRPC/MainThreadManagedSocketsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -78492,7 +78492,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "unregisterSocketFactory"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadManagedSocketsShape",
+		"ChannelID": "ExtHostRPC/MainThreadManagedSocketsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -78520,7 +78520,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "checkMcpServerAllowed"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadMcpShape",
+		"ChannelID": "ExtHostRPC/MainThreadMcpShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -78548,7 +78548,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "deleteMcpCollection"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadMcpShape",
+		"ChannelID": "ExtHostRPC/MainThreadMcpShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -78576,7 +78576,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "getTokenForProviderId"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadMcpShape",
+		"ChannelID": "ExtHostRPC/MainThreadMcpShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -78604,7 +78604,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "getTokenFromServerMetadata"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadMcpShape",
+		"ChannelID": "ExtHostRPC/MainThreadMcpShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -78632,7 +78632,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "logMcpAuthSetup"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadMcpShape",
+		"ChannelID": "ExtHostRPC/MainThreadMcpShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -78660,7 +78660,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "onDidChangeState"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadMcpShape",
+		"ChannelID": "ExtHostRPC/MainThreadMcpShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -78688,7 +78688,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "onDidPublishLog"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadMcpShape",
+		"ChannelID": "ExtHostRPC/MainThreadMcpShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -78716,7 +78716,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "onDidReceiveMessage"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadMcpShape",
+		"ChannelID": "ExtHostRPC/MainThreadMcpShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -78744,7 +78744,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "upsertMcpCollection"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadMcpShape",
+		"ChannelID": "ExtHostRPC/MainThreadMcpShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -78772,7 +78772,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "UserInterface",
 			"Method": "UserInterface.ShowMessage"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadMessageServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadMessageServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -78800,7 +78800,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "tryCreateNotebook"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadNotebookDocumentsShape",
+		"ChannelID": "ExtHostRPC/MainThreadNotebookDocumentsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -78828,7 +78828,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "tryOpenNotebook"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadNotebookDocumentsShape",
+		"ChannelID": "ExtHostRPC/MainThreadNotebookDocumentsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -78856,7 +78856,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "trySaveNotebook"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadNotebookDocumentsShape",
+		"ChannelID": "ExtHostRPC/MainThreadNotebookDocumentsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -78884,7 +78884,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "tryRevealRange"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadNotebookEditorsShape",
+		"ChannelID": "ExtHostRPC/MainThreadNotebookEditorsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -78912,7 +78912,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "trySetSelections"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadNotebookEditorsShape",
+		"ChannelID": "ExtHostRPC/MainThreadNotebookEditorsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -78940,7 +78940,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "tryShowNotebookDocument"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadNotebookEditorsShape",
+		"ChannelID": "ExtHostRPC/MainThreadNotebookEditorsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -78968,7 +78968,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "addKernel"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadNotebookKernelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadNotebookKernelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -78996,7 +78996,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "addKernelDetectionTask"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadNotebookKernelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadNotebookKernelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -79024,7 +79024,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "addKernelSourceActionProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadNotebookKernelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadNotebookKernelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -79052,7 +79052,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "beginNotebookExecution"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadNotebookKernelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadNotebookKernelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -79080,7 +79080,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "completeExecution"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadNotebookKernelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadNotebookKernelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -79108,7 +79108,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "completeNotebookExecution"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadNotebookKernelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadNotebookKernelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -79136,7 +79136,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "createExecution"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadNotebookKernelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadNotebookKernelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -79164,7 +79164,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "createNotebookExecution"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadNotebookKernelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadNotebookKernelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -79192,7 +79192,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "emitNotebookKernelSourceActionsChangeEvent"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadNotebookKernelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadNotebookKernelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -79220,7 +79220,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "MainThreadEditorInsetsShape.postMessage"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadNotebookKernelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadNotebookKernelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -79248,7 +79248,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "receiveVariable"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadNotebookKernelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadNotebookKernelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -79276,7 +79276,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "removeKernel"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadNotebookKernelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadNotebookKernelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -79304,7 +79304,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "removeKernelDetectionTask"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadNotebookKernelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadNotebookKernelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -79332,7 +79332,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "removeKernelSourceActionProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadNotebookKernelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadNotebookKernelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -79360,7 +79360,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "updateExecution"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadNotebookKernelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadNotebookKernelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -79388,7 +79388,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "updateKernel"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadNotebookKernelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadNotebookKernelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -79416,7 +79416,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "updateNotebookPriority"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadNotebookKernelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadNotebookKernelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -79444,7 +79444,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "variablesUpdated"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadNotebookKernelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadNotebookKernelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -79472,7 +79472,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "MainThreadEditorInsetsShape.postMessage"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadNotebookRenderersShape",
+		"ChannelID": "ExtHostRPC/MainThreadNotebookRenderersShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -79500,7 +79500,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "emitCellStatusBarEvent"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadNotebookShape",
+		"ChannelID": "ExtHostRPC/MainThreadNotebookShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -79528,7 +79528,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerNotebookCellStatusBarItemProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadNotebookShape",
+		"ChannelID": "ExtHostRPC/MainThreadNotebookShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -79556,7 +79556,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerNotebookSerializer"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadNotebookShape",
+		"ChannelID": "ExtHostRPC/MainThreadNotebookShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -79584,7 +79584,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "unregisterNotebookCellStatusBarItemProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadNotebookShape",
+		"ChannelID": "ExtHostRPC/MainThreadNotebookShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -79612,7 +79612,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "unregisterNotebookSerializer"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadNotebookShape",
+		"ChannelID": "ExtHostRPC/MainThreadNotebookShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -79636,7 +79636,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadOutputServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadOutputServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -79664,7 +79664,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "StatusBar",
 			"Method": "$statusBar:dispose"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadOutputServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadOutputServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -79692,7 +79692,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "FileWatcher",
 			"Method": "FileWatcher.Register"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadOutputServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadOutputServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -79720,7 +79720,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "TreeView",
 			"Method": "$tree:reveal"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadOutputServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadOutputServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -79748,7 +79748,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Configuration",
 			"Method": "Configuration.Update"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadOutputServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadOutputServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -79776,7 +79776,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "getCurrentThermalState"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadPowerShape",
+		"ChannelID": "ExtHostRPC/MainThreadPowerShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -79804,7 +79804,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "getSystemIdleState"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadPowerShape",
+		"ChannelID": "ExtHostRPC/MainThreadPowerShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -79832,7 +79832,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "getSystemIdleTime"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadPowerShape",
+		"ChannelID": "ExtHostRPC/MainThreadPowerShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -79860,7 +79860,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "isOnBatteryPower"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadPowerShape",
+		"ChannelID": "ExtHostRPC/MainThreadPowerShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -79888,7 +79888,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "isPowerSaveBlockerStarted"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadPowerShape",
+		"ChannelID": "ExtHostRPC/MainThreadPowerShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -79916,7 +79916,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "startPowerSaveBlocker"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadPowerShape",
+		"ChannelID": "ExtHostRPC/MainThreadPowerShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -79944,7 +79944,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "stopPowerSaveBlocker"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadPowerShape",
+		"ChannelID": "ExtHostRPC/MainThreadPowerShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -79972,7 +79972,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerProfileContentHandler"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadProfileContentHandlersShape",
+		"ChannelID": "ExtHostRPC/MainThreadProfileContentHandlersShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -80000,7 +80000,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "unregisterProfileContentHandler"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadProfileContentHandlersShape",
+		"ChannelID": "ExtHostRPC/MainThreadProfileContentHandlersShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -80028,7 +80028,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "progressEnd"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadProgressShape",
+		"ChannelID": "ExtHostRPC/MainThreadProgressShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -80056,7 +80056,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "progressReport"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadProgressShape",
+		"ChannelID": "ExtHostRPC/MainThreadProgressShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -80084,7 +80084,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "startProgress"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadProgressShape",
+		"ChannelID": "ExtHostRPC/MainThreadProgressShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -80112,7 +80112,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "SCM",
 			"Method": "$scm:createSourceControlDiffInformation"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadQuickDiffShape",
+		"ChannelID": "ExtHostRPC/MainThreadQuickDiffShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -80140,7 +80140,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "SCM",
 			"Method": "$scm:disposeSourceControlDiffInformation"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadQuickDiffShape",
+		"ChannelID": "ExtHostRPC/MainThreadQuickDiffShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -80168,7 +80168,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "SCM",
 			"Method": "$scm:registerQuickDiffProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadQuickDiffShape",
+		"ChannelID": "ExtHostRPC/MainThreadQuickDiffShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -80196,7 +80196,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "SCM",
 			"Method": "$scm:unregisterQuickDiffProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadQuickDiffShape",
+		"ChannelID": "ExtHostRPC/MainThreadQuickDiffShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -80224,7 +80224,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "WindowUI",
 			"Method": "createOrUpdate"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadQuickOpenShape",
+		"ChannelID": "ExtHostRPC/MainThreadQuickOpenShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -80252,7 +80252,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "StatusBar",
 			"Method": "$statusBar:dispose"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadQuickOpenShape",
+		"ChannelID": "ExtHostRPC/MainThreadQuickOpenShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -80280,7 +80280,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "WindowUI",
 			"Method": "input"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadQuickOpenShape",
+		"ChannelID": "ExtHostRPC/MainThreadQuickOpenShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -80308,7 +80308,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "WindowUI",
 			"Method": "setError"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadQuickOpenShape",
+		"ChannelID": "ExtHostRPC/MainThreadQuickOpenShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -80336,7 +80336,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "WindowUI",
 			"Method": "setItems"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadQuickOpenShape",
+		"ChannelID": "ExtHostRPC/MainThreadQuickOpenShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -80364,7 +80364,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Terminal",
 			"Method": "$terminal:show"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadQuickOpenShape",
+		"ChannelID": "ExtHostRPC/MainThreadQuickOpenShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -80392,7 +80392,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerRemoteAgentHost"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadRemoteAgentHostsShape",
+		"ChannelID": "ExtHostRPC/MainThreadRemoteAgentHostsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -80420,7 +80420,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "unregisterRemoteAgentHost"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadRemoteAgentHostsShape",
+		"ChannelID": "ExtHostRPC/MainThreadRemoteAgentHostsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -80448,7 +80448,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "SCM",
 			"Method": "$scm:onDidChangeArtifacts"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadSCMShape",
+		"ChannelID": "ExtHostRPC/MainThreadSCMShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -80476,7 +80476,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "SCM",
 			"Method": "$scm:onDidChangeHistoryProviderCurrentHistoryItemRefs"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadSCMShape",
+		"ChannelID": "ExtHostRPC/MainThreadSCMShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -80504,7 +80504,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "SCM",
 			"Method": "$scm:onDidChangeHistoryProviderHistoryItemRefs"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadSCMShape",
+		"ChannelID": "ExtHostRPC/MainThreadSCMShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -80532,7 +80532,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "SCM",
 			"Method": "$scm:registerGroups"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadSCMShape",
+		"ChannelID": "ExtHostRPC/MainThreadSCMShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -80560,7 +80560,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "SCM",
 			"Method": "$scm:registerSourceControl"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadSCMShape",
+		"ChannelID": "ExtHostRPC/MainThreadSCMShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -80588,7 +80588,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "SCM",
 			"Method": "$scm:setInputBoxEnablement"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadSCMShape",
+		"ChannelID": "ExtHostRPC/MainThreadSCMShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -80616,7 +80616,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "SCM",
 			"Method": "$scm:setInputBoxPlaceholder"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadSCMShape",
+		"ChannelID": "ExtHostRPC/MainThreadSCMShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -80644,7 +80644,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "SCM",
 			"Method": "$scm:setInputBoxValue"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadSCMShape",
+		"ChannelID": "ExtHostRPC/MainThreadSCMShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -80672,7 +80672,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "SCM",
 			"Method": "$scm:setInputBoxVisibility"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadSCMShape",
+		"ChannelID": "ExtHostRPC/MainThreadSCMShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -80700,7 +80700,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "SCM",
 			"Method": "$scm:setValidationProviderIsEnabled"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadSCMShape",
+		"ChannelID": "ExtHostRPC/MainThreadSCMShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -80728,7 +80728,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "SCM",
 			"Method": "$scm:showValidationMessage"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadSCMShape",
+		"ChannelID": "ExtHostRPC/MainThreadSCMShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -80756,7 +80756,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "SCM",
 			"Method": "$scm:spliceResourceStates"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadSCMShape",
+		"ChannelID": "ExtHostRPC/MainThreadSCMShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -80784,7 +80784,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "SCM",
 			"Method": "$scm:unregisterGroup"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadSCMShape",
+		"ChannelID": "ExtHostRPC/MainThreadSCMShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -80812,7 +80812,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "SCM",
 			"Method": "$scm:unregisterSourceControl"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadSCMShape",
+		"ChannelID": "ExtHostRPC/MainThreadSCMShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -80840,7 +80840,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "SCM",
 			"Method": "$scm:updateGroup"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadSCMShape",
+		"ChannelID": "ExtHostRPC/MainThreadSCMShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -80868,7 +80868,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "SCM",
 			"Method": "$scm:updateGroupLabel"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadSCMShape",
+		"ChannelID": "ExtHostRPC/MainThreadSCMShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -80896,7 +80896,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "SCM",
 			"Method": "$scm:updateSourceControl"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadSCMShape",
+		"ChannelID": "ExtHostRPC/MainThreadSCMShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -80924,7 +80924,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Search",
 			"Method": "handleFileMatch"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadSearchShape",
+		"ChannelID": "ExtHostRPC/MainThreadSearchShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -80952,7 +80952,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Search",
 			"Method": "handleKeywordResult"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadSearchShape",
+		"ChannelID": "ExtHostRPC/MainThreadSearchShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -80980,7 +80980,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Search",
 			"Method": "handleTelemetry"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadSearchShape",
+		"ChannelID": "ExtHostRPC/MainThreadSearchShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -81008,7 +81008,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Search",
 			"Method": "handleTextMatch"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadSearchShape",
+		"ChannelID": "ExtHostRPC/MainThreadSearchShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -81036,7 +81036,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Search",
 			"Method": "registerAITextSearchProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadSearchShape",
+		"ChannelID": "ExtHostRPC/MainThreadSearchShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -81064,7 +81064,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Search",
 			"Method": "registerFileSearchProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadSearchShape",
+		"ChannelID": "ExtHostRPC/MainThreadSearchShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -81092,7 +81092,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Search",
 			"Method": "registerTextSearchProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadSearchShape",
+		"ChannelID": "ExtHostRPC/MainThreadSearchShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -81116,7 +81116,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadSearchShape",
+		"ChannelID": "ExtHostRPC/MainThreadSearchShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -81144,7 +81144,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Secrets",
 			"Method": "deletePassword"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadSecretStateShape",
+		"ChannelID": "ExtHostRPC/MainThreadSecretStateShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -81172,7 +81172,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Secrets",
 			"Method": "getKeys"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadSecretStateShape",
+		"ChannelID": "ExtHostRPC/MainThreadSecretStateShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -81200,7 +81200,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Secrets",
 			"Method": "getPassword"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadSecretStateShape",
+		"ChannelID": "ExtHostRPC/MainThreadSecretStateShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -81228,7 +81228,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Secrets",
 			"Method": "setPassword"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadSecretStateShape",
+		"ChannelID": "ExtHostRPC/MainThreadSecretStateShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -81256,7 +81256,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerShareProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadShareShape",
+		"ChannelID": "ExtHostRPC/MainThreadShareShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -81284,7 +81284,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "unregisterShareProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadShareShape",
+		"ChannelID": "ExtHostRPC/MainThreadShareShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -81312,7 +81312,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "emitKeywordRecognitionEvent"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadSpeechShape",
+		"ChannelID": "ExtHostRPC/MainThreadSpeechShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -81340,7 +81340,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "emitSpeechToTextEvent"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadSpeechShape",
+		"ChannelID": "ExtHostRPC/MainThreadSpeechShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -81368,7 +81368,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "emitTextToSpeechEvent"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadSpeechShape",
+		"ChannelID": "ExtHostRPC/MainThreadSpeechShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -81396,7 +81396,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadSpeechShape",
+		"ChannelID": "ExtHostRPC/MainThreadSpeechShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -81424,7 +81424,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerVoiceLiveSessionProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadSpeechShape",
+		"ChannelID": "ExtHostRPC/MainThreadSpeechShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -81448,7 +81448,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadSpeechShape",
+		"ChannelID": "ExtHostRPC/MainThreadSpeechShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -81476,7 +81476,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "disposeEntry"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadStatusBarShape",
+		"ChannelID": "ExtHostRPC/MainThreadStatusBarShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -81504,7 +81504,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "setEntry"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadStatusBarShape",
+		"ChannelID": "ExtHostRPC/MainThreadStatusBarShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -81532,7 +81532,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Storage",
 			"Method": "initializeExtensionStorage"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadStorageShape",
+		"ChannelID": "ExtHostRPC/MainThreadStorageShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -81560,7 +81560,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Storage",
 			"Method": "registerExtensionStorageKeysToSync"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadStorageShape",
+		"ChannelID": "ExtHostRPC/MainThreadStorageShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -81588,7 +81588,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Storage",
 			"Method": "setValue"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadStorageShape",
+		"ChannelID": "ExtHostRPC/MainThreadStorageShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -81616,7 +81616,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Task",
 			"Method": "createTaskId"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTaskShape",
+		"ChannelID": "ExtHostRPC/MainThreadTaskShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -81644,7 +81644,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Task",
 			"Method": "customExecutionComplete"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTaskShape",
+		"ChannelID": "ExtHostRPC/MainThreadTaskShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -81672,7 +81672,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Task",
 			"Method": "executeTask"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTaskShape",
+		"ChannelID": "ExtHostRPC/MainThreadTaskShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -81700,7 +81700,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Task",
 			"Method": "fetchTasks"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTaskShape",
+		"ChannelID": "ExtHostRPC/MainThreadTaskShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -81728,7 +81728,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Task",
 			"Method": "getTaskExecution"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTaskShape",
+		"ChannelID": "ExtHostRPC/MainThreadTaskShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -81756,7 +81756,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Task",
 			"Method": "registerSupportedExecutions"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTaskShape",
+		"ChannelID": "ExtHostRPC/MainThreadTaskShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -81780,7 +81780,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTaskShape",
+		"ChannelID": "ExtHostRPC/MainThreadTaskShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -81808,7 +81808,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Task",
 			"Method": "registerTaskSystem"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTaskShape",
+		"ChannelID": "ExtHostRPC/MainThreadTaskShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -81836,7 +81836,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Task",
 			"Method": "terminateTask"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTaskShape",
+		"ChannelID": "ExtHostRPC/MainThreadTaskShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -81860,7 +81860,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTaskShape",
+		"ChannelID": "ExtHostRPC/MainThreadTaskShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -81888,7 +81888,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "publicLog"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTelemetryShape",
+		"ChannelID": "ExtHostRPC/MainThreadTelemetryShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -81916,7 +81916,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "publicLog2"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTelemetryShape",
+		"ChannelID": "ExtHostRPC/MainThreadTelemetryShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -81944,7 +81944,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Terminal",
 			"Method": "$terminal:createTerminal"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTerminalServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadTerminalServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -81972,7 +81972,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "StatusBar",
 			"Method": "$statusBar:dispose"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTerminalServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadTerminalServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -82000,7 +82000,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Terminal",
 			"Method": "$terminal:hide"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTerminalServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadTerminalServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -82028,7 +82028,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Terminal",
 			"Method": "Terminal.RegisterCompletionProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTerminalServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadTerminalServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -82056,7 +82056,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Terminal",
 			"Method": "$terminal:registerProcessSupport"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTerminalServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadTerminalServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -82084,7 +82084,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Terminal",
 			"Method": "Terminal.RegisterProfileProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTerminalServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadTerminalServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -82112,7 +82112,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Terminal",
 			"Method": "Terminal.RegisterQuickFixProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTerminalServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadTerminalServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -82140,7 +82140,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Terminal",
 			"Method": "$terminal:sendProcessData"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTerminalServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadTerminalServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -82168,7 +82168,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Terminal",
 			"Method": "$terminal:sendProcessExit"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTerminalServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadTerminalServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -82196,7 +82196,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Terminal",
 			"Method": "$terminal:sendProcessProperty"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTerminalServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadTerminalServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -82224,7 +82224,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Terminal",
 			"Method": "$terminal:sendProcessReady"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTerminalServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadTerminalServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -82252,7 +82252,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Terminal",
 			"Method": "$terminal:sendText"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTerminalServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadTerminalServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -82280,7 +82280,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Terminal",
 			"Method": "$terminal:setEnvironmentVariableCollection"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTerminalServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadTerminalServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -82308,7 +82308,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Terminal",
 			"Method": "$terminal:show"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTerminalServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadTerminalServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -82336,7 +82336,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Terminal",
 			"Method": "Terminal.StartLinkProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTerminalServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadTerminalServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -82364,7 +82364,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Terminal",
 			"Method": "Terminal.StartSendingCommandEvents"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTerminalServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadTerminalServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -82392,7 +82392,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Terminal",
 			"Method": "Terminal.StartSendingDataEvents"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTerminalServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadTerminalServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -82420,7 +82420,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Terminal",
 			"Method": "Terminal.StopLinkProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTerminalServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadTerminalServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -82448,7 +82448,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Terminal",
 			"Method": "Terminal.StopSendingCommandEvents"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTerminalServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadTerminalServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -82476,7 +82476,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Terminal",
 			"Method": "Terminal.StopSendingDataEvents"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTerminalServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadTerminalServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -82504,7 +82504,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Terminal",
 			"Method": "Terminal.UnregisterCompletionProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTerminalServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadTerminalServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -82532,7 +82532,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Terminal",
 			"Method": "Terminal.UnregisterProfileProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTerminalServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadTerminalServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -82560,7 +82560,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Terminal",
 			"Method": "Terminal.UnregisterQuickFixProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTerminalServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadTerminalServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -82588,7 +82588,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Commands",
 			"Method": "executeCommand"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTerminalShellIntegrationShape",
+		"ChannelID": "ExtHostRPC/MainThreadTerminalShellIntegrationShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -82616,7 +82616,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "addTestsToRun"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
+		"ChannelID": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -82644,7 +82644,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "appendCoverage"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
+		"ChannelID": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -82672,7 +82672,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "appendOutputToRun"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
+		"ChannelID": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -82700,7 +82700,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "appendTestMessagesInRun"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
+		"ChannelID": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -82728,7 +82728,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "applyTestRunUpdates"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
+		"ChannelID": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -82756,7 +82756,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "finishedExtensionTestRun"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
+		"ChannelID": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -82784,7 +82784,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "finishedTestRunTask"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
+		"ChannelID": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -82812,7 +82812,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "getCoverageDetails"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
+		"ChannelID": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -82840,7 +82840,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "markTestRetired"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
+		"ChannelID": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -82868,7 +82868,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "publishDiff"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
+		"ChannelID": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -82896,7 +82896,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "publishTestRunProfile"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
+		"ChannelID": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -82924,7 +82924,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerTestController"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
+		"ChannelID": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -82952,7 +82952,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "removeTestProfile"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
+		"ChannelID": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -82980,7 +82980,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "runTests"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
+		"ChannelID": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -83008,7 +83008,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "startedExtensionTestRun"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
+		"ChannelID": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -83036,7 +83036,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "startedTestRunTask"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
+		"ChannelID": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -83064,7 +83064,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "subscribeToDiffs"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
+		"ChannelID": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -83092,7 +83092,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "unregisterTestController"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
+		"ChannelID": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -83120,7 +83120,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "unsubscribeFromDiffs"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
+		"ChannelID": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -83148,7 +83148,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "updateController"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
+		"ChannelID": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -83176,7 +83176,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "updateTestRunConfig"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
+		"ChannelID": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -83204,7 +83204,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "updateTestStateInRun"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTestingShape",
+		"ChannelID": "ExtHostRPC/MainThreadTestingShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -83232,7 +83232,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "getDiffInformation"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTextEditorsShape",
+		"ChannelID": "ExtHostRPC/MainThreadTextEditorsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -83260,7 +83260,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerTextEditorDecorationType"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTextEditorsShape",
+		"ChannelID": "ExtHostRPC/MainThreadTextEditorsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -83288,7 +83288,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "removeTextEditorDecorationType"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTextEditorsShape",
+		"ChannelID": "ExtHostRPC/MainThreadTextEditorsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -83316,7 +83316,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "tryApplyEdits"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTextEditorsShape",
+		"ChannelID": "ExtHostRPC/MainThreadTextEditorsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -83344,7 +83344,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "tryHideEditor"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTextEditorsShape",
+		"ChannelID": "ExtHostRPC/MainThreadTextEditorsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -83372,7 +83372,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "tryInsertSnippet"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTextEditorsShape",
+		"ChannelID": "ExtHostRPC/MainThreadTextEditorsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -83400,7 +83400,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "tryRevealRange"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTextEditorsShape",
+		"ChannelID": "ExtHostRPC/MainThreadTextEditorsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -83428,7 +83428,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "trySetDecorations"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTextEditorsShape",
+		"ChannelID": "ExtHostRPC/MainThreadTextEditorsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -83456,7 +83456,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "trySetDecorationsFast"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTextEditorsShape",
+		"ChannelID": "ExtHostRPC/MainThreadTextEditorsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -83484,7 +83484,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "trySetOptions"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTextEditorsShape",
+		"ChannelID": "ExtHostRPC/MainThreadTextEditorsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -83512,7 +83512,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "trySetSelections"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTextEditorsShape",
+		"ChannelID": "ExtHostRPC/MainThreadTextEditorsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -83540,7 +83540,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "tryShowEditor"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTextEditorsShape",
+		"ChannelID": "ExtHostRPC/MainThreadTextEditorsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -83564,7 +83564,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTextEditorsShape",
+		"ChannelID": "ExtHostRPC/MainThreadTextEditorsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -83592,7 +83592,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "emitTimelineChangeEvent"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTimelineShape",
+		"ChannelID": "ExtHostRPC/MainThreadTimelineShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -83620,7 +83620,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "emitWorkspaceTimelineChangeEvent"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTimelineShape",
+		"ChannelID": "ExtHostRPC/MainThreadTimelineShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -83648,7 +83648,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerTimelineProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTimelineShape",
+		"ChannelID": "ExtHostRPC/MainThreadTimelineShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -83676,7 +83676,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerWorkspaceTimelineProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTimelineShape",
+		"ChannelID": "ExtHostRPC/MainThreadTimelineShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -83704,7 +83704,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "unregisterTimelineProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTimelineShape",
+		"ChannelID": "ExtHostRPC/MainThreadTimelineShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -83732,7 +83732,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "unregisterWorkspaceTimelineProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTimelineShape",
+		"ChannelID": "ExtHostRPC/MainThreadTimelineShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -83760,7 +83760,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "TreeView",
 			"Method": "$tree:disposeTree"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTreeViewsShape",
+		"ChannelID": "ExtHostRPC/MainThreadTreeViewsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -83788,7 +83788,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "TreeView",
 			"Method": "$tree:logResolveTreeNodeFailure"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTreeViewsShape",
+		"ChannelID": "ExtHostRPC/MainThreadTreeViewsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -83816,7 +83816,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "TreeView",
 			"Method": "$tree:refresh"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTreeViewsShape",
+		"ChannelID": "ExtHostRPC/MainThreadTreeViewsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -83840,7 +83840,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTreeViewsShape",
+		"ChannelID": "ExtHostRPC/MainThreadTreeViewsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -83868,7 +83868,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "TreeView",
 			"Method": "$tree:resolveDropFileData"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTreeViewsShape",
+		"ChannelID": "ExtHostRPC/MainThreadTreeViewsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -83896,7 +83896,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "TreeView",
 			"Method": "$tree:reveal"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTreeViewsShape",
+		"ChannelID": "ExtHostRPC/MainThreadTreeViewsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -83924,7 +83924,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "TreeView",
 			"Method": "$tree:setBadge"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTreeViewsShape",
+		"ChannelID": "ExtHostRPC/MainThreadTreeViewsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -83952,7 +83952,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "TreeView",
 			"Method": "$tree:setMessage"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTreeViewsShape",
+		"ChannelID": "ExtHostRPC/MainThreadTreeViewsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -83980,7 +83980,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "TreeView",
 			"Method": "$tree:setTitle"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTreeViewsShape",
+		"ChannelID": "ExtHostRPC/MainThreadTreeViewsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -84008,7 +84008,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "closeTunnel"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTunnelServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadTunnelServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -84036,7 +84036,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "getTunnels"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTunnelServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadTunnelServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -84064,7 +84064,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "hasTunnelProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTunnelServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadTunnelServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -84092,7 +84092,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "onFoundNewCandidates"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTunnelServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadTunnelServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -84120,7 +84120,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "openTunnel"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTunnelServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadTunnelServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -84148,7 +84148,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerPortsAttributesProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTunnelServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadTunnelServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -84176,7 +84176,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "setCandidateFilter"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTunnelServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadTunnelServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -84204,7 +84204,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "setCandidatePortSource"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTunnelServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadTunnelServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -84232,7 +84232,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "setRemoteTunnelService"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTunnelServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadTunnelServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -84260,7 +84260,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "setTunnelProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTunnelServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadTunnelServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -84288,7 +84288,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "unregisterPortsAttributesProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadTunnelServiceShape",
+		"ChannelID": "ExtHostRPC/MainThreadTunnelServiceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -84316,7 +84316,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "registerUriOpener"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadUriOpenersShape",
+		"ChannelID": "ExtHostRPC/MainThreadUriOpenersShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -84344,7 +84344,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "unregisterUriOpener"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadUriOpenersShape",
+		"ChannelID": "ExtHostRPC/MainThreadUriOpenersShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -84372,7 +84372,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "createAppUri"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadUrlsShape",
+		"ChannelID": "ExtHostRPC/MainThreadUrlsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -84396,7 +84396,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadUrlsShape",
+		"ChannelID": "ExtHostRPC/MainThreadUrlsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -84420,7 +84420,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadUrlsShape",
+		"ChannelID": "ExtHostRPC/MainThreadUrlsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -84448,7 +84448,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Webview",
 			"Method": "$createWebviewPanel"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWebviewPanelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadWebviewPanelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -84476,7 +84476,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Webview",
 			"Method": "$disposeWebview"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWebviewPanelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadWebviewPanelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -84504,7 +84504,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Webview",
 			"Method": "$registerSerializer"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWebviewPanelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadWebviewPanelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -84532,7 +84532,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "TreeView",
 			"Method": "$tree:reveal"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWebviewPanelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadWebviewPanelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -84560,7 +84560,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Webview",
 			"Method": "$setIconPath"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWebviewPanelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadWebviewPanelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -84588,7 +84588,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "TreeView",
 			"Method": "$tree:setTitle"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWebviewPanelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadWebviewPanelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -84616,7 +84616,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Webview",
 			"Method": "$unregisterSerializer"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWebviewPanelsShape",
+		"ChannelID": "ExtHostRPC/MainThreadWebviewPanelsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -84644,7 +84644,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Webview",
 			"Method": "$registerWebviewViewProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWebviewViewsShape",
+		"ChannelID": "ExtHostRPC/MainThreadWebviewViewsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -84672,7 +84672,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Webview",
 			"Method": "$setWebviewViewBadge"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWebviewViewsShape",
+		"ChannelID": "ExtHostRPC/MainThreadWebviewViewsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -84700,7 +84700,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Webview",
 			"Method": "$setWebviewViewDescription"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWebviewViewsShape",
+		"ChannelID": "ExtHostRPC/MainThreadWebviewViewsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -84728,7 +84728,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Webview",
 			"Method": "$setWebviewViewTitle"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWebviewViewsShape",
+		"ChannelID": "ExtHostRPC/MainThreadWebviewViewsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -84756,7 +84756,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Terminal",
 			"Method": "$terminal:show"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWebviewViewsShape",
+		"ChannelID": "ExtHostRPC/MainThreadWebviewViewsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -84784,7 +84784,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Webview",
 			"Method": "$unregisterWebviewViewProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWebviewViewsShape",
+		"ChannelID": "ExtHostRPC/MainThreadWebviewViewsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -84812,7 +84812,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "MainThreadEditorInsetsShape.postMessage"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWebviewsShape",
+		"ChannelID": "ExtHostRPC/MainThreadWebviewsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -84840,7 +84840,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "MainThreadEditorInsetsShape.setHtml"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWebviewsShape",
+		"ChannelID": "ExtHostRPC/MainThreadWebviewsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -84868,7 +84868,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "MainThread",
 			"Method": "MainThreadEditorInsetsShape.setOptions"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWebviewsShape",
+		"ChannelID": "ExtHostRPC/MainThreadWebviewsShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -84896,7 +84896,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "WindowUI",
 			"Method": "Window.AsExternalUri"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWindowShape",
+		"ChannelID": "ExtHostRPC/MainThreadWindowShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -84924,7 +84924,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "WindowUI",
 			"Method": "Window.GetInitialState"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWindowShape",
+		"ChannelID": "ExtHostRPC/MainThreadWindowShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -84952,7 +84952,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "WindowUI",
 			"Method": "Window.OpenUri"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWindowShape",
+		"ChannelID": "ExtHostRPC/MainThreadWindowShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -84980,7 +84980,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Workspace",
 			"Method": "checkExists"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWorkspaceShape",
+		"ChannelID": "ExtHostRPC/MainThreadWorkspaceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -85008,7 +85008,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Workspace",
 			"Method": "Workspace.GetWorkspaceFolderLocations"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWorkspaceShape",
+		"ChannelID": "ExtHostRPC/MainThreadWorkspaceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -85036,7 +85036,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Workspace",
 			"Method": "Workspace.IsResourceTrusted"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWorkspaceShape",
+		"ChannelID": "ExtHostRPC/MainThreadWorkspaceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -85064,7 +85064,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Workspace",
 			"Method": "loadCertificates"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWorkspaceShape",
+		"ChannelID": "ExtHostRPC/MainThreadWorkspaceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -85092,7 +85092,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Workspace",
 			"Method": "lookupAuthorization"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWorkspaceShape",
+		"ChannelID": "ExtHostRPC/MainThreadWorkspaceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -85120,7 +85120,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Workspace",
 			"Method": "lookupKerberosAuthorization"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWorkspaceShape",
+		"ChannelID": "ExtHostRPC/MainThreadWorkspaceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -85148,7 +85148,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Workspace",
 			"Method": "registerCanonicalUriProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWorkspaceShape",
+		"ChannelID": "ExtHostRPC/MainThreadWorkspaceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -85176,7 +85176,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Workspace",
 			"Method": "registerEditSessionIdentityProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWorkspaceShape",
+		"ChannelID": "ExtHostRPC/MainThreadWorkspaceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -85204,7 +85204,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Workspace",
 			"Method": "Workspace.RequestResourceTrust"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWorkspaceShape",
+		"ChannelID": "ExtHostRPC/MainThreadWorkspaceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -85232,7 +85232,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Workspace",
 			"Method": "Workspace.RequestWorkspaceTrust"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWorkspaceShape",
+		"ChannelID": "ExtHostRPC/MainThreadWorkspaceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -85260,7 +85260,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Workspace",
 			"Method": "resolveDecoding"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWorkspaceShape",
+		"ChannelID": "ExtHostRPC/MainThreadWorkspaceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -85288,7 +85288,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Workspace",
 			"Method": "resolveEncoding"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWorkspaceShape",
+		"ChannelID": "ExtHostRPC/MainThreadWorkspaceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -85316,7 +85316,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Workspace",
 			"Method": "resolveProxy"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWorkspaceShape",
+		"ChannelID": "ExtHostRPC/MainThreadWorkspaceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -85344,7 +85344,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Documents",
 			"Method": "Document.Save"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWorkspaceShape",
+		"ChannelID": "ExtHostRPC/MainThreadWorkspaceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -85372,7 +85372,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Workspace",
 			"Method": "Workspace.SaveAll"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWorkspaceShape",
+		"ChannelID": "ExtHostRPC/MainThreadWorkspaceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -85396,7 +85396,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWorkspaceShape",
+		"ChannelID": "ExtHostRPC/MainThreadWorkspaceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -85420,7 +85420,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWorkspaceShape",
+		"ChannelID": "ExtHostRPC/MainThreadWorkspaceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -85448,7 +85448,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Workspace",
 			"Method": "unregisterCanonicalUriProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWorkspaceShape",
+		"ChannelID": "ExtHostRPC/MainThreadWorkspaceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -85476,7 +85476,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Workspace",
 			"Method": "unregisterEditSessionIdentityProvider"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWorkspaceShape",
+		"ChannelID": "ExtHostRPC/MainThreadWorkspaceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -85504,7 +85504,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Workspace",
 			"Method": "$updateWorkspaceFolders"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWorkspaceShape",
+		"ChannelID": "ExtHostRPC/MainThreadWorkspaceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
@@ -85532,7 +85532,7 @@ export const ENTRIES_7: readonly TransportEntryRow[] = [
 			"Domain": "Workspace",
 			"Method": "validateDetectedEncoding"
 		},
-		"ChannelId": "ExtHostRPC/MainThreadWorkspaceShape",
+		"ChannelID": "ExtHostRPC/MainThreadWorkspaceShape",
 		"Cancellation": {
 			"Supported": false,
 			"Method": ""
