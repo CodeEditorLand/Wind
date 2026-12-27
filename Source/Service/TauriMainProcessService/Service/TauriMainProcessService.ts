@@ -26,10 +26,10 @@ export default class Class {
 	private readonly Dispatch: MountainDispatch;
 
 	/** Trace the window id and, when the build-time `Gate.IsEnabled` (`__LandTier_Shim__` define not `None`), load SwallowMap defaults and start the async shim modules. */
-	constructor(_WindowId: number, Dispatch?: MountainDispatch) {
+	constructor(_WindowID: number, Dispatch?: MountainDispatch) {
 		this.Dispatch = Dispatch ?? new TauriMountainDispatch();
 
-		_Trace("ipc", `TauriMainProcessService:window=${_WindowId}`);
+		_Trace("ipc", `TauriMainProcessService:window=${_WindowID}`);
 
 		// ── Shim activation - gated at build time by the TierShim define ──
 		if (IsEnabled) {

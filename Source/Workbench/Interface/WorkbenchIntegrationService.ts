@@ -40,7 +40,7 @@ export default interface Interface {
 	 * Initialize workbench integration.
 	 * Waits for the workbench to be ready, optionally marks default providers
 	 * overridden, registers the Mountain file system provider and configures
-	 * the workspace from `config.workspaceRootUri`.
+	 * the workspace from `config.workspaceRootURI`.
 	 * @param config - Integration configuration
 	 * @returns Promise that resolves when integration is initialized
 	 * @throws WorkbenchIntegrationError

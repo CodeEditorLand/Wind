@@ -4,7 +4,7 @@
 
 export default interface Interface {
 	/** Root URI for the workspace (e.g., "land://workspace") */
-	readonly workspaceRootUri: string;
+	readonly workspaceRootURI: string;
 
 	/** File scheme to use (default: "file") */
 	readonly fileScheme?: string;

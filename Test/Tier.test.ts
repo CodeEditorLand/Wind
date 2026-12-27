@@ -87,7 +87,7 @@ describe("Wind tier routing", () => {
 		).toBe("node-result");
 
 		expect(Invoke).toHaveBeenCalledWith("MountainIPCInvoke", {
-			correlationId: expect.any(String),
+			correlationID: expect.any(String),
 
 			method: "cocoon:request",
 
@@ -123,7 +123,7 @@ describe("Wind tier routing", () => {
 		).toEqual(["commands:execute", "cocoon:request"]);
 
 		expect(Invoke.mock.calls[1]?.[1]).toEqual({
-			correlationId: expect.any(String),
+			correlationID: expect.any(String),
 
 			method: "cocoon:request",
 
@@ -249,7 +249,7 @@ describe("Wind tier routing", () => {
 		).toBe("pty-result");
 
 		expect(Invoke).toHaveBeenCalledWith("MountainIPCInvoke", {
-			correlationId: expect.any(String),
+			correlationID: expect.any(String),
 
 			method: "cocoon:request",
 

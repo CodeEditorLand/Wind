@@ -1,5 +1,5 @@
 /**
- * Send a `Cancel` envelope for `CorrelationId`.
+ * Send a `Cancel` envelope for `CorrelationID`.
  *
  * Fire-and-forget on purpose: a cancel must never delay the rejection it
  * accompanies, and a host without the Tauri invoke channel has nothing to
@@ -27,7 +27,7 @@ export default (
 				channel: CANCEL_CHANNEL,
 
 				data: {
-					CorrelationId: CorrelationID,
+					CorrelationID: CorrelationID,
 
 					Kind: "Cancel",
 

@@ -18,7 +18,7 @@
  *   adds no further log line.
  * - `call on a routed channel forwards to MountainIPCInvoke`: `commands`
  *   `execute` invokes `MountainIPCInvoke` with `method: "commands:execute"`,
- *   `params: ["arg"]` and a string `correlationId` beside them.
+ *   `params: ["arg"]` and a string `correlationID` beside them.
  * - `call resolves invoke from __TAURI_INTERNALS__ when no global API exists`:
  *   a host exposing only `window.__TAURI_INTERNALS__.invoke` still routes
  *   `commands:execute` through `MountainIPCInvoke`.
@@ -190,7 +190,7 @@ describe("TauriMainProcessService", () => {
 
 		expect(Call?.Args?.["params"]).toEqual(["arg"]);
 
-		expect(typeof Call?.Args?.["correlationId"]).toBe("string");
+		expect(typeof Call?.Args?.["correlationID"]).toBe("string");
 	});
 
 	it("call resolves invoke from __TAURI_INTERNALS__ when no global API exists", async () => {

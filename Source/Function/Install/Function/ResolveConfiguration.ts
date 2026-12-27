@@ -84,11 +84,11 @@ const NormalizeLanguage = (Raw: string): string => {
 
 /** Resolves the UI language from host `userEnv` or the browser locale. */
 const ResolveLanguage = (Env?: Record<string, string>): string => {
-	const Nls = Env?.["VSCODE_NLS_CONFIG"];
+	const NLS = Env?.["VSCODE_NLS_CONFIG"];
 
-	if (Nls) {
+	if (NLS) {
 		try {
-			const Parsed = JSON.parse(Nls);
+			const Parsed = JSON.parse(NLS);
 
 			for (const Key of ["resolvedLanguage", "userLocale", "locale"]) {
 				const Value = Parsed?.[Key];
@@ -143,7 +143,7 @@ type LandProduct = {
 };
 
 /** Resolves the product URI scheme from the host override or product.json. */
-const ResolveUriScheme = (
+const ResolveURIScheme = (
 	Env: Record<string, string> | undefined,
 
 	Product: LandProduct,
@@ -421,14 +421,14 @@ export default async (): Promise<ISandboxConfiguration> => {
 				if (typeof Raw["execPath"] === "string" && Raw["execPath"])
 					HostProcess.execPath = Raw["execPath"];
 
-				const HostCwd =
+				const HostCWD =
 					typeof Raw["VSCODE_CWD"] === "string" && Raw["VSCODE_CWD"]
 						? Raw["VSCODE_CWD"]
 						: typeof Raw["appRoot"] === "string" && Raw["appRoot"]
 							? Raw["appRoot"]
 							: undefined;
 
-				if (HostCwd) HostProcess.cwd = HostCwd;
+				if (HostCWD) HostProcess.cwd = HostCWD;
 
 				if (Raw["versions"] && typeof Raw["versions"] === "object") {
 					const Versions: Record<string, string> = {};
@@ -457,17 +457,17 @@ export default async (): Promise<ISandboxConfiguration> => {
 				}
 
 				if (Raw["nls"] && typeof Raw["nls"] === "object") {
-					const RawNls = Raw["nls"] as Record<string, unknown>;
+					const RawNLS = Raw["nls"] as Record<string, unknown>;
 
 					if (
-						typeof RawNls["language"] === "string" &&
-						RawNls["language"].length > 0
+						typeof RawNLS["language"] === "string" &&
+						RawNLS["language"].length > 0
 					) {
 						HostProcess.nls = {
-							language: RawNls["language"],
+							language: RawNLS["language"],
 
-							messages: Array.isArray(RawNls["messages"])
-								? RawNls["messages"].filter(
+							messages: Array.isArray(RawNLS["messages"])
+								? RawNLS["messages"].filter(
 										(Each): Each is string =>
 											typeof Each === "string",
 									)
@@ -533,7 +533,7 @@ export default async (): Promise<ISandboxConfiguration> => {
 	// `/D:/`, not `D:\`. Passing the native path straight into URI.revive()
 	// produces a relative path, which FileService rejects with
 	// "Unable to resolve filesystem provider with relative file path".
-	const ToFileUriPath = (NativePath: string): string => {
+	const ToFileURIPath = (NativePath: string): string => {
 		let Path = NativePath.replace(/\\/g, "/");
 
 		if (/^[A-Za-z]:$/.test(Path)) {
@@ -547,19 +547,19 @@ export default async (): Promise<ISandboxConfiguration> => {
 		return Path;
 	};
 
-	const FolderUriPath = FolderParam ? ToFileUriPath(FolderParam) : undefined;
+	const FolderURIPath = FolderParam ? ToFileURIPath(FolderParam) : undefined;
 
-	const FolderURI = FolderUriPath
-		? { authority: "", path: FolderUriPath, scheme: "file" }
+	const FolderURI = FolderURIPath
+		? { authority: "", path: FolderURIPath, scheme: "file" }
 		: undefined;
 
 	// ISingleFolderWorkspaceIdentifier for the Electron (desktop) workbench.
 	// The browser workbench reads `folderUri` but DesktopMain reads `workspace`.
 	// reviveIdentifier() in desktop.main.ts calls URI.revive() on workspace.uri.
 	const Workspace =
-		FolderURI && FolderUriPath
+		FolderURI && FolderURIPath
 			? {
-					id: Array.from(FolderUriPath)
+					id: Array.from(FolderURIPath)
 						.reduce(
 							(Hash, Character) =>
 								((Hash << 5) - Hash + Character.charCodeAt(0)) |
@@ -805,7 +805,7 @@ export default async (): Promise<ISandboxConfiguration> => {
 
 			serverApplicationName: Product.serverApplicationName,
 
-			urlProtocol: ResolveUriScheme(HostProcess.userEnv, Product),
+			urlProtocol: ResolveURIScheme(HostProcess.userEnv, Product),
 
 			version: Product.version,
 		},

@@ -30,8 +30,8 @@
  *   `undefined` sentinels and settled promises.
  * - `NextCorrelationID mints monotonic salted ids`: `wind-<salt>-<n>` shape and
  *   strictly increasing counters.
- * - `RequestWithCorrelation sends correlationId beside method and params`:
- *   invoke receives `MountainIPCInvoke` with `{ correlationId, method, params }`.
+ * - `RequestWithCorrelation sends correlationID beside method and params`:
+ *   invoke receives `MountainIPCInvoke` with `{ correlationID, method, params }`.
  * - `RequestWithCorrelation rejects pre-cancelled callers without invoking`.
  * - `RequestWithCorrelation cancels an in-flight call and rejects CancelledError`:
  *   aborting sends a `MountainIPCReceiveMessage` envelope with `channel: "wind"`,
@@ -340,7 +340,7 @@ describe("Wind bridge surfaces", () => {
 		).toBeGreaterThan(FirstCounter);
 	});
 
-	it("RequestWithCorrelation sends correlationId beside method and params", async () => {
+	it("RequestWithCorrelation sends correlationID beside method and params", async () => {
 		const Calls: {
 			Command: string;
 
@@ -375,9 +375,9 @@ describe("Wind bridge surfaces", () => {
 
 		expect(Args["params"]).toEqual(["a", 1]);
 
-		expect(typeof Args["correlationId"]).toBe("string");
+		expect(typeof Args["correlationID"]).toBe("string");
 
-		expect(Args).not.toHaveProperty("correlationId.params");
+		expect(Args).not.toHaveProperty("correlationID.params");
 	});
 
 	it("RequestWithCorrelation rejects pre-cancelled callers without invoking", async () => {
@@ -453,7 +453,7 @@ describe("Wind bridge surfaces", () => {
 
 		expect(Message?.data?.Type).toBe("cancel");
 
-		expect(Message?.data?.CorrelationId).toBe(Cancelled.CorrelationID);
+		expect(Message?.data?.CorrelationID).toBe(Cancelled.CorrelationID);
 	});
 
 	it("RequestWithCorrelation times out with reason timeout", async () => {

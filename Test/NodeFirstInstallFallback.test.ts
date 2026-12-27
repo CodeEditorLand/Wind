@@ -67,11 +67,11 @@ beforeEach(() => {
 
 describe("NodeFirst preload install fallback", () => {
 	it("Fallback completes a partial window.vscode with safe context defaults", async () => {
-		const IpcRenderer = { invoke: vi.fn() };
+		const IPCRenderer = { invoke: vi.fn() };
 
 		const Process = { env: { A: "1" }, platform: "win32" };
 
-		const VSCode = { ipcRenderer: IpcRenderer, process: Process };
+		const VSCode = { ipcRenderer: IPCRenderer, process: Process };
 
 		const Window = FakeWindow({
 			preloadGlobals: null,
@@ -85,7 +85,7 @@ describe("NodeFirst preload install fallback", () => {
 
 		expect(Window.vscode).toBe(VSCode);
 
-		expect(Window.vscode.ipcRenderer).toBe(IpcRenderer);
+		expect(Window.vscode.ipcRenderer).toBe(IPCRenderer);
 
 		expect(Window.vscode.process).toBe(Process);
 
@@ -133,7 +133,7 @@ describe("NodeFirst preload install fallback", () => {
 
 		expect(Window.preloadGlobals.process).toBe(Process);
 
-		expect(Window.preloadGlobals.ipcRenderer).toBe(IpcRenderer);
+		expect(Window.preloadGlobals.ipcRenderer).toBe(IPCRenderer);
 	});
 
 	it("Fallback preserves an existing context.resolveConfiguration", async () => {

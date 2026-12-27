@@ -4,7 +4,7 @@
 
 export default interface Interface {
 	/** Root directory URI for the workspace */
-	readonly rootUri: string;
+	readonly rootURI: string;
 
 	/** Workspace name */
 	readonly name: string;

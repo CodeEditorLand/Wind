@@ -23,7 +23,7 @@
  *   `dispose()` no further state is delivered.
  * - `registerProvider throws ServiceUnavailable without window.vscode`.
  * - `initialize completes when the workbench is ready`: with
- *   `window.vscode.workspace` and `window.monaco`, `initialize({workspaceRootUri,
+ *   `window.vscode.workspace` and `window.monaco`, `initialize({workspaceRootURI,
  *   fileScheme, overrideDefaultProviders: true})` reaches `IntegrationComplete`,
  *   installs the provider globals, and marks default providers overridden.
  * - `initialize rejects InitTimeout when the workbench never appears`: a short
@@ -173,7 +173,7 @@ describe("Wind workbench integration", () => {
 
 			name: "Workspace",
 
-			rootUri: "land://workspace",
+			rootURI: "land://workspace",
 		};
 
 		WorkbenchIntegration.configureWorkSpace(Context);
@@ -201,7 +201,7 @@ describe("Wind workbench integration", () => {
 
 			name: "Workspace",
 
-			rootUri: "land://workspace",
+			rootURI: "land://workspace",
 		});
 
 		const Disposable = WorkbenchIntegration.onStateChange(() => {});
@@ -247,7 +247,7 @@ describe("Wind workbench integration", () => {
 
 			name: "Workspace",
 
-			rootUri: "land://workspace",
+			rootURI: "land://workspace",
 		});
 
 		expect(States).not.toContain(WorkbenchState.WorkSpaceConfigured);
@@ -275,7 +275,7 @@ describe("Wind workbench integration", () => {
 
 			overrideDefaultProviders: true,
 
-			workspaceRootUri: "land://workspace",
+			workspaceRootURI: "land://workspace",
 		});
 
 		expect(WorkbenchIntegration.getState().state).toBe(
@@ -299,7 +299,7 @@ describe("Wind workbench integration", () => {
 		const Failure = await WorkbenchIntegration.initialize({
 			initTimeout: 30,
 
-			workspaceRootUri: "land://workspace",
+			workspaceRootURI: "land://workspace",
 		}).catch((Caught: unknown) => Caught);
 
 		expect(Failure).toBeInstanceOf(WorkbenchIntegrationError);

@@ -105,7 +105,7 @@ export const RecordWatchHandle = (
 	let RootPath: string;
 
 	try {
-		RootPath = NormalizeUriPath(Root.path);
+		RootPath = NormalizeURIPath(Root.path);
 	} catch {
 		return undefined;
 	}
@@ -181,7 +181,7 @@ export const ResetWatchRegistry = (): void => {
 // Path / Glob Helpers
 // ============================================================================
 
-const IsWindowsDriveUriPath = (Path: string): boolean =>
+const IsWindowsDriveURIPath = (Path: string): boolean =>
 	/^\/[A-Za-z]:(\/|$)/.test(Path);
 
 const IsAbsolutePath = (Path: string): boolean =>
@@ -202,7 +202,7 @@ const NormalizeSlashes = (Value: string): string => {
 };
 
 /** Normalize a URI path for containment/relative-path comparisons. */
-const NormalizeUriPath = (Value: string): string => {
+const NormalizeURIPath = (Value: string): string => {
 	let Path = NormalizeSlashes(Value);
 
 	if (Path.length === 0) return "/";
@@ -216,12 +216,12 @@ const NormalizeUriPath = (Value: string): string => {
 	return Path;
 };
 
-const JoinFsPath = (Base: string, Relative: string): string => {
+const JoinFSPath = (Base: string, Relative: string): string => {
 	return `${Base.replace(/\\/g, "/").replace(/\/+$/, "")}/${Relative.replace(/\\/g, "/").replace(/^\/+/, "")}`;
 };
 
 const IgnoreCaseForRoot = (Root: URI): boolean =>
-	IsWindowsDriveUriPath(Root.path) || Root.authority !== "";
+	IsWindowsDriveURIPath(Root.path) || Root.authority !== "";
 
 const PathHasPrefix = (
 	Path: string,
@@ -386,15 +386,15 @@ const MapPathToResource = (
 
 	Registration: WatchRegistration,
 ): URI | undefined => {
-	const EventUri = FileURIOfPath(
+	const EventURI = FileURIOfPath(
 		IsAbsolutePath(Path)
 			? Path
-			: JoinFsPath(Registration.root.fsPath, Path),
+			: JoinFSPath(Registration.root.fsPath, Path),
 	);
 
-	if (EventUri === undefined) return undefined;
+	if (EventURI === undefined) return undefined;
 
-	const ResourcePath = NormalizeUriPath(EventUri.path);
+	const ResourcePath = NormalizeURIPath(EventURI.path);
 
 	const RootPath = Registration.rootPath;
 
@@ -414,7 +414,7 @@ const MapPathToResource = (
 		// Keep the watched root's scheme/authority; only the path changes.
 		return Registration.root.with({ path: ResourcePath });
 	} catch {
-		return EventUri;
+		return EventURI;
 	}
 };
 
@@ -431,7 +431,7 @@ const ResourceWithinRegistration = (
 		return false;
 	}
 
-	const ResourcePath = NormalizeUriPath(Resource.path);
+	const ResourcePath = NormalizeURIPath(Resource.path);
 
 	const RootPath = Registration.rootPath;
 

@@ -9,7 +9,7 @@
  * - The channel → event → wire rows come from `Generated/ChannelEvent.ts` (`ChannelEventRows`), derived by `Maintain Codegen Sync` from `SkyEvent.rs`, `Channel.rs`, the Route aliases/predicates and the Mountain `sky://` emit sites; every emitted event, including `extensions.onDidInstallExtensions`/`onInstallExtension`/`onUninstallExtension`, `file.fileChange`, `localPty.onDidChangeProperty` and `storage.onDidChangeStorage`, is generated from the authored semantic bindings in `Codegen::Sync::Registry::ChannelEvent::Bindings` (no hand-maintained rows here).
  * - Only payload reshapers are authored here (`Reshapers`): `localPty` maps Mountain payloads to VS Code shapes: `onProcessData` maps `{ id, data }` to `{ id, event: data ?? "" }`, `onProcessExit` maps `{ id, code }` to `{ id, event: code ?? 0 }`, `onProcessReady` maps `{ id, pid, cwd? }` to `{ id, event: { cwd: cwd ?? "", pid: pid ?? 0, windowsPty: undefined } }`, and `onDidChangeProperty` maps `{ id, property, value }` to `{ id, property: { type, value } }`.
  * - `localFilesystem.fileChange`/`file.fileChange` maps `sky://vfs/fileChange` to VS Code's `IFileChange[]`: `{ kind, path }` becomes `[{ resource: { scheme: "file", path }, type }]` (`change`/`updated`=0, `create`/`created`/`added`=1, `delete`/`deleted`=2), and a payload that already carries a `changes` array is passed through.
- * - When `listen(event, argument)` supplies a watcher filter (a sessionId, a handle, or `{ handle }`/`{ sessionId }`), file-change payloads are filtered: a payload `sessionId` must equal the token, a payload `handle` must equal the token or start with `<token>:`; payloads without either field pass through. Mountain's session-scoped `file:watch` handles are `<sessionId>:<requestId>`.
+ * - When `listen(event, argument)` supplies a watcher filter (a sessionID, a handle, or `{ handle }`/`{ sessionID }`), file-change payloads are filtered: a payload `sessionID` must equal the token, a payload `handle` must equal the token or start with `<token>:`; payloads without either field pass through. Mountain's session-scoped `file:watch` handles are `<sessionID>:<requestID>`.
  * - `storage.onDidChangeStorage` passes `{ changed, deleted }` arrays through unchanged, and maps Mountain's key-level `{ scope, key, deleted, value }` to `{ changed: [[key, value]], deleted: [] }` for updates and `{ changed: [], deleted: [key] }` for deletions; a key-level update without a `value` field is dropped (`undefined`).
  * - `extensions` install/uninstall events reshape `{ identifier, location, version }` to VS Code's install/uninstall event shapes: `onDidInstallExtensions` keeps Mountain's `local` envelope (the workbench adds the extension from it) and every install/uninstall event carries `profileLocation` — Mountain's echoed URI components when present, else the default profile's `vscode-userdata:/User/extensions.json` resource (an `undefined` `profileLocation` makes the profile-aware channel client drop the event).
  * - Each `Map` returns `undefined` when the payload lacks the fields its target shape needs.
@@ -43,14 +43,14 @@ function WatchFilterToken(Argument: unknown): string | undefined {
 	}
 
 	if (Argument && typeof Argument === "object") {
-		const Obj = Argument as { handle?: unknown; sessionId?: unknown };
+		const Obj = Argument as { handle?: unknown; sessionID?: unknown };
 
 		if (typeof Obj.handle === "string" && Obj.handle) return Obj.handle;
 
 		if (typeof Obj.handle === "number") return String(Obj.handle);
 
-		if (typeof Obj.sessionId === "string" && Obj.sessionId)
-			return Obj.sessionId;
+		if (typeof Obj.sessionID === "string" && Obj.sessionID)
+			return Obj.sessionID;
 	}
 
 	return undefined;
@@ -58,7 +58,7 @@ function WatchFilterToken(Argument: unknown): string | undefined {
 
 /** Whether a file-change payload belongs to the watcher/session `Argument` names. */
 function MatchesWatchFilter(
-	Payload: { handle?: unknown; sessionId?: unknown },
+	Payload: { handle?: unknown; sessionID?: unknown },
 
 	Argument: unknown,
 ): boolean {
@@ -67,10 +67,10 @@ function MatchesWatchFilter(
 	if (!Token) return true;
 
 	if (
-		typeof Payload.sessionId === "string" ||
-		typeof Payload.sessionId === "number"
+		typeof Payload.sessionID === "string" ||
+		typeof Payload.sessionID === "number"
 	) {
-		return String(Payload.sessionId) === Token;
+		return String(Payload.sessionID) === Token;
 	}
 
 	const Handle =
@@ -98,7 +98,7 @@ function MapFileChanges(Payload: unknown, Argument?: unknown): unknown {
 
 		path?: unknown;
 
-		sessionId?: unknown;
+		sessionID?: unknown;
 	};
 
 	if (!MatchesWatchFilter(Obj, Argument)) return undefined;

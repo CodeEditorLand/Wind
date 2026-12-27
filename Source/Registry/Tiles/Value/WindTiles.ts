@@ -182,7 +182,7 @@ const Value: readonly Tile[] = [
 
 	{
 		Evidence:
-			"Correlation.ts: RequestWithCorrelation mints correlationId and emits Cancel envelope on abort",
+			"Correlation.ts: RequestWithCorrelation mints correlationID and emits Cancel envelope on abort",
 
 		ID: "WindBridge/Correlation/RequestWithCorrelation",
 

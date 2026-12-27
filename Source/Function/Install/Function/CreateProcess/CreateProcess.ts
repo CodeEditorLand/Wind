@@ -38,7 +38,7 @@ export default (Configuration: ISandboxConfiguration): ISandboxNodeProcess => {
 
 	const ExecPath = HostString(Configuration.execPath, "/");
 
-	const Cwd = HostString(
+	const CWD = HostString(
 		Configuration.VSCODE_CWD,
 
 		HostString(Configuration.cwd, "/"),
@@ -82,7 +82,7 @@ export default (Configuration: ISandboxConfiguration): ISandboxNodeProcess => {
 	return {
 		arch: Arch,
 
-		cwd: () => Cwd,
+		cwd: () => CWD,
 
 		env: Env,
 

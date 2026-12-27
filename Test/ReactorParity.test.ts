@@ -84,13 +84,13 @@ const Wind = path.resolve(Here, "..");
 
 const Element = path.resolve(Wind, "..");
 
-const CommonIpc = path.join(
+const CommonIPC = path.join(
 	Element,
 
 	"Common/Configuration/Source/Workbench/IPC",
 );
 
-const RouteTables = path.join(CommonIpc, "Channel/Route");
+const RouteTables = path.join(CommonIPC, "Channel/Route");
 
 const MountainManifest = path.join(
 	Element,
@@ -144,23 +144,23 @@ describe("Wind reactor parity", () => {
 
 		expect(CLASSIFIED_COUNT).toBe(Count("CLASSIFIED_COUNT"));
 
-		const RustIds = Array.from(
+		const RustIDs = Array.from(
 			Rust.matchAll(/Entry \{ ID :\s*String::from\("([^"]+)"\)/g),
 
 			(Match) => Match[1]!,
 		);
 
-		const WindIds = ENTRIES.map((Each) => Each.ID);
+		const WindIDs = ENTRIES.map((Each) => Each.ID);
 
-		expect(WindIds.length).toBe(ENTRY_COUNT);
+		expect(WindIDs.length).toBe(ENTRY_COUNT);
 
-		expect(new Set(WindIds).size).toBe(ENTRY_COUNT);
+		expect(new Set(WindIDs).size).toBe(ENTRY_COUNT);
 
-		expect(Sorted(WindIds)).toEqual(Sorted(RustIds));
+		expect(Sorted(WindIDs)).toEqual(Sorted(RustIDs));
 	});
 
 	it("manifest carries every ReactorProviders reverse protocol request", () => {
-		const Ids = new Set(ENTRIES.map((Each) => Each.ID));
+		const IDs = new Set(ENTRIES.map((Each) => Each.ID));
 
 		const Protocols = fs.readFileSync(
 			path.join(
@@ -185,7 +185,7 @@ describe("Wind reactor parity", () => {
 		expect(Wires).toContain("ExtHostAiSettingsSearch$startSearch");
 
 		for (const Wire of Wires) {
-			expect(Ids.has(`Reverse/${Wire}/Request`), Wire).toBe(true);
+			expect(IDs.has(`Reverse/${Wire}/Request`), Wire).toBe(true);
 		}
 	});
 
@@ -195,7 +195,7 @@ describe("Wind reactor parity", () => {
 				Array.from(
 					fs
 						.readFileSync(
-							path.join(CommonIpc, "Channel.rs"),
+							path.join(CommonIPC, "Channel.rs"),
 
 							"utf8",
 						)
@@ -211,7 +211,7 @@ describe("Wind reactor parity", () => {
 				Array.from(
 					fs
 						.readFileSync(
-							path.join(CommonIpc, "SkyEvent.rs"),
+							path.join(CommonIPC, "SkyEvent.rs"),
 
 							"utf8",
 						)

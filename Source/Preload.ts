@@ -372,15 +372,15 @@ const AdoptConfiguration = (Config: any): void => {
 		CachedZoomLevel = Config.zoomLevel;
 	}
 
-	const Cwd =
+	const CWD =
 		typeof Config.VSCODE_CWD === "string" && Config.VSCODE_CWD
 			? Config.VSCODE_CWD
 			: typeof Config.appRoot === "string" && Config.appRoot
 				? Config.appRoot
 				: null;
 
-	if (Cwd) {
-		process.cwd = () => Cwd;
+	if (CWD) {
+		process.cwd = () => CWD;
 	}
 };
 

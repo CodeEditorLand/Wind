@@ -29,7 +29,7 @@ import SafeConfiguration from "./SafeConfiguration.js";
 import AcquireExtensionHostPort from "../../MessagePort/AcquireExtensionHostPort.js";
 
 /** Minimal `ipcRenderer` shim whose `invoke` rejects instead of resolving an empty ack. */
-const CreateIpcRenderer = (): Record<string, unknown> => ({
+const CreateIPCRenderer = (): Record<string, unknown> => ({
 	invoke: async () => {
 		throw new Error("Wind preload fallback: no IPC bridge available");
 	},
@@ -75,7 +75,7 @@ export default (): void => {
 		VSCode = Window.legacyBridge;
 	} else if (VSCode === undefined || VSCode === null) {
 		VSCode = {
-			ipcRenderer: CreateIpcRenderer(),
+			ipcRenderer: CreateIPCRenderer(),
 
 			process: CreateProcessShim(),
 		};
@@ -88,7 +88,7 @@ export default (): void => {
 	const Target = VSCode as Record<string, unknown>;
 
 	if (Target["ipcRenderer"] === undefined || Target["ipcRenderer"] === null)
-		Target["ipcRenderer"] = CreateIpcRenderer();
+		Target["ipcRenderer"] = CreateIPCRenderer();
 
 	if (Target["process"] === undefined || Target["process"] === null)
 		Target["process"] = CreateProcessShim();

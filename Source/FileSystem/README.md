@@ -92,8 +92,8 @@ console.log(stats);
 import { URI } from "./FileSystem/index.js";
 
 // Create a file URI
-const fileUri = URI.file("/path/to/file.txt");
-console.log(fileUri.toString()); // "file:///path/to/file.txt"
+const fileURI = URI.file("/path/to/file.txt");
+console.log(fileURI.toString()); // "file:///path/to/file.txt"
 
 // Parse a URI
 const parsed = URI.parse("file:///path/to/file.txt");

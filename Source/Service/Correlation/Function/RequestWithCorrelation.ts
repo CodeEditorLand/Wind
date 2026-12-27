@@ -36,7 +36,7 @@ export default async <T>(
 ): Promise<T> => {
 	const CorrelationID = NextCorrelationID();
 
-	// `correlationId` is a sibling of `method`/`params`: Tauri deserialises
+	// `correlationID` is a sibling of `method`/`params`: Tauri deserialises
 	// command arguments by name, so the handler's positional `params` array
 	// is untouched and the field is available to the Rust side as a fourth
 	// (optional) argument.
@@ -47,7 +47,7 @@ export default async <T>(
 
 		() =>
 			Invoke(REQUEST_COMMAND, {
-				correlationId: CorrelationID,
+				correlationID: CorrelationID,
 
 				method: Method,
 

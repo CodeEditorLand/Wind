@@ -9,7 +9,7 @@
  * ## Contract
  *
  * - `WorkbenchIntegration` is the single service instance built by `buildWorkbenchIntegrationService()` and is also the default export.
- * - `initialize(config)` waits for `window.vscode` and `window.monaco` within `config.initTimeout` (default 30000 ms), optionally overrides default providers, installs the provider wrapper for `config.fileScheme ?? "file"`, configures the workspace from `config.workspaceRootUri` and reaches `IntegrationComplete`.
+ * - `initialize(config)` waits for `window.vscode` and `window.monaco` within `config.initTimeout` (default 30000 ms), optionally overrides default providers, installs the provider wrapper for `config.fileScheme ?? "file"`, configures the workspace from `config.workspaceRootURI` and reaches `IntegrationComplete`.
  * - `unregisterDefaultProviders()` performs a real override when the workbench exposes `IFileService` through `__CEL_SERVICES__.File`/`FileService`: it removes the default `file` provider from `FileService.provider` (the browser workbench registers its HTML/IndexedDB provider there) and remembers it so `reset()` can restore it. Without the hook it keeps the documented globals-only fallback.
  * - `registerProvider(scheme)` wraps `FileSystemProvider.provider` in a string-URI adapter (including `watch`, forwarding `excludes`/`recursive` and returning the Mountain watcher disposable) and stores it on `window.__MOUNTAIN_FS_PROVIDER__` with `window.__MOUNTAIN_FS_SCHEME__ = scheme`. When `IFileService.registerProvider` is exposed it also registers a workbench `IFileSystemProvider` adapter (capabilities `FileReadWrite`, `stat`/`readFile`/`writeFile`/`delete`/`mkdir`/`readdir`/`rename`/`copy`/`watch`) for `scheme`, displacing any existing provider for that scheme and remembering it for `reset()`.
  * - The workbench adapter's `onDidChangeFile` subscribes to Mountain's `sky://vfs/fileChange` watcher stream (Tauri event listen via `__TAURI__.event.listen` or the `@tauri-apps/api/event` fallback) and emits workbench `IFileChange[]` through `FileSystem/Implementation/WatchRegistry.ts` (`MapWatchFileChanges`): every watch registered through the provider records its handle, root URI and `recursive`/`excludes` options; while any handle metadata exists, `{ handle, kind, path }` events are mapped to resources relative to the matching handle's watch root (dropping unknown handles, paths outside the root, excluded globs and nested paths for non-recursive watches), `rename`/`moved` events carrying an old path emit delete (2) plus create (1), and `{ handle, changes }` provider batches are filtered to the matching watch root and the registered `scheme`. Identical `resource`/`type` changes within 100 ms are coalesced per subscription so aliased/overlapping watchers do not deliver the same change twice. When no handle metadata exists at all (legacy hosts), the fallback forwards `file`-scheme path events and scheme-filtered batches as before.
@@ -522,13 +522,13 @@ const createWorkbenchFileSystemProvider = (
 
 	Scheme: string,
 ): Record<string, unknown> => {
-	const UriText = (Resource: unknown): string =>
+	const URIText = (Resource: unknown): string =>
 		typeof Resource === "string"
 			? Resource
 			: ((Resource as { toString?: () => string })?.toString?.() ??
 				String(Resource ?? ""));
 
-	const ToURI = (Resource: unknown): URI => ParseURI(UriText(Resource));
+	const ToURI = (Resource: unknown): URI => ParseURI(URIText(Resource));
 
 	const ToBytes = (Content: unknown): Uint8Array => {
 		if (Content instanceof Uint8Array) return Content;
@@ -1079,12 +1079,12 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 			folders: [
 				{
 					name: "workspace",
-					uri: config.workspaceRootUri,
+					uri: config.workspaceRootURI,
 				},
 			],
 			isDefault: true,
 			name: "CodeEditorLand Workspace",
-			rootUri: config.workspaceRootUri,
+			rootURI: config.workspaceRootURI,
 		});
 
 		updateState(WorkbenchState.IntegrationComplete);
