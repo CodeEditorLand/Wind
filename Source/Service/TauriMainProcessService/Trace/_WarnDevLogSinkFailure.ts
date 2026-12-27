@@ -4,9 +4,11 @@ import State from "../State.js";
 
 import _SafeError from "./_SafeError.js";
 
+declare const __DEV__: boolean | undefined;
+
 export default (Where: string, Err?: unknown): void => {
 	try {
-		if (!(import.meta as any).env?.DEV) return;
+		if (!(typeof __DEV__ !== "undefined" && __DEV__)) return;
 
 		State.DevLogSinkFailures += 1;
 

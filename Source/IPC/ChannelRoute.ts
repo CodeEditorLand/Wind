@@ -21,10 +21,22 @@ import {
 	RoutePredicatePrefixes,
 } from "./ChannelRouteMap.js";
 
+declare const __LAND_ROUTE_PREFIXES__: readonly string[] | undefined;
+
 /** Wire prefixes declared by the generated `Channel` registry. */
-const RoutePrefixes: ReadonlySet<string> = new Set(
-	Object.values(Channel).map((Wire) => Wire.slice(0, Wire.indexOf(":"))),
-);
+// Bundlers that know the build (Sky's astro.config) define
+// `__LAND_ROUTE_PREFIXES__` to the precomputed prefix list, so the generated
+// `Channel` registry (586 entries) is not pulled into the bundle for this
+// lookup. Without the define (tests, unbundled Node) the set is built from
+// the registry exactly as before.
+const RoutePrefixes: ReadonlySet<string> =
+	typeof __LAND_ROUTE_PREFIXES__ !== "undefined"
+		? new Set(__LAND_ROUTE_PREFIXES__)
+		: new Set(
+				Object.values(Channel).map((Wire) =>
+					Wire.slice(0, Wire.indexOf(":")),
+				),
+			);
 
 /**
  * Resolve a channel id to its Mountain route prefix.

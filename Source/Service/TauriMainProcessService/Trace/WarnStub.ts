@@ -4,9 +4,11 @@ import State from "../State.js";
 
 import _DevLogForward from "./_DevLogForward.js";
 
+declare const __DEV__: boolean | undefined;
+
 export default (Channel: string, Method: string): void => {
 	try {
-		if (!(import.meta as any).env?.DEV) return;
+		if (!(typeof __DEV__ !== "undefined" && __DEV__)) return;
 
 		if (State.WarnedStubChannels.has(Channel)) return;
 

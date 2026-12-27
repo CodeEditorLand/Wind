@@ -443,13 +443,18 @@ const Globals = {
 // Atom: Expose to window
 // ============================================================================
 
+declare const __DEV__: boolean | undefined;
+
 // `preload-shim` diagnostic tag: fire-and-forget line into Mountain's
 // dev-log file sink so `Trace=preload-shim` surfaces exactly when
 // `window.vscode` is populated and with which global keys. Silent until
 // Tauri is mounted - the legacy `else` branch stayed empty historically;
 // emitting there would claim preload success in the Astro SSR pass where
 // `window` is a Node polyfill and the shim isn't really in effect.
+// Production bundles fold `__DEV__` to false and drop the IPC entirely.
 const _PreloadShimLog = (Message: string): void => {
+	if (!(typeof __DEV__ !== "undefined" && __DEV__)) return;
+
 	try {
 		const Internals = (window as any).__TAURI_INTERNALS__;
 
@@ -476,14 +481,18 @@ if (IsTauri) {
 
 	(globalThis as any).__LAND_EXTHOST_NATIVE_RPC__ = true;
 
-	_PreloadShimLog(
-		`[Preload] window.vscode installed keys=${Object.keys(Globals).join(",")}`,
-	);
+	if (typeof __DEV__ !== "undefined" && __DEV__) {
+		_PreloadShimLog(
+			`[Preload] window.vscode installed keys=${Object.keys(Globals).join(",")}`,
+		);
+	}
 
 	// Dispatch ready event
 	window.dispatchEvent(new Event("land-preload-ready"));
 } else {
-	_PreloadShimLog("[Preload] skipped non-Tauri host");
+	if (typeof __DEV__ !== "undefined" && __DEV__) {
+		_PreloadShimLog("[Preload] skipped non-Tauri host");
+	}
 }
 
 // Export for type checking

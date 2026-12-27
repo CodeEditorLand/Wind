@@ -4,7 +4,11 @@ import State from "../State.js";
 
 import _WarnDevLogSinkFailure from "./_WarnDevLogSinkFailure.js";
 
+declare const __DEV__: boolean | undefined;
+
 export default (): void => {
+	if (!(typeof __DEV__ !== "undefined" && __DEV__)) return;
+
 	State.DevLogFlushTimer = null;
 
 	const Batch = State.DevLogBuffer.splice(0, State.DevLogBuffer.length);
