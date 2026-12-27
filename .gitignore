@@ -61,3 +61,14 @@ Thumbs.db
 # and the Boundary gate need them without a store to regenerate from.
 Source/Configuration/ESBuild/Wind.js
 Source/ESBuild.js
+
+# Machine-local runtime state, databases, debug symbols and notes.
+*.redb
+*.sqlite
+*.sqlite3
+*.db
+*.pdb
+*.dmp
+*.node
+.notes/
+.inspections/

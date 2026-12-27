@@ -114,7 +114,7 @@ export default ({
 	TerminalData: "sky://terminal/data",
 	TerminalExit: "sky://terminal/exit",
 	TerminalHide: "sky://terminal/hide",
-	TerminalProcessID: "sky://terminal/processId",
+	TerminalProcessId: "sky://terminal/processId",
 	TerminalPropertyChanged: "sky://terminal/property-changed",
 	TerminalResize: "sky://terminal/resize",
 	TerminalShow: "sky://terminal/show",

@@ -153,7 +153,7 @@ export const ENTRY_COUNT = 2125;
 
 export const CHANNEL_COUNT = 266;
 
-export const CLASSIFIED_COUNT = 3425;
+export const CLASSIFIED_COUNT = 3421;
 
 export const CHANNELS: readonly TransportChannelRow[] = [
 	{
@@ -8599,37 +8599,27 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	{
 		"Source": "ChannelServer",
 		"ID": "launch",
-		"Reason": "NoIpcChannel:launch"
+		"Reason": "NoIPCChannel:launch"
 	},
 	{
 		"Source": "ChannelServer",
 		"ID": "mcpGateway",
-		"Reason": "NoIpcChannel:mcpGateway"
+		"Reason": "NoIPCChannel:mcpGateway"
 	},
 	{
 		"Source": "ChannelServer",
 		"ID": "remoteextensionsenvironment",
-		"Reason": "NoIpcChannel:remoteextensionsenvironment"
+		"Reason": "NoIPCChannel:remoteextensionsenvironment"
 	},
 	{
 		"Source": "ChannelServer",
 		"ID": "request",
-		"Reason": "NoIpcChannel:request"
+		"Reason": "NoIPCChannel:request"
 	},
 	{
 		"Source": "ChannelServer",
 		"ID": "telemetry",
-		"Reason": "NoIpcChannel:telemetry"
-	},
-	{
-		"Source": "Command",
-		"ID": "@vs/sessions/contrib/sessions/browser/sessionsActions.ts@2690",
-		"Reason": "CommandFact"
-	},
-	{
-		"Source": "Command",
-		"ID": "@vs/workbench/browser/appearanceCustomization/appearanceCustomizationWidget.ts@59",
-		"Reason": "CommandFact"
+		"Reason": "NoIPCChannel:telemetry"
 	},
 	{
 		"Source": "Command",
@@ -9788,7 +9778,7 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "Command",
-		"ID": "agentPlugin.editor.update@vs/workbench/contrib/chat/browser/agentPluginEditor/agentPluginEditor.ts@588",
+		"ID": "agentPlugin.editor.update@vs/workbench/contrib/chat/browser/agentPluginEditor/agentPluginEditor.ts@590",
 		"Reason": "CommandFact"
 	},
 	{
@@ -10253,32 +10243,32 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "Command",
-		"ID": "chat.agentHost.sessionPills.copyCommitHash@vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSessionInputPills.ts@1164",
+		"ID": "chat.agentHost.sessionPills.copyCommitHash@vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSessionInputPills.ts@1167",
 		"Reason": "CommandFact"
 	},
 	{
 		"Source": "Command",
-		"ID": "chat.agentHost.sessionPills.copyCommitUrl@vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSessionInputPills.ts@1111",
+		"ID": "chat.agentHost.sessionPills.copyCommitUrl@vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSessionInputPills.ts@1114",
 		"Reason": "CommandFact"
 	},
 	{
 		"Source": "Command",
-		"ID": "chat.agentHost.sessionPills.copyFileRelativePath@vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSessionInputPills.ts@1081",
+		"ID": "chat.agentHost.sessionPills.copyFileRelativePath@vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSessionInputPills.ts@1084",
 		"Reason": "CommandFact"
 	},
 	{
 		"Source": "Command",
-		"ID": "chat.agentHost.sessionPills.copyReferenceUrl@vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSessionInputPills.ts@1125",
+		"ID": "chat.agentHost.sessionPills.copyReferenceUrl@vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSessionInputPills.ts@1128",
 		"Reason": "CommandFact"
 	},
 	{
 		"Source": "Command",
-		"ID": "chat.agentHost.sessionPills.copyWebsiteUrl@vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSessionInputPills.ts@1118",
+		"ID": "chat.agentHost.sessionPills.copyWebsiteUrl@vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSessionInputPills.ts@1121",
 		"Reason": "CommandFact"
 	},
 	{
 		"Source": "Command",
-		"ID": "chat.agentHost.sessionPills.removeArtifact@vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSessionInputPills.ts@1202",
+		"ID": "chat.agentHost.sessionPills.removeArtifact@vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSessionInputPills.ts@1205",
 		"Reason": "CommandFact"
 	},
 	{
@@ -10298,17 +10288,22 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "Command",
-		"ID": "chat.modelPicker.details@vs/workbench/contrib/chat/browser/widget/input/modelPicker/modelPickerTabbedWidget.ts@1637",
+		"ID": "chat.modelPicker.details@vs/workbench/contrib/chat/browser/languageModels/languageModelPicker.ts@1517",
 		"Reason": "CommandFact"
 	},
 	{
 		"Source": "Command",
-		"ID": "chat.modelPicker.dismissConfigurationHint@vs/workbench/contrib/chat/browser/widget/input/modelPicker/modelPickerTabbedWidget.ts@1819",
+		"ID": "chat.modelPicker.dismissConfigurationHint@vs/workbench/contrib/chat/browser/languageModels/languageModelPicker.ts@1697",
 		"Reason": "CommandFact"
 	},
 	{
 		"Source": "Command",
-		"ID": "chat.modelPicker.localModelDetails@vs/workbench/contrib/chat/browser/widget/input/modelPicker/modelPickerLocalModelItems.ts@526",
+		"ID": "chat.modelPicker.tabDetails@vs/workbench/contrib/chat/browser/languageModels/languageModelPickerTab.ts@33",
+		"Reason": "CommandFact"
+	},
+	{
+		"Source": "Command",
+		"ID": "chat.modelPicker.tabDetails@vs/workbench/contrib/chat/browser/widget/input/modelPicker/modelPickerLocalModelItems.ts@619",
 		"Reason": "CommandFact"
 	},
 	{
@@ -10378,7 +10373,7 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "Command",
-		"ID": "chat.sessionWorkingSet.showWorkingSet@vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSessionInputPills.ts@1663",
+		"ID": "chat.sessionWorkingSet.showWorkingSet@vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSessionInputPills.ts@1666",
 		"Reason": "CommandFact"
 	},
 	{
@@ -11008,7 +11003,7 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "Command",
-		"ID": "discoveryTime@vs/workbench/contrib/scm/browser/scmViewPane.ts@1351",
+		"ID": "discoveryTime@vs/workbench/contrib/scm/browser/scmViewPane.ts@1355",
 		"Reason": "CommandFact"
 	},
 	{
@@ -13343,12 +13338,12 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "Command",
-		"ID": "multiple@vs/workbench/contrib/scm/browser/scmViewPane.ts@1412",
+		"ID": "multiple@vs/workbench/contrib/scm/browser/scmViewPane.ts@1416",
 		"Reason": "CommandFact"
 	},
 	{
 		"Source": "Command",
-		"ID": "name@vs/workbench/contrib/scm/browser/scmViewPane.ts@1357",
+		"ID": "name@vs/workbench/contrib/scm/browser/scmViewPane.ts@1361",
 		"Reason": "CommandFact"
 	},
 	{
@@ -14233,7 +14228,7 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "Command",
-		"ID": "path@vs/workbench/contrib/scm/browser/scmViewPane.ts@1363",
+		"ID": "path@vs/workbench/contrib/scm/browser/scmViewPane.ts@1367",
 		"Reason": "CommandFact"
 	},
 	{
@@ -14578,7 +14573,7 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "Command",
-		"ID": "scm.input.triggerSetup@vs/workbench/contrib/scm/browser/scmInput.ts@864",
+		"ID": "scm.input.triggerSetup@vs/workbench/contrib/scm/browser/scmInput.ts@869",
 		"Reason": "CommandFact"
 	},
 	{
@@ -16158,7 +16153,7 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "Command",
-		"ID": "single@vs/workbench/contrib/scm/browser/scmViewPane.ts@1406",
+		"ID": "single@vs/workbench/contrib/scm/browser/scmViewPane.ts@1410",
 		"Reason": "CommandFact"
 	},
 	{
@@ -16168,7 +16163,7 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "Command",
-		"ID": "status@vs/workbench/contrib/scm/browser/scmViewPane.ts@1451",
+		"ID": "status@vs/workbench/contrib/scm/browser/scmViewPane.ts@1455",
 		"Reason": "CommandFact"
 	},
 	{
@@ -16483,12 +16478,12 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "Command",
-		"ID": "themeUpdated.noThanks@vs/workbench/services/themes/browser/workbenchThemeService.ts@295",
+		"ID": "themeUpdated.noThanks@vs/workbench/services/themes/browser/workbenchThemeService.ts@296",
 		"Reason": "CommandFact"
 	},
 	{
 		"Source": "Command",
-		"ID": "themeUpdated.tryItOut@vs/workbench/services/themes/browser/workbenchThemeService.ts@290",
+		"ID": "themeUpdated.tryItOut@vs/workbench/services/themes/browser/workbenchThemeService.ts@291",
 		"Reason": "CommandFact"
 	},
 	{
@@ -16978,7 +16973,7 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "Command",
-		"ID": "vscode.moveViews@vs/workbench/browser/parts/views/viewPaneContainer.ts@1420",
+		"ID": "vscode.moveViews@vs/workbench/browser/parts/views/viewPaneContainer.ts@1423",
 		"Reason": "CommandFact"
 	},
 	{
@@ -17568,7 +17563,7 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "Command",
-		"ID": "workbench.action.blur@vs/workbench/browser/actions/windowActions.ts@455",
+		"ID": "workbench.action.blur@vs/workbench/browser/actions/windowActions.ts@456",
 		"Reason": "CommandFact"
 	},
 	{
@@ -18128,7 +18123,7 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "Command",
-		"ID": "workbench.action.chat.hideSetup@vs/workbench/contrib/chat/browser/chatSetup/chatSetupContributions.ts@885",
+		"ID": "workbench.action.chat.hideSetup@vs/workbench/contrib/chat/browser/chatSetup/chatSetupContributions.ts@854",
 		"Reason": "CommandFact"
 	},
 	{
@@ -18203,7 +18198,7 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "Command",
-		"ID": "workbench.action.chat.installDictationModel@vs/workbench/contrib/chat/browser/speechToText/chatSpeechToTextService.ts@1253",
+		"ID": "workbench.action.chat.installDictationModel@vs/workbench/contrib/chat/browser/speechToText/chatSpeechToTextService.ts@1267",
 		"Reason": "CommandFact"
 	},
 	{
@@ -20513,7 +20508,7 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "Command",
-		"ID": "workbench.action.newWindow@vs/workbench/browser/actions/windowActions.ts@425",
+		"ID": "workbench.action.newWindow@vs/workbench/browser/actions/windowActions.ts@426",
 		"Reason": "CommandFact"
 	},
 	{
@@ -20713,7 +20708,7 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "Command",
-		"ID": "workbench.action.openRecent@vs/workbench/browser/actions/windowActions.ts@290",
+		"ID": "workbench.action.openRecent@vs/workbench/browser/actions/windowActions.ts@291",
 		"Reason": "CommandFact"
 	},
 	{
@@ -20918,7 +20913,7 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "Command",
-		"ID": "workbench.action.quickOpenNavigateNextInRecentFilesPicker@vs/workbench/browser/actions/windowActions.ts@484",
+		"ID": "workbench.action.quickOpenNavigateNextInRecentFilesPicker@vs/workbench/browser/actions/windowActions.ts@485",
 		"Reason": "CommandFact"
 	},
 	{
@@ -20948,7 +20943,7 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "Command",
-		"ID": "workbench.action.quickOpenNavigatePreviousInRecentFilesPicker@vs/workbench/browser/actions/windowActions.ts@494",
+		"ID": "workbench.action.quickOpenNavigatePreviousInRecentFilesPicker@vs/workbench/browser/actions/windowActions.ts@495",
 		"Reason": "CommandFact"
 	},
 	{
@@ -20978,7 +20973,7 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "Command",
-		"ID": "workbench.action.quickOpenRecent@vs/workbench/browser/actions/windowActions.ts@322",
+		"ID": "workbench.action.quickOpenRecent@vs/workbench/browser/actions/windowActions.ts@323",
 		"Reason": "CommandFact"
 	},
 	{
@@ -21028,7 +21023,7 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "Command",
-		"ID": "workbench.action.reloadWindow@vs/workbench/browser/actions/windowActions.ts@372",
+		"ID": "workbench.action.reloadWindow@vs/workbench/browser/actions/windowActions.ts@373",
 		"Reason": "CommandFact"
 	},
 	{
@@ -21213,7 +21208,7 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "Command",
-		"ID": "workbench.action.showAboutDialog@vs/workbench/browser/actions/windowActions.ts@398",
+		"ID": "workbench.action.showAboutDialog@vs/workbench/browser/actions/windowActions.ts@399",
 		"Reason": "CommandFact"
 	},
 	{
@@ -21663,7 +21658,7 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "Command",
-		"ID": "workbench.action.toggleConfirmBeforeClose@vs/workbench/browser/actions/windowActions.ts@503",
+		"ID": "workbench.action.toggleConfirmBeforeClose@vs/workbench/browser/actions/windowActions.ts@504",
 		"Reason": "CommandFact"
 	},
 	{
@@ -21698,7 +21693,7 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "Command",
-		"ID": "workbench.action.toggleFullScreen@vs/workbench/browser/actions/windowActions.ts@338",
+		"ID": "workbench.action.toggleFullScreen@vs/workbench/browser/actions/windowActions.ts@339",
 		"Reason": "CommandFact"
 	},
 	{
@@ -21908,7 +21903,7 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "Command",
-		"ID": "workbench.actions.accounts.signIn@vs/workbench/services/accounts/browser/defaultAccount.ts@1897",
+		"ID": "workbench.actions.accounts.signIn@vs/workbench/services/accounts/browser/defaultAccount.ts@1919",
 		"Reason": "CommandFact"
 	},
 	{
@@ -22913,17 +22908,17 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "Command",
-		"ID": "workbench.scm.action.setListViewModeNavigation@vs/workbench/contrib/scm/browser/scmViewPane.ts@1271",
+		"ID": "workbench.scm.action.setListViewModeNavigation@vs/workbench/contrib/scm/browser/scmViewPane.ts@1275",
 		"Reason": "CommandFact"
 	},
 	{
 		"Source": "Command",
-		"ID": "workbench.scm.action.setTreeViewModeNavigation@vs/workbench/contrib/scm/browser/scmViewPane.ts@1306",
+		"ID": "workbench.scm.action.setTreeViewModeNavigation@vs/workbench/contrib/scm/browser/scmViewPane.ts@1310",
 		"Reason": "CommandFact"
 	},
 	{
 		"Source": "Command",
-		"ID": "workbench.scm.action.toggleShowStructuralDiff@vs/workbench/contrib/scm/browser/scmViewPane.ts@1471",
+		"ID": "workbench.scm.action.toggleShowStructuralDiff@vs/workbench/contrib/scm/browser/scmViewPane.ts@1475",
 		"Reason": "CommandFact"
 	},
 	{
@@ -23168,7 +23163,7 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "EffectClaim",
-		"ID": "MainThread/startAiSettingsSearch/Exact",
+		"ID": "MainThread/startAISettingsSearch/Exact",
 		"Reason": "ClaimWithoutTransportRow"
 	},
 	{
@@ -23948,12 +23943,12 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "RestChannel",
-		"ID": "agentHostClientByokLm@vs/platform/agentHost/electron-browser/localAgentHostService.ts@1186",
+		"ID": "agentHostClientByokLm@vs/platform/agentHost/electron-browser/localAgentHostService.ts@1223",
 		"Reason": "NoChannelServerRoute; service=; events=0"
 	},
 	{
 		"Source": "RestChannel",
-		"ID": "agentHostClientCommands@vs/platform/agentHost/electron-browser/localAgentHostService.ts@1183",
+		"ID": "agentHostClientCommands@vs/platform/agentHost/electron-browser/localAgentHostService.ts@1220",
 		"Reason": "NoChannelServerRoute; service=; events=0"
 	},
 	{
@@ -23963,7 +23958,7 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "RestChannel",
-		"ID": "agentHostClientProxy@vs/platform/agentHost/electron-browser/localAgentHostService.ts@1182",
+		"ID": "agentHostClientProxy@vs/platform/agentHost/electron-browser/localAgentHostService.ts@1219",
 		"Reason": "NoChannelServerRoute; service=; events=0"
 	},
 	{
@@ -24563,16 +24558,6 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "Surface",
-		"ID": "RendererMain/ipcRenderer/vscode:agentHostOTelPolicy/send",
-		"Reason": "SurfaceInventory:ipcRenderer:Unknown:Derived"
-	},
-	{
-		"Source": "Surface",
-		"ID": "RendererMain/ipcRenderer/vscode:agentHostWillRestart/on",
-		"Reason": "SurfaceInventory:ipcRenderer:Unknown:Derived"
-	},
-	{
-		"Source": "Surface",
 		"ID": "RendererMain/ipcRenderer/vscode:browserView:areaPickStopped/send",
 		"Reason": "SurfaceInventory:ipcRenderer:Unknown:Derived"
 	},
@@ -24759,11 +24744,6 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	{
 		"Source": "Surface",
 		"ID": "RendererMain/ipcRenderer/vscode:reportSharedProcessCrash/on",
-		"Reason": "SurfaceInventory:ipcRenderer:Unknown:Derived"
-	},
-	{
-		"Source": "Surface",
-		"ID": "RendererMain/ipcRenderer/vscode:restartAgentHost/send",
 		"Reason": "SurfaceInventory:ipcRenderer:Unknown:Derived"
 	},
 	{

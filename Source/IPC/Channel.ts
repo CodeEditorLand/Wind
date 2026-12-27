@@ -240,7 +240,7 @@ export default ({
 	LanguagePacksGetTranslationsURI: "languagePacks:getBuiltInExtensionTranslationsUri",
 	LanguagePacksGetInstalled: "languagePacks:getInstalledLanguages",
 	LanguagesGetAll: "languages:getAll",
-	LanguagesGetEncodedLanguageID: "languages:getEncodedLanguageId",
+	LanguagesGetEncodedLanguageId: "languages:getEncodedLanguageId",
 	LanguagesGetLanguages: "languages:getLanguages",
 	LifecycleAdvancePhase: "lifecycle:advancePhase",
 	LifecycleGetPhase: "lifecycle:getPhase",
