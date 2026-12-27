@@ -43700,7 +43700,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 		},
 		"Handler": {
 			"Wire": "git:shared:resolveCwd",
-			"Module": "SourceControl::Git::Shared::ResolveCwd",
+			"Module": "SourceControl::Git::Shared::ResolveCWD",
 			"Function": "Fn"
 		},
 		"Cancellation": {
