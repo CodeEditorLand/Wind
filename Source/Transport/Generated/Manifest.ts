@@ -24843,7 +24843,7 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "WaterRoute",
-		"ID": "Combination/Browser/Bundled/CocoonNode/VineGRPCWeb",
+		"ID": "Combination/Browser/Bundled/CocoonNode/VinegRPCWeb",
 		"Reason": "RouteMatrix:Combination"
 	},
 	{
@@ -24858,7 +24858,7 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "WaterRoute",
-		"ID": "Combination/Browser/Bundled/GroveWASM/VineGRPCWeb",
+		"ID": "Combination/Browser/Bundled/GroveWASM/VinegRPCWeb",
 		"Reason": "RouteMatrix:Combination"
 	},
 	{
@@ -24873,7 +24873,7 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "WaterRoute",
-		"ID": "Combination/Browser/Bundled/None/VineGRPCWeb",
+		"ID": "Combination/Browser/Bundled/None/VinegRPCWeb",
 		"Reason": "RouteMatrix:Combination"
 	},
 	{
@@ -24888,7 +24888,7 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "WaterRoute",
-		"ID": "Combination/Browser/Bundled/WebWorker/VineGRPCWeb",
+		"ID": "Combination/Browser/Bundled/WebWorker/VinegRPCWeb",
 		"Reason": "RouteMatrix:Combination"
 	},
 	{
@@ -24903,7 +24903,7 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "WaterRoute",
-		"ID": "Combination/Browser/Sky/CocoonNode/VineGRPCWeb",
+		"ID": "Combination/Browser/Sky/CocoonNode/VinegRPCWeb",
 		"Reason": "RouteMatrix:Combination"
 	},
 	{
@@ -24918,7 +24918,7 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "WaterRoute",
-		"ID": "Combination/Browser/Sky/GroveWASM/VineGRPCWeb",
+		"ID": "Combination/Browser/Sky/GroveWASM/VinegRPCWeb",
 		"Reason": "RouteMatrix:Combination"
 	},
 	{
@@ -24933,7 +24933,7 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "WaterRoute",
-		"ID": "Combination/Browser/Sky/None/VineGRPCWeb",
+		"ID": "Combination/Browser/Sky/None/VinegRPCWeb",
 		"Reason": "RouteMatrix:Combination"
 	},
 	{
@@ -24948,7 +24948,7 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "WaterRoute",
-		"ID": "Combination/Browser/Sky/WebWorker/VineGRPCWeb",
+		"ID": "Combination/Browser/Sky/WebWorker/VinegRPCWeb",
 		"Reason": "RouteMatrix:Combination"
 	},
 	{
@@ -24958,7 +24958,7 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "WaterRoute",
-		"ID": "Combination/Browser/Static/CocoonNode/VineGRPCWeb",
+		"ID": "Combination/Browser/Static/CocoonNode/VinegRPCWeb",
 		"Reason": "RouteMatrix:Combination"
 	},
 	{
@@ -24973,7 +24973,7 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "WaterRoute",
-		"ID": "Combination/Browser/Static/GroveWASM/VineGRPCWeb",
+		"ID": "Combination/Browser/Static/GroveWASM/VinegRPCWeb",
 		"Reason": "RouteMatrix:Combination"
 	},
 	{
@@ -24988,7 +24988,7 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "WaterRoute",
-		"ID": "Combination/Browser/Static/None/VineGRPCWeb",
+		"ID": "Combination/Browser/Static/None/VinegRPCWeb",
 		"Reason": "RouteMatrix:Combination"
 	},
 	{
@@ -25003,7 +25003,7 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "WaterRoute",
-		"ID": "Combination/Browser/Static/WebWorker/VineGRPCWeb",
+		"ID": "Combination/Browser/Static/WebWorker/VinegRPCWeb",
 		"Reason": "RouteMatrix:Combination"
 	},
 	{
@@ -25188,12 +25188,12 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "WaterRoute",
-		"ID": "Combination/Tauri/Bundled/CocoonNode/VineGRPC",
+		"ID": "Combination/Tauri/Bundled/CocoonNode/VinegRPC",
 		"Reason": "RouteMatrix:Combination"
 	},
 	{
 		"Source": "WaterRoute",
-		"ID": "Combination/Tauri/Bundled/CocoonNode/VineGRPCWeb",
+		"ID": "Combination/Tauri/Bundled/CocoonNode/VinegRPCWeb",
 		"Reason": "RouteMatrix:Combination"
 	},
 	{
@@ -25208,12 +25208,12 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "WaterRoute",
-		"ID": "Combination/Tauri/Bundled/GroveWASM/VineGRPC",
+		"ID": "Combination/Tauri/Bundled/GroveWASM/VinegRPC",
 		"Reason": "RouteMatrix:Combination"
 	},
 	{
 		"Source": "WaterRoute",
-		"ID": "Combination/Tauri/Bundled/GroveWASM/VineGRPCWeb",
+		"ID": "Combination/Tauri/Bundled/GroveWASM/VinegRPCWeb",
 		"Reason": "RouteMatrix:Combination"
 	},
 	{
@@ -25228,12 +25228,12 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "WaterRoute",
-		"ID": "Combination/Tauri/Bundled/None/VineGRPC",
+		"ID": "Combination/Tauri/Bundled/None/VinegRPC",
 		"Reason": "RouteMatrix:Combination"
 	},
 	{
 		"Source": "WaterRoute",
-		"ID": "Combination/Tauri/Bundled/None/VineGRPCWeb",
+		"ID": "Combination/Tauri/Bundled/None/VinegRPCWeb",
 		"Reason": "RouteMatrix:Combination"
 	},
 	{
@@ -25248,12 +25248,12 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "WaterRoute",
-		"ID": "Combination/Tauri/Bundled/WebWorker/VineGRPC",
+		"ID": "Combination/Tauri/Bundled/WebWorker/VinegRPC",
 		"Reason": "RouteMatrix:Combination"
 	},
 	{
 		"Source": "WaterRoute",
-		"ID": "Combination/Tauri/Bundled/WebWorker/VineGRPCWeb",
+		"ID": "Combination/Tauri/Bundled/WebWorker/VinegRPCWeb",
 		"Reason": "RouteMatrix:Combination"
 	},
 	{
@@ -25278,12 +25278,12 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "WaterRoute",
-		"ID": "Combination/Tauri/Sky/CocoonNode/VineGRPC",
+		"ID": "Combination/Tauri/Sky/CocoonNode/VinegRPC",
 		"Reason": "RouteMatrix:Combination"
 	},
 	{
 		"Source": "WaterRoute",
-		"ID": "Combination/Tauri/Sky/CocoonNode/VineGRPCWeb",
+		"ID": "Combination/Tauri/Sky/CocoonNode/VinegRPCWeb",
 		"Reason": "RouteMatrix:Combination"
 	},
 	{
@@ -25303,12 +25303,12 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "WaterRoute",
-		"ID": "Combination/Tauri/Sky/GroveWASM/VineGRPC",
+		"ID": "Combination/Tauri/Sky/GroveWASM/VinegRPC",
 		"Reason": "RouteMatrix:Combination"
 	},
 	{
 		"Source": "WaterRoute",
-		"ID": "Combination/Tauri/Sky/GroveWASM/VineGRPCWeb",
+		"ID": "Combination/Tauri/Sky/GroveWASM/VinegRPCWeb",
 		"Reason": "RouteMatrix:Combination"
 	},
 	{
@@ -25328,12 +25328,12 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "WaterRoute",
-		"ID": "Combination/Tauri/Sky/None/VineGRPC",
+		"ID": "Combination/Tauri/Sky/None/VinegRPC",
 		"Reason": "RouteMatrix:Combination"
 	},
 	{
 		"Source": "WaterRoute",
-		"ID": "Combination/Tauri/Sky/None/VineGRPCWeb",
+		"ID": "Combination/Tauri/Sky/None/VinegRPCWeb",
 		"Reason": "RouteMatrix:Combination"
 	},
 	{
@@ -25353,12 +25353,12 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "WaterRoute",
-		"ID": "Combination/Tauri/Sky/WebWorker/VineGRPC",
+		"ID": "Combination/Tauri/Sky/WebWorker/VinegRPC",
 		"Reason": "RouteMatrix:Combination"
 	},
 	{
 		"Source": "WaterRoute",
-		"ID": "Combination/Tauri/Sky/WebWorker/VineGRPCWeb",
+		"ID": "Combination/Tauri/Sky/WebWorker/VinegRPCWeb",
 		"Reason": "RouteMatrix:Combination"
 	},
 	{
@@ -25373,12 +25373,12 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "WaterRoute",
-		"ID": "Combination/Tauri/Static/CocoonNode/VineGRPC",
+		"ID": "Combination/Tauri/Static/CocoonNode/VinegRPC",
 		"Reason": "RouteMatrix:Combination"
 	},
 	{
 		"Source": "WaterRoute",
-		"ID": "Combination/Tauri/Static/CocoonNode/VineGRPCWeb",
+		"ID": "Combination/Tauri/Static/CocoonNode/VinegRPCWeb",
 		"Reason": "RouteMatrix:Combination"
 	},
 	{
@@ -25393,12 +25393,12 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "WaterRoute",
-		"ID": "Combination/Tauri/Static/GroveWASM/VineGRPC",
+		"ID": "Combination/Tauri/Static/GroveWASM/VinegRPC",
 		"Reason": "RouteMatrix:Combination"
 	},
 	{
 		"Source": "WaterRoute",
-		"ID": "Combination/Tauri/Static/GroveWASM/VineGRPCWeb",
+		"ID": "Combination/Tauri/Static/GroveWASM/VinegRPCWeb",
 		"Reason": "RouteMatrix:Combination"
 	},
 	{
@@ -25413,12 +25413,12 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "WaterRoute",
-		"ID": "Combination/Tauri/Static/None/VineGRPC",
+		"ID": "Combination/Tauri/Static/None/VinegRPC",
 		"Reason": "RouteMatrix:Combination"
 	},
 	{
 		"Source": "WaterRoute",
-		"ID": "Combination/Tauri/Static/None/VineGRPCWeb",
+		"ID": "Combination/Tauri/Static/None/VinegRPCWeb",
 		"Reason": "RouteMatrix:Combination"
 	},
 	{
@@ -25433,12 +25433,12 @@ export const CLASSIFIED: readonly TransportClassifiedRow[] = [
 	},
 	{
 		"Source": "WaterRoute",
-		"ID": "Combination/Tauri/Static/WebWorker/VineGRPC",
+		"ID": "Combination/Tauri/Static/WebWorker/VinegRPC",
 		"Reason": "RouteMatrix:Combination"
 	},
 	{
 		"Source": "WaterRoute",
-		"ID": "Combination/Tauri/Static/WebWorker/VineGRPCWeb",
+		"ID": "Combination/Tauri/Static/WebWorker/VinegRPCWeb",
 		"Reason": "RouteMatrix:Combination"
 	},
 	{
