@@ -18,12 +18,12 @@
  *   `/Vine.RendererService/Notify`.
  * - `OpenStream multiplexes request/notification envelopes`: `session.Call`
  *   writes a framed `Envelope` request, a server response envelope settles it
- *   by identifier, an outbound envelope echoes the server `ChannelId`, a
+ *   by identifier, an outbound envelope echoes the server `ChannelID`, a
  *   notification envelope reaches `OnNotification`, and a cancel writes an
  *   `Envelope` cancel arm.
  * - `Watch subscribes with the filter and delivers notifications`:
  *   `/Watch` carries the filter as the notification method and an `Envelope`
- *   notification frame resolves `{ Method, Payload, ChannelId }`.
+ *   notification frame resolves `{ Method, Payload, ChannelID }`.
  * - `OpenStream falls back to Call + Watch without a bidirectional transport`:
  *   a transport without `OpenStream` (gRPC-Web) still returns a session whose
  *   `Call` is unary and whose notifications come from `Watch("*")`.
@@ -331,7 +331,7 @@ function CreateFakeTransport(WithOpenStream = true): FakeTransportState {
 						queueMicrotask(() =>
 							StreamHandler?.(
 								EncodeEnvelope({
-									ChannelId: 7,
+									ChannelID: 7,
 
 									Response,
 								}),
@@ -351,11 +351,11 @@ function EnvelopeNotification(
 
 	Payload: unknown,
 
-	ChannelId: number,
+	ChannelID: number,
 ): Uint8Array {
 	return Frame(
 		EncodeEnvelope({
-			ChannelId,
+			ChannelID,
 
 			Notification: EncodeGenericNotification({
 				Method,
@@ -639,12 +639,12 @@ describe("Wind RendererService gRPC client", () => {
 
 			Payload: unknown;
 
-			ChannelId: number;
+			ChannelID: number;
 		}[] = [];
 
 		const Session = Client.OpenStream({
-			OnNotification: (Method, Payload, ChannelId) =>
-				Notifications.push({ ChannelId, Method, Payload }),
+			OnNotification: (Method, Payload, ChannelID) =>
+				Notifications.push({ ChannelID, Method, Payload }),
 		});
 
 		expect(await Session.Call("file:stat", ["/a"])).toEqual({
@@ -652,13 +652,13 @@ describe("Wind RendererService gRPC client", () => {
 			params: ["/a"],
 		});
 
-		expect(Session.ChannelId).toBe(7);
+		expect(Session.ChannelID).toBe(7);
 
 		const RequestEnvelope = DecodeEnvelope(Unframe(Fake.StreamWrites[0]!)!);
 
 		expect(RequestEnvelope.Request).toBeDefined();
 
-		expect(RequestEnvelope.ChannelId).toBe(0);
+		expect(RequestEnvelope.ChannelID).toBe(0);
 
 		Fake.EmitStream(
 			EnvelopeNotification("sky://output/append", { id: 2 }, 7),
@@ -666,7 +666,7 @@ describe("Wind RendererService gRPC client", () => {
 
 		expect(Notifications).toEqual([
 			{
-				ChannelId: 7,
+				ChannelID: 7,
 
 				Method: "sky://output/append",
 
@@ -727,7 +727,7 @@ describe("Wind RendererService gRPC client", () => {
 
 			Payload: unknown;
 
-			ChannelId: number;
+			ChannelID: number;
 		}[] = [];
 
 		const Subscription = Client.Watch("sky://configuration/*", (Event) =>
@@ -750,7 +750,7 @@ describe("Wind RendererService gRPC client", () => {
 
 		expect(Events).toEqual([
 			{
-				ChannelId: 3,
+				ChannelID: 3,
 
 				Method: "sky://configuration/changed",
 

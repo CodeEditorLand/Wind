@@ -8,7 +8,7 @@ export default interface Interface {
 
 		Payload: unknown,
 
-		ChannelId: number,
+		ChannelID: number,
 	) => void;
 
 	readonly OnResponse?: (Response: GenericResponse) => void;

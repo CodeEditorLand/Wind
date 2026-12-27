@@ -21,8 +21,8 @@ export default (Message: Envelope): Uint8Array => {
 		Parts.push(LengthField(4, Message.Cancel));
 	}
 
-	if (Message.ChannelId !== 0) {
-		Parts.push(VarintField(5, Message.ChannelId));
+	if (Message.ChannelID !== 0) {
+		Parts.push(VarintField(5, Message.ChannelID));
 	}
 
 	return Concat(Parts);

@@ -1,4 +1,4 @@
-/** Decode `Vine.Envelope` into its raw arm bytes and `ChannelId`. */
+/** Decode `Vine.Envelope` into its raw arm bytes and `ChannelID`. */
 
 import type Envelope from "../Type/Envelope.js";
 
@@ -13,7 +13,7 @@ export default (Bytes: Uint8Array): Envelope => {
 
 	let Cancel: Uint8Array | undefined;
 
-	let ChannelId = 0;
+	let ChannelID = 0;
 
 	WalkFields(Bytes, {
 		Bytes(Field, Value) {
@@ -24,7 +24,7 @@ export default (Bytes: Uint8Array): Envelope => {
 		},
 
 		Varint(Field, Value) {
-			if (Field === 5) ChannelId = Number(Value);
+			if (Field === 5) ChannelID = Number(Value);
 		},
 	});
 
@@ -37,8 +37,8 @@ export default (Bytes: Uint8Array): Envelope => {
 
 		Cancel?: Uint8Array;
 
-		ChannelId: number;
-	} = { ChannelId };
+		ChannelID: number;
+	} = { ChannelID };
 
 	if (Notification !== undefined) Out.Notification = Notification;
 

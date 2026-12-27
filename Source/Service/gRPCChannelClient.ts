@@ -33,12 +33,12 @@
  * - `OpenStream(Handlers?)` multiplexes `Envelope` Request/Notification/
  *   Cancel frames over one bidirectional stream and settles responses by
  *   `RequestIdentifier`; every outbound envelope carries the last server
- *   `ChannelId` observed on the stream (`0` before the first frame). On
+ *   `ChannelID` observed on the stream (`0` before the first frame). On
  *   `ConnectWeb` (no bidirectional fetch) the session uses unary Call/Notify
  *   and a `Watch("*")` subscription for notifications.
  * - `Watch(Filter, Handler)` opens `RendererService.Watch` with the filter as
  *   the notification `Method` (`*`/empty = every channel) and delivers
- *   `{ Method, Payload, ChannelId }` for each `Envelope` notification frame.
+ *   `{ Method, Payload, ChannelID }` for each `Envelope` notification frame.
  * - `getChannel(Name)` implements Wind's `IChannel`/`IMainProcessService` by
  *   delegating to one `TauriMainProcessService` constructed with
  *   `CreategRPCMountainDispatch(this)`: stubs, tiers, route-prefix routing,
@@ -52,7 +52,7 @@
  *   gRPC without a second channel implementation.
  * - Per-connection channel ids: each client mints one `ConnectionID`
  *   (`wind-grpc-<salt>-<n>`) and each stream tracks the server-assigned
- *   `Envelope.ChannelId` it echoes on outbound frames.
+ *   `Envelope.ChannelID` it echoes on outbound frames.
  * - `MUST` keep the Tauri default unchanged: this module is only selected when
  *   `SelectTransport(Route).MainProcessService === "gRPCChannelClient"`
  *   (`Transport=VineGRPC|VineGRPCWeb`).

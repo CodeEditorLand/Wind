@@ -326,8 +326,8 @@ export default (Options: gRPCChannelClientOptions = {}): gRPCChannelClient => {
 					return;
 				}
 
-				if (Envelope.ChannelId !== 0)
-					LastChannelID = Envelope.ChannelId;
+				if (Envelope.ChannelID !== 0)
+					LastChannelID = Envelope.ChannelID;
 
 				if (Envelope.Notification === undefined) return;
 
@@ -337,7 +337,7 @@ export default (Options: gRPCChannelClientOptions = {}): gRPCChannelClient => {
 					);
 
 					Handler({
-						ChannelId: Envelope.ChannelId,
+						ChannelID: Envelope.ChannelID,
 
 						Method: Notification.Method,
 
@@ -384,14 +384,14 @@ export default (Options: gRPCChannelClientOptions = {}): gRPCChannelClient => {
 
 					Event.Payload,
 
-					Event.ChannelId,
+					Event.ChannelID,
 				);
 			});
 
 			let DisposedSession = false;
 
 			const Fallback: gRPCStreamSession = {
-				get ChannelId() {
+				get ChannelID() {
 					return LastChannelID;
 				},
 
@@ -443,7 +443,7 @@ export default (Options: gRPCChannelClientOptions = {}): gRPCChannelClient => {
 			return Fallback;
 		}
 
-		let ChannelId = 0;
+		let ChannelID = 0;
 
 		let DisposedSession = false;
 
@@ -474,10 +474,10 @@ export default (Options: gRPCChannelClientOptions = {}): gRPCChannelClient => {
 					return;
 				}
 
-				if (Envelope.ChannelId !== 0) {
-					ChannelId = Envelope.ChannelId;
+				if (Envelope.ChannelID !== 0) {
+					ChannelID = Envelope.ChannelID;
 
-					LastChannelID = Envelope.ChannelId;
+					LastChannelID = Envelope.ChannelID;
 				}
 
 				if (Envelope.Response !== undefined) {
@@ -521,7 +521,7 @@ export default (Options: gRPCChannelClientOptions = {}): gRPCChannelClient => {
 
 							DecodeJSONValue(Notification.Parameter),
 
-							Envelope.ChannelId,
+							Envelope.ChannelID,
 						);
 					} catch (Failure) {
 						Handlers.OnError?.(Failure);
@@ -560,8 +560,8 @@ export default (Options: gRPCChannelClientOptions = {}): gRPCChannelClient => {
 		});
 
 		const Session: gRPCStreamSession = {
-			get ChannelId() {
-				return ChannelId;
+			get ChannelID() {
+				return ChannelID;
 			},
 
 			Cancel: (CorrelationID) => {
@@ -576,7 +576,7 @@ export default (Options: gRPCChannelClientOptions = {}): gRPCChannelClient => {
 								RequestIdentifierToCancel: Identifier,
 							}),
 
-							ChannelId,
+							ChannelID,
 						),
 					),
 				);
@@ -631,7 +631,7 @@ export default (Options: gRPCChannelClientOptions = {}): gRPCChannelClient => {
 										EncodeEnvelopeRequest(
 											Body,
 
-											ChannelId,
+											ChannelID,
 										),
 									),
 								);
@@ -648,7 +648,7 @@ export default (Options: gRPCChannelClientOptions = {}): gRPCChannelClient => {
 												RequestIdentifier,
 										}),
 
-										ChannelId,
+										ChannelID,
 									),
 								),
 							);
@@ -707,7 +707,7 @@ export default (Options: gRPCChannelClientOptions = {}): gRPCChannelClient => {
 								Parameter: EncodeJSON(Params),
 							}),
 
-							ChannelId,
+							ChannelID,
 						),
 					),
 				);

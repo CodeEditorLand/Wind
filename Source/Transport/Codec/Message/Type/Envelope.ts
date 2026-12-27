@@ -1,6 +1,6 @@
 /**
  * One `Vine.Envelope`: the active arm's already-encoded nested message bytes
- * and the per-connection `ChannelId` (0 when the sender has none).
+ * and the per-connection `ChannelID` (0 when the sender has none).
  */
 
 export default interface Interface {
@@ -12,5 +12,5 @@ export default interface Interface {
 
 	readonly Cancel?: Uint8Array;
 
-	readonly ChannelId: number;
+	readonly ChannelID: number;
 }

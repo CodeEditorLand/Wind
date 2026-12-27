@@ -5,7 +5,7 @@ import EncodeEnvelope from "./EncodeEnvelope.js";
 export default (
 	Cancel: Uint8Array,
 
-	ChannelId = 0,
+	ChannelID = 0,
 ): Uint8Array => {
-	return EncodeEnvelope({ Cancel, ChannelId });
+	return EncodeEnvelope({ Cancel, ChannelID });
 };

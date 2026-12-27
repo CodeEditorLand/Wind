@@ -17,12 +17,12 @@
  *   Parameter }`, `GenericResponse { RequestIdentifier, Result, error }`,
  *   `RPCError { Code, Message, Data }`, `GenericNotification { Method,
  *   Parameter }`, `CancelOperationRequest { RequestIdentifierToCancel }`,
- *   `Envelope { notification=1, request=2, response=3, cancel=4, ChannelId=5 }`).
+ *   `Envelope { notification=1, request=2, response=3, cancel=4, ChannelID=5 }`).
  *   Wire types 0 (varint) and 2 (length-delimited) only; any other wire type
  *   throws `Codec:Decode:wire:<n>`.
  * - Envelope arms carry the already-encoded nested message bytes (proto3
  *   embeds a length-delimited submessage); `EncodeEnvelopeResponse` is the
- *   convenience wrapper for the `response` arm plus `ChannelId`.
+ *   convenience wrapper for the `response` arm plus `ChannelID`.
  * - `Frame(Bytes, Flag?)` wraps one message in the gRPC 5-byte header
  *   (`Flag` + big-endian uint32 length); `Unframe(Bytes)` extracts the first
  *   uncompressed message (`undefined` when incomplete, throws

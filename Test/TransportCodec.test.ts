@@ -8,7 +8,7 @@
  * - `proto3 messages round-trip`: `GenericRequest`, `GenericResponse` (with
  *   and without `RPCError`), `GenericNotification`, `CancelOperationRequest`,
  *   `RPCError` and every `Envelope` arm survive encode -> decode with ids,
- *   method names, parameter/result bytes and `ChannelId` intact.
+ *   method names, parameter/result bytes and `ChannelID` intact.
  * - `varints encode and decode 64-bit values`: small, large and negative
  *   (64-bit two's complement) values round-trip; a truncated varint throws
  *   `Codec:Decode:truncated_varint`.
@@ -177,7 +177,7 @@ describe("Wind shared proto3 codec", () => {
 		).toBe(42);
 	});
 
-	it("envelopes carry one arm and ChannelId", () => {
+	it("envelopes carry one arm and ChannelID", () => {
 		const Decoded = DecodeEnvelope(
 			EncodeEnvelopeRequest(
 				EncodeGenericRequest({
@@ -192,7 +192,7 @@ describe("Wind shared proto3 codec", () => {
 			),
 		);
 
-		expect(Decoded.ChannelId).toBe(5);
+		expect(Decoded.ChannelID).toBe(5);
 
 		expect(Decoded.Request).toBeDefined();
 
@@ -209,12 +209,12 @@ describe("Wind shared proto3 codec", () => {
 		});
 
 		const NotificationEnvelope = DecodeEnvelope(
-			EncodeEnvelope({ ChannelId: 2, Notification }),
+			EncodeEnvelope({ ChannelID: 2, Notification }),
 		);
 
 		expect(NotificationEnvelope.Notification).toBeDefined();
 
-		expect(NotificationEnvelope.ChannelId).toBe(2);
+		expect(NotificationEnvelope.ChannelID).toBe(2);
 
 		const Response = EncodeGenericResponse({
 			RequestIdentifier: 3,
@@ -223,7 +223,7 @@ describe("Wind shared proto3 codec", () => {
 		});
 
 		const ResponseEnvelope = DecodeEnvelope(
-			EncodeEnvelope({ ChannelId: 4, Response }),
+			EncodeEnvelope({ ChannelID: 4, Response }),
 		);
 
 		expect(ResponseEnvelope.Response).toBeDefined();
@@ -240,7 +240,7 @@ describe("Wind shared proto3 codec", () => {
 							RequestIdentifierToCancel: 8,
 						}),
 
-						ChannelId: 0,
+						ChannelID: 0,
 					}),
 				).Cancel!,
 			).RequestIdentifierToCancel,

@@ -249,10 +249,10 @@ over `Tauri` IPC binary framing:
 - `OpenStream(Handlers?)` multiplexes `Envelope` Request/Notification/Cancel
   frames over one bidirectional stream and settles responses by
   `RequestIdentifier`; every outbound envelope carries the last server
-  `ChannelId` observed on the stream (`0` before the first frame).
+  `ChannelID` observed on the stream (`0` before the first frame).
 - `Watch(Filter, Handler)` opens `RendererService.Watch` with the filter as the
   notification `Method` (`*` or empty means every channel) and delivers
-  `{ Method, Payload, ChannelId }` for each `Envelope` notification frame.
+  `{ Method, Payload, ChannelID }` for each `Envelope` notification frame.
 - `getChannel(Name)` delegates to one `TauriMainProcessService` constructed with
   `CreategRPCMountainDispatch(this)`; stubs, tiers, route-prefix routing,
   file-system shaping and `listen` reshaping stay in the single channel bridge.

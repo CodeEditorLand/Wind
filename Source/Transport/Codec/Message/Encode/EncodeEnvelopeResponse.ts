@@ -1,11 +1,11 @@
-/** Encode an `Envelope` carrying a `GenericResponse` (field 3) and `ChannelId`. */
+/** Encode an `Envelope` carrying a `GenericResponse` (field 3) and `ChannelID`. */
 
 import EncodeEnvelope from "./EncodeEnvelope.js";
 
 export default (
 	Response: Uint8Array,
 
-	ChannelId: number,
+	ChannelID: number,
 ): Uint8Array => {
-	return EncodeEnvelope({ ChannelId, Response });
+	return EncodeEnvelope({ ChannelID, Response });
 };

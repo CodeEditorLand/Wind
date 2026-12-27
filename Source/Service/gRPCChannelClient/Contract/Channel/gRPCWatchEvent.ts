@@ -5,5 +5,5 @@ export default interface Interface {
 
 	readonly Payload: unknown;
 
-	readonly ChannelId: number;
+	readonly ChannelID: number;
 }
