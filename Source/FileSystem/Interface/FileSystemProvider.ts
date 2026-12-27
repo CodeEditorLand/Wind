@@ -9,7 +9,7 @@
  * ## Contract
  *
  * - Every operation is plain async and takes URI strings; failures throw `FileSystemProviderError` subclasses whose `name` carries the VS Code error token.
- * - `readdir` resolves to `[name, FileType]` tuples; `stat` resolves to `{ type, size, ctime, mtime, permissions? }`; `mkdir` defaults `recursive` to `true` in the implementation; `exists` resolves to a boolean; `rename` moves a path; `renameFileAtomic` moves a path and replaces an existing target unless `overwrite` is `false`; `readBinary`/`writeBinary` move raw bytes over `file:readBinary`/`file:writeBinary`; `realpath` resolves to the canonical URI string; `watch` registers a Mountain watcher and its disposable sends `file:unwatch`.
+ * - `readdir` resolves to `[name, FileType]` tuples; `stat` resolves to `{ type, size, ctime, mtime, permissions? }`; `mkdir` defaults `recursive` to `true` in the implementation; `exists` resolves to a boolean; `rename` moves a path; `renameFileAtomic` moves a path and replaces an existing target unless `overwrite` is `false`; `readBinary`/`writeBinary` move raw bytes over `file:readBinary`/`file:writeBinary`; `writeFile` and `writeBinary` honour `{ create, overwrite }` (omitted options default to create-and-overwrite); `realpath` resolves to the canonical URI string; `watch` registers a Mountain watcher and its disposable sends `file:unwatch`.
  *
  * ## Limits
  *
@@ -72,10 +72,18 @@ export default interface Interface {
 	 * Write raw bytes to a file (`file:writeBinary`).
 	 * @param uri - URI of the file to write
 	 * @param content - Raw bytes to write
+	 * @param options - Write options (create, overwrite); omitted options
+	 * default to create-and-overwrite
 	 * @returns Promise that resolves when write is complete
 	 * @throws FileSystemProviderError
 	 */
-	readonly writeBinary: (uri: string, content: Uint8Array) => Promise<void>;
+	readonly writeBinary: (
+		uri: string,
+
+		content: Uint8Array,
+
+		options?: { create?: boolean; overwrite?: boolean },
+	) => Promise<void>;
 
 	/**
 	 * Delete a file or directory

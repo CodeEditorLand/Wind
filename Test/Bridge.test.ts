@@ -17,7 +17,10 @@
  *   maps `{ kind, path }` to `IFileChange[]` (and passes a `changes` array
  *   through), `storage.onDidChangeStorage` maps `{ key, deleted: true }` to
  *   `{ changed: [], deleted: [key] }`, and `localPty.onDidChangeProperty` maps
- *   `{ id, property, value }` to `{ id, property: { type, value } }`.
+ *   `{ id, property, value }` to `{ id, property: { type, value } }`;
+ *   extension install/uninstall events carry the default profile's
+ *   `extensions.json` `profileLocation` when Mountain echoes none, and
+ *   `onDidInstallExtensions` preserves Mountain's `local` envelope.
  * - `SkyEvent mirror carries the tree-view drop-file request wire`:
  *   `SkyEvent.TreeViewResolveDropFileData` is
  *   `sky://tree-view/resolveDropFileData`.
@@ -169,6 +172,124 @@ describe("Wind bridge surfaces", () => {
 
 			property: { type: "cwd", value: "/tmp" },
 		});
+	});
+
+	it("ChannelEventBridge keeps local and profileLocation on extension events", () => {
+		const DefaultProfile = {
+			$mid: 1,
+
+			authority: "",
+
+			fragment: "",
+
+			path: "/User/extensions.json",
+
+			query: "",
+
+			scheme: "vscode-userdata",
+		};
+
+		const Local = {
+			identifier: { id: "publisher.extension" },
+
+			location: { path: "/ext", scheme: "file" },
+
+			version: "1.2.3",
+		};
+
+		expect(
+			ChannelEventBridge["extensions"]?.["onDidInstallExtensions"]?.Map?.(
+				{
+					identifier: { id: "publisher.extension" },
+
+					local: Local,
+
+					location: "user",
+
+					version: "1.2.3",
+				},
+			),
+		).toEqual([
+			{
+				identifier: { id: "publisher.extension" },
+
+				local: Local,
+
+				operation: 2,
+
+				profileLocation: DefaultProfile,
+
+				version: "1.2.3",
+			},
+		]);
+
+		const Echoed = {
+			authority: "",
+
+			fragment: "",
+
+			path: "/User/profiles/work/extensions.json",
+
+			query: "",
+
+			scheme: "vscode-userdata",
+		};
+
+		expect(
+			ChannelEventBridge["extensions"]?.["onInstallExtension"]?.Map?.({
+				identifier: "publisher.extension",
+
+				location: "user",
+
+				profileLocation: Echoed,
+
+				version: "1.2.3",
+			}),
+		).toEqual({
+			identifier: { id: "publisher.extension" },
+
+			profileLocation: Echoed,
+
+			source: "user",
+
+			version: "1.2.3",
+		});
+
+		expect(
+			ChannelEventBridge["extensions"]?.["onDidInstallExtension"]?.Map?.(
+				{ identifier: { id: "publisher.extension" } },
+			),
+		).toMatchObject({
+			identifier: { id: "publisher.extension" },
+
+			profileLocation: DefaultProfile,
+		});
+
+		expect(
+			ChannelEventBridge["extensions"]?.["onDidUninstallExtension"]?.Map?.(
+				{ identifier: { id: "publisher.extension" } },
+			),
+		).toEqual({
+			identifier: { id: "publisher.extension" },
+
+			profileLocation: DefaultProfile,
+		});
+
+		expect(
+			ChannelEventBridge["extensions"]?.["onUninstallExtension"]?.Map?.(
+				{ identifier: { id: "publisher.extension" } },
+			),
+		).toEqual({
+			identifier: { id: "publisher.extension" },
+
+			profileLocation: DefaultProfile,
+		});
+
+		expect(
+			ChannelEventBridge["extensions"]?.["onDidInstallExtensions"]?.Map?.(
+				{ version: "1.2.3" },
+			),
+		).toBeUndefined();
 	});
 
 	it("StubChannels is empty after the burn-down and HydrateStub still hydrates a row", async () => {

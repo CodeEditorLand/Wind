@@ -17,6 +17,9 @@
  *   synthetic handle and `clearInterval` stops the real interval; a string
  *   callback is evaluated; `requestAnimationFrame` returns `0` when the host
  *   lacks one.
+ * - `installAsyncProxy keeps positive delays out of zero-delay batches`: a
+ *   positive-delay callback does not run in a zero-delay flush, runs once at
+ *   its deadline, and a positive-delay string callback is evaluated.
  * - `MUST` fail on any violation; no silent skip.
  *
  * ## Limits
@@ -88,6 +91,8 @@ afterEach(() => {
 	globalThis.clearInterval = RealClearInterval;
 
 	delete (globalThis as any).__asyncProxyEval;
+
+	delete (globalThis as any).__asyncProxyEvalDelayed;
 
 	vi.restoreAllMocks();
 });
@@ -195,5 +200,40 @@ describe("Wind shim interceptors", () => {
 				? globalThis.requestAnimationFrame(() => {})
 				: 0,
 		).toBeDefined();
+	});
+
+	it("installAsyncProxy keeps positive delays out of zero-delay batches", async () => {
+		const { AsyncProxy } = await LoadEnabled();
+
+		AsyncProxy();
+
+		const Calls: string[] = [];
+
+		globalThis.setTimeout(() => Calls.push("zero"), 0);
+
+		const DelayedHandle = globalThis.setTimeout(
+			() => Calls.push("delayed"),
+			25,
+		);
+
+		expect(typeof DelayedHandle).not.toBe("number");
+
+		await new Promise<void>((Resolve) => RealSetTimeout(Resolve, 10));
+
+		expect(Calls).toEqual(["zero"]);
+
+		await new Promise<void>((Resolve) => RealSetTimeout(Resolve, 35));
+
+		expect(Calls).toEqual(["zero", "delayed"]);
+
+		globalThis.setTimeout(
+			"globalThis.__asyncProxyEvalDelayed = 1",
+
+			5,
+		);
+
+		await new Promise<void>((Resolve) => RealSetTimeout(Resolve, 20));
+
+		expect((globalThis as any).__asyncProxyEvalDelayed).toBe(1);
 	});
 });

@@ -10,17 +10,21 @@
  *
  * - Default export `FileSystemProvider` is built by `buildFileSystemService()`: URI-string methods parse via `URI.parse`, call `MountainFileSystemProvider`, and rethrow failures through `toFileSystemProviderError`.
  * - Every Mountain call goes through `TauriInvoke("MountainIPCInvoke", { method, params })`; `params` is the single argument when one is passed, otherwise the argument array.
- * - `writeFile` sends the bytes as `{ buffer: number[] }` so binary content survives; `writeBinary` sends `{ buffer: number[] }` over `file:writeBinary` and `readBinary` decodes `file:readBinary`'s `{ buffer: <base64> }` envelope; `mkdir` defaults `recursive` to `true`; `exists` sends `file:exists` and returns `result === true`; `rename` sends `file:rename` with source and destination paths; `renameFileAtomic` sends `file:renameFileAtomic` with `{ overwrite }` (default `true`); `realpath` sends `file:realpath` and revives the returned URI components; `watch` registers via `WATCH` with `{ excludes: options?.excludes ?? [], recursive: options?.recursive ?? true }` (so VS Code's required `excludes` and `recursive` watch options reach Mountain), records `handle -> { root: uri, recursive, excludes }` in `Implementation/WatchRegistry.ts` once the handle resolves so `sky://vfs/fileChange` events can be correlated to their watch root, and `dispose()` forgets that registration and sends `UNWATCH` once with the returned token.
+ * - `writeFile` sends the bytes as `{ buffer: number[] }` so binary content survives; `writeBinary` sends `{ buffer: number[] }` over `file:writeBinary` and `readBinary` decodes `file:readBinary`'s `{ buffer: <base64> }` envelope. Both honour VS Code's `IFileWriteOptions`: `create: false` refuses a missing target with `FileNotFoundError`, `overwrite: false` refuses an existing target with `FileExistsError`, and the `file:exists` preflight runs only when one of those flags is false, so omitted (or all-true) options keep the default create-and-overwrite write with no extra IPC. `mkdir` defaults `recursive` to `true`; `exists` sends `file:exists` and returns `result === true`; `rename` sends `file:rename` with source and destination paths; `renameFileAtomic` sends `file:renameFileAtomic` with `{ overwrite }` (default `true`); `realpath` sends `file:realpath` and revives the returned URI components; `watch` registers via `WATCH` with `{ excludes: options?.excludes ?? [], recursive: options?.recursive ?? true }` (so VS Code's required `excludes` and `recursive` watch options reach Mountain), records `handle -> { root: uri, recursive, excludes }` in `Implementation/WatchRegistry.ts` once the handle resolves so `sky://vfs/fileChange` events can be correlated to their watch root, and `dispose()` forgets that registration and sends `UNWATCH` once with the returned token.
  * - `MountainCommands` lives in `Implementation/MountainCommands.ts`.
  *
  * ## Limits
  *
- * - `writeFile` ignores `IFileWriteOptions` (Mountain's `file:write` always creates parents and overwrites).
+ * - Mountain's `file:write`/`file:writeBinary` always create parents and overwrite, and write in place. `writeFile`/`writeBinary` therefore have no atomic temp-file-and-rename semantics (`renameFileAtomic` is the only atomic rename path), and `IFileWriteOptions.unlock` is not modelled by Wind's options type. The `create`/`overwrite` checks are a non-atomic exists-then-write preflight: a concurrent creator/remover between the probe and the write can still win the race.
  * - `readFile` and `readBinary` accept a base64 `{ buffer }` envelope (legacy string, `Uint8Array` or number array also accepted) and throw `UnknownFileSystemError` for other shapes; `readdir` and `stat` validate only the top-level result shape.
  * - `watch` lets synchronous URI/path validation errors propagate so the service maps them to a `FileSystemProviderError`; a rejected `WATCH` promise is swallowed (no unhandled rejection) and the returned disposable becomes a no-op because there is no handle to unwatch. Disposing before the handle resolves still sends `UNWATCH` when the token arrives but records no registry metadata, and disposing twice is idempotent.
  */
 
 import { invoke as TauriInvoke } from "@tauri-apps/api/core";
+
+import FileExistsError from "../Error/FileSystemProviderError/Class/FileExistsError.js";
+
+import FileNotFoundError from "../Error/FileSystemProviderError/Class/FileNotFoundError.js";
 
 import InvalidPathError from "../Error/FileSystemProviderError/Class/InvalidPathError.js";
 
@@ -219,6 +223,54 @@ function decodeReadResult(result: unknown, source: string): Uint8Array {
 	throw new UnknownFileSystemError(`Unexpected result format from ${source}`);
 }
 
+/**
+ * Enforce VS Code's `IFileWriteOptions` contract before a write:
+ * - `create: false` refuses a target that does not exist (`FileNotFoundError`);
+ * - `overwrite: false` refuses a target that already exists (`FileExistsError`).
+ *
+ * The `file:exists` probe is skipped when both flags are effectively `true`
+ * (the default), so an ordinary write sends no extra IPC. A probe rejection is
+ * surfaced as `UnknownFileSystemError` instead of being folded into "missing"
+ * (Mountain propagates I/O errors from `file:exists` for the same reason).
+ */
+async function assertWriteAllowed(
+	invoke: (command: string, ...args: unknown[]) => Promise<unknown>,
+
+	path: string,
+
+	options?: Partial<IFileWriteOptions>,
+): Promise<void> {
+	const Create = options?.create !== false;
+
+	const Overwrite = options?.overwrite !== false;
+
+	if (Create && Overwrite) return;
+
+	let Exists: boolean;
+
+	try {
+		Exists = (await invoke(MountainCommands.EXISTS, path)) === true;
+	} catch (ProbeError) {
+		throw new UnknownFileSystemError(
+			`Unable to check whether ${path} exists before writing: ${
+				ProbeError instanceof Error
+					? ProbeError.message
+					: String(ProbeError)
+			}`,
+
+			ProbeError,
+		);
+	}
+
+	if (!Exists && !Create) {
+		throw new FileNotFoundError(path);
+	}
+
+	if (Exists && !Overwrite) {
+		throw new FileExistsError(path);
+	}
+}
+
 // ============================================================================
 // Helper: Create provider with IPC access
 // ============================================================================
@@ -262,11 +314,13 @@ const createProvider = (
 
 			content: Uint8Array,
 
-			_options?: IFileWriteOptions,
+			options?: IFileWriteOptions,
 		): Promise<void> {
 			const path = uriToPath(uri);
 
 			try {
+				await assertWriteAllowed(invoke, path, options);
+
 				// Mountain's `file:write` accepts a `{ buffer: number[] }`
 				// envelope; sending bytes keeps binary content intact instead
 				// of round-tripping through UTF-8 text.
@@ -278,10 +332,18 @@ const createProvider = (
 			}
 		}
 
-		async writeBinary(uri: URI, content: Uint8Array): Promise<void> {
+		async writeBinary(
+			uri: URI,
+
+			content: Uint8Array,
+
+			options?: IFileWriteOptions,
+		): Promise<void> {
 			const path = uriToPath(uri);
 
 			try {
+				await assertWriteAllowed(invoke, path, options);
+
 				// Mountain's `file:writeBinary` accepts either a UTF-8 string
 				// or a `{ buffer: number[] }` envelope; the envelope keeps
 				// arbitrary bytes intact.
@@ -769,9 +831,19 @@ function buildFileSystemService(): FileSystemProviderService {
 			}
 		},
 
-		writeBinary: async (uri: string, content: Uint8Array) => {
+		writeBinary: async (
+			uri: string,
+
+			content: Uint8Array,
+
+			options?: { create?: boolean; overwrite?: boolean },
+		) => {
 			try {
-				await provider.writeBinary(ParseURI(uri), content);
+				await provider.writeBinary(ParseURI(uri), content, {
+					create: options?.create ?? true,
+
+					overwrite: options?.overwrite ?? true,
+				});
 			} catch (error) {
 				throw toFileSystemProviderError(error, "writeBinary", uri);
 			}

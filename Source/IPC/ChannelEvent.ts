@@ -11,7 +11,7 @@
  * - `localFilesystem.fileChange`/`file.fileChange` maps `sky://vfs/fileChange` to VS Code's `IFileChange[]`: `{ kind, path }` becomes `[{ resource: { scheme: "file", path }, type }]` (`change`/`updated`=0, `create`/`created`/`added`=1, `delete`/`deleted`=2), and a payload that already carries a `changes` array is passed through.
  * - When `listen(event, argument)` supplies a watcher filter (a sessionId, a handle, or `{ handle }`/`{ sessionId }`), file-change payloads are filtered: a payload `sessionId` must equal the token, a payload `handle` must equal the token or start with `<token>:`; payloads without either field pass through. Mountain's session-scoped `file:watch` handles are `<sessionId>:<requestId>`.
  * - `storage.onDidChangeStorage` passes `{ changed, deleted }` arrays through unchanged, and maps Mountain's key-level `{ scope, key, deleted, value }` to `{ changed: [[key, value]], deleted: [] }` for updates and `{ changed: [], deleted: [key] }` for deletions; a key-level update without a `value` field is dropped (`undefined`).
- * - `extensions` install/uninstall events reshape `{ identifier, location, version }` to VS Code's install/uninstall event shapes.
+ * - `extensions` install/uninstall events reshape `{ identifier, location, version }` to VS Code's install/uninstall event shapes: `onDidInstallExtensions` keeps Mountain's `local` envelope (the workbench adds the extension from it) and every install/uninstall event carries `profileLocation` — Mountain's echoed URI components when present, else the default profile's `vscode-userdata:/User/extensions.json` resource (an `undefined` `profileLocation` makes the profile-aware channel client drop the event).
  * - Each `Map` returns `undefined` when the payload lacks the fields its target shape needs.
  *
  * ## Limits
@@ -244,6 +244,42 @@ function ExtensionIdentifier(Value: unknown): { id: string } | undefined {
 	return undefined;
 }
 
+/**
+ * The profile `extensions.json` resource the workbench's
+ * `ProfileAwareExtensionManagementChannelClient` compares an event's
+ * `profileLocation` against. Mountain echoes the `profileLocation` the
+ * install/uninstall call carried (the workbench sends the current profile's
+ * `extensionsResource`); this fallback matches the default profile
+ * (`vscode-userdata:/User/extensions.json`) for callers that send none.
+ */
+const DefaultProfileExtensionsResource = {
+	$mid: 1,
+
+	authority: "",
+
+	fragment: "",
+
+	path: "/User/extensions.json",
+
+	query: "",
+
+	scheme: "vscode-userdata",
+};
+
+/**
+ * The `profileLocation` a channel event should carry as URI components:
+ * Mountain's echoed `profileLocation` when present, else the default profile.
+ * `undefined` would make the profile-aware channel client drop the event
+ * before `ExtensionsWorkbenchService` ever sees it.
+ */
+function ProfileLocationOf(Obj: { profileLocation?: unknown }): unknown {
+	const Location = Obj.profileLocation;
+
+	return Location && typeof Location === "object"
+		? Location
+		: DefaultProfileExtensionsResource;
+}
+
 /** Map `sky://extensions/installed` to `InstallExtensionEvent`. */
 function MapInstallExtensionEvent(Payload: unknown): unknown {
 	if (!Payload || typeof Payload !== "object") return undefined;
@@ -252,6 +288,8 @@ function MapInstallExtensionEvent(Payload: unknown): unknown {
 		identifier?: unknown;
 
 		location?: unknown;
+
+		profileLocation?: unknown;
 
 		version?: unknown;
 	};
@@ -263,7 +301,7 @@ function MapInstallExtensionEvent(Payload: unknown): unknown {
 	return {
 		identifier: Identifier,
 
-		profileLocation: undefined,
+		profileLocation: ProfileLocationOf(Obj),
 
 		source: typeof Obj.location === "string" ? Obj.location : undefined,
 
@@ -271,33 +309,66 @@ function MapInstallExtensionEvent(Payload: unknown): unknown {
 	};
 }
 
-/** Map `sky://extensions/installed` to `readonly InstallExtensionResult[]`. */
+/**
+ * Map `sky://extensions/installed` to `readonly InstallExtensionResult[]`.
+ *
+ * The result MUST carry `local` (the full `ILocalExtension` envelope Mountain
+ * installed): `ExtensionsWorkbenchService.onDidInstallExtensions` adds the
+ * extension to `installed` only from `event.local`, and its
+ * `waitAndGetInstalledExtension` waits for that entry. `profileLocation` MUST
+ * be the URI components of the current profile's `extensions.json`, otherwise
+ * `ProfileAwareExtensionManagementChannelClient.filterEvent` drops the event
+ * and the Extensions view stays empty after a successful install.
+ */
 function MapInstallExtensionsEvent(Payload: unknown): unknown {
-	const Event = MapInstallExtensionEvent(Payload);
-
-	if (!Event) return undefined;
-
-	return [
-		{
-			...(Event as Record<string, unknown>),
-
-			// InstallOperation.Install (VS Code's enum: None=1, Install=2).
-			operation: 2,
-		},
-	];
-}
-
-/** Map `sky://extensions/uninstalled` to `UninstallExtensionEvent`. */
-function MapUninstallExtensionEvent(Payload: unknown): unknown {
 	if (!Payload || typeof Payload !== "object") return undefined;
 
-	const Identifier = ExtensionIdentifier(
-		(Payload as { identifier?: unknown }).identifier,
-	);
+	const Obj = Payload as {
+		identifier?: unknown;
+
+		local?: unknown;
+
+		profileLocation?: unknown;
+
+		version?: unknown;
+	};
+
+	const Identifier = ExtensionIdentifier(Obj.identifier);
 
 	if (!Identifier) return undefined;
 
-	return { identifier: Identifier, profileLocation: undefined };
+	const Result: Record<string, unknown> = {
+		identifier: Identifier,
+
+		// InstallOperation.Install (VS Code's enum: None=1, Install=2).
+		operation: 2,
+
+		profileLocation: ProfileLocationOf(Obj),
+	};
+
+	if (Obj["local"] && typeof Obj["local"] === "object")
+		Result["local"] = Obj["local"];
+
+	if (typeof Obj["version"] === "string") Result["version"] = Obj["version"];
+
+	return [Result];
+}
+
+/** Map `sky://extensions/uninstalled` to `UninstallExtensionEvent` / `DidUninstallExtensionEvent`. */
+function MapUninstallExtensionEvent(Payload: unknown): unknown {
+	if (!Payload || typeof Payload !== "object") return undefined;
+
+	const Obj = Payload as { identifier?: unknown; profileLocation?: unknown };
+
+	const Identifier = ExtensionIdentifier(Obj.identifier);
+
+	if (!Identifier) return undefined;
+
+	return {
+		identifier: Identifier,
+
+		profileLocation: ProfileLocationOf(Obj),
+	};
 }
 
 /** Authored payload reshapers keyed by channel → event method. */

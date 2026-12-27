@@ -14,7 +14,37 @@ const Value: Readonly<Record<string, MappingRow>> = {
 
 		ProductFlavor: "IFTNMMMMMM",
 
-		Tiers: { IPC: "NodeDeferred" },
+		Tiers: {
+			Auth: "Node",
+
+			Debug: "Mountain",
+
+			Encryption: "Mountain",
+
+			IPC: "NodeDeferred",
+
+			LanguageFeatures: "Mountain",
+
+			Model: "Mountain",
+
+			NativeHost: "Mountain",
+
+			OutputChannel: "Mountain",
+
+			SCM: "Mountain",
+
+			Search: "Mountain",
+
+			Storage: "Mountain",
+
+			Tasks: "Node",
+
+			Terminal: "Mountain",
+
+			TreeView: "Mountain",
+
+			WebSocket: "Mist",
+		},
 	},
 
 	Node: { Flavor: ["Node"] },
@@ -24,7 +54,39 @@ const Value: Readonly<Record<string, MappingRow>> = {
 
 		ProductFlavor: "INTNNNNNNN",
 
-		Tiers: { IPC: "Node" },
+		Tiers: {
+			Auth: "Node",
+
+			Debug: "Node",
+
+			Encryption: "Node",
+
+			IPC: "Node",
+
+			LanguageFeatures: "Node",
+
+			Model: "Node",
+
+			// Cocoon is headless and answers null for native capabilities; keep
+			// nativeHost on Mountain (matches `.env.Land.NodeFirst`).
+			NativeHost: "Mountain",
+
+			OutputChannel: "Node",
+
+			SCM: "Node",
+
+			Search: "Node",
+
+			Storage: "Node",
+
+			Tasks: "Node",
+
+			Terminal: "Node",
+
+			TreeView: "Node",
+
+			WebSocket: "Disabled",
+		},
 	},
 
 	PostHog: { Flavor: ["PostHog"] },
@@ -52,7 +114,40 @@ const Value: Readonly<Record<string, MappingRow>> = {
 
 		ProductFlavor: "IWTAMMMMMM",
 
-		Tiers: { IPC: "Mountain" },
+		// Every routable subsystem stays on Mountain: no Node/Cocoon fallback
+		// (matches `.env.Land.RustOnly`; `Tasks`/`Auth` default to `Node` in
+		// the generated Tier table, so they must be listed explicitly).
+		Tiers: {
+			Auth: "Mountain",
+
+			Debug: "Mountain",
+
+			Encryption: "Mountain",
+
+			IPC: "Mountain",
+
+			LanguageFeatures: "Mountain",
+
+			Model: "Mountain",
+
+			NativeHost: "Mountain",
+
+			OutputChannel: "Mountain",
+
+			SCM: "Mountain",
+
+			Search: "Mountain",
+
+			Storage: "Mountain",
+
+			Tasks: "Mountain",
+
+			Terminal: "Mountain",
+
+			TreeView: "Mountain",
+
+			WebSocket: "Disabled",
+		},
 	},
 
 	Shim: {

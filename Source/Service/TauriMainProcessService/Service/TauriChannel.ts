@@ -216,6 +216,8 @@ export default class Class implements IChannel {
 						MountainMethod,
 
 						Params,
+
+						Abandonment,
 					)) as T;
 				}
 
@@ -301,6 +303,8 @@ export default class Class implements IChannel {
 						MountainMethod,
 
 						Params,
+
+						Abandonment,
 					)) as T;
 				}
 

@@ -14,6 +14,18 @@
  *   and the result decodes to the UTF-8 bytes.
  * - `writeFile forwards file:write with path and a byte buffer`: params are
  *   `["/a/b.txt", { buffer: [104, 105] }]`.
+ * - `writeFile honours create/overwrite before writing`: `create: false` on a
+ *   missing target rejects with `FileNotFoundError` (`EntryNotFound
+ *   (FileSystemError)`) and sends no `file:write`; `overwrite: false` on an
+ *   existing target rejects with `FileExistsError` (`EntryExists
+ *   (FileSystemError)`) and sends no `file:write`. The allowed pairs
+ *   (`create: false` existing, `overwrite: false` missing) still write, and
+ *   omitted or all-true options write without a `file:exists` probe.
+ * - `writeBinary honours create/overwrite over file:writeBinary`: the same
+ *   `FileNotFoundError`/`FileExistsError` preflight applies before
+ *   `file:writeBinary`, and default options write without a probe.
+ * - `a file:exists probe failure is surfaced as UnknownFileSystemError`:
+ *   the write is not attempted and the error is not folded into "missing".
  * - `exists, rename and watch forward file:exists/file:rename/file:watch`:
  *   `exists` returns the boolean result, `rename` sends both paths, and
  *   `watch` registers with `{ excludes: [], recursive: true }` while
@@ -38,7 +50,10 @@
  *
  * - Mocks `@tauri-apps/api/core` `invoke`; no real Mountain process is
  *   exercised. Watch event delivery (`sky://vfs/fileChange`) is not covered
- *   here; only the `file:watch`/`file:unwatch` request pairs are.
+ *   here; only the `file:watch`/`file:unwatch` request pairs are. The
+ *   create/overwrite checks are a non-atomic exists-then-write preflight:
+ *   Mountain's `file:write`/`file:writeBinary` write in place, so there is no
+ *   atomic temp-file-and-rename write option.
  */
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -47,8 +62,10 @@ import {
 	FileExistsError,
 	FileNotFoundError,
 	FileSystemProviderError,
+	isFileExistsError,
 	isFileNotFoundError,
 	isFileSystemProviderError,
+	isUnknownFileSystemError,
 	PermissionError,
 	toFileSystemProviderError,
 	UnknownFileSystemError,
@@ -64,6 +81,8 @@ import {
 } from "../Source/FileSystem/Implementation/WatchRegistry.js";
 
 import FileType from "../Source/FileSystem/Type/FileType.js";
+
+import { FileSystemErrorCode } from "../Source/FileSystem/Type/FileSystemType.js";
 
 import Channel from "../Source/IPC/Channel.js";
 
@@ -174,6 +193,237 @@ describe("Wind file system provider", () => {
 			method: Channel.FileWrite,
 
 			params: ["/a/b.txt", { buffer: [104, 105] }],
+		});
+	});
+
+	it("writeFile honours create/overwrite before writing", async () => {
+		const Content = new TextEncoder().encode("hi");
+
+		// `create: false` on a missing target refuses with FileNotFound.
+		Invoke.mockImplementationOnce(async () => false);
+
+		const Missing = await FileSystemProvider.writeFile(
+			"file:///missing.txt",
+
+			Content,
+
+			{ create: false, overwrite: true },
+		).catch((Error: unknown) => Error);
+
+		expect(Missing).toBeInstanceOf(FileNotFoundError);
+
+		expect(isFileNotFoundError(Missing)).toBe(true);
+
+		expect((Missing as FileSystemProviderError).name).toBe(
+			"EntryNotFound (FileSystemError)",
+		);
+
+		expect((Missing as FileSystemProviderError).code).toBe(
+			FileSystemErrorCode.FileNotFound,
+		);
+
+		expect(Invoke).toHaveBeenCalledWith("MountainIPCInvoke", {
+			method: Channel.FileExists,
+
+			params: "/missing.txt",
+		});
+
+		expect(Invoke).not.toHaveBeenCalledWith("MountainIPCInvoke", {
+			method: Channel.FileWrite,
+
+			params: expect.anything(),
+		});
+
+		// `overwrite: false` on an existing target refuses with FileExists.
+		Invoke.mockClear();
+
+		Invoke.mockImplementationOnce(async () => true);
+
+		const Existing = await FileSystemProvider.writeFile(
+			"file:///a/b.txt",
+
+			Content,
+
+			{ create: true, overwrite: false },
+		).catch((Error: unknown) => Error);
+
+		expect(Existing).toBeInstanceOf(FileExistsError);
+
+		expect(isFileExistsError(Existing)).toBe(true);
+
+		expect((Existing as FileSystemProviderError).name).toBe(
+			"EntryExists (FileSystemError)",
+		);
+
+		expect((Existing as FileSystemProviderError).code).toBe(
+			FileSystemErrorCode.FileExists,
+		);
+
+		expect(Invoke).toHaveBeenCalledWith("MountainIPCInvoke", {
+			method: Channel.FileExists,
+
+			params: "/a/b.txt",
+		});
+
+		expect(Invoke).not.toHaveBeenCalledWith("MountainIPCInvoke", {
+			method: Channel.FileWrite,
+
+			params: expect.anything(),
+		});
+	});
+
+	it("writeFile allows the matching create/overwrite cases and skips the probe by default", async () => {
+		const Content = new TextEncoder().encode("hi");
+
+		// `create: false` on an existing target writes.
+		Invoke.mockImplementationOnce(async () => true);
+
+		await FileSystemProvider.writeFile("file:///a/b.txt", Content, {
+			create: false,
+			overwrite: true,
+		});
+
+		expect(Invoke).toHaveBeenCalledWith("MountainIPCInvoke", {
+			method: Channel.FileWrite,
+
+			params: ["/a/b.txt", { buffer: [104, 105] }],
+		});
+
+		// `overwrite: false` on a missing target writes.
+		Invoke.mockClear();
+
+		Invoke.mockImplementationOnce(async () => false);
+
+		await FileSystemProvider.writeFile("file:///new.txt", Content, {
+			create: true,
+			overwrite: false,
+		});
+
+		expect(Invoke).toHaveBeenCalledWith("MountainIPCInvoke", {
+			method: Channel.FileWrite,
+
+			params: ["/new.txt", { buffer: [104, 105] }],
+		});
+
+		// Omitted options (and all-true options) send no `file:exists` probe.
+		Invoke.mockClear();
+
+		await FileSystemProvider.writeFile("file:///a/b.txt", Content);
+
+		await FileSystemProvider.writeFile("file:///a/b.txt", Content, {
+			create: true,
+			overwrite: true,
+		});
+
+		expect(Invoke).toHaveBeenCalledTimes(2);
+
+		expect(
+			Invoke.mock.calls.map(([, Args]: any[]) => Args?.["method"]),
+		).toEqual([Channel.FileWrite, Channel.FileWrite]);
+	});
+
+	it("writeBinary honours create/overwrite over file:writeBinary", async () => {
+		const Content = Uint8Array.from([1, 2]);
+
+		// Default options write without a probe.
+		await FileSystemProvider.writeBinary("file:///a/b.bin", Content);
+
+		expect(Invoke).toHaveBeenCalledTimes(1);
+
+		expect(Invoke).toHaveBeenCalledWith("MountainIPCInvoke", {
+			method: Channel.FileWriteBinary,
+
+			params: ["/a/b.bin", { buffer: [1, 2] }],
+		});
+
+		// `create: false` on a missing target refuses with FileNotFound.
+		Invoke.mockClear();
+
+		Invoke.mockImplementationOnce(async () => false);
+
+		const Missing = await FileSystemProvider.writeBinary(
+			"file:///missing.bin",
+
+			Content,
+
+			{ create: false, overwrite: true },
+		).catch((Error: unknown) => Error);
+
+		expect(Missing).toBeInstanceOf(FileNotFoundError);
+
+		expect(Invoke).not.toHaveBeenCalledWith("MountainIPCInvoke", {
+			method: Channel.FileWriteBinary,
+
+			params: expect.anything(),
+		});
+
+		// `overwrite: false` on an existing target refuses with FileExists.
+		Invoke.mockClear();
+
+		Invoke.mockImplementationOnce(async () => true);
+
+		const Existing = await FileSystemProvider.writeBinary(
+			"file:///a/b.bin",
+
+			Content,
+
+			{ create: true, overwrite: false },
+		).catch((Error: unknown) => Error);
+
+		expect(Existing).toBeInstanceOf(FileExistsError);
+
+		expect(Invoke).not.toHaveBeenCalledWith("MountainIPCInvoke", {
+			method: Channel.FileWriteBinary,
+
+			params: expect.anything(),
+		});
+
+		// `overwrite: false` on a missing target writes.
+		Invoke.mockClear();
+
+		Invoke.mockImplementationOnce(async () => false);
+
+		await FileSystemProvider.writeBinary("file:///new.bin", Content, {
+			create: true,
+			overwrite: false,
+		});
+
+		expect(Invoke).toHaveBeenCalledWith("MountainIPCInvoke", {
+			method: Channel.FileWriteBinary,
+
+			params: ["/new.bin", { buffer: [1, 2] }],
+		});
+	});
+
+	it("a file:exists probe failure is surfaced as UnknownFileSystemError", async () => {
+		Invoke.mockImplementationOnce(async () =>
+			Promise.reject(
+				new globalThis.Error(
+					"file:exists I/O error for /a: permission denied",
+				),
+			),
+		);
+
+		const Failure = await FileSystemProvider.writeFile(
+			"file:///a/b.txt",
+
+			new TextEncoder().encode("hi"),
+
+			{ create: false, overwrite: true },
+		).catch((Error: unknown) => Error);
+
+		expect(Failure).toBeInstanceOf(UnknownFileSystemError);
+
+		expect(isUnknownFileSystemError(Failure)).toBe(true);
+
+		expect((Failure as FileSystemProviderError).name).toBe(
+			"Unknown (FileSystemError)",
+		);
+
+		expect(Invoke).not.toHaveBeenCalledWith("MountainIPCInvoke", {
+			method: Channel.FileWrite,
+
+			params: expect.anything(),
 		});
 	});
 

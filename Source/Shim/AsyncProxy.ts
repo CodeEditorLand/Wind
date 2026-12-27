@@ -134,28 +134,28 @@ function createProxySetTimeout(): typeof Originals.setTimeout {
 		delay?: number,
 		...args: any[]
 	): ReturnType<typeof setTimeout> {
-		const handle = NextHandle++;
+		const Callback: AnyCallback =
+			typeof callback === "string"
+				? () => {
+						try {
+							// eslint-disable-next-line no-eval
+							(0, eval)(callback);
+						} catch {
+							// Swallow eval errors
+						}
+					}
+				: callback;
 
-		if (typeof callback === "string") {
-			// Eval-style setTimeout - convert to function for safety
-			const code = callback;
-
-			const fn: AnyCallback = () => {
-				try {
-					// eslint-disable-next-line no-eval
-					(0, eval)(code);
-				} catch {
-					// Swallow eval errors
-				}
-			};
-
-			PendingTimeouts.push({ args, callback: fn, handle });
-		} else {
-			PendingTimeouts.push({ args, callback, handle });
-		}
-
-		// If delay is 0 (or not specified), batch into next microtask
+		// If delay is 0 (or not specified), batch into next macrotask
 		if (!delay || delay <= 0) {
+			const handle = NextHandle++;
+
+			PendingTimeouts.push({
+				args,
+				callback: Callback,
+				handle,
+			});
+
 			scheduleBatch();
 
 			// Synthetic handle - cast to environment-appropriate return type
@@ -163,17 +163,8 @@ function createProxySetTimeout(): typeof Originals.setTimeout {
 		}
 
 		// For non-zero delays, use the original setTimeout
-		const proxyCallback: AnyCallback = (...cbArgs: any[]) => {
-			// Remove from pending if still there
-			const idx = PendingTimeouts.findIndex((t) => t.handle === handle);
-
-			if (idx !== -1) PendingTimeouts.splice(idx, 1);
-
-			(callback as any)(...cbArgs);
-		};
-
 		return Originals.setTimeout(
-			proxyCallback,
+			Callback,
 
 			delay,
 			...args,

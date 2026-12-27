@@ -901,7 +901,7 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 					options
 						? {
 								create: options.create ?? true,
-								overwrite: options.overwrite ?? false,
+								overwrite: options.overwrite ?? true,
 							}
 						: undefined,
 				),

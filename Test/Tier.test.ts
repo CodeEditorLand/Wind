@@ -14,6 +14,12 @@
  *   is invoked for the same method and its result returned.
  * - `TierIPC=NodeDeferred keeps a null Mountain result`: `null` is a legitimate
  *   Mountain answer and does not fall through to Cocoon.
+ * - `TierIPC=NodeDeferred keeps cancellation on the undefined fallback`: a
+ *   token cancelled while Mountain is answering `undefined` rejects the
+ *   `cocoon:request` fallback with `CancelledError` and sends nothing.
+ * - `TierIPC=NodeDeferred keeps cancellation on the error fallback`: an
+ *   already-cancelled token rejects the `cocoon:request` error fallback with
+ *   `CancelledError` without invoking the host.
  * - `TierTerminal=Node routes the localPty prefix to cocoon:request` while
  *   `TierIPC` stays `Mountain`.
  * - `TierWebSocket defaults to Disabled`: `TierIPC=WebSocket` with no
@@ -141,6 +147,80 @@ describe("Wind tier routing", () => {
 		expect(Invoke.mock.calls.length).toBe(1);
 
 		expect(Invoke.mock.calls[0]?.[1]?.["method"]).toBe("commands:execute");
+	});
+
+	it("TierIPC=NodeDeferred keeps cancellation on the undefined fallback", async () => {
+		let Cancelled = false;
+
+		const Listeners = new Set<() => void>();
+
+		const Token = {
+			get isCancellationRequested(): boolean {
+				return Cancelled;
+			},
+
+			onCancellationRequested: (Listener: () => void) => {
+				Listeners.add(Listener);
+
+				return {
+					dispose: () => {
+						Listeners.delete(Listener);
+					},
+				};
+			},
+		};
+
+		Invoke.mockImplementation(async (_Command: string, Args?: any) => {
+			if (Args?.["method"] === "commands:execute") {
+				Cancelled = true;
+
+				for (const Listener of [...Listeners]) Listener();
+
+				return undefined;
+			}
+
+			if (Args?.["method"] === "cocoon:request") return "deferred-result";
+
+			return undefined;
+		});
+
+		const { TauriMainProcessService } = await LoadService({
+			TierIPC: "NodeDeferred",
+		});
+
+		await expect(
+			new TauriMainProcessService(1)
+				.getChannel("commands")
+				.call("execute", ["arg"], Token),
+		).rejects.toMatchObject({ name: "CancelledError", Reason: "cancelled" });
+
+		expect(
+			Invoke.mock.calls.some(
+				([, Args]: any[]) => Args?.["method"] === "cocoon:request",
+			),
+		).toBe(false);
+	});
+
+	it("TierIPC=NodeDeferred keeps cancellation on the error fallback", async () => {
+		Invoke.mockImplementation(async (_Command: string, Args?: any) => {
+			if (Args?.["method"] === "cocoon:request") return "deferred-result";
+
+			return undefined;
+		});
+
+		const { TauriMainProcessService } = await LoadService({
+			TierIPC: "NodeDeferred",
+		});
+
+		const Token = { isCancellationRequested: true };
+
+		await expect(
+			new TauriMainProcessService(1)
+				.getChannel("commands")
+				.call("execute", ["arg"], Token),
+		).rejects.toMatchObject({ name: "CancelledError", Reason: "cancelled" });
+
+		expect(Invoke).not.toHaveBeenCalled();
 	});
 
 	it("TierTerminal=Node routes the localPty prefix to cocoon:request", async () => {

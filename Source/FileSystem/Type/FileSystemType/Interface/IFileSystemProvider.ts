@@ -53,9 +53,17 @@ export default interface Interface {
 	 * Write raw bytes to a file (`file:writeBinary`).
 	 * @param uri - URI of the file to write
 	 * @param content - Raw bytes to write
+	 * @param options - Write options (create, overwrite); `create: false`
+	 * refuses a missing target and `overwrite: false` refuses an existing one
 	 * @returns Promise that resolves when write is complete
 	 */
-	writeBinary: (uri: URI, content: Uint8Array) => Promise<void>;
+	writeBinary: (
+		uri: URI,
+
+		content: Uint8Array,
+
+		options?: IFileWriteOptions,
+	) => Promise<void>;
 
 	/**
 	 * Delete a file or directory
