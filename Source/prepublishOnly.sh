@@ -39,4 +39,7 @@ RestBinary="$(Resolve_Rest "$ScriptDir")"
 
 # Stage 3: Emit declaration files into Target for consumers (Sky resolves
 # `@codeeditorland/wind/Target/Configuration/Route.js` types from these).
+# Rest Compile rewrites Target, so clear the incremental declaration state;
+# otherwise a stale tsconfig.tsbuildinfo can skip emitting missing barrels.
+rm -f tsconfig.tsbuildinfo
 tsc -p tsconfig.json
