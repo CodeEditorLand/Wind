@@ -68,13 +68,13 @@ export default (
 
 		if (Session && !Session.closed && !Session.destroyed) return Session;
 
-		const Http2 = await import("node:http2");
+		const NodeHTTP2 = await import("node:http2");
 
-		const Url = new URL(Endpoint);
+		const EndpointURL = new URL(Endpoint);
 
 		let Options: HTTP2.SecureClientSessionOptions | undefined;
 
-		if (Url.protocol === "https:") {
+		if (EndpointURL.protocol === "https:") {
 			let Ca: Buffer | undefined;
 
 			if (CaPath) {
@@ -83,7 +83,7 @@ export default (
 
 			if (Ca) {
 				Options = { ca: Ca, rejectUnauthorized: true };
-			} else if (IsLoopbackgRPCEndpoint(Url)) {
+			} else if (IsLoopbackgRPCEndpoint(EndpointURL)) {
 				Options = { rejectUnauthorized: false };
 			} else {
 				throw new gRPCError(
@@ -96,7 +96,7 @@ export default (
 
 		const Connected = await new Promise<HTTP2.ClientHttp2Session>(
 			(Resolve, Reject) => {
-				const Client = Http2.connect(Url.origin, Options);
+				const Client = NodeHTTP2.connect(EndpointURL.origin, Options);
 
 				Client.once("connect", () => Resolve(Client));
 

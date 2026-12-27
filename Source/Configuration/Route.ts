@@ -46,8 +46,8 @@
  *   `LegacyEvents` true only for the legacy `Sky` workbench and false for the
  *   vanilla workbench routes (`Static`/`Bundled`), retiring the legacy bridge
  *   there; `VineGRPC` selects `VineGRPC` and `VineGRPCWeb` selects
- *   `VineGRPCWeb`, both with `MainProcessService: "GrpcChannelClient"` and
- *   `Bridge: "GrpcChannelClient"` (the RendererService gRPC client);
+ *   `VineGRPCWeb`, both with `MainProcessService: "gRPCChannelClient"` and
+ *   `Bridge: "gRPCChannelClient"` (the RendererService gRPC client);
  *   `ServerWS` selects `ServerWS`; `ElectronIPC` selects `ElectronIPC`;
  *   `None` selects `None`.
  * - `ShimLevelOf(Route)` resolves `TierShim` once: the build-time

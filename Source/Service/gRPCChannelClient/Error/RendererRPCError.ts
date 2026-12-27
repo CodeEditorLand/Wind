@@ -26,7 +26,7 @@ export default class Class extends Error {
 	constructor(Error: RPCError) {
 		super(`Renderer:Remote:${Error.Code}:${Error.Message}`);
 
-		this.name = "RendererRpcError";
+		this.name = "RendererRPCError";
 
 		this.Code = Error.Code;
 

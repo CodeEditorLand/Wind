@@ -19,7 +19,7 @@ export default (Route: Route = WindRoute): RendererFactory => {
 	const Selected = MainProcessServiceFactory(SelectTransport(Route));
 
 	return (_Key, _Kind, ID) => {
-		if (Selected === "GrpcChannelClient") {
+		if (Selected === "gRPCChannelClient") {
 			return CreategRPCChannelClient();
 		}
 

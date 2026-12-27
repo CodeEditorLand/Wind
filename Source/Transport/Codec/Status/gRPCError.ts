@@ -7,7 +7,7 @@ export default class Class extends Error {
 	constructor(Status: number, Message: string) {
 		super(Message);
 
-		this.name = "GrpcError";
+		this.name = "gRPCError";
 
 		this.Status = Status;
 	}

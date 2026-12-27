@@ -31,7 +31,7 @@ export default (
 
 	Token?: string,
 ): gRPCTransport => {
-	const Url = (Path: string): string =>
+	const URL = (Path: string): string =>
 		`${Endpoint.replace(/\/$/, "")}${Path}`;
 
 	const Headers = (): Record<string, string> => {
@@ -68,7 +68,7 @@ export default (
 		if (Signal) Init.signal = Signal;
 
 		try {
-			const Response = await fetch(Url(Path), Init);
+			const Response = await fetch(URL(Path), Init);
 
 			const Frames = DrainFrames(
 				new Uint8Array(await Response.arrayBuffer()),
@@ -151,7 +151,7 @@ export default (
 			signal: Controller.signal,
 		};
 
-		fetch(Url(Path), Init)
+		fetch(URL(Path), Init)
 			.then(
 				async (
 					Response,

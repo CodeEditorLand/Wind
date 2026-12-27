@@ -54,7 +54,7 @@
  *   (`wind-grpc-<salt>-<n>`) and each stream tracks the server-assigned
  *   `Envelope.ChannelId` it echoes on outbound frames.
  * - `MUST` keep the Tauri default unchanged: this module is only selected when
- *   `SelectTransport(Route).MainProcessService === "GrpcChannelClient"`
+ *   `SelectTransport(Route).MainProcessService === "gRPCChannelClient"`
  *   (`Transport=VineGRPC|VineGRPCWeb`).
  *
  * ## Limits
@@ -72,7 +72,7 @@
  *   the decoded `DataJSON`, and the structured `Detail`/`Method` fields
  *   Mountain's renderer error frame places in `data`; a non-zero transport
  *   status rejects with `gRPCError` (including a state-changing notification
- *   failure returned as an `internal` status by ReactorRpc).
+ *   failure returned as an `internal` status by ReactorRPC).
  * - Watch has no automatic reconnect; a closed stream calls its end handler
  *   and stays closed until the caller subscribes again.
  * - No live Mountain/Vine server is exercised by this module; the transport

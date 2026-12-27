@@ -25,7 +25,7 @@ export default (Route: Route): TransportSelection => {
 		return {
 			LegacyEvents: false,
 
-			MainProcessService: "GrpcChannelClient",
+			MainProcessService: "gRPCChannelClient",
 
 			Renderer:
 				Route.Transport === "VineGRPC" ? "VineGRPC" : "VineGRPCWeb",

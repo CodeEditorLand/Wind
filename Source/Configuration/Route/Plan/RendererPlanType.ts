@@ -22,7 +22,7 @@ export default interface Interface {
 	readonly Bridge:
 		| "TauriChannelClient"
 		| "TauriMainProcessService"
-		| "GrpcChannelClient"
+		| "gRPCChannelClient"
 		| "ServerWS"
 		| "WebSocketDirect"
 		| "ElectronIPC"

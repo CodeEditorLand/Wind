@@ -27,6 +27,6 @@ export default interface Interface {
 	readonly MainProcessService:
 		| "TauriChannelClient"
 		| "TauriMainProcessService"
-		| "GrpcChannelClient"
+		| "gRPCChannelClient"
 		| "None";
 }

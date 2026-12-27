@@ -14,10 +14,10 @@ export default (Route: Route): RendererPlan => {
 	const Selection = SelectTransport(Route);
 
 	const Bridge: RendererPlan["Bridge"] =
-		Selection.MainProcessService === "GrpcChannelClient" ||
+		Selection.MainProcessService === "gRPCChannelClient" ||
 		Selection.Renderer === "VineGRPC" ||
 		Selection.Renderer === "VineGRPCWeb"
-			? "GrpcChannelClient"
+			? "gRPCChannelClient"
 			: Selection.Renderer === "TauriChannel" ||
 				  Selection.Renderer === "TauriEvents"
 				? Selection.MainProcessService

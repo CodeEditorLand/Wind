@@ -84,7 +84,7 @@ export default (Options: gRPCChannelClientOptions = {}): gRPCChannelClient => {
 	const Shell =
 		Options.Shell ??
 		InjectedValue("__LAND_GRPC_SHELL__") ??
-		HostgRPCValue("Shell");
+		HostgRPCValue("gRPCShell");
 
 	const Strategy = Options.Strategy ?? ResolvegRPCStrategy(Shell);
 
@@ -93,7 +93,7 @@ export default (Options: gRPCChannelClientOptions = {}): gRPCChannelClient => {
 	const Token =
 		Options.Token ??
 		InjectedValue("__LAND_GRPC_TOKEN__") ??
-		HostgRPCValue("GrpcToken") ??
+		HostgRPCValue("gRPCToken") ??
 		EnvValue("VINE_AUTH_TOKEN");
 
 	const CaPath =

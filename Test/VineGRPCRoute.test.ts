@@ -169,7 +169,7 @@ describe("Wind VineGRPC route transport", () => {
 		expect(SelectTransport(gRPCRoute("VineGRPC"))).toEqual({
 			LegacyEvents: false,
 
-			MainProcessService: "GrpcChannelClient",
+			MainProcessService: "gRPCChannelClient",
 
 			Renderer: "VineGRPC",
 		});
@@ -177,17 +177,17 @@ describe("Wind VineGRPC route transport", () => {
 		expect(SelectTransport(gRPCRoute("VineGRPCWeb", "Browser"))).toEqual({
 			LegacyEvents: false,
 
-			MainProcessService: "GrpcChannelClient",
+			MainProcessService: "gRPCChannelClient",
 
 			Renderer: "VineGRPCWeb",
 		});
 
 		expect(RendererPlan(gRPCRoute("VineGRPC")).Bridge).toBe(
-			"GrpcChannelClient",
+			"gRPCChannelClient",
 		);
 
 		expect(RendererPlan(gRPCRoute("VineGRPCWeb", "Browser")).Bridge).toBe(
-			"GrpcChannelClient",
+			"gRPCChannelClient",
 		);
 	});
 

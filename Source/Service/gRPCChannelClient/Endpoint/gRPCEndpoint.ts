@@ -9,7 +9,7 @@ import InjectedValue from "./InjectedValue.js";
 export default (): string => {
 	const Full =
 		InjectedValue("__LAND_GRPC_ENDPOINT__") ??
-		HostgRPCValue("GrpcEndpoint") ??
+		HostgRPCValue("gRPCEndpoint") ??
 		EnvValue("LAND_MOUNTAIN_GRPC");
 
 	if (Full) {

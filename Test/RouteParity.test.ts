@@ -463,7 +463,7 @@ describe("Wind Route parity", () => {
 
 			if (gRPC) {
 				expect(Selection.MainProcessService, Field(Block, "ID")).toBe(
-					"GrpcChannelClient",
+					"gRPCChannelClient",
 				);
 
 				expect(Selection.Renderer, Field(Block, "ID")).toBe(Transport);
@@ -472,7 +472,7 @@ describe("Wind Route parity", () => {
 					Selection.MainProcessService,
 
 					Field(Block, "ID"),
-				).not.toBe("GrpcChannelClient");
+				).not.toBe("gRPCChannelClient");
 			}
 		}
 

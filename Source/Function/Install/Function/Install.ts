@@ -53,7 +53,7 @@ const ResolveInvoke = ():
 
 	if (
 		BridgeHost &&
-		BridgeHost.Kind === "GrpcBridge" &&
+		BridgeHost.Kind === "gRPCBridge" &&
 		typeof BridgeHost.Invoke === "function"
 	) {
 		return (Command: string, Args?: Record<string, unknown>) =>
