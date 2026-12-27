@@ -13,7 +13,7 @@
  * - When invoke is available, calls the `MountainGetWorkbenchConfiguration` Tauri command and adopts the host process facts it reports: `platform`, `arch`, `execPath`, `VSCODE_CWD` (falling back to `appRoot`) as `cwd`, string entries of `versions`, and `userEnv` merged over the constructed defaults.
  * - When Mountain does not report `platform`/`arch` (command failed, timed out, or answered without them), derives them from the webview's `navigator.platform`/`navigator.userAgent` (`MacIntel` -> `darwin`, `Win32` -> `win32`, `Linux x86_64` -> `linux`) instead of leaving them absent; VS Code's `platform.js` reads `window.vscode.process.platform` and would otherwise treat a Mac build as non-macOS (Ctrl instead of Cmd shortcuts).
  * - Adopts the host `nls.language`/`nls.messages` reported by `MountainGetWorkbenchConfiguration` when present; otherwise resolves `nls.language` from `HostProcess.userEnv` (`VSCODE_NLS_CONFIG`/`VSLANG`/`LC_ALL`/`LANG`) or `navigator.language`, defaulting to `en`, using the same normalization as Mountain's `EnvironmentProvider::ResolveLanguage`.
- * - Resolves `product.urlProtocol` from the host `userEnv` `ProductUrlProtocol` override when present, else `product.json`'s `urlProtocol`, validated as an RFC 3986 scheme with the generated `ProductUrlProtocol` identity as the fallback.
+ * - Resolves `product.urlProtocol` from the host `userEnv` `ProductURLProtocol` override when present, else `product.json`'s `urlProtocol`, validated as an RFC 3986 scheme with the generated `ProductURLProtocol` identity as the fallback.
  * - Reads `?folder=` from `window.location.search`, strips trailing slashes (keeping `"/"`), and emits `workspace` in Tauri or `folderUri` in a browser so the two never coexist.
  * - Returns an object cast to `ISandboxConfiguration & Record<string, unknown>` including the extra fields read by `DesktopMain` (`workspace`, `product`, `profiles`, `userEnv`, etc.).
  *
@@ -34,7 +34,7 @@ import {
 	ProductNameLong,
 	ProductNameShort,
 	ProductServerApplicationName,
-	ProductUrlProtocol,
+	ProductURLProtocol,
 	ProductVersion,
 } from "../../Generated/ProductIdentity.js";
 
@@ -148,7 +148,7 @@ const ResolveURIScheme = (
 
 	Product: LandProduct,
 ): string => {
-	const FromEnv = Env?.["ProductUrlProtocol"];
+	const FromEnv = Env?.["ProductURLProtocol"];
 
 	const Raw =
 		typeof FromEnv === "string" && FromEnv.trim().length > 0
@@ -159,7 +159,7 @@ const ResolveURIScheme = (
 
 	return /^[a-z][a-z0-9+.-]*$/.test(Normalized)
 		? Normalized
-		: ProductUrlProtocol;
+		: ProductURLProtocol;
 };
 
 /** Fetches `/product.json` and merges it over the generated ProductIdentity defaults; returns defaults on non-ok or thrown fetch. */
@@ -177,7 +177,7 @@ const LoadProductJSON = async (): Promise<LandProduct> => {
 
 		serverApplicationName: ProductServerApplicationName,
 
-		urlProtocol: ProductUrlProtocol,
+		urlProtocol: ProductURLProtocol,
 
 		version: ProductVersion,
 	};

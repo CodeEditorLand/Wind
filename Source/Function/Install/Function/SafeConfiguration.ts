@@ -25,7 +25,7 @@ import {
 	ProductNameLong,
 	ProductNameShort,
 	ProductServerApplicationName,
-	ProductUrlProtocol,
+	ProductURLProtocol,
 	ProductVersion,
 } from "../../Generated/ProductIdentity.js";
 
@@ -146,7 +146,7 @@ export default (): ISandboxConfiguration => {
 
 			serverApplicationName: ProductServerApplicationName,
 
-			urlProtocol: ProductUrlProtocol,
+			urlProtocol: ProductURLProtocol,
 
 			version: ProductVersion,
 		},

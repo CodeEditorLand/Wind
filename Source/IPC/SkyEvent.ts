@@ -2,10 +2,10 @@
 // TS mirror of Element/Common/Configuration/Source/Workbench/IPC/SkyEvent.rs (single source of truth; add entries there, never here).
 
 export default ({
-	AiSettingsSearchProviderRegistered: "sky://aiSettingsSearch/providerRegistered",
-	AiSettingsSearchProviderUnregistered: "sky://aiSettingsSearch/providerUnregistered",
-	AiSettingsSearchResult: "sky://aiSettingsSearch/result",
-	AiSettingsSearchStarted: "sky://aiSettingsSearch/started",
+	AISettingsSearchProviderRegistered: "sky://aiSettingsSearch/providerRegistered",
+	AISettingsSearchProviderUnregistered: "sky://aiSettingsSearch/providerUnregistered",
+	AISettingsSearchResult: "sky://aiSettingsSearch/result",
+	AISettingsSearchStarted: "sky://aiSettingsSearch/started",
 	CommandExecute: "sky://command/execute",
 	CommandRegister: "sky://command/register",
 	CommandUnregister: "sky://command/unregister",
@@ -16,7 +16,7 @@ export default ({
 	DebugAddBreakpoints: "sky://debug/addBreakpoints",
 	DebugBreakpointsChanged: "sky://debug/breakpointsChanged",
 	DebugConsoleAppend: "sky://debug/consoleAppend",
-	DebugDapMessage: "sky://debug/dap-message",
+	DebugDAPMessage: "sky://debug/dap-message",
 	DebugRegister: "sky://debug/register",
 	DebugRemoveBreakpoints: "sky://debug/removeBreakpoints",
 	DebugSessionEnd: "sky://debug/sessionEnd",
@@ -114,7 +114,7 @@ export default ({
 	TerminalData: "sky://terminal/data",
 	TerminalExit: "sky://terminal/exit",
 	TerminalHide: "sky://terminal/hide",
-	TerminalProcessId: "sky://terminal/processId",
+	TerminalProcessID: "sky://terminal/processId",
 	TerminalPropertyChanged: "sky://terminal/property-changed",
 	TerminalResize: "sky://terminal/resize",
 	TerminalShow: "sky://terminal/show",
