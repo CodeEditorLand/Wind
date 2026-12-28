@@ -20,6 +20,11 @@
  *   defaults.
  * - `_VSCODE_FILE_ROOT strips its origin for appRoot`: an `https://` root
  *   becomes its pathname.
+ * - `Smoke-test driver is opt-in only`: no `enable-smoke-test-driver` key by
+ *   default; a truthy host `userEnv.Smoke` or `userEnv.VSCODE_SMOKE_TEST_DRIVER`
+ *   (case-insensitive key), a truthy `?Smoke=` query, or truthy
+ *   `localStorage.Smoke` emits top-level `"enable-smoke-test-driver": true`; a
+ *   falsy value leaves the key absent.
  * - `MUST` fail on any violation; no silent skip.
  *
  * ## Limits
@@ -172,6 +177,8 @@ describe("Wind ResolveConfiguration", () => {
 
 		expect(Config.folderUri).toBeUndefined();
 
+		expect(Config["enable-smoke-test-driver"]).toBeUndefined();
+
 		expect((globalThis as any).window.__Trace).toBe("ipc");
 	});
 
@@ -234,5 +241,102 @@ describe("Wind ResolveConfiguration", () => {
 		expect(Config.isInitialStartup).toBe(true);
 
 		expect(Config.folderUri).toBeUndefined();
+	});
+
+	it("opts into the smoke-test driver from a truthy host environment", async () => {
+		globalThis.fetch = vi.fn(async () => ({
+			ok: false,
+			status: 404,
+		})) as unknown as typeof fetch;
+
+		const Invoke = vi.fn(async (Command: string) =>
+			Command === "MountainGetWorkbenchConfiguration"
+				? { userEnv: { Smoke: "1" } }
+				: {},
+		);
+
+		(globalThis as any).window = {
+			__TAURI__: { core: { invoke: Invoke } },
+			location: { href: "http://localhost/", search: "" },
+		};
+
+		const Config: any = await (await Load())();
+
+		expect(Config["enable-smoke-test-driver"]).toBe(true);
+	});
+
+	it("opts into the smoke-test driver from VSCODE_SMOKE_TEST_DRIVER and matches Windows key casing", async () => {
+		globalThis.fetch = vi.fn(async () => ({
+			ok: false,
+			status: 404,
+		})) as unknown as typeof fetch;
+
+		const Invoke = vi.fn(async (Command: string) =>
+			Command === "MountainGetWorkbenchConfiguration"
+				? { userEnv: { vscode_smoke_test_driver: "true" } }
+				: {},
+		);
+
+		(globalThis as any).window = {
+			__TAURI__: { core: { invoke: Invoke } },
+			location: { href: "http://localhost/", search: "" },
+		};
+
+		const Config: any = await (await Load())();
+
+		expect(Config["enable-smoke-test-driver"]).toBe(true);
+	});
+
+	it("opts into the smoke-test driver from the ?Smoke=1 query", async () => {
+		globalThis.fetch = vi.fn(async () => ({
+			ok: false,
+			status: 404,
+		})) as unknown as typeof fetch;
+
+		(globalThis as any).window = {
+			location: { href: "http://localhost/?Smoke=1", search: "?Smoke=1" },
+		};
+
+		const Config: any = await (await Load())();
+
+		expect(Config["enable-smoke-test-driver"]).toBe(true);
+	});
+
+	it("opts into the smoke-test driver from localStorage.Smoke", async () => {
+		globalThis.fetch = vi.fn(async () => ({
+			ok: false,
+			status: 404,
+		})) as unknown as typeof fetch;
+
+		(globalThis as any).window = {
+			localStorage: { getItem: (Key: string) => (Key === "Smoke" ? "true" : null) },
+			location: { href: "http://localhost/", search: "" },
+		};
+
+		const Config: any = await (await Load())();
+
+		expect(Config["enable-smoke-test-driver"]).toBe(true);
+	});
+
+	it("keeps the smoke-test driver off for a falsy Smoke environment value", async () => {
+		globalThis.fetch = vi.fn(async () => ({
+			ok: false,
+			status: 404,
+		})) as unknown as typeof fetch;
+
+		const Invoke = vi.fn(async (Command: string) =>
+			Command === "MountainGetWorkbenchConfiguration"
+				? { userEnv: { Smoke: "0", VSCODE_SMOKE_TEST_DRIVER: "off" } }
+				: {},
+		);
+
+		(globalThis as any).window = {
+			__TAURI__: { core: { invoke: Invoke } },
+			location: { href: "http://localhost/", search: "" },
+		};
+
+		const Config: any = await (await Load())();
+
+		expect(Config["enable-smoke-test-driver"]).toBeUndefined();
 	});
 });

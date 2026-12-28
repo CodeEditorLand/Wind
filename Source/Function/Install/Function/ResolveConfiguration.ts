@@ -15,6 +15,7 @@
  * - Adopts the host `nls.language`/`nls.messages` reported by `MountainGetWorkbenchConfiguration` when present; otherwise resolves `nls.language` from `HostProcess.userEnv` (`VSCODE_NLS_CONFIG`/`VSLANG`/`LC_ALL`/`LANG`) or `navigator.language`, defaulting to `en`, using the same normalization as Mountain's `EnvironmentProvider::ResolveLanguage`.
  * - Resolves `product.urlProtocol` from the host `userEnv` `ProductURLProtocol` override when present, else `product.json`'s `urlProtocol`, validated as an RFC 3986 scheme with the generated `ProductURLProtocol` identity as the fallback.
  * - Reads `?folder=` from `window.location.search`, strips trailing slashes (keeping `"/"`), and emits `workspace` in Tauri or `folderUri` in a browser so the two never coexist.
+ * - Opt-in workbench smoke-test driver: when the host `userEnv` carries a truthy `Smoke` or `VSCODE_SMOKE_TEST_DRIVER` (case-insensitive key match for Windows hosts), the build-time `import.meta.env.Smoke` define is truthy, the URL query carries a truthy `Smoke`, or `localStorage.Smoke` is `"1"`/`"true"`, the resolved configuration carries top-level `"enable-smoke-test-driver": true` for `NativeWorkbenchEnvironmentService`. When none is set the key is omitted, so default product behavior is unchanged.
  * - Returns an object cast to `ISandboxConfiguration & Record<string, unknown>` including the extra fields read by `DesktopMain` (`workspace`, `product`, `profiles`, `userEnv`, etc.).
  *
  * ## Limits
@@ -160,6 +161,85 @@ const ResolveURIScheme = (
 	return /^[a-z][a-z0-9+.-]*$/.test(Normalized)
 		? Normalized
 		: ProductURLProtocol;
+};
+
+/** True when an environment, define, query or storage value opts into the smoke-test driver. */
+const IsEnabledFlag = (Value: unknown): boolean => {
+	if (Value === true) return true;
+
+	if (typeof Value !== "string") return false;
+
+	const Normalized = Value.trim().toLowerCase();
+
+	return (
+		Normalized === "1" ||
+		Normalized === "true" ||
+		Normalized === "on" ||
+		Normalized === "yes"
+	);
+};
+
+/** Reads one environment entry by name, matching keys case-insensitively for Windows hosts. */
+const ReadEnvironmentValue = (
+	Environment: Record<string, string> | undefined,
+	Name: string,
+): string | undefined => {
+	if (!Environment) return undefined;
+
+	if (Object.prototype.hasOwnProperty.call(Environment, Name)) {
+		return Environment[Name];
+	}
+
+	const LowerName = Name.toLowerCase();
+
+	for (const [Key, Value] of Object.entries(Environment)) {
+		if (Key.toLowerCase() === LowerName) return Value;
+	}
+
+	return undefined;
+};
+
+/**
+ * True when the host environment, the build-time `Smoke` define, the URL query
+ * or `localStorage` explicitly opts into the upstream workbench smoke-test driver.
+ */
+const ResolveSmokeTestDriver = (
+	Environment: Record<string, string> | undefined,
+): boolean => {
+	if (
+		IsEnabledFlag(ReadEnvironmentValue(Environment, "Smoke")) ||
+		IsEnabledFlag(
+			ReadEnvironmentValue(Environment, "VSCODE_SMOKE_TEST_DRIVER"),
+		)
+	) {
+		return true;
+	}
+
+	if (
+		typeof import.meta.env === "object" &&
+		IsEnabledFlag((import.meta.env as { Smoke?: string }).Smoke)
+	) {
+		return true;
+	}
+
+	try {
+		if (typeof window === "undefined") return false;
+
+		const Query = new URLSearchParams(window.location.search).get("Smoke");
+
+		if (IsEnabledFlag(Query)) return true;
+
+		const Storage =
+			typeof window !== "undefined" && "localStorage" in window
+				? window.localStorage
+				: undefined;
+
+		const Stored = Storage ? Storage.getItem("Smoke") : null;
+
+		return IsEnabledFlag(Stored);
+	} catch {
+		return false;
+	}
 };
 
 /** Fetches `/product.json` and merges it over the generated ProductIdentity defaults; returns defaults on non-ok or thrown fetch. */
@@ -602,6 +682,8 @@ export default async (): Promise<ISandboxConfiguration> => {
 	const UserName =
 		HomeName && !/^[A-Za-z]:$/.test(HomeName) ? HomeName : "user";
 
+	const SmokeTestDriver = ResolveSmokeTestDriver(HostProcess.userEnv);
+
 	return {
 		accessibilitySupport: false,
 
@@ -637,6 +719,13 @@ export default async (): Promise<ISandboxConfiguration> => {
 		colorScheme: { dark: true, highContrast: false },
 
 		extensionsPath: `${Paths.userDataDir || FallbackUserDataDir}/extensions`,
+
+		// Opt-in upstream workbench smoke-test driver. The native desktop
+		// workbench reads `args['enable-smoke-test-driver']` from this resolved
+		// window configuration (`NativeWorkbenchEnvironmentService`), which is
+		// what registers `window.driver`. Only present when explicitly requested,
+		// so the default product configuration is unchanged.
+		...(SmokeTestDriver ? { "enable-smoke-test-driver": true } : {}),
 
 		filesToDiff: undefined,
 
