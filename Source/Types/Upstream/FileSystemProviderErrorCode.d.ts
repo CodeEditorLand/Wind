@@ -39,6 +39,7 @@ export declare enum FileType {
 
 export declare function markAsFileSystemProviderError(
 	error: Error,
+
 	code: FileSystemProviderErrorCode,
 ): Error;
 

@@ -313,7 +313,9 @@ describe("Wind ResolveConfiguration", () => {
 		})) as unknown as typeof fetch;
 
 		(globalThis as any).window = {
-			localStorage: { getItem: (Key: string) => (Key === "Smoke" ? "true" : null) },
+			localStorage: {
+				getItem: (Key: string) => (Key === "Smoke" ? "true" : null),
+			},
 			location: { href: "http://localhost/", search: "" },
 		};
 
@@ -451,8 +453,11 @@ describe("Wind ResolveConfiguration", () => {
 		const Config: any = await (await Load())();
 
 		expect(Config.userEnv.Path).toBe(HostPath);
+
 		expect(Config.userEnv.PATH).toBeUndefined();
+
 		expect(Config.userEnv.USERPROFILE).toBe("C:\\Users\\tester");
+
 		expect(
 			Object.keys(Config.userEnv).filter(
 				(Key) => Key.toLowerCase() === "path",
@@ -482,6 +487,7 @@ describe("Wind ResolveConfiguration", () => {
 		expect(String(Config.userEnv.PATH)).toContain(
 			"C:\\Windows\\System32\\WindowsPowerShell\\v1.0",
 		);
+
 		expect(Config.userEnv.Path).toBeUndefined();
 	});
 });

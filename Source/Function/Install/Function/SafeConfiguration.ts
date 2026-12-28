@@ -102,9 +102,9 @@ export default (): ISandboxConfiguration => {
 
 		colorScheme: { dark: true, highContrast: false },
 
-		extensionsPath: FallbackExtensionsPath,
-
 		"extensions-dir": FallbackExtensionsPath,
+
+		extensionsPath: FallbackExtensionsPath,
 
 		filesToDiff: undefined,
 

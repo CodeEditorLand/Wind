@@ -31,8 +31,7 @@ function TrimBase(Value: string): string {
 
 /** The module-relative repository base, or the plain relative fallback. */
 function RepositoryBase(): string {
-	const Relative =
-		"../../../../Rest/Target/Microsoft/VSCode/out/vs/base";
+	const Relative = "../../../../Rest/Target/Microsoft/VSCode/out/vs/base";
 
 	try {
 		const ModuleURL = import.meta.url;
@@ -48,9 +47,7 @@ function RepositoryBase(): string {
 }
 
 /** Resolve the runtime base for Rest's compiled `out/vs/base` modules. */
-export default function ResolveRestModuleBase(
-	ExplicitBase?: string,
-): string {
+export default function ResolveRestModuleBase(ExplicitBase?: string): string {
 	if (typeof ExplicitBase === "string" && ExplicitBase.length > 0) {
 		return TrimBase(ExplicitBase);
 	}
@@ -62,10 +59,7 @@ export default function ResolveRestModuleBase(
 		return TrimBase(GlobalBase);
 	}
 
-	if (
-		typeof window !== "undefined" &&
-		typeof document !== "undefined"
-	) {
+	if (typeof window !== "undefined" && typeof document !== "undefined") {
 		const Origin =
 			typeof location !== "undefined" &&
 			typeof location.origin === "string" &&

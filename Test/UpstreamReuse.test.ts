@@ -156,8 +156,6 @@ describe("Wind upstream helper reuse", () => {
 
 		const Mapped = MapWatchFileChanges(
 			{
-				handle: "watch-glob",
-
 				changes: [
 					{
 						resource: "C:\\work\\node_modules\\pkg\\index.js",
@@ -175,6 +173,8 @@ describe("Wind upstream helper reuse", () => {
 					{ resource: "C:\\work\\file7.txt", type: 0 },
 					{ resource: "C:\\work\\fileA.txt", type: 0 },
 				],
+
+				handle: "watch-glob",
 			},
 
 			"file",

@@ -29,29 +29,36 @@ import {
 
 const Manifest = (
 	Profile: string,
+
 	Preset: string,
+
 	Route: string,
+
 	Shell: string,
+
 	Workbench: string,
+
 	ExtensionHost: string,
+
 	Transport: string,
+
 	Compile: string,
 ): Record<string, string> => ({
+	LandCompile: Compile,
+
+	LandExtensionHost: ExtensionHost,
+
+	LandPreset: Preset,
+
 	LandProfile: Profile,
 
 	LandRoute: Route,
 
-	LandPreset: Preset,
-
 	LandShell: Shell,
-
-	LandWorkbench: Workbench,
-
-	LandExtensionHost: ExtensionHost,
 
 	LandTransport: Transport,
 
-	LandCompile: Compile,
+	LandWorkbench: Workbench,
 
 	Variant: "Mountain",
 });
@@ -61,12 +68,19 @@ describe("Wind variant transport resolution", () => {
 		const Route = ResolveRoute(
 			Manifest(
 				"debug-vine-grpc",
+
 				"VinegRPC",
+
 				"R3",
+
 				"Tauri",
+
 				"Static",
+
 				"CocoonNode",
+
 				"VinegRPC",
+
 				"Static,ExtensionHost",
 			),
 		);
@@ -90,12 +104,19 @@ describe("Wind variant transport resolution", () => {
 		const Route = ResolveRoute(
 			Manifest(
 				"debug-vine-grpc-web",
+
 				"VinegRPCWeb",
+
 				"R3",
+
 				"Tauri",
+
 				"Static",
+
 				"CocoonNode",
+
 				"VinegRPCWeb",
+
 				"Static,ExtensionHost",
 			),
 		);
@@ -115,12 +136,19 @@ describe("Wind variant transport resolution", () => {
 		const Route = ResolveRoute(
 			Manifest(
 				"debug-ipc",
+
 				"IPC",
+
 				"R5",
+
 				"Tauri",
+
 				"Bundled",
+
 				"CocoonNode",
+
 				"TauriChannel",
+
 				"IPC",
 			),
 		);
@@ -144,12 +172,19 @@ describe("Wind variant transport resolution", () => {
 		const Route = ResolveRoute(
 			Manifest(
 				"debug-sky",
+
 				"Sky",
+
 				"R25",
+
 				"Tauri",
+
 				"Sky",
+
 				"CocoonNode",
+
 				"TauriIPC",
+
 				"Static,ExtensionHost",
 			),
 		);
@@ -178,33 +213,38 @@ describe("Wind variant transport resolution", () => {
 				"CocoonNode",
 				"Static,ExtensionHost",
 			],
-			[
-				"debug-minimal",
-				"Minimal",
-				"R31",
-				"Embedded",
-				"None",
-				"Static",
-			],
+			["debug-minimal", "Minimal", "R31", "Embedded", "None", "Static"],
 		] as const;
 
 		for (const [
 			Profile,
+
 			Preset,
+
 			RouteId,
+
 			Workbench,
+
 			ExtensionHost,
+
 			Compile,
 		] of Cases) {
 			const Route = ResolveRoute(
 				Manifest(
 					Profile,
+
 					Preset,
+
 					RouteId,
+
 					"Tauri",
+
 					Workbench,
+
 					ExtensionHost,
+
 					"TauriIPC",
+
 					Compile,
 				),
 			);
@@ -231,12 +271,19 @@ describe("Wind variant transport resolution", () => {
 		const Route = ResolveRoute(
 			Manifest(
 				"debug-electron",
+
 				"Electron",
+
 				"R7",
+
 				"Electron",
+
 				"Desktop",
+
 				"ServerNode",
+
 				"ElectronIPC",
+
 				"Desktop",
 			),
 		);
@@ -256,9 +303,9 @@ describe("Wind variant transport resolution", () => {
 
 	it("without LandTransport, R3 falls back to the shared catalog shape", () => {
 		const Route = ResolveRoute({
-			LandRoute: "R3",
-
 			LandPreset: "VinegRPC",
+
+			LandRoute: "R3",
 
 			Variant: "Mountain",
 		});

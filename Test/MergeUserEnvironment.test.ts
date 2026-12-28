@@ -63,16 +63,16 @@ describe("Wind MergeUserEnvironment", () => {
 		expect(Merged.PATH).toBeUndefined();
 
 		expect(
-			Object.keys(Merged).filter(
-				(Key) => Key.toLowerCase() === "path",
-			),
+			Object.keys(Merged).filter((Key) => Key.toLowerCase() === "path"),
 		).toEqual(["Path"]);
 	});
 
 	it("Windows collapses case-variant host entries to one key", () => {
 		const Merged = MergeUserEnvironment(
 			{ PATH: "fallback" },
+
 			{ PATH: "reduced", Path: "full" },
+
 			true,
 		);
 
@@ -84,7 +84,9 @@ describe("Wind MergeUserEnvironment", () => {
 	it("POSIX keys stay case-sensitive and identical spellings overwrite", () => {
 		const Merged = MergeUserEnvironment(
 			{ HOME: "/home/tester", PATH: "/usr/bin:/bin" },
+
 			{ PATH: "/opt/bin:/usr/bin:/bin", path: "/distinct" },
+
 			false,
 		);
 
@@ -110,7 +112,8 @@ describe("Wind MergeUserEnvironment", () => {
 	});
 
 	it("CreateProcess normalizes env and shellEnv on Windows", async () => {
-		const Full = "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0;C:\\Windows\\System32";
+		const Full =
+			"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0;C:\\Windows\\System32";
 
 		const Process = CreateProcess({
 			platform: "win32",

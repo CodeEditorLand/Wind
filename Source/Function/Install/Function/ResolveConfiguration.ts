@@ -185,6 +185,7 @@ const IsEnabledFlag = (Value: unknown): boolean => {
 /** Reads one environment entry by name, matching keys case-insensitively for Windows hosts. */
 const ReadEnvironmentValue = (
 	Environment: Record<string, string> | undefined,
+
 	Name: string,
 ): string | undefined => {
 	if (!Environment) return undefined;
@@ -616,9 +617,7 @@ export default async (): Promise<ISandboxConfiguration> => {
 		? FolderParamRaw.replace(/[\\/]+$/, "") || "/"
 		: null;
 
-	const WorkspaceParam = WorkspaceParamRaw
-		? WorkspaceParamRaw.trim()
-		: null;
+	const WorkspaceParam = WorkspaceParamRaw ? WorkspaceParamRaw.trim() : null;
 
 	// VS Code's URI path is not the native filesystem path: it must start with
 	// `/` and use forward slashes. A Windows drive root therefore becomes
@@ -663,6 +662,7 @@ export default async (): Promise<ISandboxConfiguration> => {
 				WorkspaceURIPath =
 					decodeURIComponent(Parsed.pathname).replace(
 						/[\\/]+$/,
+
 						"",
 					) || "/";
 			} catch {
@@ -678,7 +678,9 @@ export default async (): Promise<ISandboxConfiguration> => {
 	const WorkspaceURI = WorkspaceURIPath
 		? {
 				authority: WorkspaceAuthority,
+
 				path: WorkspaceURIPath,
+
 				scheme: "file",
 			}
 		: undefined;

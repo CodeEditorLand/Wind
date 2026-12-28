@@ -14,11 +14,14 @@ export type ParsedPattern = (path: string, basename?: string) => boolean;
 
 export declare function parse(
 	pattern: string,
+
 	options?: IGlobOptions,
 ): ParsedPattern;
 
 export declare function match(
 	pattern: string,
+
 	path: string,
+
 	options?: IGlobOptions,
 ): boolean;

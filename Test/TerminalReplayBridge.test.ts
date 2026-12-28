@@ -23,6 +23,7 @@ const LocalPty = (
 			string,
 			{
 				Channel: string;
+
 				Map?: (Payload: unknown) => unknown;
 			}
 		>
@@ -38,24 +39,24 @@ describe("localPty onProcessReplay bridge", () => {
 		expect(Row.Channel).toBe("sky://terminal/replay");
 
 		const Event = {
+			commands: {
+				commands: [],
+				hasRichCommandDetection: false,
+				isWindowsPty: true,
+				promptInputModel: null,
+			},
 			events: [
 				{
 					cols: 132,
-					rows: 40,
 					data: "PTY_REPLAY_SEQ:0\r\nPTY_REPLAY_SEQ:1\r\n",
+					rows: 40,
 				},
 			],
-			commands: {
-				isWindowsPty: true,
-				hasRichCommandDetection: false,
-				commands: [],
-				promptInputModel: null,
-			},
 		};
 
-		expect(Row.Map?.({ id: 7, event: Event })).toEqual({
-			id: 7,
+		expect(Row.Map?.({ event: Event, id: 7 })).toEqual({
 			event: Event,
+			id: 7,
 		});
 	});
 
@@ -66,7 +67,7 @@ describe("localPty onProcessReplay bridge", () => {
 
 		expect(Row.Map?.({ id: 7 })).toBeUndefined();
 
-		expect(Row.Map?.({ id: 7, event: {} })).toBeUndefined();
+		expect(Row.Map?.({ event: {}, id: 7 })).toBeUndefined();
 
 		expect(Row.Map?.({ event: { events: [] } })).toBeUndefined();
 	});

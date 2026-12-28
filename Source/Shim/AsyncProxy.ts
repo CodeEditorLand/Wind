@@ -228,8 +228,12 @@ function createProxySetInterval(): typeof Originals.setInterval {
 			ActiveIntervals.set(
 				handle,
 
-				Originals.setInterval(callback, delay, ...args) as unknown as
-					ReturnType<typeof setInterval>,
+				Originals.setInterval(
+					callback,
+
+					delay,
+					...args,
+				) as unknown as ReturnType<typeof setInterval>,
 			);
 
 			// Synthetic handle

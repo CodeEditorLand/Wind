@@ -55,7 +55,9 @@ class FakeMessageChannel {
  */
 function RequestFrame(
 	Method: string,
+
 	Type: number = 1,
+
 	RequestID: number = 1,
 ): Uint8Array {
 	const MethodBytes = new TextEncoder().encode(Method);
@@ -372,7 +374,13 @@ describe("Wind extension-host MessagePort bridge", () => {
 				([, Payload]) => (Payload as any).params[0].data,
 			);
 
-		const DocumentDelta = RequestFrame("$acceptDocumentsAndEditorsDelta", 1, 100);
+		const DocumentDelta = RequestFrame(
+			"$acceptDocumentsAndEditorsDelta",
+
+			1,
+
+			100,
+		);
 
 		const OtherRequest = RequestFrame("$executeCommand", 2, 101);
 
@@ -519,7 +527,8 @@ describe("Wind extension-host MessagePort bridge", () => {
 			if (Frame[0] === 1 && Frame.length > 7) {
 				const DeltaIndex = Deltas.findIndex(
 					(Candidate) =>
-						Candidate[4] === Frame[4] && Candidate.length === Frame.length,
+						Candidate[4] === Frame[4] &&
+						Candidate.length === Frame.length,
 				);
 
 				if (DeltaIndex >= 0) return `D${DeltaIndex}`;
@@ -533,7 +542,9 @@ describe("Wind extension-host MessagePort bridge", () => {
 		// All 40 deltas and all 3 normal frames are forwarded.
 		expect(Order).toHaveLength(43);
 
-		expect(Labels.filter((Label) => Label.startsWith("D"))).toHaveLength(40);
+		expect(Labels.filter((Label) => Label.startsWith("D"))).toHaveLength(
+			40,
+		);
 
 		expect(Labels.filter((Label) => Label.startsWith("R"))).toEqual([
 			"R0",
@@ -552,7 +563,9 @@ describe("Wind extension-host MessagePort bridge", () => {
 		expect(NormalPositions[0]).toBeLessThanOrEqual(32);
 
 		for (let Index = 1; Index < NormalPositions.length; Index++) {
-			expect(NormalPositions[Index]! - NormalPositions[Index - 1]!).toBeLessThanOrEqual(33);
+			expect(
+				NormalPositions[Index]! - NormalPositions[Index - 1]!,
+			).toBeLessThanOrEqual(33);
 		}
 
 		// Deltas keep arrival order among themselves.

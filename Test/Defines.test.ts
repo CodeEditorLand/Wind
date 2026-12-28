@@ -23,7 +23,10 @@
 
 import { describe, expect, it } from "vitest";
 
-import { DefineTable, ResolveDefines } from "../Source/Configuration/Defines.js";
+import {
+	DefineTable,
+	ResolveDefines,
+} from "../Source/Configuration/Defines.js";
 
 const Defaults = {
 	__DEV__: "false",
@@ -76,9 +79,9 @@ describe("ResolveDefines provider map", () => {
 
 	it("derives development flags and the build increment", () => {
 		const Resolved = ResolveDefines({
-			NODE_ENV: "development",
-
 			Increment: "digest-42",
+
+			NODE_ENV: "development",
 		});
 
 		expect(Resolved["__DEV__"]).toBe("true");
@@ -112,9 +115,9 @@ describe("ResolveDefines provider map", () => {
 
 	it("passes Env rows through as JSON literals and keeps defaults for gaps", () => {
 		const Resolved = ResolveDefines({
-			NODE_ENV: "production",
-
 			Capture: "false",
+
+			NODE_ENV: "production",
 
 			Pipe: "http://127.0.0.1:9999",
 
