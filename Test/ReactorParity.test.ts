@@ -5,13 +5,13 @@
  *
  * ## Contract
  *
- * - `generated transport manifest agrees with Mountain's generated manifest`:
- *   `ENTRY_COUNT`, `CHANNEL_COUNT` and `CLASSIFIED_COUNT` equal the pinned
- *   counts in `Element/Mountain/Configuration/Generated/Transport/Manifest.rs`,
- *   and `ENTRIES` carries every generated entry id once (no empty chunk).
+ * - `generated transport manifest counts agree with its rows`: `ENTRY_COUNT`,
+ *   `CHANNEL_COUNT` and `CLASSIFIED_COUNT` in
+ *   `Element/Mountain/Configuration/Generated/Transport/Manifest.rs` equal the
+ *   generated row counts, and entry and channel IDs are unique.
  * - `manifest carries every ReactorProviders reverse protocol request`:
  *   the `Reverse/ExtHost.../Request` rows the Rust provider catalog derives its
- *   non-ProviderType protocols from are present in `ENTRIES`.
+ *   non-ProviderType protocols from are present in the generated entry IDs.
  * - `Channel and SkyEvent mirrors agree with Common`: the generated Wind
  *   mirrors carry exactly the wires declared by `Common`'s `Channel.rs` and
  *   `SkyEvent.rs`.
@@ -71,13 +71,6 @@ import FileSystemThrowCommands from "../Source/Service/TauriMainProcessService/C
 
 import { TauriMainProcessService } from "../Source/Service/TauriMainProcessService.js";
 
-import {
-	CHANNEL_COUNT,
-	CLASSIFIED_COUNT,
-	ENTRIES,
-	ENTRY_COUNT,
-} from "../Source/Transport/Generated/Manifest.js";
-
 const Here = path.dirname(fileURLToPath(import.meta.url));
 
 const Wind = path.resolve(Here, "..");
@@ -127,40 +120,57 @@ function Sorted(Values: Iterable<string>): string[] {
 	return [...Values].sort();
 }
 
+function Count(Rust: string, Name: string): number {
+	return Number(
+		new RegExp(`pub const ${Name}: usize = (\\d+)usize;`).exec(Rust)?.[1],
+	);
+}
+
+function EntryIDs(Rust: string): string[] {
+	return Array.from(
+		Rust.matchAll(
+			/Rows\.push\(Common::Transport::Manifest::Entry::Entry \{\s*ID: String::from\("([^"]+)"\),/g,
+		),
+
+		(Match) => Match[1]!,
+	);
+}
+
+function ChannelIDs(Rust: string): string[] {
+	return Array.from(
+		Rust.matchAll(
+			/Rows\.push\(Common::Transport::Manifest::Entry::Channel \{\s*ID: Common::Transport::Manifest::Entry::ChannelID::New\(\s*"([^"]+)"/g,
+		),
+
+		(Match) => Match[1]!,
+	);
+}
+
 describe("Wind reactor parity", () => {
-	it("generated transport manifest agrees with Mountain's generated manifest", () => {
+	it("generated transport manifest counts agree with its rows", () => {
 		const Rust = fs.readFileSync(MountainManifest, "utf8");
 
-		const Count = (Name: string): number =>
-			Number(
-				new RegExp(`pub const ${Name}: usize = (\\d+)usize;`).exec(
-					Rust,
-				)?.[1],
-			);
+		const Entries = EntryIDs(Rust);
 
-		expect(ENTRY_COUNT).toBe(Count("ENTRY_COUNT"));
+		const Channels = ChannelIDs(Rust);
 
-		expect(CHANNEL_COUNT).toBe(Count("CHANNEL_COUNT"));
+		const Classified = Array.from(Rust.matchAll(/^\s*Classified \{/gm));
 
-		expect(CLASSIFIED_COUNT).toBe(Count("CLASSIFIED_COUNT"));
+		expect(Entries.length).toBe(Count(Rust, "ENTRY_COUNT"));
 
-		const RustIDs = Array.from(
-			Rust.matchAll(/Entry \{ ID :\s*String::from\("([^"]+)"\)/g),
+		expect(Channels.length).toBe(Count(Rust, "CHANNEL_COUNT"));
 
-			(Match) => Match[1]!,
-		);
+		expect(Classified.length).toBe(Count(Rust, "CLASSIFIED_COUNT"));
 
-		const WindIDs = ENTRIES.map((Each) => Each.ID);
+		expect(new Set(Entries).size).toBe(Entries.length);
 
-		expect(WindIDs.length).toBe(ENTRY_COUNT);
-
-		expect(new Set(WindIDs).size).toBe(ENTRY_COUNT);
-
-		expect(Sorted(WindIDs)).toEqual(Sorted(RustIDs));
+		expect(new Set(Channels).size).toBe(Channels.length);
 	});
 
 	it("manifest carries every ReactorProviders reverse protocol request", () => {
-		const IDs = new Set(ENTRIES.map((Each) => Each.ID));
+		const IDs = new Set(
+			EntryIDs(fs.readFileSync(MountainManifest, "utf8")),
+		);
 
 		const Protocols = fs.readFileSync(
 			path.join(

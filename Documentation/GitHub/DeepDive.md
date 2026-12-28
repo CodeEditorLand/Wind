@@ -396,8 +396,8 @@ workbench surface locally. [Wind][Wind] 🍃's route reader is
   `Source/IPC/SkyEvent.ts`, `Source/IPC/Generated/ChannelEvent.ts`,
   `Source/Configuration/Defines.ts`, `Source/Utility/Tier.ts`,
   `Source/Service/Generated/IPCStat.ts` and
-  `Source/Transport/Generated/Manifest.ts`. `Configuration/` is compiled output
-  from `Source/Configuration/`.
+  `Source/Transport/Generated/DispatchGraph.ts`. `Configuration/` is compiled
+  output from `Source/Configuration/`.
 
 ### 10. `Shim` (The Optional Interception Layer)
 

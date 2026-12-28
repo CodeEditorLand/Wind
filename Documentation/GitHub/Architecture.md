@@ -49,7 +49,7 @@ onto `Tauri`:
 | Dependencies      | `@codeeditorland/rest`, `@tauri-apps/api`, `typescript`                                                                                                                                                                                                                                                  |
 | Consumed by       | [`Sky`][Sky] 🌌 via `@codeeditorland/wind`; [`Mountain`][Mountain] ⛰️ serves the routed channel prefixes and the `cocoon:request` relay                                                                                                                                                                  |
 | Route manifest    | `Source/Configuration/Route.ts`, `Source/Configuration/RouteCatalog.ts` (`R1`-`R43`)                                                                                                                                                                                                                     |
-| Generated mirrors | `Source/IPC/Channel.ts`, `Source/IPC/ChannelRouteMap.ts`, `Source/IPC/ChannelStubMap.ts`, `Source/IPC/SkyEvent.ts`, `Source/IPC/Generated/ChannelEvent.ts`, `Source/Configuration/Defines.ts`, `Source/Utility/Tier.ts`, `Source/Service/Generated/IPCStat.ts`, `Source/Transport/Generated/Manifest.ts` |
+| Generated mirrors | `Source/IPC/Channel.ts`, `Source/IPC/ChannelRouteMap.ts`, `Source/IPC/ChannelStubMap.ts`, `Source/IPC/SkyEvent.ts`, `Source/IPC/Generated/ChannelEvent.ts`, `Source/Configuration/Defines.ts`, `Source/Utility/Tier.ts`, `Source/Service/Generated/IPCStat.ts`, `Source/Transport/Generated/DispatchGraph.ts` |
 
 ---
 
@@ -175,7 +175,6 @@ graph TB
 | `Source/Workbench/`                                                        | `WorkbenchIntegrationService` interface, implementation and types                                                                                                |
 | `Source/Transport/Codec.ts`                                                | Proto3 wire codec and gRPC framing                                                                                                                               |
 | `Source/Transport/MountainDispatch.ts`                                     | `MountainDispatch` request seam                                                                                                                                  |
-| `Source/Transport/Generated/Manifest.ts`                                   | Generated transport manifest                                                                                                                                     |
 | `Source/Registry/Tiles.ts`                                                 | Bridge tile rows and registry                                                                                                                                    |
 | `Source/Export.ts`                                                         | Export dialect and payload contracts                                                                                                                             |
 | `Source/Types/`                                                            | Sandbox interfaces, IPC message types, tagged errors                                                                                                             |
@@ -399,8 +398,8 @@ catalog).
   `Source/IPC/SkyEvent.ts`, `Source/IPC/Generated/ChannelEvent.ts`,
   `Source/Configuration/Defines.ts`, `Source/Utility/Tier.ts`,
   `Source/Service/Generated/IPCStat.ts` and
-  `Source/Transport/Generated/Manifest.ts`. `Configuration/` is compiled output
-  from `Source/Configuration/`.
+  `Source/Transport/Generated/DispatchGraph.ts`. `Configuration/` is compiled
+  output from `Source/Configuration/`.
 
 ---
 
