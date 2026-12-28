@@ -10,6 +10,7 @@ import { FileSystemProviderErrorCode } from "@codeeditorland/rest/Target/Microso
 import { FileSystemErrorCode } from "../../../Type/FileSystemType.js";
 
 const Value: Record<FileSystemErrorCode, FileSystemProviderErrorCode> = {
+
 	[FileSystemErrorCode.FileNotFound]:
 		FileSystemProviderErrorCode.FileNotFound,
 

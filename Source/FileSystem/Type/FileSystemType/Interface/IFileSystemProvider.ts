@@ -16,6 +16,7 @@ import type FileType from "../../FileType.js";
 import type URI from "../../URI.js";
 
 export default interface Interface {
+
 	// ============================================================================
 	// File Operations
 	// ============================================================================

@@ -7,6 +7,7 @@ import {
 } from "@codeeditorland/common/Target/Function/Clock.js";
 
 const Value = {
+
 	/** Clock that schedules the dev-log flush; tests may replace it. */
 	Clock: SystemClock as Clock,
 

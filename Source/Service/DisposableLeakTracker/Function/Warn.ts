@@ -3,6 +3,7 @@
 import State from "../State.js";
 
 export default (Message: string): void => {
+
 	const Emit = State.Logger;
 
 	if (typeof Emit !== "function") return;

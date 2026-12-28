@@ -83,6 +83,7 @@ const WaterRoutes = path.join(Element, "Water/Target/Routes.json");
 const LandConfig = path.join(Land, ".vscode/land-config.json");
 
 function Table(Source: string, Name: string): string[][] {
+
 	const At = Source.indexOf(`pub const ${Name}`);
 
 	expect(At, `table ${Name}`).toBeGreaterThanOrEqual(0);
@@ -136,6 +137,7 @@ function Table(Source: string, Name: string): string[][] {
 }
 
 interface WaterRow {
+
 	readonly ID: string;
 
 	readonly Kind: string;
@@ -154,6 +156,7 @@ interface WaterRow {
 }
 
 function Water(): WaterRow[] {
+
 	return JSON.parse(fs.readFileSync(WaterRoutes, "utf8")).rows as WaterRow[];
 }
 
@@ -168,6 +171,7 @@ function ShapeOf(Entry: {
 
 	readonly Compile?: readonly string[];
 }) {
+
 	return {
 		Compile: [...(Entry.Compile ?? [])].join(","),
 

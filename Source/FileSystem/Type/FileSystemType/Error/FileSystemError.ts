@@ -5,6 +5,7 @@
 import FileSystemErrorCode from "./FileSystemErrorCode.js";
 
 export default class Class extends Error {
+
 	constructor(
 		message: string,
 

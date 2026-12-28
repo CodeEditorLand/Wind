@@ -1,6 +1,7 @@
 /** Parse gRPC-Web trailer header text (`key: value\r\n` lines) into a lowercase record. */
 
 export default (Text: string): Record<string, string> => {
+
 	const Out: Record<string, string> = {};
 
 	for (const Line of Text.split(/\r?\n/)) {

@@ -82,6 +82,7 @@ const ParseURI = (Value: string): URI => URI.parse(Value);
  * @returns File system path string
  */
 function uriToPath(uri: URI): string {
+
 	// fsPath is a getter on the real VS Code URI, not a method call.
 	const path = uri.fsPath;
 
@@ -116,6 +117,7 @@ function toIStat(stats: {
 
 	accessed?: number;
 }): {
+
 	type: number;
 
 	size: number;
@@ -126,6 +128,7 @@ function toIStat(stats: {
 
 	permissions?: number;
 } {
+
 	// Mountain's `file:stat` answers VS Code's `IStat` shape
 	// (`{type, size, ctime, mtime}`); legacy providers answered
 	// `{is_file, is_directory, ...}`. Accept both so a directory never
@@ -165,6 +168,7 @@ function toIStat(stats: {
  * @returns Array of [name, FileType] tuples
  */
 function toDirectoryEntries(entries: unknown[]): [string, FileType][] {
+
 	return entries.map((raw) => {
 		const entry = raw as
 			| [string, number]
@@ -195,6 +199,7 @@ function toDirectoryEntries(entries: unknown[]): [string, FileType][] {
  * `Uint8Array`/number array, or a legacy string) into raw bytes.
  */
 function decodeReadResult(result: unknown, source: string): Uint8Array {
+
 	if (typeof result === "string") {
 		// Convert string to Uint8Array
 		return new TextEncoder().encode(result);
@@ -246,6 +251,7 @@ async function assertWriteAllowed(
 
 	options?: Partial<IFileWriteOptions>,
 ): Promise<void> {
+
 	const Create = options?.create !== false;
 
 	const Overwrite = options?.overwrite !== false;
@@ -285,6 +291,7 @@ async function assertWriteAllowed(
 const createProvider = (
 	invoke: (command: string, ...args: unknown[]) => Promise<unknown>,
 ) => {
+
 	/** URI-object file-system provider that maps operations onto Mountain IPC commands. */
 	class MountainFileSystemProvider implements IFileSystemProvider {
 		async readFile(uri: URI): Promise<Uint8Array> {
@@ -649,6 +656,7 @@ const createProvider = (
 
 					Handle.then((Token) => {
 						if (typeof Token !== "string" || Token.length === 0)
+
 							return;
 
 						return invoke(MountainCommands.UNWATCH, Token);
@@ -671,6 +679,7 @@ const createProvider = (
  * contract preserved by the error classes themselves).
  */
 function buildFileSystemService(): FileSystemProviderService {
+
 	// Create the provider with IPC access
 	const provider = createProvider((command, ...args) =>
 		TauriInvoke("MountainIPCInvoke", {

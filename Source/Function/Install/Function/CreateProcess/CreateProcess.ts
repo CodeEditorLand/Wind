@@ -20,6 +20,7 @@ import ResolveInvoke from "./ResolveInvoke.js";
 import MergeUserEnvironment from "../MergeUserEnvironment.js";
 
 export default (Configuration: ISandboxConfiguration): ISandboxNodeProcess => {
+
 	const HostVersions =
 		Configuration.versions && typeof Configuration.versions === "object"
 			? Configuration.versions
@@ -69,6 +70,7 @@ export default (Configuration: ISandboxConfiguration): ISandboxNodeProcess => {
 				typeof window === "undefined" ||
 				typeof window.addEventListener !== "function"
 			)
+
 				return;
 
 			if (Type === "uncaughtException") {

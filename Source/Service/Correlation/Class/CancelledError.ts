@@ -1,6 +1,7 @@
 /** The typed rejection a cancelled request produces. */
 
 export default class Class extends Error {
+
 	/** Correlation id of the request that was cancelled. */
 	readonly CorrelationID: string;
 

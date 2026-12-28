@@ -8,6 +8,7 @@ import {
 } from "@codeeditorland/common/Generated/TransportPolicy.js";
 
 export default (Bytes: Uint8Array): FramedMessage | undefined => {
+
 	if (Bytes.length < GRPC_FRAME_HEADER_BYTES) return undefined;
 
 	const Flag = Bytes[0]!;
@@ -25,6 +26,7 @@ export default (Bytes: Uint8Array): FramedMessage | undefined => {
 	return {
 		Body: Bytes.subarray(
 			GRPC_FRAME_HEADER_BYTES,
+
 			GRPC_FRAME_HEADER_BYTES + Length,
 		),
 

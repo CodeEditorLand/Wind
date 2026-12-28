@@ -7,5 +7,6 @@ export default (
 
 	ChannelID = 0,
 ): Uint8Array => {
+
 	return EncodeEnvelope({ Cancel, ChannelID });
 };

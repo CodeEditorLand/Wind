@@ -3,6 +3,7 @@
 declare const __INCREMENT__: string;
 
 export default (): string => {
+
 	if (typeof __INCREMENT__ === "string" && __INCREMENT__.length > 0) {
 		return __INCREMENT__;
 	}

@@ -12,6 +12,7 @@ export default (
 
 	Flag: number = gRPCFrameFlag.Message,
 ): Uint8Array => {
+
 	const Out = new Uint8Array(GRPC_FRAME_HEADER_BYTES + Bytes.length);
 
 	Out[0] = Flag;

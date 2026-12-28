@@ -19,6 +19,7 @@ import type {
 } from "../../../Transport/MountainDispatch.js";
 
 export default class Class implements MountainDispatch {
+
 	constructor(
 		private readonly ResolveInvokeFn: () =>
 			InvokeFn | undefined = _ResolveInvoke,

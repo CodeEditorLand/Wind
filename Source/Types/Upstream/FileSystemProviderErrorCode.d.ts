@@ -6,6 +6,7 @@
  */
 
 export declare enum FileSystemProviderErrorCode {
+
 	FileExists = "EntryExists",
 
 	FileNotFound = "EntryNotFound",
@@ -28,6 +29,7 @@ export declare enum FileSystemProviderErrorCode {
 }
 
 export declare enum FileType {
+
 	Unknown = 0,
 
 	File = 1,

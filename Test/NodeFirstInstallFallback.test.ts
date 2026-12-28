@@ -38,6 +38,7 @@ vi.mock("../Source/Function/Install/Function/ResolveConfiguration.js", () => ({
 import Fallback from "../Source/Function/Install/Function/Fallback.js";
 
 function FakeWindow(Extra: Record<string, unknown> = {}): any {
+
 	return {
 		postMessage: vi.fn(),
 

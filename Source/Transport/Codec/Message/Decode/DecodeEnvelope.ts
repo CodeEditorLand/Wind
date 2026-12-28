@@ -5,6 +5,7 @@ import type Envelope from "../Type/Envelope.js";
 import WalkFields from "../../Support/WalkFields.js";
 
 export default (Bytes: Uint8Array): Envelope => {
+
 	let Notification: Uint8Array | undefined;
 
 	let Request: Uint8Array | undefined;
@@ -18,8 +19,11 @@ export default (Bytes: Uint8Array): Envelope => {
 	WalkFields(Bytes, {
 		Bytes(Field, Value) {
 			if (Field === 1) Notification = Value.slice();
+
 			else if (Field === 2) Request = Value.slice();
+
 			else if (Field === 3) Response = Value.slice();
+
 			else if (Field === 4) Cancel = Value.slice();
 		},
 

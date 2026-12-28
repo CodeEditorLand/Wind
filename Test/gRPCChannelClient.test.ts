@@ -82,6 +82,7 @@ import {
 import { TauriMainProcessService } from "../Source/Service/TauriMainProcessService.js";
 
 interface FakeTransportState {
+
 	UnaryCalls: { Path: string; Message: Uint8Array }[];
 
 	CancelCalls: number[];
@@ -108,6 +109,7 @@ interface FakeTransportState {
 }
 
 function CreateFakeTransport(WithOpenStream = true): FakeTransportState {
+
 	const UnaryCalls: { Path: string; Message: Uint8Array }[] = [];
 
 	const CancelCalls: number[] = [];
@@ -353,6 +355,7 @@ function EnvelopeNotification(
 
 	ChannelID: number,
 ): Uint8Array {
+
 	return Frame(
 		EncodeEnvelope({
 			ChannelID,
@@ -954,6 +957,7 @@ describe("Wind RendererService gRPC client", () => {
 				["__LAND_GRPC_SHELL__", Previous.Shell],
 			] as const) {
 				if (Value === undefined) delete Host[Key];
+
 				else Host[Key] = Value;
 			}
 		}

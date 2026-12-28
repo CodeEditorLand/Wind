@@ -18,6 +18,7 @@ export default (
 
 	Wrap: (Bytes: Uint8Array) => VSBufferLike,
 ): WebSocketSocketAdapter => {
+
 	const DataListeners = new Set<(Data: VSBufferLike) => void>();
 
 	const CloseListeners = new Set<() => void>();

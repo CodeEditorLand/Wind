@@ -7,6 +7,7 @@ import _WarnDevLogSinkFailure from "./_WarnDevLogSinkFailure.js";
 declare const __DEV__: boolean | undefined;
 
 export default (): void => {
+
 	if (!(typeof __DEV__ !== "undefined" && __DEV__)) return;
 
 	State.DevLogFlushTimer = null;
@@ -47,6 +48,7 @@ export default (): void => {
 			const Lines = ByTag.get(Entry.Tag);
 
 			if (Lines) Lines.push(Entry.Message);
+
 			else ByTag.set(Entry.Tag, [Entry.Message]);
 		}
 

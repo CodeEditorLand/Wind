@@ -5,6 +5,7 @@
 import WorkbenchIntegrationErrorCode from "./WorkbenchIntegrationErrorCode.js";
 
 export default class Class extends Error {
+
 	constructor(
 		message: string,
 

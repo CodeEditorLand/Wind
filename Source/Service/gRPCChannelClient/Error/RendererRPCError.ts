@@ -5,6 +5,7 @@ import type { RPCError } from "../../../Transport/Codec.js";
 import DecodeJSONValue from "../Support/DecodeJSONValue.js";
 
 export default class Class extends Error {
+
 	/** JSON-RPC code from `RPCError.Code`. */
 	readonly Code: number;
 
@@ -49,6 +50,7 @@ export default class Class extends Error {
 		const Object =
 			Decoded !== null && typeof Decoded === "object"
 				? (Decoded as { detail?: unknown; method?: unknown })
+
 				: undefined;
 
 		this.Detail =

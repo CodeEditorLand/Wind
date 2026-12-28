@@ -5,6 +5,7 @@
  */
 
 type Type = {
+
 	readonly isCancellationRequested?: boolean;
 
 	onCancellationRequested?: (

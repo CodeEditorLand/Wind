@@ -6,6 +6,7 @@
 declare const __TRACK_DISPOSABLES__: boolean | undefined;
 
 export default (): boolean => {
+
 	try {
 		return (
 			typeof __TRACK_DISPOSABLES__ !== "undefined" &&

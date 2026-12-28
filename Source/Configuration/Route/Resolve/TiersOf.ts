@@ -5,6 +5,7 @@ import Tier from "../../../Utility/Tier.js";
 export default (
 	Env: Record<string, string | undefined>,
 ): Record<string, string> => {
+
 	const Out: Record<string, string> = { ...Tier };
 
 	// `globalThis.__LandTiers` is the runtime injection point used by tests and

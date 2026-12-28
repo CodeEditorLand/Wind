@@ -14,6 +14,7 @@ export default (
 	| "TauriMainProcessService"
 	| "gRPCChannelClient"
 	| null => {
+
 	return Selection.MainProcessService === "None"
 		? null
 		: Selection.MainProcessService;

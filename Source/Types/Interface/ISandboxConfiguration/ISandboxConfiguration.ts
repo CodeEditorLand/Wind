@@ -7,6 +7,7 @@ import type Workspace from "./Workspace.js";
 import type ProcessEnvironment from "../ProcessEnvironment.js";
 
 export default interface Interface {
+
 	/** Whether the workspace is opened read-only. */
 	readonly readonly?: boolean;
 

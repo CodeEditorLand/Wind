@@ -3,6 +3,7 @@
  */
 
 enum Enum {
+
 	/** File not found */
 	FileNotFound = "FileNotFound",
 

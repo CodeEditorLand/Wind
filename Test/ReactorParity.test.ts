@@ -108,6 +108,7 @@ afterEach(() => {
 });
 
 function ConstBody(File: string): string {
+
 	const Source = fs.readFileSync(File, "utf8");
 
 	const At = Source.indexOf("pub const Const");
@@ -116,6 +117,7 @@ function ConstBody(File: string): string {
 }
 
 function Pairs(File: string): [string, string][] {
+
 	return Array.from(
 		ConstBody(File).matchAll(/\(\s*"([^"]+)"\s*,\s*"([^"]+)"\s*\)/g),
 
@@ -124,6 +126,7 @@ function Pairs(File: string): [string, string][] {
 }
 
 function Sorted(Values: Iterable<string>): string[] {
+
 	return [...Values].sort();
 }
 

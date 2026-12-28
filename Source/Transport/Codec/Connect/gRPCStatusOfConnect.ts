@@ -3,6 +3,7 @@
 import gRPCStatus from "../Status/gRPCStatus.js";
 
 export default (Code: string): number => {
+
 	switch (Code) {
 		case "canceled":
 			return gRPCStatus.Canceled;

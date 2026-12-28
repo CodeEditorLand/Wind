@@ -74,6 +74,7 @@ const DefaultInvoke = async (
 
 	Args?: Record<string, unknown>,
 ): Promise<unknown> => {
+
 	if (Command !== "MountainIPCInvoke") return undefined;
 
 	if (String(Args?.["method"] ?? "") === "file:watch") return "wind:1";
@@ -328,6 +329,7 @@ describe("Wind workbench IFileService provider override", () => {
 			return {
 				dispose: () => {
 					if (Providers.get(Scheme) === Provider)
+
 						Providers.delete(Scheme);
 				},
 			};
@@ -606,6 +608,7 @@ describe("Wind workbench IFileService provider override", () => {
 				if (Command !== "MountainIPCInvoke") return undefined;
 
 				if (String(Args?.["method"] ?? "") === "file:watch")
+
 					return `wind:${NextHandle++}`;
 
 				return undefined;
@@ -881,6 +884,7 @@ describe("Wind workbench IFileService provider override", () => {
 				if (Command !== "MountainIPCInvoke") return undefined;
 
 				if (String(Args?.["method"] ?? "") === "file:watch")
+
 					return Handles.shift();
 
 				return undefined;

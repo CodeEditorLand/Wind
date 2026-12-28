@@ -9,5 +9,6 @@ import type { MountainDispatch } from "../../../Transport/MountainDispatch.js";
 export default (
 	ResolveInvokeFn?: () => InvokeFn | undefined,
 ): MountainDispatch => {
+
 	return new TauriMountainDispatch(ResolveInvokeFn);
 };

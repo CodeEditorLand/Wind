@@ -93,6 +93,7 @@ const Invoke = vi.fn();
 
 /** Parse `Tier<Capability>=<value>` rows from a `.env.Land.<Flavor>` file. */
 function EnvTiers(Flavor: string): Record<string, string> {
+
 	const Text = fs.readFileSync(
 		path.join(LandRoot, `.env.Land.${Flavor}`),
 
@@ -122,6 +123,7 @@ function EnvTiers(Flavor: string): Record<string, string> {
 
 /** Select a flavor through the legacy environment the build resolver hands Wind. */
 function SelectFlavor(Flavor: string): void {
+
 	for (const Key of Object.keys(process.env)) {
 		if (
 			/^(Tier|Land)/.test(Key) ||
@@ -140,8 +142,10 @@ function SelectFlavor(Flavor: string): void {
 
 /** Import a fresh TauriMainProcessService bound to the current environment. */
 async function LoadService(): Promise<{
+
 	TauriMainProcessService: typeof import("../Source/Service/TauriMainProcessService.js").TauriMainProcessService;
 }> {
+
 	vi.resetModules();
 
 	const { TauriMainProcessService } =
@@ -152,6 +156,7 @@ async function LoadService(): Promise<{
 
 /** Methods sent to `MountainIPCInvoke`, in call order. */
 function Methods(): unknown[] {
+
 	return Invoke.mock.calls.map(([, Args]: any[]) => Args?.["method"]);
 }
 

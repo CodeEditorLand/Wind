@@ -31,6 +31,7 @@ import type {
  * Provides methods for file system operations via Tauri IPC to Mountain.
  */
 export default interface Interface {
+
 	/**
 	 * The underlying IFileSystemProvider (URI-object API).
 	 */

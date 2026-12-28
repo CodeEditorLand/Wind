@@ -18,10 +18,12 @@ export default (
 
 	Clock: Clock = SystemClock,
 ): {
+
 	Signal: AbortSignal | undefined;
 
 	Cleanup: () => void;
 } => {
+
 	const Caller = Options.Signal;
 
 	const TimeoutMs = Options.TimeoutMs;
@@ -38,11 +40,13 @@ export default (
 
 	if (Caller) {
 		if (Caller.aborted) Controller.abort();
+
 		else Caller.addEventListener("abort", OnAbort, { once: true });
 	}
 
 	const Timer: Timer | undefined = HasTimeout
 		? ScheduleTimeout(Clock, () => Controller.abort(), TimeoutMs)
+
 		: undefined;
 
 	return {

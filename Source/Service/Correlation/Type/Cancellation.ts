@@ -5,6 +5,7 @@ import type CancellationTokenLike from "./CancellationTokenLike.js";
 import type { Clock } from "@codeeditorland/common/Target/Function/Clock.js";
 
 type Type = {
+
 	readonly Signal?: AbortSignal;
 
 	readonly Token?: CancellationTokenLike;

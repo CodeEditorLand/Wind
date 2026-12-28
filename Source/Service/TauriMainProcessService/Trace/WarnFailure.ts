@@ -7,6 +7,7 @@ import _SafeError from "./_SafeError.js";
 declare const __DEV__: boolean | undefined;
 
 export default (Operation: string, Error: unknown): void => {
+
 	try {
 		if (!(typeof __DEV__ !== "undefined" && __DEV__)) return;
 

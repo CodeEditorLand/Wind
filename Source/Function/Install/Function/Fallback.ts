@@ -58,6 +58,7 @@ const CreateContext = (
  * Installs the legacy bridge as `window.vscode`, or a minimal no-op VSCode shim when neither exists.
  */
 export default (): void => {
+
 	const Window = window as any;
 
 	const Configuration = SafeConfiguration();
@@ -88,9 +89,11 @@ export default (): void => {
 	const Target = VSCode as Record<string, unknown>;
 
 	if (Target["ipcRenderer"] === undefined || Target["ipcRenderer"] === null)
+
 		Target["ipcRenderer"] = CreateIPCRenderer();
 
 	if (Target["process"] === undefined || Target["process"] === null)
+
 		Target["process"] = CreateProcessShim();
 
 	const ExistingContext = Target["context"];
@@ -99,9 +102,11 @@ export default (): void => {
 		const Context = ExistingContext as Record<string, unknown>;
 
 		if (typeof Context["configuration"] !== "function")
+
 			Context["configuration"] = () => Configuration;
 
 		if (typeof Context["resolveConfiguration"] !== "function")
+
 			Context["resolveConfiguration"] = async () => Configuration;
 	} else {
 		Target["context"] = CreateContext(Configuration);
@@ -113,12 +118,15 @@ export default (): void => {
 		const Frame = ExistingFrame as Record<string, unknown>;
 
 		if (typeof Frame["getZoomLevel"] !== "function")
+
 			Frame["getZoomLevel"] = () => 0;
 
 		if (typeof Frame["readZoomLevel"] !== "function")
+
 			Frame["readZoomLevel"] = async () => 0;
 
 		if (typeof Frame["setZoomLevel"] !== "function")
+
 			Frame["setZoomLevel"] = () => {};
 	} else {
 		Target["webFrame"] = {
@@ -136,6 +144,7 @@ export default (): void => {
 		const WebUtils = ExistingWebUtils as Record<string, unknown>;
 
 		if (typeof WebUtils["getPathForFile"] !== "function")
+
 			WebUtils["getPathForFile"] = (File: File) => GetPathForFile(File);
 	} else {
 		Target["webUtils"] = {
@@ -171,9 +180,11 @@ export default (): void => {
 		const Preload = ExistingPreload as Record<string, unknown>;
 
 		if (Preload["configuration"] === undefined)
+
 			Preload["configuration"] = Configuration;
 
 		if (Preload["process"] === undefined)
+
 			Preload["process"] = Target["process"];
 	}
 };

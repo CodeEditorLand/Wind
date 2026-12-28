@@ -11,6 +11,7 @@ import type RPCError from "../Type/RPCError.js";
 import VarintField from "../../Support/VarintField.js";
 
 export default (Error: RPCError): Uint8Array => {
+
 	return Concat([
 		VarintField(1, Error.Code),
 

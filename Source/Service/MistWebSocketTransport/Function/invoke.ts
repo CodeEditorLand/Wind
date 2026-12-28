@@ -32,6 +32,7 @@ export default (
 
 	TimeoutMs?: number,
 ): Promise<unknown> => {
+
 	return new Promise((Resolve, Reject) => {
 		if (!IsAvailable() || !State.ws) {
 			RecordDiagnosticDefault(
@@ -77,6 +78,7 @@ export default (
 			_ClearTimer(ID);
 
 			if (Err !== undefined) Reject(new Error(Err));
+
 			else Resolve(Result);
 		});
 

@@ -21,6 +21,7 @@ export default (
 
 	ID?: number | null,
 ): void => {
+
 	const Now = State.clock.Uptime();
 
 	if (
@@ -61,6 +62,7 @@ export default (
 			Preview:
 				typeof Raw === "string"
 					? Raw.slice(0, 256)
+
 					: "<non-string frame>",
 		},
 	);

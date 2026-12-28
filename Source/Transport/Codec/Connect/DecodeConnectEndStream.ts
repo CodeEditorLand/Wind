@@ -15,6 +15,7 @@ import gRPCFrameFlag from "../Status/gRPCFrameFlag.js";
 import UnframeWithFlag from "../Frame/UnframeWithFlag.js";
 
 export default (Bytes: Uint8Array): ConnectEndStream => {
+
 	let Body = Bytes;
 
 	const FrameMessage = UnframeWithFlag(Bytes);
@@ -44,8 +45,11 @@ export default (Bytes: Uint8Array): ConnectEndStream => {
 
 	const Envelope = ExpectRecord(
 		Decoded.Value,
+
 		"ConnectEndStream",
+
 		undefined,
+
 		{
 			UnknownFields: "Keep",
 		},
@@ -74,7 +78,9 @@ export default (Bytes: Uint8Array): ConnectEndStream => {
 					: "unknown",
 
 			Details: Array.isArray(Failure["details"])
+
 				? (Failure["details"] as unknown[])
+
 				: [],
 
 			Message:

@@ -1,6 +1,7 @@
 /** Parsed fields of Mountain's structured `IPC coverage unavailable` error string. */
 
 export default interface Interface {
+
 	/** The IPC method that reached the coverage fallback. */
 	readonly Method: string;
 

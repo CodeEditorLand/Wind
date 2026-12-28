@@ -10,6 +10,7 @@ import {
 } from "@codeeditorland/common/Generated/TransportPolicy.js";
 
 export default (Source: Uint8Array): DrainedFrames => {
+
 	const Messages: Uint8Array[] = [];
 
 	const Trailers: Uint8Array[] = [];
@@ -35,11 +36,14 @@ export default (Source: Uint8Array): DrainedFrames => {
 
 		const Body = Source.subarray(
 			Offset + GRPC_FRAME_HEADER_BYTES,
+
 			Offset + GRPC_FRAME_HEADER_BYTES + Length,
 		);
 
 		if (Flag === gRPCFrameFlag.Message) Messages.push(Body);
+
 		else if (Flag === gRPCFrameFlag.Trailers) Trailers.push(Body);
+
 		else if (Flag === gRPCFrameFlag.EndStream) EndStream.push(Body);
 
 		Offset += GRPC_FRAME_HEADER_BYTES + Length;

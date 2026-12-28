@@ -5,6 +5,7 @@
  */
 
 export interface IGlobOptions {
+
 	trimForExclusions?: boolean;
 
 	ignoreCase?: boolean;

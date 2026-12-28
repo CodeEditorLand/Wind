@@ -5,6 +5,7 @@ import DEFAULT_TIMEOUT_MS from "../Value/DEFAULT_TIMEOUT_MS.js";
 import MAX_TIMEOUT_MS from "../Value/MAX_TIMEOUT_MS.js";
 
 export default (TimeoutMs: number | undefined): number => {
+
 	if (TimeoutMs === undefined) return DEFAULT_TIMEOUT_MS;
 
 	if (

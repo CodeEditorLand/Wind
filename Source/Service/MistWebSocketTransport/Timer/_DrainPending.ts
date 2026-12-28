@@ -5,7 +5,9 @@ import State from "../State.js";
 import _ClearTimer from "./_ClearTimer.js";
 
 export default (Reason: string): void => {
+
 	if (State.pending.size > 0)
+
 		console.warn(
 			`[MistWS] draining ${State.pending.size} pending call(s): ${Reason}`,
 		);
@@ -17,6 +19,7 @@ export default (Reason: string): void => {
 	}
 
 	for (const MethodName of State.pending.values())
+
 		MethodName(undefined, Reason);
 
 	State.pending.clear();

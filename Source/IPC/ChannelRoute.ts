@@ -32,6 +32,7 @@ declare const __LAND_ROUTE_PREFIXES__: readonly string[] | undefined;
 const RoutePrefixes: ReadonlySet<string> =
 	typeof __LAND_ROUTE_PREFIXES__ !== "undefined"
 		? new Set(__LAND_ROUTE_PREFIXES__)
+
 		: new Set(
 				Object.values(Channel).map((Wire) =>
 					Wire.slice(0, Wire.indexOf(":")),
@@ -45,6 +46,7 @@ const RoutePrefixes: ReadonlySet<string> =
  * call as a miss instead of sending it to an unknown Mountain command.
  */
 export default (ChannelName: string): string | null => {
+
 	const Alias = ChannelRouteAlias[ChannelName];
 
 	if (Alias !== undefined) {

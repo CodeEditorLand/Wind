@@ -3,6 +3,7 @@
  */
 
 export default interface Interface {
+
 	/** Stable identifier of the workspace. */
 	id: string;
 

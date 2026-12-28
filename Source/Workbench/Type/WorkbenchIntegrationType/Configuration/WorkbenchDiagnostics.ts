@@ -9,6 +9,7 @@ import type WorkbenchInitState from "../State/WorkbenchInitState.js";
 import type WorkspaceContext from "./WorkspaceContext.js";
 
 export default interface Interface {
+
 	/** Workbench initialization state */
 	readonly state: WorkbenchInitState;
 

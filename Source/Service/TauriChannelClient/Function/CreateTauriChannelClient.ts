@@ -18,6 +18,7 @@ import type VSBufferLike from "../Type/VSBufferLike.js";
 export default async (
 	Options: TauriChannelOptions = {},
 ): Promise<TauriChannelClient> => {
+
 	// The Rest `out/` tree is generated and outside Wind's `rootDir`; a computed
 	// specifier keeps the TypeScript program from following it (TS6059/TS6307)
 	// while `ResolveRestModuleBase` supplies the runtime base: the repository

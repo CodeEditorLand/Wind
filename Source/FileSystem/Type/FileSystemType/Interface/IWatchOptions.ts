@@ -3,6 +3,7 @@
  */
 
 export default interface Interface {
+
 	/** Whether to watch recursively (for directories) */
 	readonly recursive: boolean;
 

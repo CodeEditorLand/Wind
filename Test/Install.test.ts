@@ -57,6 +57,7 @@ vi.mock("../Source/Function/Install/Function/ResolveConfiguration.js", () => ({
 }));
 
 function FakeWindow(Extra: Record<string, unknown> = {}): any {
+
 	return {
 		postMessage: vi.fn(),
 

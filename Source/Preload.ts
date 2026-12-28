@@ -45,6 +45,7 @@ import {
 
 /** One registered listener, tracked by identity so disposal is exact. */
 type Subscription = {
+
 	Channel: string;
 
 	Listener: (event: unknown, ...args: unknown[]) => void;
@@ -60,6 +61,7 @@ const Subscriptions = new Set<Subscription>();
 /// Dispose one subscription. Idempotent, and a disposal requested before
 /// registration resolves is honoured when it does.
 const Dispose = (Each: Subscription) => {
+
 	if (Each.Disposed) return;
 
 	Each.Disposed = true;
@@ -82,6 +84,7 @@ const Register = (
 
 	Once: boolean,
 ): Subscription => {
+
 	const Each: Subscription = {
 		Channel,
 
@@ -125,6 +128,7 @@ const IsTauri =
 
 /** Channel-based IPC surface backed by Tauri's `invoke`, `emit` and `listen`. */
 const ipcRenderer = {
+
 	/** Forward one `invoke` to Tauri, passing zero, one or many positional arguments. */
 	invoke: async (channel: string, ...args: unknown[]): Promise<unknown> => {
 		return tauriInvoke(
@@ -186,6 +190,7 @@ const ipcRenderer = {
 
 /** MessagePort handshake used by the workbench's extension host bootstrap. */
 const ipcMessagePort = {
+
 	/** Create the Cocoon-backed extension-host port and relay its RPC frames. */
 	acquire: AcquireExtensionHostPort,
 };
@@ -199,6 +204,7 @@ let CachedZoomLevel = 0;
 
 /** Zoom control surface: native `window:setZoom` through Mountain with the `--zoom-level` CSS custom property as fallback. */
 const webFrame = {
+
 	getZoomLevel: () => CachedZoomLevel,
 
 	readZoomLevel: async () => {
@@ -249,6 +255,7 @@ const webFrame = {
 
 /** Process surface seeded from browser-observable values until the host configuration resolves. */
 const process = {
+
 	arch: "unknown",
 
 	cwd: () => "/",
@@ -332,6 +339,7 @@ let CachedConfiguration: any = null;
 /// Adopt the runtime facts Mountain reports once the sandbox configuration
 /// resolves: platform, architecture, versions and the working directory.
 const AdoptConfiguration = (Config: any): void => {
+
 	if (!Config || typeof Config !== "object") return;
 
 	if (typeof Config.platform === "string" && Config.platform) {
@@ -375,6 +383,7 @@ const AdoptConfiguration = (Config: any): void => {
 
 /** Configuration accessors backed by `MountainGetWorkbenchConfiguration`. */
 const context = {
+
 	/** Fetch and cache the workbench configuration, adopting it into `process` on first success. */
 	configuration: async () => {
 		if (CachedConfiguration) return CachedConfiguration;
@@ -406,6 +415,7 @@ const context = {
 
 /** File helper surface that fabricates `file://<name>` paths. */
 const webUtils = {
+
 	getPathForFile: (file: File): string => GetPathForFile(file),
 };
 
@@ -415,6 +425,7 @@ const webUtils = {
 
 /** The object installed on `window.vscode` when the Tauri host is present. */
 const Globals = {
+
 	context,
 
 	ipcMessagePort,
@@ -442,6 +453,7 @@ declare const __DEV__: boolean | undefined;
 // `window` is a Node polyfill and the shim isn't really in effect.
 // Production bundles fold `__DEV__` to false and drop the IPC entirely.
 const _PreloadShimLog = (Message: string): void => {
+
 	if (!(typeof __DEV__ !== "undefined" && __DEV__)) return;
 
 	try {
@@ -464,6 +476,7 @@ const _PreloadShimLog = (Message: string): void => {
 };
 
 if (IsTauri) {
+
 	InstallPathForFileListener();
 
 	(window as any).vscode = Globals;
@@ -479,6 +492,7 @@ if (IsTauri) {
 	// Dispatch ready event
 	window.dispatchEvent(new Event("land-preload-ready"));
 } else {
+
 	if (typeof __DEV__ !== "undefined" && __DEV__) {
 		_PreloadShimLog("[Preload] skipped non-Tauri host");
 	}

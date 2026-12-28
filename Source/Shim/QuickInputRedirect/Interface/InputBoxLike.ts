@@ -1,6 +1,7 @@
 /** Minimal input-box widget shape used by this redirect. */
 
 export default interface Interface {
+
 	placeholder?: string;
 
 	prompt?: string;

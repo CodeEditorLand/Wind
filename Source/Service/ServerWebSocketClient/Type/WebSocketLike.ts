@@ -1,6 +1,7 @@
 /** Minimal WebSocket surface the client needs. */
 
 export default interface Interface {
+
 	binaryType: string;
 
 	readyState: number;

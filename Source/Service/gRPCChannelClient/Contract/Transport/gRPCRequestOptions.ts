@@ -3,6 +3,7 @@
 import type { Clock } from "@codeeditorland/common/Target/Function/Clock.js";
 
 export default interface Interface {
+
 	readonly Signal?: AbortSignal;
 
 	readonly TimeoutMs?: number;

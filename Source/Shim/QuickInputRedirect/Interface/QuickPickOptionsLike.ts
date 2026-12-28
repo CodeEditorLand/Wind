@@ -1,6 +1,7 @@
 /** Options accepted by `quickInput:showQuickPick` (camelCase and PascalCase). */
 
 export default interface Interface {
+
 	PlaceHolder?: string;
 
 	placeHolder?: string;

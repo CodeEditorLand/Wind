@@ -1,4 +1,5 @@
 export default (Data: unknown): Uint8Array | null => {
+
 	if (Data instanceof ArrayBuffer) return new Uint8Array(Data);
 
 	if (Data instanceof Uint8Array) return Data;

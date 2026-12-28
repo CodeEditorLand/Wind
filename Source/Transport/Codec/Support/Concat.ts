@@ -1,6 +1,7 @@
 /** Concatenate byte arrays into one new buffer. */
 
 export default (Parts: readonly Uint8Array[]): Uint8Array => {
+
 	let Length = 0;
 
 	for (const Part of Parts) Length += Part.length;

@@ -40,6 +40,7 @@ import StubChannels from "../Source/IPC/ChannelStub.js";
 import { TauriMainProcessService } from "../Source/Service/TauriMainProcessService.js";
 
 const Calls: {
+
 	Command: string;
 
 	Args: Record<string, unknown> | undefined;
