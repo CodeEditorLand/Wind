@@ -81,7 +81,7 @@ map, and [DeepDive.md](./DeepDive.md) for component-level detail.
   per-host renderer instances; `OfflineCache` names the service-worker cache
   from `__INCREMENT__`.
 - **Shim.** `SwallowMap` evaluates the generated
-  `Source/Generated/SwallowRules.ts` provider rows; `RedirectBus` routes
+  `Source/Transport/Generated/DispatchGraph.ts` `Swallow/<pattern>` policy rows; `RedirectBus` routes
   swallowed events; `ServiceRedirects` and `QuickInputRedirect` answer the
   swallowed families; `IPCInterceptor`, `EventInterceptor`, `AsyncProxy` and
   `Gate` perform the interception; `NetworkProxy` is an inert module because
@@ -138,7 +138,6 @@ map, and [DeepDive.md](./DeepDive.md) for component-level detail.
 | `Source/Configuration/Route/Resolve/ResolveRoute.ts`                       | Manifest/environment → `Route` record                                                                                                                            |
 | `Source/Configuration/Route/Validate/ValidateRoute.ts`                     | Route invariants                                                                                                                                                 |
 | `Source/Configuration/Defines.ts`                                          | Generated define table                                                                                                                                           |
-| `Source/Generated/SwallowRules.ts`                                         | Generated provider swallow rules                                                                                                                                 |
 | `Source/Shim/`                                                             | `AsyncProxy`, `EventInterceptor`, `Gate`, `IPCInterceptor`, `NetworkProxy`, `QuickInputRedirect`, `RedirectBus`, `ServiceRedirects`, `SwallowMap`, `Type`        |
 | `Source/FileSystem/`                                                       | `FileSystemProvider`, `MountainCommands`, `URI`, `FileStat`, `FileSystemProviderError`                                                                           |
 | `Source/Workbench/`                                                        | `WorkbenchIntegrationService` interface, implementation and types                                                                                                |

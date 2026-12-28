@@ -32,7 +32,7 @@ shim and the Route manifest and catalog (`Source/Configuration/Route.ts`,
 | **Tier Is Data**                          | `TierIPC` and the per-subsystem `Tier*` values resolve from the generated `Source/Utility/Tier.ts` defaults, `globalThis.__LandTiers` and the `Tier*` keys of the resolved environment. An explicit environment key wins over the injected map, which wins over the generated default. A prefix with no mapping falls back to `TierIPC`.                                                                                                                                                                                                                | `Source/Utility/Tier.ts`, `Source/Configuration/Route/Resolve/TiersOf.ts`, `Source/Service/TauriMainProcessService/Tier/_ResolveTierForRoute.ts` |
 | **No Silent Drops**                       | Unroutable commands reject with `IPCChannelError`; stub channels warn once; failed [Cocoon][Cocoon] 🦋 fallbacks reject with the real error; a cancelled call rejects with `CancelledError`. Nothing returns `undefined` to stand in for a failure that was swallowed.                                                                                                                                                                                                                                                                                   | `Source/IPC/ChannelStub.ts`, `Source/Service/Correlation.ts`, `Source/Service/TauriMainProcessService/Service/TauriChannel.ts`                   |
 | **[Wind][Wind] 🍃 Owns the Route Catalog** | `Source/Configuration/Route.ts` and `Source/Configuration/RouteCatalog.ts` are the single Route/Variant reader and the `R1`-`R43` catalog. [Wind][Wind] tracks no generated surface tree; [`Sky`][Sky] 🌌 resolves its workbench surface locally.                                                                                                                                                                                                                                                                                                        | `Source/Configuration/Route.ts`, `Source/Configuration/RouteCatalog.ts`                                                                          |
-| **Shim Is Off by Default**                | `TierShim` defaults to `None`; `IPCInterceptor` is a passthrough and the shim modules are dead-code-eliminated when it is.                                                                                                                                                                                                                                                                                                                                                                                                                              | `Source/Shim/`, `Source/Generated/SwallowRules.ts`                                                                                               |
+| **Shim Is Off by Default**                | `TierShim` defaults to `None`; `IPCInterceptor` is a passthrough and the shim modules are dead-code-eliminated when it is.                                                                                                                                                                                                                                                                                                                                                                                                                              | `Source/Shim/`                                                                                               |
 | **Zero `console.*` in Services**          | Service modules trace with `performance.mark()` / `performance.measure()` and the buffered `RenderDevLog` sink, never `console.log`. The generated tier reader prints one `[LandFix:Tier]` line.                                                                                                                                                                                                                                                                                                                                                        | `Source/Service/TauriMainProcessService/Service/TauriChannel.ts`, `Source/Service/TauriMainProcessService/Trace/_DevLogForward.ts`               |
 
 ---
@@ -394,7 +394,7 @@ workbench surface locally. [Wind][Wind] 🍃's route reader is
   `Maintain Codegen <Operation> --Check`: `Source/IPC/Channel.ts`,
   `Source/IPC/ChannelRouteMap.ts`, `Source/IPC/ChannelStubMap.ts`,
   `Source/IPC/SkyEvent.ts`, `Source/IPC/Generated/ChannelEvent.ts`,
-  `Source/Configuration/Defines.ts`, `Source/Generated/SwallowRules.ts`,
+  `Source/Configuration/Defines.ts`,
   `Source/Utility/Tier.ts`, `Source/Service/Generated/IPCStat.ts` and
   `Source/Transport/Generated/Manifest.ts`. `Configuration/` is compiled output
   from `Source/Configuration/`.
@@ -416,8 +416,8 @@ is `Level !== "None"`, `IsProxy` is `Proxy`, `IsReplace` covers
 `Preempt`. `TierShim` defaults to `None`; a `None` build folds `IsEnabled` to
 `false` and dead-code-eliminates the shim modules.
 
-- `SwallowMap` evaluates the generated `Source/Generated/SwallowRules.ts`
-  provider rows (first match wins; a pattern starting with `^` or containing
+- `SwallowMap` evaluates the generated `Source/Transport/Generated/DispatchGraph.ts`
+  `Swallow/<pattern>` policy rows (first match wins; a pattern starting with `^` or containing
   `.*` is a regex, otherwise a prefix) and defaults to `PASSTHROUGH`/`None`.
   `loadDefaults()` loads only the generated provider rows; `load(rules)` can
   install parameter-aware rules for tests.
@@ -649,8 +649,9 @@ globalThis.__LandTiers = { TierIPC: "NodeDeferred", TierTerminal: "Node" };
    modules.
 2. Regenerate the [Wind][Wind] 🍃 mirrors with `Maintain Codegen Sync`
    (channels, route aliases/predicates/tiers, stubs, event rows and defines),
-   `Maintain Codegen SwallowRules` (provider rules) and `Maintain Codegen Tier`
-   (tier defaults); verify with `Maintain Codegen <Operation> --Check`.
+   `Maintain Codegen Transport` (the DispatchGraph swallow policy rows) and
+   `Maintain Codegen Tier` (tier defaults); verify with
+   `Maintain Codegen <Operation> --Check`.
 3. The route prefix → tier capability is authored in [`Common`][Common] 🧑🏻‍🏭's
    [Route/Tier.rs](https://github.com/CodeEditorLand/Common/tree/Current/Configuration/Source/Workbench/IPC/Channel/Route/Tier.rs)
    and projected into `Source/IPC/ChannelRouteMap.ts`;

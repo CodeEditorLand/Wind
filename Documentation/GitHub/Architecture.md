@@ -49,7 +49,7 @@ onto `Tauri`:
 | Dependencies      | `@codeeditorland/rest`, `@tauri-apps/api`, `typescript`                                                                                                                                                                                                                                                                                      |
 | Consumed by       | [`Sky`][Sky] 🌌 via `@codeeditorland/wind`; [`Mountain`][Mountain] ⛰️ serves the routed channel prefixes and the `cocoon:request` relay                                                                                                                                                                                                       |
 | Route manifest    | `Source/Configuration/Route.ts`, `Source/Configuration/RouteCatalog.ts` (`R1`-`R43`)                                                                                                                                                                                                                                                         |
-| Generated mirrors | `Source/IPC/Channel.ts`, `Source/IPC/ChannelRouteMap.ts`, `Source/IPC/ChannelStubMap.ts`, `Source/IPC/SkyEvent.ts`, `Source/IPC/Generated/ChannelEvent.ts`, `Source/Configuration/Defines.ts`, `Source/Generated/SwallowRules.ts`, `Source/Utility/Tier.ts`, `Source/Service/Generated/IPCStat.ts`, `Source/Transport/Generated/Manifest.ts` |
+| Generated mirrors | `Source/IPC/Channel.ts`, `Source/IPC/ChannelRouteMap.ts`, `Source/IPC/ChannelStubMap.ts`, `Source/IPC/SkyEvent.ts`, `Source/IPC/Generated/ChannelEvent.ts`, `Source/Configuration/Defines.ts`, `Source/Utility/Tier.ts`, `Source/Service/Generated/IPCStat.ts`, `Source/Transport/Generated/Manifest.ts` |
 
 ---
 
@@ -170,7 +170,6 @@ graph TB
 | `Source/Configuration/Route/Resolve/ResolveRoute.ts`                       | Manifest/environment → `Route` record                                                                                                                            |
 | `Source/Configuration/Route/Validate/ValidateRoute.ts`                     | Route invariants                                                                                                                                                 |
 | `Source/Configuration/Defines.ts`                                          | Generated define table                                                                                                                                           |
-| `Source/Generated/SwallowRules.ts`                                         | Generated provider swallow rules                                                                                                                                 |
 | `Source/Shim/`                                                             | `AsyncProxy`, `EventInterceptor`, `Gate`, `IPCInterceptor`, `NetworkProxy`, `QuickInputRedirect`, `RedirectBus`, `ServiceRedirects`, `SwallowMap`, `Type`        |
 | `Source/FileSystem/`                                                       | `FileSystemProvider`, `MountainCommands`, `URI`, `FileStat`, `FileSystemProviderError`                                                                           |
 | `Source/Workbench/`                                                        | `WorkbenchIntegrationService` interface, implementation and types                                                                                                |
@@ -398,7 +397,7 @@ catalog).
   `Maintain Codegen <Operation> --Check`: `Source/IPC/Channel.ts`,
   `Source/IPC/ChannelRouteMap.ts`, `Source/IPC/ChannelStubMap.ts`,
   `Source/IPC/SkyEvent.ts`, `Source/IPC/Generated/ChannelEvent.ts`,
-  `Source/Configuration/Defines.ts`, `Source/Generated/SwallowRules.ts`,
+  `Source/Configuration/Defines.ts`,
   `Source/Utility/Tier.ts`, `Source/Service/Generated/IPCStat.ts` and
   `Source/Transport/Generated/Manifest.ts`. `Configuration/` is compiled output
   from `Source/Configuration/`.
@@ -421,8 +420,8 @@ is `Level !== "None"`, `IsProxy` is `Proxy`, `IsReplace` covers
 `Preempt`. `TierShim` defaults to `None`; a `None` build folds `IsEnabled` to
 `false` and dead-code-eliminates the shim modules.
 
-- `SwallowMap` evaluates the generated `Source/Generated/SwallowRules.ts`
-  provider rows (first match wins; a pattern starting with `^` or containing
+- `SwallowMap` evaluates the generated `Source/Transport/Generated/DispatchGraph.ts`
+  `Swallow/<pattern>` policy rows (first match wins; a pattern starting with `^` or containing
   `.*` is a regex, otherwise a prefix) and defaults to `PASSTHROUGH`/`None`.
 - `RedirectBus` registers handlers and routes a swallowed event to the first
   matching pattern. `ServiceRedirects` forwards swallowed `configuration:*`,
