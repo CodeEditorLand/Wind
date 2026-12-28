@@ -124,9 +124,21 @@ describe("NodeFirst ResolveConfiguration", () => {
 
 		expect(Config.tmpDir).toBe("/tmp");
 
-		expect(Config.logsPath).toBe("/tmp/.fiddee/logs");
+		expect(Config.logsPath).toBe("/tmp.fiddee/logs");
 
-		expect(Config.extensionsPath).toBe("/tmp/.fiddee/extensions");
+		expect(Config.extensionsPath).toBe("/tmp.fiddee/extensions");
+
+		expect(Config.profiles.profile.extensionsResource).toEqual({
+			path: "/tmp.fiddee/extensions/extensions.json",
+
+			scheme: "vscode-userdata",
+		});
+
+		expect(Config.profiles.profile.settingsResource).toEqual({
+			path: "/tmp.fiddee/User/settings.json",
+
+			scheme: "vscode-userdata",
+		});
 
 		expect(Config.zoomLevel).toBe(0);
 

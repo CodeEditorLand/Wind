@@ -7,18 +7,28 @@
  *
  * - `Tauri mode adopts product.json, Mountain paths and the ?folder workspace`:
  *   `MountainIPCInvoke` (`Channel.NativeHostGetEnvironmentPaths`, `params: []`)
- *   supplies `builtinExtensionsPath`/`homeDir`/`logsPath`/`tmpDir`/
- *   `userDataDir`; `product.nameShort` comes from `/product.json`;
- *   `extensionsPath` is `<userDataDir>/extensions`; the default profile's
- *   `extensionsResource` is `<extensionsPath>/extensions.json` under
- *   `vscode-userdata`; `?folder=%2Fwork%2Fproj`
+ *   supplies the typed `LandEnvironmentDescriptor` fields
+ *   (`builtinExtensionsPath`/`homeDir`/`logsPath`/`tmpDir`/`userDataDir`/
+ *   `devLog`); `product.nameShort` comes from `/product.json`;
+ *   `extensionsPath` falls back to `<userDataDir>/extensions` when the host
+ *   omits it; every default-profile resource (`extensionsResource`,
+ *   `settingsResource`, `location`, `mcpResource`, `cacheHome`, ...) and
+ *   `profiles.home` is derived from the descriptor paths under
+ *   `vscode-userdata` (never `/User/...` placeholders); `?folder=%2Fwork%2Fproj`
  *   yields a `workspace` (`uri: {scheme: "file", path: "/work/proj"}`) and no
- *   `folderUri`; `paths.devLog` becomes `window.__Trace`.
+ *   `folderUri`; `devLog` becomes `window.__Trace`.
+ * - `Tauri mode adopts the host extensionsPath (Lodge) and typed profile paths`:
+ *   a host descriptor carrying `extensionsPath` roots `extensionsPath`,
+ *   `"extensions-dir"` and the default profile `extensionsResource` there,
+ *   while `settingsResource`/`location`/`mcpResource`/`profiles.home` stay
+ *   rooted at the descriptor `userDataDir`; `devLog: null` leaves
+ *   `window.__Trace` unset; non-string/missing descriptor fields are ignored.
  * - `Browser mode emits folderUri only and degrades to defaults`: without a
  *   Tauri invoke, `folderUri` is set and `workspace` undefined;
  *   `builtinExtensionsPath` falls back to `<appRoot>/extensions`, `homeDir`
- *   `/`, `logsPath` `/tmp/.fiddee/logs`, `extensionsPath`
- *   `/tmp/.fiddee/extensions`; a non-ok `/product.json` keeps `FIDDEE`
+ *   `/`, `logsPath` `/tmp.fiddee/logs`, `extensionsPath`
+ *   `/tmp.fiddee/extensions`; the degraded default profile resources derive
+ *   from the degraded descriptor root; a non-ok `/product.json` keeps `FIDDEE`
  *   defaults.
  * - `_VSCODE_FILE_ROOT strips its origin for appRoot`: an `https://` root
  *   becomes its pathname.
@@ -181,6 +191,38 @@ describe("Wind ResolveConfiguration", () => {
 			scheme: "vscode-userdata",
 		});
 
+		expect(Config.profiles.all[0].settingsResource).toEqual({
+			path: "/ud/User/settings.json",
+
+			scheme: "vscode-userdata",
+		});
+
+		expect(Config.profiles.profile.location).toEqual({
+			path: "/ud/User",
+
+			scheme: "vscode-userdata",
+		});
+
+		expect(Config.profiles.profile.mcpResource).toEqual({
+			path: "/ud/User/mcp.json",
+
+			scheme: "vscode-userdata",
+		});
+
+		expect(Config.profiles.profile.cacheHome).toEqual({
+			path: "/ud/User/profiles/.cache/__default__profile__",
+
+			scheme: "vscode-userdata",
+		});
+
+		expect(Config.profiles.home).toEqual({
+			path: "/ud/User/profiles",
+
+			scheme: "vscode-userdata",
+		});
+
+		expect(JSON.stringify(Config.profiles)).not.toContain('"/User/');
+
 		expect(Config.product.nameShort).toBe("Fiddee");
 
 		expect(Config.product.commit).toBe("abc123");
@@ -198,6 +240,152 @@ describe("Wind ResolveConfiguration", () => {
 		expect(Config["enable-smoke-test-driver"]).toBeUndefined();
 
 		expect((globalThis as any).window.__Trace).toBe("ipc");
+	});
+
+	it("Tauri mode adopts the host extensionsPath (Lodge) and typed profile paths", async () => {
+		globalThis.fetch = vi.fn(async () => ({
+			ok: false,
+
+			status: 404,
+		})) as unknown as typeof fetch;
+
+		const Invoke = vi.fn(async (Command: string, Args?: any) => {
+			if (Command === "MountainGetWorkbenchConfiguration") return {};
+
+			if (Args?.["method"] === "nativeHost:getEnvironmentPaths")
+				return {
+					builtinExtensionsPath: "C:\\App\\extensions",
+
+					devLog: null,
+
+					extensionsPath: "D:\\Lodge\\extensions-dir",
+
+					homeDir: "C:\\Users\\tester",
+
+					logsPath: "C:\\data\\logs\\20261228T180000",
+
+					schema: "Land.EnvironmentDescriptor/1",
+
+					tmpDir: "C:\\Temp",
+
+					userDataDir: "C:\\data",
+				};
+
+			if (Args?.["method"] === "window:getZoom") return 1;
+
+			return undefined;
+		});
+
+		(globalThis as any).window = {
+			__TAURI__: { core: { invoke: Invoke } },
+			location: { href: "http://localhost/", search: "" },
+		};
+
+		delete (globalThis as any).__Trace;
+
+		const Config: any = await (await Load())();
+
+		expect(Config.extensionsPath).toBe("D:\\Lodge\\extensions-dir");
+
+		expect(Config["extensions-dir"]).toBe("D:\\Lodge\\extensions-dir");
+
+		expect(Config.profiles.profile.extensionsResource).toEqual({
+			path: "/D:/Lodge/extensions-dir/extensions.json",
+
+			scheme: "vscode-userdata",
+		});
+
+		expect(Config.profiles.profile.settingsResource).toEqual({
+			path: "/C:/data/User/settings.json",
+
+			scheme: "vscode-userdata",
+		});
+
+		expect(Config.profiles.profile.location).toEqual({
+			path: "/C:/data/User",
+
+			scheme: "vscode-userdata",
+		});
+
+		expect(Config.profiles.profile.mcpResource).toEqual({
+			path: "/C:/data/User/mcp.json",
+
+			scheme: "vscode-userdata",
+		});
+
+		expect(Config.profiles.home).toEqual({
+			path: "/C:/data/User/profiles",
+
+			scheme: "vscode-userdata",
+		});
+
+		expect(Config.profiles.all[0]).toEqual(Config.profiles.profile);
+
+		expect(Config.logsPath).toBe("C:\\data\\logs\\20261228T180000");
+
+		expect(Config.homeDir).toBe("C:\\Users\\tester");
+
+		expect((globalThis as any).window.__Trace).toBeUndefined();
+	});
+
+	it("ignores non-string fields in a malformed environment descriptor payload", async () => {
+		globalThis.fetch = vi.fn(async () => ({
+			ok: false,
+
+			status: 404,
+		})) as unknown as typeof fetch;
+
+		const Invoke = vi.fn(async (Command: string, Args?: any) => {
+			if (Command === "MountainGetWorkbenchConfiguration") return {};
+
+			if (Args?.["method"] === "nativeHost:getEnvironmentPaths")
+				return {
+					builtinExtensionsPath: 7,
+
+					devLog: { not: "a trace" },
+
+					extensionsPath: ["/bad"],
+
+					homeDir: "/home/tester",
+
+					logsPath: null,
+
+					tmpDir: "/tmp",
+
+					userDataDir: "/ud",
+				};
+
+			if (Args?.["method"] === "window:getZoom") return 0;
+
+			return undefined;
+		});
+
+		(globalThis as any).window = {
+			__TAURI__: { core: { invoke: Invoke } },
+			location: { href: "http://localhost/", search: "" },
+		};
+
+		const Config: any = await (await Load())();
+
+		expect(Config.userDataDir).toBe("/ud");
+
+		expect(Config.homeDir).toBe("/home/tester");
+
+		expect(Config.logsPath).toBe("/tmp.fiddee/logs");
+
+		expect(Config.extensionsPath).toBe("/ud/extensions");
+
+		expect(Config.profiles.profile.extensionsResource).toEqual({
+			path: "/ud/extensions/extensions.json",
+
+			scheme: "vscode-userdata",
+		});
+
+		expect(Config.profiles.profile.settingsResource).toEqual({
+			path: "/ud/User/settings.json",
+
+			scheme: "vscode-userdata",
+		});
 	});
 
 	it("Browser mode emits folderUri only and degrades to defaults", async () => {
@@ -231,9 +419,9 @@ describe("Wind ResolveConfiguration", () => {
 
 		expect(Config.homeDir).toBe("/");
 
-		expect(Config.logsPath).toBe("/tmp/.fiddee/logs");
+		expect(Config.logsPath).toBe("/tmp.fiddee/logs");
 
-		expect(Config.extensionsPath).toBe("/tmp/.fiddee/extensions");
+		expect(Config.extensionsPath).toBe("/tmp.fiddee/extensions");
 
 		expect(Config.profiles.all[0].extensionsResource).toEqual({
 			path: "/tmp.fiddee/extensions/extensions.json",
@@ -246,6 +434,26 @@ describe("Wind ResolveConfiguration", () => {
 
 			scheme: "vscode-userdata",
 		});
+
+		expect(Config.profiles.profile.settingsResource).toEqual({
+			path: "/tmp.fiddee/User/settings.json",
+
+			scheme: "vscode-userdata",
+		});
+
+		expect(Config.profiles.profile.location).toEqual({
+			path: "/tmp.fiddee/User",
+
+			scheme: "vscode-userdata",
+		});
+
+		expect(Config.profiles.home).toEqual({
+			path: "/tmp.fiddee/User/profiles",
+
+			scheme: "vscode-userdata",
+		});
+
+		expect(JSON.stringify(Config.profiles)).not.toContain('"/User/');
 
 		expect(Config.product.nameShort).toBe("FIDDEE");
 

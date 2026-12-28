@@ -19,7 +19,10 @@
  *   `{ changed: [], deleted: [key] }`, and `localPty.onDidChangeProperty` maps
  *   `{ id, property, value }` to `{ id, property: { type, value } }`;
  *   extension install/uninstall events carry the default profile's
- *   `extensions.json` `profileLocation` when Mountain echoes none, and
+ *   `extensions.json` `profileLocation` when Mountain echoes none — derived by
+ *   the generated `DefaultProfileExtensionsURIOf` from the active
+ *   `preloadGlobals.configuration` descriptor paths (else the generated
+ *   degraded descriptor root, never a `/User/...` placeholder) — and
  *   `onDidInstallExtensions` preserves Mountain's `local` envelope.
  * - `SkyEvent mirror carries the tree-view drop-file request wire`:
  *   `SkyEvent.TreeViewResolveDropFileData` is
@@ -175,6 +178,8 @@ describe("Wind bridge surfaces", () => {
 	});
 
 	it("ChannelEventBridge keeps local and profileLocation on extension events", () => {
+		delete (globalThis as any).preloadGlobals;
+
 		const DefaultProfile = {
 			$mid: 1,
 
@@ -182,7 +187,7 @@ describe("Wind bridge surfaces", () => {
 
 			fragment: "",
 
-			path: "/User/extensions.json",
+			path: "/tmp.fiddee/extensions/extensions.json",
 
 			query: "",
 
@@ -290,6 +295,42 @@ describe("Wind bridge surfaces", () => {
 				{ version: "1.2.3" },
 			),
 		).toBeUndefined();
+	});
+
+	it("ChannelEventBridge derives the default profileLocation from the active descriptor paths", () => {
+		(globalThis as any).preloadGlobals = {
+			configuration: {
+				extensionsPath: "D:\\Lodge\\extensions-dir",
+
+				userDataDir: "D:\\data",
+			},
+		};
+
+		try {
+			expect(
+				ChannelEventBridge["extensions"]?.[
+					"onDidUninstallExtension"
+				]?.Map?.({ identifier: { id: "publisher.extension" } }),
+			).toEqual({
+				identifier: { id: "publisher.extension" },
+
+				profileLocation: {
+					$mid: 1,
+
+					authority: "",
+
+					fragment: "",
+
+					path: "/D:/Lodge/extensions-dir/extensions.json",
+
+					query: "",
+
+					scheme: "vscode-userdata",
+				},
+			});
+		} finally {
+			delete (globalThis as any).preloadGlobals;
+		}
 	});
 
 	it("StubChannels is empty after the burn-down and HydrateStub still hydrates a row", async () => {

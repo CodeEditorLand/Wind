@@ -2,7 +2,7 @@
 
 import RecordDiagnostic, {
 	DiagnosticEvent,
-} from "../../../../../Common/TypeScript/Function/RecordDiagnostic.js";
+} from "@codeeditorland/common/Target/Function/RecordDiagnostic.js";
 
 import State from "../State.js";
 

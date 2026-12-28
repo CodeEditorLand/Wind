@@ -6,12 +6,12 @@
  * ## Contract
  *
  * - `ChannelEventBridge` maps a channel name to its event methods, each holding a `sky://` wire name and an optional `Map(Payload, Argument?) -> unknown`.
- * - The channel → event → wire rows come from `Generated/ChannelEvent.ts` (`ChannelEventRows`), derived by `Maintain Codegen Sync` from `SkyEvent.rs`, `Channel.rs`, the Route aliases/predicates and the Mountain `sky://` emit sites; every emitted event, including `extensions.onDidInstallExtensions`/`onInstallExtension`/`onUninstallExtension`, `file.fileChange`, `localPty.onDidChangeProperty` and `storage.onDidChangeStorage`, is generated from the authored semantic bindings in `Codegen::Sync::Registry::ChannelEvent::Bindings` (no hand-maintained rows here).
+ * - The channel → event → wire rows come from `Generated/ChannelEvent.ts` (`ChannelEventRows`), derived by `Maintain Codegen Sync` from `SkyEvent.rs`, `Channel.rs`, the Route aliases/predicates and the Mountain `sky://` emit sites; every emitted event, including `extensions.onDidInstallExtensions`/`onInstallExtension`/`onUninstallExtension`, `file.fileChange`, `localPty.onDidChangeProperty` and `storage.onDidChangeStorage`, is generated from the authored semantic bindings in `Codegen::Sync::Registry::ChannelEvent::Bindings` (no hand-maintained rows here). Every generated wire is validated at module load against the generated dispatch graph (`Transport/Generated/DispatchGraph.ts`): a wire with no `SkyEvent/` dispatch row fails instead of subscribing to nothing.
  * - Only payload reshapers are authored here (`Reshapers`): `localPty` maps Mountain payloads to VS Code shapes: `onProcessData` maps `{ id, data }` to `{ id, event: data ?? "" }`, `onProcessExit` maps `{ id, code }` to `{ id, event: code ?? 0 }`, `onProcessReady` maps `{ id, pid, cwd? }` to `{ id, event: { cwd: cwd ?? "", pid: pid ?? 0, windowsPty: undefined } }`, and `onDidChangeProperty` maps `{ id, property, value }` to `{ id, property: { type, value } }`.
  * - `localFilesystem.fileChange`/`file.fileChange` maps `sky://vfs/fileChange` to VS Code's `IFileChange[]`: `{ kind, path }` becomes `[{ resource: { scheme: "file", path }, type }]` (`change`/`updated`=0, `create`/`created`/`added`=1, `delete`/`deleted`=2), and a payload that already carries a `changes` array is passed through.
  * - When `listen(event, argument)` supplies a watcher filter (a sessionId, a handle, or `{ handle }`/`{ sessionId }`), file-change payloads are filtered: a payload `sessionId` must equal the token, a payload `handle` must equal the token or start with `<token>:`; payloads without either field pass through. Mountain's session-scoped `file:watch` handles are `<sessionId>:<requestId>`.
  * - `storage.onDidChangeStorage` passes `{ changed, deleted }` arrays through unchanged, and maps Mountain's key-level `{ scope, key, deleted, value }` to `{ changed: [[key, value]], deleted: [] }` for updates and `{ changed: [], deleted: [key] }` for deletions; a key-level update without a `value` field is dropped (`undefined`).
- * - `extensions` install/uninstall events reshape `{ identifier, location, version }` to VS Code's install/uninstall event shapes: `onDidInstallExtensions` keeps Mountain's `local` envelope (the workbench adds the extension from it) and every install/uninstall event carries `profileLocation` — Mountain's echoed URI components when present, else the default profile's `vscode-userdata:/User/extensions.json` resource (an `undefined` `profileLocation` makes the profile-aware channel client drop the event).
+ * - `extensions` install/uninstall events reshape `{ identifier, location, version }` to VS Code's install/uninstall event shapes: `onDidInstallExtensions` keeps Mountain's `local` envelope (the workbench adds the extension from it) and every install/uninstall event carries `profileLocation` — Mountain's echoed URI components when present, else the default profile's `extensions.json` URI derived by the generated `DefaultProfileExtensionsURIOf` from the active `LandEnvironmentDescriptor` (`preloadGlobals.configuration` paths) or the generated degraded descriptor (an `undefined` `profileLocation` makes the profile-aware channel client drop the event).
  * - Each `Map` returns `undefined` when the payload lacks the fields its target shape needs.
  *
  * ## Limits
@@ -22,6 +22,16 @@
  */
 
 import { ChannelEventRows } from "./Generated/ChannelEvent.js";
+
+import {
+	CreateDegradedEnvironmentDescriptor,
+	DefaultProfileExtensionsURIOf,
+	type LandEnvironmentDescriptor,
+} from "@codeeditorland/common/Generated/EnvironmentDescriptor.js";
+
+import { ProductDataFolderName } from "@codeeditorland/common/Generated/ProductIdentity.js";
+
+import { DispatchGraph } from "../Transport/Generated/DispatchGraph.js";
 
 /** One channel event and the Tauri event wire that feeds it. */
 type ChannelEventBridgeEntry = {
@@ -242,40 +252,68 @@ function ExtensionIdentifier(Value: unknown): { id: string } | undefined {
 	return undefined;
 }
 
+/** Degraded descriptor used when no active Wind preload configuration is observable. */
+const DegradedDescriptor = CreateDegradedEnvironmentDescriptor(
+	ProductDataFolderName,
+);
+
 /**
- * The profile `extensions.json` resource the workbench's
- * `ProfileAwareExtensionManagementChannelClient` compares an event's
- * `profileLocation` against. Mountain echoes the `profileLocation` the
- * install/uninstall call carried (the workbench sends the current profile's
- * `extensionsResource`); this fallback matches the default profile
- * (`vscode-userdata:/User/extensions.json`) for callers that send none.
+ * The host descriptor the active Wind preload resolved
+ * (`preloadGlobals.configuration`, installed by `Install`), or the generated
+ * degraded descriptor when this bridge runs without Wind's preload (Rest's
+ * polyfill in a browser host).
  */
-const DefaultProfileExtensionsResource = {
-	$mid: 1,
+function ActiveEnvironmentDescriptor(): LandEnvironmentDescriptor {
+	const Scope = globalThis as {
+		preloadGlobals?: { configuration?: Record<string, unknown> };
 
-	authority: "",
+		window?: { preloadGlobals?: { configuration?: Record<string, unknown> } };
+	};
 
-	fragment: "",
+	const Configuration =
+		Scope.preloadGlobals?.configuration ??
+		Scope.window?.preloadGlobals?.configuration;
 
-	path: "/User/extensions.json",
+	if (Configuration && typeof Configuration === "object") {
+		const UserDataDir = Configuration["userDataDir"];
 
-	query: "",
+		const ExtensionsPath = Configuration["extensionsPath"];
 
-	scheme: "vscode-userdata",
-};
+		if (
+			typeof UserDataDir === "string" &&
+			typeof ExtensionsPath === "string"
+		) {
+			return {
+				...DegradedDescriptor,
+				extensionsPath: ExtensionsPath,
+				userDataDir: UserDataDir,
+			};
+		}
+	}
+
+	return DegradedDescriptor;
+}
 
 /**
  * The `profileLocation` a channel event should carry as URI components:
- * Mountain's echoed `profileLocation` when present, else the default profile.
- * `undefined` would make the profile-aware channel client drop the event
- * before `ExtensionsWorkbenchService` ever sees it.
+ * Mountain's echoed `profileLocation` when present, else the default profile's
+ * `extensions.json` derived from the active descriptor paths (the same
+ * generated `DefaultProfileExtensionsURIOf` projection `ResolveConfiguration`
+ * uses for the default profile's `extensionsResource`). `undefined` would make
+ * the profile-aware channel client drop the event before
+ * `ExtensionsWorkbenchService` ever sees it.
  */
 function ProfileLocationOf(Obj: { profileLocation?: unknown }): unknown {
 	const Location = Obj.profileLocation;
 
-	return Location && typeof Location === "object"
-		? Location
-		: DefaultProfileExtensionsResource;
+	if (Location && typeof Location === "object") return Location;
+
+	const Descriptor = ActiveEnvironmentDescriptor();
+
+	const ExtensionsRoot =
+		Descriptor.extensionsPath || `${Descriptor.userDataDir}/extensions`;
+
+	return DefaultProfileExtensionsURIOf(ExtensionsRoot);
 }
 
 /** Map `sky://extensions/installed` to `InstallExtensionEvent`. */
@@ -489,6 +527,24 @@ const AddRow = (Channel: string, Event: string, Wire: string): void => {
 		? { Channel: Wire, Map }
 		: { Channel: Wire };
 };
+
+// The dispatch graph is the one generated route table: every channel-event
+// wire must resolve to a SkyEvent row before the bridge is built.
+const SkyEventWires = new Set(
+	DispatchGraph.filter((Row) => Row.Key.startsWith("SkyEvent/")).map(
+		(Row) => Row.Method,
+	),
+);
+
+for (const Events of Object.values(ChannelEventRows)) {
+	for (const Row of Object.values(Events)) {
+		if (!SkyEventWires.has(Row.Channel)) {
+			throw new Error(
+				`ChannelEvent bridge wire ${Row.Channel} has no SkyEvent dispatch row`,
+			);
+		}
+	}
+}
 
 for (const [Channel, Events] of Object.entries(ChannelEventRows)) {
 	for (const [Event, Row] of Object.entries(Events)) {

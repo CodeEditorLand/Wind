@@ -6,18 +6,20 @@
  * ## Contract
  *
  * - `profiles cover Water, Mountain and land-config`: every `Profile/<name>` row
- *   in `Water/Target/Routes.json` (39), every `PROFILES` row in
- *   `Element/Mountain/Configuration/Source/Route/Table/Profiles.rs` (39) and every profile in
- *   `Land/.vscode/land-config.json` (9) exists in Wind's `Profiles`; Wind's
- *   extras (`release-server`, `release-sidecar`, `release-minimal`) are
- *   preserved, never discarded.
+ *   in `Water/Target/Routes.json` (39), every `PROFILES` row in the Common-owned
+ *   `Domain/Route/Profiles.rs` (39, re-exported by Mountain's `Route::Table`)
+ *   and every profile in `Land/.vscode/land-config.json` (9) exists in Wind's
+ *   `Profiles`; Wind's extras (`release-server`, `release-sidecar`,
+ *   `release-minimal`) are preserved, never discarded.
  * - `overlays cover Water, Mountain and the overlay files`: every
  *   `Overlay/<name>` row in `Water/Target/Routes.json` (13), every `OVERLAYS`
- *   row in `Mountain/.../Route/Table/Overlays.rs` (13) and every `.env.Land.*` file in `Land`
- *   (excluding `.Sample`) exists in Wind's `Overlays`; Wind's
+ *   row in Common's `Domain/Route/Overlays.rs` (13, re-exported by Mountain)
+ *   and every `.env.Land.*` file in `Land` (excluding `.Sample`) exists in
+ *   Wind's `Overlays`; Wind's
  *   `Production.*` sibling overlays are preserved.
  * - `the 23 Mountain preset shapes match Wind RoutePresets`: for each
- *   `PRESETS` row in `Route/Table/Presets.rs` (23), `RoutePresets[name]` has the identical
+ *   `PRESETS` row in Common's `Domain/Route/Presets.rs` (23, re-exported by
+ *   Mountain), `RoutePresets[name]` has the identical
  *   `Shell`/`Workbench`/`ExtensionHost`/`Transport`/`Compile`; Wind's extras
  *   `Legacy` and `Offline` are preserved.
  * - `RouteCatalog R1-R43 mirrors Water Routes.json`: the 43 route ids and
@@ -69,11 +71,11 @@ const Element = path.resolve(Wind, "..");
 
 const Land = path.resolve(Element, "..");
 
-const MountainTable = (Name: string): string =>
+const CommonRouteTable = (Name: string): string =>
 	path.join(
 		Element,
 
-		`Mountain/Configuration/Source/Route/Table/${Name}.rs`,
+		`Common/Configuration/Source/Domain/Route/${Name}.rs`,
 	);
 
 const WaterRoutes = path.join(Element, "Water/Target/Routes.json");
@@ -182,7 +184,7 @@ function ShapeOf(Entry: {
 describe("Wind Route parity", () => {
 	it("profiles cover Water, Mountain and land-config", () => {
 		const Mountain = Table(
-			fs.readFileSync(MountainTable("Profiles"), "utf8"),
+			fs.readFileSync(CommonRouteTable("Profiles"), "utf8"),
 
 			"Const",
 		);
@@ -232,7 +234,7 @@ describe("Wind Route parity", () => {
 
 	it("overlays cover Water, Mountain and the overlay files", () => {
 		const Mountain = Table(
-			fs.readFileSync(MountainTable("Overlays"), "utf8"),
+			fs.readFileSync(CommonRouteTable("Overlays"), "utf8"),
 
 			"Const",
 		);
@@ -280,7 +282,7 @@ describe("Wind Route parity", () => {
 
 	it("the 23 Mountain preset shapes match Wind RoutePresets", () => {
 		const Mountain = Table(
-			fs.readFileSync(MountainTable("Presets"), "utf8"),
+			fs.readFileSync(CommonRouteTable("Presets"), "utf8"),
 
 			"Const",
 		);

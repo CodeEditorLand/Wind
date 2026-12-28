@@ -8,12 +8,14 @@
  *
  * ## Contract
  *
- * - `SafeConfiguration() -> ISandboxConfiguration`: returns a fresh configuration whose product identity and degraded user-data paths come from the generated `ProductIdentity` module, with the fields the desktop workbench entry reads while mounting: `product` identity, `nls` (`en`, empty messages), `colorScheme`, `profiles`, `appRoot`, `homeDir`, `logsPath`, `tmpDir`, `userDataDir`, `extensionsPath`, `builtinExtensionsPath`, `userEnv`, `windowId` and `zoomLevel`, plus `platform`/`arch` derived from the webview's navigator (`MacIntel` -> `darwin`, `Win32` -> `win32`, `Linux x86_64` -> `linux`; `arch` is best-effort) so a failed preload does not leave VS Code on Windows conventions on macOS.
+ * - `SafeConfiguration() -> ISandboxConfiguration`: returns a fresh configuration whose product identity and degraded user-data paths come from the generated `ProductIdentity` module and the generated `EnvironmentDescriptor` projection (`CreateDegradedEnvironmentDescriptor(ProductDataFolderName)`), with the fields the desktop workbench entry reads while mounting: `product` identity, `nls` (`en`, empty messages), `colorScheme`, `profiles`, `appRoot`, `homeDir`, `logsPath`, `tmpDir`, `userDataDir`, `extensionsPath`, `builtinExtensionsPath`, `userEnv`, `windowId` and `zoomLevel`, plus `platform`/`arch` derived from the webview's navigator (`MacIntel` -> `darwin`, `Win32` -> `win32`, `Linux x86_64` -> `linux`; `arch` is best-effort) so a failed preload does not leave VS Code on Windows conventions on macOS.
+ * - `profiles` (default profile identity, `settingsResource`, `location`, `mcpResource`, `extensionsResource`, `home` and the rest) is derived by the generated `EnvironmentProfilesOf` from the degraded descriptor paths, the same projection `ResolveConfiguration` uses for the host descriptor; no `/User/...` placeholder is hand-written here.
  * - `userEnv.PATH` follows the same navigator-derived host OS; all other paths stay POSIX-shaped defaults.
  *
  * ## Limits
  *
  * - Static defaults only: does not fetch `/product.json` or contact Mountain, so native paths and product facts are not the real host values. Used only when `Install` fails, so the workbench can still mount instead of throwing on an undefined `context.resolveConfiguration`.
+ * - Has no Lodge or `--extensions-dir` input; the degraded extensions root is `<degraded userDataDir>/extensions` until Mountain answers.
  */
 
 import type { ISandboxConfiguration } from "./CreateProcess.js";
@@ -27,63 +29,24 @@ import {
 	ProductServerApplicationName,
 	ProductURLProtocol,
 	ProductVersion,
-} from "../../Generated/ProductIdentity.js";
+} from "@codeeditorland/common/Generated/ProductIdentity.js";
+
+import {
+	CreateDegradedEnvironmentDescriptor,
+	EnvironmentProfilesOf,
+} from "@codeeditorland/common/Generated/EnvironmentDescriptor.js";
 
 import { DetectArch, DetectPlatform } from "./Platform.js";
-
-/** POSIX-shaped degraded user-data root derived from the generated product identity. */
-const FallbackUserDataDir = `/tmp${ProductDataFolderName}`;
-
-// Keep the degraded configuration aligned with upstream
-// `AbstractNativeEnvironmentService.extensionsPath`, which reads
-// `this.args['extensions-dir']` rather than `options.extensionsPath`.
-const FallbackExtensionsPath = `${FallbackUserDataDir}/extensions`;
-
-/** One `vscode-userdata` resource descriptor. */
-const Resource = (Path: string): { path: string; scheme: string } => ({
-	path: Path,
-
-	scheme: "vscode-userdata",
-});
-
-/** The default user-data profile descriptor read by `DesktopMain`. */
-const DefaultProfile = (): Record<string, unknown> => ({
-	agentPluginsHome: Resource("/User/agent-plugins"),
-
-	cacheHome: Resource("/User/caches"),
-
-	extensionsResource: Resource(`${FallbackExtensionsPath}/extensions.json`),
-
-	globalStorageHome: Resource("/User/globalStorage"),
-
-	id: "__default__profile__",
-
-	isDefault: true,
-
-	keybindingsResource: Resource("/User/keybindings.json"),
-
-	languageModelsResource: Resource("/User/chatLanguageModels.json"),
-
-	location: Resource("/User/profiles/__default__profile__"),
-
-	mcpResource: Resource("/User/mcp.json"),
-
-	name: "Default",
-
-	promptsHome: Resource("/User/prompts"),
-
-	settingsResource: Resource("/User/settings.json"),
-
-	snippetsHome: Resource("/User/snippets"),
-
-	tasksResource: Resource("/User/tasks.json"),
-});
 
 /** Fresh degraded configuration safe to hand to the workbench entry. */
 export default (): ISandboxConfiguration => {
 	const Platform = DetectPlatform();
 
 	const IsWindows = Platform === "win32";
+
+	const Descriptor = CreateDegradedEnvironmentDescriptor(
+		ProductDataFolderName,
+	);
 
 	return {
 		accessibilitySupport: false,
@@ -102,9 +65,9 @@ export default (): ISandboxConfiguration => {
 
 		colorScheme: { dark: true, highContrast: false },
 
-		"extensions-dir": FallbackExtensionsPath,
+		"extensions-dir": Descriptor.extensionsPath,
 
-		extensionsPath: FallbackExtensionsPath,
+		extensionsPath: Descriptor.extensionsPath,
 
 		filesToDiff: undefined,
 
@@ -118,7 +81,7 @@ export default (): ISandboxConfiguration => {
 
 		fullscreen: false,
 
-		homeDir: "/",
+		homeDir: Descriptor.homeDir,
 
 		isInitialStartup: true,
 
@@ -126,7 +89,7 @@ export default (): ISandboxConfiguration => {
 
 		loggers: [],
 
-		logsPath: `${FallbackUserDataDir}/logs`,
+		logsPath: Descriptor.logsPath,
 
 		nls: { language: "en", messages: [] },
 
@@ -158,20 +121,14 @@ export default (): ISandboxConfiguration => {
 			version: ProductVersion,
 		},
 
-		profiles: {
-			all: [DefaultProfile()],
+		profiles: EnvironmentProfilesOf(Descriptor, Descriptor.extensionsPath),
 
-			home: Resource("/User"),
+		tmpDir: Descriptor.tmpDir,
 
-			profile: DefaultProfile(),
-		},
-
-		tmpDir: "/tmp",
-
-		userDataDir: FallbackUserDataDir,
+		userDataDir: Descriptor.userDataDir,
 
 		userEnv: {
-			HOME: "/",
+			HOME: Descriptor.homeDir,
 
 			PATH: IsWindows
 				? "C:\\Windows\\System32;C:\\Windows\\System32\\WindowsPowerShell\\v1.0;C:\\Windows;C:\\Windows\\System32\\Wbem"

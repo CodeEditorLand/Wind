@@ -1,15 +1,12 @@
 /**
  * Mint the next correlation id: monotonic within the document, salted per
- * document. A counter - not a UUID - because Mountain's own registry is a set
- * keyed by this string and a monotonic id makes a log line readable.
+ * document. The shared owner is
+ * `Common/TypeScript/Function/Identity.ts` (`CreateCorrelationIDMint`); this
+ * file only binds Wind's `wind` prefix.
  */
 
-import State from "../State.js";
+import { CreateCorrelationIDMint } from "@codeeditorland/common/Target/Function/Identity.js";
 
-import ID_PREFIX from "../Value/ID_PREFIX.js";
+const NextCorrelationID = CreateCorrelationIDMint("wind");
 
-export default (): string => {
-	State.Counter += 1;
-
-	return `${ID_PREFIX}-${State.Salt}-${State.Counter}`;
-};
+export default NextCorrelationID;

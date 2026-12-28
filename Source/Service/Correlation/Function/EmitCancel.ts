@@ -1,16 +1,14 @@
 /**
- * Send a `Cancel` envelope for `CorrelationID`.
+ * Send a `Cancel` envelope for `CorrelationID` on Wind's channel.
  *
  * Fire-and-forget on purpose: a cancel must never delay the rejection it
  * accompanies, and a host without the Tauri invoke channel has nothing to
- * cancel. Mountain acknowledges the envelope by emitting a cancelled
- * completion on the same channel; this tier does not listen for it because the
- * caller's promise is already settled by `RequestWithCorrelation`.
+ * cancel. The shared envelope owner is `Common/TypeScript/Function/EmitCancel.ts`.
  */
 
-import CANCEL_CHANNEL from "../Value/CANCEL_CHANNEL.js";
+import { EmitCancel as EmitCancelEnvelope } from "@codeeditorland/common/Target/Function/EmitCancel.js";
 
-import CANCEL_COMMAND from "../Value/CANCEL_COMMAND.js";
+import CANCEL_CHANNEL from "../Value/CANCEL_CHANNEL.js";
 
 import type InvokeFn from "../Type/InvokeFn.js";
 
@@ -20,26 +18,4 @@ export default (
 	CorrelationID: string,
 
 	Reason: string,
-): void => {
-	try {
-		void Invoke(CANCEL_COMMAND, {
-			message: {
-				channel: CANCEL_CHANNEL,
-
-				data: {
-					CorrelationID: CorrelationID,
-
-					Kind: "Cancel",
-
-					Reason,
-
-					Type: "cancel",
-				},
-
-				sender: CANCEL_CHANNEL,
-
-				timestamp: Date.now(),
-			},
-		}).catch(() => {});
-	} catch {}
-};
+): void => EmitCancelEnvelope(Invoke, CANCEL_CHANNEL, CorrelationID, Reason);

@@ -9,7 +9,8 @@
  * ## Contract
  *
  * - `ResolveConfiguration() -> Promise<ISandboxConfiguration>` fetches `/product.json` via `LoadProductJSON`, reads `_VSCODE_FILE_ROOT` (default `"/Static/Application/"`), strips its origin for `appRoot`, and polls up to 5 s for a Tauri invoke function.
- * - When invoke is available, calls `MountainIPCInvoke` with `Channel.NativeHostGetEnvironmentPaths` and `params: []` for `builtinExtensionsPath`, `homeDir`, `logsPath`, `tmpDir` and `userDataDir`, each with a string fallback; it also queries `Channel.WindowGetZoom` for the initial `zoomLevel` (falling back to `0`).
+ * - When invoke is available, calls `MountainIPCInvoke` with `Channel.NativeHostGetEnvironmentPaths` and `params: []` for the typed `LandEnvironmentDescriptor` (`schema`, `userDataDir`, `logsPath`, `homeDir`, `tmpDir`, `builtinExtensionsPath`, `extensionsPath`, `devLog`) projected through the generated `EnvironmentDescriptor` module; it also queries `Channel.WindowGetZoom` for the initial `zoomLevel` (falling back to `0`).
+ * - Every default-profile resource (`settingsResource`, `location`, `mcpResource`, `extensionsResource`, `cacheHome`, ...) and `profiles.home` is derived from the resolved descriptor paths through `EnvironmentProfilesOf` (generated from Mountain's `LandEnvironmentDescriptor` + `Common::Profile::Layout`), never from hard-coded `/User/...` placeholders; `extensionsResource` is rooted at the effective extensions path (CLI `--extensions-dir` > `Lodge` > default).
  * - When invoke is available, calls the `MountainGetWorkbenchConfiguration` Tauri command and adopts the host process facts it reports: `platform`, `arch`, `execPath`, `VSCODE_CWD` (falling back to `appRoot`) as `cwd`, string entries of `versions`, and `userEnv` merged over the constructed defaults.
  * - When Mountain does not report `platform`/`arch` (command failed, timed out, or answered without them), derives them from the webview's `navigator.platform`/`navigator.userAgent` (`MacIntel` -> `darwin`, `Win32` -> `win32`, `Linux x86_64` -> `linux`) instead of leaving them absent; VS Code's `platform.js` reads `window.vscode.process.platform` and would otherwise treat a Mac build as non-macOS (Ctrl instead of Cmd shortcuts).
  * - Adopts the host `nls.language`/`nls.messages` reported by `MountainGetWorkbenchConfiguration` when present; otherwise resolves `nls.language` from `HostProcess.userEnv` (`VSCODE_NLS_CONFIG`/`VSLANG`/`LC_ALL`/`LANG`) or `navigator.language`, defaulting to `en`, using the same normalization as Mountain's `EnvironmentProvider::ResolveLanguage`.
@@ -24,7 +25,7 @@
  * - Fetch or IPC failure falls back to defaults or empty paths so the workbench boots degraded rather than failing.
  * - Optional `product.json` fields (`quality`, `embedderIdentifier`) are included only when they are strings.
  * - Does not surface errors to the caller; diagnostics go through `DevLog` performance marks only.
- * - Degraded-mode path fallbacks (`/`, `/tmp`, `/tmp<GeneratedProductDataFolderName>`) stay POSIX-shaped and derive the dotfile leaf from the generated `ProductDataFolderName`: the host OS is known (host-reported `platform` or `DetectPlatform`) but `%TEMP%`/`%USERPROFILE%` are not observable from the webview, and Mountain's IPC supplies the native paths whenever it answers. `userEnv.PATH` is the one host-specific value and is selected per host OS (host-reported platform first, navigator-derived platform otherwise); when `MountainGetWorkbenchConfiguration` answers, its `userEnv` is merged over the constructed defaults case-insensitively on Windows so the host's full `Path` replaces the fallback `PATH` instead of coexisting with it as a second key. The Windows fallback `PATH` includes the Windows PowerShell directory so `powershell` still resolves in degraded (no-host) launches.
+ * - Degraded-mode path fallbacks (`/`, `/tmp`, `/tmp<GeneratedProductDataFolderName>`) come from the generated `CreateDegradedEnvironmentDescriptor(ProductDataFolderName)` and stay POSIX-shaped: the host OS is known (host-reported `platform` or `DetectPlatform`) but `%TEMP%`/`%USERPROFILE%` are not observable from the webview, and Mountain's IPC supplies the native paths whenever it answers. `userEnv.PATH` is the one host-specific value and is selected per host OS (host-reported platform first, navigator-derived platform otherwise); when `MountainGetWorkbenchConfiguration` answers, its `userEnv` is merged over the constructed defaults case-insensitively on Windows so the host's full `Path` replaces the fallback `PATH` instead of coexisting with it as a second key. The Windows fallback `PATH` includes the Windows PowerShell directory so `powershell` still resolves in degraded (no-host) launches.
  */
 
 import Channel from "../../../IPC/Channel.js";
@@ -38,32 +39,31 @@ import {
 	ProductServerApplicationName,
 	ProductURLProtocol,
 	ProductVersion,
-} from "../../Generated/ProductIdentity.js";
+} from "@codeeditorland/common/Generated/ProductIdentity.js";
 
 import { DetectArch, DetectPlatform } from "./Platform.js";
 
 import MergeUserEnvironment from "./MergeUserEnvironment.js";
 
+import {
+	CreateDegradedEnvironmentDescriptor,
+	EnvironmentProfilesOf,
+	ProjectEnvironmentDescriptor,
+	type LandEnvironmentDescriptor,
+	type ProjectedEnvironmentDescriptor,
+} from "@codeeditorland/common/Generated/EnvironmentDescriptor.js";
+
 import type { ISandboxConfiguration } from "./CreateProcess.js";
 
 declare const __DEV__: boolean | undefined;
 
+/** POSIX-shaped degraded descriptor used when Mountain answers no paths. */
+const DegradedDescriptor = CreateDegradedEnvironmentDescriptor(
+	ProductDataFolderName,
+);
+
 /** POSIX-shaped degraded user-data root derived from the generated product identity. */
-const FallbackUserDataDir = `/tmp${ProductDataFolderName}`;
-
-/**
- * Converts a native path into the absolute URI path a `vscode-userdata`
- * resource uses (forward slashes, leading slash). Upstream
- * `node/userDataProfile.ts` builds the default profile's `extensionsResource`
- * from `URI.file(environmentService.extensionsPath)` joined with
- * `extensions.json`; `FileUserDataProvider` later maps the scheme back to the
- * native file, so the path must be the effective absolute directory.
- */
-const ToResourcePath = (NativePath: string): string => {
-	const Base = NativePath.replace(/\\/g, "/").replace(/\/+$/, "");
-
-	return Base.startsWith("/") ? Base : `/${Base}`;
-};
+const FallbackUserDataDir = DegradedDescriptor.userDataDir;
 
 /** Records a `land:config:<Tag>` performance mark, ignoring failures; extra arguments are ignored. */
 const DevLog = (Tag: string, ..._Args: unknown[]): void => {
@@ -351,19 +351,9 @@ export default async (): Promise<ISandboxConfiguration> => {
 	// can be undefined when this script first runs. Retry briefly with a
 	// short polling budget so a single race doesn't permanently collapse
 	// the workbench into degraded mode.
-	let Paths = {
-		builtinExtensionsPath: "",
+	let HostDescriptor: ProjectedEnvironmentDescriptor = {};
 
-		extensionsPath: "",
-
-		homeDir: "/",
-
-		logsPath: "",
-
-		tmpDir: "/tmp",
-
-		userDataDir: "",
-	};
+	let Descriptor: LandEnvironmentDescriptor = DegradedDescriptor;
 
 	const ResolveTauriInvoke = (): unknown =>
 		(window as any).__TAURI_INTERNALS__?.invoke ??
@@ -435,17 +425,21 @@ export default async (): Promise<ISandboxConfiguration> => {
 					cmd: string,
 
 					args: Record<string, unknown>,
-				) => Promise<typeof Paths>
+				) => Promise<unknown>
 			)("MountainIPCInvoke", {
 				method: Channel.NativeHostGetEnvironmentPaths,
 				params: [],
 			});
 
 			// A Node-tier route can answer null for nativeHost methods. Keep
-			// the defaults object instead of assigning null and crashing later
-			// property reads (`Paths.homeDir` etc.) during preload.
+			// the typed degraded descriptor instead of assigning null and
+			// crashing later property reads during preload. The generated
+			// decoder projects only the descriptor fields with the right type,
+			// so a malformed payload cannot inject a non-string path.
 			if (Returned && typeof Returned === "object") {
-				Paths = { ...Paths, ...Returned };
+				HostDescriptor = ProjectEnvironmentDescriptor(Returned);
+
+				Descriptor = { ...DegradedDescriptor, ...HostDescriptor };
 			} else {
 				DevLog(
 					"config",
@@ -595,12 +589,12 @@ export default async (): Promise<ISandboxConfiguration> => {
 	}
 
 	if (typeof __DEV__ !== "undefined" && __DEV__) {
-		DevLog("config", "paths:", JSON.stringify(Paths));
+		DevLog("config", "paths:", JSON.stringify(Descriptor));
 	}
 
 	// Pass Trace from Mountain environment to browser.
-	if ((Paths as any).devLog) {
-		(window as any).__Trace = (Paths as any).devLog;
+	if (Descriptor.devLog) {
+		(window as any).__Trace = Descriptor.devLog;
 	}
 
 	// Read ?folder= and ?workspace= from URL. Mountain publishes the boot
@@ -748,17 +742,56 @@ export default async (): Promise<ISandboxConfiguration> => {
 		DevLog("config", "isTauri:", String(IsTauri));
 	}
 
+	// Upstream `AbstractNativeEnvironmentService.extensionsPath` reads
+	// `this.args['extensions-dir']`, not `options.extensionsPath`.
+	// `NativeWorkbenchEnvironmentService` receives this object as its `args`,
+	// so emit the effective root under both spellings. The host descriptor's
+	// `extensionsPath` already carries CLI `--extensions-dir` > `Lodge` >
+	// default; the derived root is the single input for every profile
+	// resource below.
+	const EffectiveUserDataDir = Descriptor.userDataDir || FallbackUserDataDir;
+
+	const EffectiveExtensionsPath =
+		HostDescriptor.extensionsPath || `${EffectiveUserDataDir}/extensions`;
+
+	// On the embedded Tauri page the builtin extensions live in the served
+	// frontend tree at `/Static/extensions` (`AppRoot` is
+	// `/Static/Application/`, one level below `/Static`): Mountain's
+	// filesystem `builtinExtensionsPath` points at an empty
+	// `Contents/Resources/Static/Application/extensions` directory in the
+	// embedded bundle, so the page-relative path is used there. Non-Tauri
+	// hosts keep Mountain's resolved path, with the page layout as fallback.
+	const EffectiveBuiltinExtensionsPath =
+		Descriptor.builtinExtensionsPath ||
+		(IsTauri && AppRoot
+			? new URL(
+					"../extensions",
+
+					/^[a-z][a-z0-9+.-]*:\/\//i.test(AppRoot)
+						? AppRoot
+						: `http://local${AppRoot.startsWith("/") ? "" : "/"}${AppRoot}`,
+				).pathname
+			: `${AppRoot}/extensions`);
+
 	// Mountain returns logsPath as a session-timestamped directory
 	// (e.g., .../logs/20260410T105248) with window1/ already created.
 	// Use it directly - no additional timestamp nesting needed.
-	const LogsLocation = Paths.logsPath || undefined;
+	const EffectiveDescriptor: LandEnvironmentDescriptor = {
+		...Descriptor,
+		builtinExtensionsPath: EffectiveBuiltinExtensionsPath,
+		extensionsPath: EffectiveExtensionsPath,
+		homeDir: Descriptor.homeDir || "/",
+		logsPath: Descriptor.logsPath || `${FallbackUserDataDir}/logs`,
+		tmpDir: Descriptor.tmpDir || "/tmp",
+		userDataDir: EffectiveUserDataDir,
+	};
 
 	// `homeDir` is a native path: `/home/<name>` on POSIX and
 	// `C:\Users\<name>` on Windows. Split on both separators so the account
 	// name is not the whole path on Windows; trailing separators are dropped
 	// so a root (`/` or `C:\`) still yields the `"user"` fallback.
-	const HomeName = Paths.homeDir
-		?.replace(/[\\/]+$/, "")
+	const HomeName = EffectiveDescriptor.homeDir
+		.replace(/[\\/]+$/, "")
 		.split(/[\\/]/)
 		.pop();
 
@@ -782,7 +815,7 @@ export default async (): Promise<ISandboxConfiguration> => {
 	// effective PATH depend on map iteration order downstream).
 	const UserEnvironment = MergeUserEnvironment(
 		{
-			HOME: Paths.homeDir || "/",
+			HOME: EffectiveDescriptor.homeDir,
 
 			// Windows PATH entries are `;`-separated native directories; the
 			// POSIX list is only valid on POSIX hosts. WindowsPowerShell is
@@ -800,29 +833,6 @@ export default async (): Promise<ISandboxConfiguration> => {
 
 		IsWindowsHost,
 	);
-
-	// Upstream `AbstractNativeEnvironmentService.extensionsPath` reads
-	// `this.args['extensions-dir']`, not `options.extensionsPath`.
-	// `NativeWorkbenchEnvironmentService` receives this object as its `args`,
-	// so emit the effective root under both spellings.
-	const EffectiveExtensionsPath =
-		Paths.extensionsPath ||
-		`${Paths.userDataDir || FallbackUserDataDir}/extensions`;
-
-	// The default profile's `extensions.json` manifest lives in the effective
-	// extensions root (the same directory Mountain scans: `--extensions-dir` >
-	// `Lodge` > default). Upstream `node/userDataProfile.ts` derives
-	// `extensionsResource` from `environmentService.extensionsPath`; the
-	// renderer's `reviveProfile` forces the profiles-home scheme, so emit the
-	// absolute root as a `vscode-userdata` resource instead of the old
-	// `/User/extensions.json` placeholder. Without this the default profile
-	// manifest and the raw-directory bootstrap scan point at
-	// `<userDataDir>/User` while the extension host scans Lodge.
-	const DefaultProfileExtensionsResource = {
-		path: `${ToResourcePath(EffectiveExtensionsPath)}/extensions.json`,
-
-		scheme: "vscode-userdata",
-	};
 
 	return {
 		accessibilitySupport: false,
@@ -848,17 +858,7 @@ export default async (): Promise<ISandboxConfiguration> => {
 		// `Contents/Resources/Static/Application/extensions` directory in the
 		// embedded bundle, so the page-relative path is used there. Non-Tauri
 		// hosts keep Mountain's resolved path, with the page layout as fallback.
-		builtinExtensionsPath:
-			Paths.builtinExtensionsPath ||
-			(IsTauri && AppRoot
-				? new URL(
-						"../extensions",
-
-						/^[a-z][a-z0-9+.-]*:\/\//i.test(AppRoot)
-							? AppRoot
-							: `http://local${AppRoot.startsWith("/") ? "" : "/"}${AppRoot}`,
-					).pathname
-				: `${AppRoot}/extensions`),
+		builtinExtensionsPath: EffectiveDescriptor.builtinExtensionsPath,
 
 		colorScheme: { dark: true, highContrast: false },
 
@@ -908,7 +908,7 @@ export default async (): Promise<ISandboxConfiguration> => {
 		// during workbench `open()`. Always emit a string fallback even when
 		// the Mountain IPC fails so the workbench still boots in degraded mode
 		// instead of hard-crashing in initServices.
-		homeDir: Paths.homeDir || "/",
+		homeDir: EffectiveDescriptor.homeDir,
 
 		isInitialStartup: !FolderParam && !WorkspaceParam,
 
@@ -919,7 +919,7 @@ export default async (): Promise<ISandboxConfiguration> => {
 
 		loggers: [],
 
-		logsPath: LogsLocation || `${FallbackUserDataDir}/logs`,
+		logsPath: EffectiveDescriptor.logsPath,
 
 		nls: {
 			language: NormalizeLanguage(
@@ -1051,167 +1051,11 @@ export default async (): Promise<ISandboxConfiguration> => {
 			version: Product.version,
 		},
 
-		profiles: {
-			all: [
-				{
-					agentPluginsHome: {
-						path: "/User/agent-plugins",
+		profiles: EnvironmentProfilesOf(EffectiveDescriptor, EffectiveExtensionsPath),
 
-						scheme: "vscode-userdata",
-					},
+		tmpDir: EffectiveDescriptor.tmpDir,
 
-					cacheHome: {
-						path: "/User/caches",
-
-						scheme: "vscode-userdata",
-					},
-
-					extensionsResource: DefaultProfileExtensionsResource,
-
-					globalStorageHome: {
-						path: "/User/globalStorage",
-
-						scheme: "vscode-userdata",
-					},
-
-					id: "__default__profile__",
-
-					isDefault: true,
-
-					keybindingsResource: {
-						path: "/User/keybindings.json",
-
-						scheme: "vscode-userdata",
-					},
-
-					languageModelsResource: {
-						path: "/User/chatLanguageModels.json",
-
-						scheme: "vscode-userdata",
-					},
-
-					location: {
-						path: "/User/profiles/__default__profile__",
-
-						scheme: "vscode-userdata",
-					},
-
-					mcpResource: {
-						path: "/User/mcp.json",
-
-						scheme: "vscode-userdata",
-					},
-
-					name: "Default",
-
-					promptsHome: {
-						path: "/User/prompts",
-
-						scheme: "vscode-userdata",
-					},
-
-					settingsResource: {
-						path: "/User/settings.json",
-
-						scheme: "vscode-userdata",
-					},
-
-					snippetsHome: {
-						path: "/User/snippets",
-
-						scheme: "vscode-userdata",
-					},
-
-					tasksResource: {
-						path: "/User/tasks.json",
-
-						scheme: "vscode-userdata",
-					},
-				},
-			],
-
-			home: { path: "/User", scheme: "vscode-userdata" },
-
-			profile: {
-				agentPluginsHome: {
-					path: "/User/agent-plugins",
-
-					scheme: "vscode-userdata",
-				},
-
-				cacheHome: {
-					path: "/User/caches",
-
-					scheme: "vscode-userdata",
-				},
-
-				extensionsResource: DefaultProfileExtensionsResource,
-
-				globalStorageHome: {
-					path: "/User/globalStorage",
-
-					scheme: "vscode-userdata",
-				},
-
-				id: "__default__profile__",
-
-				isDefault: true,
-
-				keybindingsResource: {
-					path: "/User/keybindings.json",
-
-					scheme: "vscode-userdata",
-				},
-
-				languageModelsResource: {
-					path: "/User/chatLanguageModels.json",
-
-					scheme: "vscode-userdata",
-				},
-
-				location: {
-					path: "/User/profiles/__default__profile__",
-
-					scheme: "vscode-userdata",
-				},
-
-				mcpResource: {
-					path: "/User/mcp.json",
-
-					scheme: "vscode-userdata",
-				},
-
-				name: "Default",
-
-				promptsHome: {
-					path: "/User/prompts",
-
-					scheme: "vscode-userdata",
-				},
-
-				settingsResource: {
-					path: "/User/settings.json",
-
-					scheme: "vscode-userdata",
-				},
-
-				snippetsHome: {
-					path: "/User/snippets",
-
-					scheme: "vscode-userdata",
-				},
-
-				tasksResource: {
-					path: "/User/tasks.json",
-
-					scheme: "vscode-userdata",
-				},
-			},
-		},
-
-		tmpDir: Paths.tmpDir || "/tmp",
-
-		userDataDir: Paths.userDataDir || FallbackUserDataDir,
+		userDataDir: EffectiveDescriptor.userDataDir,
 
 		userEnv: UserEnvironment,
 
