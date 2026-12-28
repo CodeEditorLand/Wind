@@ -5,7 +5,6 @@ import DecodeVarint from "../Varint/DecodeVarint.js";
 import type FieldVisitor from "./FieldVisitor.js";
 
 export default (Bytes: Uint8Array, Visitor: FieldVisitor): void => {
-
 	let Position = 0;
 
 	while (Position < Bytes.length) {

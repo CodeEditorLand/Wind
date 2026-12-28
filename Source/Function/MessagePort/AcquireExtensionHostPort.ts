@@ -36,7 +36,6 @@ import Channel from "../../IPC/Channel.js";
 import { ResetWatchRegistry } from "../../FileSystem/Implementation/WatchRegistry.js";
 
 type ForwardFrame = {
-
 	Data: Uint8Array;
 
 	ResponseChannel: string;
@@ -44,7 +43,6 @@ type ForwardFrame = {
 
 /** State owned by one extension-host port acquire; discarded when a new port replaces it. */
 type PortSession = {
-
 	/** Renderer port currently relayed for this session. */
 	ActivePort: MessagePort | undefined;
 
@@ -84,7 +82,6 @@ const CurrentSession = (): PortSession | undefined =>
 const SessionFor = (Generation: number): PortSession | undefined =>
 	PortSessions.Generation() === Generation
 		? PortSessions.Get(CurrentSessionKey)
-
 		: undefined;
 
 /**
@@ -112,7 +109,6 @@ let ReplyListenerInstalled = false;
 
 /** Picks the next frame: bounded request burst, then one normal reply frame. */
 const NextForward = (Session: PortSession): ForwardFrame | undefined => {
-
 	const HasPriority = Session.PriorityForwards.length > 0;
 
 	const HasNormal = Session.PendingForwards.length > 0;
@@ -137,7 +133,6 @@ const NextForward = (Session: PortSession): ForwardFrame | undefined => {
 
 /** Sends the next queued renderer RPC frame once the previous one settled. */
 const PumpForwards = (Generation: number): void => {
-
 	const Session = SessionFor(Generation);
 
 	if (!Session || Session.ForwardBusy) return;
@@ -204,7 +199,6 @@ const Forward = (
 
 	Data: Uint8Array,
 ): void => {
-
 	const Session = SessionFor(Generation);
 
 	if (!Session) return;
@@ -239,7 +233,6 @@ const Forward = (
 
 /** Post one reply frame to the active renderer port. */
 const Deliver = (Session: PortSession, Bytes: Uint8Array): void => {
-
 	if (!Session.ActivePort) return;
 
 	try {
@@ -248,7 +241,6 @@ const Deliver = (Session: PortSession, Bytes: Uint8Array): void => {
 };
 
 const OnReply = (Event: { payload?: { data?: number[] } }): void => {
-
 	const Session = CurrentSession();
 
 	const Data = Event?.payload?.data;
@@ -272,7 +264,6 @@ const OnReply = (Event: { payload?: { data?: number[] } }): void => {
 };
 
 const InstallReplyListener = (): void => {
-
 	if (ReplyListenerInstalled) return;
 
 	ReplyListenerInstalled = true;
@@ -310,7 +301,6 @@ export default function AcquireExtensionHostPort(
 
 	Clock: Clock = SystemClock,
 ): void {
-
 	if (!ResponseChannel.includes("startExtensionHostMessagePortResult")) {
 		return;
 	}
@@ -371,7 +361,6 @@ export default function AcquireExtensionHostPort(
 				? Data
 				: Data instanceof ArrayBuffer
 					? new Uint8Array(Data)
-
 					: undefined;
 
 		const Length = Bytes?.byteLength ?? 0;

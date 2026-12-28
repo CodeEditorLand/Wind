@@ -9,6 +9,5 @@ export default (
 
 	Method: string,
 ): Tile | undefined => {
-
 	return ByKey.get(`${Surface}/${Method}`);
 };

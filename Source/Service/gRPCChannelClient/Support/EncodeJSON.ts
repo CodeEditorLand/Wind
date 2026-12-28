@@ -5,7 +5,6 @@ import { EncodeBoundaryJSON } from "@codeeditorland/common/Target/Function/Bound
 import Encoder from "./Encoder.js";
 
 export default (Value: unknown): Uint8Array => {
-
 	return Encoder.encode(
 		EncodeBoundaryJSON(Value === undefined ? null : Value),
 	);

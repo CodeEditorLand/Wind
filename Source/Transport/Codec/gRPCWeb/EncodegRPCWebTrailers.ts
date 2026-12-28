@@ -11,7 +11,6 @@ export default (
 
 	Message = "",
 ): Uint8Array => {
-
 	let Body = `grpc-status: ${Status}\r\n`;
 
 	if (Message.length > 0) {

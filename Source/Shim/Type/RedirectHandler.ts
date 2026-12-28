@@ -1,7 +1,6 @@
 /** A handler registered on the RedirectBus */
 
 export default interface Interface {
-
 	/** The pattern this handler accepts */
 	pattern: string;
 

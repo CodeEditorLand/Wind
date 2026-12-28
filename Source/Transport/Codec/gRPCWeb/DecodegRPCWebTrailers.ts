@@ -15,7 +15,6 @@ import ParseTrailerText from "./ParseTrailerText.js";
 import UnframeWithFlag from "../Frame/UnframeWithFlag.js";
 
 export default (Bytes: Uint8Array): gRPCWebTrailers => {
-
 	let Body = Bytes;
 
 	const FrameMessage = UnframeWithFlag(Bytes);
@@ -32,7 +31,6 @@ export default (Bytes: Uint8Array): gRPCWebTrailers => {
 	const Status =
 		Headers["grpc-status"] !== undefined
 			? Number(Headers["grpc-status"])
-
 			: gRPCStatus.Unknown;
 
 	return {

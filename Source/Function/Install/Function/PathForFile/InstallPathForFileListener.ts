@@ -5,7 +5,6 @@ import State from "./State.js";
 import RecordDroppedPaths from "./RecordDroppedPaths.js";
 
 export default (): void => {
-
 	if (State.ListenerInstalled) return;
 
 	if (typeof window === "undefined") return;

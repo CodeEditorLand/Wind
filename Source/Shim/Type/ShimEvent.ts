@@ -3,7 +3,6 @@
 import type FlowDirection from "./FlowDirection.js";
 
 export default interface Interface {
-
 	/** Original method name (e.g., "statusbar:set") */
 	method: string;
 

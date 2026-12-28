@@ -4,7 +4,6 @@ import type Tile from "../Type/Tile.js";
 
 const Value: readonly Tile[] = [
 	{
-
 		Evidence: "Preload.ts: IsTauri guard and window.vscode install",
 
 		ID: "WindBridge/Preload/window.vscode",
@@ -19,7 +18,6 @@ const Value: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence: "Preload.ts: ipcMessagePort.acquire handshake",
 
 		ID: "WindBridge/Preload/ipcMessagePort.acquire",
@@ -34,7 +32,6 @@ const Value: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence: "Preload.ts: land-preload-ready dispatch event",
 
 		ID: "WindBridge/Preload/land-preload-ready",
@@ -49,7 +46,6 @@ const Value: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence:
 			"TauriMainProcessService.ts: getChannel returns one cached IChannel per name",
 
@@ -65,7 +61,6 @@ const Value: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence:
 			"TauriMainProcessService.ts: registerChannel is an intentional no-op",
 
@@ -81,7 +76,6 @@ const Value: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence:
 			"TauriMainProcessService.ts: dispose clears the channel cache",
 
@@ -97,7 +91,6 @@ const Value: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence:
 			"TauriMainProcessService.ts: TauriChannel.call dispatches stub-first, then by tier (MountainIPCInvoke / cocoon:request / Mist)",
 
@@ -113,7 +106,6 @@ const Value: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence:
 			"TauriMainProcessService.ts: TauriChannel.listen maps subscriptions onto ChannelEventBridge sky:// events",
 
@@ -129,7 +121,6 @@ const Value: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence:
 			"ChannelEvent.ts: ChannelEventBridge maps channel + event name to sky:// event",
 
@@ -145,7 +136,6 @@ const Value: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence:
 			"ChannelRoute.ts: ResolveRoute maps channel id to wire prefix, null on miss",
 
@@ -161,7 +151,6 @@ const Value: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence:
 			"TauriMainProcessService.ts: TierIPC and Tier* read import.meta.env then globalThis.__LandTiers",
 
@@ -177,7 +166,6 @@ const Value: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence:
 			"ChannelStub.ts: StubChannels answers unimplemented channels with warn-once",
 
@@ -193,7 +181,6 @@ const Value: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence:
 			"Correlation.ts: RequestWithCorrelation mints correlationID and emits Cancel envelope on abort",
 
@@ -209,7 +196,6 @@ const Value: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence:
 			"MistWebSocketTransport.ts: Initialize/IsAvailable direct Sky-Cocoon WebSocket transport",
 
@@ -225,7 +211,6 @@ const Value: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence:
 			"SwallowMap.ts: SwallowMap evaluates generated DispatchGraph swallow policy rows, default None",
 
@@ -241,7 +226,6 @@ const Value: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence:
 			"RedirectBus.ts: RedirectBus routes swallowed events to the owning service",
 
@@ -257,7 +241,6 @@ const Value: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence:
 			"FileSystemProviderImplementation.ts: buildFileSystemService provider instance",
 
@@ -273,7 +256,6 @@ const Value: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence:
 			"Install.ts: Install resolves configuration, installs globals, falls back on error",
 
@@ -289,7 +271,6 @@ const Value: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence:
 			"WorkbenchIntegrationImplementation.ts: WorkbenchIntegration service instance",
 
@@ -305,7 +286,6 @@ const Value: readonly Tile[] = [
 	},
 
 	{
-
 		Evidence:
 			"DisposableLeakTracker.ts: dev-only tracker behind __TRACK_DISPOSABLES__",
 

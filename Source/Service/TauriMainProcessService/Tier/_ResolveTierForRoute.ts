@@ -27,7 +27,6 @@ const BakedDispatch: Readonly<Record<string, string>> | undefined =
 		: undefined;
 
 export default (RoutePrefix: string | null): string => {
-
 	if (BakedDispatch !== undefined) {
 		return RoutePrefix === null
 			? _TierIPC

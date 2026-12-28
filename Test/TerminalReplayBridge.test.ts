@@ -19,10 +19,8 @@ import SkyEvent from "../Source/IPC/SkyEvent.js";
 const LocalPty = (
 	ChannelEvent as unknown as Record<
 		string,
-
 		Record<
 			string,
-
 			{
 				Channel: string;
 

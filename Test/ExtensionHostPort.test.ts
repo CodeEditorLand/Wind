@@ -22,7 +22,6 @@ vi.mock("../Source/Function/Install/Function/ResolveConfiguration.js", () => ({
 }));
 
 type FakePort = {
-
 	postMessage: ReturnType<typeof vi.fn>;
 
 	start: ReturnType<typeof vi.fn>;
@@ -33,7 +32,6 @@ type FakePort = {
 const Channels: { port1: FakePort; port2: object }[] = [];
 
 class FakeMessageChannel {
-
 	port1: FakePort;
 
 	port2: object = {};
@@ -62,7 +60,6 @@ function RequestFrame(
 
 	RequestID: number = 1,
 ): Uint8Array {
-
 	const MethodBytes = new TextEncoder().encode(Method);
 
 	const Frame = new Uint8Array(7 + MethodBytes.length);

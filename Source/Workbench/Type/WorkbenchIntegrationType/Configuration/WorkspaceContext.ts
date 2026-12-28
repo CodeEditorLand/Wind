@@ -3,7 +3,6 @@
  */
 
 export default interface Interface {
-
 	/** Root directory URI for the workspace */
 	readonly rootURI: string;
 

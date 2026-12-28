@@ -10,13 +10,11 @@ import type RouteAxes from "../Contract/RouteAxes.js";
 export default (
 	Route: Pick<
 		Route,
-
 		"Shell" | "Workbench" | "ExtensionHost" | "Transport" | "Compile"
 	> & {
 		readonly Axes?: RouteAxes;
 	},
 ): string[] => {
-
 	const Errors: string[] = [];
 
 	if (Route.Workbench === "Server") {

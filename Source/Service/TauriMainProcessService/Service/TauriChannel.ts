@@ -67,7 +67,6 @@ import * as MistWS from "../../MistWebSocketTransport.js";
 import { CapabilityDefault } from "@codeeditorland/common/Generated/FeatureCore/Runtime.js";
 
 export default class Class implements IChannel {
-
 	constructor(
 		private readonly ChannelName: string,
 
@@ -92,7 +91,6 @@ export default class Class implements IChannel {
 		const Abandonment: Cancellation =
 			CancellationToken === undefined
 				? {}
-
 				: { Token: CancellationToken as CancellationTokenLike };
 
 		if (FireAndForgetChannels.has(this.ChannelName)) {
@@ -152,7 +150,6 @@ export default class Class implements IChannel {
 			const Params =
 				Argument !== undefined
 					? Array.isArray(Argument)
-
 						? Argument
 						: [Argument]
 					: [];
@@ -234,7 +231,6 @@ export default class Class implements IChannel {
 				) {
 					const Raw = Result as
 						| { buffer: string | number[]; bytesRead?: number }
-
 						| number[]
 						| null
 						| undefined;
@@ -396,7 +392,6 @@ export default class Class implements IChannel {
 						// filter per-watcher/session (file changes).
 						const Mapped = SkyEventBridge.Map
 							? SkyEventBridge.Map(Payload, Argument)
-
 							: Payload;
 
 						if (Mapped !== undefined) Listener(Mapped);
@@ -430,7 +425,6 @@ export default class Class implements IChannel {
 
 										Argument,
 									)
-
 								: TauriEvent.payload;
 
 							if (Mapped !== undefined) Listener(Mapped);
@@ -439,7 +433,6 @@ export default class Class implements IChannel {
 					.then((Result) => {
 						if (typeof Result === "function") {
 							if (Disposed) Result();
-
 							else Unlisten = Result;
 						}
 					})
@@ -465,7 +458,6 @@ export default class Class implements IChannel {
 				const Params =
 					Argument !== undefined
 						? Array.isArray(Argument)
-
 							? Argument
 							: [Argument]
 						: [];
@@ -514,7 +506,6 @@ export default class Class implements IChannel {
 					.then(([VSBuffer, Result]) => {
 						const Raw = Result as
 							| { buffer: string | number[] }
-
 							| number[]
 							| null
 							| undefined;

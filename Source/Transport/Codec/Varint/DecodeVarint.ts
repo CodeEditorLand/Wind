@@ -5,7 +5,6 @@ export default (
 
 	Offset: number,
 ): [bigint, number] => {
-
 	let Result = 0n;
 
 	let Shift = 0n;

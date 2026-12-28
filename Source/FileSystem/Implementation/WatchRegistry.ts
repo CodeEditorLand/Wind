@@ -36,7 +36,6 @@ import type { ParsedPattern } from "@codeeditorland/rest/Target/Microsoft/VSCode
 
 /** Watch options recorded alongside a handle (`file:watch` options). */
 export interface WatchRegistrationOptions {
-
 	/** Whether the watcher recurses into subdirectories. */
 	readonly recursive?: boolean;
 
@@ -46,7 +45,6 @@ export interface WatchRegistrationOptions {
 
 /** One live Mountain watcher handle correlated with its watch root. */
 export interface WatchRegistration {
-
 	/** Normalized Mountain handle (`string` form). */
 	readonly handle: string;
 
@@ -65,7 +63,6 @@ export interface WatchRegistration {
 
 /** One workbench `IFileChange` (`FileChangeType`: 0 updated, 1 added, 2 deleted). */
 export interface WatchFileChange {
-
 	/** Resource URI of the changed file or directory. */
 	readonly resource: URI;
 
@@ -89,7 +86,6 @@ const GlobCache = new Map<string, ParsedPattern>();
  * Normalize a Mountain handle (`string` or finite `number`) to its registry key.
  */
 export const NormalizeWatchHandle = (Value: unknown): string | undefined => {
-
 	if (typeof Value === "string") return Value.length > 0 ? Value : undefined;
 
 	if (typeof Value === "number" && Number.isFinite(Value)) {
@@ -111,7 +107,6 @@ export const RecordWatchHandle = (
 
 	Options?: WatchRegistrationOptions,
 ): WatchRegistration | undefined => {
-
 	const Key = NormalizeWatchHandle(Handle);
 
 	if (Key === undefined) return undefined;
@@ -153,12 +148,10 @@ export const RecordWatchHandle = (
 export const ForgetWatchHandle = (
 	RegistrationOrHandle: WatchRegistration | string | number | undefined,
 ): boolean => {
-
 	if (RegistrationOrHandle === undefined) return false;
 
 	if (typeof RegistrationOrHandle === "object") {
 		if (Registry.Get(RegistrationOrHandle.handle) !== RegistrationOrHandle)
-
 			return false;
 
 		return Registry.Remove(RegistrationOrHandle.handle) !== undefined;
@@ -173,7 +166,6 @@ export const ForgetWatchHandle = (
 export const LookupWatchHandle = (
 	Handle: unknown,
 ): WatchRegistration | undefined => {
-
 	const Key = NormalizeWatchHandle(Handle);
 
 	return Key !== undefined ? Registry.Get(Key) : undefined;
@@ -188,7 +180,6 @@ export const ListWatchHandles = (): readonly WatchRegistration[] =>
 
 /** Clear all registrations and cached globs (host teardown and every new extension-host port acquire). */
 export const ResetWatchRegistry = (): void => {
-
 	Registry.Clear();
 
 	GlobCache.clear();
@@ -207,7 +198,6 @@ const IsAbsolutePath = (Path: string): boolean =>
 	/^[A-Za-z]:[\\/]/.test(Path);
 
 const NormalizeSlashes = (Value: string): string => {
-
 	let Path = Value.replace(/\\/g, "/");
 
 	const Unc = Path.startsWith("//");
@@ -221,7 +211,6 @@ const NormalizeSlashes = (Value: string): string => {
 
 /** Normalize a URI path for containment/relative-path comparisons. */
 const NormalizeURIPath = (Value: string): string => {
-
 	let Path = NormalizeSlashes(Value);
 
 	if (Path.length === 0) return "/";
@@ -236,7 +225,6 @@ const NormalizeURIPath = (Value: string): string => {
 };
 
 const JoinFSPath = (Base: string, Relative: string): string => {
-
 	return `${Base.replace(/\\/g, "/").replace(/\/+$/, "")}/${Relative.replace(/\\/g, "/").replace(/^\/+/, "")}`;
 };
 
@@ -250,7 +238,6 @@ const PathHasPrefix = (
 
 	IgnoreCase: boolean,
 ): boolean => {
-
 	const Candidate = IgnoreCase ? Path.toLowerCase() : Path;
 
 	const Base = IgnoreCase ? Root.toLowerCase() : Root;
@@ -261,7 +248,6 @@ const PathHasPrefix = (
 };
 
 const RelativeToRoot = (Path: string, Root: string): string => {
-
 	if (Path.length <= Root.length) return "";
 
 	return Path.slice(Root.endsWith("/") ? Root.length : Root.length + 1);
@@ -269,7 +255,6 @@ const RelativeToRoot = (Path: string, Root: string): string => {
 
 /** Compile a VS Code-style glob through upstream `glob.parse`. */
 const CompileGlob = (Pattern: string, IgnoreCase: boolean): ParsedPattern => {
-
 	const CacheKey = `${IgnoreCase ? "i" : "s"}:${Pattern}`;
 
 	const Cached = GlobCache.get(CacheKey);
@@ -292,7 +277,6 @@ const IsExcluded = (
 
 	IgnoreCase: boolean,
 ): boolean => {
-
 	if (RelativePath.length === 0 || Excludes.length === 0) return false;
 
 	for (const Raw of Excludes) {
@@ -308,7 +292,6 @@ const IsExcluded = (
 
 /** Build a `file:` URI for an absolute Mountain watcher path through VS Code `URI.file`. */
 const FileURIOfPath = (Path: string): URI | undefined => {
-
 	try {
 		return URI.file(Path);
 	} catch {
@@ -321,7 +304,6 @@ const FileURIOfPath = (Path: string): URI | undefined => {
 // ============================================================================
 
 const FileChangeTypeOf = (Kind: string): number | undefined => {
-
 	switch (Kind) {
 		case "change":
 		case "changed":
@@ -350,7 +332,6 @@ const IsRenameKind = (Kind: string): boolean =>
 	Kind === "moved";
 
 const ReadString = (...Values: unknown[]): string | undefined => {
-
 	for (const Value of Values) {
 		if (typeof Value === "string" && Value.length > 0) return Value;
 	}
@@ -368,7 +349,6 @@ const MapPathToResource = (
 
 	Registration: WatchRegistration,
 ): URI | undefined => {
-
 	const EventURI = FileURIOfPath(
 		IsAbsolutePath(Path)
 			? Path
@@ -406,7 +386,6 @@ const ResourceWithinRegistration = (
 
 	Registration: WatchRegistration,
 ): boolean => {
-
 	const Root = Registration.root;
 
 	if (Resource.scheme !== Root.scheme) return false;
@@ -436,7 +415,6 @@ const ResourceWithinRegistration = (
 
 /** Whether a string carries a URI scheme (not a Windows drive letter). */
 const HasURIScheme = (Value: string): boolean => {
-
 	const Colon = Value.indexOf(":");
 
 	return (
@@ -452,19 +430,16 @@ const ReviveChangeResource = (
 
 	Registration: WatchRegistration | undefined,
 ): URI | undefined => {
-
 	if (typeof Resource === "string" && Resource.length > 0) {
 		if (IsAbsolutePath(Resource) || /^[A-Za-z]:[\\/]/.test(Resource)) {
 			return Registration !== undefined
 				? MapPathToResource(Resource, Registration)
-
 				: FileURIOfPath(Resource);
 		}
 
 		if (!HasURIScheme(Resource)) {
 			return Registration !== undefined
 				? MapPathToResource(Resource, Registration)
-
 				: undefined;
 		}
 
@@ -493,7 +468,6 @@ const ReviveChangeResource = (
 const DedupeChanges = (
 	Changes: readonly WatchFileChange[],
 ): WatchFileChange[] => {
-
 	const Seen = new Set<string>();
 
 	const Unique: WatchFileChange[] = [];
@@ -521,7 +495,6 @@ export const MapWatchFileChanges = (
 
 	Scheme: string,
 ): WatchFileChange[] => {
-
 	if (!Payload || typeof Payload !== "object") return [];
 
 	const Obj = Payload as Record<string, unknown>;

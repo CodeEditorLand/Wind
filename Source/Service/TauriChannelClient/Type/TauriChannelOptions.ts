@@ -7,7 +7,6 @@ import type ChannelListen from "./ChannelListen.js";
 import type VSBufferLike from "./VSBufferLike.js";
 
 export default interface Interface {
-
 	readonly Invoke?: ChannelInvoke | undefined;
 
 	readonly Listen?: ChannelListen | undefined;

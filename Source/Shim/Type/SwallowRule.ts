@@ -5,7 +5,6 @@ import type RedirectTarget from "./RedirectTarget.js";
 import type SwallowAction from "./SwallowAction.js";
 
 export default interface Interface {
-
 	/** Regex or prefix pattern to match against method names */
 	pattern: string;
 

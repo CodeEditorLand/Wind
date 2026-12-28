@@ -11,7 +11,6 @@ import type gRPCTransportStrategy from "./gRPCTransportStrategy.js";
 import type gRPCUnaryResult from "./gRPCUnaryResult.js";
 
 export default interface Interface {
-
 	readonly Strategy: gRPCTransportStrategy;
 
 	Unary(

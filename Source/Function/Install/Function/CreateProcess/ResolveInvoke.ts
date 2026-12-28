@@ -2,9 +2,7 @@
 
 export default ():
 	| ((Command: string, Args?: Record<string, unknown>) => Promise<unknown>)
-
 	| undefined => {
-
 	if (typeof window === "undefined") return undefined;
 
 	const Host = window as any;

@@ -3,7 +3,6 @@
 import type CatalogEntry from "../Type/CatalogEntry.js";
 
 const Value: Readonly<Record<string, CatalogEntry>> = {
-
 	R1: {
 		ID: "R1",
 

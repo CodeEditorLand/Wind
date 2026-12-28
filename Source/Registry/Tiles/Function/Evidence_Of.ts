@@ -3,6 +3,5 @@
 import type Tile from "../Type/Tile.js";
 
 export default (Tile: Tile): string => {
-
 	return Tile.Evidence;
 };

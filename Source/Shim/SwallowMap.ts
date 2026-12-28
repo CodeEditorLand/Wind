@@ -23,7 +23,6 @@ import type { SwallowAction, SwallowDecision, SwallowRule } from "./Type.js";
 
 /** The generated policy rows as the rule shape this engine evaluates. */
 const GeneratedRules = (): SwallowRule[] => {
-
 	const Rules: SwallowRule[] = [];
 
 	for (const Row of DispatchGraph) {
@@ -52,7 +51,6 @@ const GeneratedRules = (): SwallowRule[] => {
 };
 
 export default class Class {
-
 	private static rules: SwallowRule[] = [];
 
 	/**

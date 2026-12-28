@@ -3,7 +3,6 @@
 import type QuickPickItemLike from "./QuickPickItemLike.js";
 
 export default interface Interface {
-
 	placeholder?: string;
 
 	title?: string;

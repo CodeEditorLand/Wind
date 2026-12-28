@@ -15,7 +15,6 @@ import type gRPCTransportStrategy from "../Transport/gRPCTransportStrategy.js";
 import type gRPCWatchEvent from "./gRPCWatchEvent.js";
 
 export default interface Interface {
-
 	readonly Strategy: gRPCTransportStrategy;
 
 	readonly Endpoint: string;

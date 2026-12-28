@@ -103,7 +103,6 @@ afterEach(() => {
 async function Load(): Promise<
 	typeof import("../Source/Function/Install/Function/ResolveConfiguration.js").default
 > {
-
 	return (
 		await import("../Source/Function/Install/Function/ResolveConfiguration.js")
 	).default;
@@ -254,7 +253,6 @@ describe("Wind ResolveConfiguration", () => {
 			if (Command === "MountainGetWorkbenchConfiguration") return {};
 
 			if (Args?.["method"] === "nativeHost:getEnvironmentPaths")
-
 				return {
 					builtinExtensionsPath: "C:\\App\\extensions",
 
@@ -341,7 +339,6 @@ describe("Wind ResolveConfiguration", () => {
 			if (Command === "MountainGetWorkbenchConfiguration") return {};
 
 			if (Args?.["method"] === "nativeHost:getEnvironmentPaths")
-
 				return {
 					builtinExtensionsPath: 7,
 

@@ -3,7 +3,6 @@
  */
 
 export default interface Interface {
-
 	/** If true, create the file if it doesn't exist */
 	readonly create: boolean;
 

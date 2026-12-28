@@ -3,7 +3,6 @@
  */
 
 export default interface Interface {
-
 	/** Private bytes held by the process. */
 	readonly private: number;
 

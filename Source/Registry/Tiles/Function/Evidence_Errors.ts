@@ -3,7 +3,6 @@
 import WindTiles from "../Value/WindTiles.js";
 
 export default (): string[] => {
-
 	return WindTiles.filter((Tile) => Tile.Evidence.trim().length === 0).map(
 		(Tile) => Tile.ID,
 	);

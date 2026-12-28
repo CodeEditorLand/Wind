@@ -86,7 +86,6 @@ describe("NodeFirst ResolveConfiguration", () => {
 			}
 
 			if (Args?.["method"] === "nativeHost:getEnvironmentPaths")
-
 				return null;
 
 			if (Args?.["method"] === "window:getZoom") return null;

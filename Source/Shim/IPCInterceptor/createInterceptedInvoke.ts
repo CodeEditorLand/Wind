@@ -25,7 +25,6 @@ export default (
 		args: Record<string, unknown>,
 	) => Promise<unknown>,
 ) => {
-
 	// Shim disabled: hand back the original function itself. Wrapping it in a
 	// new async closure per invoke allocated a wrapper and an inner callback
 	// for a call that always passed through.

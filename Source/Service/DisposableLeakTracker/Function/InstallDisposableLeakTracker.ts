@@ -16,7 +16,6 @@ import TrackDisposable from "./TrackDisposable.js";
 import type WarnLogger from "../Type/WarnLogger.js";
 
 export default (LoggerOverride?: WarnLogger | null): boolean => {
-
 	if (!IsLeakTrackingEnabled()) return false;
 
 	if (State.Installed) return true;

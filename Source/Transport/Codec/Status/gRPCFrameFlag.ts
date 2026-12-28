@@ -7,7 +7,6 @@ import {
 } from "@codeeditorland/common/Generated/TransportPolicy.js";
 
 const Value = {
-
 	/** Connect end-stream JSON frame. */
 	EndStream: GRPC_FRAME_FLAG_END_STREAM,
 

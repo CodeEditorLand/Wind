@@ -26,7 +26,6 @@ export default async (
 
 	originalInvoke: (method: string, params: unknown[]) => Promise<unknown>,
 ): Promise<unknown> => {
-
 	// Fast path: shim disabled — passthrough
 	if (!IsEnabled) {
 		return originalInvoke(method, params);

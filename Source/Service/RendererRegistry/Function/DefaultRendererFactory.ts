@@ -16,7 +16,6 @@ import { MainProcessServiceFactory } from "../../TauriChannelClient.js";
 import { TauriMainProcessService } from "../../TauriMainProcessService.js";
 
 export default (Route: Route = WindRoute): RendererFactory => {
-
 	const Selected = MainProcessServiceFactory(SelectTransport(Route));
 
 	return (_Key, _Kind, ID) => {

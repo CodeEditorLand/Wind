@@ -1,7 +1,6 @@
 /** One renderer transport selection derived from the route. */
 
 export default interface Interface {
-
 	/** The renderer transport Wind uses (or `None` when Wind is not in the path). */
 	readonly Renderer:
 		| "TauriChannel"

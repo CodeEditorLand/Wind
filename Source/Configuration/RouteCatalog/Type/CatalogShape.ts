@@ -9,7 +9,6 @@ import type {
 } from "../../Route.js";
 
 export default interface Interface {
-
 	readonly Shell: ShellValue;
 
 	readonly Workbench: WorkbenchValue;

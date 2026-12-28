@@ -31,7 +31,7 @@ map, and [DeepDive.md](./DeepDive.md) for component-level detail.
 | Host           | `Tauri` v2 (`@tauri-apps/api` `invoke`, `emit`, `listen`); browser and `Node` hosts for `ServerWS`, `WebSocketDirect` and `VinegRPCWeb`                          |
 | Wire           | `MountainIPCInvoke`, `MountainIPCReceiveMessage`, `MountainChannelFrame`, `Vine.RendererService`, `ServerWS`, [`Mist`][Mist] 🌫️ WebSocket, `sky://` Tauri events |
 | Dependencies   | `@codeeditorland/rest`, `@tauri-apps/api`, `typescript`                                                                                                          |
-| Consumed by    | [`Sky`][Sky] 🌌 via `@codeeditorland/wind`; [`Mountain`][Mountain] ⛰️ serves the routed channel prefixes and the `cocoon:request` relay                           |
+| Consumed by    | [`Sky`][Sky] 🌌 via `@codeeditorland/wind`; [`Mountain`][Mountain] ⛰️ serves the routed channel prefixes and the `cocoon:request` relay                          |
 | Route manifest | `Source/Configuration/Route.ts`, `Source/Configuration/RouteCatalog.ts` (`R1`-`R43`)                                                                             |
 | Build scripts  | `Source/prepublishOnly.sh`, `Source/Run.sh`; `Maintain Build --Variant <name>` and `Maintain Build --Profile <name>`                                             |
 
@@ -81,12 +81,13 @@ map, and [DeepDive.md](./DeepDive.md) for component-level detail.
   per-host renderer instances; `OfflineCache` names the service-worker cache
   from `__INCREMENT__`.
 - **Shim.** `SwallowMap` evaluates the generated
-  `Source/Transport/Generated/DispatchGraph.ts` `Swallow/<pattern>` policy rows; `RedirectBus` routes
-  swallowed events; `ServiceRedirects` and `QuickInputRedirect` answer the
-  swallowed families; `IPCInterceptor`, `EventInterceptor`, `AsyncProxy` and
-  `Gate` perform the interception; `NetworkProxy` is an inert module because
-  [`Rest`][Rest] ⛱️ owns the telemetry endpoint rewrite and the `vscode-file://`
-  polyfill. `TierShim` defaults to `None`.
+  `Source/Transport/Generated/DispatchGraph.ts` `Swallow/<pattern>` policy rows;
+  `RedirectBus` routes swallowed events; `ServiceRedirects` and
+  `QuickInputRedirect` answer the swallowed families; `IPCInterceptor`,
+  `EventInterceptor`, `AsyncProxy` and `Gate` perform the interception;
+  `NetworkProxy` is an inert module because [`Rest`][Rest] ⛱️ owns the telemetry
+  endpoint rewrite and the `vscode-file://` polyfill. `TierShim` defaults to
+  `None`.
 - **Registry and export.** `Source/Registry/Tiles.ts` holds the bridge tile rows
   (`Native`, `Relay`, `Discard`, `Upstream`) and the `Known` / `Handle` /
   `Evidence_Of` / `Evidence_Errors` / `Path_Errors` registry. `Source/Export.ts`
@@ -204,7 +205,7 @@ Boundary is audited by `Maintain::Boundary` (`MaintainBoundary` /
 
 ## Shim Compatibility 🛡️
 
-| 🟠 Low-Level Shim                                        | 🔵 Coverage Shim                                                |
+| 🟠 Low-Level Shim                                       | 🔵 Coverage Shim                                               |
 | ------------------------------------------------------- | -------------------------------------------------------------- |
 | Tier: `TierShim=Own` or `TierShim=Preempt`              | Tier: `TierShim=Proxy` or `TierShim=Replace`                   |
 | `EventInterceptor` prototype hooks (`addEventListener`) | Service routing and audit through `SwallowMap` / `RedirectBus` |

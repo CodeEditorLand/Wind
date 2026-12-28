@@ -9,7 +9,6 @@ import InjectedValue from "./InjectedValue.js";
 import { MountainGRPC_DefaultPort } from "@codeeditorland/common/Generated/Endpoint.js";
 
 export default (): string => {
-
 	const Full =
 		InjectedValue("__LAND_GRPC_ENDPOINT__") ??
 		HostgRPCValue("gRPCEndpoint") ??

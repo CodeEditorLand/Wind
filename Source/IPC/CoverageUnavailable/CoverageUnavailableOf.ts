@@ -5,7 +5,6 @@ import CoverageUnavailableError from "./CoverageUnavailableError.js";
 import ParseCoverageUnavailable from "./ParseCoverageUnavailable.js";
 
 export default (Cause: unknown): CoverageUnavailableError | null => {
-
 	if (Cause instanceof CoverageUnavailableError) return Cause;
 
 	const Message =

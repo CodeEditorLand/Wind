@@ -45,10 +45,8 @@ const LandRoot = path.resolve(
 const Invoke = vi.fn();
 
 async function LoadService(Tiers: Record<string, string>): Promise<{
-
 	TauriMainProcessService: typeof import("../Source/Service/TauriMainProcessService.js").TauriMainProcessService;
 }> {
-
 	(globalThis as any).__LandTiers = Tiers;
 
 	vi.resetModules();
@@ -61,7 +59,6 @@ async function LoadService(Tiers: Record<string, string>): Promise<{
 
 /** Methods sent to `MountainIPCInvoke`, in call order. */
 function Methods(): unknown[] {
-
 	return Invoke.mock.calls.map(([, Args]: any[]) => Args?.["method"]);
 }
 
@@ -97,7 +94,6 @@ describe("NodeFirst Mountain-owned native routing", () => {
 			const At = Trimmed.indexOf("=");
 
 			if (At > 0)
-
 				Rows[Trimmed.slice(0, At).trim()] = Trimmed.slice(
 					At + 1,
 				).trim();
@@ -135,19 +131,15 @@ describe("NodeFirst Mountain-owned native routing", () => {
 			if (Args?.["method"] === "cocoon:request") return null;
 
 			if (Args?.["method"] === "nativeHost:getEnvironmentPaths")
-
 				return Paths;
 
 			if (Args?.["method"] === "nativeHost:showMessageBox")
-
 				return Message;
 
 			if (Args?.["method"] === "nativeHost:getOSProperties")
-
 				return OSProperties;
 
 			if (Args?.["method"] === "nativeHost:getOSColorScheme")
-
 				return ColorScheme;
 
 			return undefined;
@@ -227,7 +219,6 @@ describe("NodeFirst Mountain-owned native routing", () => {
 			if (Args?.["method"] === "dialog:showOpenDialog") return ["/x"];
 
 			if (Args?.["method"] === "nativeDialog:showOpenDialog")
-
 				return ["/y"];
 
 			if (Args?.["method"] === "cocoon:request") return null;

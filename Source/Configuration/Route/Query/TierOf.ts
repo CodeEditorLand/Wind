@@ -3,6 +3,5 @@
 import type Route from "../Contract/Route.js";
 
 export default (Route: Route, Name: string): string | undefined => {
-
 	return Route.Tiers[Name];
 };

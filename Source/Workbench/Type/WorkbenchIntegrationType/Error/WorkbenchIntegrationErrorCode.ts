@@ -3,7 +3,6 @@
  */
 
 enum Enum {
-
 	/** Workbench did not initialize within timeout */
 	InitTimeout = "InitTimeout",
 

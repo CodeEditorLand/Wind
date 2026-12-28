@@ -41,14 +41,14 @@ onto `Tauri`:
 
 ## Overview 📋
 
-| Attribute         | Value                                                                                                                                                                                                                                                                                                                                        |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Language          | `TypeScript`                                                                                                                                                                                                                                                                                                                                 |
-| Host              | `Tauri` v2 (`@tauri-apps/api` `invoke`, `emit`, `listen`); browser and `Node` hosts for `ServerWS`, `WebSocketDirect` and `VinegRPCWeb`                                                                                                                                                                                                      |
-| Wire              | `MountainIPCInvoke`, `MountainIPCReceiveMessage`, `MountainChannelFrame`, `Vine.RendererService`, `ServerWS`, [`Mist`][Mist] 🌫️ WebSocket, `sky://` Tauri events                                                                                                                                                                             |
-| Dependencies      | `@codeeditorland/rest`, `@tauri-apps/api`, `typescript`                                                                                                                                                                                                                                                                                      |
-| Consumed by       | [`Sky`][Sky] 🌌 via `@codeeditorland/wind`; [`Mountain`][Mountain] ⛰️ serves the routed channel prefixes and the `cocoon:request` relay                                                                                                                                                                                                       |
-| Route manifest    | `Source/Configuration/Route.ts`, `Source/Configuration/RouteCatalog.ts` (`R1`-`R43`)                                                                                                                                                                                                                                                         |
+| Attribute         | Value                                                                                                                                                                                                                                                                                                    |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Language          | `TypeScript`                                                                                                                                                                                                                                                                                             |
+| Host              | `Tauri` v2 (`@tauri-apps/api` `invoke`, `emit`, `listen`); browser and `Node` hosts for `ServerWS`, `WebSocketDirect` and `VinegRPCWeb`                                                                                                                                                                  |
+| Wire              | `MountainIPCInvoke`, `MountainIPCReceiveMessage`, `MountainChannelFrame`, `Vine.RendererService`, `ServerWS`, [`Mist`][Mist] 🌫️ WebSocket, `sky://` Tauri events                                                                                                                                         |
+| Dependencies      | `@codeeditorland/rest`, `@tauri-apps/api`, `typescript`                                                                                                                                                                                                                                                  |
+| Consumed by       | [`Sky`][Sky] 🌌 via `@codeeditorland/wind`; [`Mountain`][Mountain] ⛰️ serves the routed channel prefixes and the `cocoon:request` relay                                                                                                                                                                  |
+| Route manifest    | `Source/Configuration/Route.ts`, `Source/Configuration/RouteCatalog.ts` (`R1`-`R43`)                                                                                                                                                                                                                     |
 | Generated mirrors | `Source/IPC/Channel.ts`, `Source/IPC/ChannelRouteMap.ts`, `Source/IPC/ChannelStubMap.ts`, `Source/IPC/SkyEvent.ts`, `Source/IPC/Generated/ChannelEvent.ts`, `Source/Configuration/Defines.ts`, `Source/Utility/Tier.ts`, `Source/Service/Generated/IPCStat.ts`, `Source/Transport/Generated/Manifest.ts` |
 
 ---
@@ -125,9 +125,9 @@ graph TB
 | Workbench → `Preload`                 | `window.vscode` + `land-preload-ready`                   | Expose the preload globals before the workbench boots       |
 | `Preload` → [`Mountain`][Mountain] ⛰️ | Tauri `invoke("MountainIPCInvoke")`                      | Channel calls, configuration fetch                          |
 | [`Mountain`][Mountain] ⛰️ → Workbench | Tauri `emit("sky://...")` + `ChannelEventBridge`         | Configuration, extensions, debug and decoration events      |
-| Service → [`Cocoon`][Cocoon] 🦋        | `cocoon:request` relay (`Node` / `NodeDeferred` tiers)   | Extension-host namespaces and workspace state               |
+| Service → [`Cocoon`][Cocoon] 🦋       | `cocoon:request` relay (`Node` / `NodeDeferred` tiers)   | Extension-host namespaces and workspace state               |
 | Service → [`Mist`][Mist] 🌫️           | `MistWebSocketTransport` WebSocket                       | `WebSocket` tier calls to the [Mist][Mist] peer             |
-| Service → [`Vine`][Vine] 🌿            | `gRPCChannelClient` (`Vine.RendererService`)             | `VinegRPC` and `VinegRPCWeb` renderer routes                |
+| Service → [`Vine`][Vine] 🌿           | `gRPCChannelClient` (`Vine.RendererService`)             | `VinegRPC` and `VinegRPCWeb` renderer routes                |
 | Workbench → [`Mountain`][Mountain] ⛰️ | `TauriChannelClient` (`MountainChannelFrame`)            | R5 vanilla workbench IPC binary framing                     |
 | Workbench → `Node` server             | `ServerWebSocketClient` (`ServerWS`)                     | `ServerWS` routes where the vanilla workbench owns the wire |
 | Service → `RenderDevLog`              | Tauri `invoke("RenderDevLog")`, 20 entries per 100 ms    | Dev-log sink for channel and preload diagnostics            |
@@ -397,8 +397,8 @@ catalog).
   `Maintain Codegen <Operation> --Check`: `Source/IPC/Channel.ts`,
   `Source/IPC/ChannelRouteMap.ts`, `Source/IPC/ChannelStubMap.ts`,
   `Source/IPC/SkyEvent.ts`, `Source/IPC/Generated/ChannelEvent.ts`,
-  `Source/Configuration/Defines.ts`,
-  `Source/Utility/Tier.ts`, `Source/Service/Generated/IPCStat.ts` and
+  `Source/Configuration/Defines.ts`, `Source/Utility/Tier.ts`,
+  `Source/Service/Generated/IPCStat.ts` and
   `Source/Transport/Generated/Manifest.ts`. `Configuration/` is compiled output
   from `Source/Configuration/`.
 
@@ -420,9 +420,10 @@ is `Level !== "None"`, `IsProxy` is `Proxy`, `IsReplace` covers
 `Preempt`. `TierShim` defaults to `None`; a `None` build folds `IsEnabled` to
 `false` and dead-code-eliminates the shim modules.
 
-- `SwallowMap` evaluates the generated `Source/Transport/Generated/DispatchGraph.ts`
-  `Swallow/<pattern>` policy rows (first match wins; a pattern starting with `^` or containing
-  `.*` is a regex, otherwise a prefix) and defaults to `PASSTHROUGH`/`None`.
+- `SwallowMap` evaluates the generated
+  `Source/Transport/Generated/DispatchGraph.ts` `Swallow/<pattern>` policy rows
+  (first match wins; a pattern starting with `^` or containing `.*` is a regex,
+  otherwise a prefix) and defaults to `PASSTHROUGH`/`None`.
 - `RedirectBus` registers handlers and routes a swallowed event to the first
   matching pattern. `ServiceRedirects` forwards swallowed `configuration:*`,
   `keybinding:*`, `notification:*`, `product:*`, `extensionGallery:*` and

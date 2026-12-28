@@ -7,7 +7,6 @@ import type CatalogStatus from "./CatalogStatus.js";
 import type { RouteAxes } from "../../Route.js";
 
 export default interface Interface {
-
 	readonly ID: string;
 
 	readonly Title: string;

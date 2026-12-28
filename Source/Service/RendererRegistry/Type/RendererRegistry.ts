@@ -5,7 +5,6 @@ import type RendererService from "./RendererService.js";
 import type { RendererPlanType, Route } from "../../../Configuration/Route.js";
 
 export default interface Interface {
-
 	/** Return the cached service for `WindowID`, creating it on first use. */
 	ForWindow(WindowID: number | string): RendererService;
 

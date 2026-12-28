@@ -7,7 +7,6 @@ import _DevLogForward from "./_DevLogForward.js";
 declare const __DEV__: boolean | undefined;
 
 export default (Channel: string, Method: string): void => {
-
 	try {
 		if (!(typeof __DEV__ !== "undefined" && __DEV__)) return;
 

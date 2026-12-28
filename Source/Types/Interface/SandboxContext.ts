@@ -20,7 +20,6 @@ import type ISandboxConfiguration from "./ISandboxConfiguration/ISandboxConfigur
  * Sandbox context exposing the host configuration payload.
  */
 export default interface Interface {
-
 	/** Resolve the sandbox configuration, reusing the cached copy when present. */
 	readonly configuration: () => Promise<ISandboxConfiguration>;
 

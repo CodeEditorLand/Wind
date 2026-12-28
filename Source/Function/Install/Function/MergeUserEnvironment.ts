@@ -24,7 +24,6 @@ export default (
 
 	IsWindowsHost: boolean,
 ): Record<string, string> => {
-
 	const Merged: Record<string, string> = { ...DefaultEnvironment };
 
 	if (!HostEnvironment) return Merged;

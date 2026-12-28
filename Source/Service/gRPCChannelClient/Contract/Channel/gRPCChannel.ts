@@ -3,7 +3,6 @@
 import type gRPCChannelEvent from "./gRPCChannelEvent.js";
 
 export default interface Interface {
-
 	call<T>(
 		Command: string,
 

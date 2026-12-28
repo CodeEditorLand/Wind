@@ -10,7 +10,6 @@ export default async <T>(
 
 	MethodName: () => Promise<T>,
 ): Promise<T> => {
-
 	if (!(typeof __DEV__ !== "undefined" && __DEV__)) {
 		return MethodName();
 	}

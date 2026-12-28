@@ -17,7 +17,6 @@ export default async (
 
 	ScriptURL = "/sw.js",
 ): Promise<unknown | null> => {
-
 	if (!IsOffline(Route)) return null;
 
 	const Container = (

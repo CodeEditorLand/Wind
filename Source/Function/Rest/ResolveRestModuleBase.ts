@@ -26,13 +26,11 @@
 
 /** Return `Value` without trailing slashes. */
 function TrimBase(Value: string): string {
-
 	return Value.replace(/\/+$/, "");
 }
 
 /** The module-relative repository base, or the plain relative fallback. */
 function RepositoryBase(): string {
-
 	const Relative = "../../../../Rest/Target/Microsoft/VSCode/out/vs/base";
 
 	try {
@@ -50,7 +48,6 @@ function RepositoryBase(): string {
 
 /** Resolve the runtime base for Rest's compiled `out/vs/base` modules. */
 export default function ResolveRestModuleBase(ExplicitBase?: string): string {
-
 	if (typeof ExplicitBase === "string" && ExplicitBase.length > 0) {
 		return TrimBase(ExplicitBase);
 	}

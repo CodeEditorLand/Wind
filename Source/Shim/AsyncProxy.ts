@@ -41,7 +41,6 @@ type AnyCallback = (...args: any[]) => void;
  * intervals and the animation-frame/idle pairs.
  */
 const Originals = {
-
 	cancelAnimationFrame: globalThis.cancelAnimationFrame?.bind(globalThis),
 
 	cancelIdleCallback: (globalThis as Record<string, unknown>)[
@@ -52,7 +51,6 @@ const Originals = {
 					cancelIdleCallback: typeof globalThis.cancelIdleCallback;
 				}
 			).cancelIdleCallback.bind(globalThis)
-
 		: undefined,
 
 	clearInterval: globalThis.clearInterval.bind(globalThis),
@@ -69,7 +67,6 @@ const Originals = {
 					requestIdleCallback: typeof globalThis.requestIdleCallback;
 				}
 			).requestIdleCallback.bind(globalThis)
-
 		: undefined,
 
 	setInterval: globalThis.setInterval.bind(globalThis),
@@ -102,7 +99,6 @@ const HostEvaluatesStringTimers: boolean = (() => {
 
 /** Pending timeouts waiting to be dispatched as a batch */
 const PendingTimeouts: Array<{
-
 	callback: AnyCallback;
 
 	args: unknown[];
@@ -125,7 +121,6 @@ let NextHandle = 1;
 
 /** Dispatch every queued zero-delay timeout and clear the queue. */
 function flushBatch(): void {
-
 	BatchScheduled = false;
 
 	// Snapshot and clear pending timeouts
@@ -143,7 +138,6 @@ function flushBatch(): void {
 
 /** Schedule one `flushBatch` call on the next macrotask if none is pending. */
 function scheduleBatch(): void {
-
 	if (BatchScheduled) return;
 
 	BatchScheduled = true;
@@ -158,7 +152,6 @@ function scheduleBatch(): void {
 
 /** Build the replacement `setTimeout` that batches zero-delay callbacks. */
 function createProxySetTimeout(): typeof Originals.setTimeout {
-
 	return function proxySetTimeout(
 		callback: ((...args: any[]) => void) | string,
 
@@ -189,7 +182,6 @@ function createProxySetTimeout(): typeof Originals.setTimeout {
 							// Swallow eval errors
 						}
 					}
-
 				: callback;
 
 		// If delay is 0 (or not specified), batch into next macrotask
@@ -224,7 +216,6 @@ function createProxySetTimeout(): typeof Originals.setTimeout {
 
 /** Build the replacement `setInterval` that tracks synthetic handles. */
 function createProxySetInterval(): typeof Originals.setInterval {
-
 	return function proxySetInterval(
 		callback: ((...args: any[]) => void) | string,
 
@@ -287,7 +278,6 @@ function createProxySetInterval(): typeof Originals.setInterval {
 
 /** Build the replacement `clearTimeout` that drops a queued synthetic handle or forwards to the original. */
 function createProxyClearTimeout(): typeof Originals.clearTimeout {
-
 	return function proxyClearTimeout(handle?: number): void {
 		if (handle === undefined) return;
 
@@ -309,7 +299,6 @@ function createProxyClearTimeout(): typeof Originals.clearTimeout {
 
 /** Build the replacement `clearInterval` that maps synthetic handles back to real ones. */
 function createProxyClearInterval(): typeof Originals.clearInterval {
-
 	return function proxyClearInterval(handle?: number): void {
 		if (handle === undefined) return;
 
@@ -337,7 +326,6 @@ function createProxyClearInterval(): typeof Originals.clearInterval {
 
 /** Build a passthrough `requestAnimationFrame` wrapper, returning `0` when the host lacks one. */
 function createProxyRequestAnimationFrame(): typeof Originals.requestAnimationFrame {
-
 	return function proxyRequestAnimationFrame(
 		callback: FrameRequestCallback,
 	): number {
@@ -349,7 +337,6 @@ function createProxyRequestAnimationFrame(): typeof Originals.requestAnimationFr
 
 /** Build a passthrough `cancelAnimationFrame` wrapper. */
 function createProxyCancelAnimationFrame(): typeof Originals.cancelAnimationFrame {
-
 	return function proxyCancelAnimationFrame(handle: number): void {
 		if (Originals.cancelAnimationFrame) {
 			Originals.cancelAnimationFrame(handle);
@@ -363,7 +350,6 @@ function createProxyCancelAnimationFrame(): typeof Originals.cancelAnimationFram
 
 /** Build a passthrough `requestIdleCallback` wrapper, returning `0` when the host lacks one. */
 function createProxyRequestIdleCallback(): typeof Originals.requestIdleCallback {
-
 	return function proxyRequestIdleCallback(
 		callback: IdleRequestCallback,
 
@@ -377,7 +363,6 @@ function createProxyRequestIdleCallback(): typeof Originals.requestIdleCallback 
 
 /** Build a passthrough `cancelIdleCallback` wrapper. */
 function createProxyCancelIdleCallback(): typeof Originals.cancelIdleCallback {
-
 	return function proxyCancelIdleCallback(handle: number): void {
 		if (Originals.cancelIdleCallback) {
 			Originals.cancelIdleCallback(handle);
@@ -397,7 +382,6 @@ function createProxyCancelIdleCallback(): typeof Originals.cancelIdleCallback {
  * Returns immediately when the shim is disabled.
  */
 export default (): void => {
-
 	if (!IsEnabled) return;
 
 	// Replace globals with proxy wrappers

@@ -3,7 +3,6 @@
 import type CoverageUnavailableReport from "./CoverageUnavailableReport.js";
 
 export default (Message: string): CoverageUnavailableReport | null => {
-
 	const Start = Message.indexOf("IPC coverage unavailable: ");
 
 	if (Start < 0) return null;

@@ -7,7 +7,6 @@ import {
 } from "@codeeditorland/common/Target/Function/Clock.js";
 
 const Value = {
-
 	ParseWarnCount: 0,
 
 	ParseWarnStart: -1,

@@ -36,7 +36,6 @@ export default async <T>(
 
 	OnAbandon: (Reason: string) => void,
 ): Promise<T> => {
-
 	if (
 		Options.Signal === undefined &&
 		Options.Token === undefined &&

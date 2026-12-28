@@ -17,7 +17,6 @@ import SwallowMap from "../../../Shim/SwallowMap.js";
 import type { MountainDispatch } from "../../../Transport/MountainDispatch.js";
 
 export default class Class {
-
 	declare readonly _serviceBrand: undefined;
 
 	/** Channels created by `getChannel`, keyed by name. */

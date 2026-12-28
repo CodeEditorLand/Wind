@@ -1,7 +1,6 @@
 /** Structural `IChannel` returned by the vanilla `ChannelClient`. */
 
 export default interface Interface {
-
 	call<T>(
 		Command: string,
 

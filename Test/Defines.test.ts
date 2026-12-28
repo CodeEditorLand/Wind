@@ -31,7 +31,6 @@ import {
 } from "../Source/Configuration/Defines.js";
 
 const Defaults = {
-
 	__DEV__: "false",
 
 	__INCREMENT__: '"PRODUCTION-Unversioned"',

@@ -85,7 +85,6 @@ let IntegrationClock: Clock = SystemClock;
 export const SetWorkbenchIntegrationClock = (
 	Clock: Clock = SystemClock,
 ): void => {
-
 	IntegrationClock = Clock;
 };
 
@@ -104,7 +103,6 @@ const DUPLICATE_EVENT_WINDOW_MS = 100;
  * VSCode workspace API interface (simplified for browser workbench)
  */
 interface VSCodeWorkspace {
-
 	/**
 	 * Get the workspace root folder
 	 */
@@ -120,7 +118,6 @@ interface VSCodeWorkspace {
  * VSCode workspace folder interface
  */
 interface VSCodeWorkSpaceFolder {
-
 	/** URI of the workspace folder */
 	readonly uri: string;
 
@@ -135,7 +132,6 @@ interface VSCodeWorkSpaceFolder {
  * VSCode file system provider API (if accessible)
  */
 interface VSCodeFileSystemProvider {
-
 	/**
 	 * Read file contents
 	 */
@@ -216,7 +212,6 @@ interface VSCodeFileSystemProvider {
  * VSCode API interface (window.vscode)
  */
 interface VSCodeAPI {
-
 	/** Workspace API */
 	readonly workspace?: VSCodeWorkspace;
 
@@ -250,7 +245,6 @@ const toWorkbenchError = (
 
 	code: WorkbenchIntegrationErrorCode,
 ): WorkbenchIntegrationError => {
-
 	if (error instanceof WorkbenchIntegrationError) {
 		return error;
 	}
@@ -270,7 +264,6 @@ const toWorkbenchError = (
  * Check if VSCode API is available
  */
 const isVSCodeAvailable = (): boolean => {
-
 	return (
 		typeof window !== "undefined" &&
 		typeof (window as unknown as { vscode?: VSCodeAPI }).vscode !==
@@ -282,7 +275,6 @@ const isVSCodeAvailable = (): boolean => {
  * Check if Monaco editor is available
  */
 const isMonacoAvailable = (): boolean => {
-
 	return (
 		typeof window !== "undefined" &&
 		typeof (window as unknown as { monaco?: unknown }).monaco !==
@@ -294,7 +286,6 @@ const isMonacoAvailable = (): boolean => {
  * Get VSCode API
  */
 const getVSCodeAPI = (): VSCodeAPI | undefined => {
-
 	if (typeof window === "undefined") {
 		return undefined;
 	}
@@ -310,7 +301,6 @@ const getVSCodeAPI = (): VSCodeAPI | undefined => {
  * `unregisterProvider`, so overriding a default removes it from that map.
  */
 interface WorkbenchFileServiceLike {
-
 	readonly provider?: Map<string, unknown>;
 
 	readonly registerProvider?: (
@@ -324,7 +314,6 @@ interface WorkbenchFileServiceLike {
 
 /** Reads the workbench `IFileService` from the exposed `__CEL_SERVICES__` bag. */
 const getWorkbenchFileService = (): WorkbenchFileServiceLike | undefined => {
-
 	try {
 		const Global = globalThis as {
 			__CEL_SERVICES__?: Record<string, unknown>;
@@ -364,7 +353,6 @@ const getRegisteredProvider = (
 
 	scheme: string,
 ): unknown => {
-
 	try {
 		if (typeof FileService.getProvider === "function") {
 			return FileService.getProvider(scheme);
@@ -386,7 +374,6 @@ const takeRegisteredProvider = (
 
 	scheme: string,
 ): unknown => {
-
 	const Existing = getRegisteredProvider(FileService, scheme);
 
 	if (Existing === undefined) return undefined;
@@ -416,7 +403,6 @@ const SubscribeFileChanges = (
 
 	Listener: (Changes: readonly WorkbenchFileChange[]) => void,
 ): IDisposable => {
-
 	let Disposed = false;
 
 	let Unlisten: (() => void) | undefined;
@@ -489,7 +475,6 @@ const SubscribeFileChanges = (
 				.then((Stop) => {
 					if (typeof Stop === "function") {
 						if (Disposed) (Stop as () => void)();
-
 						else Unlisten = Stop as () => void;
 					}
 				})
@@ -555,7 +540,6 @@ const createWorkbenchFileSystemProvider = (
 
 	Scheme: string,
 ): Record<string, unknown> => {
-
 	const URIText = (Resource: unknown): string =>
 		typeof Resource === "string"
 			? Resource
@@ -568,7 +552,6 @@ const createWorkbenchFileSystemProvider = (
 		if (Content instanceof Uint8Array) return Content;
 
 		const BufferValue = (Content as { buffer?: unknown } | undefined)
-
 			?.buffer;
 
 		if (BufferValue instanceof Uint8Array) return BufferValue;
@@ -665,7 +648,6 @@ const pollUntil = (
 
 	interval: number = DEFAULT_POLL_INTERVAL,
 ): Promise<void> => {
-
 	if (condition()) return Promise.resolve();
 
 	return new Promise<void>((Resolve, Reject) => {
@@ -727,7 +709,6 @@ const pollUntil = (
  * queue-backed stream.
  */
 const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
-
 	let currentState: WorkbenchInitState = {
 		lastUpdated: IntegrationClock.WallMillis(),
 
@@ -1014,7 +995,6 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 						);
 
 						if (Index >= 0)
-
 							removedDefaultProviders.splice(Index, 1);
 					} catch {
 						/* default cannot be restored; reported below */
