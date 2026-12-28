@@ -25,6 +25,10 @@
  *   (case-insensitive key), a truthy `?Smoke=` query, or truthy
  *   `localStorage.Smoke` emits top-level `"enable-smoke-test-driver": true`; a
  *   falsy value leaves the key absent.
+ * - `Windows host Path replaces the fallback PATH`: a host-reported `Path`
+ *   collapses the default `PATH` entry (one `Path` key, never both spellings),
+ *   and the degraded Windows fallback `PATH` includes the Windows PowerShell
+ *   directory so `powershell` still resolves without a host environment.
  * - `MUST` fail on any violation; no silent skip.
  *
  * ## Limits
@@ -338,5 +342,146 @@ describe("Wind ResolveConfiguration", () => {
 		const Config: any = await (await Load())();
 
 		expect(Config["enable-smoke-test-driver"]).toBeUndefined();
+	});
+
+	it("Tauri mode emits a multi-root workspace identifier from the ?workspace file URI", async () => {
+		globalThis.fetch = vi.fn(async () => ({
+			ok: false,
+			status: 404,
+		})) as unknown as typeof fetch;
+
+		const WorkspaceURI = "file:///D:/work/smoketest.code-workspace";
+
+		const Search = `?workspace=${encodeURIComponent(WorkspaceURI)}`;
+
+		const Invoke = vi.fn(async () => ({
+			homeDir: "/home",
+			logsPath: "/logs",
+			tmpDir: "/tmp",
+			userDataDir: "/ud",
+		}));
+
+		(globalThis as any).window = {
+			__TAURI__: { core: { invoke: Invoke } },
+			location: { href: `http://localhost/${Search}`, search: Search },
+		};
+
+		const Config: any = await (await Load())();
+
+		expect(Config.workspace).toBeDefined();
+
+		expect(Config.workspace.uri).toBeUndefined();
+
+		expect(Config.workspace.configPath).toEqual({
+			authority: "",
+			path: "/D:/work/smoketest.code-workspace",
+			scheme: "file",
+		});
+
+		expect(typeof Config.workspace.id).toBe("string");
+
+		expect(Config.workspace.id.length).toBeGreaterThan(0);
+
+		expect(Config.folderUri).toBeUndefined();
+
+		expect(Config.isInitialStartup).toBe(false);
+	});
+
+	it("Tauri mode prefers a ?workspace file over a ?folder and accepts a native workspace path", async () => {
+		globalThis.fetch = vi.fn(async () => ({
+			ok: false,
+			status: 404,
+		})) as unknown as typeof fetch;
+
+		const Search =
+			"?folder=%2Fwork%2Fother&workspace=" +
+			encodeURIComponent("D:\\work\\smoketest.code-workspace");
+
+		const Invoke = vi.fn(async () => ({
+			homeDir: "/home",
+			logsPath: "/logs",
+			tmpDir: "/tmp",
+			userDataDir: "/ud",
+		}));
+
+		(globalThis as any).window = {
+			__TAURI__: { core: { invoke: Invoke } },
+			location: { href: `http://localhost/${Search}`, search: Search },
+		};
+
+		const Config: any = await (await Load())();
+
+		expect(Config.workspace.configPath).toEqual({
+			authority: "",
+			path: "/D:/work/smoketest.code-workspace",
+			scheme: "file",
+		});
+
+		expect(Config.workspace.uri).toBeUndefined();
+
+		expect(Config.isInitialStartup).toBe(false);
+	});
+
+	it("host Path replaces the fallback PATH on Windows without leaving both keys", async () => {
+		globalThis.fetch = vi.fn(async () => ({
+			ok: false,
+			status: 404,
+		})) as unknown as typeof fetch;
+
+		const HostPath =
+			"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0;C:\\Windows\\System32;C:\\Windows";
+
+		const Invoke = vi.fn(async (Command: string) =>
+			Command === "MountainGetWorkbenchConfiguration"
+				? {
+						platform: "win32",
+						userEnv: {
+							Path: HostPath,
+							USERPROFILE: "C:\\Users\\tester",
+						},
+					}
+				: {},
+		);
+
+		(globalThis as any).window = {
+			__TAURI__: { core: { invoke: Invoke } },
+			location: { href: "http://localhost/", search: "" },
+		};
+
+		const Config: any = await (await Load())();
+
+		expect(Config.userEnv.Path).toBe(HostPath);
+		expect(Config.userEnv.PATH).toBeUndefined();
+		expect(Config.userEnv.USERPROFILE).toBe("C:\\Users\\tester");
+		expect(
+			Object.keys(Config.userEnv).filter(
+				(Key) => Key.toLowerCase() === "path",
+			),
+		).toEqual(["Path"]);
+	});
+
+	it("Windows fallback PATH includes WindowsPowerShell when the host reports no environment", async () => {
+		globalThis.fetch = vi.fn(async () => ({
+			ok: false,
+			status: 404,
+		})) as unknown as typeof fetch;
+
+		const Invoke = vi.fn(async (Command: string) =>
+			Command === "MountainGetWorkbenchConfiguration"
+				? { platform: "win32" }
+				: {},
+		);
+
+		(globalThis as any).window = {
+			__TAURI__: { core: { invoke: Invoke } },
+			location: { href: "http://localhost/", search: "" },
+		};
+
+		const Config: any = await (await Load())();
+
+		expect(String(Config.userEnv.PATH)).toContain(
+			"C:\\Windows\\System32\\WindowsPowerShell\\v1.0",
+		);
+		expect(Config.userEnv.Path).toBeUndefined();
 	});
 });

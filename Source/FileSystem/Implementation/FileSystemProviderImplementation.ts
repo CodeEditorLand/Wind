@@ -20,6 +20,8 @@
  * - `watch` lets synchronous URI/path validation errors propagate so the service maps them to a `FileSystemProviderError`; a rejected `WATCH` promise is swallowed (no unhandled rejection) and the returned disposable becomes a no-op because there is no handle to unwatch. Disposing before the handle resolves still sends `UNWATCH` when the token arrives but records no registry metadata, and disposing twice is idempotent.
  */
 
+import DecodeBase64 from "@codeeditorland/common/Target/Function/DecodeBase64.js";
+
 import { invoke as TauriInvoke } from "@tauri-apps/api/core";
 
 import FileExistsError from "../Error/FileSystemProviderError/Class/FileExistsError.js";
@@ -208,7 +210,9 @@ function decodeReadResult(result: unknown, source: string): Uint8Array {
 		const Raw = (result as { buffer?: unknown }).buffer;
 
 		if (typeof Raw === "string") {
-			return new Uint8Array(Buffer.from(Raw, "base64"));
+			const Decoded = DecodeBase64(Raw);
+
+			if (Decoded) return Decoded;
 		}
 
 		if (Raw instanceof Uint8Array) {

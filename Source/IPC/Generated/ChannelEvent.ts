@@ -28,7 +28,8 @@ export const ChannelEventRows: Readonly<
 		"onProcessData": { "Channel": "sky://terminal/data" },
 		"onProcessExit": { "Channel": "sky://terminal/exit" },
 		"onProcessReady": { "Channel": "sky://terminal/create" },
-		"onDidChangeProperty": { "Channel": "sky://terminal/property-changed" }
+		"onDidChangeProperty": { "Channel": "sky://terminal/property-changed" },
+		"onProcessReplay": { "Channel": "sky://terminal/replay" }
 	},
 	"storage": { "onDidChangeStorage": { "Channel": "sky://storage/changed" } },
 	"terminal": {

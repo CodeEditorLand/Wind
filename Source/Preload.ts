@@ -27,6 +27,8 @@ import IPCChannel from "./IPC/Channel.js";
 
 import AcquireExtensionHostPort from "./Function/MessagePort/AcquireExtensionHostPort.js";
 
+import { DetectPlatform } from "./Function/Install/Function/Platform.js";
+
 import {
 	GetPathForFile,
 	InstallPathForFileListener,
@@ -244,19 +246,6 @@ const webFrame = {
 // from. Until the configuration promise resolves the object exposes the
 // values the browser can observe on its own (platform from `navigator`,
 // chrome from the user agent); nothing is a hardcoded constant.
-
-/** Map `navigator.platform` to a Node platform name (`win32`, `darwin`, `linux` or `unknown`). */
-const DetectPlatform = (): string => {
-	const Raw = (navigator.platform || "").toLowerCase();
-
-	if (Raw.includes("win")) return "win32";
-
-	if (Raw.includes("mac")) return "darwin";
-
-	if (Raw.includes("linux")) return "linux";
-
-	return "unknown";
-};
 
 /** Process surface seeded from browser-observable values until the host configuration resolves. */
 const process = {

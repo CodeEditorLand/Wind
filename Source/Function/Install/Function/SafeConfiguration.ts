@@ -80,6 +80,11 @@ export default (): ISandboxConfiguration => {
 
 	const IsWindows = Platform === "win32";
 
+	// Keep the degraded configuration aligned with upstream
+	// `AbstractNativeEnvironmentService.extensionsPath`, which reads
+	// `this.args['extensions-dir']` rather than `options.extensionsPath`.
+	const FallbackExtensionsPath = `${FallbackUserDataDir}/extensions`;
+
 	return {
 		accessibilitySupport: false,
 
@@ -97,7 +102,9 @@ export default (): ISandboxConfiguration => {
 
 		colorScheme: { dark: true, highContrast: false },
 
-		extensionsPath: `${FallbackUserDataDir}/extensions`,
+		extensionsPath: FallbackExtensionsPath,
+
+		"extensions-dir": FallbackExtensionsPath,
 
 		filesToDiff: undefined,
 
@@ -167,7 +174,7 @@ export default (): ISandboxConfiguration => {
 			HOME: "/",
 
 			PATH: IsWindows
-				? "C:\\Windows\\System32;C:\\Windows;C:\\Windows\\System32\\Wbem"
+				? "C:\\Windows\\System32;C:\\Windows\\System32\\WindowsPowerShell\\v1.0;C:\\Windows;C:\\Windows\\System32\\Wbem"
 				: "/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
 
 			USER: "user",
@@ -180,5 +187,5 @@ export default (): ISandboxConfiguration => {
 		workspace: undefined,
 
 		zoomLevel: 0,
-	};
+	} as unknown as ISandboxConfiguration & Record<string, unknown>;
 };

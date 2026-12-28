@@ -38,9 +38,18 @@
 		"noUnusedParameters": true,
 		"outDir": "Target",
 		"paths": {
+			"@codeeditorland/common/Target/Function/*": [
+				"../Common/Target/Function/*"
+			],
 			"@Function/*": ["../Common/TypeScript/Function/*"],
 			"@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/common/uri.js": [
 				"./Source/Types/Rest/Generated/base/common/uri.d.ts"
+			],
+			"@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/platform/files/common/files.js": [
+				"./Source/Types/Upstream/FileSystemProviderErrorCode.d.ts"
+			],
+			"@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/common/glob.js": [
+				"./Source/Types/Upstream/Glob.d.ts"
 			],
 			"@codeeditorland/rest/*": ["../Rest/*"]
 		},

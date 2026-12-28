@@ -10,16 +10,20 @@
  *   - `{ handle, changes }` batches revive each `{ resource, type }` (URI string, URI components, or filesystem path string), keep only finite numeric types for `scheme`, and, when the handle has a registration, only resources inside that watch root (respecting `recursive`/`excludes`); a batch for an unknown handle is dropped while any registration exists.
  *   - `{ handle, kind, path }` events map `create`/`change`/`delete` to types 1/0/2 and build the resource relative to the registered watch root (root scheme/authority preserved, path replaced by the event path); paths outside the root, nested paths for a non-recursive watch, and excluded globs are dropped. A `rename`/`moved` event carrying an old path (`oldPath`/`from`/`fromPath`/`previousPath`/`oldUri`/`sourcePath`) emits delete (2) for the old path and create (1) for the new path, dropping whichever side is outside the root; a rename without an old path emits only create (1).
  *   - When the registry is empty (legacy hosts or registrations predating metadata), `{ handle, kind, path }` events fall back to the previous behavior: `file` scheme only, paths converted with `FileURIOfPath`; batch changes are filtered by `scheme` only.
- * - Containment is computed on normalized URI paths (`/` separators, trailing slash removed except filesystem roots) and is case-insensitive for Windows drive/UNC roots. Excludes are VS Code-style globs (`**`, `*`, `?`) matched against the path relative to the watch root.
+ * - Containment is computed on normalized URI paths (`/` separators, trailing slash removed except filesystem roots) and is case-insensitive for Windows drive/UNC roots. Excludes are VS Code-style globs matched through upstream `vs/base/common/glob` `parse` against the path relative to the watch root.
  *
  * ## Limits
  *
  * - Handle metadata is in-memory and per Wind module instance; it is not persisted or sent to Mountain. Events arriving before the asynchronous `file:watch` registration resolves see an empty registry and use the legacy fallback.
- * - Glob matching supports `**`, `*` and `?`; brace alternation and character classes are treated as literals.
+ * - Glob matching is upstream VS Code's `glob.parse`: it supports `**`, `*`, `?`, brace alternation and character classes. Exclude patterns are normalised to `/` separators and a leading `./` is stripped before parsing.
  * - Duplicate suppression across events is the subscriber's job (`Workbench/Implementation/WorkbenchIntegrationImplementation.ts` coalesces identical `resource`/`type` changes within 100 ms); this module only deduplicates identical entries inside one `{ changes }` batch or rename result.
  */
 
 import URI from "../Type/URI.js";
+
+import { parse as ParseGlob } from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/common/glob.js";
+
+import type { ParsedPattern } from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/common/glob.js";
 
 // ============================================================================
 // Types
@@ -67,7 +71,7 @@ export interface WatchFileChange {
 
 const Registry = new Map<string, WatchRegistration>();
 
-const GlobCache = new Map<string, RegExp>();
+const GlobCache = new Map<string, ParsedPattern>();
 
 // ============================================================================
 // Handle Registry
@@ -245,52 +249,21 @@ const RelativeToRoot = (Path: string, Root: string): string => {
 	return Path.slice(Root.endsWith("/") ? Root.length : Root.length + 1);
 };
 
-/** Compile a VS Code-style `**`/`*`/`?` glob into an anchored RegExp. */
-const GlobToRegExp = (Pattern: string, IgnoreCase: boolean): RegExp => {
+/** Compile a VS Code-style glob through upstream `glob.parse`. */
+const CompileGlob = (Pattern: string, IgnoreCase: boolean): ParsedPattern => {
 	const CacheKey = `${IgnoreCase ? "i" : "s"}:${Pattern}`;
 
 	const Cached = GlobCache.get(CacheKey);
 
 	if (Cached !== undefined) return Cached;
 
-	let Source = "^";
-
-	for (let Index = 0; Index < Pattern.length; Index += 1) {
-		const Char = Pattern[Index]!;
-
-		if (Char === "*") {
-			if (Pattern[Index + 1] === "*") {
-				while (Pattern[Index + 1] === "*") Index += 1;
-
-				if (Pattern[Index + 1] === "/") {
-					Index += 1;
-
-					// `**/` matches zero or more directory segments.
-					Source += "(?:.*/)?";
-				} else {
-					Source += ".*";
-				}
-			} else {
-				Source += "[^/]*";
-			}
-		} else if (Char === "?") {
-			Source += "[^/]";
-		} else if ("\\^$+?.()|[]{}".includes(Char)) {
-			Source += `\\${Char}`;
-		} else {
-			Source += Char;
-		}
-	}
-
-	Source += "$";
-
-	const Regex = new RegExp(Source, IgnoreCase ? "i" : "");
+	const Matcher = ParseGlob(Pattern, { ignoreCase: IgnoreCase });
 
 	if (GlobCache.size >= 256) GlobCache.clear();
 
-	GlobCache.set(CacheKey, Regex);
+	GlobCache.set(CacheKey, Matcher);
 
-	return Regex;
+	return Matcher;
 };
 
 const IsExcluded = (
@@ -307,29 +280,15 @@ const IsExcluded = (
 
 		if (Pattern.length === 0) continue;
 
-		if (GlobToRegExp(Pattern, IgnoreCase).test(RelativePath)) return true;
+		if (CompileGlob(Pattern, IgnoreCase)(RelativePath)) return true;
 	}
 
 	return false;
 };
 
-/** Build a `file:` URI for an absolute Mountain watcher path. */
+/** Build a `file:` URI for an absolute Mountain watcher path through VS Code `URI.file`. */
 const FileURIOfPath = (Path: string): URI | undefined => {
-	const Slashed = Path.replace(/\\/g, "/");
-
 	try {
-		if (/^[A-Za-z]:\//.test(Slashed)) {
-			return URI.parse(`file:///${Slashed}`);
-		}
-
-		if (Slashed.startsWith("//")) {
-			return URI.parse(`file:${Slashed}`);
-		}
-
-		if (Slashed.startsWith("/")) {
-			return URI.parse(`file://${Slashed}`);
-		}
-
 		return URI.file(Path);
 	} catch {
 		return undefined;

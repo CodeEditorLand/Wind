@@ -14,6 +14,8 @@
 
 import DecodeWireBytes from "../Dispatch/DecodeWireBytes.js";
 
+import ResolveRestModuleBase from "../../../Function/Rest/ResolveRestModuleBase.js";
+
 import FileSystemChannels from "../Channel/FileSystemChannels.js";
 
 import FileSystemThrowCommands from "../Channel/FileSystemThrowCommands.js";
@@ -473,13 +475,14 @@ export default class Class implements IChannel {
 					if (Exposed?.wrap) return Exposed;
 
 					// Computed specifier: the Rest `out/` tree is outside Wind's
-					// `rootDir`, so TypeScript must not follow the import.
-					const RestOut =
-						"../../../../Rest/Target/Microsoft/VSCode/out/vs/base";
+					// `rootDir`, so TypeScript must not follow the import. The
+					// runtime base is the webview `/Static/Application/vs/base`
+					// mount or the repository layout under Node.
+					const RestBase = ResolveRestModuleBase();
 
 					const Module = (await import(
 						/* @vite-ignore */
-						`${RestOut}/common/buffer.js`
+						`${RestBase}/common/buffer.js`
 					)) as {
 						VSBuffer: { wrap(buffer: Uint8Array): unknown };
 					};

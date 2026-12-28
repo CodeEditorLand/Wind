@@ -18,4 +18,11 @@ export default interface Interface {
 	 * a `{ buffer, byteLength }` object.
 	 */
 	readonly Wrap?: ((Bytes: Uint8Array) => VSBufferLike) | undefined;
+
+	/**
+	 * Base URL/directory of Rest's compiled `out/vs/base` modules. Defaults to
+	 * `ResolveRestModuleBase()`: the explicit global, the webview
+	 * `/Static/Application/vs/base` mount, or the repository layout.
+	 */
+	readonly RestBase?: string | undefined;
 }

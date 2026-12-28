@@ -418,6 +418,33 @@ const Reshapers: Record<
 			return { event: Obj.code ?? 0, id: Obj.id };
 		},
 
+		// VS Code's `IPtyService.onProcessReplay` expects
+		// `{ id, event: IPtyHostProcessReplayEvent }`. Mountain emits that
+		// shape directly from `localPty:start`; drop malformed payloads rather
+		// than feeding xterm an undefined event.
+		onProcessReplay: (P) => {
+			const Obj = P as
+				| {
+						id?: number;
+						event?: {
+							events?: unknown;
+							commands?: unknown;
+						};
+				  }
+				| undefined;
+
+			if (
+				!Obj ||
+				typeof Obj.id !== "number" ||
+				!Obj.event ||
+				!Array.isArray(Obj.event.events)
+			) {
+				return undefined;
+			}
+
+			return { event: Obj.event, id: Obj.id };
+		},
+
 		// Listen on `sky://terminal/create` because that's when Mountain
 		// spawns the PTY (same moment the process is "ready" from the
 		// renderer's POV - the workbench uses this event to drive xterm

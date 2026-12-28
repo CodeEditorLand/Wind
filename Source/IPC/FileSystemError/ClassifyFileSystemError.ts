@@ -1,5 +1,7 @@
 /** Classify a Mountain error message, or `null` when it is not a filesystem error. */
 
+import { FileSystemProviderErrorCode } from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/platform/files/common/files.js";
+
 import type FileSystemErrorMark from "./FileSystemErrorMark.js";
 
 export default (Message: string): FileSystemErrorMark | null => {
@@ -13,7 +15,7 @@ export default (Message: string): FileSystemErrorMark | null => {
 
 			fileOperationResult: 1,
 
-			name: "EntryNotFound (FileSystemError)",
+			name: `${FileSystemProviderErrorCode.FileNotFound} (FileSystemError)`,
 		};
 	}
 
@@ -23,7 +25,7 @@ export default (Message: string): FileSystemErrorMark | null => {
 
 			fileOperationResult: 6,
 
-			name: "NoPermissions (FileSystemError)",
+			name: `${FileSystemProviderErrorCode.NoPermissions} (FileSystemError)`,
 		};
 	}
 
@@ -33,7 +35,7 @@ export default (Message: string): FileSystemErrorMark | null => {
 
 			fileOperationResult: 4,
 
-			name: "EntryExists (FileSystemError)",
+			name: `${FileSystemProviderErrorCode.FileExists} (FileSystemError)`,
 		};
 	}
 

@@ -1,31 +1,19 @@
 /**
- * # Wind/Source/FileSystem/Type/FileType.ts: local declaration of the VS Code `FileType` enum values.
+ * # Wind/Source/FileSystem/Type/FileType.ts: re-export of upstream VS Code's `FileType` enum.
  *
  * @module FileSystem/Type/FileType
  *
  * ## Contract
  *
- * - Declares `FileType` with the VS Code numeric values: `Unknown = 0`, `File = 1`, `Directory = 2`, `SymbolicLink = 64`.
+ * - Re-exports `FileType` from `@codeeditorland/rest`'s compiled
+ *   `vs/platform/files/common/files.js` module; the values and bitmask
+ *   semantics stay owned by VS Code.
  *
  * ## Limits
  *
- * - Does not add bitmask helpers or behaviour; it mirrors the dependency's numeric values only.
- *
- * Because: the re-exported JS module ships without type declarations.
+ * - Adds no wrapper; the exported shape is the upstream enum object.
  */
 
-enum Enum {
-	/** Entry kind is unknown. */
-	Unknown = 0,
+import { FileType } from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/platform/files/common/files.js";
 
-	/** Regular file. */
-	File = 1,
-
-	/** Directory. */
-	Directory = 2,
-
-	/** Symbolic link. */
-	SymbolicLink = 64,
-}
-
-export default Enum;
+export default FileType;

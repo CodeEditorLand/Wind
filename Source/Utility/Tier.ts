@@ -57,7 +57,6 @@ const Pick = <T extends string>(Capability: string, Fallback: T, FromEnv: string
 	}
 	return Fallback;
 };
-
 interface LandTierEnvironment {
 	readonly TierRemoteProcedureCall?: string;
 	readonly TierHTTPProxy?: string;

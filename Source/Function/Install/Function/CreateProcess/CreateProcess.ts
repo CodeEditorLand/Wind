@@ -1,5 +1,10 @@
 /**
  * Creates the sandbox node process interface with browser-safe constants and `Configuration.userEnv` as `env`.
+ *
+ * `env` and `shellEnv()` share one normalized copy of the host map in which
+ * Windows case-variant names (for example a fallback `PATH` beside the host's
+ * `Path`) are collapsed to a single entry, so terminals launched from this
+ * process never inherit two conflicting values for the same variable.
  */
 
 import type ISandboxConfiguration from "./ISandboxConfiguration.js";
@@ -12,9 +17,9 @@ import { DetectArch, DetectPlatform } from "../Platform.js";
 
 import ResolveInvoke from "./ResolveInvoke.js";
 
-export default (Configuration: ISandboxConfiguration): ISandboxNodeProcess => {
-	const Env = Configuration.userEnv ?? {};
+import MergeUserEnvironment from "../MergeUserEnvironment.js";
 
+export default (Configuration: ISandboxConfiguration): ISandboxNodeProcess => {
 	const HostVersions =
 		Configuration.versions && typeof Configuration.versions === "object"
 			? Configuration.versions
@@ -33,6 +38,19 @@ export default (Configuration: ISandboxConfiguration): ISandboxNodeProcess => {
 	// `Win32` -> `win32`, `Linux x86_64` -> `linux`) rather than `"web"`,
 	// which VS Code's `platform.js` treats as non-macOS/non-Windows.
 	const Platform = HostString(Configuration.platform, DetectPlatform());
+
+	// Collapse case-variant environment names on Windows (for example a
+	// fallback `PATH` alongside the host's `Path`) before exposing the map as
+	// `env` and as the shell environment terminals inherit. `shellEnv()` feeds
+	// the terminal environment directly, so a duplicate here would reach the
+	// PTY spawn as two case-variant entries.
+	const Env = MergeUserEnvironment(
+		{},
+
+		Configuration.userEnv,
+
+		Platform === "win32",
+	);
 
 	const Arch = HostString(Configuration.arch, DetectArch());
 

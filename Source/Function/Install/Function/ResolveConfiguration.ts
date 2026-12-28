@@ -14,8 +14,9 @@
  * - When Mountain does not report `platform`/`arch` (command failed, timed out, or answered without them), derives them from the webview's `navigator.platform`/`navigator.userAgent` (`MacIntel` -> `darwin`, `Win32` -> `win32`, `Linux x86_64` -> `linux`) instead of leaving them absent; VS Code's `platform.js` reads `window.vscode.process.platform` and would otherwise treat a Mac build as non-macOS (Ctrl instead of Cmd shortcuts).
  * - Adopts the host `nls.language`/`nls.messages` reported by `MountainGetWorkbenchConfiguration` when present; otherwise resolves `nls.language` from `HostProcess.userEnv` (`VSCODE_NLS_CONFIG`/`VSLANG`/`LC_ALL`/`LANG`) or `navigator.language`, defaulting to `en`, using the same normalization as Mountain's `EnvironmentProvider::ResolveLanguage`.
  * - Resolves `product.urlProtocol` from the host `userEnv` `ProductURLProtocol` override when present, else `product.json`'s `urlProtocol`, validated as an RFC 3986 scheme with the generated `ProductURLProtocol` identity as the fallback.
- * - Reads `?folder=` from `window.location.search`, strips trailing slashes (keeping `"/"`), and emits `workspace` in Tauri or `folderUri` in a browser so the two never coexist.
+ * - Reads `?folder=` and `?workspace=` from `window.location.search`, strips trailing slashes from folders (keeping `"/"`), normalises a Windows drive path to a `file:` URI path, and emits `workspace` in Tauri as either a single-folder `{id, uri}` or, when `?workspace=` names a `.code-workspace` file (a `file:` URI or native path), a multi-root `{id, configPath}`; a browser receives `folderUri` only, so the two never coexist.
  * - Opt-in workbench smoke-test driver: when the host `userEnv` carries a truthy `Smoke` or `VSCODE_SMOKE_TEST_DRIVER` (case-insensitive key match for Windows hosts), the build-time `import.meta.env.Smoke` define is truthy, the URL query carries a truthy `Smoke`, or `localStorage.Smoke` is `"1"`/`"true"`, the resolved configuration carries top-level `"enable-smoke-test-driver": true` for `NativeWorkbenchEnvironmentService`. When none is set the key is omitted, so default product behavior is unchanged.
+ * - Opt-in `--disable-extensions` translation: when the host `userEnv` carries a truthy `DisableExtensions` (case-insensitive key match for Windows hosts), the resolved configuration carries top-level `"disable-extensions": true` for `NativeWorkbenchEnvironmentService`, which makes the workbench disable every non-builtin extension for this launch. When unset the key is omitted.
  * - Returns an object cast to `ISandboxConfiguration & Record<string, unknown>` including the extra fields read by `DesktopMain` (`workspace`, `product`, `profiles`, `userEnv`, etc.).
  *
  * ## Limits
@@ -23,7 +24,7 @@
  * - Fetch or IPC failure falls back to defaults or empty paths so the workbench boots degraded rather than failing.
  * - Optional `product.json` fields (`quality`, `embedderIdentifier`) are included only when they are strings.
  * - Does not surface errors to the caller; diagnostics go through `DevLog` performance marks only.
- * - Degraded-mode path fallbacks (`/`, `/tmp`, `/tmp<GeneratedProductDataFolderName>`) stay POSIX-shaped and derive the dotfile leaf from the generated `ProductDataFolderName`: the host OS is known (host-reported `platform` or `DetectPlatform`) but `%TEMP%`/`%USERPROFILE%` are not observable from the webview, and Mountain's IPC supplies the native paths whenever it answers. `userEnv.PATH` is the one host-specific value and is selected per host OS (host-reported platform first, navigator-derived platform otherwise); when `MountainGetWorkbenchConfiguration` answers, its `userEnv` replaces the constructed one.
+ * - Degraded-mode path fallbacks (`/`, `/tmp`, `/tmp<GeneratedProductDataFolderName>`) stay POSIX-shaped and derive the dotfile leaf from the generated `ProductDataFolderName`: the host OS is known (host-reported `platform` or `DetectPlatform`) but `%TEMP%`/`%USERPROFILE%` are not observable from the webview, and Mountain's IPC supplies the native paths whenever it answers. `userEnv.PATH` is the one host-specific value and is selected per host OS (host-reported platform first, navigator-derived platform otherwise); when `MountainGetWorkbenchConfiguration` answers, its `userEnv` is merged over the constructed defaults case-insensitively on Windows so the host's full `Path` replaces the fallback `PATH` instead of coexisting with it as a second key. The Windows fallback `PATH` includes the Windows PowerShell directory so `powershell` still resolves in degraded (no-host) launches.
  */
 
 import Channel from "../../../IPC/Channel.js";
@@ -40,6 +41,8 @@ import {
 } from "../../Generated/ProductIdentity.js";
 
 import { DetectArch, DetectPlatform } from "./Platform.js";
+
+import MergeUserEnvironment from "./MergeUserEnvironment.js";
 
 import type { ISandboxConfiguration } from "./CreateProcess.js";
 
@@ -336,6 +339,8 @@ export default async (): Promise<ISandboxConfiguration> => {
 	let Paths = {
 		builtinExtensionsPath: "",
 
+		extensionsPath: "",
+
 		homeDir: "/",
 
 		logsPath: "",
@@ -583,12 +588,15 @@ export default async (): Promise<ISandboxConfiguration> => {
 		(window as any).__Trace = (Paths as any).devLog;
 	}
 
-	// Read ?folder= from URL (set by pickFolderAndOpen navigation
-	// + Mountain's `BuildInitialURL` which sources from
-	// `~/.fiddee/workspaces/RecentlyOpened.json`'s top entry).
-	const FolderParamRaw = new URLSearchParams(window.location.search).get(
-		"folder",
-	);
+	// Read ?folder= and ?workspace= from URL. Mountain publishes the boot
+	// workspace as `?workspace=<file: URI>` for a `.code-workspace` file and
+	// `?folder=<native path>` for single-folder launches; folder navigation
+	// also writes `?folder=`.
+	const SearchParams = new URLSearchParams(window.location.search);
+
+	const FolderParamRaw = SearchParams.get("folder");
+
+	const WorkspaceParamRaw = SearchParams.get("workspace");
 
 	// Defensive normalisation. RecentlyOpened.json stores workspace
 	// URIs with a trailing slash (`file:///.../Mountain/`); after
@@ -606,6 +614,10 @@ export default async (): Promise<ISandboxConfiguration> => {
 	// the parent directory part).
 	const FolderParam = FolderParamRaw
 		? FolderParamRaw.replace(/[\\/]+$/, "") || "/"
+		: null;
+
+	const WorkspaceParam = WorkspaceParamRaw
+		? WorkspaceParamRaw.trim()
 		: null;
 
 	// VS Code's URI path is not the native filesystem path: it must start with
@@ -633,31 +645,87 @@ export default async (): Promise<ISandboxConfiguration> => {
 		? { authority: "", path: FolderURIPath, scheme: "file" }
 		: undefined;
 
+	// `?workspace=` carries the `.code-workspace` file either as a `file:` URI
+	// (Mountain's window query) or as a native path. Normalise both to the
+	// VS Code URI `{ authority, path, scheme }` shape; a Windows drive keeps
+	// the leading `/` (`/D:/...`).
+	let WorkspaceAuthority = "";
+
+	let WorkspaceURIPath: string | undefined;
+
+	if (WorkspaceParam) {
+		if (/^file:\/\//i.test(WorkspaceParam)) {
+			try {
+				const Parsed = new URL(WorkspaceParam);
+
+				WorkspaceAuthority = Parsed.host;
+
+				WorkspaceURIPath =
+					decodeURIComponent(Parsed.pathname).replace(
+						/[\\/]+$/,
+						"",
+					) || "/";
+			} catch {
+				WorkspaceURIPath = ToFileURIPath(WorkspaceParam);
+			}
+		} else {
+			WorkspaceURIPath = ToFileURIPath(
+				WorkspaceParam.replace(/[\\/]+$/, ""),
+			);
+		}
+	}
+
+	const WorkspaceURI = WorkspaceURIPath
+		? {
+				authority: WorkspaceAuthority,
+				path: WorkspaceURIPath,
+				scheme: "file",
+			}
+		: undefined;
+
+	const HashPath = (Path: string): string =>
+		Array.from(Path)
+			.reduce(
+				(Hash, Character) =>
+					((Hash << 5) - Hash + Character.charCodeAt(0)) | 0,
+
+				0,
+			)
+			.toString(16)
+			.replace("-", "");
+
 	// ISingleFolderWorkspaceIdentifier for the Electron (desktop) workbench.
 	// The browser workbench reads `folderUri` but DesktopMain reads `workspace`.
 	// reviveIdentifier() in desktop.main.ts calls URI.revive() on workspace.uri.
-	const Workspace =
+	const FolderWorkspace =
 		FolderURI && FolderURIPath
 			? {
-					id: Array.from(FolderURIPath)
-						.reduce(
-							(Hash, Character) =>
-								((Hash << 5) - Hash + Character.charCodeAt(0)) |
-								0,
-
-							0,
-						)
-						.toString(16)
-						.replace("-", ""),
+					id: HashPath(FolderURIPath),
 
 					uri: FolderURI,
 				}
 			: undefined;
 
+	// IWorkspaceIdentifier for a multi-root `.code-workspace`; reviveIdentifier()
+	// reads `configPath` and WorkspaceService resolves the folders from that
+	// file, deriving the `<stem> (Workspace)` title and storage identity.
+	const MultiRootWorkspace =
+		WorkspaceURI && WorkspaceURIPath
+			? {
+					configPath: WorkspaceURI,
+
+					id: HashPath(WorkspaceURIPath),
+				}
+			: undefined;
+
+	const Workspace = MultiRootWorkspace ?? FolderWorkspace;
+
 	if (typeof __DEV__ !== "undefined" && __DEV__) {
 		DevLog("config", "url:", window.location.href);
 
 		DevLog("config", "folderUri:", JSON.stringify(FolderURI));
+
+		DevLog("config", "workspaceURI:", JSON.stringify(WorkspaceURI));
 
 		DevLog("config", "workspace:", JSON.stringify(Workspace));
 
@@ -684,6 +752,47 @@ export default async (): Promise<ISandboxConfiguration> => {
 
 	const SmokeTestDriver = ResolveSmokeTestDriver(HostProcess.userEnv);
 
+	const DisableExtensions = IsEnabledFlag(
+		ReadEnvironmentValue(HostProcess.userEnv, "DisableExtensions"),
+	);
+
+	const IsWindowsHost =
+		(HostProcess.platform ?? DetectPlatform()) === "win32";
+
+	// Fallback entries only: every host variable reported by Mountain overlays
+	// these. `MergeUserEnvironment` compares names case-insensitively on
+	// Windows, so the host's full `Path` replaces the fallback `PATH` and the
+	// two never coexist as duplicate keys (which would make a spawned shell's
+	// effective PATH depend on map iteration order downstream).
+	const UserEnvironment = MergeUserEnvironment(
+		{
+			HOME: Paths.homeDir || "/",
+
+			// Windows PATH entries are `;`-separated native directories; the
+			// POSIX list is only valid on POSIX hosts. WindowsPowerShell is
+			// listed explicitly because it is not part of the minimal fallback.
+			PATH: IsWindowsHost
+				? "C:\\Windows\\System32;C:\\Windows\\System32\\WindowsPowerShell\\v1.0;C:\\Windows;C:\\Windows\\System32\\Wbem"
+				: "/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+
+			USER: UserName,
+
+			VSCODE_DEV: "true",
+		},
+
+		HostProcess.userEnv,
+
+		IsWindowsHost,
+	);
+
+	// Upstream `AbstractNativeEnvironmentService.extensionsPath` reads
+	// `this.args['extensions-dir']`, not `options.extensionsPath`.
+	// `NativeWorkbenchEnvironmentService` receives this object as its `args`,
+	// so emit the effective root under both spellings.
+	const EffectiveExtensionsPath =
+		Paths.extensionsPath ||
+		`${Paths.userDataDir || FallbackUserDataDir}/extensions`;
+
 	return {
 		accessibilitySupport: false,
 
@@ -696,7 +805,11 @@ export default async (): Promise<ISandboxConfiguration> => {
 		backupPath: undefined,
 
 		// Extension paths - tells VS Code's NativeExtensionsScannerService where
-		// to find built-in and user-installed extensions on disk. On the
+		// to find built-in and user-installed extensions on disk. `extensionsPath`
+		// is the effective user root Mountain scans (`--extensions-dir` > `Lodge`
+		// > `<FiddeeRoot>/extensions`), so renderer extension contributions stay
+		// aligned with the Cocoon extension host when a custom root is forwarded.
+		// On the
 		// embedded Tauri page the builtin extensions live in the served
 		// frontend tree at `/Static/extensions` (`AppRoot` is
 		// `/Static/Application/`, one level below `/Static`): Mountain's
@@ -718,7 +831,9 @@ export default async (): Promise<ISandboxConfiguration> => {
 
 		colorScheme: { dark: true, highContrast: false },
 
-		extensionsPath: `${Paths.userDataDir || FallbackUserDataDir}/extensions`,
+		extensionsPath: EffectiveExtensionsPath,
+
+		"extensions-dir": EffectiveExtensionsPath,
 
 		// Opt-in upstream workbench smoke-test driver. The native desktop
 		// workbench reads `args['enable-smoke-test-driver']` from this resolved
@@ -726,6 +841,12 @@ export default async (): Promise<ISandboxConfiguration> => {
 		// what registers `window.driver`. Only present when explicitly requested,
 		// so the default product configuration is unchanged.
 		...(SmokeTestDriver ? { "enable-smoke-test-driver": true } : {}),
+
+		// `--disable-extensions` (or the adapter's `DisableExtensions=1`
+		// environment translation): the native workbench environment service
+		// reads this window-configuration key as argv and disables every
+		// non-builtin extension for this launch. Omitted unless requested.
+		...(DisableExtensions ? { "disable-extensions": true } : {}),
 
 		filesToDiff: undefined,
 
@@ -758,7 +879,7 @@ export default async (): Promise<ISandboxConfiguration> => {
 		// instead of hard-crashing in initServices.
 		homeDir: Paths.homeDir || "/",
 
-		isInitialStartup: !FolderParam,
+		isInitialStartup: !FolderParam && !WorkspaceParam,
 
 		// Desktop-specific fields (INativeWindowConfiguration)
 		// These are read by DesktopMain.initServices() and must exist
@@ -1069,22 +1190,7 @@ export default async (): Promise<ISandboxConfiguration> => {
 
 		userDataDir: Paths.userDataDir || FallbackUserDataDir,
 
-		userEnv: {
-			HOME: Paths.homeDir || "/",
-
-			// Windows PATH entries are `;`-separated native directories; the
-			// POSIX list is only valid on POSIX hosts.
-			PATH:
-				(HostProcess.platform ?? DetectPlatform()) === "win32"
-					? "C:\\Windows\\System32;C:\\Windows;C:\\Windows\\System32\\Wbem"
-					: "/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
-
-			USER: UserName,
-
-			VSCODE_DEV: "true",
-
-			...(HostProcess.userEnv ?? {}),
-		},
+		userEnv: UserEnvironment,
 
 		windowId: 1,
 

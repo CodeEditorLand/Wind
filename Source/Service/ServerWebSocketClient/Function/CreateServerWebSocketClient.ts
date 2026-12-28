@@ -11,6 +11,8 @@ import type ServerWebSocketOptions from "../Type/ServerWebSocketOptions.js";
 
 import Trace from "./Trace.js";
 
+import ResolveRestModuleBase from "../../../Function/Rest/ResolveRestModuleBase.js";
+
 import type VSBufferLike from "../Type/VSBufferLike.js";
 
 import type WebSocketConstructor from "../Type/WebSocketConstructor.js";
@@ -22,22 +24,38 @@ export default async (
 ): Promise<ServerWebSocketClient> => {
 	// The Rest `out/` tree is generated and outside Wind's `rootDir`; a computed
 	// specifier keeps the TypeScript program from following it (TS6059/TS6307)
-	// while the runtime resolves the same path.
-	const RestOut = "../../../../Rest/Target/Microsoft/VSCode/out/vs/base";
+	// while `ResolveRestModuleBase` supplies the runtime base: the repository
+	// layout under Node/vitest, or `/Static/Application/vs/base` inside a
+	// browser shell where the packaged host serves the compiled tree.
+	const RestBase = ResolveRestModuleBase();
 
-	const { VSBuffer } = (await import(
-		/* @vite-ignore */
-		`${RestOut}/common/buffer.js`
-	)) as { VSBuffer: { wrap(Bytes: Uint8Array): VSBufferLike } };
+	let VSBuffer: { wrap(Bytes: Uint8Array): VSBufferLike };
 
-	const { Protocol, Client } = (await import(
-		/* @vite-ignore */
-		`${RestOut}/parts/ipc/common/ipc.net.js`
-	)) as {
-		Protocol: new (Socket: unknown) => unknown;
+	let Protocol: new (Socket: unknown) => unknown;
 
-		Client: new (Protocol: unknown, ID: string) => any;
-	};
+	let Client: new (Protocol: unknown, ID: string) => any;
+
+	try {
+		({ VSBuffer } = (await import(
+			/* @vite-ignore */
+			`${RestBase}/common/buffer.js`
+		)) as { VSBuffer: { wrap(Bytes: Uint8Array): VSBufferLike } });
+
+		({ Protocol, Client } = (await import(
+			/* @vite-ignore */
+			`${RestBase}/parts/ipc/common/ipc.net.js`
+		)) as {
+			Protocol: new (Socket: unknown) => unknown;
+
+			Client: new (Protocol: unknown, ID: string) => any;
+		});
+	} catch (Cause) {
+		throw new Error(
+			`ServerWebSocketClient unavailable: Rest compiled base modules could not be loaded from ${RestBase} (${
+				Cause instanceof Error ? Cause.message : String(Cause)
+			})`,
+		);
+	}
 
 	const Ctor =
 		Options.WebSocket ??

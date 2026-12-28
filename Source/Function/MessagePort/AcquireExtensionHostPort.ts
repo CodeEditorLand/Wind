@@ -7,6 +7,8 @@
  * - Consumes the renderer's init-data frame locally: replies `Initialized` (byte 1) and does not forward that JSON frame. Cocoon's in-process extension host runs its own Ready/Initialized handshake and is already in RPC phase, so forwarding the renderer's init data made its RPCProtocol treat the JSON as an unknown RPC message.
  * - Forwards every post-handshake renderer RPC frame to Mountain as `MountainIPCInvoke` `cocoon:extensionHostMessage` with `{ data: number[], responseChannel }`.
  * - Forwards one frame at a time, in arrival order: the next `MountainIPCInvoke` is only issued after the previous one settles, so Mountain's awaited Cocoon relay preserves the renderer RPC frame order (documents/tabs deltas before the requests that depend on them).
+ * - Drops the renderer's duplicate `Acknowledged` frames (RPC message type 5). Cocoon's own `RPCProtocol` endpoint on the ext-host socket acknowledges every ext-host request in `_receiveRequest` before invoking the handler, so the renderer's acknowledgement (emitted only because `AttachExtHost` relays every ext-host frame to the renderer too) is a second, redundant ack. The ext host's `_onDidReceiveAcknowledge` is idempotent; dropping it removes roughly a third of the forwarded traffic.
+ * - Prioritizes every renderer request/notification (`rpcProtocol` message types 1-4) and cancel (6) ahead of reply frames (7-12). Renderer document/editor deltas (`$acceptDocumentsAndEditorsDelta`, `$acceptModelChanged`, ...) and activation/configuration requests travel here; if they queue behind the renderer's replies to ext-host main-thread requests (which Cocoon answers itself) provider requests overtake them and the ext host logs `Unable to retrieve document from URI`. Priority is bounded: at most `MaxPriorityBurst` request frames are sent before one normal reply frame whenever replies are waiting, so the reply lane (needed for renderer-owned shapes such as `MainThreadDebugServiceShape`) always progresses under continuous request traffic. Arrival order is kept inside each lane; replies are matched by request id and may safely be reordered after later renderer requests.
  * - Relays `cocoon:extensionHostReply` Tauri events back into `port1` as bytes, so renderer-to-Cocoon requests and replies complete. Replies that arrive before `Initialized` is posted are queued and delivered after it, in order, so the renderer's handshake listener never sees an RPC frame as an unexpected handshake message.
  *
  * ## Limits
@@ -25,11 +27,61 @@ let QueuedReplies: Uint8Array[] = [];
 
 let ReplyListenerInstalled = false;
 
-const PendingForwards: Array<{
+type ForwardFrame = {
 	Data: Uint8Array;
 
 	ResponseChannel: string;
-}> = [];
+};
+
+/** Renderer requests/notifications and cancels: ext-host state and activation depend on these. */
+const PriorityForwards: ForwardFrame[] = [];
+
+/** Renderer replies (7-12) and any unrecognized frame, in arrival order. */
+const PendingForwards: ForwardFrame[] = [];
+
+/**
+ * RPCProtocol message types that carry renderer requests/notifications
+ * (RequestJSONArgs 1/2, RequestMixedArgs 3/4) or a cancel (6).
+ */
+const RequestMessageTypes = new Set([1, 2, 3, 4, 6]);
+
+/** RPCProtocol `Acknowledged` message type: redundant from the renderer. */
+const AcknowledgedMessageType = 5;
+
+/** Whether a renderer RPC frame is a request, notification or cancel. */
+const IsRequestFrame = (Data: Uint8Array): boolean =>
+	RequestMessageTypes.has(Data[0] ?? 0);
+
+/**
+ * At most this many consecutive request frames before one normal reply frame.
+ * Large enough that document/editor deltas stay fresh (attempt 15's all-request
+ * priority had the best builtin residual), while still guaranteeing bounded
+ * progress for the reply lane under continuous request traffic.
+ */
+const MaxPriorityBurst = 32;
+
+let PriorityBurst = 0;
+
+/** Picks the next frame: bounded request burst, then one normal reply frame. */
+const NextForward = (): ForwardFrame | undefined => {
+	const HasPriority = PriorityForwards.length > 0;
+
+	const HasNormal = PendingForwards.length > 0;
+
+	if (HasPriority && (!HasNormal || PriorityBurst < MaxPriorityBurst)) {
+		PriorityBurst += 1;
+
+		return PriorityForwards.shift();
+	}
+
+	if (HasNormal) {
+		PriorityBurst = 0;
+
+		return PendingForwards.shift();
+	}
+
+	return undefined;
+};
 
 let ForwardBusy = false;
 
@@ -37,7 +89,7 @@ let ForwardBusy = false;
 const PumpForwards = (): void => {
 	if (ForwardBusy) return;
 
-	const Next = PendingForwards.shift();
+	const Next = NextForward();
 
 	if (!Next) return;
 
@@ -89,11 +141,24 @@ const Forward = (ResponseChannel: string, Data: Uint8Array): void => {
 	// preserves the renderer's RPC frame order end to end: a document/editor
 	// delta or tab-model snapshot is written to the ext host before the next
 	// frame (e.g. the language-feature request that reads it) is relayed.
-	PendingForwards.push({
+	const Frame: ForwardFrame = {
 		Data: Uint8Array.from(Data),
 
 		ResponseChannel,
-	});
+	};
+
+	// The renderer's acknowledgement duplicates the one Cocoon's RPCProtocol
+	// already sent to the ext host for the same request. Drop it before it
+	// consumes a relay slot.
+	if ((Frame.Data[0] ?? 0) === AcknowledgedMessageType) return;
+
+	// Renderer requests/notifications (document/editor deltas, activation,
+	// configuration) must not wait behind the renderer's replies to ext-host
+	// main-thread requests (Cocoon answers those itself), which dominate the
+	// traffic. NextForward caps the burst so replies can never starve.
+	(IsRequestFrame(Frame.Data) ? PriorityForwards : PendingForwards).push(
+		Frame,
+	);
 
 	PumpForwards();
 };
@@ -175,6 +240,8 @@ export default function AcquireExtensionHostPort(
 	HandshakeComplete = false;
 
 	QueuedReplies = [];
+
+	PriorityBurst = 0;
 
 	window.postMessage(Nonce, "*", [port2]);
 

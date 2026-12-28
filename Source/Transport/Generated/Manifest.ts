@@ -149,7 +149,7 @@ export interface TransportClassifiedRow {
 	readonly Reason: string;
 }
 
-export const ENTRY_COUNT = 2125;
+export const ENTRY_COUNT = 2132;
 
 export const CHANNEL_COUNT = 266;
 
@@ -295,6 +295,10 @@ export const CHANNELS: readonly TransportChannelRow[] = [
 			"ExtHostAuthentication$registerDynamicAuthProvider",
 			"ExtHostAuthentication$registerXaaAuthProvider",
 			"ExtHostAuthentication$removeSession",
+			"ExtHostChatAgents2$invokeAgent",
+			"ExtHostChatAgents2$provideChatSummary",
+			"ExtHostChatAgents2$provideChatTitle",
+			"ExtHostChatAgents2$provideFollowups",
 			"ExtHostChatAgents2$providePromptFiles",
 			"ExtHostChatProvider$isFileIgnored",
 			"ExtHostChatProvider$provideLanguageModelChatInfo",
@@ -660,6 +664,8 @@ export const CHANNELS: readonly TransportChannelRow[] = [
 			"ExtHostChatAgents2$onDidChangePlugins",
 			"ExtHostChatAgents2$onDidChangeSkills",
 			"ExtHostChatAgents2$onDidChangeSlashCommands",
+			"ExtHostChatAgents2$setRequestTools",
+			"ExtHostChatAgents2$setYieldRequested",
 			"ExtHostChatProvider$acceptResponseDone",
 			"ExtHostChatProvider$acceptResponsePart",
 			"ExtHostChatProvider$cancelLanguageModelChatRequest",
@@ -33319,10 +33325,7 @@ export const ENTRIES_0: readonly TransportEntryRow[] = [
 			"gRPCWeb",
 			"gRPCNative"
 		]
-	}
-];
-
-export const ENTRIES_1: readonly TransportEntryRow[] = [
+	},
 	{
 		"ID": "IPC/commands:onDidExecuteCommand",
 		"Kind": "ChannelCall",
@@ -33350,7 +33353,10 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"gRPCWeb",
 			"gRPCNative"
 		]
-	},
+	}
+];
+
+export const ENTRIES_1: readonly TransportEntryRow[] = [
 	{
 		"ID": "IPC/commands:onDidRegisterCommand",
 		"Kind": "ChannelCall",
@@ -40994,10 +41000,7 @@ export const ENTRIES_1: readonly TransportEntryRow[] = [
 			"gRPCWeb",
 			"gRPCNative"
 		]
-	}
-];
-
-export const ENTRIES_2: readonly TransportEntryRow[] = [
+	},
 	{
 		"ID": "IPC/nativeHost:moveWindowTabToNewWindow",
 		"Kind": "ChannelCall",
@@ -41053,7 +41056,10 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"gRPCWeb",
 			"gRPCNative"
 		]
-	},
+	}
+];
+
+export const ENTRIES_2: readonly TransportEntryRow[] = [
 	{
 		"ID": "IPC/nativeHost:newWindowTab",
 		"Kind": "ChannelCall",
@@ -47719,6 +47725,33 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 		]
 	},
 	{
+		"ID": "SkyEvent/sky://terminal/replay",
+		"Kind": "Event",
+		"Direction": "HostToClient",
+		"Wire": "TauriEvents",
+		"Shape": {
+			"Name": "",
+			"SchemaID": "",
+			"Source": "None"
+		},
+		"Handler": {
+			"Wire": "sky://terminal/replay",
+			"Module": "SkyEvent",
+			"Function": "TerminalReplay"
+		},
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "Tauri",
+		"Transports": [
+			"TauriEvents",
+			"gRPCWeb",
+			"gRPCNative"
+		]
+	},
+	{
 		"ID": "SkyEvent/sky://terminal/resize",
 		"Kind": "Event",
 		"Direction": "HostToClient",
@@ -48257,10 +48290,7 @@ export const ENTRIES_2: readonly TransportEntryRow[] = [
 			"gRPCWeb",
 			"gRPCNative"
 		]
-	}
-];
-
-export const ENTRIES_3: readonly TransportEntryRow[] = [
+	},
 	{
 		"ID": "SkyEvent/sky://webview/created",
 		"Kind": "Event",
@@ -48314,7 +48344,10 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 			"gRPCWeb",
 			"gRPCNative"
 		]
-	},
+	}
+];
+
+export const ENTRIES_3: readonly TransportEntryRow[] = [
 	{
 		"ID": "SkyEvent/sky://webview/disposed",
 		"Kind": "Event",
@@ -55784,10 +55817,7 @@ export const ENTRIES_3: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "ExtHostMain",
 		"Transports": ["gRPCNative", "gRPCWeb"]
-	}
-];
-
-export const ENTRIES_4: readonly TransportEntryRow[] = [
+	},
 	{
 		"ID": "Reverse/$provideNewSymbolNames/Request",
 		"Kind": "ChannelCall",
@@ -55883,7 +55913,10 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "ExtHostMain",
 		"Transports": ["gRPCNative", "gRPCWeb"]
-	},
+	}
+];
+
+export const ENTRIES_4: readonly TransportEntryRow[] = [
 	{
 		"ID": "Reverse/$provideReferences/Request",
 		"Kind": "ChannelCall",
@@ -58881,6 +58914,34 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 		"Transports": ["gRPCNative", "gRPCWeb"]
 	},
 	{
+		"ID": "Reverse/ExtHostChatAgents2$invokeAgent/Request",
+		"Kind": "ChannelCall",
+		"Direction": "Bidirectional",
+		"Wire": "gRPCNative",
+		"Shape": {
+			"Name": "ExtHostChatAgents2",
+			"SchemaID": "vs/workbench/api/common/extHostChatAgents2.ts#ExtHostChatAgents2",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostChatAgents2",
+			"Interface": "ExtHostChatAgents2"
+		},
+		"Handler": {
+			"Wire": "ExtHostChatAgents2$invokeAgent",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "ExtHostChatAgents2$invokeAgent"
+		},
+		"ChannelID": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["gRPCNative", "gRPCWeb"]
+	},
+	{
 		"ID": "Reverse/ExtHostChatAgents2$onDidChangeCustomAgents/Notification",
 		"Kind": "ChannelEvent",
 		"Direction": "Bidirectional",
@@ -59049,6 +59110,90 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 		"Transports": ["gRPCNative", "gRPCWeb"]
 	},
 	{
+		"ID": "Reverse/ExtHostChatAgents2$provideChatSummary/Request",
+		"Kind": "ChannelCall",
+		"Direction": "Bidirectional",
+		"Wire": "gRPCNative",
+		"Shape": {
+			"Name": "ExtHostChatAgents2",
+			"SchemaID": "vs/workbench/api/common/extHostChatAgents2.ts#ExtHostChatAgents2",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostChatAgents2",
+			"Interface": "ExtHostChatAgents2"
+		},
+		"Handler": {
+			"Wire": "ExtHostChatAgents2$provideChatSummary",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "ExtHostChatAgents2$provideChatSummary"
+		},
+		"ChannelID": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["gRPCNative", "gRPCWeb"]
+	},
+	{
+		"ID": "Reverse/ExtHostChatAgents2$provideChatTitle/Request",
+		"Kind": "ChannelCall",
+		"Direction": "Bidirectional",
+		"Wire": "gRPCNative",
+		"Shape": {
+			"Name": "ExtHostChatAgents2",
+			"SchemaID": "vs/workbench/api/common/extHostChatAgents2.ts#ExtHostChatAgents2",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostChatAgents2",
+			"Interface": "ExtHostChatAgents2"
+		},
+		"Handler": {
+			"Wire": "ExtHostChatAgents2$provideChatTitle",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "ExtHostChatAgents2$provideChatTitle"
+		},
+		"ChannelID": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["gRPCNative", "gRPCWeb"]
+	},
+	{
+		"ID": "Reverse/ExtHostChatAgents2$provideFollowups/Request",
+		"Kind": "ChannelCall",
+		"Direction": "Bidirectional",
+		"Wire": "gRPCNative",
+		"Shape": {
+			"Name": "ExtHostChatAgents2",
+			"SchemaID": "vs/workbench/api/common/extHostChatAgents2.ts#ExtHostChatAgents2",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostChatAgents2",
+			"Interface": "ExtHostChatAgents2"
+		},
+		"Handler": {
+			"Wire": "ExtHostChatAgents2$provideFollowups",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "ExtHostChatAgents2$provideFollowups"
+		},
+		"ChannelID": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["gRPCNative", "gRPCWeb"]
+	},
+	{
 		"ID": "Reverse/ExtHostChatAgents2$providePromptFiles/Request",
 		"Kind": "ChannelCall",
 		"Direction": "Bidirectional",
@@ -59066,6 +59211,62 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 			"Wire": "ExtHostChatAgents2$providePromptFiles",
 			"Module": "Protocol/Reverse.ts",
 			"Function": "ExtHostChatAgents2$providePromptFiles"
+		},
+		"ChannelID": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["gRPCNative", "gRPCWeb"]
+	},
+	{
+		"ID": "Reverse/ExtHostChatAgents2$setRequestTools/Notification",
+		"Kind": "ChannelEvent",
+		"Direction": "Bidirectional",
+		"Wire": "gRPCNative",
+		"Shape": {
+			"Name": "ExtHostChatAgents2",
+			"SchemaID": "vs/workbench/api/common/extHostChatAgents2.ts#ExtHostChatAgents2",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostChatAgents2",
+			"Interface": "ExtHostChatAgents2"
+		},
+		"Handler": {
+			"Wire": "ExtHostChatAgents2$setRequestTools",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "ExtHostChatAgents2$setRequestTools"
+		},
+		"ChannelID": "Reverse",
+		"Cancellation": {
+			"Supported": false,
+			"Method": ""
+		},
+		"Priority": "Normal",
+		"Owner": "ExtHostMain",
+		"Transports": ["gRPCNative", "gRPCWeb"]
+	},
+	{
+		"ID": "Reverse/ExtHostChatAgents2$setYieldRequested/Notification",
+		"Kind": "ChannelEvent",
+		"Direction": "Bidirectional",
+		"Wire": "gRPCNative",
+		"Shape": {
+			"Name": "ExtHostChatAgents2",
+			"SchemaID": "vs/workbench/api/common/extHostChatAgents2.ts#ExtHostChatAgents2",
+			"Source": "Rest"
+		},
+		"Proxy": {
+			"ID": "ExtHostChatAgents2",
+			"Interface": "ExtHostChatAgents2"
+		},
+		"Handler": {
+			"Wire": "ExtHostChatAgents2$setYieldRequested",
+			"Module": "Protocol/Reverse.ts",
+			"Function": "ExtHostChatAgents2$setYieldRequested"
 		},
 		"ChannelID": "Reverse",
 		"Cancellation": {
@@ -63247,7 +63448,10 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "ExtHostMain",
 		"Transports": ["gRPCNative", "gRPCWeb"]
-	},
+	}
+];
+
+export const ENTRIES_5: readonly TransportEntryRow[] = [
 	{
 		"ID": "Reverse/ExtHostQuickDiff$provideOriginalResource/Request",
 		"Kind": "ChannelCall",
@@ -63303,10 +63507,7 @@ export const ENTRIES_4: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "ExtHostMain",
 		"Transports": ["gRPCNative", "gRPCWeb"]
-	}
-];
-
-export const ENTRIES_5: readonly TransportEntryRow[] = [
+	},
 	{
 		"ID": "Reverse/ExtHostSCM$onInputBoxValueChange/Notification",
 		"Kind": "ChannelEvent",
@@ -70770,7 +70971,10 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "Tauri",
 		"Transports": ["gRPCNative", "gRPCWeb"]
-	},
+	}
+];
+
+export const ENTRIES_6: readonly TransportEntryRow[] = [
 	{
 		"ID": "Water/Dispatch/ExtHostRPC/MainThreadBulkEditsShape/$tryApplyWorkspaceEditSequence",
 		"Kind": "ChannelCall",
@@ -70798,10 +71002,7 @@ export const ENTRIES_5: readonly TransportEntryRow[] = [
 		"Priority": "Normal",
 		"Owner": "Tauri",
 		"Transports": ["gRPCNative", "gRPCWeb"]
-	}
-];
-
-export const ENTRIES_6: readonly TransportEntryRow[] = [
+	},
 	{
 		"ID": "Water/Dispatch/ExtHostRPC/MainThreadChatAgentsShape2/$onDidChangeCustomizations",
 		"Kind": "ChannelCall",
@@ -78017,10 +78218,6 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
 		},
-		"EffectClaim": {
-			"Domain": "Languages",
-			"Method": "computeFullSyntaxHighlighting"
-		},
 		"ChannelID": "ExtHostRPC/MainThreadLanguagesShape",
 		"Cancellation": {
 			"Supported": false,
@@ -78100,10 +78297,6 @@ export const ENTRIES_6: readonly TransportEntryRow[] = [
 			"Wire": "ExtHostRPC/MainThreadLanguagesShape/$tokensAtPosition",
 			"Module": "Generated::Water::RPC",
 			"Function": "Dispatch"
-		},
-		"EffectClaim": {
-			"Domain": "Languages",
-			"Method": "tokensAtPosition"
 		},
 		"ChannelID": "ExtHostRPC/MainThreadLanguagesShape",
 		"Cancellation": {

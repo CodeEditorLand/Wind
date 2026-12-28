@@ -1,26 +1,28 @@
 /**
- * Map Wind's `FileSystemErrorCode` to the exact string VS Code's enum uses.
- * VS Code's `toFileSystemProviderErrorCode` (`vs/platform/files/common/files.ts:863`)
- * extracts the token from `error.name` and switches on `'EntryNotFound'`,
- * `'EntryExists'`, etc. - NOT the enum key names. Our enum uses the key-like
- * values (`"FileNotFound"`, `"FileExists"`); translate here so the name we
- * emit matches what VS Code parses back.
+ * Map Wind's `FileSystemErrorCode` to upstream VS Code's
+ * `FileSystemProviderErrorCode` values. VS Code's
+ * `toFileSystemProviderErrorCode` parses those token values from `error.name`;
+ * importing the upstream enum keeps the token spellings owned by VS Code.
  */
+
+import { FileSystemProviderErrorCode } from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/platform/files/common/files.js";
 
 import { FileSystemErrorCode } from "../../../Type/FileSystemType.js";
 
-const Value: Record<FileSystemErrorCode, string> = {
-	[FileSystemErrorCode.FileNotFound]: "EntryNotFound",
+const Value: Record<FileSystemErrorCode, FileSystemProviderErrorCode> = {
+	[FileSystemErrorCode.FileNotFound]:
+		FileSystemProviderErrorCode.FileNotFound,
 
-	[FileSystemErrorCode.FileExists]: "EntryExists",
+	[FileSystemErrorCode.FileExists]: FileSystemProviderErrorCode.FileExists,
 
-	[FileSystemErrorCode.NoPermissions]: "NoPermissions",
+	[FileSystemErrorCode.NoPermissions]:
+		FileSystemProviderErrorCode.NoPermissions,
 
-	[FileSystemErrorCode.InvalidPath]: "Unknown",
+	[FileSystemErrorCode.InvalidPath]: FileSystemProviderErrorCode.Unknown,
 
-	[FileSystemErrorCode.NotSupported]: "Unknown",
+	[FileSystemErrorCode.NotSupported]: FileSystemProviderErrorCode.Unknown,
 
-	[FileSystemErrorCode.Unknown]: "Unknown",
+	[FileSystemErrorCode.Unknown]: FileSystemProviderErrorCode.Unknown,
 };
 
 export default Value;

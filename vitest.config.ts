@@ -11,9 +11,11 @@
  *
  * ## Limits
  *
- * - Does not configure coverage, environment or path aliases; defaults apply.
+ * - Resolves `@codeeditorland/common/Target/Function` to the authored Common TypeScript source so tests do not depend on a built `Common/Target` tree; other aliases, coverage and environment defaults apply.
  * - Tests outside `Test/` are not collected.
  */
+
+import { fileURLToPath } from "node:url";
 
 import { defineConfig } from "vitest/config";
 
@@ -24,6 +26,14 @@ export default defineConfig({
 		__INCREMENT__: '"test"',
 
 		__TRACK_DISPOSABLES__: "true",
+	},
+
+	resolve: {
+		alias: {
+			"@codeeditorland/common/Target/Function": fileURLToPath(
+				new URL("../Common/TypeScript/Function", import.meta.url),
+			),
+		},
 	},
 
 	test: {

@@ -1,17 +1,16 @@
 /**
  * Base error class for file system provider operations.
  *
- * `name` MUST follow the `"<code> (FileSystemError)"` convention so that
- * VS Code's `toFileSystemProviderErrorCode` (in `vs/platform/files/common/files.ts`)
- * can recognise the error without requiring `instanceof FileSystemProviderError`
- * - Wind's class is a SEPARATE class from VS Code's (different module), so
- * the instanceof check fails and VS Code falls back to regex-matching `error.name`.
- * This name shape is VS Code's `markAsFileSystemProviderError()` contract.
- *
- * Without this, `mkdirp` and `validateWriteFile` treat missing-file/dir errors
- * as unknown and rethrow, surfacing as unhandled rejections like
- * `Unable to write file '.../output_<ts>/tasks.log' (Error: Failed to stat file ...)`.
+ * The upstream `markAsFileSystemProviderError` names the error with the
+ * `"<code> (FileSystemError)"` contract so VS Code's
+ * `toFileSystemProviderErrorCode` recognises it without requiring `instanceof`
+ * (Wind's class is a separate module from VS Code's).
  */
+
+import {
+	FileSystemProviderErrorCode,
+	markAsFileSystemProviderError,
+} from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/platform/files/common/files.js";
 
 import VSCodeErrorCodeToken from "../Value/VSCodeErrorCodeToken.js";
 
@@ -27,7 +26,11 @@ export default class Class extends Error {
 	constructor(message: string, code: FileSystemErrorCode, cause?: unknown) {
 		super(message, cause ? { cause } : undefined);
 
-		this.name = `${VSCodeErrorCodeToken[code] ?? "Unknown"} (FileSystemError)`;
+		markAsFileSystemProviderError(
+			this,
+
+			VSCodeErrorCodeToken[code] ?? FileSystemProviderErrorCode.Unknown,
+		);
 
 		this._tag = "FileSystemProviderError";
 

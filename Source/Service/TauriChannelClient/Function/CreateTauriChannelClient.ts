@@ -5,6 +5,8 @@
 
 import CreateTauriChannelProtocol from "./CreateTauriChannelProtocol.js";
 
+import ResolveRestModuleBase from "../../../Function/Rest/ResolveRestModuleBase.js";
+
 import type TauriChannelClient from "../Type/TauriChannelClient.js";
 
 import type TauriChannelHandle from "../Type/TauriChannelHandle.js";
@@ -18,26 +20,40 @@ export default async (
 ): Promise<TauriChannelClient> => {
 	// The Rest `out/` tree is generated and outside Wind's `rootDir`; a computed
 	// specifier keeps the TypeScript program from following it (TS6059/TS6307)
-	// while the runtime resolves the same path.
-	const RestOut = "../../../../Rest/Target/Microsoft/VSCode/out/vs/base";
+	// while `ResolveRestModuleBase` supplies the runtime base: the repository
+	// layout under Node/vitest, or `/Static/Application/vs/base` inside a
+	// webview where the packaged host serves the compiled tree.
+	const RestBase = ResolveRestModuleBase(Options.RestBase);
 
-	const { VSBuffer } = (await import(
-		/* @vite-ignore */
-		`${RestOut}/common/buffer.js`
-	)) as {
-		VSBuffer: { wrap(Bytes: Uint8Array): VSBufferLike };
-	};
+	let VSBuffer: { wrap(Bytes: Uint8Array): VSBufferLike };
+
+	let IPCClient: new (Protocol: unknown, Context: unknown) => any;
+
+	try {
+		({ VSBuffer } = (await import(
+			/* @vite-ignore */
+			`${RestBase}/common/buffer.js`
+		)) as {
+			VSBuffer: { wrap(Bytes: Uint8Array): VSBufferLike };
+		});
+
+		({ IPCClient } = (await import(
+			/* @vite-ignore */
+			`${RestBase}/parts/ipc/common/ipc.js`
+		)) as { IPCClient: new (Protocol: unknown, Context: unknown) => any });
+	} catch (Cause) {
+		throw new Error(
+			`TauriChannelClient unavailable: Rest compiled base modules could not be loaded from ${RestBase} (${
+				Cause instanceof Error ? Cause.message : String(Cause)
+			})`,
+		);
+	}
 
 	const Protocol = CreateTauriChannelProtocol({
 		...Options,
 
 		Wrap: (Bytes: Uint8Array) => VSBuffer.wrap(Bytes),
 	});
-
-	const { IPCClient } = (await import(
-		/* @vite-ignore */
-		`${RestOut}/parts/ipc/common/ipc.js`
-	)) as { IPCClient: new (Protocol: unknown, Context: unknown) => any };
 
 	const Client = new IPCClient(Protocol, "renderer");
 

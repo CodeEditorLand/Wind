@@ -116,6 +116,7 @@ export default ({
 	TerminalHide: "sky://terminal/hide",
 	TerminalProcessId: "sky://terminal/processId",
 	TerminalPropertyChanged: "sky://terminal/property-changed",
+	TerminalReplay: "sky://terminal/replay",
 	TerminalResize: "sky://terminal/resize",
 	TerminalShow: "sky://terminal/show",
 	TestPayload: "sky://test/payload",
