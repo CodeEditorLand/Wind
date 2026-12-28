@@ -13,7 +13,7 @@
  * - Every default-profile resource (`settingsResource`, `location`, `mcpResource`, `extensionsResource`, `cacheHome`, ...) and `profiles.home` is derived from the resolved descriptor paths through `EnvironmentProfilesOf` (generated from Mountain's `LandEnvironmentDescriptor` + `Common::Profile::Layout`), never from hard-coded `/User/...` placeholders; `extensionsResource` is rooted at the effective extensions path (CLI `--extensions-dir` > `Lodge` > default).
  * - When invoke is available, calls the `MountainGetWorkbenchConfiguration` Tauri command and adopts the host process facts it reports: `platform`, `arch`, `execPath`, `VSCODE_CWD` (falling back to `appRoot`) as `cwd`, string entries of `versions`, and `userEnv` merged over the constructed defaults.
  * - When Mountain does not report `platform`/`arch` (command failed, timed out, or answered without them), derives them from the webview's `navigator.platform`/`navigator.userAgent` (`MacIntel` -> `darwin`, `Win32` -> `win32`, `Linux x86_64` -> `linux`) instead of leaving them absent; VS Code's `platform.js` reads `window.vscode.process.platform` and would otherwise treat a Mac build as non-macOS (Ctrl instead of Cmd shortcuts).
- * - Adopts the host `nls.language`/`nls.messages` reported by `MountainGetWorkbenchConfiguration` when present; otherwise resolves `nls.language` from `HostProcess.userEnv` (`VSCODE_NLS_CONFIG`/`VSLANG`/`LC_ALL`/`LANG`) or `navigator.language`, defaulting to `en`, using the same normalization as Mountain's `EnvironmentProvider::ResolveLanguage`.
+ * - Adopts the host `nls.language`/`nls.messages` reported by `MountainGetWorkbenchConfiguration` when present; otherwise resolves `nls.language` through the shared Common runtime locale resolver (`@codeeditorland/common/Target/Function/ResolveLanguage.js`) from `HostProcess.userEnv` (`VSCODE_NLS_CONFIG`/`VSLANG`/`LC_ALL`/`LANG`) or `navigator.language`, defaulting to `en`, using the same normalization as Mountain's `EnvironmentProvider::ResolveLanguage`.
  * - Resolves `product.urlProtocol` from the host `userEnv` `ProductURLProtocol` override when present, else `product.json`'s `urlProtocol`, validated as an RFC 3986 scheme with the generated `ProductURLProtocol` identity as the fallback.
  * - Reads `?folder=` and `?workspace=` from `window.location.search`, strips trailing slashes from folders (keeping `"/"`), normalises a Windows drive path to a `file:` URI path, and emits `workspace` in Tauri as either a single-folder `{id, uri}` or, when `?workspace=` names a `.code-workspace` file (a `file:` URI or native path), a multi-root `{id, configPath}`; a browser receives `folderUri` only, so the two never coexist.
  * - Opt-in workbench smoke-test driver: when the host `userEnv` carries a truthy `Smoke` or `VSCODE_SMOKE_TEST_DRIVER` (case-insensitive key match for Windows hosts), the build-time `import.meta.env.Smoke` define is truthy, the URL query carries a truthy `Smoke`, or `localStorage.Smoke` is `"1"`/`"true"`, the resolved configuration carries top-level `"enable-smoke-test-driver": true` for `NativeWorkbenchEnvironmentService`. When none is set the key is omitted, so default product behavior is unchanged.
@@ -47,6 +47,11 @@ import {
 	type Clock,
 } from "@codeeditorland/common/Target/Function/Clock.js";
 
+import {
+	NormalizeLanguage,
+	ResolveLanguage as ResolveLanguageFromEnvironment,
+} from "@codeeditorland/common/Target/Function/ResolveLanguage.js";
+
 import { DetectArch, DetectPlatform } from "./Platform.js";
 
 import MergeUserEnvironment from "./MergeUserEnvironment.js";
@@ -78,65 +83,6 @@ const DevLog = (Tag: string, ..._Args: unknown[]): void => {
 	try {
 		performance.mark(`land:config:${Tag}`);
 	} catch {}
-};
-
-/** Normalizes a locale to the VS Code language-pack spelling; mirrors Mountain's `EnvironmentProvider::NormalizeLanguage`. */
-const NormalizeLanguage = (Raw: string): string => {
-	const Trimmed = Raw.trim();
-
-	if (Trimmed.length === 0) return "en";
-
-	const Normalized = ((Trimmed.split(".")[0] ?? "").split("@")[0] ?? "")
-		.replace(/_/g, "-")
-		.toLowerCase();
-
-	if (Normalized.length === 0 || Normalized === "c" || Normalized === "posix")
-		return "en";
-
-	if (Normalized === "en" || Normalized.startsWith("en-")) return "en";
-
-	if (Normalized === "zh" || Normalized.startsWith("zh-")) {
-		return Normalized.includes("hant") || /-(tw|hk|mo)$/.test(Normalized)
-			? "zh-tw"
-			: "zh-cn";
-	}
-
-	if (Normalized === "pt-br") return "pt-br";
-
-	return Normalized.split("-")[0] || "en";
-};
-
-/** Resolves the UI language from host `userEnv` or the browser locale. */
-const ResolveLanguage = (Env?: Record<string, string>): string => {
-	const NLS = Env?.["VSCODE_NLS_CONFIG"];
-
-	if (NLS) {
-		try {
-			const Parsed = JSON.parse(NLS);
-
-			for (const Key of ["resolvedLanguage", "userLocale", "locale"]) {
-				const Value = Parsed?.[Key];
-
-				if (typeof Value === "string" && Value.trim().length > 0) {
-					return NormalizeLanguage(Value);
-				}
-			}
-		} catch {}
-	}
-
-	for (const Key of ["VSLANG", "LC_ALL", "LANG"]) {
-		const Value = Env?.[Key];
-
-		if (typeof Value === "string" && Value.trim().length > 0) {
-			return NormalizeLanguage(Value);
-		}
-	}
-
-	if (typeof navigator !== "undefined" && navigator.language) {
-		return NormalizeLanguage(navigator.language);
-	}
-
-	return "en";
 };
 
 /**
@@ -934,7 +880,24 @@ export default async (
 		nls: {
 			language: NormalizeLanguage(
 				HostProcess.nls?.language ??
-					ResolveLanguage(HostProcess.userEnv),
+					ResolveLanguageFromEnvironment(
+						undefined,
+
+						{
+							VSCODE_NLS_CONFIG:
+								HostProcess.userEnv?.["VSCODE_NLS_CONFIG"],
+
+							VSLANG: HostProcess.userEnv?.["VSLANG"],
+
+							LC_ALL: HostProcess.userEnv?.["LC_ALL"],
+
+							LANG: HostProcess.userEnv?.["LANG"],
+						},
+
+						typeof navigator !== "undefined"
+							? navigator.language
+							: undefined,
+					),
 			),
 
 			messages: HostProcess.nls?.messages ?? [],

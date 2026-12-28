@@ -672,7 +672,7 @@ const pollUntil = (
 		PollTimer = ScheduleInterval(
 			IntegrationClock,
 			() => {
-				if (condition()) Settle(Resolve);
+				if (condition()) Settle(() => Resolve());
 			},
 			interval,
 		);

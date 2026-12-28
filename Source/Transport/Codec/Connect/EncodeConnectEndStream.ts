@@ -2,6 +2,8 @@
 
 import type ConnectStreamError from "./ConnectStreamError.js";
 
+import { EncodeBoundaryJSON } from "@codeeditorland/common/Target/Function/Boundary.js";
+
 import EncodeText from "../Support/EncodeText.js";
 
 import Frame from "../Frame/Frame.js";
@@ -11,7 +13,7 @@ import gRPCFrameFlag from "../Status/gRPCFrameFlag.js";
 export default (Error?: ConnectStreamError): Uint8Array => {
 	return Frame(
 		EncodeText(
-			JSON.stringify(
+			EncodeBoundaryJSON(
 				Error === undefined
 					? {}
 					: {

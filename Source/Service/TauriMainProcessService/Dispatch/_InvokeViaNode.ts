@@ -20,6 +20,8 @@ import type { MountainDispatch } from "../../../Transport/MountainDispatch.js";
 
 import IPCChannelError from "../../../Types/Error/IPCChannelError.js";
 
+import Channel from "../../../IPC/Channel.js";
+
 export default async (
 	Dispatch: MountainDispatch,
 
@@ -39,7 +41,7 @@ export default async (
 
 	try {
 		return await Dispatch.Request(
-			"cocoon:request",
+			Channel.CocoonRequest,
 
 			[Method, Params.length === 1 ? Params[0] : Params],
 

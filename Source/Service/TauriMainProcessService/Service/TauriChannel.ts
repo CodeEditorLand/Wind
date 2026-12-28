@@ -64,6 +64,8 @@ import IPCChannelError from "../../../Types/Error/IPCChannelError.js";
 
 import * as MistWS from "../../MistWebSocketTransport.js";
 
+import { CapabilityDefault } from "@codeeditorland/common/Generated/FeatureCore/Runtime.js";
+
 export default class Class implements IChannel {
 	constructor(
 		private readonly ChannelName: string,
@@ -160,7 +162,7 @@ export default class Class implements IChannel {
 
 			if (
 				_EffectiveTier === "WebSocket" &&
-				_TierWebSocket !== "Disabled" &&
+				_TierWebSocket !== CapabilityDefault.WebSocket &&
 				MistWS.IsAvailable()
 			) {
 				try {

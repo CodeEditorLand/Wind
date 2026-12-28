@@ -15,6 +15,8 @@ import SwallowMap from "../SwallowMap.js";
 
 import IPCChannelError from "../../Types/Error/IPCChannelError.js";
 
+import Channel from "../../IPC/Channel.js";
+
 import type { SwallowDecision } from "../Type.js";
 
 export default async (
@@ -45,7 +47,7 @@ export default async (
 			case "Cocoon":
 				// Cocoon owns the handler; reach it through Mountain's
 				// `cocoon:request` bridge (`[method, params]`).
-				return originalInvoke("cocoon:request", [method, params]);
+				return originalInvoke(Channel.CocoonRequest, [method, params]);
 
 			case "Wind":
 			case "Sky":
