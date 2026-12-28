@@ -8,7 +8,12 @@
  * - `installAsyncProxy()` returns immediately when `Gate.IsEnabled` is false; otherwise it replaces `setTimeout`, `clearTimeout`, `setInterval`, `clearInterval`, `requestAnimationFrame`, `cancelAnimationFrame`, `requestIdleCallback` and `cancelIdleCallback` on `globalThis`.
  * - A `setTimeout` with a missing or non-positive delay is queued and dispatched together in one batch scheduled with the captured original `setTimeout(flushBatch, 0)`.
  * - A `setTimeout` with a positive delay, every `setInterval`, and the animation-frame and idle-callback pairs delegate to the captured originals.
- * - String callbacks passed to `setTimeout` or `setInterval` are evaluated through indirect `eval`.
+ * - String callbacks passed to `setTimeout` or `setInterval` are forwarded to the
+ *   captured host timers where the host implements the legacy string form
+ *   (browsers, the only install site of this shim), so the wrapper never
+ *   evaluates them itself. Node hosts, whose native timers reject string
+ *   handlers, keep the legacy string callback through an indirect `eval`
+ *   fallback so Node-hosted callers and tests observe the same behavior.
  *
  * ## Limits
  *
@@ -68,6 +73,25 @@ const Originals = {
 
 	setTimeout: globalThis.setTimeout.bind(globalThis),
 };
+
+/**
+ * Whether the captured host timer accepts the legacy string-callback form.
+ * Browsers compile the string natively; Node throws `TypeError` for a string
+ * handler. The probe timer is cleared immediately and runs no code.
+ */
+const HostEvaluatesStringTimers: boolean = (() => {
+	try {
+		const Handle = Originals.setTimeout("", 0);
+
+		Originals.clearTimeout(
+			Handle as unknown as Parameters<typeof Originals.clearTimeout>[0],
+		);
+
+		return true;
+	} catch {
+		return false;
+	}
+})();
 
 // ──────────────────────────────────────
 // Scheduler batch state
@@ -134,10 +158,24 @@ function createProxySetTimeout(): typeof Originals.setTimeout {
 		delay?: number,
 		...args: any[]
 	): ReturnType<typeof setTimeout> {
+		// Legacy string timers stay on the host timer where the host supports
+		// them: the HTML timer initialization steps compile the string in
+		// global scope, so the wrapper never evaluates code itself in browsers.
+		if (typeof callback === "string" && HostEvaluatesStringTimers) {
+			return Originals.setTimeout(
+				callback,
+
+				delay,
+				...args,
+			) as unknown as ReturnType<typeof setTimeout>;
+		}
+
 		const Callback: AnyCallback =
 			typeof callback === "string"
 				? () => {
 						try {
+							// Node host timers reject string handlers; keep the legacy
+							// string callback working for Node-hosted callers.
 							// eslint-disable-next-line no-eval
 							(0, eval)(callback);
 						} catch {
@@ -185,6 +223,18 @@ function createProxySetInterval(): typeof Originals.setInterval {
 		...args: any[]
 	): ReturnType<typeof setInterval> {
 		const handle = NextHandle++;
+
+		if (typeof callback === "string" && HostEvaluatesStringTimers) {
+			ActiveIntervals.set(
+				handle,
+
+				Originals.setInterval(callback, delay, ...args) as unknown as
+					ReturnType<typeof setInterval>,
+			);
+
+			// Synthetic handle
+			return handle as unknown as ReturnType<typeof setInterval>;
+		}
 
 		if (typeof callback === "string") {
 			const code = callback;
