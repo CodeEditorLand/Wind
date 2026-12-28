@@ -1,9 +1,22 @@
-/** Build one abort signal from an optional caller signal and timeout. */
+/**
+ * Build one abort signal from an optional caller signal and timeout.
+ * The timeout is scheduled through the shared `ScheduleTimeout` owner on the
+ * injected `Clock` (second argument, default `SystemClock`).
+ */
+
+import {
+	ScheduleTimeout,
+	SystemClock,
+	type Clock,
+	type Timer,
+} from "@codeeditorland/common/Target/Function/Clock.js";
 
 import type gRPCRequestOptions from "../Contract/Transport/gRPCRequestOptions.js";
 
 export default (
 	Options: gRPCRequestOptions = {},
+
+	Clock: Clock = SystemClock,
 ): {
 	Signal: AbortSignal | undefined;
 
@@ -28,15 +41,15 @@ export default (
 		else Caller.addEventListener("abort", OnAbort, { once: true });
 	}
 
-	const Timer = HasTimeout
-		? setTimeout(() => Controller.abort(), TimeoutMs)
+	const Timer: Timer | undefined = HasTimeout
+		? ScheduleTimeout(Clock, () => Controller.abort(), TimeoutMs)
 		: undefined;
 
 	return {
 		Cleanup: () => {
 			if (Caller) Caller.removeEventListener("abort", OnAbort);
 
-			if (Timer !== undefined) clearTimeout(Timer);
+			Timer?.Cancel();
 		},
 
 		Signal: Controller.signal,

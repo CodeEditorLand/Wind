@@ -26,6 +26,14 @@
 import FileSystemProvider from "../../FileSystem/Implementation/FileSystemProviderImplementation.js";
 
 import {
+	ScheduleInterval,
+	ScheduleTimeout,
+	SystemClock,
+	type Clock,
+	type Timer,
+} from "@codeeditorland/common/Target/Function/Clock.js";
+
+import {
 	MapWatchFileChanges,
 	type WatchFileChange,
 } from "../../FileSystem/Implementation/WatchRegistry.js";
@@ -69,6 +77,16 @@ const ParseURI = (Value: string): URI => URI.parse(Value);
 /** Default timeout for `initialize`, in milliseconds. */
 // 30 seconds
 const DEFAULT_INIT_TIMEOUT = 30000;
+
+/** Clock that schedules polling and stamps integration state; tests may replace it. */
+let IntegrationClock: Clock = SystemClock;
+
+/** Replace the workbench integration clock; `undefined` restores `SystemClock`. */
+export const SetWorkbenchIntegrationClock = (
+	Clock: Clock = SystemClock,
+): void => {
+	IntegrationClock = Clock;
+};
 
 /**
  * Window within which an identical `resource`/`type` change is treated as a
@@ -405,7 +423,7 @@ const SubscribeFileChanges = (
 
 			if (Changes.length === 0) return;
 
-			const Now = Date.now();
+			const Now = IntegrationClock.Uptime();
 
 			const Fresh: WorkbenchFileChange[] = [];
 
@@ -615,9 +633,9 @@ const createWorkbenchFileSystemProvider = (
 
 /**
  * Poll until a condition is met.
- * Checks immediately, then every `interval` ms via `setInterval`; the
- * pending interval and timeout are released through an `AbortController`
- * as soon as either branch of the race settles.
+ * Checks immediately, then every `interval` ms through the shared
+ * `ScheduleInterval`; the poll interval and timeout are scheduled on the
+ * injected `IntegrationClock` and cancelled as soon as either branch settles.
  * @param condition - Predicate to poll
  * @param timeout - Hard timeout in milliseconds
  * @param interval - Poll cadence in milliseconds
@@ -630,58 +648,50 @@ const pollUntil = (
 
 	interval: number = DEFAULT_POLL_INTERVAL,
 ): Promise<void> => {
-	const controller = new AbortController();
+	if (condition()) return Promise.resolve();
 
-	const pollLoop = new Promise<void>((resolve) => {
-		if (condition()) {
-			resolve();
+	return new Promise<void>((Resolve, Reject) => {
+		let Settled = false;
 
-			return;
-		}
+		let PollTimer: Timer | undefined;
 
-		const handle = setInterval(() => {
-			if (condition()) {
-				clearInterval(handle);
+		let ExpiryTimer: Timer | undefined;
 
-				resolve();
-			}
-		}, interval);
+		const Settle = (Action: () => void): void => {
+			if (Settled) return;
 
-		controller.signal.addEventListener(
-			"abort",
+			Settled = true;
 
+			PollTimer?.Cancel();
+
+			ExpiryTimer?.Cancel();
+
+			Action();
+		};
+
+		PollTimer = ScheduleInterval(
+			IntegrationClock,
 			() => {
-				clearInterval(handle);
+				if (condition()) Settle(Resolve);
 			},
-
-			{ once: true },
+			interval,
 		);
-	});
 
-	const expiry = new Promise<never>((_resolve, reject) => {
-		const handle = setTimeout(() => {
-			reject(
-				new WorkbenchIntegrationError(
-					`Timeout after ${timeout}ms waiting for condition to be met`,
-
-					WorkbenchIntegrationErrorCode.InitTimeout,
-				),
-			);
-		}, timeout);
-
-		controller.signal.addEventListener(
-			"abort",
-
+		ExpiryTimer = ScheduleTimeout(
+			IntegrationClock,
 			() => {
-				clearTimeout(handle);
+				Settle(() =>
+					Reject(
+						new WorkbenchIntegrationError(
+							`Timeout after ${timeout}ms waiting for condition to be met`,
+
+							WorkbenchIntegrationErrorCode.InitTimeout,
+						),
+					),
+				);
 			},
-
-			{ once: true },
+			timeout,
 		);
-	});
-
-	return Promise.race([pollLoop, expiry]).finally(() => {
-		controller.abort();
 	});
 };
 
@@ -696,7 +706,7 @@ const pollUntil = (
  */
 const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 	let currentState: WorkbenchInitState = {
-		lastUpdated: Date.now(),
+		lastUpdated: IntegrationClock.WallMillis(),
 
 		state: WorkbenchState.NotInitialized,
 	};
@@ -727,7 +737,7 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 	/** Replace the current state and notify every registered listener. */
 	const updateState = (state: WorkbenchState): WorkbenchInitState => {
 		const newState: WorkbenchInitState = {
-			lastUpdated: Date.now(),
+			lastUpdated: IntegrationClock.WallMillis(),
 
 			state,
 		};
@@ -747,7 +757,10 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 
 		message: string,
 	): void => {
-		messages = [...messages, { message, timestamp: Date.now(), type }];
+		messages = [
+			...messages,
+			{ message, timestamp: IntegrationClock.WallMillis(), type },
+		];
 	};
 
 	const isWorkbenchReady: WorkbenchIntegrationService["isWorkbenchReady"] =
@@ -999,7 +1012,7 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 					? "IFileService.registerProvider + globals"
 					: "API override (Option A)",
 
-				timestamp: Date.now(),
+				timestamp: IntegrationClock.WallMillis(),
 			},
 
 			providerName: "MountainFileSystemProvider",
@@ -1132,7 +1145,7 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 
 	const reset: WorkbenchIntegrationService["reset"] = () => {
 		currentState = {
-			lastUpdated: Date.now(),
+			lastUpdated: IntegrationClock.WallMillis(),
 
 			state: WorkbenchState.NotInitialized,
 		};

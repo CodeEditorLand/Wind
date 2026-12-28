@@ -8,7 +8,7 @@ export default (): void => {
 	if (!State.config) return;
 
 	if (State.reconnectTimer !== null) {
-		clearTimeout(State.reconnectTimer);
+		State.reconnectTimer.Cancel();
 
 		State.reconnectTimer = null;
 	}

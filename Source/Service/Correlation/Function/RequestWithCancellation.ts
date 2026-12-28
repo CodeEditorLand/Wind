@@ -10,7 +10,16 @@
  *   `CancelledError` without calling `OnAbandon`.
  * - The returned promise never resolves after a cancel - the losing branch is
  *   folded into an outcome value, so no rejection is left unhandled.
+ * - `Options.Clock` (default `SystemClock`) schedules the `TimeoutMs` timer
+ *   through the shared `ScheduleTimeout` owner; a test injects `CreateManualClock`
+ *   and advances it instead of waiting on the host timer.
  */
+
+import {
+	ScheduleTimeout,
+	SystemClock,
+	type Timer,
+} from "@codeeditorland/common/Target/Function/Clock.js";
 
 import type Cancellation from "../Type/Cancellation.js";
 
@@ -39,7 +48,7 @@ export default async <T>(
 
 	let Detach: (() => void) | undefined;
 
-	let Timer: ReturnType<typeof setTimeout> | undefined;
+	let Timer: Timer | undefined;
 
 	let Fire: ((Reason: string) => void) | undefined;
 
@@ -96,7 +105,11 @@ export default async <T>(
 		const TimeoutMs = Options.TimeoutMs;
 
 		if (typeof TimeoutMs === "number" && TimeoutMs > 0) {
-			Timer = setTimeout(() => Fire?.("timeout"), TimeoutMs);
+			Timer = ScheduleTimeout(
+				Options.Clock ?? SystemClock,
+				() => Fire?.("timeout"),
+				TimeoutMs,
+			);
 		}
 	}
 
@@ -118,7 +131,7 @@ export default async <T>(
 	} catch (Error) {
 		Settled = true;
 
-		if (Timer !== undefined) clearTimeout(Timer);
+		Timer?.Cancel();
 
 		Detach?.();
 
@@ -129,7 +142,7 @@ export default async <T>(
 
 	Settled = true;
 
-	if (Timer !== undefined) clearTimeout(Timer);
+	Timer?.Cancel();
 
 	Detach?.();
 

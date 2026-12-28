@@ -6,7 +6,7 @@ export default (ID: number): void => {
 	const Timer = State.timers.get(ID);
 
 	if (Timer !== undefined) {
-		clearTimeout(Timer);
+		Timer.Cancel();
 
 		State.timers.delete(ID);
 	}

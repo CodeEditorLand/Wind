@@ -20,9 +20,12 @@ export default (
 
 	ID?: number | null,
 ): void => {
-	const Now = Date.now();
+	const Now = State.clock.Uptime();
 
-	if (Now - State.ParseWarnStart >= _ParseWarnWindowMs) {
+	if (
+		State.ParseWarnStart < 0 ||
+		Now - State.ParseWarnStart >= _ParseWarnWindowMs
+	) {
 		if (State.ParseWarnSuppressed > 0) {
 			RecordDiagnostic(
 				DiagnosticEvent.MistMalformedReplySuppressed,

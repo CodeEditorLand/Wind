@@ -2,6 +2,8 @@
 
 import State from "../State.js";
 
+import { ScheduleTimeout } from "@codeeditorland/common/Target/Function/Clock.js";
+
 import _BackoffMs from "../Trace/_BackoffMs.js";
 
 import _Connect from "../Connect/_Connect.js";
@@ -13,11 +15,12 @@ import _DrainPending from "./_DrainPending.js";
 export default (): void => {
 	if (State.dead || !State.config) return;
 
-	if (State.reconnectAttempts === 0) State.reconnectStart = Date.now();
+	if (State.reconnectAttempts === 0)
+		State.reconnectStart = State.clock.Uptime();
 
 	State.reconnectAttempts++;
 
-	if (Date.now() - State.reconnectStart >= _DeadAfterMs) {
+	if (State.clock.Uptime() - State.reconnectStart >= _DeadAfterMs) {
 		State.dead = true;
 
 		_DrainPending("MistWS dead after 30s of failed reconnect");
@@ -25,5 +28,9 @@ export default (): void => {
 		return;
 	}
 
-	State.reconnectTimer = setTimeout(_Connect, _BackoffMs());
+	State.reconnectTimer = ScheduleTimeout(
+		State.clock,
+		_Connect,
+		_BackoffMs(),
+	);
 };

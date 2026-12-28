@@ -154,9 +154,15 @@ export default (Options: gRPCChannelClientOptions = {}): gRPCChannelClient => {
 	const RequestOptions = (
 		CallOptions: gRPCCallOptions,
 	): gRPCRequestOptions => {
-		const Out: { Signal?: AbortSignal; TimeoutMs?: number } = {};
+		const Out: {
+			Signal?: AbortSignal;
+			TimeoutMs?: number;
+			Clock?: gRPCRequestOptions["Clock"];
+		} = {};
 
 		if (CallOptions.Signal !== undefined) Out.Signal = CallOptions.Signal;
+
+		if (CallOptions.Clock !== undefined) Out.Clock = CallOptions.Clock;
 
 		const TimeoutMs = CallOptions.TimeoutMs ?? Options.TimeoutMs;
 

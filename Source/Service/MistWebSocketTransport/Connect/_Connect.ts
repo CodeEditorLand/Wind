@@ -1,5 +1,10 @@
 /** Open one WebSocket connection and wire its message, close and error handlers. */
 
+import {
+	DecodeBoundaryJSON,
+	ExpectRecord,
+} from "@codeeditorland/common/Target/Function/Boundary.js";
+
 import State from "../State.js";
 
 import _ClearTimer from "../Timer/_ClearTimer.js";
@@ -37,22 +42,19 @@ export default (): void => {
 		Ws.onmessage = (Ev: MessageEvent<string>) => {
 			const Raw = Ev.data;
 
-			let Envelope: {
-				id?: number;
-
-				result?: unknown;
-
-				error?: string;
-			};
+			let Envelope: Record<string, unknown>;
 
 			try {
-				Envelope = JSON.parse(Raw) as {
-					id?: number;
+				const Decoded = DecodeBoundaryJSON(Raw);
 
-					result?: unknown;
+				if (!Decoded.Accept) throw new Error("malformed reply");
 
-					error?: string;
-				};
+				Envelope = ExpectRecord(
+					Decoded.Value,
+					"MistEnvelope",
+					undefined,
+					{ UnknownFields: "Keep" },
+				);
 			} catch (_ParseError) {
 				// Malformed reply: never silent, but rate-limited against a flood.
 				const ID = _ExtractID(Raw);
@@ -73,7 +75,7 @@ export default (): void => {
 			let DispatchMethod: string | undefined = undefined;
 
 			try {
-				DispatchID = Envelope.id ?? null;
+				DispatchID = (Envelope["id"] ?? null) as number | null;
 
 				if (DispatchID === null) return;
 
@@ -89,9 +91,9 @@ export default (): void => {
 
 				_ClearTimer(DispatchID);
 
-				if (Envelope.error !== undefined)
-					MethodName(undefined, String(Envelope.error));
-				else MethodName(Envelope.result ?? null);
+				if (Envelope["error"] !== undefined)
+					MethodName(undefined, String(Envelope["error"]));
+				else MethodName(Envelope["result"] ?? null);
 			} catch (_DispatchError) {
 				// A dispatch/callback fault keeps the socket alive; warn, no reconnect.
 				_WarnMalformedReply(Raw, DispatchMethod, DispatchID);

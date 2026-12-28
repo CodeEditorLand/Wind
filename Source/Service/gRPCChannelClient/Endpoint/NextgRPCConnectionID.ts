@@ -1,9 +1,7 @@
-/** Mint one per-connection channel id. */
+/** Mint one per-connection channel id through the shared salted-correlation owner. */
 
-import State from "../State.js";
+import { CreateCorrelationIDMint } from "@codeeditorland/common/Target/Function/Identity.js";
 
-export default (): string => {
-	State.Counter += 1;
+const NextgRPCConnectionID = CreateCorrelationIDMint("wind-grpc");
 
-	return `wind-grpc-${State.Salt}-${State.Counter}`;
-};
+export default NextgRPCConnectionID;

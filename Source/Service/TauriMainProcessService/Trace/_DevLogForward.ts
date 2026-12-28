@@ -2,6 +2,8 @@
 
 import State from "../State.js";
 
+import { ScheduleTimeout } from "@codeeditorland/common/Target/Function/Clock.js";
+
 import _DevLogFlush from "./_DevLogFlush.js";
 
 declare const __DEV__: boolean | undefined;
@@ -16,6 +18,10 @@ export default (Tag: string, Message: string): void => {
 	}
 
 	if (State.DevLogFlushTimer === null) {
-		State.DevLogFlushTimer = setTimeout(_DevLogFlush, 100);
+		State.DevLogFlushTimer = ScheduleTimeout(
+			State.Clock,
+			_DevLogFlush,
+			100,
+		);
 	}
 };

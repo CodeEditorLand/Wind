@@ -19,6 +19,12 @@
 
 import { Origin } from "@codeeditorland/common/Target/Function/Origin.js";
 
+import {
+	ScheduleTimeout,
+	SystemClock,
+	type Clock,
+} from "@codeeditorland/common/Target/Function/Clock.js";
+
 import { listen } from "@tauri-apps/api/event";
 
 let ActivePort: MessagePort | undefined;
@@ -233,6 +239,8 @@ export default function AcquireExtensionHostPort(
 	ResponseChannel: string,
 
 	Nonce: string,
+
+	Clock: Clock = SystemClock,
 ): void {
 	if (!ResponseChannel.includes("startExtensionHostMessagePortResult")) {
 		return;
@@ -291,9 +299,13 @@ export default function AcquireExtensionHostPort(
 	};
 
 	// Send Ready after VS Code's onMessage listener is installed.
-	setTimeout(() => {
-		if (ActivePort !== port1 || HandshakeComplete) return;
+	ScheduleTimeout(
+		Clock,
+		() => {
+			if (ActivePort !== port1 || HandshakeComplete) return;
 
-		port1.postMessage(new Uint8Array([2]));
-	}, 50);
+			port1.postMessage(new Uint8Array([2]));
+		},
+		50,
+	);
 }

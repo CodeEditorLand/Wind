@@ -41,6 +41,12 @@ import {
 	ProductVersion,
 } from "@codeeditorland/common/Generated/ProductIdentity.js";
 
+import {
+	Sleep,
+	SystemClock,
+	type Clock,
+} from "@codeeditorland/common/Target/Function/Clock.js";
+
 import { DetectArch, DetectPlatform } from "./Platform.js";
 
 import MergeUserEnvironment from "./MergeUserEnvironment.js";
@@ -330,7 +336,9 @@ const LoadProductJSON = async (): Promise<LandProduct> => {
 /**
  * Resolves the VSCode sandbox configuration, including the extra fields `DesktopMain` reads that the browser workbench ignores.
  */
-export default async (): Promise<ISandboxConfiguration> => {
+export default async (
+	Clock: Clock = SystemClock,
+): Promise<ISandboxConfiguration> => {
 	// Resolve product identity from /product.json so every consumer gets the build-time-generated values.
 	const Product = await LoadProductJSON();
 
@@ -392,10 +400,12 @@ export default async (): Promise<ISandboxConfiguration> => {
 	let Invoke: unknown = ResolveInvoke();
 
 	if (typeof Invoke !== "function") {
-		const Deadline = performance.now() + 5000;
+		const Deadline = Clock.Uptime() + 5000;
 
-		while (typeof Invoke !== "function" && performance.now() < Deadline) {
-			await new Promise<void>((Resolve) => setTimeout(Resolve, 25));
+		while (typeof Invoke !== "function" && Clock.Uptime() < Deadline) {
+			const Slept = await Sleep(Clock, 25);
+
+			if (Slept !== "Elapsed") break;
 
 			Invoke = ResolveInvoke();
 		}

@@ -1,4 +1,10 @@
-/** Decode a Connect end-stream frame (or its raw JSON text). */
+/** Decode a Connect end-stream frame (or its raw JSON text) through the boundary runtime. */
+
+import {
+	DecodeBoundaryJSON,
+	ExpectRecord,
+	FailBoundary,
+} from "@codeeditorland/common/Target/Function/Boundary.js";
 
 import type ConnectEndStream from "./ConnectEndStream.js";
 
@@ -24,26 +30,46 @@ export default (Bytes: Uint8Array): ConnectEndStream => {
 
 	if (Text.length === 0) return {};
 
-	const Parsed = JSON.parse(Text) as {
-		error?: { code?: unknown; message?: unknown; details?: unknown };
-	};
+	const Decoded = DecodeBoundaryJSON(Text);
 
-	if (Parsed?.error === undefined) return {};
+	if (!Decoded.Accept) {
+		return FailBoundary(
+			Decoded.Diagnostic.Path,
+			Decoded.Diagnostic.Message,
+			Decoded.Diagnostic.Code,
+		);
+	}
 
+	const Envelope = ExpectRecord(Decoded.Value, "ConnectEndStream", undefined, {
+		UnknownFields: "Keep",
+	});
+
+	if (Envelope["error"] === undefined) return {};
+
+	const Failure = ExpectRecord(
+		Envelope["error"],
+		"ConnectEndStream.error",
+		undefined,
+		{ UnknownFields: "Keep" },
+	);
+
+	// Typed defaults for the optional Connect error fields, matching the prior
+	// coercions: non-string code -> "unknown", non-array details -> [], non-string
+	// message -> "".
 	return {
 		Error: {
 			Code:
-				typeof Parsed.error.code === "string"
-					? Parsed.error.code
+				typeof Failure["code"] === "string"
+					? Failure["code"]
 					: "unknown",
 
-			Details: Array.isArray(Parsed.error.details)
-				? (Parsed.error.details as unknown[])
+			Details: Array.isArray(Failure["details"])
+				? (Failure["details"] as unknown[])
 				: [],
 
 			Message:
-				typeof Parsed.error.message === "string"
-					? Parsed.error.message
+				typeof Failure["message"] === "string"
+					? Failure["message"]
 					: "",
 		},
 	};

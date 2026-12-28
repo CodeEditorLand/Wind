@@ -1,4 +1,9 @@
-/** Decode one JSON payload preserving `null`. */
+/** Decode one JSON payload through the shared boundary runtime, preserving `null`. */
+
+import {
+	DecodeBoundaryJSON,
+	FailBoundary,
+} from "@codeeditorland/common/Target/Function/Boundary.js";
 
 import Decoder from "./Decoder.js";
 
@@ -7,5 +12,15 @@ export default (Bytes: Uint8Array): unknown => {
 
 	if (Text.length === 0) return undefined;
 
-	return JSON.parse(Text);
+	const Decoded = DecodeBoundaryJSON(Text);
+
+	if (!Decoded.Accept) {
+		return FailBoundary(
+			Decoded.Diagnostic.Path,
+			Decoded.Diagnostic.Message,
+			Decoded.Diagnostic.Code,
+		);
+	}
+
+	return Decoded.Value;
 };

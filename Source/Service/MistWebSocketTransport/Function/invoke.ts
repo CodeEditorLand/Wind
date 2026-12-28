@@ -4,6 +4,8 @@ import RecordDiagnostic, {
 	DiagnosticEvent,
 } from "@codeeditorland/common/Target/Function/RecordDiagnostic.js";
 
+import { ScheduleTimeout } from "@codeeditorland/common/Target/Function/Clock.js";
+
 import State from "../State.js";
 
 import IsAvailable from "./IsAvailable.js";
@@ -40,7 +42,9 @@ export default (
 
 		const EffectiveTimeoutMs = _ResolveTimeoutMs(TimeoutMs);
 
-		const Timer = setTimeout(() => {
+		const Timer = ScheduleTimeout(
+			State.clock,
+			() => {
 			if (!State.pending.has(ID)) return;
 
 			State.pending.delete(ID);
@@ -58,7 +62,9 @@ export default (
 			);
 
 			Reject(new MistTimeoutError(method, ID, EffectiveTimeoutMs));
-		}, EffectiveTimeoutMs);
+			},
+			EffectiveTimeoutMs,
+		);
 
 		State.pending.set(ID, (Result, Err) => {
 			_ClearTimer(ID);

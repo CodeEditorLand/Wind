@@ -22,6 +22,8 @@
 
 import DecodeBase64 from "@codeeditorland/common/Target/Function/DecodeBase64.js";
 
+import { SystemClock } from "@codeeditorland/common/Target/Function/Clock.js";
+
 import { invoke as TauriInvoke } from "@tauri-apps/api/core";
 
 import FileExistsError from "../Error/FileSystemProviderError/Class/FileExistsError.js";
@@ -147,9 +149,9 @@ function toIStat(stats: {
 			stats.created ??
 			stats.mtime ??
 			stats.modified ??
-			Date.now(),
+			SystemClock.WallMillis(),
 
-		mtime: stats.mtime ?? stats.modified ?? Date.now(),
+		mtime: stats.mtime ?? stats.modified ?? SystemClock.WallMillis(),
 
 		size: stats.size ?? 0,
 
