@@ -21,7 +21,7 @@
  * - Endpoint/token/shell/CA resolution order: explicit `Options`, the
  *   renderer globals injected by Mountain (`__LAND_GRPC_ENDPOINT__`,
  *   `__LAND_GRPC_TOKEN__`, `__LAND_GRPC_SHELL__`, `__LAND_GRPC_CA__`), the
- *   `__LAND_HOST__` fields, then `process.env` (`LAND_MOUNTAIN_GRPC`,
+ *   `__LAND_HOST__` fields, then the process environment (`LAND_MOUNTAIN_GRPC`,
  *   `VINE_AUTH_TOKEN`, `LAND_MOUNTAIN_GRPC_CA`) and the loopback default.
  * - `Call(Method, Params?, Options?)` sends `RendererService.Call` under a
  *   string `CorrelationID` mapped to a per-connection `u64 RequestIdentifier`
