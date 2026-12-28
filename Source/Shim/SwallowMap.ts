@@ -6,7 +6,7 @@
  * ## Contract
  *
  * - `SwallowMap.decide(method, params?)` returns the action and redirect target of the first matching rule in insertion order, or `{ action: "PASSTHROUGH", redirectTo: "None" }` when none match; a rule's optional `condition` receives `method` and `params` (default `[]`).
- * - `SwallowMap.load(rules)` replaces the ruleset; `loadDefaults()` loads only the generated provider rules (`Generated/SwallowRules.ts`), which cover the built-in status bar, SCM, search, terminal, output, file system, notification, dialog, quick input, keybinding, theme, configuration, telemetry, gallery and product families.
+ * - `SwallowMap.load(rules)` replaces the ruleset; `loadDefaults()` loads the generated `Swallow/<pattern>` policy rows of `Transport/Generated/DispatchGraph.ts`, which cover the built-in status bar, SCM, search, terminal, output, file system, notification, dialog, quick input, keybinding, theme, configuration, telemetry, gallery and product families.
  * - `shouldSwallow` is true for `SWALLOW` and `DISCARD`; `redirectTarget` returns the rule's target for `SWALLOW` and `MIXED` and `"None"` otherwise.
  * - A pattern starting with `^` or containing `.*` is compiled as a `RegExp`; any other pattern is a prefix match.
  *
@@ -14,12 +14,41 @@
  *
  * - A throwing `condition` propagates out of `decide`; conditions are trusted. The generated ruleset carries no conditions, so parameter-aware conditions only apply to rules loaded through `load`.
  * - An invalid regular expression skips that rule silently.
- * - `loadDefaults()` trusts `Generated/SwallowRules.ts` to carry every built-in family; a missing provider row means that family passes through.
+ * - `loadDefaults()` trusts the generated DispatchGraph policy rows to carry every built-in family; a missing provider row means that family passes through.
  */
 
-import { Rules as GeneratedRules } from "../Generated/SwallowRules.js";
+import { DispatchGraph } from "../Transport/Generated/DispatchGraph.js";
 
 import type { SwallowAction, SwallowDecision, SwallowRule } from "./Type.js";
+
+/** The generated policy rows as the rule shape this engine evaluates. */
+const GeneratedRules = (): SwallowRule[] => {
+	const Rules: SwallowRule[] = [];
+
+	for (const Row of DispatchGraph) {
+		if (!Row.Key.startsWith("Swallow/")) continue;
+
+		if (Row.Swallow === "PASSTHROUGH") continue;
+
+		const [Action, Redirect] = Row.Swallow.split(":");
+
+		if (Action === "SWALLOW") {
+			Rules.push({
+				pattern: Row.Method,
+				action: "SWALLOW",
+				redirectTo: Redirect as SwallowRule["redirectTo"],
+			});
+		} else if (Action === "DISCARD") {
+			Rules.push({
+				pattern: Row.Method,
+				action: "DISCARD",
+				redirectTo: "None",
+			});
+		}
+	}
+
+	return Rules;
+};
 
 export default class Class {
 	private static rules: SwallowRule[] = [];
@@ -127,9 +156,7 @@ export default class Class {
 	 * The final catch-all PASSTHROUGH is implicit (default return).
 	 */
 	static loadDefaults(): void {
-		// The generated module declares its own narrower `SwallowAction`
-		// (no `MIXED`), so its rows are cast to this module's rule type.
-		this.load(GeneratedRules as SwallowRule[]);
+		this.load(GeneratedRules());
 	}
 
 	/**
