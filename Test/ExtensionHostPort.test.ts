@@ -6,8 +6,9 @@
  * - `AcquireExtensionHostPort` drives Ready/Initialized locally, consumes the
  *   renderer's init-data frame without forwarding it to Cocoon, and forwards
  *   only post-handshake RPC frames to Mountain as
- *   `cocoon:extensionHostMessage`; early Cocoon replies are queued until
- *   `Initialized` and then relayed in order.
+ *   `cocoon:extensionHostMessage`, one invoke at a time in arrival order;
+ *   early Cocoon replies are queued until `Initialized` and then relayed in
+ *   order.
  * - Non-extension-host Electron channels are left untouched.
  * - The retired handshake-only `__LAND_EXTHOST_SHIM__` marker is never set.
  */
@@ -204,5 +205,85 @@ describe("Wind extension-host MessagePort bridge", () => {
 		);
 
 		expect(Channels).toHaveLength(1);
+	});
+
+	it("forwards one frame at a time so a delta settles before the next request", async () => {
+		const Resolvers: Array<() => void> = [];
+
+		const Invoke = vi.fn(
+			() =>
+				new Promise<void>((Resolve) => {
+					Resolvers.push(Resolve);
+				}),
+		);
+
+		const Listen = vi.fn(async () => vi.fn());
+
+		const Window: any = {
+			__TAURI__: {
+				core: { invoke: Invoke },
+
+				event: { listen: Listen },
+			},
+
+			postMessage: vi.fn(),
+		};
+
+		(globalThis as any).window = Window;
+
+		vi.stubGlobal("MessageChannel", FakeMessageChannel as any);
+
+		const { default: Install } =
+			await import("../Source/Function/Install/Function/Install.js");
+
+		await Install();
+
+		Window.vscode.ipcMessagePort.acquire(
+			"vscode:startExtensionHostMessagePortResult",
+
+			"nonce-ordered",
+		);
+
+		const Port = Channels[0]!.port1;
+
+		vi.advanceTimersByTime(50);
+
+		// Renderer init-data frame completes the local handshake.
+		Port.onmessage?.({ data: new Uint8Array([10, 20, 30]) });
+
+		const Flush = async (): Promise<void> => {
+			for (let Index = 0; Index < 8; Index++) await Promise.resolve();
+		};
+
+		// First frame (e.g. $acceptDocumentsAndEditorsDelta) starts immediately.
+		Port.onmessage?.({ data: new Uint8Array([4, 5]) });
+
+		expect(Invoke).toHaveBeenCalledTimes(1);
+
+		// Second frame (e.g. the language-feature request that needs the delta)
+		// must wait until the first invoke settled.
+		Port.onmessage?.({ data: new Uint8Array([6, 7]) });
+
+		expect(Invoke).toHaveBeenCalledTimes(1);
+
+		Resolvers[0]!();
+
+		await Flush();
+
+		expect(Invoke).toHaveBeenCalledTimes(2);
+
+		expect(
+			Invoke.mock.calls.map(
+				([, Payload]) => (Payload as any).params[0].data,
+			),
+		).toEqual([
+			[4, 5],
+
+			[6, 7],
+		]);
+
+		Resolvers[1]!();
+
+		await Flush();
 	});
 });

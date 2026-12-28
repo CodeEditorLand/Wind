@@ -6,6 +6,7 @@
  * - `Acquire(ResponseChannel, Nonce)`: for the extension-host handshake channel only, creates a MessagePort pair, posts `port2` to the window under `Nonce`, and drives VS Code's Ready/Initialized handshake on `port1`.
  * - Consumes the renderer's init-data frame locally: replies `Initialized` (byte 1) and does not forward that JSON frame. Cocoon's in-process extension host runs its own Ready/Initialized handshake and is already in RPC phase, so forwarding the renderer's init data made its RPCProtocol treat the JSON as an unknown RPC message.
  * - Forwards every post-handshake renderer RPC frame to Mountain as `MountainIPCInvoke` `cocoon:extensionHostMessage` with `{ data: number[], responseChannel }`.
+ * - Forwards one frame at a time, in arrival order: the next `MountainIPCInvoke` is only issued after the previous one settles, so Mountain's awaited Cocoon relay preserves the renderer RPC frame order (documents/tabs deltas before the requests that depend on them).
  * - Relays `cocoon:extensionHostReply` Tauri events back into `port1` as bytes, so renderer-to-Cocoon requests and replies complete. Replies that arrive before `Initialized` is posted are queued and delivered after it, in order, so the renderer's handshake listener never sees an RPC frame as an unexpected handshake message.
  *
  * ## Limits
@@ -24,7 +25,22 @@ let QueuedReplies: Uint8Array[] = [];
 
 let ReplyListenerInstalled = false;
 
-const Forward = (ResponseChannel: string, Data: Uint8Array): void => {
+const PendingForwards: Array<{
+	Data: Uint8Array;
+
+	ResponseChannel: string;
+}> = [];
+
+let ForwardBusy = false;
+
+/** Sends the next queued renderer RPC frame once the previous one settled. */
+const PumpForwards = (): void => {
+	if (ForwardBusy) return;
+
+	const Next = PendingForwards.shift();
+
+	if (!Next) return;
+
 	const Host = window as any;
 
 	const Invoke =
@@ -32,23 +48,54 @@ const Forward = (ResponseChannel: string, Data: Uint8Array): void => {
 		Host.__TAURI__?.invoke ??
 		Host.__TAURI_INTERNALS__?.invoke;
 
-	if (typeof Invoke !== "function") return;
+	if (typeof Invoke !== "function") {
+		PumpForwards();
+
+		return;
+	}
+
+	ForwardBusy = true;
+
+	let Settled: Promise<unknown>;
 
 	try {
-		Promise.resolve(
+		Settled = Promise.resolve(
 			Invoke("MountainIPCInvoke", {
 				method: "cocoon:extensionHostMessage",
 
 				params: [
 					{
-						data: Array.from(Data),
+						data: Array.from(Next.Data),
 
-						responseChannel: ResponseChannel,
+						responseChannel: Next.ResponseChannel,
 					},
 				],
 			}),
-		).catch(() => {});
-	} catch {}
+		);
+	} catch {
+		Settled = Promise.resolve();
+	}
+
+	Settled.catch(() => {}).then(() => {
+		ForwardBusy = false;
+
+		PumpForwards();
+	});
+};
+
+const Forward = (ResponseChannel: string, Data: Uint8Array): void => {
+	// Keep one `cocoon:extensionHostMessage` invoke in flight at a time.
+	// Mountain awaits the Cocoon notification before answering, so this chain
+	// preserves the renderer's RPC frame order end to end: a document/editor
+	// delta or tab-model snapshot is written to the ext host before the next
+	// frame (e.g. the language-feature request that reads it) is relayed.
+	PendingForwards.push({
+		Data: Uint8Array.from(Data),
+
+		ResponseChannel,
+	});
+
+	PumpForwards();
 };
 
 /** Post one reply frame to the active renderer port. */
