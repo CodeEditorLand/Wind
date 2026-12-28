@@ -260,7 +260,7 @@ describe("Wind product-plane boundary", () => {
 		const Mirrors = [
 			"Source/Configuration/Defines.ts",
 
-			"Source/Generated/SwallowRules.ts",
+			"Source/Transport/Generated/DispatchGraph.ts",
 
 			"Source/IPC/Channel.ts",
 

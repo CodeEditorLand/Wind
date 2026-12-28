@@ -20,8 +20,9 @@
  * ## Limits
  *
  * - Exercises the generated mirrors in-process; it does not start Mountain.
- * - `SwallowMap.loadDefaults()` reads `Generated/SwallowRules.ts`, so the
- *   ruleset must be regenerated when the Provider rows change.
+ * - `SwallowMap.loadDefaults()` reads the `Swallow/<pattern>` policy rows of
+ *   `Transport/Generated/DispatchGraph.ts`, so the ruleset follows the
+ *   generated dispatch graph when the provider policy changes.
  */
 
 import { describe, expect, it } from "vitest";
