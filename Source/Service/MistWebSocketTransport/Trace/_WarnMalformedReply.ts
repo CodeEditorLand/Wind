@@ -57,12 +57,14 @@ export default (
 		"[MistWS] malformed reply dropped",
 
 		{
-			Method: Method ?? "unknown",
-
 			ID: ID === undefined || ID === null ? "unknown" : ID,
 
+			Method: Method ?? "unknown",
+
 			Preview:
-				typeof Raw === "string" ? Raw.slice(0, 256) : "<non-string frame>",
+				typeof Raw === "string"
+					? Raw.slice(0, 256)
+					: "<non-string frame>",
 		},
 	);
 };

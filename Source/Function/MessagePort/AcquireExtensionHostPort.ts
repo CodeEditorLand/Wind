@@ -333,7 +333,9 @@ export default function AcquireExtensionHostPort(
 
 	PortSessions.InsertAtGeneration(
 		Generation,
+
 		CurrentSessionKey,
+
 		Session,
 	);
 
@@ -392,6 +394,7 @@ export default function AcquireExtensionHostPort(
 	// Send Ready after VS Code's onMessage listener is installed.
 	ScheduleTimeout(
 		Clock,
+
 		() => {
 			const Current = SessionFor(Generation);
 
@@ -405,6 +408,7 @@ export default function AcquireExtensionHostPort(
 
 			port1.postMessage(new Uint8Array([2]));
 		},
+
 		50,
 	);
 }

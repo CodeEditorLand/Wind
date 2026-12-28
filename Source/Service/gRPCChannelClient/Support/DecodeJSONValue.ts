@@ -17,7 +17,9 @@ export default (Bytes: Uint8Array): unknown => {
 	if (!Decoded.Accept) {
 		return FailBoundary(
 			Decoded.Diagnostic.Path,
+
 			Decoded.Diagnostic.Message,
+
 			Decoded.Diagnostic.Code,
 		);
 	}

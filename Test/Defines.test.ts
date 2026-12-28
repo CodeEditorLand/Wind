@@ -23,6 +23,8 @@
 
 import { describe, expect, it } from "vitest";
 
+import { BoundaryError } from "@codeeditorland/common/Target/Function/Boundary.js";
+
 import {
 	DefineTable,
 	ResolveDefines,
@@ -65,6 +67,16 @@ describe("ResolveDefines provider map", () => {
 		expect(
 			ResolveDefines({ __LAND_DEFINES__: JSON.stringify(Map) }),
 		).toEqual(Map);
+	});
+
+	it("rejects a malformed or forbidden __LAND_DEFINES__ map", () => {
+		expect(() => ResolveDefines({ __LAND_DEFINES__: "{" })).toThrow(
+			BoundaryError,
+		);
+
+		expect(() =>
+			ResolveDefines({ __LAND_DEFINES__: '{"__proto__":1}' }),
+		).toThrow(BoundaryError);
 	});
 
 	it("derives every table row from a production environment", () => {

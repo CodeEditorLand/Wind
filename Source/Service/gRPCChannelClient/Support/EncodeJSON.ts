@@ -1,9 +1,11 @@
 /** Encode one JSON parameter payload (`undefined` becomes `null`). */
 
+import { EncodeBoundaryJSON } from "@codeeditorland/common/Target/Function/Boundary.js";
+
 import Encoder from "./Encoder.js";
 
 export default (Value: unknown): Uint8Array => {
 	return Encoder.encode(
-		(Value === undefined ? "null" : JSON.stringify(Value)) ?? "null",
+		EncodeBoundaryJSON(Value === undefined ? null : Value),
 	);
 };

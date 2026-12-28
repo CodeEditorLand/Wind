@@ -107,7 +107,9 @@ export default async <T>(
 		if (typeof TimeoutMs === "number" && TimeoutMs > 0) {
 			Timer = ScheduleTimeout(
 				Options.Clock ?? SystemClock,
+
 				() => Fire?.("timeout"),
+
 				TimeoutMs,
 			);
 		}

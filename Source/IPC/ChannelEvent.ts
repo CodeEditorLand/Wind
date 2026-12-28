@@ -267,7 +267,9 @@ function ActiveEnvironmentDescriptor(): LandEnvironmentDescriptor {
 	const Scope = globalThis as {
 		preloadGlobals?: { configuration?: Record<string, unknown> };
 
-		window?: { preloadGlobals?: { configuration?: Record<string, unknown> } };
+		window?: {
+			preloadGlobals?: { configuration?: Record<string, unknown> };
+		};
 	};
 
 	const Configuration =
@@ -285,7 +287,9 @@ function ActiveEnvironmentDescriptor(): LandEnvironmentDescriptor {
 		) {
 			return {
 				...DegradedDescriptor,
+
 				extensionsPath: ExtensionsPath,
+
 				userDataDir: UserDataDir,
 			};
 		}

@@ -156,7 +156,9 @@ export default (Options: gRPCChannelClientOptions = {}): gRPCChannelClient => {
 	): gRPCRequestOptions => {
 		const Out: {
 			Signal?: AbortSignal;
+
 			TimeoutMs?: number;
+
 			Clock?: gRPCRequestOptions["Clock"];
 		} = {};
 

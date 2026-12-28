@@ -671,14 +671,17 @@ const pollUntil = (
 
 		PollTimer = ScheduleInterval(
 			IntegrationClock,
+
 			() => {
 				if (condition()) Settle(() => Resolve());
 			},
+
 			interval,
 		);
 
 		ExpiryTimer = ScheduleTimeout(
 			IntegrationClock,
+
 			() => {
 				Settle(() =>
 					Reject(
@@ -690,6 +693,7 @@ const pollUntil = (
 					),
 				);
 			},
+
 			timeout,
 		);
 	});
@@ -759,6 +763,7 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 	): void => {
 		messages = [
 			...messages,
+
 			{ message, timestamp: IntegrationClock.WallMillis(), type },
 		];
 	};

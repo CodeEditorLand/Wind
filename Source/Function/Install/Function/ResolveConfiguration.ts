@@ -734,11 +734,17 @@ export default async (
 	// Use it directly - no additional timestamp nesting needed.
 	const EffectiveDescriptor: LandEnvironmentDescriptor = {
 		...Descriptor,
+
 		builtinExtensionsPath: EffectiveBuiltinExtensionsPath,
+
 		extensionsPath: EffectiveExtensionsPath,
+
 		homeDir: Descriptor.homeDir || "/",
+
 		logsPath: Descriptor.logsPath || `${FallbackUserDataDir}/logs`,
+
 		tmpDir: Descriptor.tmpDir || "/tmp",
+
 		userDataDir: EffectiveUserDataDir,
 	};
 
@@ -884,14 +890,14 @@ export default async (
 						undefined,
 
 						{
+							LANG: HostProcess.userEnv?.["LANG"],
+
+							LC_ALL: HostProcess.userEnv?.["LC_ALL"],
+
 							VSCODE_NLS_CONFIG:
 								HostProcess.userEnv?.["VSCODE_NLS_CONFIG"],
 
 							VSLANG: HostProcess.userEnv?.["VSLANG"],
-
-							LC_ALL: HostProcess.userEnv?.["LC_ALL"],
-
-							LANG: HostProcess.userEnv?.["LANG"],
 						},
 
 						typeof navigator !== "undefined"
@@ -1024,7 +1030,10 @@ export default async (
 			version: Product.version,
 		},
 
-		profiles: EnvironmentProfilesOf(EffectiveDescriptor, EffectiveExtensionsPath),
+		profiles: EnvironmentProfilesOf(
+			EffectiveDescriptor,
+			EffectiveExtensionsPath,
+		),
 
 		tmpDir: EffectiveDescriptor.tmpDir,
 

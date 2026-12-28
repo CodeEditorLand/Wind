@@ -14,6 +14,8 @@
  *   (`{}`), a non-string code (`"unknown"`), non-array details (`[]`) and a
  *   non-string message (`""`), keeps unknown fields, and rejects malformed or
  *   non-object error payloads with a typed `BoundaryError`.
+ * - `EncodeJSON` keeps the `undefined` -> `null` default and rejects non-JSON
+ *   values with a typed `BoundaryError`.
  * - `MUST` fail on any violation; no silent skip.
  *
  * ## Limits
@@ -31,8 +33,12 @@ import DecodeJSON from "../Source/Service/gRPCChannelClient/Support/DecodeJSON.j
 
 import DecodeJSONValue from "../Source/Service/gRPCChannelClient/Support/DecodeJSONValue.js";
 
-const EncodeText = (Text: string): Uint8Array =>
-	new TextEncoder().encode(Text);
+import EncodeJSON from "../Source/Service/gRPCChannelClient/Support/EncodeJSON.js";
+
+const EncodeText = (Text: string): Uint8Array => new TextEncoder().encode(Text);
+
+const DecodeText = (Bytes: Uint8Array): string =>
+	new TextDecoder().decode(Bytes);
 
 const DeepJSON = (Depth: number): string =>
 	"[".repeat(Depth) + "]".repeat(Depth);
@@ -49,7 +55,9 @@ describe("Boundary codec migration", () => {
 	});
 
 	it("DecodeJSON rejects malformed, forbidden and over-depth payloads", () => {
-		expect(() => DecodeJSON(EncodeText("{not-json"))).toThrow(BoundaryError);
+		expect(() => DecodeJSON(EncodeText("{not-json"))).toThrow(
+			BoundaryError,
+		);
 
 		try {
 			DecodeJSON(EncodeText("{not-json"));
@@ -89,9 +97,7 @@ describe("Boundary codec migration", () => {
 	it("DecodeConnectEndStream preserves typed defaults and keeps unknown fields", () => {
 		expect(DecodeConnectEndStream(new Uint8Array())).toEqual({});
 
-		expect(
-			DecodeConnectEndStream(EncodeText('{"unknown":1}')),
-		).toEqual({});
+		expect(DecodeConnectEndStream(EncodeText('{"unknown":1}'))).toEqual({});
 
 		expect(
 			DecodeConnectEndStream(
@@ -122,5 +128,17 @@ describe("Boundary codec migration", () => {
 		expect(() =>
 			DecodeConnectEndStream(EncodeText('{"error":null}')),
 		).toThrow(BoundaryError);
+	});
+
+	it("EncodeJSON keeps the undefined default and rejects non-JSON values", () => {
+		expect(DecodeText(EncodeJSON(undefined))).toBe("null");
+
+		expect(DecodeText(EncodeJSON({ a: [1, true, null] }))).toBe(
+			'{"a":[1,true,null]}',
+		);
+
+		expect(() => EncodeJSON({ a: undefined })).toThrow(BoundaryError);
+
+		expect(() => EncodeJSON(Number.NaN)).toThrow(BoundaryError);
 	});
 });

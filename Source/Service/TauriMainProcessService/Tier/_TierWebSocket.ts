@@ -11,7 +11,6 @@ const Value: string =
 	typeof __LandTier_WebSocket__ === "string" &&
 	__LandTier_WebSocket__.length > 0
 		? __LandTier_WebSocket__
-		: (_ReadTier(CapabilityName.WebSocket) ??
-			CapabilityDefault.WebSocket);
+		: (_ReadTier(CapabilityName.WebSocket) ?? CapabilityDefault.WebSocket);
 
 export default Value;

@@ -49,10 +49,10 @@ export default async <T>(
 
 		() =>
 			Invoke(REQUEST_COMMAND, {
-				correlationID: CorrelationID,
-
 				// Typed origin stamp: this request entered through Wind's renderer.
 				Origin: Origin.Wind,
+
+				correlationID: CorrelationID,
 
 				method: Method,
 

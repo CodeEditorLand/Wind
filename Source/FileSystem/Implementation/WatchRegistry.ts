@@ -24,6 +24,8 @@ import URI from "../Type/URI.js";
 
 import { CreateSessionScope } from "@codeeditorland/common/Target/Function/SessionScope.js";
 
+import { IsURISchemeSyntax } from "@codeeditorland/common/Generated/URISchemeRegistry.js";
+
 import { parse as ParseGlob } from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/common/glob.js";
 
 import type { ParsedPattern } from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/common/glob.js";
@@ -412,8 +414,15 @@ const ResourceWithinRegistration = (
 };
 
 /** Whether a string carries a URI scheme (not a Windows drive letter). */
-const HasURIScheme = (Value: string): boolean =>
-	/^[A-Za-z][A-Za-z0-9+.-]*:/.test(Value) && !/^[A-Za-z]:[\\/]/.test(Value);
+const HasURIScheme = (Value: string): boolean => {
+	const Colon = Value.indexOf(":");
+
+	return (
+		Colon > 0 &&
+		IsURISchemeSyntax(Value.slice(0, Colon)) &&
+		!/^[A-Za-z]:[\\/]/.test(Value)
+	);
+};
 
 /** Revive one `IFileChange.resource` (URI string, URIComponents or path). */
 const ReviveChangeResource = (

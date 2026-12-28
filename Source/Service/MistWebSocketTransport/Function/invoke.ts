@@ -4,6 +4,8 @@ import RecordDiagnostic, {
 	DiagnosticEvent,
 } from "@codeeditorland/common/Target/Function/RecordDiagnostic.js";
 
+import { EncodeBoundaryJSON } from "@codeeditorland/common/Target/Function/Boundary.js";
+
 import { ScheduleTimeout } from "@codeeditorland/common/Target/Function/Clock.js";
 
 import State from "../State.js";
@@ -44,25 +46,27 @@ export default (
 
 		const Timer = ScheduleTimeout(
 			State.clock,
+
 			() => {
-			if (!State.pending.has(ID)) return;
+				if (!State.pending.has(ID)) return;
 
-			State.pending.delete(ID);
+				State.pending.delete(ID);
 
-			State.methods.delete(ID);
+				State.methods.delete(ID);
 
-			State.timers.delete(ID);
+				State.timers.delete(ID);
 
-			RecordDiagnostic(
-				DiagnosticEvent.MistRequestTimeout,
+				RecordDiagnostic(
+					DiagnosticEvent.MistRequestTimeout,
 
-				"[MistWS] RPC timed out",
+					"[MistWS] RPC timed out",
 
-				{ method, id: ID, timeoutMs: EffectiveTimeoutMs },
-			);
+					{ id: ID, method, timeoutMs: EffectiveTimeoutMs },
+				);
 
-			Reject(new MistTimeoutError(method, ID, EffectiveTimeoutMs));
+				Reject(new MistTimeoutError(method, ID, EffectiveTimeoutMs));
 			},
+
 			EffectiveTimeoutMs,
 		);
 
@@ -78,7 +82,7 @@ export default (
 		State.timers.set(ID, Timer);
 
 		try {
-			State.ws.send(JSON.stringify({ id: ID, method, params }));
+			State.ws.send(EncodeBoundaryJSON({ id: ID, method, params }));
 		} catch (E) {
 			State.pending.delete(ID);
 

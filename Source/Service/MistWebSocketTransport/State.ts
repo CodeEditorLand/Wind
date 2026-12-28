@@ -7,14 +7,14 @@ import {
 } from "@codeeditorland/common/Target/Function/Clock.js";
 
 const Value = {
-	/** Clock that schedules request timeouts and reconnects; tests may replace it. */
-	clock: SystemClock as Clock,
-
 	ParseWarnCount: 0,
 
 	ParseWarnStart: -1,
 
 	ParseWarnSuppressed: 0,
+
+	/** Clock that schedules request timeouts and reconnects; tests may replace it. */
+	clock: SystemClock as Clock,
 
 	config: null as { port: number; secret: string } | null,
 

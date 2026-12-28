@@ -51,8 +51,11 @@ export default (): void => {
 
 				Envelope = ExpectRecord(
 					Decoded.Value,
+
 					"MistEnvelope",
+
 					undefined,
+
 					{ UnknownFields: "Keep" },
 				);
 			} catch (_ParseError) {

@@ -30,7 +30,9 @@ export default (): void => {
 
 	State.reconnectTimer = ScheduleTimeout(
 		State.clock,
+
 		_Connect,
+
 		_BackoffMs(),
 	);
 };

@@ -35,21 +35,31 @@ export default (Bytes: Uint8Array): ConnectEndStream => {
 	if (!Decoded.Accept) {
 		return FailBoundary(
 			Decoded.Diagnostic.Path,
+
 			Decoded.Diagnostic.Message,
+
 			Decoded.Diagnostic.Code,
 		);
 	}
 
-	const Envelope = ExpectRecord(Decoded.Value, "ConnectEndStream", undefined, {
-		UnknownFields: "Keep",
-	});
+	const Envelope = ExpectRecord(
+		Decoded.Value,
+		"ConnectEndStream",
+		undefined,
+		{
+			UnknownFields: "Keep",
+		},
+	);
 
 	if (Envelope["error"] === undefined) return {};
 
 	const Failure = ExpectRecord(
 		Envelope["error"],
+
 		"ConnectEndStream.error",
+
 		undefined,
+
 		{ UnknownFields: "Keep" },
 	);
 

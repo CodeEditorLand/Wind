@@ -20,7 +20,9 @@ export default (Tag: string, Message: string): void => {
 	if (State.DevLogFlushTimer === null) {
 		State.DevLogFlushTimer = ScheduleTimeout(
 			State.Clock,
+
 			_DevLogFlush,
+
 			100,
 		);
 	}

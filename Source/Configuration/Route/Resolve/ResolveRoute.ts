@@ -3,6 +3,8 @@
  * environment. Throws `Route.Refused: ...` when invariants fail.
  */
 
+import { EncodeBoundaryJSON } from "@codeeditorland/common/Target/Function/Boundary.js";
+
 import CompileOf from "./CompileOf.js";
 
 import CurrentEnv from "./CurrentEnv.js";
@@ -262,7 +264,7 @@ export default (
 		throw new Error(`Route.Refused: ${Errors.join("; ")}`);
 	}
 
-	const Canonical = JSON.stringify(Record);
+	const Canonical = EncodeBoundaryJSON(Record);
 
 	return { ...Record, Digest: DigestOf(Canonical) };
 };

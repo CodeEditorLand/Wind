@@ -24,7 +24,8 @@ export default (): string => {
 
 	const Host = EnvValue("MOUNTAIN_GRPC_HOST") ?? "127.0.0.1";
 
-	const Port = EnvValue("MOUNTAIN_GRPC_PORT") ?? String(MountainGRPC_DefaultPort);
+	const Port =
+		EnvValue("MOUNTAIN_GRPC_PORT") ?? String(MountainGRPC_DefaultPort);
 
 	return `http://${Host.includes(":") && !Host.startsWith("[") ? `[${Host}]` : Host}:${Port}`;
 };
