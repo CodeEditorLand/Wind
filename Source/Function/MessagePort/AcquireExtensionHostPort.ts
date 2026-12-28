@@ -17,6 +17,8 @@
  * - One active port per document is relayed at a time; a new acquire replaces the relay target and discards the previous port's queued replies.
  */
 
+import { Origin } from "@codeeditorland/common/Target/Function/Origin.js";
+
 import { listen } from "@tauri-apps/api/event";
 
 let ActivePort: MessagePort | undefined;
@@ -113,6 +115,9 @@ const PumpForwards = (): void => {
 	try {
 		Settled = Promise.resolve(
 			Invoke("MountainIPCInvoke", {
+				// Typed origin stamp: the renderer relay enters through Wind.
+				Origin: Origin.Wind,
+
 				method: "cocoon:extensionHostMessage",
 
 				params: [

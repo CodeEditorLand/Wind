@@ -3,6 +3,10 @@
  * Degrades silently if logging is unavailable; never throws or reconnects.
  */
 
+import RecordDiagnostic, {
+	DiagnosticEvent,
+} from "../../../../../Common/TypeScript/Function/RecordDiagnostic.js";
+
 import State from "../State.js";
 
 import _ParseWarnLimit from "../Value/_ParseWarnLimit.js";
@@ -20,11 +24,13 @@ export default (
 
 	if (Now - State.ParseWarnStart >= _ParseWarnWindowMs) {
 		if (State.ParseWarnSuppressed > 0) {
-			try {
-				console.warn(
-					`[MistWS] suppressed ${State.ParseWarnSuppressed} malformed reply warning(s)`,
-				);
-			} catch (_LoggingError) {}
+			RecordDiagnostic(
+				DiagnosticEvent.MistMalformedReplySuppressed,
+
+				`[MistWS] suppressed ${State.ParseWarnSuppressed} malformed reply warning(s)`,
+
+				{ Suppressed: State.ParseWarnSuppressed },
+			);
 
 			State.ParseWarnSuppressed = 0;
 		}
@@ -42,9 +48,18 @@ export default (
 		return;
 	}
 
-	try {
-		console.warn(
-			`[MistWS] malformed reply dropped: method=${Method ?? "unknown"} id=${ID === undefined || ID === null ? "unknown" : String(ID)} preview=${typeof Raw === "string" ? Raw.slice(0, 256) : "<non-string frame>"}`,
-		);
-	} catch (_LoggingError) {}
+	RecordDiagnostic(
+		DiagnosticEvent.MistMalformedReply,
+
+		"[MistWS] malformed reply dropped",
+
+		{
+			Method: Method ?? "unknown",
+
+			ID: ID === undefined || ID === null ? "unknown" : ID,
+
+			Preview:
+				typeof Raw === "string" ? Raw.slice(0, 256) : "<non-string frame>",
+		},
+	);
 };

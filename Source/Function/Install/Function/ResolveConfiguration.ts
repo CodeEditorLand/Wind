@@ -51,6 +51,20 @@ declare const __DEV__: boolean | undefined;
 /** POSIX-shaped degraded user-data root derived from the generated product identity. */
 const FallbackUserDataDir = `/tmp${ProductDataFolderName}`;
 
+/**
+ * Converts a native path into the absolute URI path a `vscode-userdata`
+ * resource uses (forward slashes, leading slash). Upstream
+ * `node/userDataProfile.ts` builds the default profile's `extensionsResource`
+ * from `URI.file(environmentService.extensionsPath)` joined with
+ * `extensions.json`; `FileUserDataProvider` later maps the scheme back to the
+ * native file, so the path must be the effective absolute directory.
+ */
+const ToResourcePath = (NativePath: string): string => {
+	const Base = NativePath.replace(/\\/g, "/").replace(/\/+$/, "");
+
+	return Base.startsWith("/") ? Base : `/${Base}`;
+};
+
 /** Records a `land:config:<Tag>` performance mark, ignoring failures; extra arguments are ignored. */
 const DevLog = (Tag: string, ..._Args: unknown[]): void => {
 	if (!(typeof __DEV__ !== "undefined" && __DEV__)) return;
@@ -795,6 +809,21 @@ export default async (): Promise<ISandboxConfiguration> => {
 		Paths.extensionsPath ||
 		`${Paths.userDataDir || FallbackUserDataDir}/extensions`;
 
+	// The default profile's `extensions.json` manifest lives in the effective
+	// extensions root (the same directory Mountain scans: `--extensions-dir` >
+	// `Lodge` > default). Upstream `node/userDataProfile.ts` derives
+	// `extensionsResource` from `environmentService.extensionsPath`; the
+	// renderer's `reviveProfile` forces the profiles-home scheme, so emit the
+	// absolute root as a `vscode-userdata` resource instead of the old
+	// `/User/extensions.json` placeholder. Without this the default profile
+	// manifest and the raw-directory bootstrap scan point at
+	// `<userDataDir>/User` while the extension host scans Lodge.
+	const DefaultProfileExtensionsResource = {
+		path: `${ToResourcePath(EffectiveExtensionsPath)}/extensions.json`,
+
+		scheme: "vscode-userdata",
+	};
+
 	return {
 		accessibilitySupport: false,
 
@@ -1037,11 +1066,7 @@ export default async (): Promise<ISandboxConfiguration> => {
 						scheme: "vscode-userdata",
 					},
 
-					extensionsResource: {
-						path: "/User/extensions.json",
-
-						scheme: "vscode-userdata",
-					},
+					extensionsResource: DefaultProfileExtensionsResource,
 
 					globalStorageHome: {
 						path: "/User/globalStorage",
@@ -1120,11 +1145,7 @@ export default async (): Promise<ISandboxConfiguration> => {
 					scheme: "vscode-userdata",
 				},
 
-				extensionsResource: {
-					path: "/User/extensions.json",
-
-					scheme: "vscode-userdata",
-				},
+				extensionsResource: DefaultProfileExtensionsResource,
 
 				globalStorageHome: {
 					path: "/User/globalStorage",

@@ -9,6 +9,11 @@
  * @returns A wrapped invoke function that routes through the shim
  */
 
+import {
+	Origin,
+	ReadOrigin,
+} from "@codeeditorland/common/Target/Function/Origin.js";
+
 import Intercept from "./Intercept.js";
 
 import { IsEnabled } from "../Gate.js";
@@ -52,6 +57,7 @@ export default (
 		return Intercept(method, params, async (m, p) => {
 			return originalInvoke(command, {
 				...args,
+				Origin: ReadOrigin(args) ?? Origin.Wind,
 				method: m,
 				params: p,
 			});

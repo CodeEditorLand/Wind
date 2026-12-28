@@ -13,6 +13,8 @@
  *   folded into an outcome value, so no rejection is left unhandled.
  */
 
+import { Origin } from "@codeeditorland/common/Target/Function/Origin.js";
+
 import type Cancellation from "../Type/Cancellation.js";
 
 import EmitCancel from "./EmitCancel.js";
@@ -48,6 +50,9 @@ export default async <T>(
 		() =>
 			Invoke(REQUEST_COMMAND, {
 				correlationID: CorrelationID,
+
+				// Typed origin stamp: this request entered through Wind's renderer.
+				Origin: Origin.Wind,
 
 				method: Method,
 

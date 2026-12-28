@@ -208,6 +208,9 @@ describe("Wind extension-host MessagePort bridge", () => {
 		expect(Invoke).toHaveBeenCalledTimes(1);
 
 		expect(Invoke).toHaveBeenLastCalledWith("MountainIPCInvoke", {
+			// Typed provenance stamp: the renderer relay enters through Wind.
+			Origin: "wind",
+
 			method: "cocoon:extensionHostMessage",
 
 			params: [

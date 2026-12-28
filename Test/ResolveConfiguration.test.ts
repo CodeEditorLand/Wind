@@ -9,7 +9,9 @@
  *   `MountainIPCInvoke` (`Channel.NativeHostGetEnvironmentPaths`, `params: []`)
  *   supplies `builtinExtensionsPath`/`homeDir`/`logsPath`/`tmpDir`/
  *   `userDataDir`; `product.nameShort` comes from `/product.json`;
- *   `extensionsPath` is `<userDataDir>/extensions`; `?folder=%2Fwork%2Fproj`
+ *   `extensionsPath` is `<userDataDir>/extensions`; the default profile's
+ *   `extensionsResource` is `<extensionsPath>/extensions.json` under
+ *   `vscode-userdata`; `?folder=%2Fwork%2Fproj`
  *   yields a `workspace` (`uri: {scheme: "file", path: "/work/proj"}`) and no
  *   `folderUri`; `paths.devLog` becomes `window.__Trace`.
  * - `Browser mode emits folderUri only and degrades to defaults`: without a
@@ -167,6 +169,18 @@ describe("Wind ResolveConfiguration", () => {
 
 		expect(Config.extensionsPath).toBe("/ud/extensions");
 
+		expect(Config.profiles.all[0].extensionsResource).toEqual({
+			path: "/ud/extensions/extensions.json",
+
+			scheme: "vscode-userdata",
+		});
+
+		expect(Config.profiles.profile.extensionsResource).toEqual({
+			path: "/ud/extensions/extensions.json",
+
+			scheme: "vscode-userdata",
+		});
+
 		expect(Config.product.nameShort).toBe("Fiddee");
 
 		expect(Config.product.commit).toBe("abc123");
@@ -220,6 +234,18 @@ describe("Wind ResolveConfiguration", () => {
 		expect(Config.logsPath).toBe("/tmp/.fiddee/logs");
 
 		expect(Config.extensionsPath).toBe("/tmp/.fiddee/extensions");
+
+		expect(Config.profiles.all[0].extensionsResource).toEqual({
+			path: "/tmp.fiddee/extensions/extensions.json",
+
+			scheme: "vscode-userdata",
+		});
+
+		expect(Config.profiles.profile.extensionsResource).toEqual({
+			path: "/tmp.fiddee/extensions/extensions.json",
+
+			scheme: "vscode-userdata",
+		});
 
 		expect(Config.product.nameShort).toBe("FIDDEE");
 

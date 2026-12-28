@@ -34,6 +34,11 @@ import { DetectArch, DetectPlatform } from "./Platform.js";
 /** POSIX-shaped degraded user-data root derived from the generated product identity. */
 const FallbackUserDataDir = `/tmp${ProductDataFolderName}`;
 
+// Keep the degraded configuration aligned with upstream
+// `AbstractNativeEnvironmentService.extensionsPath`, which reads
+// `this.args['extensions-dir']` rather than `options.extensionsPath`.
+const FallbackExtensionsPath = `${FallbackUserDataDir}/extensions`;
+
 /** One `vscode-userdata` resource descriptor. */
 const Resource = (Path: string): { path: string; scheme: string } => ({
 	path: Path,
@@ -47,7 +52,7 @@ const DefaultProfile = (): Record<string, unknown> => ({
 
 	cacheHome: Resource("/User/caches"),
 
-	extensionsResource: Resource("/User/extensions.json"),
+	extensionsResource: Resource(`${FallbackExtensionsPath}/extensions.json`),
 
 	globalStorageHome: Resource("/User/globalStorage"),
 
@@ -79,11 +84,6 @@ export default (): ISandboxConfiguration => {
 	const Platform = DetectPlatform();
 
 	const IsWindows = Platform === "win32";
-
-	// Keep the degraded configuration aligned with upstream
-	// `AbstractNativeEnvironmentService.extensionsPath`, which reads
-	// `this.args['extensions-dir']` rather than `options.extensionsPath`.
-	const FallbackExtensionsPath = `${FallbackUserDataDir}/extensions`;
 
 	return {
 		accessibilitySupport: false,

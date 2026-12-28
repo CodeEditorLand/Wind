@@ -1,5 +1,9 @@
 /** Send one RPC and resolve with the peer's reply, or reject on timeout or send failure. */
 
+import RecordDiagnostic, {
+	DiagnosticEvent,
+} from "../../../../../Common/TypeScript/Function/RecordDiagnostic.js";
+
 import State from "../State.js";
 
 import IsAvailable from "./IsAvailable.js";
@@ -19,8 +23,12 @@ export default (
 ): Promise<unknown> => {
 	return new Promise((Resolve, Reject) => {
 		if (!IsAvailable() || !State.ws) {
-			console.warn(
-				`[MistWS] invoke dropped: not connected (method=${method})`,
+			RecordDiagnostic(
+				DiagnosticEvent.MistInvokeDisconnected,
+
+				"[MistWS] invoke dropped: not connected",
+
+				{ method },
 			);
 
 			Reject(new Error("MistWS: not connected"));
@@ -41,8 +49,12 @@ export default (
 
 			State.timers.delete(ID);
 
-			console.warn(
-				`[MistWS] RPC timed out: method=${method} id=${ID} timeoutMs=${EffectiveTimeoutMs}`,
+			RecordDiagnostic(
+				DiagnosticEvent.MistRequestTimeout,
+
+				"[MistWS] RPC timed out",
+
+				{ method, id: ID, timeoutMs: EffectiveTimeoutMs },
 			);
 
 			Reject(new MistTimeoutError(method, ID, EffectiveTimeoutMs));
