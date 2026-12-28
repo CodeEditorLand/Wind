@@ -1,12 +1,19 @@
 /** Send one RPC and resolve with the peer's reply, or reject on timeout or send failure. */
 
-import RecordDiagnostic, {
+import {
 	DiagnosticEvent,
+	RecordDiagnosticDefault,
 } from "@codeeditorland/common/Target/Function/RecordDiagnostic.js";
 
 import { EncodeBoundaryJSON } from "@codeeditorland/common/Target/Function/Boundary.js";
 
 import { ScheduleTimeout } from "@codeeditorland/common/Target/Function/Clock.js";
+
+import {
+	WEB_SOCKET_ID_FIELD,
+	WEB_SOCKET_METHOD_FIELD,
+	WEB_SOCKET_PARAMETERS_FIELD,
+} from "@codeeditorland/common/Generated/TransportPolicy.js";
 
 import State from "../State.js";
 
@@ -27,10 +34,8 @@ export default (
 ): Promise<unknown> => {
 	return new Promise((Resolve, Reject) => {
 		if (!IsAvailable() || !State.ws) {
-			RecordDiagnostic(
+			RecordDiagnosticDefault(
 				DiagnosticEvent.MistInvokeDisconnected,
-
-				"[MistWS] invoke dropped: not connected",
 
 				{ method },
 			);
@@ -56,10 +61,8 @@ export default (
 
 				State.timers.delete(ID);
 
-				RecordDiagnostic(
+				RecordDiagnosticDefault(
 					DiagnosticEvent.MistRequestTimeout,
-
-					"[MistWS] RPC timed out",
 
 					{ id: ID, method, timeoutMs: EffectiveTimeoutMs },
 				);
@@ -82,7 +85,15 @@ export default (
 		State.timers.set(ID, Timer);
 
 		try {
-			State.ws.send(EncodeBoundaryJSON({ id: ID, method, params }));
+			State.ws.send(
+				EncodeBoundaryJSON({
+					[WEB_SOCKET_ID_FIELD]: ID,
+
+					[WEB_SOCKET_METHOD_FIELD]: method,
+
+					[WEB_SOCKET_PARAMETERS_FIELD]: params,
+				}),
+			);
 		} catch (E) {
 			State.pending.delete(ID);
 

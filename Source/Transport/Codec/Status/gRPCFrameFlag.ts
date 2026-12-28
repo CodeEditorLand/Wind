@@ -1,14 +1,20 @@
 /** gRPC frame flags. */
 
+import {
+	GRPC_FRAME_FLAG_END_STREAM,
+	GRPC_FRAME_FLAG_MESSAGE,
+	GRPC_FRAME_FLAG_TRAILERS,
+} from "@codeeditorland/common/Generated/TransportPolicy.js";
+
 const Value = {
 	/** Connect end-stream JSON frame. */
-	EndStream: 0x02,
+	EndStream: GRPC_FRAME_FLAG_END_STREAM,
 
 	/** A length-prefixed message frame. */
-	Message: 0,
+	Message: GRPC_FRAME_FLAG_MESSAGE,
 
 	/** gRPC-Web trailer frame. */
-	Trailers: 0x80,
+	Trailers: GRPC_FRAME_FLAG_TRAILERS,
 } as const;
 
 export default Value;

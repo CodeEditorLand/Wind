@@ -2,8 +2,13 @@
 
 import type FramedMessage from "./FramedMessage.js";
 
+import {
+	GRPC_FRAME_HEADER_BYTES,
+	GRPC_FRAME_LENGTH_OFFSET,
+} from "@codeeditorland/common/Generated/TransportPolicy.js";
+
 export default (Bytes: Uint8Array): FramedMessage | undefined => {
-	if (Bytes.length < 5) return undefined;
+	if (Bytes.length < GRPC_FRAME_HEADER_BYTES) return undefined;
 
 	const Flag = Bytes[0]!;
 
@@ -13,9 +18,16 @@ export default (Bytes: Uint8Array): FramedMessage | undefined => {
 		Bytes.byteOffset,
 
 		Bytes.byteLength,
-	).getUint32(1, false);
+	).getUint32(GRPC_FRAME_LENGTH_OFFSET, false);
 
-	if (Bytes.length < 5 + Length) return undefined;
+	if (Bytes.length < GRPC_FRAME_HEADER_BYTES + Length) return undefined;
 
-	return { Body: Bytes.subarray(5, 5 + Length), Flag };
+	return {
+		Body: Bytes.subarray(
+			GRPC_FRAME_HEADER_BYTES,
+			GRPC_FRAME_HEADER_BYTES + Length,
+		),
+
+		Flag,
+	};
 };

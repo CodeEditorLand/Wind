@@ -5,6 +5,12 @@ import {
 	ExpectRecord,
 } from "@codeeditorland/common/Target/Function/Boundary.js";
 
+import {
+	WEB_SOCKET_ERROR_FIELD,
+	WEB_SOCKET_ID_FIELD,
+	WEB_SOCKET_RESULT_FIELD,
+} from "@codeeditorland/common/Generated/TransportPolicy.js";
+
 import State from "../State.js";
 
 import _ClearTimer from "../Timer/_ClearTimer.js";
@@ -78,7 +84,9 @@ export default (): void => {
 			let DispatchMethod: string | undefined = undefined;
 
 			try {
-				DispatchID = (Envelope["id"] ?? null) as number | null;
+				DispatchID = (Envelope[WEB_SOCKET_ID_FIELD] ?? null) as
+					| number
+					| null;
 
 				if (DispatchID === null) return;
 
@@ -94,9 +102,12 @@ export default (): void => {
 
 				_ClearTimer(DispatchID);
 
-				if (Envelope["error"] !== undefined)
-					MethodName(undefined, String(Envelope["error"]));
-				else MethodName(Envelope["result"] ?? null);
+				if (Envelope[WEB_SOCKET_ERROR_FIELD] !== undefined)
+					MethodName(
+						undefined,
+						String(Envelope[WEB_SOCKET_ERROR_FIELD]),
+					);
+				else MethodName(Envelope[WEB_SOCKET_RESULT_FIELD] ?? null);
 			} catch (_DispatchError) {
 				// A dispatch/callback fault keeps the socket alive; warn, no reconnect.
 				_WarnMalformedReply(Raw, DispatchMethod, DispatchID);

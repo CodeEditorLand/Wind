@@ -3,8 +3,9 @@
  * Degrades silently if logging is unavailable; never throws or reconnects.
  */
 
-import RecordDiagnostic, {
+import {
 	DiagnosticEvent,
+	RecordDiagnosticDefault,
 } from "@codeeditorland/common/Target/Function/RecordDiagnostic.js";
 
 import State from "../State.js";
@@ -27,10 +28,8 @@ export default (
 		Now - State.ParseWarnStart >= _ParseWarnWindowMs
 	) {
 		if (State.ParseWarnSuppressed > 0) {
-			RecordDiagnostic(
+			RecordDiagnosticDefault(
 				DiagnosticEvent.MistMalformedReplySuppressed,
-
-				`[MistWS] suppressed ${State.ParseWarnSuppressed} malformed reply warning(s)`,
 
 				{ Suppressed: State.ParseWarnSuppressed },
 			);
@@ -51,10 +50,8 @@ export default (
 		return;
 	}
 
-	RecordDiagnostic(
+	RecordDiagnosticDefault(
 		DiagnosticEvent.MistMalformedReply,
-
-		"[MistWS] malformed reply dropped",
 
 		{
 			ID: ID === undefined || ID === null ? "unknown" : ID,

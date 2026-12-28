@@ -2,6 +2,12 @@
 
 import { EncodeBoundaryJSON } from "@codeeditorland/common/Target/Function/Boundary.js";
 
+import {
+	WEB_SOCKET_ID_FIELD,
+	WEB_SOCKET_METHOD_FIELD,
+	WEB_SOCKET_PARAMETERS_FIELD,
+} from "@codeeditorland/common/Generated/TransportPolicy.js";
+
 import State from "../State.js";
 
 import IsAvailable from "./IsAvailable.js";
@@ -10,6 +16,14 @@ export default (method: string, params: unknown[]): void => {
 	if (!IsAvailable() || !State.ws) return;
 
 	try {
-		State.ws.send(EncodeBoundaryJSON({ id: null, method, params }));
+		State.ws.send(
+			EncodeBoundaryJSON({
+				[WEB_SOCKET_ID_FIELD]: null,
+
+				[WEB_SOCKET_METHOD_FIELD]: method,
+
+				[WEB_SOCKET_PARAMETERS_FIELD]: params,
+			}),
+		);
 	} catch {}
 };

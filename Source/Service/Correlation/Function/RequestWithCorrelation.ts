@@ -15,6 +15,13 @@
 
 import { Origin } from "@codeeditorland/common/Target/Function/Origin.js";
 
+import {
+	TAURI_CORRELATION_FIELD,
+	TAURI_METHOD_FIELD,
+	TAURI_ORIGIN_FIELD,
+	TAURI_PARAMETERS_FIELD,
+} from "@codeeditorland/common/Generated/TransportPolicy.js";
+
 import type Cancellation from "../Type/Cancellation.js";
 
 import EmitCancel from "./EmitCancel.js";
@@ -50,13 +57,13 @@ export default async <T>(
 		() =>
 			Invoke(REQUEST_COMMAND, {
 				// Typed origin stamp: this request entered through Wind's renderer.
-				Origin: Origin.Wind,
+				[TAURI_ORIGIN_FIELD]: Origin.Wind,
 
-				correlationID: CorrelationID,
+				[TAURI_CORRELATION_FIELD]: CorrelationID,
 
-				method: Method,
+				[TAURI_METHOD_FIELD]: Method,
 
-				params: Params,
+				[TAURI_PARAMETERS_FIELD]: Params,
 			}) as Promise<T>,
 
 		(Reason) => EmitCancel(Invoke, CorrelationID, Reason),
