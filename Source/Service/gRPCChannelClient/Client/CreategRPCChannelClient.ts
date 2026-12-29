@@ -2,7 +2,7 @@
 
 import {
 	gRPC_MAX_PENDING_REQUESTS,
-} from "@codeeditorland/common/Generated/TransportPolicy.js";
+} from "@codeeditorland/common/Generated/TransportPolicy/Constants.js";
 
 import {
 	DecodeEnvelope,
@@ -14,7 +14,6 @@ import {
 	EncodeEnvelopeRequest,
 	EncodeGenericNotification,
 	EncodeGenericRequest,
-	Frame,
 	gRPCError,
 	gRPCStatus,
 	type GenericResponse,
@@ -551,6 +550,26 @@ export default (Options: gRPCChannelClientOptions = {}): gRPCChannelClient => {
 
 		let SessionRef: gRPCStreamSession | undefined;
 
+		/**
+		 * Cancellation is best-effort: a full outbound queue must not make
+		 * `Cancel` (or the abort/timeout abandon path) throw.
+		 */
+		const WriteCancel = (RequestIdentifier: number): void => {
+			try {
+				Stream.Write(
+					EncodeEnvelopeCancel(
+						EncodeCancelOperation({
+							RequestIdentifierToCancel: RequestIdentifier,
+						}),
+
+						ChannelID,
+					),
+				);
+			} catch (Failure) {
+				_gRPCTrace(`stream-cancel-write:${String(Failure)}`);
+			}
+		};
+
 		Stream.OnEnd((Status, Message) => {
 			if (DisposedSession) return;
 
@@ -588,17 +607,7 @@ export default (Options: gRPCChannelClientOptions = {}): gRPCChannelClient => {
 
 				if (Identifier === undefined || DisposedSession) return;
 
-				Stream.Write(
-					Frame(
-						EncodeEnvelopeCancel(
-							EncodeCancelOperation({
-								RequestIdentifierToCancel: Identifier,
-							}),
-
-							ChannelID,
-						),
-					),
-				);
+				WriteCancel(Identifier);
 			},
 
 			Call: async <T>(
@@ -654,31 +663,14 @@ export default (Options: gRPCChannelClientOptions = {}): gRPCChannelClient => {
 								});
 
 								Stream.Write(
-									Frame(
-										EncodeEnvelopeRequest(
-											Body,
-
-											ChannelID,
-										),
-									),
+									EncodeEnvelopeRequest(Body, ChannelID),
 								);
 							}),
 
 						(Reason) => {
 							if (DisposedSession) return;
 
-							Stream.Write(
-								Frame(
-									EncodeEnvelopeCancel(
-										EncodeCancelOperation({
-											RequestIdentifierToCancel:
-												RequestIdentifier,
-										}),
-
-										ChannelID,
-									),
-								),
-							);
+							WriteCancel(RequestIdentifier);
 
 							_gRPCTrace(
 								`stream-cancel:${Reason}:${RequestIdentifier}`,
@@ -726,16 +718,14 @@ export default (Options: gRPCChannelClientOptions = {}): gRPCChannelClient => {
 				}
 
 				Stream.Write(
-					Frame(
-						EncodeEnvelopeNotification(
-							EncodeGenericNotification({
-								Method,
+					EncodeEnvelopeNotification(
+						EncodeGenericNotification({
+							Method,
 
-								Parameter: EncodeJSON(Params),
-							}),
+							Parameter: EncodeJSON(Params),
+						}),
 
-							ChannelID,
-						),
+						ChannelID,
 					),
 				);
 			},

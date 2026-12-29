@@ -18,7 +18,7 @@ import {
 	TAURI_METHOD_FIELD,
 	TAURI_ORIGIN_FIELD,
 	TAURI_PARAMETERS_FIELD,
-} from "@codeeditorland/common/Generated/TransportPolicy.js";
+} from "@codeeditorland/common/Generated/TransportPolicy/Constants.js";
 
 import { Origin } from "@codeeditorland/common/Target/Function/Origin.js";
 

@@ -4,7 +4,7 @@ import {
 	WEB_SOCKET_ERROR_FIELD,
 	WEB_SOCKET_ID_FIELD,
 	WEB_SOCKET_RESULT_FIELD,
-} from "@codeeditorland/common/Generated/TransportPolicy.js";
+} from "@codeeditorland/common/Generated/TransportPolicy/Constants.js";
 
 import {
 	DecodeBoundaryJSON,

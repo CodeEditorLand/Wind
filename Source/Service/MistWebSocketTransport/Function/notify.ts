@@ -4,7 +4,7 @@ import {
 	WEB_SOCKET_ID_FIELD,
 	WEB_SOCKET_METHOD_FIELD,
 	WEB_SOCKET_PARAMETERS_FIELD,
-} from "@codeeditorland/common/Generated/TransportPolicy.js";
+} from "@codeeditorland/common/Generated/TransportPolicy/Constants.js";
 
 import { EncodeBoundaryJSON } from "@codeeditorland/common/Target/Function/Boundary.js";
 

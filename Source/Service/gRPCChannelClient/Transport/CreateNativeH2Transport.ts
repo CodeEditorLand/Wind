@@ -1,6 +1,37 @@
-/** Build the native `node:http2` transport (the dynamic import keeps browser bundles clean). */
+/**
+ * Build the native `node:http2` transport (the dynamic import keeps browser bundles clean).
+ *
+ * ## Contract
+ *
+ * - `OpenStream` keeps one FIFO outbound queue for frames written before the
+ *   HTTP/2 session connects, bounded by the authored Transport Policy limit
+ *   `gRPC_SINK_CAPACITY` (`Common::Transport::Policy`). A write past the bound
+ *   throws a typed `gRPCError` (`ResourceExhausted`) so `gRPCSession.Call` and
+ *   `gRPCSession.Notify` reject instead of growing an unbounded queue; `Cancel`
+ *   treats the same write as best-effort and never throws.
+ * - Once connected, `Write` honours HTTP/2 stream backpressure: a write whose
+ *   `write()` returns `false` or whose stream reports `writableNeedDrain`
+ *   enters the same bounded queue and resumes in order on the stream's
+ *   `drain` event. Request frames are never dropped silently; a stream write
+ *   failure surfaces as a typed `gRPCError`.
+ * - This transport is the single owner of gRPC framing for `OpenStream` (the
+ *   session hands it unframed `Envelope` bytes, exactly like `Unary`/`Watch`),
+ *   so every queued message is framed once on write.
+ * - Ordering is preserved across the pre-connect and backpressure phases: the
+ *   queue drains FIFO, and `End()` closes the writable side only after every
+ *   queued frame has been written.
+ *
+ * ## Limits
+ *
+ * - `TransportOptions.HTTP2` is an optional module seam for static tests; when
+ *   omitted the transport dynamically imports `node:http2`.
+ */
 
 import type * as HTTP2 from "node:http2";
+
+import {
+	gRPC_SINK_CAPACITY,
+} from "@codeeditorland/common/Generated/TransportPolicy/Constants.js";
 
 import {
 	DecodegRPCMessage,
@@ -34,6 +65,10 @@ export default (
 	Token?: string,
 
 	CaPath?: string,
+
+	TransportOptions: {
+		readonly HTTP2?: typeof import("node:http2");
+	} = {},
 ): gRPCTransport => {
 	let Session: HTTP2.ClientHttp2Session | undefined;
 
@@ -68,7 +103,7 @@ export default (
 
 		if (Session && !Session.closed && !Session.destroyed) return Session;
 
-		const NodeHTTP2 = await import("node:http2");
+		const NodeHTTP2 = TransportOptions.HTTP2 ?? (await import("node:http2"));
 
 		const EndpointURL = new URL(Endpoint);
 
@@ -440,16 +475,96 @@ export default (
 
 		let EndRequested = false;
 
-		const Queue: Uint8Array[] = [];
+		let Ended = false;
+
+		let Backpressured = false;
+
+		const OutboundQueue: Uint8Array[] = [];
 
 		const Finish = (Status: number, Message: string): void => {
 			if (Finished) return;
 
 			Finished = true;
 
+			OutboundQueue.length = 0;
+
 			EndInfo = { Message, Status };
 
 			EndHandler?.(Status, Message);
+		};
+
+		const Refuse = (): never => {
+			throw new gRPCError(
+				gRPCStatus.ResourceExhausted,
+
+				`gRPCChannelClient:NativeH2:stream-queue-overflow:${gRPC_SINK_CAPACITY} pending frames`,
+			);
+		};
+
+		const Enqueue = (Message: Uint8Array): void => {
+			if (OutboundQueue.length >= gRPC_SINK_CAPACITY) Refuse();
+
+			OutboundQueue.push(Message);
+		};
+
+		const WriteFrame = (Message: Uint8Array): boolean => {
+			try {
+				return Request!.write(Frame(Message));
+			} catch (Failure) {
+				throw new gRPCError(
+					gRPCStatus.Unavailable,
+
+					`gRPCChannelClient:NativeH2:stream-write:${
+						Failure instanceof Error
+							? Failure.message
+							: String(Failure)
+					}`,
+				);
+			}
+		};
+
+		const EndStream = (): void => {
+			if (Ended || !Request) return;
+
+			Ended = true;
+
+			try {
+				Request.end();
+			} catch {}
+		};
+
+		const Flush = (): void => {
+			if (!Request || Closed || Finished) return;
+
+			try {
+				while (!Backpressured && OutboundQueue.length > 0) {
+					if (Request.writableNeedDrain) {
+						Backpressured = true;
+
+						break;
+					}
+
+					const Next = OutboundQueue.shift()!;
+
+					if (!WriteFrame(Next)) {
+						Backpressured = true;
+
+						break;
+					}
+				}
+			} catch (Failure) {
+				Finish(
+					gRPCStatus.Unavailable,
+
+					Failure instanceof Error
+						? Failure.message
+						: String(Failure),
+				);
+
+				return;
+			}
+
+			if (EndRequested && OutboundQueue.length === 0) EndStream();
 		};
 
 		const { Signal, Cleanup } = RequestSignal(Options);
@@ -522,6 +637,12 @@ export default (
 					ReadStatus(Trailers as Record<string, any>);
 				});
 
+				Stream.on("drain", () => {
+					Backpressured = false;
+
+					Flush();
+				});
+
 				Stream.on("error", (Failure: Error) => {
 					Finish(
 						gRPCStatus.Unavailable,
@@ -536,11 +657,7 @@ export default (
 					Finish(Number(Status), DecodegRPCMessage(StatusMessage));
 				});
 
-				for (const Queued of Queue.splice(0)) {
-					Stream.write(Frame(Queued));
-				}
-
-				if (EndRequested) Stream.end();
+				Flush();
 			})
 			.catch((Failure: unknown) => {
 				Finish(
@@ -556,6 +673,8 @@ export default (
 			Dispose: () => {
 				Closed = true;
 
+				OutboundQueue.length = 0;
+
 				Cleanup();
 
 				try {
@@ -564,11 +683,11 @@ export default (
 			},
 
 			End: () => {
+				if (Closed) return;
+
 				EndRequested = true;
 
-				try {
-					Request?.end();
-				} catch {}
+				if (OutboundQueue.length === 0) EndStream();
 			},
 
 			OnEnd: (Handler) => {
@@ -580,13 +699,21 @@ export default (
 			Write: (Message: Uint8Array) => {
 				if (Closed) return;
 
-				if (Request) {
-					try {
-						Request.write(Frame(Message));
-					} catch {}
-				} else {
-					Queue.push(Message);
+				if (
+					Request &&
+					!Backpressured &&
+					OutboundQueue.length === 0
+				) {
+					if (Request.writableNeedDrain) {
+						Backpressured = true;
+					} else {
+						if (!WriteFrame(Message)) Backpressured = true;
+
+						return;
+					}
 				}
+
+				Enqueue(Message);
 			},
 		};
 	};

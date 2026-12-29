@@ -67,8 +67,13 @@ map, and [DeepDive.md](./DeepDive.md) for component-level detail.
   `sky://` wires, and `Correlation` mints correlation ids and sends
   `MountainIPCReceiveMessage` cancel envelopes.
 - **Renderer transports.** `TauriChannelClient` speaks R5 `MountainChannelFrame`
-  binary framing; `gRPCChannelClient` speaks `Vine.RendererService` (`NativeH2`
-  / `ConnectWeb`, loopback endpoint, token, optional TLS);
+  binary framing, coalescing frames sent in one turn into one compact
+  `{ batch: string }` invoke (base64 of length-prefixed concatenated frames; a
+  single frame keeps `{ frame: number[] }`) with bounded pending frames and
+  in-flight invokes and explicit backpressure refusal; `gRPCChannelClient`
+  speaks `Vine.RendererService` (`NativeH2`
+  / `ConnectWeb`, loopback endpoint, token, optional TLS) with a bounded
+  `OpenStream` outbound queue and HTTP/2 drain backpressure;
   `ServerWebSocketClient` speaks `ServerWS` over the vanilla IPC net wire;
   `MistWebSocketTransport` speaks WebSocket RPC to [Mist][Mist] 🌫️ with a 5 s
   default / 15 s ceiling deadline, 100 ms to 5 s backoff and a 30 s dead

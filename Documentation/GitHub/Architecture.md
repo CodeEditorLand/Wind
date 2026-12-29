@@ -284,7 +284,12 @@ caller that is already cancelled sends nothing.
   imports the vanilla `IPCClient` and `VSBuffer` from [`Rest`][Rest] ⛱️ and
   speaks the R5 `MountainChannelFrame` command/event. The first frame is the
   serialized client `ctx`, followed by `ChannelClient` request frames and
-  `ChannelServer` response/event frames; no Wind-private framing.
+  `ChannelServer` response/event frames; no Wind-private framing. Frames sent
+  in one turn coalesce into one `{ batch: string }` invoke (base64 of
+  big-endian length-prefixed concatenated frames; a single frame keeps
+  `{ frame: number[] }`), a batch reply carries every produced reply frame in
+  order, and pending frames / in-flight invokes are bounded by Transport Policy
+  limits with explicit `TauriChannel backpressure:` refusal.
 - `gRPCChannelClient` (`Source/Service/gRPCChannelClient.ts`) selects `NativeH2`
   for `Node`/`Server`/[`Cocoon`][Cocoon] 🦋/worker-`Node` runtimes and
   `ConnectWeb` for `Browser`/`Tauri` webviews. `NativeH2` supports cleartext
@@ -295,7 +300,13 @@ caller that is already cancelled sends nothing.
   `__LAND_GRPC_CA__`), `__LAND_HOST__` fields, `process.env`
   (`LAND_MOUNTAIN_GRPC`, `VINE_AUTH_TOKEN`, `LAND_MOUNTAIN_GRPC_CA`) and the
   loopback default. The token travels in the `x-vine-auth-token` metadata
-  header. `ConnectWeb` speaks gRPC-Web unary and server-streaming `Watch`;
+  header. `NativeH2` bounds the `OpenStream` outbound queue (pre-connect and
+  connected-stream backpressure) by the Transport Policy
+  `gRPC_SINK_CAPACITY`; overflow refuses `Call`/`Notify` with a typed
+  `gRPCError` (`ResourceExhausted`), `Cancel` stays best-effort, and a
+  connected stream whose `write()` returns `false` resumes FIFO on `drain`.
+  The transport is the single gRPC framing owner for `OpenStream`.
+  `ConnectWeb` speaks gRPC-Web unary and server-streaming `Watch`;
   bidirectional `OpenStream` falls back to unary `Call` plus `Watch`.
 - `ServerWebSocketClient` (`Source/Service/ServerWebSocketClient.ts`) wraps the
   vanilla `Protocol` and `IPCClient` over a binary WebSocket; the 13-byte

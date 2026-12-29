@@ -190,9 +190,17 @@ over `Tauri` IPC binary framing:
 
 - `ChannelFrameCommand` and `ChannelFrameEvent` are both
   `"MountainChannelFrame"`: the renderer sends one framed `VSBuffer` message as
-  `invoke("MountainChannelFrame", { frame: number[] })`;
-  [`Mountain`][Mountain] ⛰️ replies with `{ frame?: number[] }` or pushes frames
-  through the `"MountainChannelFrame"` Tauri event `{ frame: number[] }`.
+  `invoke("MountainChannelFrame", { frame: number[] })`, or coalesces the
+  frames sent in one turn into one compact
+  `invoke("MountainChannelFrame", { batch: string })` (base64 of big-endian
+  length-prefixed concatenated frames); [`Mountain`][Mountain] ⛰️ replies with
+  `{ frame?: number[] }` for a single frame or `{ batch?: string }` for a batch
+  (every produced reply frame in order), or pushes frames through the
+  `"MountainChannelFrame"` Tauri event `{ frame: number[] }` in arrival order.
+  Pending frames (`TAURI_COALESCE_MAX_ITEMS` / `TAURI_COALESCE_MAX_BYTES`) and
+  in-flight invokes (`TAURI_OUTBOUND_QUEUE_CAPACITY`) are bounded; an oversized
+  frame or full pending queue is refused with a `TauriChannel backpressure:`
+  error from `send`.
 - `CreateTauriChannelProtocol(Options)` returns an `IProtocol`-shaped object
   (`send(message)`, `onMessage(listener)`, `dispose()`) carrying vanilla
   `VSBuffer` frames. `CreateTauriChannelClient(Options)` dynamically imports the
@@ -208,8 +216,8 @@ over `Tauri` IPC binary framing:
   response/event frames (vanilla IPC `RequestType` / `ResponseType` VQL
   serialization). [Wind][Wind] 🍃 adds no private framing.
 - [`Mountain`][Mountain] ⛰️'s R5 branch must implement the matching
-  `MountainChannelFrame` Tauri command and event. A host without `Tauri` leaves
-  calls pending (traced); it never rejects the renderer boot.
+  `MountainChannelFrame` Tauri command and event. A host without `Tauri` traces
+  `missing-invoke` and drops the frame; it never rejects the renderer boot.
   `TauriChannelClient` is asynchronous and stays owned by the vanilla workbench
   bootstrap; `RendererRegistry` keeps the `TauriMainProcessService` bridge for
   that route.
@@ -249,7 +257,13 @@ over `Tauri` IPC binary framing:
 - `OpenStream(Handlers?)` multiplexes `Envelope` Request/Notification/Cancel
   frames over one bidirectional stream and settles responses by
   `RequestIdentifier`; every outbound envelope carries the last server
-  `ChannelID` observed on the stream (`0` before the first frame).
+  `ChannelID` observed on the stream (`0` before the first frame). The session
+  hands unframed `Envelope` bytes to the transport (the transport is the single
+  gRPC framing owner). `NativeH2` bounds the pre-connect and backpressure
+  outbound queue by `gRPC_SINK_CAPACITY`: overflow rejects `Call`/`Notify` with
+  a typed `gRPCError` (`ResourceExhausted`), `Cancel` remains best-effort and
+  never throws, and connected frames resume FIFO on the HTTP/2 stream's
+  `drain` event instead of being dropped.
 - `Watch(Filter, Handler)` opens `RendererService.Watch` with the filter as the
   notification `Method` (`*` or empty means every channel) and delivers
   `{ Method, Payload, ChannelID }` for each `Envelope` notification frame.
@@ -270,7 +284,9 @@ over `Tauri` IPC binary framing:
   bidirectional `OpenStream` on the wire; `Call` error responses reject with
   `RendererRPCError` carrying the JSON-RPC `Code`, `Message` and `Data`, while a
   non-zero transport status rejects with `gRPCError`; `Watch` has no automatic
-  reconnect; the module's tests are static/fake-transport only.
+  reconnect; `NativeH2` `OpenStream` surfaces stream write failures as typed
+  `gRPCError` and refuses queue overflow explicitly instead of dropping request
+  frames; the module's tests are static/fake-transport only.
 
 ### 6. `ServerWebSocketClient` (The ServerWS Renderer)
 
@@ -679,8 +695,9 @@ pnpm run type-check
 tsconfig to `tsconfig.check.json`. `Test/RouteFamilies.test.ts` proves the
 `R1`-`R43` catalog is unique and complete; `Test/Route.test.ts`,
 `Test/RouteTier.test.ts`, `Test/Shim.test.ts`, `Test/gRPCChannelClient.test.ts`,
-`Test/TauriChannelClient.test.ts`, `Test/ServerWebSocketClient.test.ts`,
-`Test/Preload.test.ts` and `Test/Install.test.ts` cover the current surfaces.
+`Test/NativeH2Transport.test.ts`, `Test/TauriChannelClient.test.ts`,
+`Test/ServerWebSocketClient.test.ts`, `Test/Preload.test.ts` and
+`Test/Install.test.ts` cover the current surfaces.
 `pnpm run Run` maps to `sh Source/Run.sh`; `pnpm run prepublishOnly` maps to
 `sh Source/prepublishOnly.sh`.
 

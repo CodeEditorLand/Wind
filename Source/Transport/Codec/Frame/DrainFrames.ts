@@ -3,7 +3,7 @@
 import {
 	gRPC_FRAME_HEADER_BYTES,
 	gRPC_FRAME_LENGTH_OFFSET,
-} from "@codeeditorland/common/Generated/TransportPolicy.js";
+} from "@codeeditorland/common/Generated/TransportPolicy/Constants.js";
 
 import gRPCFrameFlag from "../Status/gRPCFrameFlag.js";
 

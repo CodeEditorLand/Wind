@@ -35,7 +35,11 @@
  *   `RequestIdentifier`; every outbound envelope carries the last server
  *   `ChannelID` observed on the stream (`0` before the first frame). On
  *   `ConnectWeb` (no bidirectional fetch) the session uses unary Call/Notify
- *   and a `Watch("*")` subscription for notifications.
+ *   and a `Watch("*")` subscription for notifications. `NativeH2` bounds its
+ *   pre-connect and backpressured outbound queue by the authored Transport
+ *   Policy limit `gRPC_SINK_CAPACITY`; `Call`/`Notify` reject with a typed
+ *   `gRPCError` (`ResourceExhausted`) on overflow and `Cancel` stays
+ *   best-effort.
  * - `Watch(Filter, Handler)` opens `RendererService.Watch` with the filter as
  *   the notification `Method` (`*`/empty = every channel) and delivers
  *   `{ Method, Payload, ChannelID }` for each `Envelope` notification frame.
@@ -75,6 +79,10 @@
  *   failure returned as an `internal` status by ReactorRPC).
  * - Watch has no automatic reconnect; a closed stream calls its end handler
  *   and stays closed until the caller subscribes again.
+ * - A `NativeH2` stream never drops request frames silently: a connected
+ *   stream whose `write()` returns `false` (or reports `writableNeedDrain`)
+ *   queues subsequent frames and resumes FIFO on `drain`; a full queue or a
+ *   stream write failure surfaces as a typed `gRPCError`.
  * - No live Mountain/Vine server is exercised by this module; the transport
  *   seam is injectable for static tests.
  *

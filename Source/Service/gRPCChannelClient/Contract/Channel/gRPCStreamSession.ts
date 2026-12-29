@@ -1,4 +1,10 @@
-/** A multiplexed `RendererService.OpenStream` session. */
+/**
+ * A multiplexed `RendererService.OpenStream` session.
+ *
+ * `Call` and `Notify` reject with a typed `gRPCError` (`ResourceExhausted`)
+ * when the outbound stream queue is full; `Cancel` is best-effort and never
+ * throws.
+ */
 
 import type gRPCCallOptions from "./gRPCCallOptions.js";
 

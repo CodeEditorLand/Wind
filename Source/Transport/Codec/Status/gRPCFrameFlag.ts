@@ -4,7 +4,7 @@ import {
 	gRPC_FRAME_FLAG_END_STREAM,
 	gRPC_FRAME_FLAG_MESSAGE,
 	gRPC_FRAME_FLAG_TRAILERS,
-} from "@codeeditorland/common/Generated/TransportPolicy.js";
+} from "@codeeditorland/common/Generated/TransportPolicy/Constants.js";
 
 const Value = {
 	/** Connect end-stream JSON frame. */

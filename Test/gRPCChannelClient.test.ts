@@ -17,7 +17,7 @@
  * - `Notify sends RendererService.Notify`: a `GenericNotification` reaches
  *   `/Vine.RendererService/Notify`.
  * - `OpenStream multiplexes request/notification envelopes`: `session.Call`
- *   writes a framed `Envelope` request, a server response envelope settles it
+ *   writes an `Envelope` request (the transport frames it), a server response envelope settles it
  *   by identifier, an outbound envelope echoes the server `ChannelID`, a
  *   notification envelope reaches `OnNotification`, and a cancel writes an
  *   `Envelope` cancel arm.
@@ -299,11 +299,7 @@ function CreateFakeTransport(WithOpenStream = true): FakeTransportState {
 				Write: (Message: Uint8Array) => {
 					StreamWrites.push(Message);
 
-					const Unframed = Unframe(Message);
-
-					if (!Unframed) return;
-
-					const Envelope = DecodeEnvelope(Unframed);
+					const Envelope = DecodeEnvelope(Message);
 
 					if (Envelope.Request !== undefined) {
 						const Request = DecodeGenericRequest(Envelope.Request);
@@ -654,7 +650,7 @@ describe("Wind RendererService gRPC client", () => {
 
 		expect(Session.ChannelID).toBe(7);
 
-		const RequestEnvelope = DecodeEnvelope(Unframe(Fake.StreamWrites[0]!)!);
+		const RequestEnvelope = DecodeEnvelope(Fake.StreamWrites[0]!);
 
 		expect(RequestEnvelope.Request).toBeDefined();
 
@@ -687,9 +683,8 @@ describe("Wind RendererService gRPC client", () => {
 		);
 
 		const HeldIdentifier = DecodeGenericRequest(
-			DecodeEnvelope(
-				Unframe(Fake.StreamWrites[Fake.StreamWrites.length - 1]!)!,
-			).Request!,
+			DecodeEnvelope(Fake.StreamWrites[Fake.StreamWrites.length - 1]!)
+				.Request!,
 		).RequestIdentifier;
 
 		Controller.abort();
@@ -697,7 +692,7 @@ describe("Wind RendererService gRPC client", () => {
 		await expect(Held).rejects.toBeInstanceOf(CancelledError);
 
 		const LastWrite = DecodeEnvelope(
-			Unframe(Fake.StreamWrites[Fake.StreamWrites.length - 1]!)!,
+			Fake.StreamWrites[Fake.StreamWrites.length - 1]!,
 		);
 
 		expect(LastWrite.Cancel).toBeDefined();

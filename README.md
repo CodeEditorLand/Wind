@@ -57,9 +57,10 @@ gates) and the local gates `Test/Boundary.test.ts`, `Test/Tiles.test.ts`,
 `Test/ServerWebSocketClient.test.ts`, `Test/WebSocketTier.test.ts`,
 `Test/EmbeddedAssets.test.ts`, `Test/OfflineCache.test.ts`,
 `Test/RendererRegistry.test.ts`, `Test/NoopChannels.test.ts`,
-`Test/Redirects.test.ts`, `Test/KnowledgeEnvironment.test.ts`,
-`Test/TransportCodec.test.ts`, `Test/gRPCChannelClient.test.ts`,
-`Test/VinegRPCRoute.test.ts` and `Test/DisposableLeakTracker.test.ts`.
+  `Test/Redirects.test.ts`, `Test/KnowledgeEnvironment.test.ts`,
+  `Test/TransportCodec.test.ts`, `Test/gRPCChannelClient.test.ts`,
+  `Test/NativeH2Transport.test.ts`, `Test/VinegRPCRoute.test.ts` and
+  `Test/DisposableLeakTracker.test.ts`.
 
 The `Electron` → `Tauri` Compatibility Layer for [`Land`][Land] 🏞️ 🍃
 
@@ -291,7 +292,14 @@ each call to the right backend and carries events back to the UI.
     binary framing; it dynamically imports the vanilla `IPCClient` and
     `VSBuffer` from [`Rest`][Rest] ⛱️, so the first frame is the serialized
     client `ctx`, followed by `ChannelClient` request frames and `ChannelServer`
-    response/event frames; [Wind][Wind] 🍃 adds no private framing.
+    response/event frames; [Wind][Wind] 🍃 adds no private framing. Frames sent
+    in one turn coalesce into one `{ batch: string }` invoke (base64 of
+    big-endian length-prefixed concatenated frames; a single frame keeps the
+    `{ frame: number[] }` wire) and the reply carries every produced reply
+    frame in order; pending frames (`TAURI_COALESCE_MAX_ITEMS` /
+    `TAURI_COALESCE_MAX_BYTES`) and in-flight invokes
+    (`TAURI_OUTBOUND_QUEUE_CAPACITY`) are bounded with explicit
+    `TauriChannel backpressure:` refusal.
     `gRPCChannelClient` speaks `Vine.RendererService` (`/Call`, `/Notify`,
     `/Cancel`, `/OpenStream`, `/Watch`); it selects `NativeH2` for
     `Node`/`Server`/[`Cocoon`][Cocoon] 🦋/worker-`Node` runtimes and
@@ -304,6 +312,10 @@ each call to the right backend and carries events back to the UI.
     `x-vine-auth-token` metadata header. Limits: `ConnectWeb` is binary gRPC-Web
     only; bidirectional `OpenStream` falls back to unary `Call` plus `Watch`;
     `NativeH2` refuses a non-loopback `https://` endpoint without `CaPath`;
+    `NativeH2` bounds its `OpenStream` outbound queue (pre-connect and
+    connected-stream backpressure) by `gRPC_SINK_CAPACITY`, refusing overflow
+    in `Call`/`Notify` with a typed `gRPCError` while `Cancel` stays
+    best-effort and connected frames resume FIFO on `drain`;
     `Watch` has no automatic reconnect; the tests are static/fake-transport
     only, with no live server round-trip. `ServerWebSocketClient` carries the
     `ServerWS` renderer over a binary WebSocket to the Node server using the
@@ -842,8 +854,6 @@ await new Promise<void>((Resolve) => {
 | `@tauri-apps/api`      | `2.13.0`  | `Tauri` JS bridge: `invoke`, `emit`, `listen`                        |
 | `typescript`           | `7.1.2`   | `TypeScript` compilation                                             |
 | `@types/node`          | `26.6.12` | `Node` type definitions for the build scripts                        |
-| `cross-env`            | `10.1.0`  | Cross-platform environment variables in scripts                      |
-| `ulid`                 | `3.0.2`   | Build-increment identifier                                           |
 | `vitest`               | `5.1.2`   | Test runner for the `Test/**/*.test.ts` suite                        |
 
 ---
