@@ -8,12 +8,19 @@ import {
 	WindRoute,
 	type Route,
 } from "../../../Configuration/Route.js";
+
 import type RendererFactory from "../Type/RendererFactory.js";
+
 import type RendererRegistry from "../Type/RendererRegistry.js";
+
 import type RendererScope from "../Type/RendererScope.js";
+
 import type RendererService from "../Type/RendererService.js";
+
 import HostKey from "../Value/HostKey.js";
+
 import WindowKey from "../Value/WindowKey.js";
+
 import DefaultRendererFactory from "./DefaultRendererFactory.js";
 
 export default (

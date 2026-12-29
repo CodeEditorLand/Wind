@@ -1,6 +1,7 @@
 /** A single rule in the SwallowMap */
 
 import type RedirectTarget from "./RedirectTarget.js";
+
 import type SwallowAction from "./SwallowAction.js";
 
 export default interface Interface {

@@ -4,6 +4,7 @@
  */
 
 import Basename from "./Basename.js";
+
 import State from "./State.js";
 
 export default (File: { name?: unknown }): string => {

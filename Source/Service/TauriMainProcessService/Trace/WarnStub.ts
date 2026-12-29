@@ -1,6 +1,7 @@
 /** Report in dev builds, once per channel, that `Channel.Method` returned a static stub. */
 
 import State from "../State.js";
+
 import _DevLogForward from "./_DevLogForward.js";
 
 declare const __DEV__: boolean | undefined;

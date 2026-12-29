@@ -1,6 +1,7 @@
 /** Route prefix → the tier that serves it; unknown prefixes fall to `_TierIPC`. */
 
 import { ChannelRouteTier } from "../../../IPC/ChannelRouteMap.js";
+
 import _ReadTier from "./_ReadTier.js";
 
 declare const __LAND_ROUTE_TIER__: Readonly<Record<string, string>> | undefined;

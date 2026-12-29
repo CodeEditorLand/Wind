@@ -1,7 +1,9 @@
 /** Build one gRPC-Web trailer frame carrying `grpc-status` and `grpc-message`. */
 
 import Frame from "../Frame/Frame.js";
+
 import gRPCFrameFlag from "../Status/gRPCFrameFlag.js";
+
 import EncodeText from "../Support/EncodeText.js";
 
 export default (

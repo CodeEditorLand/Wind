@@ -13,6 +13,7 @@
 import { describe, expect, it } from "vitest";
 
 import ChannelEvent from "../Source/IPC/ChannelEvent.js";
+
 import SkyEvent from "../Source/IPC/SkyEvent.js";
 
 const LocalPty = (

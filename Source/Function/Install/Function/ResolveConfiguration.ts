@@ -35,6 +35,7 @@ import {
 	type LandEnvironmentDescriptor,
 	type ProjectedEnvironmentDescriptor,
 } from "@codeeditorland/common/Generated/EnvironmentDescriptor.js";
+
 import {
 	ProductApplicationName,
 	ProductCommit,
@@ -45,19 +46,24 @@ import {
 	ProductURLProtocol,
 	ProductVersion,
 } from "@codeeditorland/common/Generated/ProductIdentity.js";
+
 import {
 	Sleep,
 	SystemClock,
 	type Clock,
 } from "@codeeditorland/common/Target/Function/Clock.js";
+
 import {
 	NormalizeLanguage,
 	ResolveLanguage as ResolveLanguageFromEnvironment,
 } from "@codeeditorland/common/Target/Function/ResolveLanguage.js";
 
 import Channel from "../../../IPC/Channel.js";
+
 import type { ISandboxConfiguration } from "./CreateProcess.js";
+
 import MergeUserEnvironment from "./MergeUserEnvironment.js";
+
 import { DetectArch, DetectPlatform } from "./Platform.js";
 
 declare const __DEV__: boolean | undefined;

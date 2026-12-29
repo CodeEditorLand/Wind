@@ -1,7 +1,9 @@
 /** Options for the renderer protocol/client. */
 
 import type ChannelInvoke from "./ChannelInvoke.js";
+
 import type ChannelListen from "./ChannelListen.js";
+
 import type VSBufferLike from "./VSBufferLike.js";
 
 export default interface Interface {

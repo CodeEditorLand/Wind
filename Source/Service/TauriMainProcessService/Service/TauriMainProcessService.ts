@@ -1,12 +1,19 @@
 /** Main-process channel service: caches one `TauriChannel` per requested name. */
 
 import ResolveRoute from "../../../IPC/ChannelRoute.js";
+
 import { IsEnabled } from "../../../Shim/Gate.js";
+
 import SwallowMap from "../../../Shim/SwallowMap.js";
+
 import type { MountainDispatch } from "../../../Transport/MountainDispatch.js";
+
 import TauriMountainDispatch from "../Dispatch/TauriMountainDispatch.js";
+
 import _Trace from "../Trace/_Trace.js";
+
 import type IChannel from "../Type/IChannel.js";
+
 import TauriChannel from "./TauriChannel.js";
 
 export default class Class {

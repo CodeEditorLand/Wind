@@ -4,24 +4,27 @@
  */
 
 import { createInterceptedInvoke } from "../../../Shim/IPCInterceptor.js";
+
 import type {
 	MountainDispatch,
 	MountainDispatchOptions,
 } from "../../../Transport/MountainDispatch.js";
+
 import {
 	CancelledError,
 	RequestWithCorrelation,
 	type Cancellation,
 	type InvokeFn,
 } from "../../Correlation.js";
+
 import _ResolveInvoke from "../Tier/_ResolveInvoke.js";
+
 import _DevLogForward from "../Trace/_DevLogForward.js";
 
 export default class Class implements MountainDispatch {
 	constructor(
 		private readonly ResolveInvokeFn: () =>
-			| InvokeFn
-			| undefined = _ResolveInvoke,
+			InvokeFn | undefined = _ResolveInvoke,
 	) {}
 
 	/** True when the host exposes a Tauri invoke. */

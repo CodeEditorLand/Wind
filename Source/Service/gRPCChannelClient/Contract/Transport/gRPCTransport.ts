@@ -1,9 +1,13 @@
 /** Low-level RendererService transport (native HTTP/2 or gRPC-Web). */
 
 import type gRPCBidiStream from "./gRPCBidiStream.js";
+
 import type gRPCRequestOptions from "./gRPCRequestOptions.js";
+
 import type gRPCServerStream from "./gRPCServerStream.js";
+
 import type gRPCTransportStrategy from "./gRPCTransportStrategy.js";
+
 import type gRPCUnaryResult from "./gRPCUnaryResult.js";
 
 export default interface Interface {

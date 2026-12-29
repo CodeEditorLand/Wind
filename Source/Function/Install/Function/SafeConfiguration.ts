@@ -22,6 +22,7 @@ import {
 	CreateDegradedEnvironmentDescriptor,
 	EnvironmentProfilesOf,
 } from "@codeeditorland/common/Generated/EnvironmentDescriptor.js";
+
 import {
 	ProductApplicationName,
 	ProductCommit,
@@ -34,6 +35,7 @@ import {
 } from "@codeeditorland/common/Generated/ProductIdentity.js";
 
 import type { ISandboxConfiguration } from "./CreateProcess.js";
+
 import { DetectArch, DetectPlatform } from "./Platform.js";
 
 /** Fresh degraded configuration safe to hand to the workbench entry. */

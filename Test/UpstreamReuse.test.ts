@@ -15,6 +15,7 @@ import {
 	toFileSystemProviderErrorCode,
 	FileType as UpstreamFileType,
 } from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/platform/files/common/files.js";
+
 import { beforeEach, describe, expect, it } from "vitest";
 
 import {
@@ -23,13 +24,17 @@ import {
 	PermissionError,
 	UnknownFileSystemError,
 } from "../Source/FileSystem/Error/FileSystemProviderError.js";
+
 import {
 	MapWatchFileChanges,
 	RecordWatchHandle,
 	ResetWatchRegistry,
 } from "../Source/FileSystem/Implementation/WatchRegistry.js";
+
 import FileType from "../Source/FileSystem/Type/FileType.js";
+
 import URI from "../Source/FileSystem/Type/URI.js";
+
 import {
 	ClassifyFileSystemError,
 	MarkFileSystemError,

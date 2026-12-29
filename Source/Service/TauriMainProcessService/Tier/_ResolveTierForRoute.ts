@@ -13,12 +13,13 @@
  */
 
 import _IsMountainOwnedRoute from "./_IsMountainOwnedRoute.js";
+
 import _RouteTier from "./_RouteTier.js";
+
 import _TierIPC from "./_TierIPC.js";
 
 declare const __LAND_ROUTE_DISPATCH__:
-	| Readonly<Record<string, string>>
-	| undefined;
+	Readonly<Record<string, string>> | undefined;
 
 const BakedDispatch: Readonly<Record<string, string>> | undefined =
 	typeof __LAND_ROUTE_DISPATCH__ !== "undefined"

@@ -18,6 +18,7 @@
  */
 
 import type { IDisposable } from "../../FileSystem/Type/FileSystemType.js";
+
 import type {
 	ProviderRegistrationResult,
 	WorkbenchDiagnostics,

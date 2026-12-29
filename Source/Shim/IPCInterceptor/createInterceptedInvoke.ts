@@ -15,6 +15,7 @@ import {
 } from "@codeeditorland/common/Target/Function/Origin.js";
 
 import { IsEnabled } from "../Gate.js";
+
 import Intercept from "./Intercept.js";
 
 export default (

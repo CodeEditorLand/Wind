@@ -32,17 +32,23 @@ import {
 } from "@codeeditorland/common/Target/Function/Clock.js";
 
 import FileSystemProvider from "../../FileSystem/Implementation/FileSystemProviderImplementation.js";
+
 import {
 	MapWatchFileChanges,
 	type WatchFileChange,
 } from "../../FileSystem/Implementation/WatchRegistry.js";
+
 import type {
 	IDisposable,
 	IFileSystemProvider,
 } from "../../FileSystem/Type/FileSystemType.js";
+
 import URI from "../../FileSystem/Type/URI.js";
+
 import SkyEvent from "../../IPC/SkyEvent.js";
+
 import type WorkbenchIntegrationService from "../Interface/WorkbenchIntegrationService.js";
+
 import {
 	WorkbenchIntegrationError,
 	WorkbenchIntegrationErrorCode,

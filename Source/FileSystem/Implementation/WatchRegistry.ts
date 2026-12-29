@@ -21,7 +21,9 @@
  */
 
 import { IsURISchemeSyntax } from "@codeeditorland/common/Generated/URISchemeRegistry.js";
+
 import { CreateSessionScope } from "@codeeditorland/common/Target/Function/SessionScope.js";
+
 import {
 	parse as ParseGlob,
 	type ParsedPattern,

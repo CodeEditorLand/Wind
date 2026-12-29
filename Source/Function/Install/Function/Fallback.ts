@@ -19,9 +19,13 @@
  */
 
 import AcquireExtensionHostPort from "../../MessagePort/AcquireExtensionHostPort.js";
+
 import type { ISandboxConfiguration } from "./CreateProcess.js";
+
 import { GetPathForFile } from "./PathForFile.js";
+
 import { DetectArch, DetectPlatform } from "./Platform.js";
+
 import SafeConfiguration from "./SafeConfiguration.js";
 
 /** Minimal `ipcRenderer` shim whose `invoke` rejects instead of resolving an empty ack. */

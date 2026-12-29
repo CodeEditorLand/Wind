@@ -22,6 +22,7 @@
  */
 
 import { BoundaryError } from "@codeeditorland/common/Target/Function/Boundary.js";
+
 import { describe, expect, it } from "vitest";
 
 import {

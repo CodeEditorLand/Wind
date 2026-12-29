@@ -20,14 +20,18 @@
  */
 
 import { invoke as tauriInvoke } from "@tauri-apps/api/core";
+
 import { emit, listen } from "@tauri-apps/api/event";
 
 import {
 	GetPathForFile,
 	InstallPathForFileListener,
 } from "./Function/Install/Function/PathForFile.js";
+
 import { DetectPlatform } from "./Function/Install/Function/Platform.js";
+
 import AcquireExtensionHostPort from "./Function/MessagePort/AcquireExtensionHostPort.js";
+
 import IPCChannel from "./IPC/Channel.js";
 
 // ============================================================================

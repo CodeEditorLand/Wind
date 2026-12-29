@@ -1,7 +1,9 @@
 /** Decode `Vine.GenericNotification`. */
 
 import DecodeText from "../../Support/DecodeText.js";
+
 import WalkFields from "../../Support/WalkFields.js";
+
 import type GenericNotification from "../Type/GenericNotification.js";
 
 export default (Bytes: Uint8Array): GenericNotification => {

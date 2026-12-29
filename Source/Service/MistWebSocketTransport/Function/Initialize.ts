@@ -1,6 +1,7 @@
 /** Set the connection target and open the first connection; ignored after the first call. */
 
 import _Connect from "../Connect/_Connect.js";
+
 import State from "../State.js";
 
 export default (port: number, secret: string): void => {

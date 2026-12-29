@@ -4,9 +4,13 @@
  */
 
 import State from "../State.js";
+
 import ReportDelay from "../Value/ReportDelay.js";
+
 import CaptureStack from "./CaptureStack.js";
+
 import IsLeakTrackingEnabled from "./IsLeakTrackingEnabled.js";
+
 import Warn from "./Warn.js";
 
 export default <T extends object>(Value: T): T => {

@@ -24,6 +24,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import ShowInputBox from "../Source/Shim/QuickInputRedirect/Function/ShowInputBox.js";
+
 import ShowQuickPick from "../Source/Shim/QuickInputRedirect/Function/ShowQuickPick.js";
 
 const OriginalWindow = (globalThis as any).window;

@@ -19,8 +19,11 @@
  */
 
 import { IsEnabled, IsOwn } from "./Gate.js";
+
 import RedirectBus from "./RedirectBus.js";
+
 import RegisterServiceRedirects from "./ServiceRedirects.js";
+
 import SwallowMap from "./SwallowMap.js";
 
 /** Registers the Mountain-forwarding service redirects when enabled and installs the DOM `EventTarget.addEventListener` interceptor for `Own` and `Preempt`. */

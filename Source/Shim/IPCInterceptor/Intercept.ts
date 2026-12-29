@@ -8,10 +8,15 @@
  */
 
 import Channel from "../../IPC/Channel.js";
+
 import IPCChannelError from "../../Types/Error/IPCChannelError.js";
+
 import { IsEnabled } from "../Gate.js";
+
 import RedirectBus from "../RedirectBus.js";
+
 import SwallowMap from "../SwallowMap.js";
+
 import type { SwallowDecision } from "../Type.js";
 
 export default async (

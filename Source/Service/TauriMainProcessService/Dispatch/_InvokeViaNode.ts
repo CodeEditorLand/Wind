@@ -9,10 +9,15 @@
 /** Send `Method` to Cocoon through `cocoon:request` via `Dispatch`, rejecting when the transport is unavailable or the call fails. */
 
 import Channel from "../../../IPC/Channel.js";
+
 import type { MountainDispatch } from "../../../Transport/MountainDispatch.js";
+
 import IPCChannelError from "../../../Types/Error/IPCChannelError.js";
+
 import { CancelledError, type Cancellation } from "../../Correlation.js";
+
 import _DispatchAvailable from "../Tier/_DispatchAvailable.js";
+
 import WarnFailure from "../Trace/WarnFailure.js";
 
 export default async (

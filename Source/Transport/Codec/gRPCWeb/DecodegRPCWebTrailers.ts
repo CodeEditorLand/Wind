@@ -1,11 +1,17 @@
 /** Decode a gRPC-Web trailer frame (or its raw header text). */
 
 import UnframeWithFlag from "../Frame/UnframeWithFlag.js";
+
 import gRPCFrameFlag from "../Status/gRPCFrameFlag.js";
+
 import gRPCStatus from "../Status/gRPCStatus.js";
+
 import DecodeText from "../Support/DecodeText.js";
+
 import DecodegRPCMessage from "./DecodegRPCMessage.js";
+
 import type gRPCWebTrailers from "./gRPCWebTrailers.js";
+
 import ParseTrailerText from "./ParseTrailerText.js";
 
 export default (Bytes: Uint8Array): gRPCWebTrailers => {

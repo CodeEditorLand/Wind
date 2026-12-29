@@ -16,14 +16,20 @@
  */
 
 import Channel from "../../../IPC/Channel.js";
+
 import {
 	InstallDisposableLeakTracker,
 	IsLeakTrackingEnabled,
 } from "../../../Service/DisposableLeakTracker.js";
+
 import AcquireExtensionHostPort from "../../MessagePort/AcquireExtensionHostPort.js";
+
 import { CreateProcess } from "./CreateProcess.js";
+
 import Fallback from "./Fallback.js";
+
 import { GetPathForFile, InstallPathForFileListener } from "./PathForFile.js";
+
 import ResolveConfiguration from "./ResolveConfiguration.js";
 
 /** Records a `land:install:<Message>` performance mark, ignoring failures. */

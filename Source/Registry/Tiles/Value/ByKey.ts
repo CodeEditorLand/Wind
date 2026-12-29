@@ -1,4 +1,5 @@
 import type Tile from "../Type/Tile.js";
+
 import WindTiles from "./WindTiles.js";
 
 const Value: ReadonlyMap<string, Tile> = new Map(

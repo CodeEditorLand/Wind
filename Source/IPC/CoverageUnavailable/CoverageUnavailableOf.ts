@@ -1,6 +1,7 @@
 /** Normalize a raw Mountain rejection into a typed coverage-gap error when it matches. */
 
 import CoverageUnavailableError from "./CoverageUnavailableError.js";
+
 import ParseCoverageUnavailable from "./ParseCoverageUnavailable.js";
 
 export default (Cause: unknown): CoverageUnavailableError | null => {

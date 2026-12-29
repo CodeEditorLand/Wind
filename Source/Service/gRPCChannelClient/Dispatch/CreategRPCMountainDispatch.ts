@@ -5,8 +5,11 @@ import type {
 	MountainDispatchOptions,
 	MountainDispatchSubscription,
 } from "../../../Transport/MountainDispatch.js";
+
 import type { CancellationTokenLike } from "../../Correlation.js";
+
 import type gRPCCallOptions from "../Contract/Channel/gRPCCallOptions.js";
+
 import type gRPCChannelClient from "../Contract/Channel/gRPCChannelClient.js";
 
 export default (Client: gRPCChannelClient): MountainDispatch => {

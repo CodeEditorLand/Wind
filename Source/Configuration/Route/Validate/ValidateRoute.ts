@@ -4,6 +4,7 @@
  */
 
 import type Route from "../Contract/Route.js";
+
 import type RouteAxes from "../Contract/RouteAxes.js";
 
 export default (

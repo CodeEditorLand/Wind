@@ -26,9 +26,11 @@ import {
 	DefaultProfileExtensionsURIOf,
 	type LandEnvironmentDescriptor,
 } from "@codeeditorland/common/Generated/EnvironmentDescriptor.js";
+
 import { ProductDataFolderName } from "@codeeditorland/common/Generated/ProductIdentity.js";
 
 import { DispatchGraph } from "../Transport/Generated/DispatchGraph.js";
+
 import { ChannelEventRows } from "./Generated/ChannelEvent.js";
 
 /** One channel event and the Tauri event wire that feeds it. */
@@ -465,8 +467,7 @@ const Reshapers: Record<
 		// from Cocoon - not the same signal.
 		onProcessReady: (P) => {
 			const Obj = P as
-				| { id?: number; pid?: number; cwd?: unknown }
-				| undefined;
+				{ id?: number; pid?: number; cwd?: unknown } | undefined;
 
 			if (!Obj || typeof Obj.id !== "number") return undefined;
 

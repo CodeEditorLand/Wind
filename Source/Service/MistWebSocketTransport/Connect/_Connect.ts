@@ -5,17 +5,24 @@ import {
 	WEB_SOCKET_ID_FIELD,
 	WEB_SOCKET_RESULT_FIELD,
 } from "@codeeditorland/common/Generated/TransportPolicy.js";
+
 import {
 	DecodeBoundaryJSON,
 	ExpectRecord,
 } from "@codeeditorland/common/Target/Function/Boundary.js";
 
 import State from "../State.js";
+
 import _ClearTimer from "../Timer/_ClearTimer.js";
+
 import _DrainPending from "../Timer/_DrainPending.js";
+
 import _ScheduleReconnect from "../Timer/_ScheduleReconnect.js";
+
 import _ExtractID from "../Trace/_ExtractID.js";
+
 import _Trace from "../Trace/_Trace.js";
+
 import _WarnMalformedReply from "../Trace/_WarnMalformedReply.js";
 
 export default (): void => {
@@ -78,8 +85,7 @@ export default (): void => {
 
 			try {
 				DispatchID = (Envelope[WEB_SOCKET_ID_FIELD] ?? null) as
-					| number
-					| null;
+					number | null;
 
 				if (DispatchID === null) return;
 

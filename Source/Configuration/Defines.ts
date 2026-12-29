@@ -97,7 +97,9 @@ export function ResolveDefines(
 		if (!Decoded.Accept) {
 			return FailBoundary(
 				Decoded.Diagnostic.Path,
+
 				Decoded.Diagnostic.Message,
+
 				Decoded.Diagnostic.Code,
 			);
 		}

@@ -1,6 +1,7 @@
 /** Mark the first and every 100th dev-log sink failure on the tracing channel. */
 
 import State from "../State.js";
+
 import _SafeError from "./_SafeError.js";
 
 declare const __DEV__: boolean | undefined;

@@ -18,6 +18,7 @@
  */
 
 import { DispatchGraph } from "../Transport/Generated/DispatchGraph.js";
+
 import type { SwallowAction, SwallowDecision, SwallowRule } from "./Type.js";
 
 /** The generated policy rows as the rule shape this engine evaluates. */
