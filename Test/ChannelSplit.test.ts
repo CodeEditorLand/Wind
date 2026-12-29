@@ -53,7 +53,7 @@ function StaticClosure(Entry: string): Set<string> {
 		const Text = fs.readFileSync(At, "utf8");
 
 		const StaticImport =
-			/(?:^|\n)\s*(?:import|export)\s+(?:type\s+)?(?:[^;\n]*?\s+from\s+)?["'](\.[^"']+)["']/g;
+			/(?:^|\n)\s*(?:import|export)\s+(?:type\s+)?(?:[^;]*?\s+from\s+)?["'](\.[^"']+)["']/g;
 
 		for (const Match of Text.matchAll(StaticImport)) {
 			const Base = path.resolve(path.dirname(At), Match[1]!);
@@ -83,7 +83,7 @@ describe("generated Channel split", () => {
 	});
 
 	it("compact constants match the full table projection", () => {
-		const Table = ChannelTable as Record<string, string>;
+		const Table = ChannelTable as unknown as Record<string, string>;
 
 		const ExpectedPrefixes = [
 			...new Set(
@@ -111,7 +111,7 @@ describe("generated Channel split", () => {
 	});
 
 	it("Channel.ts re-exports the compact module", () => {
-		const Main = ChannelModule as Record<string, unknown>;
+		const Main = ChannelModule as unknown as Record<string, unknown>;
 
 		for (const Name of [
 			"ChannelRoutePrefixes",
@@ -121,7 +121,7 @@ describe("generated Channel split", () => {
 			"CocoonExtensionHostReply",
 		] as const) {
 			expect(Main[Name], Name).toBe(
-				(ChannelConstants as Record<string, unknown>)[Name],
+				(ChannelConstants as unknown as Record<string, unknown>)[Name],
 			);
 		}
 	});

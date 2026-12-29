@@ -49,7 +49,7 @@ onto `Tauri`:
 | Dependencies      | `@codeeditorland/rest`, `@tauri-apps/api`, `typescript`                                                                                                                                                                                                                                                       |
 | Consumed by       | [`Sky`][Sky] 🌌 via `@codeeditorland/wind`; [`Mountain`][Mountain] ⛰️ serves the routed channel prefixes and the `cocoon:request` relay                                                                                                                                                                       |
 | Route manifest    | `Source/Configuration/Route.ts`, `Source/Configuration/RouteCatalog.ts` (`R1`-`R43`)                                                                                                                                                                                                                          |
-| Generated mirrors | `Source/IPC/Channel.ts`, `Source/IPC/ChannelRouteMap.ts`, `Source/IPC/ChannelStubMap.ts`, `Source/IPC/SkyEvent.ts`, `Source/IPC/Generated/ChannelEvent.ts`, `Source/Configuration/Defines.ts`, `Source/Utility/Tier.ts`, `Source/Service/Generated/IPCStat.ts`, `Source/Transport/Generated/DispatchGraph.ts` |
+| Generated mirrors | `Source/IPC/Channel.ts`, `Source/IPC/Channel.Constants.ts`, `Source/IPC/Channel.Table.ts`, `Source/IPC/ChannelRouteMap.ts`, `Source/IPC/ChannelStubMap.ts`, `Source/IPC/SkyEvent.ts`, `Source/IPC/Generated/ChannelEvent.ts`, `Source/Configuration/Defines.ts`, `Source/Utility/Tier.ts`, `Source/Service/Generated/IPCStat.ts`, `Source/Transport/Generated/DispatchGraph.ts` |
 
 ---
 
@@ -156,6 +156,8 @@ graph TB
 | `Source/Service/OfflineCache.ts`                                           | `__INCREMENT__` cache naming and service-worker registration                                                                                                     |
 | `Source/Service/DisposableLeakTracker.ts`                                  | Dev-only `__TRACK_DISPOSABLES__` tracker                                                                                                                         |
 | `Source/IPC/Channel.ts`                                                    | Generated channel registry                                                                                                                                       |
+| `Source/IPC/Channel.Constants.ts`                                          | Generated compact startup projection (route prefixes and startup channels)                                                                                       |
+| `Source/IPC/Channel.Table.ts`                                              | Generated lazy full channel row table (re-exported by `Channel.ts`)                                                                                              |
 | `Source/IPC/ChannelRoute.ts`                                               | `ResolveRoute` channel id → wire prefix                                                                                                                          |
 | `Source/IPC/ChannelRouteMap.ts`                                            | Generated aliases, predicate prefixes and `ChannelRouteTier`                                                                                                     |
 | `Source/IPC/ChannelStub.ts`                                                | `StubChannels` hydration and warn-once table                                                                                                                     |
@@ -333,9 +335,12 @@ flush.
 
 ## Channel Routing 🧭
 
-Channel ids come from the generated `Source/IPC/Channel.ts` registry (the
-`TypeScript` mirror of [`Common`][Common] 🧑🏻‍🏭's channel registry); aliases and
-predicate prefixes come from the generated `Source/IPC/ChannelRouteMap.ts`,
+Channel ids come from the generated `Source/IPC/Channel.Table.ts` registry
+re-exported by `Source/IPC/Channel.ts` (the `TypeScript` mirror of
+[`Common`][Common] 🧑🏻‍🏭's channel registry); the compact
+`Source/IPC/Channel.Constants.ts` projection carries startup route prefixes and
+channels; aliases and predicate prefixes come from the generated
+`Source/IPC/ChannelRouteMap.ts`,
 which also carries `ChannelRouteTier` (the route prefix → tier capability table
 projected from [`Common`][Common] 🧑🏻‍🏭's `Route::Tier`). No route is authored in
 [Wind][Wind] 🍃.
@@ -405,6 +410,7 @@ catalog).
   `Test/RouteFamilies.test.ts` proves the ids are unique and complete.
 - Generated mirrors [Wind][Wind] 🍃 tracks under `Source/` are checked by
   `Maintain Codegen <Operation> --Check`: `Source/IPC/Channel.ts`,
+  `Source/IPC/Channel.Constants.ts`, `Source/IPC/Channel.Table.ts`,
   `Source/IPC/ChannelRouteMap.ts`, `Source/IPC/ChannelStubMap.ts`,
   `Source/IPC/SkyEvent.ts`, `Source/IPC/Generated/ChannelEvent.ts`,
   `Source/Configuration/Defines.ts`, `Source/Utility/Tier.ts`,

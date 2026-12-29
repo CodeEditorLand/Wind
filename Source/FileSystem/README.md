@@ -43,7 +43,7 @@ Native File System
 
 The service invokes these [Mountain][Mountain] ⛰️ IPC commands. Channel names
 come from `Element/Common/Configuration/Source/Workbench/IPC/Channel.rs`,
-mirrored by `Element/Wind/Source/IPC/Channel.ts`. [Mountain][Mountain] ⛰️
+mirrored by `Element/Wind/Source/IPC/Channel.Table.ts` (re-exported by `Channel.ts`). [Mountain][Mountain] ⛰️
 handles them under
 `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Native/FileSystem/`.
 
@@ -225,7 +225,7 @@ workbench then uses the provider for file operations.
 ## Related Documentation
 
 - [Mountain IPC Handlers](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/IPC/WindServiceHandlers/FileSystem)
-- [Wind IPC Service](https://github.com/CodeEditorLand/Wind/tree/Current/Source/IPC/Channel.ts)
+- [Wind IPC Service](https://github.com/CodeEditorLand/Wind/tree/Current/Source/IPC/Channel.Table.ts)
 - [Sky Browser Workbench](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Service/TauriMainProcessService.ts)
 
 ---

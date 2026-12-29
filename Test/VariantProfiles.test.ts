@@ -8,7 +8,7 @@
  * - `ProfileRoutes covers the nine named profiles and their siblings`: the
  *   Server R2, Static R4, IPC R5, Electron R7, Worker R10, Remote R12,
  *   Embedded R30, Minimal R31 and Headless R33 profiles plus the
- *   production/release siblings map to their Maintain/Water route ids, and
+ *   production/release siblings map to their Maintain route ids, and
  *   every mapped profile resolves with that `Name` and `ValidateRoute` empty.
  * - `profile surfaces select their renderer family`: each profile's
  *   `SelectTransport`/`RendererPlan` reports the route family bridge

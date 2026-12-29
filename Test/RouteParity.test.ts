@@ -1,48 +1,54 @@
 /**
- * # Wind/Test/RouteParity.test.ts: parity gate between Wind's Route manifest, Water Routes.json and Mountain Route.rs.
+ * # Wind/Test/RouteParity.test.ts: parity gate between Wind's Route manifest,
+ * Common Domain/Route tables and Mountain route vocabulary.
  *
  * @module Test/RouteParity
  *
  * ## Contract
  *
- * - `profiles cover Water, Mountain and land-config`: every `Profile/<name>` row
- *   in `Water/Target/Routes.json` (39), every `PROFILES` row in the Common-owned
- *   `Domain/Route/Profiles.rs` (39, re-exported by Mountain's `Route::Table`)
- *   and every profile in `Land/.vscode/land-config.json` (9) exists in Wind's
- *   `Profiles`; Wind's extras (`release-server`, `release-sidecar`,
+ * - `profiles cover Common Domain/Route and land-config`: every profile row
+ *   in the Common-owned `Domain/Route/Profiles.rs` (39, re-exported by
+ *   Mountain's `Route::Table`) and every profile in
+ *   `Land/.vscode/land-config.json` (9) exists in Wind's `Profiles`; every
+ *   Common profile's preset target exists in Common `PRESETS` and Wind's
+ *   `RoutePresets`; Wind's extras (`release-server`, `release-sidecar`,
  *   `release-minimal`) are preserved, never discarded.
- * - `overlays cover Water, Mountain and the overlay files`: every
- *   `Overlay/<name>` row in `Water/Target/Routes.json` (13), every `OVERLAYS`
+ * - `overlays cover Common Domain/Route and the overlay files`: every overlay
  *   row in Common's `Domain/Route/Overlays.rs` (13, re-exported by Mountain)
  *   and every `.env.Land.*` file in `Land` (excluding `.Sample`) exists in
- *   Wind's `Overlays`; Wind's
- *   `Production.*` sibling overlays are preserved.
- * - `the 23 Mountain preset shapes match Wind RoutePresets`: for each
- *   `PRESETS` row in Common's `Domain/Route/Presets.rs` (23, re-exported by
- *   Mountain), `RoutePresets[name]` has the identical
- *   `Shell`/`Workbench`/`ExtensionHost`/`Transport`/`Compile`; Wind's extras
+ *   Wind's `Overlays`; every overlay that implies a preset (`Some(preset)`)
+ *   resolves to a Wind `RoutePresets` entry; Wind's `Production.*` sibling
+ *   overlays are preserved.
+ * - `the 23 Common preset shapes match Wind RoutePresets`: for each `PRESETS`
+ *   row in Common's `Domain/Route/Presets.rs` (23, re-exported by Mountain),
+ *   `RoutePresets[name]` has the identical
+ *   `Shell`/`Workbench`/`ExtensionHost`/`Transport`/`Compile`, resolves
+ *   through `ResolveRoute` and passes `ValidateRoute`; Wind's extras
  *   `Legacy` and `Offline` are preserved.
- * - `RouteCatalog R1-R43 mirrors Water Routes.json`: the 43 route ids and
- *   shapes (`Shell`/`Workbench`/`ExtensionHost`/`Transport`/`Compile`) equal
- *   the Water `Route/<id>` rows; R17 is the only invalid route (refused naming
- *   the field) and every other catalog entry passes `ValidateRoute`.
- * - `built Target/Configuration/Route.js and RouteCatalog.js match the source`:
+ * - `transport vocabulary and validation mirror Mountain Route`: reads
+ *   Mountain `Route/Dimension/Transport/As_Str.rs` and
+ *   `Route/Resolution/Validate.rs` for the transport spellings Wind mirrors
+ *   (`ServerWS`, `TauriIPC`, `TauriChannel`, `TauriEvents`,
+ *   `WebSocketDirect`, `VinegRPC`, `VinegRPCWeb`, `ElectronIPC`, `None`)
+ *   and the shared invariant fields; representative `ValidateRoute` and
+ *   `SelectTransport` assertions over Wind's presets and `RouteCatalog` pin
+ *   the mirrored rules (including R17's refused server shape).
+ * - `built Target/Configuration Route.js and RouteCatalog.js match the source`:
  *   the tables Sky binds to (`@codeeditorland/wind/Target/Configuration/...`)
  *   export the same `Profiles`/`Overlays`/`RoutePresets` keys and the same 43
  *   `RouteCatalog` shapes as the source modules.
- * - `every generated Water combination passes ValidateRoute`: all 120 valid
- *   combinations validate, only `VinegRPC`/`VinegRPCWeb` select
- *   `gRPCChannelClient`, and `LegacyEvents` is true only for the legacy `Sky`
- *   workbench on a Tauri channel transport (`SelectTransport`'s contract);
- *   every other combination retires the legacy bridge.
  * - `MUST` fail on any violation; no silent skip.
  *
  * ## Limits
  *
  * - Reads the repository tree and the built `Target/Configuration` modules; it
- *   does not regenerate `Water/Target/Routes.json` (Water owns it).
- * - The gate reads Water's `Routes.json` when present and requires Wind to
- *   cover both Water and Mountain's 39 profiles.
+ *   does not regenerate any route table.
+ * - Does not read the retired Water-generated `Generated/Water/Route.rs`
+ *   combination grid or the deleted `Water/Target/Routes.json` ledger;
+ *   `Common::Domain::Route` presets/profiles/overlays and Mountain
+ *   `Route/Resolution/Validate.rs` are the route owners, and the `R1`-`R43`
+ *   catalog stays Wind's own `RouteCatalog` (gated by
+ *   `Test/RouteFamilies.test.ts`).
  */
 
 import fs from "node:fs";
@@ -56,6 +62,7 @@ import { describe, expect, it } from "vitest";
 import {
 	Overlays,
 	Profiles,
+	ResolveRoute,
 	RoutePresets,
 	SelectTransport,
 	ValidateRoute,
@@ -78,7 +85,12 @@ const CommonRouteTable = (Name: string): string =>
 		`Common/Configuration/Source/Domain/Route/${Name}.rs`,
 	);
 
-const WaterRoutes = path.join(Element, "Water/Target/Routes.json");
+const MountainRouteSource = (Relative: string): string =>
+	path.join(
+		Element,
+
+		`Mountain/Configuration/Source/Route/${Relative}`,
+	);
 
 const LandConfig = path.join(Land, ".vscode/land-config.json");
 
@@ -135,28 +147,6 @@ function Table(Source: string, Name: string): string[][] {
 	);
 }
 
-interface WaterRow {
-	readonly ID: string;
-
-	readonly Kind: string;
-
-	readonly Shell: string;
-
-	readonly Workbench: string;
-
-	readonly ExtensionHost: string;
-
-	readonly Transport: string;
-
-	readonly Compile: string;
-
-	readonly Status: string;
-}
-
-function Water(): WaterRow[] {
-	return JSON.parse(fs.readFileSync(WaterRoutes, "utf8")).rows as WaterRow[];
-}
-
 function ShapeOf(Entry: {
 	readonly Shell?: string;
 
@@ -182,16 +172,20 @@ function ShapeOf(Entry: {
 }
 
 describe("Wind Route parity", () => {
-	it("profiles cover Water, Mountain and land-config", () => {
-		const Mountain = Table(
+	it("profiles cover Common Domain/Route and land-config", () => {
+		const CommonProfiles = Table(
 			fs.readFileSync(CommonRouteTable("Profiles"), "utf8"),
 
 			"Const",
 		);
 
-		const WaterNames = Water()
-			.filter((Row) => Row.Kind === "Profile")
-			.map((Row) => Row.ID.replace(/^Profile\//, ""));
+		const CommonPresets = Table(
+			fs.readFileSync(CommonRouteTable("Presets"), "utf8"),
+
+			"Const",
+		);
+
+		const PresetNames = new Set(CommonPresets.map((Row) => Row[0]!));
 
 		const Config = fs.readFileSync(LandConfig, "utf8");
 
@@ -203,9 +197,9 @@ describe("Wind Route parity", () => {
 			).matchAll(/^		"([^"]+)": \{/gm),
 		).map((Match) => Match[1]!);
 
-		expect(Mountain.length, "Mountain PROFILES").toBe(39);
+		expect(CommonProfiles.length, "Common PROFILES").toBe(39);
 
-		expect(WaterNames.length, "Water profiles").toBe(39);
+		expect(CommonPresets.length, "Common PRESETS").toBe(23);
 
 		expect(
 			ConfigNames.length,
@@ -213,12 +207,24 @@ describe("Wind Route parity", () => {
 			"land-config profiles",
 		).toBeGreaterThanOrEqual(9);
 
-		for (const Name of [
-			...Mountain.map((Row) => Row[0]!),
-			...WaterNames,
-			...ConfigNames,
-		]) {
-			expect(Profiles[Name], `profile ${Name}`).toBeDefined();
+		for (const [Name, Preset] of CommonProfiles) {
+			expect(Profiles[Name!], `profile ${Name}`).toBeDefined();
+
+			expect(
+				PresetNames.has(Preset!),
+
+				`profile ${Name} preset ${Preset}`,
+			).toBe(true);
+
+			expect(RoutePresets[Preset!], `preset ${Preset}`).toBeDefined();
+		}
+
+		for (const Name of ConfigNames) {
+			expect(
+				Profiles[Name],
+
+				`land-config profile ${Name}`,
+			).toBeDefined();
 		}
 
 		for (const Extra of [
@@ -232,16 +238,12 @@ describe("Wind Route parity", () => {
 		}
 	});
 
-	it("overlays cover Water, Mountain and the overlay files", () => {
-		const Mountain = Table(
+	it("overlays cover Common Domain/Route and the overlay files", () => {
+		const CommonOverlays = Table(
 			fs.readFileSync(CommonRouteTable("Overlays"), "utf8"),
 
 			"Const",
 		);
-
-		const WaterNames = Water()
-			.filter((Row) => Row.Kind === "Overlay")
-			.map((Row) => Row.ID.replace(/^Overlay\//, ""));
 
 		const DiskNames = fs
 			.readdirSync(Land)
@@ -251,16 +253,22 @@ describe("Wind Route parity", () => {
 			)
 			.map((Name) => Name.replace(/^\.env\.Land\./, ""));
 
-		expect(Mountain.length, "Mountain OVERLAYS").toBe(13);
+		expect(CommonOverlays.length, "Common OVERLAYS").toBe(13);
 
-		expect(WaterNames.length, "Water overlays").toBeGreaterThanOrEqual(13);
+		for (const [Name, Preset] of CommonOverlays) {
+			expect(Overlays[Name!], `overlay ${Name}`).toBeDefined();
 
-		for (const Name of [
-			...Mountain.map((Row) => Row[0]!),
-			...WaterNames,
-			...DiskNames,
-		]) {
-			expect(Overlays[Name], `overlay ${Name}`).toBeDefined();
+			if (Preset !== undefined) {
+				expect(
+					RoutePresets[Preset],
+
+					`overlay ${Name} preset ${Preset}`,
+				).toBeDefined();
+			}
+		}
+
+		for (const Name of DiskNames) {
+			expect(Overlays[Name], `disk overlay ${Name}`).toBeDefined();
 		}
 
 		for (const Sibling of [
@@ -280,14 +288,14 @@ describe("Wind Route parity", () => {
 		}
 	});
 
-	it("the 23 Mountain preset shapes match Wind RoutePresets", () => {
-		const Mountain = Table(
+	it("the 23 Common preset shapes match Wind RoutePresets", () => {
+		const CommonPresets = Table(
 			fs.readFileSync(CommonRouteTable("Presets"), "utf8"),
 
 			"Const",
 		);
 
-		expect(Mountain.length, "Mountain PRESETS").toBe(23);
+		expect(CommonPresets.length, "Common PRESETS").toBe(23);
 
 		for (const [
 			Name,
@@ -301,7 +309,7 @@ describe("Wind Route parity", () => {
 			Transport,
 
 			Compile,
-		] of Mountain) {
+		] of CommonPresets) {
 			const Preset = RoutePresets[Name!];
 
 			expect(Preset, `preset ${Name}`).toBeDefined();
@@ -317,6 +325,12 @@ describe("Wind Route parity", () => {
 
 				Workbench,
 			});
+
+			expect(
+				ValidateRoute(ResolveRoute({ LandRoute: Name! })),
+
+				`preset ${Name}`,
+			).toEqual([]);
 		}
 
 		for (const Extra of ["Legacy", "Offline", "IPC"]) {
@@ -326,42 +340,274 @@ describe("Wind Route parity", () => {
 		expect(RoutePresets["Offline"]?.Axes?.Offline).toBe(true);
 	});
 
-	it("RouteCatalog R1-R43 mirrors Water Routes.json", () => {
-		const Routes = Water().filter((Row) => Row.Kind === "Route");
+	it("transport vocabulary and validation mirror Mountain Route", () => {
+		const AsStr = fs.readFileSync(
+			MountainRouteSource("Dimension/Transport/As_Str.rs"),
 
-		expect(Routes.length, "Water routes").toBe(43);
-
-		expect(Object.keys(RouteCatalog).sort()).toEqual(
-			Routes.map((Row) => Row.ID).sort(),
+			"utf8",
 		);
 
-		for (const Row of Routes) {
-			const Entry = RouteCatalog[Row.ID]!;
+		const Validate = fs.readFileSync(
+			MountainRouteSource("Resolution/Validate.rs"),
 
-			expect(ShapeOf(Entry.Shape), Row.ID).toEqual({
-				Compile: Row.Compile,
+			"utf8",
+		);
 
-				ExtensionHost: Row.ExtensionHost,
+		for (const Transport of [
+			"ServerWS",
 
-				Shell: Row.Shell,
+			"TauriIPC",
 
-				Transport: Row.Transport,
+			"TauriChannel",
 
-				Workbench: Row.Workbench,
-			});
+			"TauriEvents",
 
-			const Errors = ValidateRoute(Entry.Shape);
+			"WebSocketDirect",
 
-			if (Row.Status === "Invalid") {
-				expect(Row.ID, "invalid route").toBe("R17");
+			"VinegRPC",
 
-				expect(Errors).toContain(
-					"Workbench=Server requires Transport=ServerWS (got TauriIPC)",
-				);
-			} else {
-				expect(Errors, Row.ID).toEqual([]);
-			}
+			"VinegRPCWeb",
+
+			"ElectronIPC",
+
+			"None",
+		]) {
+			expect(AsStr, Transport).toContain(`"${Transport}"`);
 		}
+
+		for (const Field of [
+			"Workbench::Enum::Enum::Server",
+
+			"Workbench::Enum::Enum::RemoteWeb",
+
+			"Workbench::Enum::Enum::None",
+
+			"Shell::Enum::Enum::Electron",
+
+			"Transport::Enum::Enum::ServerWS",
+
+			"Transport::Enum::Enum::TauriEvents",
+
+			"Transport::Enum::Enum::VinegRPCWeb",
+
+			"Transport::Enum::Enum::WebSocketDirect",
+
+			"Transport::Enum::Enum::ElectronIPC",
+		]) {
+			expect(Validate, Field).toContain(Field);
+		}
+
+		for (const Preset of [
+			"Server",
+
+			"ServerBrowser",
+
+			"ServerNode",
+
+			"Remote",
+
+			"Static",
+
+			"IPC",
+
+			"Sky",
+
+			"Legacy",
+
+			"Minimal",
+
+			"Headless",
+
+			"HeadlessWorker",
+
+			"Grove",
+
+			"GroveWeb",
+
+			"VinegRPC",
+
+			"VinegRPCWeb",
+
+			"Electron",
+
+			"Offline",
+		]) {
+			expect(
+				ValidateRoute(ResolveRoute({ LandRoute: Preset })),
+
+				Preset,
+			).toEqual([]);
+		}
+
+		const Server = ResolveRoute({ LandRoute: "Server" });
+
+		const Static = ResolveRoute({ LandRoute: "Static" });
+
+		const Sky = ResolveRoute({ LandRoute: "Sky" });
+
+		const Legacy = ResolveRoute({ LandRoute: "Legacy" });
+
+		expect(
+			ValidateRoute({ ...Server, Transport: "TauriIPC" }),
+
+			"R17 server transport",
+		).toEqual([
+			"Workbench=Server requires Transport=ServerWS (got TauriIPC)",
+		]);
+
+		expect(ValidateRoute(RouteCatalog["R17"]!.Shape), "R17").toEqual([
+			"Workbench=Server requires Transport=ServerWS (got TauriIPC)",
+		]);
+
+		expect(
+			ValidateRoute({ ...Static, Shell: "Browser" }),
+
+			"TauriIPC shell",
+		).toEqual(["Transport=TauriIPC requires Shell=Tauri (got Browser)"]);
+
+		expect(
+			ValidateRoute({
+				...ResolveRoute({ LandRoute: "Electron" }),
+
+				Transport: "None",
+			}),
+
+			"Electron shell",
+		).toEqual(["Shell=Electron requires Transport=ElectronIPC (got None)"]);
+
+		expect(
+			ValidateRoute({ ...Static, Compile: ["Static", "ExtensionHost"] }),
+
+			"ExtensionHost=None compile",
+		).toEqual([
+			"ExtensionHost=None forbids Compile including ExtensionHost or ExtensionHostWorker",
+		]);
+
+		expect(
+			ValidateRoute({ ...Server, Compile: ["Static"] }),
+
+			"Server compile",
+		).toEqual(["Workbench=Server requires Compile including Server"]);
+
+		expect(
+			ValidateRoute({ ...Static, Transport: "ServerWS" }),
+
+			"ServerWS workbench",
+		).toEqual([
+			"Transport=ServerWS requires Workbench=Server|RemoteWeb (got Static)",
+		]);
+
+		expect(
+			ValidateRoute({
+				...Server,
+
+				Axes: {
+					Hosts: "Single",
+
+					Offline: true,
+
+					Windows: "Single",
+
+					Workspace: "Single",
+				},
+			}),
+
+			"Offline server",
+		).toEqual([
+			"Axes.Offline requires Shell=Browser|Tauri and Workbench=Bundled|Static (got Shell=Tauri, Workbench=Server)",
+		]);
+
+		expect(SelectTransport(Sky), "Sky").toEqual({
+			LegacyEvents: true,
+
+			MainProcessService: "TauriMainProcessService",
+
+			Renderer: "TauriChannel",
+		});
+
+		expect(SelectTransport(Static), "Static").toEqual({
+			LegacyEvents: false,
+
+			MainProcessService: "TauriChannelClient",
+
+			Renderer: "TauriChannel",
+		});
+
+		expect(SelectTransport(Legacy), "Legacy").toEqual({
+			LegacyEvents: true,
+
+			MainProcessService: "TauriMainProcessService",
+
+			Renderer: "TauriEvents",
+		});
+
+		expect(SelectTransport(Server), "Server").toEqual({
+			LegacyEvents: false,
+
+			MainProcessService: "None",
+
+			Renderer: "ServerWS",
+		});
+
+		expect(
+			SelectTransport(ResolveRoute({ LandRoute: "GroveWeb" })),
+
+			"GroveWeb",
+		).toEqual({
+			LegacyEvents: false,
+
+			MainProcessService: "None",
+
+			Renderer: "WebSocketDirect",
+		});
+
+		expect(
+			SelectTransport(ResolveRoute({ LandRoute: "VinegRPC" })),
+
+			"VinegRPC",
+		).toEqual({
+			LegacyEvents: false,
+
+			MainProcessService: "gRPCChannelClient",
+
+			Renderer: "VinegRPC",
+		});
+
+		expect(
+			SelectTransport(ResolveRoute({ LandRoute: "VinegRPCWeb" })),
+
+			"VinegRPCWeb",
+		).toEqual({
+			LegacyEvents: false,
+
+			MainProcessService: "gRPCChannelClient",
+
+			Renderer: "VinegRPCWeb",
+		});
+
+		expect(
+			SelectTransport(ResolveRoute({ LandRoute: "Electron" })),
+
+			"Electron",
+		).toEqual({
+			LegacyEvents: false,
+
+			MainProcessService: "None",
+
+			Renderer: "ElectronIPC",
+		});
+
+		expect(
+			SelectTransport(ResolveRoute({ LandRoute: "Offline" })),
+
+			"Offline",
+		).toEqual({
+			LegacyEvents: false,
+
+			MainProcessService: "None",
+
+			Renderer: "None",
+		});
 	});
 
 	it("built Target/Configuration Route.js and RouteCatalog.js match the source", async () => {
@@ -399,87 +645,5 @@ describe("Wind Route parity", () => {
 				ShapeOf(RouteCatalog[ID]!.Shape),
 			);
 		}
-	});
-
-	it("every generated Water combination passes ValidateRoute", () => {
-		const Blocks = fs
-			.readFileSync(
-				path.join(
-					Element,
-
-					"Mountain/Configuration/Generated/Water/Route.rs",
-				),
-
-				"utf8",
-			)
-			.split("\n    Row {")
-			.slice(1)
-			.map((Block) => Block.split("},")[0]!);
-
-		const Field = (Block: string, Name: string): string =>
-			new RegExp(`${Name}: "([^"]*)"`).exec(Block)?.[1] ?? "";
-
-		let Seen = 0;
-
-		let Web = 0;
-
-		for (const Block of Blocks) {
-			if (Field(Block, "Kind") !== "Combination") continue;
-
-			Seen += 1;
-
-			const Transport = Field(Block, "Transport");
-
-			const Workbench = Field(Block, "Workbench");
-
-			if (Transport === "VinegRPCWeb") Web += 1;
-
-			const Shape = {
-				Compile: Field(Block, "Compile")
-					.split(",")
-					.filter(Boolean) as any,
-
-				ExtensionHost: Field(Block, "ExtensionHost") as any,
-
-				Shell: Field(Block, "Shell") as any,
-
-				Transport: Transport as any,
-
-				Workbench: Field(Block, "Workbench") as any,
-			};
-
-			expect(ValidateRoute(Shape), Field(Block, "ID")).toEqual([]);
-
-			const Selection = SelectTransport(Shape as any);
-
-			const gRPC =
-				Transport === "VinegRPC" || Transport === "VinegRPCWeb";
-
-			const Legacy =
-				Workbench === "Sky" &&
-				(Transport === "TauriIPC" ||
-					Transport === "TauriChannel" ||
-					Transport === "TauriEvents");
-
-			expect(Selection.LegacyEvents, Field(Block, "ID")).toBe(Legacy);
-
-			if (gRPC) {
-				expect(Selection.MainProcessService, Field(Block, "ID")).toBe(
-					"gRPCChannelClient",
-				);
-
-				expect(Selection.Renderer, Field(Block, "ID")).toBe(Transport);
-			} else {
-				expect(
-					Selection.MainProcessService,
-
-					Field(Block, "ID"),
-				).not.toBe("gRPCChannelClient");
-			}
-		}
-
-		expect(Seen).toBe(120);
-
-		expect(Web).toBe(24);
 	});
 });

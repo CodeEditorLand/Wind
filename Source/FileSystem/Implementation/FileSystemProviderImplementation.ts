@@ -70,7 +70,7 @@ const ParseURI = (Value: string): URI => URI.parse(Value);
 // ============================================================================
 
 // Mountain IPC command names for file system operations come from
-// `MountainCommands.ts`, which reads the generated `IPC/Channel.ts` mirror.
+// `MountainCommands.ts`, which reads the generated `IPC/Channel.Table.ts` mirror.
 
 // ============================================================================
 // Utility Functions

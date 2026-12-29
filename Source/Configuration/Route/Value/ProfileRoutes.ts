@@ -2,7 +2,7 @@
  * Route id each non-debug-mountain build profile resolves to (Maintain
  * `Build::Route` / `Build-Matrix-Routes` mapping). `ResolveRoute` uses it for
  * the route `Name` when the profile is selected without an explicit
- * `LandRoute`, so Wind reports the same route id as Maintain/Water for every
+ * `LandRoute`, so Wind reports the same route id as Maintain for every
  * variant profile.
  */
 

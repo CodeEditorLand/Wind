@@ -102,7 +102,7 @@ describe("Wind R1-R43 route families", () => {
 
 			const Axes = { ...DefaultAxes, ...(Entry.Axes ?? {}) };
 
-			// R17 is the one route Water Routes.json marks Invalid
+			// R17 is the one catalog route with an invalid shape
 			// (`Workbench=Server` with `Transport=TauriIPC`); it is preserved and
 			// must be refused naming the field.
 			if (ID === "R17") {
