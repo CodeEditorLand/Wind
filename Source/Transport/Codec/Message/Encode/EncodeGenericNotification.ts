@@ -1,17 +1,17 @@
-/** Encode `Vine.GenericNotification`. */
-
-import Concat from "../../Support/Concat.js";
+/** Encode `Vine.GenericNotification` in one write pass. */
 
 import EncodeText from "../../Support/EncodeText.js";
 
-import LengthField from "../../Support/LengthField.js";
+import Writer from "../../Support/Writer.js";
 
 import type GenericNotification from "../Type/GenericNotification.js";
 
 export default (Notification: GenericNotification): Uint8Array => {
-	return Concat([
-		LengthField(1, EncodeText(Notification.Method)),
+	const Out = new Writer();
 
-		LengthField(2, Notification.Parameter),
-	]);
+	Out.WriteLengthField(1, EncodeText(Notification.Method));
+
+	Out.WriteLengthField(2, Notification.Parameter);
+
+	return Out.Finish();
 };

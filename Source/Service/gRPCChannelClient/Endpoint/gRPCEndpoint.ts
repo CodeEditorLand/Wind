@@ -1,6 +1,6 @@
 /** Resolve the RendererService endpoint (`http(s)://host:port`). */
 
-import { MountainGRPC_DefaultPort } from "@codeeditorland/common/Generated/Endpoint.js";
+import { MountaingRPC_DefaultPort } from "@codeeditorland/common/Generated/Endpoint.js";
 
 import EnvValue from "./EnvValue.js";
 
@@ -25,7 +25,7 @@ export default (): string => {
 	const Host = EnvValue("MOUNTAIN_GRPC_HOST") ?? "127.0.0.1";
 
 	const Port =
-		EnvValue("MOUNTAIN_GRPC_PORT") ?? String(MountainGRPC_DefaultPort);
+		EnvValue("MOUNTAIN_GRPC_PORT") ?? String(MountaingRPC_DefaultPort);
 
 	return `http://${Host.includes(":") && !Host.startsWith("[") ? `[${Host}]` : Host}:${Port}`;
 };

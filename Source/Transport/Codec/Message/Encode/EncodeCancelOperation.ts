@@ -1,9 +1,13 @@
-/** Encode `Vine.CancelOperationRequest`. */
+/** Encode `Vine.CancelOperationRequest` in one write pass. */
 
-import VarintField from "../../Support/VarintField.js";
+import Writer from "../../Support/Writer.js";
 
 import type CancelOperationRequest from "../Type/CancelOperationRequest.js";
 
 export default (Request: CancelOperationRequest): Uint8Array => {
-	return VarintField(1, Request.RequestIdentifierToCancel);
+	const Out = new Writer(12);
+
+	Out.WriteVarintField(1, Request.RequestIdentifierToCancel);
+
+	return Out.Finish();
 };

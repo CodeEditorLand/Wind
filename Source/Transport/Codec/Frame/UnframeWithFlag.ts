@@ -1,32 +1,31 @@
 /** Extract the first frame (flag + body) from a gRPC frame stream. */
 
 import {
-	GRPC_FRAME_HEADER_BYTES,
-	GRPC_FRAME_LENGTH_OFFSET,
+	gRPC_FRAME_HEADER_BYTES,
+	gRPC_FRAME_LENGTH_OFFSET,
 } from "@codeeditorland/common/Generated/TransportPolicy.js";
 
 import type FramedMessage from "./FramedMessage.js";
 
 export default (Bytes: Uint8Array): FramedMessage | undefined => {
-	if (Bytes.length < GRPC_FRAME_HEADER_BYTES) return undefined;
+	if (Bytes.length < gRPC_FRAME_HEADER_BYTES) return undefined;
 
 	const Flag = Bytes[0]!;
 
-	const Length = new DataView(
-		Bytes.buffer,
+	const Length =
+		((Bytes[gRPC_FRAME_LENGTH_OFFSET]! << 24) |
+			(Bytes[gRPC_FRAME_LENGTH_OFFSET + 1]! << 16) |
+			(Bytes[gRPC_FRAME_LENGTH_OFFSET + 2]! << 8) |
+			Bytes[gRPC_FRAME_LENGTH_OFFSET + 3]!) >>>
+		0;
 
-		Bytes.byteOffset,
-
-		Bytes.byteLength,
-	).getUint32(GRPC_FRAME_LENGTH_OFFSET, false);
-
-	if (Bytes.length < GRPC_FRAME_HEADER_BYTES + Length) return undefined;
+	if (Bytes.length < gRPC_FRAME_HEADER_BYTES + Length) return undefined;
 
 	return {
 		Body: Bytes.subarray(
-			GRPC_FRAME_HEADER_BYTES,
+			gRPC_FRAME_HEADER_BYTES,
 
-			GRPC_FRAME_HEADER_BYTES + Length,
+			gRPC_FRAME_HEADER_BYTES + Length,
 		),
 
 		Flag,

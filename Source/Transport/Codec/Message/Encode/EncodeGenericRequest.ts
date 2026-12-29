@@ -1,21 +1,19 @@
-/** Encode `Vine.GenericRequest`. */
-
-import Concat from "../../Support/Concat.js";
+/** Encode `Vine.GenericRequest` in one write pass. */
 
 import EncodeText from "../../Support/EncodeText.js";
 
-import LengthField from "../../Support/LengthField.js";
-
-import VarintField from "../../Support/VarintField.js";
+import Writer from "../../Support/Writer.js";
 
 import type GenericRequest from "../Type/GenericRequest.js";
 
 export default (Request: GenericRequest): Uint8Array => {
-	return Concat([
-		VarintField(1, Request.RequestIdentifier),
+	const Out = new Writer();
 
-		LengthField(2, EncodeText(Request.Method)),
+	Out.WriteVarintField(1, Request.RequestIdentifier);
 
-		LengthField(3, Request.Parameter),
-	]);
+	Out.WriteLengthField(2, EncodeText(Request.Method));
+
+	Out.WriteLengthField(3, Request.Parameter);
+
+	return Out.Finish();
 };

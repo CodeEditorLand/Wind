@@ -5,6 +5,16 @@ export default (
 
 	Offset: number,
 ): [bigint, number] => {
+	const First = Bytes[Offset];
+
+	if (First === undefined) {
+		throw new Error("Codec:Decode:truncated_varint");
+	}
+
+	// Every field tag and most lengths/identifiers fit one byte; skip the
+	// BigInt accumulation for them.
+	if (First < 0x80) return [BigInt(First), Offset + 1];
+
 	let Result = 0n;
 
 	let Shift = 0n;

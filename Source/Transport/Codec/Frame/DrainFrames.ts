@@ -1,8 +1,8 @@
 /** Split every complete frame from a stream buffer into messages, trailers and end-stream frames. */
 
 import {
-	GRPC_FRAME_HEADER_BYTES,
-	GRPC_FRAME_LENGTH_OFFSET,
+	gRPC_FRAME_HEADER_BYTES,
+	gRPC_FRAME_LENGTH_OFFSET,
 } from "@codeeditorland/common/Generated/TransportPolicy.js";
 
 import gRPCFrameFlag from "../Status/gRPCFrameFlag.js";
@@ -18,32 +18,29 @@ export default (Source: Uint8Array): DrainedFrames => {
 
 	let Offset = 0;
 
-	while (Source.length - Offset >= GRPC_FRAME_HEADER_BYTES) {
-		const View = new DataView(
-			Source.buffer,
-
-			Source.byteOffset + Offset,
-
-			Source.byteLength - Offset,
-		);
-
+	while (Source.length - Offset >= gRPC_FRAME_HEADER_BYTES) {
 		const Flag = Source[Offset]!;
 
-		const Length = View.getUint32(GRPC_FRAME_LENGTH_OFFSET, false);
+		const Length =
+			((Source[Offset + gRPC_FRAME_LENGTH_OFFSET]! << 24) |
+				(Source[Offset + gRPC_FRAME_LENGTH_OFFSET + 1]! << 16) |
+				(Source[Offset + gRPC_FRAME_LENGTH_OFFSET + 2]! << 8) |
+				Source[Offset + gRPC_FRAME_LENGTH_OFFSET + 3]!) >>>
+			0;
 
-		if (Source.length - Offset < GRPC_FRAME_HEADER_BYTES + Length) break;
+		if (Source.length - Offset < gRPC_FRAME_HEADER_BYTES + Length) break;
 
 		const Body = Source.subarray(
-			Offset + GRPC_FRAME_HEADER_BYTES,
+			Offset + gRPC_FRAME_HEADER_BYTES,
 
-			Offset + GRPC_FRAME_HEADER_BYTES + Length,
+			Offset + gRPC_FRAME_HEADER_BYTES + Length,
 		);
 
 		if (Flag === gRPCFrameFlag.Message) Messages.push(Body);
 		else if (Flag === gRPCFrameFlag.Trailers) Trailers.push(Body);
 		else if (Flag === gRPCFrameFlag.EndStream) EndStream.push(Body);
 
-		Offset += GRPC_FRAME_HEADER_BYTES + Length;
+		Offset += gRPC_FRAME_HEADER_BYTES + Length;
 	}
 
 	return {

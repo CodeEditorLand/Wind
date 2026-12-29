@@ -1,29 +1,25 @@
-/** Encode `Vine.Envelope` with exactly one payload arm (the first supplied). */
+/** Encode `Vine.Envelope` with exactly one payload arm (the first supplied) in one write pass. */
 
-import Concat from "../../Support/Concat.js";
-
-import LengthField from "../../Support/LengthField.js";
-
-import VarintField from "../../Support/VarintField.js";
+import Writer from "../../Support/Writer.js";
 
 import type Envelope from "../Type/Envelope.js";
 
 export default (Message: Envelope): Uint8Array => {
-	const Parts: Uint8Array[] = [];
+	const Out = new Writer();
 
 	if (Message.Notification !== undefined) {
-		Parts.push(LengthField(1, Message.Notification));
+		Out.WriteLengthField(1, Message.Notification);
 	} else if (Message.Request !== undefined) {
-		Parts.push(LengthField(2, Message.Request));
+		Out.WriteLengthField(2, Message.Request);
 	} else if (Message.Response !== undefined) {
-		Parts.push(LengthField(3, Message.Response));
+		Out.WriteLengthField(3, Message.Response);
 	} else if (Message.Cancel !== undefined) {
-		Parts.push(LengthField(4, Message.Cancel));
+		Out.WriteLengthField(4, Message.Cancel);
 	}
 
 	if (Message.ChannelID !== 0) {
-		Parts.push(VarintField(5, Message.ChannelID));
+		Out.WriteVarintField(5, Message.ChannelID);
 	}
 
-	return Concat(Parts);
+	return Out.Finish();
 };

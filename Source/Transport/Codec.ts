@@ -23,12 +23,16 @@
  * - Envelope arms carry the already-encoded nested message bytes (proto3
  *   embeds a length-delimited submessage); `EncodeEnvelopeResponse` is the
  *   convenience wrapper for the `response` arm plus `ChannelID`.
+ * - Every `Encode*` message encoder appends its fields to one growable
+ *   `Writer` and copies the written bytes out once (`Support/Writer`); no
+ *   intermediate per-field arrays or concatenation copies are allocated.
  * - `Frame(Bytes, Flag?)` wraps one message in the gRPC 5-byte header
  *   (`Flag` + big-endian uint32 length); `Unframe(Bytes)` extracts the first
  *   uncompressed message (`undefined` when incomplete, throws
  *   `Codec:Frame:compressed_unsupported` for a non-zero flag);
  *   `UnframeWithFlag(Bytes)` returns `{ Flag, Body }` for callers that must
- *   distinguish flags.
+ *   distinguish flags. Frame header lengths are read and written directly from
+ *   the bytes without a `DataView` per frame.
  * - `DrainFrames(Source)` splits every complete frame from a stream buffer
  *   into `Messages` (flag 0), `Trailers` (flag `0x80`, gRPC-Web trailers) and
  *   `EndStream` (flag `0x02`, Connect end-stream), returning the unread `Rest`.

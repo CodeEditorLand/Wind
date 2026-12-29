@@ -34,6 +34,11 @@ import {
 	ProductVersion,
 } from "@codeeditorland/common/Generated/ProductIdentity.js";
 
+import {
+	FormatUTCMillis,
+	SystemClock,
+} from "@codeeditorland/common/Target/Function/Clock.js";
+
 import type { ISandboxConfiguration } from "./CreateProcess.js";
 
 import { DetectArch, DetectPlatform } from "./Platform.js";
@@ -108,7 +113,7 @@ export default (): ISandboxConfiguration => {
 
 			dataFolderName: ProductDataFolderName,
 
-			date: new Date().toISOString(),
+			date: FormatUTCMillis(SystemClock.WallMillis()),
 
 			nameLong: ProductNameLong,
 

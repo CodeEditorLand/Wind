@@ -48,6 +48,7 @@ import {
 } from "@codeeditorland/common/Generated/ProductIdentity.js";
 
 import {
+	FormatUTCMillis,
 	Sleep,
 	SystemClock,
 	type Clock,
@@ -941,7 +942,7 @@ export default async (
 
 			dataFolderName: Product.dataFolderName,
 
-			date: new Date().toISOString(),
+			date: FormatUTCMillis(SystemClock.WallMillis()),
 
 			defaultChatAgent: {
 				chatExtensionId: "vscode",

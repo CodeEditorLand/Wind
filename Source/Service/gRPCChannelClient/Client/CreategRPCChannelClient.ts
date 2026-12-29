@@ -1,6 +1,10 @@
 /** Build the RendererService client over the selected transport strategy. */
 
 import {
+	gRPC_MAX_PENDING_REQUESTS,
+} from "@codeeditorland/common/Generated/TransportPolicy.js";
+
+import {
 	DecodeEnvelope,
 	DecodeGenericNotification,
 	DecodeGenericResponse,
@@ -220,6 +224,14 @@ export default (Options: gRPCChannelClientOptions = {}): gRPCChannelClient => {
 
 		CallOptions: gRPCCallOptions = {},
 	): Promise<T> => {
+		if (Identifiers.size >= gRPC_MAX_PENDING_REQUESTS) {
+			throw new gRPCError(
+				gRPCStatus.ResourceExhausted,
+
+				`RendererService.Call ${Method} refused: ${gRPC_MAX_PENDING_REQUESTS} pending requests`,
+			);
+		}
+
 		const CorrelationID = CallOptions.CorrelationID ?? NextCorrelationID();
 
 		const RequestIdentifier = AcquireIdentifier(CorrelationID);
@@ -601,6 +613,14 @@ export default (Options: gRPCChannelClientOptions = {}): gRPCChannelClient => {
 						gRPCStatus.Canceled,
 
 						"gRPCChannelClient:stream-disposed",
+					);
+				}
+
+				if (Pending.size >= gRPC_MAX_PENDING_REQUESTS) {
+					throw new gRPCError(
+						gRPCStatus.ResourceExhausted,
+
+						`RendererService.OpenStream ${Method} refused: ${gRPC_MAX_PENDING_REQUESTS} pending requests`,
 					);
 				}
 

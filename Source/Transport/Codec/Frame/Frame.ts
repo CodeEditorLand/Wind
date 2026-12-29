@@ -1,8 +1,8 @@
 /** Wrap one message in the gRPC 5-byte length-prefixed frame. */
 
 import {
-	GRPC_FRAME_HEADER_BYTES,
-	GRPC_FRAME_LENGTH_OFFSET,
+	gRPC_FRAME_HEADER_BYTES,
+	gRPC_FRAME_LENGTH_OFFSET,
 } from "@codeeditorland/common/Generated/TransportPolicy.js";
 
 import gRPCFrameFlag from "../Status/gRPCFrameFlag.js";
@@ -12,19 +12,21 @@ export default (
 
 	Flag: number = gRPCFrameFlag.Message,
 ): Uint8Array => {
-	const Out = new Uint8Array(GRPC_FRAME_HEADER_BYTES + Bytes.length);
+	const Out = new Uint8Array(gRPC_FRAME_HEADER_BYTES + Bytes.length);
+
+	const Length = Bytes.length;
 
 	Out[0] = Flag;
 
-	new DataView(Out.buffer, Out.byteOffset, Out.byteLength).setUint32(
-		GRPC_FRAME_LENGTH_OFFSET,
+	Out[gRPC_FRAME_LENGTH_OFFSET] = (Length >>> 24) & 0xff;
 
-		Bytes.length,
+	Out[gRPC_FRAME_LENGTH_OFFSET + 1] = (Length >>> 16) & 0xff;
 
-		false,
-	);
+	Out[gRPC_FRAME_LENGTH_OFFSET + 2] = (Length >>> 8) & 0xff;
 
-	Out.set(Bytes, GRPC_FRAME_HEADER_BYTES);
+	Out[gRPC_FRAME_LENGTH_OFFSET + 3] = Length & 0xff;
+
+	Out.set(Bytes, gRPC_FRAME_HEADER_BYTES);
 
 	return Out;
 };

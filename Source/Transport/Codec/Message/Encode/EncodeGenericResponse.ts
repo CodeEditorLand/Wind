@@ -1,25 +1,21 @@
-/** Encode `Vine.GenericResponse` (the optional error arm is written when supplied). */
+/** Encode `Vine.GenericResponse` in one write pass (the optional error arm is written when supplied). */
 
-import Concat from "../../Support/Concat.js";
-
-import LengthField from "../../Support/LengthField.js";
-
-import VarintField from "../../Support/VarintField.js";
+import Writer from "../../Support/Writer.js";
 
 import type GenericResponse from "../Type/GenericResponse.js";
 
 import EncodeRPCError from "./EncodeRPCError.js";
 
 export default (Response: GenericResponse): Uint8Array => {
-	const Parts: Uint8Array[] = [
-		VarintField(1, Response.RequestIdentifier),
+	const Out = new Writer();
 
-		LengthField(2, Response.Result),
-	];
+	Out.WriteVarintField(1, Response.RequestIdentifier);
+
+	Out.WriteLengthField(2, Response.Result);
 
 	if (Response.Error !== undefined) {
-		Parts.push(LengthField(3, EncodeRPCError(Response.Error)));
+		Out.WriteLengthField(3, EncodeRPCError(Response.Error));
 	}
 
-	return Concat(Parts);
+	return Out.Finish();
 };

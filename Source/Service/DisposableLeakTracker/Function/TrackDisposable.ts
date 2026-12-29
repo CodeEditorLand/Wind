@@ -3,6 +3,11 @@
  * Returns the same value unchanged (tracking is transparent).
  */
 
+import {
+	ScheduleTimeout,
+	SystemClock,
+} from "@codeeditorland/common/Target/Function/Clock.js";
+
 import State from "../State.js";
 
 import ReportDelay from "../Value/ReportDelay.js";
@@ -28,11 +33,11 @@ export default <T extends object>(Value: T): T => {
 
 		if (Stack === null) return Value;
 
-		if (typeof setTimeout !== "function") return Value;
+		if (!SystemClock.SupportsTimers()) return Value;
 
 		State.Tracked.add(Value);
 
-		setTimeout(() => {
+		ScheduleTimeout(SystemClock, () => {
 			try {
 				if (State.Registered && State.Registered.has(Value)) return;
 

@@ -103,6 +103,12 @@ describe("ResolveDefines provider map", () => {
 		expect(Resolved["__INCREMENT__"]).toBe('"DEVELOPMENT-digest-42"');
 	});
 
+	it("derives a numeric development increment from the shared clock", () => {
+		const Resolved = ResolveDefines({ NODE_ENV: "development" });
+
+		expect(Resolved["__INCREMENT__"]).toMatch(/^"DEVELOPMENT-\d+"$/);
+	});
+
 	it("honours explicit dev/tracking overrides and TAURI_ENV_DEBUG", () => {
 		expect(
 			ResolveDefines({ NODE_ENV: "production", TAURI_ENV_DEBUG: "true" })[

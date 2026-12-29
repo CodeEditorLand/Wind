@@ -3,6 +3,8 @@
  * Tauri invoke, under `RequestWithCorrelation`.
  */
 
+import { SystemClock } from "@codeeditorland/common/Target/Function/Clock.js";
+
 import { createInterceptedInvoke } from "../../../Shim/IPCInterceptor.js";
 
 import type {
@@ -70,8 +72,7 @@ export default class Class implements MountainDispatch {
 		// already carries the same data at ns precision and is
 		// filterable via `Trace=ipc`. Failures still forward (rare,
 		// stack-trace context worth the cost).
-		const Start =
-			typeof performance !== "undefined" ? performance.now() : Date.now();
+		const Start = SystemClock.Uptime();
 
 		try {
 			return await RequestWithCorrelation<T>(
@@ -92,9 +93,7 @@ export default class Class implements MountainDispatch {
 				"tauri-invoke",
 
 				`[TauriInvoke] method=${Method} ok=false elapsed_ms=${(
-					(typeof performance !== "undefined"
-						? performance.now()
-						: Date.now()) - Start
+					SystemClock.Uptime() - Start
 				).toFixed(2)} err=${String(Error)}`,
 			);
 

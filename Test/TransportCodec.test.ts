@@ -234,6 +234,27 @@ describe("Wind shared proto3 codec", () => {
 		).toBe(8);
 	});
 
+	it("encodes proto3 fields in wire order in one pass", () => {
+		const Request = EncodeGenericRequest({
+			Method: "m",
+
+			Parameter: Uint8Array.from([0xaa]),
+
+			RequestIdentifier: 7,
+		});
+
+		expect(Array.from(Request)).toEqual([
+			0x08, 0x07, 0x12, 0x01, 0x6d, 0x1a, 0x01, 0xaa,
+		]);
+
+		const Envelope = EncodeEnvelopeRequest(Request, 5);
+
+		expect(Array.from(Envelope)).toEqual([
+			0x12, 0x08, 0x08, 0x07, 0x12, 0x01, 0x6d, 0x1a, 0x01, 0xaa,
+			0x28, 0x05,
+		]);
+	});
+
 	it("varints encode and decode 64-bit values", () => {
 		for (const Value of [0, 1, 127, 128, 300, 2 ** 40, 2 ** 52]) {
 			const [Decoded, Offset] = DecodeVarint(EncodeVarint(Value), 0);

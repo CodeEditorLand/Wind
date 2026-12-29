@@ -1,6 +1,8 @@
 /** Send one RPC and resolve with the peer's reply, or reject on timeout or send failure. */
 
 import {
+	Carrier,
+	ResolveCarrier,
 	WEB_SOCKET_ID_FIELD,
 	WEB_SOCKET_METHOD_FIELD,
 	WEB_SOCKET_PARAMETERS_FIELD,
@@ -25,6 +27,9 @@ import _ResolveTimeoutMs from "../Timer/_ResolveTimeoutMs.js";
 
 import IsAvailable from "./IsAvailable.js";
 
+/** Concurrent pending calls the WebSocket carrier accepts before refusing. */
+const MaxPending = ResolveCarrier(Carrier.WebSocket).Capacity;
+
 export default (
 	method: string,
 
@@ -41,6 +46,12 @@ export default (
 			);
 
 			Reject(new Error("MistWS: not connected"));
+
+			return;
+		}
+
+		if (State.pending.size >= MaxPending) {
+			Reject(new Error("MistWS: pending request limit reached"));
 
 			return;
 		}
