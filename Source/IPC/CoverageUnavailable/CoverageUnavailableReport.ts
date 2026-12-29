@@ -25,8 +25,8 @@ export default interface Interface {
 	/** EffectClaims domain or `unclaimed`. */
 	readonly Claim: string;
 
-	/** `<shape>:<reason>` for a Water gap, or `none`. */
-	readonly WaterGap: string;
+	/** `<shape>:<reason>` for a generated gap, or `none`. */
+	readonly GeneratedGap: string;
 
 	/** Priority lane label, or `none`. */
 	readonly Priority: string;

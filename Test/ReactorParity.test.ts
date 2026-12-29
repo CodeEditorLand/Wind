@@ -92,7 +92,7 @@ const MountainManifest = path.join(
 );
 
 const CoverageText =
-	"IPC coverage unavailable: method='file:move' route=Unavailable requested=Native fell_back=true reason='No native handler for the file wire' confidence=Low channel=known:FileMove claim=file.move water_gap=none priority=Normal flags=0x1A gap_total=7";
+	"IPC coverage unavailable: method='file:move' route=Unavailable requested=Native fell_back=true reason='No native handler for the file wire' confidence=Low channel=known:FileMove claim=file.move generated_gap=none priority=Normal flags=0x1A gap_total=7";
 
 afterEach(() => {
 	delete (globalThis as any).window;
@@ -327,7 +327,7 @@ describe("Wind reactor parity", () => {
 
 			Route: "Unavailable",
 
-			WaterGap: "none",
+			GeneratedGap: "none",
 		});
 
 		expect(ParseCoverageUnavailable("ordinary failure")).toBeNull();

@@ -491,7 +491,7 @@ describe("Wind RendererService gRPC client", () => {
 		const Fake = CreateFakeTransport();
 
 		const Coverage =
-			"IPC coverage unavailable: method='file:move' route=Unavailable requested=Native fell_back=true reason='NoNativeHandler' confidence=Low channel=known:FileMove claim=file.move water_gap=none priority=Normal flags=0x1 gap_total=3";
+			"IPC coverage unavailable: method='file:move' route=Unavailable requested=Native fell_back=true reason='NoNativeHandler' confidence=Low channel=known:FileMove claim=file.move generated_gap=none priority=Normal flags=0x1 gap_total=3";
 
 		const Data = Buffer.from(
 			JSON.stringify({ detail: Coverage, method: "file:move" }),
@@ -582,7 +582,7 @@ describe("Wind RendererService gRPC client", () => {
 		const Fake = CreateFakeTransport();
 
 		const Coverage =
-			"IPC coverage unavailable: method='file:move' route=Unavailable requested=Native fell_back=true reason='No native handler' confidence=Low channel=known:FileMove claim=file.move water_gap=none priority=Normal flags=0x1 gap_total=2";
+			"IPC coverage unavailable: method='file:move' route=Unavailable requested=Native fell_back=true reason='No native handler' confidence=Low channel=known:FileMove claim=file.move generated_gap=none priority=Normal flags=0x1 gap_total=2";
 
 		Fake.SetCallError({
 			Code: -32000,

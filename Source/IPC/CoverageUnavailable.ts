@@ -9,7 +9,7 @@
  *   `ReactorCoverage::Dispatch::Unavailable` error text
  *   (`IPC coverage unavailable: method='...' route=... requested=...
  *   fell_back=... reason='...' confidence=... channel=... claim=...
- *   water_gap=... priority=... flags=0x... gap_total=...`) into a
+ *   generated_gap=... priority=... flags=0x... gap_total=...`) into a
  *   `CoverageUnavailableReport`; it returns `null` for any other text.
  * - `CoverageUnavailableError` carries the parsed fields plus the original
  *   message (`name = "CoverageUnavailableError"`, `_tag =

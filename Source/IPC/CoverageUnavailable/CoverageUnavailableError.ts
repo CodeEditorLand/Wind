@@ -22,7 +22,7 @@ export default class Class extends Error implements CoverageUnavailableReport {
 
 	readonly Claim: string;
 
-	readonly WaterGap: string;
+	readonly GeneratedGap: string;
 
 	readonly Priority: string;
 
@@ -51,7 +51,7 @@ export default class Class extends Error implements CoverageUnavailableReport {
 
 		this.Claim = Report.Claim;
 
-		this.WaterGap = Report.WaterGap;
+		this.GeneratedGap = Report.GeneratedGap;
 
 		this.Priority = Report.Priority;
 
