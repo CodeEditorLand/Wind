@@ -221,7 +221,7 @@ describe("Wind variant transport resolution", () => {
 
 			Preset,
 
-			RouteId,
+			RouteID,
 
 			Workbench,
 
@@ -235,7 +235,7 @@ describe("Wind variant transport resolution", () => {
 
 					Preset,
 
-					RouteId,
+					RouteID,
 
 					"Tauri",
 
