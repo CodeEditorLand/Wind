@@ -16,7 +16,7 @@ import ChannelEvent from "../Source/IPC/ChannelEvent.js";
 
 import SkyEvent from "../Source/IPC/SkyEvent.js";
 
-const LocalPty = (
+const LocalPTY = (
 	ChannelEvent as unknown as Record<
 		string,
 		Record<
@@ -32,7 +32,7 @@ const LocalPty = (
 
 describe("localPty onProcessReplay bridge", () => {
 	it("maps the replay event to VS Code's IPtyService shape", () => {
-		const Row = LocalPty["onProcessReplay"]!;
+		const Row = LocalPTY["onProcessReplay"]!;
 
 		expect(SkyEvent.TerminalReplay).toBe("sky://terminal/replay");
 
@@ -61,7 +61,7 @@ describe("localPty onProcessReplay bridge", () => {
 	});
 
 	it("drops malformed replay payloads", () => {
-		const Row = LocalPty["onProcessReplay"]!;
+		const Row = LocalPTY["onProcessReplay"]!;
 
 		expect(Row.Map?.(undefined)).toBeUndefined();
 
