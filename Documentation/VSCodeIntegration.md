@@ -40,7 +40,8 @@ Element/Wind/
 │   ├── IPC/                    # Channel registry, routes, stubs, events
 │   ├── Shim/                   # Optional interception layer (TierShim=None default)
 │   └── Configuration/          # Build-time configuration modules
-└── Configuration/              # Compiled configuration (Rest Compile stage 1)
+├── Configuration/              # Compiled configuration (Rest Compile stage 1)
+└── Target/                     # Compiled production sources (Rest Compile stage 2), including Preload.js
 ```
 
 ## Build Steps
@@ -96,7 +97,7 @@ Key settings for VSCode integration:
 		"windows": [
 			{
 				"webview": {
-					"preload": "../Wind/Configuration/Preload.js"
+					"preload": "../Wind/Target/Preload.js"
 				}
 			}
 		]
@@ -277,7 +278,8 @@ window.vscode;
 
 **Solutions**:
 
-1. Verify `Preload.js` exists at `Wind/Configuration/Preload.js`
+1. Verify the build output `Target/Preload.js` exists (Rest Compile stage 2
+   from `Source/Preload.ts`)
 2. Check Tauri configuration `preload` path is correct
 3. Enable devtools to see preload errors
 4. Check console for "[Wind Preload] Initializing [Wind][Wind] 🍃
@@ -315,8 +317,9 @@ window.vscode;
     pnpm run prepublishOnly
     ```
 
-2. **Verify Preload Output**: Check that `Element/Wind/Configuration/Preload.js`
-   exists
+2. **Verify Preload Output**: Check that the build output
+   `Element/Wind/Target/Preload.js` exists (Rest Compile stage 2 from
+   `Source/Preload.ts`)
 
 3. **Test Tauri Integration**: Run `Maintain Build` and check console logs
 
