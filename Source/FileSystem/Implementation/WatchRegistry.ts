@@ -20,7 +20,7 @@
  * - Duplicate suppression across events is the subscriber's job (`Workbench/Implementation/WorkbenchIntegrationImplementation.ts` coalesces identical `resource`/`type` changes within 100 ms); this module only deduplicates identical entries inside one `{ changes }` batch or rename result.
  */
 
-import { IsURISchemeSyntax } from "@codeeditorland/common/Generated/URISchemeRegistry.js";
+import { IsURISchemeSyntax } from "@codeeditorland/common/Generated/URISchemeRegistry/Constants.js";
 
 import { CreateSessionScope } from "@codeeditorland/common/Target/Function/SessionScope.js";
 

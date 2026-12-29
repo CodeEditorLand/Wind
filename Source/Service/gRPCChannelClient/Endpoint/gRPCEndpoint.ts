@@ -1,6 +1,6 @@
 /** Resolve the RendererService endpoint (`http(s)://host:port`). */
 
-import { MountaingRPC_DefaultPort } from "@codeeditorland/common/Generated/Endpoint.js";
+import { MountaingRPC_DefaultPort } from "@codeeditorland/common/Generated/Endpoint/Constants.js";
 
 import EnvValue from "./EnvValue.js";
 
