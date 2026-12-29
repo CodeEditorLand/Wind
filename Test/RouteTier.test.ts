@@ -11,7 +11,7 @@
  *   - every capability it names is a key of the generated `Utility/Tier.ts`
  *     table (`Tier<Capability>`);
  *   - every prefix it names is a route prefix `ResolveRoute` can return -
- *     a wire namespace from `IPC/Channel.ts`, an alias target, or a predicate
+ *     a wire namespace from `IPC/Channel.Table.ts`, an alias target, or a predicate
  *     prefix from `ChannelRouteMap.ts`.
  * - Reports (does not fail on) the reachable prefixes that carry no tier row:
  *   those fall to `TierIPC`, and the list is the uncovered set to review as

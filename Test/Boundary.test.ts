@@ -264,6 +264,10 @@ describe("Wind product-plane boundary", () => {
 
 			"Source/IPC/Channel.ts",
 
+			"Source/IPC/Channel.Constants.ts",
+
+			"Source/IPC/Channel.Table.ts",
+
 			"Source/IPC/ChannelRouteMap.ts",
 
 			"Source/IPC/ChannelStubMap.ts",

@@ -33,7 +33,10 @@ import { listen } from "@tauri-apps/api/event";
 
 import { ResetWatchRegistry } from "../../FileSystem/Implementation/WatchRegistry.js";
 
-import Channel from "../../IPC/Channel.js";
+import {
+	CocoonExtensionHostMessage,
+	CocoonExtensionHostReply,
+} from "../../IPC/Channel.Constants.js";
 
 type ForwardFrame = {
 	Data: Uint8Array;
@@ -164,7 +167,7 @@ const PumpForwards = (Generation: number): void => {
 				// Typed origin stamp: the renderer relay enters through Wind.
 				Origin: Origin.Wind,
 
-				method: Channel.CocoonExtensionHostMessage,
+				method: CocoonExtensionHostMessage,
 
 				params: [
 					{
@@ -273,7 +276,7 @@ const InstallReplyListener = (): void => {
 	if (typeof TauriListen === "function") {
 		try {
 			Promise.resolve(
-				TauriListen(Channel.CocoonExtensionHostReply, OnReply),
+				TauriListen(CocoonExtensionHostReply, OnReply),
 			).catch(() => {
 				ReplyListenerInstalled = false;
 			});
@@ -283,7 +286,7 @@ const InstallReplyListener = (): void => {
 	} else {
 		try {
 			Promise.resolve(
-				listen(Channel.CocoonExtensionHostReply, OnReply as any),
+				listen(CocoonExtensionHostReply, OnReply as any),
 			).catch(() => {
 				ReplyListenerInstalled = false;
 			});

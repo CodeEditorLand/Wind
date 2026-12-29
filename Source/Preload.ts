@@ -32,7 +32,10 @@ import { DetectPlatform } from "./Function/Install/Function/Platform.js";
 
 import AcquireExtensionHostPort from "./Function/MessagePort/AcquireExtensionHostPort.js";
 
-import IPCChannel from "./IPC/Channel.js";
+import {
+	WindowGetZoom,
+	WindowSetZoom,
+} from "./IPC/Channel.Constants.js";
 
 // ============================================================================
 // Atom: Subscription registry
@@ -204,7 +207,7 @@ const webFrame = {
 	readZoomLevel: async () => {
 		try {
 			const Level = await tauriInvoke<number>("MountainIPCInvoke", {
-				method: IPCChannel.WindowGetZoom,
+				method: WindowGetZoom,
 
 				params: [],
 			});
@@ -230,7 +233,7 @@ const webFrame = {
 		);
 
 		void tauriInvoke("MountainIPCInvoke", {
-			method: IPCChannel.WindowSetZoom,
+			method: WindowSetZoom,
 
 			params: [level],
 		}).catch(() => {});

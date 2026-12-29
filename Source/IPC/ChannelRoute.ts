@@ -5,16 +5,16 @@
  *
  * ## Contract
  *
- * - `RoutePrefixes` is the set of prefixes before `:` in the generated `Channel` registry values.
+ * - `RoutePrefixes` is the set of prefixes before `:` in the generated compact `ChannelRoutePrefixes` projection of the channel registry.
  * - `ResolveRoute(ChannelName) -> string | null`: returns the `ChannelRouteAlias` entry when present, else `ChannelName` when it is in `RoutePrefixes` or `RoutePredicatePrefixes`, else `null`.
- * - `MUST` derive routing data from the generated `Channel` and `ChannelRouteMap` mirrors of `Element/Common/Configuration/Source/IPC/Channel.rs`; no routing data is authored here.
+ * - `MUST` derive routing data from the generated `Channel.Constants.ts` and `ChannelRouteMap.ts` mirrors of `Element/Common/Configuration/Source/Workbench/IPC/Channel.rs`; no routing data is authored here.
  *
  * ## Limits
  *
  * - Returns `null` for unknown channels so callers treat them as a miss rather than sending an unknown Mountain command.
  */
 
-import Channel from "./Channel.js";
+import { ChannelRoutePrefixes } from "./Channel.Constants.js";
 
 import {
 	ChannelRouteAlias,
@@ -23,20 +23,16 @@ import {
 
 declare const __LAND_ROUTE_PREFIXES__: readonly string[] | undefined;
 
-/** Wire prefixes declared by the generated `Channel` registry. */
+/** Wire prefixes declared by the generated compact channel registry projection. */
 // Bundlers that know the build (Sky's astro.config) define
-// `__LAND_ROUTE_PREFIXES__` to the precomputed prefix list, so the generated
-// `Channel` registry (586 entries) is not pulled into the bundle for this
-// lookup. Without the define (tests, unbundled Node) the set is built from
-// the registry exactly as before.
+// `__LAND_ROUTE_PREFIXES__` to the precomputed prefix list; without the define
+// (tests, unbundled Node) the generated `ChannelRoutePrefixes` projection is
+// used directly, so the full `Channel.Table.ts` row table is never pulled into
+// this startup path.
 const RoutePrefixes: ReadonlySet<string> =
 	typeof __LAND_ROUTE_PREFIXES__ !== "undefined"
 		? new Set(__LAND_ROUTE_PREFIXES__)
-		: new Set(
-				Object.values(Channel).map((Wire) =>
-					Wire.slice(0, Wire.indexOf(":")),
-				),
-			);
+		: new Set(ChannelRoutePrefixes);
 
 /**
  * Resolve a channel id to its Mountain route prefix.
