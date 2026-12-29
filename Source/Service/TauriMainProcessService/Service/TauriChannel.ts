@@ -12,7 +12,7 @@
  * - Native methods are never served by Cocoon; a missing Mountain handler rejects rather than resolving `null`.
  */
 
-import { CapabilityDefault } from "@codeeditorland/common/Generated/FeatureCore/Runtime.js";
+import { CapabilityDefault } from "@codeeditorland/common/Generated/FeatureCore/Capability.js";
 
 import ResolveRestModuleBase from "../../../Function/Rest/ResolveRestModuleBase.js";
 

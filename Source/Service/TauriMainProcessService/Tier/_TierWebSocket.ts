@@ -1,7 +1,7 @@
 import {
 	CapabilityDefault,
 	CapabilityName,
-} from "@codeeditorland/common/Generated/FeatureCore/Runtime.js";
+} from "@codeeditorland/common/Generated/FeatureCore/Capability.js";
 
 import _ReadTier from "./_ReadTier.js";
 

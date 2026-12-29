@@ -3,7 +3,7 @@
 import {
 	CapabilityDefault,
 	CapabilityName,
-} from "@codeeditorland/common/Generated/FeatureCore/Runtime.js";
+} from "@codeeditorland/common/Generated/FeatureCore/Capability.js";
 
 import { TierOf, WindRoute } from "../../../Configuration/Route.js";
 
