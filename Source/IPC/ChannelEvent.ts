@@ -27,7 +27,7 @@ import {
 	type LandEnvironmentDescriptor,
 } from "@codeeditorland/common/Generated/EnvironmentDescriptor.js";
 
-import { ProductDataFolderName } from "@codeeditorland/common/Generated/ProductIdentity.js";
+import { ProductDataFolderName } from "@codeeditorland/common/Generated/ProductIdentity/Constants.js";
 
 import { DispatchGraph } from "../Transport/Generated/DispatchGraph.js";
 

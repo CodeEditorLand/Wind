@@ -32,7 +32,7 @@ import {
 	ProductServerApplicationName,
 	ProductURLProtocol,
 	ProductVersion,
-} from "@codeeditorland/common/Generated/ProductIdentity.js";
+} from "@codeeditorland/common/Generated/ProductIdentity/Constants.js";
 
 import {
 	FormatUTCMillis,
