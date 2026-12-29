@@ -43,7 +43,7 @@
  *
  * - Reads the repository tree and the built `Target/Configuration` modules; it
  *   does not regenerate any route table.
- * - Does not read the retired Water-generated `Generated/Water/Route.rs`
+ * - Does not read the retired generated `Route.rs` table
  *   combination grid or the deleted `Water/Target/Routes.json` ledger;
  *   `Common::Domain::Route` presets/profiles/overlays and Mountain
  *   `Route/Resolution/Validate.rs` are the route owners, and the `R1`-`R43`
