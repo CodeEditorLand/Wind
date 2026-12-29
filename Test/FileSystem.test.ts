@@ -70,20 +70,14 @@ import {
 	toFileSystemProviderError,
 	UnknownFileSystemError,
 } from "../Source/FileSystem/Error/FileSystemProviderError.js";
-
 import FileSystemProvider from "../Source/FileSystem/Implementation/FileSystemProviderImplementation.js";
-
 import MountainCommands from "../Source/FileSystem/Implementation/MountainCommands.js";
-
 import {
 	LookupWatchHandle,
 	ResetWatchRegistry,
 } from "../Source/FileSystem/Implementation/WatchRegistry.js";
-
-import FileType from "../Source/FileSystem/Type/FileType.js";
-
 import { FileSystemErrorCode } from "../Source/FileSystem/Type/FileSystemType.js";
-
+import FileType from "../Source/FileSystem/Type/FileType.js";
 import Channel from "../Source/IPC/Channel.js";
 
 const Invoke = vi.fn(
@@ -341,13 +335,15 @@ describe("Wind file system provider", () => {
 
 		Invoke.mockImplementationOnce(async () => false);
 
-		expect(await FileSystemProvider.writeBinary(
-			"file:///missing.bin",
+		expect(
+			await FileSystemProvider.writeBinary(
+				"file:///missing.bin",
 
-			Content,
+				Content,
 
-			{ create: false, overwrite: true },
-		).catch((Error: unknown) => Error)).toBeInstanceOf(FileNotFoundError);
+				{ create: false, overwrite: true },
+			).catch((Error: unknown) => Error),
+		).toBeInstanceOf(FileNotFoundError);
 
 		expect(Invoke).not.toHaveBeenCalledWith("MountainIPCInvoke", {
 			method: Channel.FileWriteBinary,
@@ -360,13 +356,15 @@ describe("Wind file system provider", () => {
 
 		Invoke.mockImplementationOnce(async () => true);
 
-		expect(await FileSystemProvider.writeBinary(
-			"file:///a/b.bin",
+		expect(
+			await FileSystemProvider.writeBinary(
+				"file:///a/b.bin",
 
-			Content,
+				Content,
 
-			{ create: true, overwrite: false },
-		).catch((Error: unknown) => Error)).toBeInstanceOf(FileExistsError);
+				{ create: true, overwrite: false },
+			).catch((Error: unknown) => Error),
+		).toBeInstanceOf(FileExistsError);
 
 		expect(Invoke).not.toHaveBeenCalledWith("MountainIPCInvoke", {
 			method: Channel.FileWriteBinary,

@@ -1,8 +1,7 @@
 /** Returns the tile row for a `Surface` + `Method` pair, or `undefined`. */
 
-import ByKey from "../Value/ByKey.js";
-
 import type Tile from "../Type/Tile.js";
+import ByKey from "../Value/ByKey.js";
 
 export default (
 	Surface: string,

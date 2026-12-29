@@ -60,9 +60,7 @@ import {
 	LookupWatchHandle,
 	ResetWatchRegistry,
 } from "../Source/FileSystem/Implementation/WatchRegistry.js";
-
 import WorkbenchIntegration from "../Source/Workbench/Implementation/WorkbenchIntegrationImplementation.js";
-
 import {
 	WorkbenchIntegrationError,
 	WorkbenchIntegrationErrorCode,

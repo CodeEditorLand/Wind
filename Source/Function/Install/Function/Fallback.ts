@@ -18,15 +18,11 @@
  * - Does not replace an existing `window.vscode` object; the safe context is static defaults and the fallback `ipcRenderer` never delivers events or reaches Mountain, so every fallback `invoke` rejects. The extension-host port still relays through `MountainIPCInvoke` when Tauri is reachable. `Install` clears its single-flight barrier after a failure, so a later call can retry and replace the fallback surface with the real globals.
  */
 
-import type { ISandboxConfiguration } from "./CreateProcess.js";
-
-import { GetPathForFile } from "./PathForFile.js";
-
-import { DetectArch, DetectPlatform } from "./Platform.js";
-
-import SafeConfiguration from "./SafeConfiguration.js";
-
 import AcquireExtensionHostPort from "../../MessagePort/AcquireExtensionHostPort.js";
+import type { ISandboxConfiguration } from "./CreateProcess.js";
+import { GetPathForFile } from "./PathForFile.js";
+import { DetectArch, DetectPlatform } from "./Platform.js";
+import SafeConfiguration from "./SafeConfiguration.js";
 
 /** Minimal `ipcRenderer` shim whose `invoke` rejects instead of resolving an empty ack. */
 const CreateIPCRenderer = (): Record<string, unknown> => ({

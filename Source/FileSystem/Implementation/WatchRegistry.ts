@@ -20,15 +20,14 @@
  * - Duplicate suppression across events is the subscriber's job (`Workbench/Implementation/WorkbenchIntegrationImplementation.ts` coalesces identical `resource`/`type` changes within 100 ms); this module only deduplicates identical entries inside one `{ changes }` batch or rename result.
  */
 
-import URI from "../Type/URI.js";
-
-import { CreateSessionScope } from "@codeeditorland/common/Target/Function/SessionScope.js";
-
 import { IsURISchemeSyntax } from "@codeeditorland/common/Generated/URISchemeRegistry.js";
+import { CreateSessionScope } from "@codeeditorland/common/Target/Function/SessionScope.js";
+import {
+	parse as ParseGlob,
+	type ParsedPattern,
+} from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/common/glob.js";
 
-import { parse as ParseGlob } from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/common/glob.js";
-
-import type { ParsedPattern } from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/common/glob.js";
+import URI from "../Type/URI.js";
 
 // ============================================================================
 // Types

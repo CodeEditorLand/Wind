@@ -56,7 +56,6 @@ import {
 	TierOf,
 	ValidateRoute,
 } from "../Source/Configuration/Route.js";
-
 import { RouteCatalog } from "../Source/Configuration/RouteCatalog.js";
 
 const IDs = Array.from({ length: 43 }, (_, Index) => `R${Index + 1}`);

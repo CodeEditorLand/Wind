@@ -8,9 +8,8 @@
 
 import { EmitCancel as EmitCancelEnvelope } from "@codeeditorland/common/Target/Function/EmitCancel.js";
 
-import CANCEL_CHANNEL from "../Value/CANCEL_CHANNEL.js";
-
 import type InvokeFn from "../Type/InvokeFn.js";
+import CANCEL_CHANNEL from "../Value/CANCEL_CHANNEL.js";
 
 export default (
 	Invoke: InvokeFn,

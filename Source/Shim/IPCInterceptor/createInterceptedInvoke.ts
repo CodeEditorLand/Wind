@@ -14,9 +14,8 @@ import {
 	ReadOrigin,
 } from "@codeeditorland/common/Target/Function/Origin.js";
 
-import Intercept from "./Intercept.js";
-
 import { IsEnabled } from "../Gate.js";
+import Intercept from "./Intercept.js";
 
 export default (
 	originalInvoke: (

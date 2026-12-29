@@ -1,13 +1,12 @@
 /** Split every complete frame from a stream buffer into messages, trailers and end-stream frames. */
 
-import type DrainedFrames from "./DrainedFrames.js";
-
-import gRPCFrameFlag from "../Status/gRPCFrameFlag.js";
-
 import {
 	GRPC_FRAME_HEADER_BYTES,
 	GRPC_FRAME_LENGTH_OFFSET,
 } from "@codeeditorland/common/Generated/TransportPolicy.js";
+
+import gRPCFrameFlag from "../Status/gRPCFrameFlag.js";
+import type DrainedFrames from "./DrainedFrames.js";
 
 export default (Source: Uint8Array): DrainedFrames => {
 	const Messages: Uint8Array[] = [];

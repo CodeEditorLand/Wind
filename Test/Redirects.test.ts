@@ -29,9 +29,8 @@
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import RegisterServiceRedirects from "../Source/Shim/ServiceRedirects.js";
-
 import RedirectBus from "../Source/Shim/RedirectBus.js";
+import RegisterServiceRedirects from "../Source/Shim/ServiceRedirects.js";
 
 const Invoke = vi.hoisted(() =>
 	vi.fn(

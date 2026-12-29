@@ -15,21 +15,15 @@
  * - `webFrame.setZoomLevel(level)` caches the level, writes the `--zoom-level` CSS custom property on `document.documentElement`, and forwards `window:setZoom` to Mountain when Tauri invoke is reachable; `webFrame.getZoomLevel()` returns the cached level and `webFrame.readZoomLevel()` queries `window:getZoom`. `webUtils.getPathForFile(file)` returns the host path recorded from Tauri's `tauri://drag-drop` event when its basename matches `file.name`, else `file://<name>`; `Run()` installs that listener once.
  */
 
+import Channel from "../../../IPC/Channel.js";
 import {
 	InstallDisposableLeakTracker,
 	IsLeakTrackingEnabled,
 } from "../../../Service/DisposableLeakTracker.js";
-
-import Channel from "../../../IPC/Channel.js";
-
-import { CreateProcess } from "./CreateProcess.js";
-
-import Fallback from "./Fallback.js";
-
-import { GetPathForFile, InstallPathForFileListener } from "./PathForFile.js";
-
 import AcquireExtensionHostPort from "../../MessagePort/AcquireExtensionHostPort.js";
-
+import { CreateProcess } from "./CreateProcess.js";
+import Fallback from "./Fallback.js";
+import { GetPathForFile, InstallPathForFileListener } from "./PathForFile.js";
 import ResolveConfiguration from "./ResolveConfiguration.js";
 
 /** Records a `land:install:<Message>` performance mark, ignoring failures. */

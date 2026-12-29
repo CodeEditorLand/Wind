@@ -4,13 +4,9 @@
  * `null`.
  */
 
-import IsOffline from "./IsOffline.js";
-
+import { WindRoute, type Route } from "../../../Configuration/Route.js";
 import type ServiceWorkerContainerLike from "../Type/ServiceWorkerContainerLike.js";
-
-import type { Route } from "../../../Configuration/Route.js";
-
-import { WindRoute } from "../../../Configuration/Route.js";
+import IsOffline from "./IsOffline.js";
 
 export default async (
 	Route: Route = WindRoute,

@@ -9,9 +9,7 @@ import {
 } from "@codeeditorland/common/Target/Function/RecordDiagnostic.js";
 
 import State from "../State.js";
-
 import _ParseWarnLimit from "../Value/_ParseWarnLimit.js";
-
 import _ParseWarnWindowMs from "../Value/_ParseWarnWindowMs.js";
 
 export default (

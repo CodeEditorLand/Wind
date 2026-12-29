@@ -12,9 +12,8 @@ import {
 	markAsFileSystemProviderError,
 } from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/platform/files/common/files.js";
 
-import VSCodeErrorCodeToken from "../Value/VSCodeErrorCodeToken.js";
-
 import { FileSystemErrorCode } from "../../../Type/FileSystemType.js";
+import VSCodeErrorCodeToken from "../Value/VSCodeErrorCodeToken.js";
 
 export default class Class extends Error {
 	/** Discriminator naming the concrete error subclass. */

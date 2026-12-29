@@ -1,15 +1,13 @@
 /** Send a notification with a `null` id and ignore send failures. */
 
-import { EncodeBoundaryJSON } from "@codeeditorland/common/Target/Function/Boundary.js";
-
 import {
 	WEB_SOCKET_ID_FIELD,
 	WEB_SOCKET_METHOD_FIELD,
 	WEB_SOCKET_PARAMETERS_FIELD,
 } from "@codeeditorland/common/Generated/TransportPolicy.js";
+import { EncodeBoundaryJSON } from "@codeeditorland/common/Target/Function/Boundary.js";
 
 import State from "../State.js";
-
 import IsAvailable from "./IsAvailable.js";
 
 export default (method: string, params: unknown[]): void => {

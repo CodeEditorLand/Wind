@@ -46,9 +46,7 @@
  */
 
 import fs from "node:fs";
-
 import path from "node:path";
-
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { describe, expect, it } from "vitest";
@@ -60,7 +58,6 @@ import {
 	SelectTransport,
 	ValidateRoute,
 } from "../Source/Configuration/Route.js";
-
 import { RouteCatalog } from "../Source/Configuration/RouteCatalog.js";
 
 const Here = path.dirname(fileURLToPath(import.meta.url));

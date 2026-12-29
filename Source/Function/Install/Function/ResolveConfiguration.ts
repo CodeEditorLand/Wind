@@ -28,8 +28,13 @@
  * - Degraded-mode path fallbacks (`/`, `/tmp`, `/tmp<GeneratedProductDataFolderName>`) come from the generated `CreateDegradedEnvironmentDescriptor(ProductDataFolderName)` and stay POSIX-shaped: the host OS is known (host-reported `platform` or `DetectPlatform`) but `%TEMP%`/`%USERPROFILE%` are not observable from the webview, and Mountain's IPC supplies the native paths whenever it answers. `userEnv.PATH` is the one host-specific value and is selected per host OS (host-reported platform first, navigator-derived platform otherwise); when `MountainGetWorkbenchConfiguration` answers, its `userEnv` is merged over the constructed defaults case-insensitively on Windows so the host's full `Path` replaces the fallback `PATH` instead of coexisting with it as a second key. The Windows fallback `PATH` includes the Windows PowerShell directory so `powershell` still resolves in degraded (no-host) launches.
  */
 
-import Channel from "../../../IPC/Channel.js";
-
+import {
+	CreateDegradedEnvironmentDescriptor,
+	EnvironmentProfilesOf,
+	ProjectEnvironmentDescriptor,
+	type LandEnvironmentDescriptor,
+	type ProjectedEnvironmentDescriptor,
+} from "@codeeditorland/common/Generated/EnvironmentDescriptor.js";
 import {
 	ProductApplicationName,
 	ProductCommit,
@@ -40,31 +45,20 @@ import {
 	ProductURLProtocol,
 	ProductVersion,
 } from "@codeeditorland/common/Generated/ProductIdentity.js";
-
 import {
 	Sleep,
 	SystemClock,
 	type Clock,
 } from "@codeeditorland/common/Target/Function/Clock.js";
-
 import {
 	NormalizeLanguage,
 	ResolveLanguage as ResolveLanguageFromEnvironment,
 } from "@codeeditorland/common/Target/Function/ResolveLanguage.js";
 
-import { DetectArch, DetectPlatform } from "./Platform.js";
-
-import MergeUserEnvironment from "./MergeUserEnvironment.js";
-
-import {
-	CreateDegradedEnvironmentDescriptor,
-	EnvironmentProfilesOf,
-	ProjectEnvironmentDescriptor,
-	type LandEnvironmentDescriptor,
-	type ProjectedEnvironmentDescriptor,
-} from "@codeeditorland/common/Generated/EnvironmentDescriptor.js";
-
+import Channel from "../../../IPC/Channel.js";
 import type { ISandboxConfiguration } from "./CreateProcess.js";
+import MergeUserEnvironment from "./MergeUserEnvironment.js";
+import { DetectArch, DetectPlatform } from "./Platform.js";
 
 declare const __DEV__: boolean | undefined;
 
@@ -195,7 +189,12 @@ const ResolveSmokeTestDriver = (
 	try {
 		if (typeof window === "undefined") return false;
 
-		if (IsEnabledFlag(new URLSearchParams(window.location.search).get("Smoke"))) return true;
+		if (
+			IsEnabledFlag(
+				new URLSearchParams(window.location.search).get("Smoke"),
+			)
+		)
+			return true;
 
 		const Storage =
 			typeof window !== "undefined" && "localStorage" in window

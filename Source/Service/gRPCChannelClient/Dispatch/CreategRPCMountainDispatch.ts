@@ -1,16 +1,13 @@
 /** Adapt a gRPC client to the `MountainDispatch` seam. */
 
-import type gRPCCallOptions from "../Contract/Channel/gRPCCallOptions.js";
-
-import type gRPCChannelClient from "../Contract/Channel/gRPCChannelClient.js";
-
 import type {
 	MountainDispatch,
 	MountainDispatchOptions,
 	MountainDispatchSubscription,
 } from "../../../Transport/MountainDispatch.js";
-
 import type { CancellationTokenLike } from "../../Correlation.js";
+import type gRPCCallOptions from "../Contract/Channel/gRPCCallOptions.js";
+import type gRPCChannelClient from "../Contract/Channel/gRPCChannelClient.js";
 
 export default (Client: gRPCChannelClient): MountainDispatch => {
 	const ToOptions = (Options: MountainDispatchOptions): gRPCCallOptions => {

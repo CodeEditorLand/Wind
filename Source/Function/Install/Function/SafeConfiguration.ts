@@ -18,8 +18,10 @@
  * - Has no Lodge or `--extensions-dir` input; the degraded extensions root is `<degraded userDataDir>/extensions` until Mountain answers.
  */
 
-import type { ISandboxConfiguration } from "./CreateProcess.js";
-
+import {
+	CreateDegradedEnvironmentDescriptor,
+	EnvironmentProfilesOf,
+} from "@codeeditorland/common/Generated/EnvironmentDescriptor.js";
 import {
 	ProductApplicationName,
 	ProductCommit,
@@ -31,11 +33,7 @@ import {
 	ProductVersion,
 } from "@codeeditorland/common/Generated/ProductIdentity.js";
 
-import {
-	CreateDegradedEnvironmentDescriptor,
-	EnvironmentProfilesOf,
-} from "@codeeditorland/common/Generated/EnvironmentDescriptor.js";
-
+import type { ISandboxConfiguration } from "./CreateProcess.js";
 import { DetectArch, DetectPlatform } from "./Platform.js";
 
 /** Fresh degraded configuration safe to hand to the workbench entry. */

@@ -2,21 +2,14 @@
  * Build the Tauri-IPC-backed protocol carrying vanilla `VSBuffer` frames.
  */
 
-import ChannelFrameCommand from "../Value/ChannelFrameCommand.js";
-
-import ChannelFrameEvent from "../Value/ChannelFrameEvent.js";
-
 import type ChannelInvoke from "../Type/ChannelInvoke.js";
-
 import type TauriChannelOptions from "../Type/TauriChannelOptions.js";
-
 import type TauriChannelProtocol from "../Type/TauriChannelProtocol.js";
-
-import ToBytes from "./ToBytes.js";
-
-import Trace from "./Trace.js";
-
 import type VSBufferLike from "../Type/VSBufferLike.js";
+import ChannelFrameCommand from "../Value/ChannelFrameCommand.js";
+import ChannelFrameEvent from "../Value/ChannelFrameEvent.js";
+import ToBytes from "./ToBytes.js";
+import Trace from "./Trace.js";
 
 export default (Options: TauriChannelOptions = {}): TauriChannelProtocol => {
 	const Listeners = new Set<(Message: VSBufferLike) => void>();

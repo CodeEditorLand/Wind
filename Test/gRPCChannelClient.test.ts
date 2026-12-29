@@ -47,6 +47,22 @@
 
 import { describe, expect, it, vi } from "vitest";
 
+import { CoverageUnavailableError } from "../Source/IPC/CoverageUnavailable.js";
+import { CancelledError } from "../Source/Service/Correlation.js";
+import {
+	CreategRPCChannelClient,
+	CreategRPCMountainDispatch,
+	IsLoopbackgRPCEndpoint,
+	IsLoopbackgRPCHost,
+	RendererCallPath,
+	RendererCancelPath,
+	RendererNotifyPath,
+	RendererRPCError,
+	RendererWatchPath,
+	ResolvegRPCStrategy,
+	type gRPCTransport,
+} from "../Source/Service/gRPCChannelClient.js";
+import { TauriMainProcessService } from "../Source/Service/TauriMainProcessService.js";
 import {
 	DecodeCancelOperation,
 	DecodeEnvelope,
@@ -60,26 +76,6 @@ import {
 	gRPCStatus,
 	Unframe,
 } from "../Source/Transport/Codec.js";
-
-import { CancelledError } from "../Source/Service/Correlation.js";
-
-import { CoverageUnavailableError } from "../Source/IPC/CoverageUnavailable.js";
-
-import {
-	CreategRPCChannelClient,
-	CreategRPCMountainDispatch,
-	RendererCallPath,
-	RendererCancelPath,
-	RendererNotifyPath,
-	RendererWatchPath,
-	ResolvegRPCStrategy,
-	IsLoopbackgRPCEndpoint,
-	IsLoopbackgRPCHost,
-	RendererRPCError,
-	type gRPCTransport,
-} from "../Source/Service/gRPCChannelClient.js";
-
-import { TauriMainProcessService } from "../Source/Service/TauriMainProcessService.js";
 
 interface FakeTransportState {
 	UnaryCalls: { Path: string; Message: Uint8Array }[];
@@ -123,7 +119,8 @@ function CreateFakeTransport(WithOpenStream = true): FakeTransportState {
 	let HoldCall = false;
 
 	let CallError:
-		{ Code: number; Message: string; Data?: Uint8Array } | undefined;
+		| { Code: number; Message: string; Data?: Uint8Array }
+		| undefined;
 
 	let NotifyFailure: { Status: number; Message: string } | undefined;
 

@@ -3,9 +3,8 @@
  * browser pseudo-path when no drop supplied a matching path.
  */
 
-import State from "./State.js";
-
 import Basename from "./Basename.js";
+import State from "./State.js";
 
 export default (File: { name?: unknown }): string => {
 	const Name = typeof File?.name === "string" ? File.name : "";

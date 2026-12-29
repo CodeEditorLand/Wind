@@ -21,17 +21,15 @@
  * - The watcher filter needs the subscriber's `listen` argument to be forwarded to `Map`; `TauriChannel.listen` and Rest's binary-IPC bridge both do so.
  */
 
-import { ChannelEventRows } from "./Generated/ChannelEvent.js";
-
 import {
 	CreateDegradedEnvironmentDescriptor,
 	DefaultProfileExtensionsURIOf,
 	type LandEnvironmentDescriptor,
 } from "@codeeditorland/common/Generated/EnvironmentDescriptor.js";
-
 import { ProductDataFolderName } from "@codeeditorland/common/Generated/ProductIdentity.js";
 
 import { DispatchGraph } from "../Transport/Generated/DispatchGraph.js";
+import { ChannelEventRows } from "./Generated/ChannelEvent.js";
 
 /** One channel event and the Tauri event wire that feeds it. */
 type ChannelEventBridgeEntry = {
@@ -314,7 +312,9 @@ function ProfileLocationOf(Obj: { profileLocation?: unknown }): unknown {
 
 	const Descriptor = ActiveEnvironmentDescriptor();
 
-	return DefaultProfileExtensionsURIOf(Descriptor.extensionsPath || `${Descriptor.userDataDir}/extensions`);
+	return DefaultProfileExtensionsURIOf(
+		Descriptor.extensionsPath || `${Descriptor.userDataDir}/extensions`,
+	);
 }
 
 /** Map `sky://extensions/installed` to `InstallExtensionEvent`. */
@@ -465,7 +465,8 @@ const Reshapers: Record<
 		// from Cocoon - not the same signal.
 		onProcessReady: (P) => {
 			const Obj = P as
-				{ id?: number; pid?: number; cwd?: unknown } | undefined;
+				| { id?: number; pid?: number; cwd?: unknown }
+				| undefined;
 
 			if (!Obj || typeof Obj.id !== "number") return undefined;
 

@@ -2,11 +2,9 @@
  * Shows a quick pick and resolves the selected label(s), or `null` on dismiss.
  */
 
-import NormalizeItem from "../Value/NormalizeItem.js";
-
-import QuickInput from "../Value/QuickInput.js";
-
 import type QuickPickOptionsLike from "../Interface/QuickPickOptionsLike.js";
+import NormalizeItem from "../Value/NormalizeItem.js";
+import QuickInput from "../Value/QuickInput.js";
 
 export default async (
 	Items: unknown,

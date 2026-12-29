@@ -2,9 +2,8 @@
  * Unknown file system error
  */
 
-import FileSystemProviderError from "./FileSystemProviderError.js";
-
 import { FileSystemErrorCode } from "../../../Type/FileSystemType.js";
+import FileSystemProviderError from "./FileSystemProviderError.js";
 
 export default class Class extends FileSystemProviderError {
 	constructor(message: string, cause?: unknown) {

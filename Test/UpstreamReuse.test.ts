@@ -10,13 +10,12 @@
  * - Watch event paths are encoded by upstream `URI.file`, including `#` in a filename.
  */
 
-import { beforeEach, describe, expect, it } from "vitest";
-
 import {
 	FileSystemProviderErrorCode,
-	FileType as UpstreamFileType,
 	toFileSystemProviderErrorCode,
+	FileType as UpstreamFileType,
 } from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/platform/files/common/files.js";
+import { beforeEach, describe, expect, it } from "vitest";
 
 import {
 	FileExistsError,
@@ -24,17 +23,13 @@ import {
 	PermissionError,
 	UnknownFileSystemError,
 } from "../Source/FileSystem/Error/FileSystemProviderError.js";
-
 import {
 	MapWatchFileChanges,
 	RecordWatchHandle,
 	ResetWatchRegistry,
 } from "../Source/FileSystem/Implementation/WatchRegistry.js";
-
 import FileType from "../Source/FileSystem/Type/FileType.js";
-
 import URI from "../Source/FileSystem/Type/URI.js";
-
 import {
 	ClassifyFileSystemError,
 	MarkFileSystemError,
@@ -68,9 +63,9 @@ describe("Wind upstream helper reuse", () => {
 	});
 
 	it("MapsMountainFileSystemErrorsToUpstreamTokens", () => {
-		expect(ClassifyFileSystemError(
-			"No such file or directory (os error 2)",
-		)).toEqual({
+		expect(
+			ClassifyFileSystemError("No such file or directory (os error 2)"),
+		).toEqual({
 			code: "FileNotFound",
 
 			fileOperationResult: 1,
@@ -78,9 +73,11 @@ describe("Wind upstream helper reuse", () => {
 			name: `${FileSystemProviderErrorCode.FileNotFound} (FileSystemError)`,
 		});
 
-		expect(toFileSystemProviderErrorCode(MarkFileSystemError(new Error("ENOENT")) as Error)).toBe(
-			FileSystemProviderErrorCode.FileNotFound,
-		);
+		expect(
+			toFileSystemProviderErrorCode(
+				MarkFileSystemError(new Error("ENOENT")) as Error,
+			),
+		).toBe(FileSystemProviderErrorCode.FileNotFound);
 
 		expect(
 			ClassifyFileSystemError("Permission denied (os error 13)")?.name,
@@ -150,31 +147,34 @@ describe("Wind upstream helper reuse", () => {
 			recursive: true,
 		});
 
-		expect(MapWatchFileChanges(
-			{
-				changes: [
-					{
-						resource: "C:\\work\\node_modules\\pkg\\index.js",
+		expect(
+			MapWatchFileChanges(
+				{
+					changes: [
+						{
+							resource: "C:\\work\\node_modules\\pkg\\index.js",
 
-						type: 0,
-					},
-					{
-						resource: "C:\\work\\src\\node_modules\\pkg\\index.js",
+							type: 0,
+						},
+						{
+							resource:
+								"C:\\work\\src\\node_modules\\pkg\\index.js",
 
-						type: 0,
-					},
-					{ resource: "C:\\work\\src\\index.js", type: 0 },
-					{ resource: "C:\\work\\debug.log", type: 0 },
-					{ resource: "C:\\work\\cache.tmp", type: 0 },
-					{ resource: "C:\\work\\file7.txt", type: 0 },
-					{ resource: "C:\\work\\fileA.txt", type: 0 },
-				],
+							type: 0,
+						},
+						{ resource: "C:\\work\\src\\index.js", type: 0 },
+						{ resource: "C:\\work\\debug.log", type: 0 },
+						{ resource: "C:\\work\\cache.tmp", type: 0 },
+						{ resource: "C:\\work\\file7.txt", type: 0 },
+						{ resource: "C:\\work\\fileA.txt", type: 0 },
+					],
 
-				handle: "watch-glob",
-			},
+					handle: "watch-glob",
+				},
 
-			"file",
-		).map((Change) => Change.resource.path)).toEqual([
+				"file",
+			).map((Change) => Change.resource.path),
+		).toEqual([
 			URI.file("C:\\work\\src\\index.js").path,
 
 			URI.file("C:\\work\\fileA.txt").path,

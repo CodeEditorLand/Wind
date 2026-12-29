@@ -46,7 +46,6 @@ import {
 	TierOf,
 	ValidateRoute,
 } from "../Source/Configuration/Route.js";
-
 import { CreateRendererRegistry } from "../Source/Service/RendererRegistry.js";
 
 const OriginalEnv = { ...process.env };

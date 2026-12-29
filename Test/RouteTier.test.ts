@@ -28,13 +28,11 @@
 import { describe, expect, it } from "vitest";
 
 import Channel from "../Source/IPC/Channel.js";
-
 import {
 	ChannelRouteAlias,
 	ChannelRouteTier,
 	RoutePredicatePrefixes,
 } from "../Source/IPC/ChannelRouteMap.js";
-
 import Tier from "../Source/Utility/Tier.js";
 
 /** Every route prefix the registry and its route metadata can name. */

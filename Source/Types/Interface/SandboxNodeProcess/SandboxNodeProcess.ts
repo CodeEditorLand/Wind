@@ -2,9 +2,8 @@
  * Process surface mirroring `vs/base/parts/sandbox/electron-browser/globals.ts`.
  */
 
-import type ProcessMemoryInfo from "./ProcessMemoryInfo.js";
-
 import type ProcessEnvironment from "../ProcessEnvironment.js";
+import type ProcessMemoryInfo from "./ProcessMemoryInfo.js";
 
 export default interface Interface {
 	/** Host platform identifier. */

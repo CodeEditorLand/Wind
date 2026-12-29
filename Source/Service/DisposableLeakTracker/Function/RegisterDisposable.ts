@@ -4,7 +4,6 @@
  */
 
 import State from "../State.js";
-
 import IsLeakTrackingEnabled from "./IsLeakTrackingEnabled.js";
 
 export default (Value: object): void => {

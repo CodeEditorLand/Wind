@@ -211,11 +211,13 @@ describe("Wind shim interceptors", () => {
 
 		globalThis.setTimeout(() => Calls.push("zero"), 0);
 
-		expect(typeof globalThis.setTimeout(
-			() => Calls.push("delayed"),
+		expect(
+			typeof globalThis.setTimeout(
+				() => Calls.push("delayed"),
 
-			25,
-		)).not.toBe("number");
+				25,
+			),
+		).not.toBe("number");
 
 		await new Promise<void>((Resolve) => RealSetTimeout(Resolve, 10));
 

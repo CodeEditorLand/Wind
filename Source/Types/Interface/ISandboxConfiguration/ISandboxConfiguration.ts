@@ -2,9 +2,8 @@
  * Configuration payload the host hands to the sandbox.
  */
 
-import type Workspace from "./Workspace.js";
-
 import type ProcessEnvironment from "../ProcessEnvironment.js";
+import type Workspace from "./Workspace.js";
 
 export default interface Interface {
 	/** Whether the workspace is opened read-only. */

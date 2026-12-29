@@ -1,7 +1,6 @@
 /** Fail every pending call with `Reason`, clearing its timer and method record. */
 
 import State from "../State.js";
-
 import _ClearTimer from "./_ClearTimer.js";
 
 export default (Reason: string): void => {

@@ -1,12 +1,9 @@
 /** Renderer plan for a route: transport selection plus the family flags. */
 
 import type HostMode from "../Dimension/HostMode.js";
-
-import type TransportSelection from "./TransportSelection.js";
-
 import type WindowMode from "../Dimension/WindowMode.js";
-
 import type WorkspaceMode from "../Dimension/WorkspaceMode.js";
+import type TransportSelection from "./TransportSelection.js";
 
 export default interface Interface {
 	/** The renderer transport selected by `SelectTransport`. */

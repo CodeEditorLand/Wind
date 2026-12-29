@@ -1,7 +1,6 @@
 /** Flush buffered dev-log entries grouped by tag through `RenderDevLog`. */
 
 import State from "../State.js";
-
 import _WarnDevLogSinkFailure from "./_WarnDevLogSinkFailure.js";
 
 declare const __DEV__: boolean | undefined;

@@ -250,32 +250,40 @@ describe("Wind ResolveConfiguration", () => {
 		})) as unknown as typeof fetch;
 
 		(globalThis as any).window = {
-			__TAURI__: { core: { invoke: vi.fn(async (Command: string, Args?: any) => {
-			if (Command === "MountainGetWorkbenchConfiguration") return {};
+			__TAURI__: {
+				core: {
+					invoke: vi.fn(async (Command: string, Args?: any) => {
+						if (Command === "MountainGetWorkbenchConfiguration")
+							return {};
 
-			if (Args?.["method"] === "nativeHost:getEnvironmentPaths")
-				return {
-					builtinExtensionsPath: "C:\\App\\extensions",
+						if (
+							Args?.["method"] ===
+							"nativeHost:getEnvironmentPaths"
+						)
+							return {
+								builtinExtensionsPath: "C:\\App\\extensions",
 
-					devLog: null,
+								devLog: null,
 
-					extensionsPath: "D:\\Lodge\\extensions-dir",
+								extensionsPath: "D:\\Lodge\\extensions-dir",
 
-					homeDir: "C:\\Users\\tester",
+								homeDir: "C:\\Users\\tester",
 
-					logsPath: "C:\\data\\logs\\20261228T180000",
+								logsPath: "C:\\data\\logs\\20261228T180000",
 
-					schema: "Land.EnvironmentDescriptor/1",
+								schema: "Land.EnvironmentDescriptor/1",
 
-					tmpDir: "C:\\Temp",
+								tmpDir: "C:\\Temp",
 
-					userDataDir: "C:\\data",
-				};
+								userDataDir: "C:\\data",
+							};
 
-			if (Args?.["method"] === "window:getZoom") return 1;
+						if (Args?.["method"] === "window:getZoom") return 1;
 
-			return undefined;
-		}) } },
+						return undefined;
+					}),
+				},
+			},
 			location: { href: "http://localhost/", search: "" },
 		};
 
@@ -334,30 +342,38 @@ describe("Wind ResolveConfiguration", () => {
 		})) as unknown as typeof fetch;
 
 		(globalThis as any).window = {
-			__TAURI__: { core: { invoke: vi.fn(async (Command: string, Args?: any) => {
-			if (Command === "MountainGetWorkbenchConfiguration") return {};
+			__TAURI__: {
+				core: {
+					invoke: vi.fn(async (Command: string, Args?: any) => {
+						if (Command === "MountainGetWorkbenchConfiguration")
+							return {};
 
-			if (Args?.["method"] === "nativeHost:getEnvironmentPaths")
-				return {
-					builtinExtensionsPath: 7,
+						if (
+							Args?.["method"] ===
+							"nativeHost:getEnvironmentPaths"
+						)
+							return {
+								builtinExtensionsPath: 7,
 
-					devLog: { not: "a trace" },
+								devLog: { not: "a trace" },
 
-					extensionsPath: ["/bad"],
+								extensionsPath: ["/bad"],
 
-					homeDir: "/home/tester",
+								homeDir: "/home/tester",
 
-					logsPath: null,
+								logsPath: null,
 
-					tmpDir: "/tmp",
+								tmpDir: "/tmp",
 
-					userDataDir: "/ud",
-				};
+								userDataDir: "/ud",
+							};
 
-			if (Args?.["method"] === "window:getZoom") return 0;
+						if (Args?.["method"] === "window:getZoom") return 0;
 
-			return undefined;
-		}) } },
+						return undefined;
+					}),
+				},
+			},
 			location: { href: "http://localhost/", search: "" },
 		};
 
@@ -484,15 +500,23 @@ describe("Wind ResolveConfiguration", () => {
 		})) as unknown as typeof fetch;
 
 		(globalThis as any).window = {
-			__TAURI__: { core: { invoke: vi.fn(async (Command: string) =>
-			Command === "MountainGetWorkbenchConfiguration"
-				? { userEnv: { Smoke: "1" } }
-				: {},
-		) } },
+			__TAURI__: {
+				core: {
+					invoke: vi.fn(async (Command: string) =>
+						Command === "MountainGetWorkbenchConfiguration"
+							? { userEnv: { Smoke: "1" } }
+							: {},
+					),
+				},
+			},
 			location: { href: "http://localhost/", search: "" },
 		};
 
-		expect((await (await Load())() satisfies any)["enable-smoke-test-driver"]).toBe(true);
+		expect(
+			((await (await Load())()) satisfies any)[
+				"enable-smoke-test-driver"
+			],
+		).toBe(true);
 	});
 
 	it("opts into the smoke-test driver from VSCODE_SMOKE_TEST_DRIVER and matches Windows key casing", async () => {
@@ -502,15 +526,23 @@ describe("Wind ResolveConfiguration", () => {
 		})) as unknown as typeof fetch;
 
 		(globalThis as any).window = {
-			__TAURI__: { core: { invoke: vi.fn(async (Command: string) =>
-			Command === "MountainGetWorkbenchConfiguration"
-				? { userEnv: { vscode_smoke_test_driver: "true" } }
-				: {},
-		) } },
+			__TAURI__: {
+				core: {
+					invoke: vi.fn(async (Command: string) =>
+						Command === "MountainGetWorkbenchConfiguration"
+							? { userEnv: { vscode_smoke_test_driver: "true" } }
+							: {},
+					),
+				},
+			},
 			location: { href: "http://localhost/", search: "" },
 		};
 
-		expect((await (await Load())() satisfies any)["enable-smoke-test-driver"]).toBe(true);
+		expect(
+			((await (await Load())()) satisfies any)[
+				"enable-smoke-test-driver"
+			],
+		).toBe(true);
 	});
 
 	it("opts into the smoke-test driver from the ?Smoke=1 query", async () => {
@@ -523,7 +555,11 @@ describe("Wind ResolveConfiguration", () => {
 			location: { href: "http://localhost/?Smoke=1", search: "?Smoke=1" },
 		};
 
-		expect((await (await Load())() satisfies any)["enable-smoke-test-driver"]).toBe(true);
+		expect(
+			((await (await Load())()) satisfies any)[
+				"enable-smoke-test-driver"
+			],
+		).toBe(true);
 	});
 
 	it("opts into the smoke-test driver from localStorage.Smoke", async () => {
@@ -539,7 +575,11 @@ describe("Wind ResolveConfiguration", () => {
 			location: { href: "http://localhost/", search: "" },
 		};
 
-		expect((await (await Load())() satisfies any)["enable-smoke-test-driver"]).toBe(true);
+		expect(
+			((await (await Load())()) satisfies any)[
+				"enable-smoke-test-driver"
+			],
+		).toBe(true);
 	});
 
 	it("keeps the smoke-test driver off for a falsy Smoke environment value", async () => {
@@ -549,15 +589,28 @@ describe("Wind ResolveConfiguration", () => {
 		})) as unknown as typeof fetch;
 
 		(globalThis as any).window = {
-			__TAURI__: { core: { invoke: vi.fn(async (Command: string) =>
-			Command === "MountainGetWorkbenchConfiguration"
-				? { userEnv: { Smoke: "0", VSCODE_SMOKE_TEST_DRIVER: "off" } }
-				: {},
-		) } },
+			__TAURI__: {
+				core: {
+					invoke: vi.fn(async (Command: string) =>
+						Command === "MountainGetWorkbenchConfiguration"
+							? {
+									userEnv: {
+										Smoke: "0",
+										VSCODE_SMOKE_TEST_DRIVER: "off",
+									},
+								}
+							: {},
+					),
+				},
+			},
 			location: { href: "http://localhost/", search: "" },
 		};
 
-		expect((await (await Load())() satisfies any)["enable-smoke-test-driver"]).toBeUndefined();
+		expect(
+			((await (await Load())()) satisfies any)[
+				"enable-smoke-test-driver"
+			],
+		).toBeUndefined();
 	});
 
 	it("Tauri mode emits a multi-root workspace identifier from the ?workspace file URI", async () => {
@@ -569,12 +622,16 @@ describe("Wind ResolveConfiguration", () => {
 		const Search = `?workspace=${encodeURIComponent("file:///D:/work/smoketest.code-workspace")}`;
 
 		(globalThis as any).window = {
-			__TAURI__: { core: { invoke: vi.fn(async () => ({
-			homeDir: "/home",
-			logsPath: "/logs",
-			tmpDir: "/tmp",
-			userDataDir: "/ud",
-		})) } },
+			__TAURI__: {
+				core: {
+					invoke: vi.fn(async () => ({
+						homeDir: "/home",
+						logsPath: "/logs",
+						tmpDir: "/tmp",
+						userDataDir: "/ud",
+					})),
+				},
+			},
 			location: { href: `http://localhost/${Search}`, search: Search },
 		};
 
@@ -610,12 +667,16 @@ describe("Wind ResolveConfiguration", () => {
 			encodeURIComponent("D:\\work\\smoketest.code-workspace");
 
 		(globalThis as any).window = {
-			__TAURI__: { core: { invoke: vi.fn(async () => ({
-			homeDir: "/home",
-			logsPath: "/logs",
-			tmpDir: "/tmp",
-			userDataDir: "/ud",
-		})) } },
+			__TAURI__: {
+				core: {
+					invoke: vi.fn(async () => ({
+						homeDir: "/home",
+						logsPath: "/logs",
+						tmpDir: "/tmp",
+						userDataDir: "/ud",
+					})),
+				},
+			},
 			location: { href: `http://localhost/${Search}`, search: Search },
 		};
 
@@ -642,17 +703,21 @@ describe("Wind ResolveConfiguration", () => {
 			"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0;C:\\Windows\\System32;C:\\Windows";
 
 		(globalThis as any).window = {
-			__TAURI__: { core: { invoke: vi.fn(async (Command: string) =>
-			Command === "MountainGetWorkbenchConfiguration"
-				? {
-						platform: "win32",
-						userEnv: {
-							Path: HostPath,
-							USERPROFILE: "C:\\Users\\tester",
-						},
-					}
-				: {},
-		) } },
+			__TAURI__: {
+				core: {
+					invoke: vi.fn(async (Command: string) =>
+						Command === "MountainGetWorkbenchConfiguration"
+							? {
+									platform: "win32",
+									userEnv: {
+										Path: HostPath,
+										USERPROFILE: "C:\\Users\\tester",
+									},
+								}
+							: {},
+					),
+				},
+			},
 			location: { href: "http://localhost/", search: "" },
 		};
 
@@ -678,11 +743,15 @@ describe("Wind ResolveConfiguration", () => {
 		})) as unknown as typeof fetch;
 
 		(globalThis as any).window = {
-			__TAURI__: { core: { invoke: vi.fn(async (Command: string) =>
-			Command === "MountainGetWorkbenchConfiguration"
-				? { platform: "win32" }
-				: {},
-		) } },
+			__TAURI__: {
+				core: {
+					invoke: vi.fn(async (Command: string) =>
+						Command === "MountainGetWorkbenchConfiguration"
+							? { platform: "win32" }
+							: {},
+					),
+				},
+			},
 			location: { href: "http://localhost/", search: "" },
 		};
 

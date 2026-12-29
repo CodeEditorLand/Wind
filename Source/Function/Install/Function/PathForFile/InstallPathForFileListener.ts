@@ -1,8 +1,7 @@
 /** Subscribe once to Tauri's `tauri://drag-drop` event and record its paths. */
 
-import State from "./State.js";
-
 import RecordDroppedPaths from "./RecordDroppedPaths.js";
+import State from "./State.js";
 
 export default (): void => {
 	if (State.ListenerInstalled) return;

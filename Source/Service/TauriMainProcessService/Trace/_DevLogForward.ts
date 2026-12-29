@@ -1,9 +1,8 @@
 /** Queue one dev-log line, dropping it when the buffer holds 20 entries, and schedule a flush. */
 
-import State from "../State.js";
-
 import { ScheduleTimeout } from "@codeeditorland/common/Target/Function/Clock.js";
 
+import State from "../State.js";
 import _DevLogFlush from "./_DevLogFlush.js";
 
 declare const __DEV__: boolean | undefined;

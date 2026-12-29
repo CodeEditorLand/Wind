@@ -15,7 +15,6 @@
  */
 
 import Channel from "./Channel.js";
-
 import {
 	ChannelRouteAlias,
 	RoutePredicatePrefixes,

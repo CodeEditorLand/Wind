@@ -21,9 +21,8 @@
  * - Exercises the resolver only; it does not run a bundler or a service worker.
  */
 
-import { describe, expect, it } from "vitest";
-
 import { BoundaryError } from "@codeeditorland/common/Target/Function/Boundary.js";
+import { describe, expect, it } from "vitest";
 
 import {
 	DefineTable,

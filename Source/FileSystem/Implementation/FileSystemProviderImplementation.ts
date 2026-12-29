@@ -20,37 +20,25 @@
  * - `watch` lets synchronous URI/path validation errors propagate so the service maps them to a `FileSystemProviderError`; a rejected `WATCH` promise is swallowed (no unhandled rejection) and the returned disposable becomes a no-op because there is no handle to unwatch. Disposing before the handle resolves still sends `UNWATCH` when the token arrives but records no registry metadata, and disposing twice is idempotent.
  */
 
-import DecodeBase64 from "@codeeditorland/common/Target/Function/DecodeBase64.js";
-
 import { SystemClock } from "@codeeditorland/common/Target/Function/Clock.js";
-
+import DecodeBase64 from "@codeeditorland/common/Target/Function/DecodeBase64.js";
 import { invoke as TauriInvoke } from "@tauri-apps/api/core";
 
 import FileExistsError from "../Error/FileSystemProviderError/Class/FileExistsError.js";
-
 import FileNotFoundError from "../Error/FileSystemProviderError/Class/FileNotFoundError.js";
-
 import InvalidPathError from "../Error/FileSystemProviderError/Class/InvalidPathError.js";
-
-import toFileSystemProviderError from "../Error/FileSystemProviderError/Conversion/toFileSystemProviderError.js";
-
 import UnknownFileSystemError from "../Error/FileSystemProviderError/Class/UnknownFileSystemError.js";
-
+import toFileSystemProviderError from "../Error/FileSystemProviderError/Conversion/toFileSystemProviderError.js";
 import type FileSystemProviderService from "../Interface/FileSystemProvider.js";
-
 import type {
 	IDisposable,
 	IFileSystemProvider,
 	IFileWriteOptions,
 	IWatchOptions,
 } from "../Type/FileSystemType";
-
 import FileType from "../Type/FileType.js";
-
 import URI from "../Type/URI.js";
-
 import MountainCommands from "./MountainCommands.js";
-
 import {
 	ForgetWatchHandle,
 	RecordWatchHandle,

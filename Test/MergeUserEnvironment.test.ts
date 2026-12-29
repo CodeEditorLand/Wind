@@ -28,9 +28,8 @@
 
 import { describe, expect, it } from "vitest";
 
-import MergeUserEnvironment from "../Source/Function/Install/Function/MergeUserEnvironment.js";
-
 import { CreateProcess } from "../Source/Function/Install/Function/CreateProcess.js";
+import MergeUserEnvironment from "../Source/Function/Install/Function/MergeUserEnvironment.js";
 
 describe("Wind MergeUserEnvironment", () => {
 	it("Windows host Path replaces the fallback PATH without leaving both keys", () => {
@@ -82,13 +81,15 @@ describe("Wind MergeUserEnvironment", () => {
 	});
 
 	it("POSIX keys stay case-sensitive and identical spellings overwrite", () => {
-		expect(MergeUserEnvironment(
-			{ HOME: "/home/tester", PATH: "/usr/bin:/bin" },
+		expect(
+			MergeUserEnvironment(
+				{ HOME: "/home/tester", PATH: "/usr/bin:/bin" },
 
-			{ PATH: "/opt/bin:/usr/bin:/bin", path: "/distinct" },
+				{ PATH: "/opt/bin:/usr/bin:/bin", path: "/distinct" },
 
-			false,
-		)).toEqual({
+				false,
+			),
+		).toEqual({
 			HOME: "/home/tester",
 
 			PATH: "/opt/bin:/usr/bin:/bin",

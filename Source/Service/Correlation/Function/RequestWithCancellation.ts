@@ -21,10 +21,8 @@ import {
 	type Timer,
 } from "@codeeditorland/common/Target/Function/Clock.js";
 
-import type Cancellation from "../Type/Cancellation.js";
-
 import CancelledError from "../Class/CancelledError.js";
-
+import type Cancellation from "../Type/Cancellation.js";
 import type Outcome from "../Type/Outcome.js";
 
 export default async <T>(

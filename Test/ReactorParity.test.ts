@@ -41,35 +41,27 @@
  */
 
 import fs from "node:fs";
-
 import path from "node:path";
-
 import { fileURLToPath } from "node:url";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import {
-	CoverageUnavailableError,
-	CoverageUnavailableOf,
-	ParseCoverageUnavailable,
-} from "../Source/IPC/CoverageUnavailable.js";
-
+import { ValidateRoute } from "../Source/Configuration/Route.js";
+import Channel from "../Source/IPC/Channel.js";
 import {
 	ChannelRouteAlias,
 	ChannelRouteSwallow,
 	ChannelRouteTier,
 	RoutePredicatePrefixes,
 } from "../Source/IPC/ChannelRouteMap.js";
-
-import Channel from "../Source/IPC/Channel.js";
-
+import {
+	CoverageUnavailableError,
+	CoverageUnavailableOf,
+	ParseCoverageUnavailable,
+} from "../Source/IPC/CoverageUnavailable.js";
 import SkyEvent from "../Source/IPC/SkyEvent.js";
-
-import { ValidateRoute } from "../Source/Configuration/Route.js";
-
-import FileSystemThrowCommands from "../Source/Service/TauriMainProcessService/Channel/FileSystemThrowCommands.js";
-
 import { TauriMainProcessService } from "../Source/Service/TauriMainProcessService.js";
+import FileSystemThrowCommands from "../Source/Service/TauriMainProcessService/Channel/FileSystemThrowCommands.js";
 
 const Here = path.dirname(fileURLToPath(import.meta.url));
 

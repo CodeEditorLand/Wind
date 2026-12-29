@@ -1,11 +1,11 @@
 /** Wrap one message in the gRPC 5-byte length-prefixed frame. */
 
-import gRPCFrameFlag from "../Status/gRPCFrameFlag.js";
-
 import {
 	GRPC_FRAME_HEADER_BYTES,
 	GRPC_FRAME_LENGTH_OFFSET,
 } from "@codeeditorland/common/Generated/TransportPolicy.js";
+
+import gRPCFrameFlag from "../Status/gRPCFrameFlag.js";
 
 export default (
 	Bytes: Uint8Array,

@@ -60,11 +60,13 @@ export default function ResolveRestModuleBase(ExplicitBase?: string): string {
 	}
 
 	if (typeof window !== "undefined" && typeof document !== "undefined") {
-		return `${typeof location !== "undefined" &&
+		return `${
+			typeof location !== "undefined" &&
 			typeof location.origin === "string" &&
 			location.origin !== "null"
 				? location.origin
-				: ""}/Static/Application/vs/base`;
+				: ""
+		}/Static/Application/vs/base`;
 	}
 
 	return RepositoryBase();

@@ -1,11 +1,11 @@
 /** Extract the first frame (flag + body) from a gRPC frame stream. */
 
-import type FramedMessage from "./FramedMessage.js";
-
 import {
 	GRPC_FRAME_HEADER_BYTES,
 	GRPC_FRAME_LENGTH_OFFSET,
 } from "@codeeditorland/common/Generated/TransportPolicy.js";
+
+import type FramedMessage from "./FramedMessage.js";
 
 export default (Bytes: Uint8Array): FramedMessage | undefined => {
 	if (Bytes.length < GRPC_FRAME_HEADER_BYTES) return undefined;

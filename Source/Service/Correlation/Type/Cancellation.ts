@@ -1,8 +1,8 @@
 /** Where a caller's abandonment can come from. */
 
-import type CancellationTokenLike from "./CancellationTokenLike.js";
-
 import type { Clock } from "@codeeditorland/common/Target/Function/Clock.js";
+
+import type CancellationTokenLike from "./CancellationTokenLike.js";
 
 type Type = {
 	readonly Signal?: AbortSignal;

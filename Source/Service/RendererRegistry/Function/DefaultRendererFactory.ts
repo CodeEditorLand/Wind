@@ -3,17 +3,15 @@
  * routes create a `TauriMainProcessService`.
  */
 
-import type RendererFactory from "../Type/RendererFactory.js";
-
-import type { Route } from "../../../Configuration/Route.js";
-
-import { SelectTransport, WindRoute } from "../../../Configuration/Route.js";
-
+import {
+	SelectTransport,
+	WindRoute,
+	type Route,
+} from "../../../Configuration/Route.js";
 import { CreategRPCChannelClient } from "../../gRPCChannelClient.js";
-
 import { MainProcessServiceFactory } from "../../TauriChannelClient.js";
-
 import { TauriMainProcessService } from "../../TauriMainProcessService.js";
+import type RendererFactory from "../Type/RendererFactory.js";
 
 export default (Route: Route = WindRoute): RendererFactory => {
 	const Selected = MainProcessServiceFactory(SelectTransport(Route));

@@ -19,21 +19,17 @@
  * - The `cocoon:extensionHostReply` Tauri listener is installed once per Wind module instance and always routes to the current session; a rejected installation is retried on the next acquire.
  */
 
-import { Origin } from "@codeeditorland/common/Target/Function/Origin.js";
-
 import {
 	ScheduleTimeout,
 	SystemClock,
 	type Clock,
 } from "@codeeditorland/common/Target/Function/Clock.js";
-
+import { Origin } from "@codeeditorland/common/Target/Function/Origin.js";
 import { CreateSessionScope } from "@codeeditorland/common/Target/Function/SessionScope.js";
-
 import { listen } from "@tauri-apps/api/event";
 
-import Channel from "../../IPC/Channel.js";
-
 import { ResetWatchRegistry } from "../../FileSystem/Implementation/WatchRegistry.js";
+import Channel from "../../IPC/Channel.js";
 
 type ForwardFrame = {
 	Data: Uint8Array;

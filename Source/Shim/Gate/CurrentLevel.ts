@@ -1,8 +1,7 @@
 /** The current shim level */
 
-import Level from "./Level.js";
-
 import type { ShimLevel } from "../Type.js";
+import Level from "./Level.js";
 
 const Value: ShimLevel = Level;
 

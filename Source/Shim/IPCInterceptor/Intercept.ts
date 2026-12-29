@@ -7,16 +7,11 @@
  * @returns The result, from either Land's handler or the original IPC
  */
 
-import { IsEnabled } from "../Gate.js";
-
-import RedirectBus from "../RedirectBus.js";
-
-import SwallowMap from "../SwallowMap.js";
-
-import IPCChannelError from "../../Types/Error/IPCChannelError.js";
-
 import Channel from "../../IPC/Channel.js";
-
+import IPCChannelError from "../../Types/Error/IPCChannelError.js";
+import { IsEnabled } from "../Gate.js";
+import RedirectBus from "../RedirectBus.js";
+import SwallowMap from "../SwallowMap.js";
 import type { SwallowDecision } from "../Type.js";
 
 export default async (
