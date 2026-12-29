@@ -5,9 +5,9 @@
  *
  * ## Contract
  *
- * - `Kind`: `"Native" | "Relay" | "Discard" | "Upstream"` (product intent; the
- *   classification owner is Water, this table is Wind's authored override
- *   until `ProductTile` rows exist).
+ * - `Kind`: `"Native" | "Relay" | "Discard" | "Upstream"` (product intent;
+ *   this table is Wind's authored bridge-tile table; generated surface and
+ *   protocol rows are Maintain Codegen-owned `ProductTile`/`Override` rows).
  * - `Tile`: `{ ID, Surface, Method, Kind, Path, Evidence }`; `ID` is
  *   `WindBridge/<Module>/<Method>`, `Surface` is `WindBridge/<Module>`,
  *   `Path` is the Wind `Source/**` file that owns the surface, and `Evidence`
@@ -34,8 +34,9 @@
  * - Does not enumerate the 592 generated shared surface rows; those are owned
  *   by Wind's route catalog (`Source/Configuration/RouteCatalog.ts` through
  *   `Source/Configuration/Route.ts`) and gated by `Test/RouteFamilies.test.ts`.
- * - `Kind` is product intent, not a Water classification; promotion to
- *   `ProductTile` is Water's `RouteState` decision.
+ * - `Kind` is product intent, not a generated classification; generated
+ *   `ProductTile`/`Override` rows are owned by Maintain Codegen Surface and
+ *   Protocol, not by Wind's bridge tile table.
  */
 
 export * from "./Tiles/Type.js";
