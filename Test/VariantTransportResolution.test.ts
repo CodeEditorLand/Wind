@@ -302,14 +302,12 @@ describe("Wind variant transport resolution", () => {
 	});
 
 	it("without LandTransport, R3 falls back to the shared catalog shape", () => {
-		const Route = ResolveRoute({
+		expect(ResolveRoute({
 			LandPreset: "VinegRPC",
 
 			LandRoute: "R3",
 
 			Variant: "Mountain",
-		});
-
-		expect(Route.Transport).toBe("TauriIPC");
+		}).Transport).toBe("TauriIPC");
 	});
 });

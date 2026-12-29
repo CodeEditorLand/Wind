@@ -254,13 +254,11 @@ describe("Wind extension-host MessagePort bridge", () => {
 				}),
 		);
 
-		const Listen = vi.fn(async () => vi.fn());
-
 		const Window: any = {
 			__TAURI__: {
 				core: { invoke: Invoke },
 
-				event: { listen: Listen },
+				event: { listen: vi.fn(async () => vi.fn()) },
 			},
 
 			postMessage: vi.fn(),
@@ -334,13 +332,11 @@ describe("Wind extension-host MessagePort bridge", () => {
 				}),
 		);
 
-		const Listen = vi.fn(async () => vi.fn());
-
 		const Window: any = {
 			__TAURI__: {
 				core: { invoke: Invoke },
 
-				event: { listen: Listen },
+				event: { listen: vi.fn(async () => vi.fn()) },
 			},
 
 			postMessage: vi.fn(),
@@ -444,13 +440,11 @@ describe("Wind extension-host MessagePort bridge", () => {
 				}),
 		);
 
-		const Listen = vi.fn(async () => vi.fn());
-
 		const Window: any = {
 			__TAURI__: {
 				core: { invoke: Invoke },
 
-				event: { listen: Listen },
+				event: { listen: vi.fn(async () => vi.fn()) },
 			},
 
 			postMessage: vi.fn(),

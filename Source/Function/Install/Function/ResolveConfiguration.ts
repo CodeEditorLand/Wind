@@ -195,18 +195,14 @@ const ResolveSmokeTestDriver = (
 	try {
 		if (typeof window === "undefined") return false;
 
-		const Query = new URLSearchParams(window.location.search).get("Smoke");
-
-		if (IsEnabledFlag(Query)) return true;
+		if (IsEnabledFlag(new URLSearchParams(window.location.search).get("Smoke"))) return true;
 
 		const Storage =
 			typeof window !== "undefined" && "localStorage" in window
 				? window.localStorage
 				: undefined;
 
-		const Stored = Storage ? Storage.getItem("Smoke") : null;
-
-		return IsEnabledFlag(Stored);
+		return IsEnabledFlag(Storage ? Storage.getItem("Smoke") : null);
 	} catch {
 		return false;
 	}
@@ -349,9 +345,7 @@ export default async (
 		const Deadline = Clock.Uptime() + 5000;
 
 		while (typeof Invoke !== "function" && Clock.Uptime() < Deadline) {
-			const Slept = await Sleep(Clock, 25);
-
-			if (Slept !== "Elapsed") break;
+			if ((await Sleep(Clock, 25)) !== "Elapsed") break;
 
 			Invoke = ResolveInvoke();
 		}

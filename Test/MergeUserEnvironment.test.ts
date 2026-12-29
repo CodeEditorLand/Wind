@@ -82,15 +82,13 @@ describe("Wind MergeUserEnvironment", () => {
 	});
 
 	it("POSIX keys stay case-sensitive and identical spellings overwrite", () => {
-		const Merged = MergeUserEnvironment(
+		expect(MergeUserEnvironment(
 			{ HOME: "/home/tester", PATH: "/usr/bin:/bin" },
 
 			{ PATH: "/opt/bin:/usr/bin:/bin", path: "/distinct" },
 
 			false,
-		);
-
-		expect(Merged).toEqual({
+		)).toEqual({
 			HOME: "/home/tester",
 
 			PATH: "/opt/bin:/usr/bin:/bin",

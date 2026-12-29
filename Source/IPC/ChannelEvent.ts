@@ -314,10 +314,7 @@ function ProfileLocationOf(Obj: { profileLocation?: unknown }): unknown {
 
 	const Descriptor = ActiveEnvironmentDescriptor();
 
-	const ExtensionsRoot =
-		Descriptor.extensionsPath || `${Descriptor.userDataDir}/extensions`;
-
-	return DefaultProfileExtensionsURIOf(ExtensionsRoot);
+	return DefaultProfileExtensionsURIOf(Descriptor.extensionsPath || `${Descriptor.userDataDir}/extensions`);
 }
 
 /** Map `sky://extensions/installed` to `InstallExtensionEvent`. */

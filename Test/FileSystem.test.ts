@@ -341,15 +341,13 @@ describe("Wind file system provider", () => {
 
 		Invoke.mockImplementationOnce(async () => false);
 
-		const Missing = await FileSystemProvider.writeBinary(
+		expect(await FileSystemProvider.writeBinary(
 			"file:///missing.bin",
 
 			Content,
 
 			{ create: false, overwrite: true },
-		).catch((Error: unknown) => Error);
-
-		expect(Missing).toBeInstanceOf(FileNotFoundError);
+		).catch((Error: unknown) => Error)).toBeInstanceOf(FileNotFoundError);
 
 		expect(Invoke).not.toHaveBeenCalledWith("MountainIPCInvoke", {
 			method: Channel.FileWriteBinary,
@@ -362,15 +360,13 @@ describe("Wind file system provider", () => {
 
 		Invoke.mockImplementationOnce(async () => true);
 
-		const Existing = await FileSystemProvider.writeBinary(
+		expect(await FileSystemProvider.writeBinary(
 			"file:///a/b.bin",
 
 			Content,
 
 			{ create: true, overwrite: false },
-		).catch((Error: unknown) => Error);
-
-		expect(Existing).toBeInstanceOf(FileExistsError);
+		).catch((Error: unknown) => Error)).toBeInstanceOf(FileExistsError);
 
 		expect(Invoke).not.toHaveBeenCalledWith("MountainIPCInvoke", {
 			method: Channel.FileWriteBinary,

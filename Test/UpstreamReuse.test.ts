@@ -68,11 +68,9 @@ describe("Wind upstream helper reuse", () => {
 	});
 
 	it("MapsMountainFileSystemErrorsToUpstreamTokens", () => {
-		const Missing = ClassifyFileSystemError(
+		expect(ClassifyFileSystemError(
 			"No such file or directory (os error 2)",
-		);
-
-		expect(Missing).toEqual({
+		)).toEqual({
 			code: "FileNotFound",
 
 			fileOperationResult: 1,
@@ -80,9 +78,7 @@ describe("Wind upstream helper reuse", () => {
 			name: `${FileSystemProviderErrorCode.FileNotFound} (FileSystemError)`,
 		});
 
-		const Wrapped = MarkFileSystemError(new Error("ENOENT"));
-
-		expect(toFileSystemProviderErrorCode(Wrapped as Error)).toBe(
+		expect(toFileSystemProviderErrorCode(MarkFileSystemError(new Error("ENOENT")) as Error)).toBe(
 			FileSystemProviderErrorCode.FileNotFound,
 		);
 
@@ -154,7 +150,7 @@ describe("Wind upstream helper reuse", () => {
 			recursive: true,
 		});
 
-		const Mapped = MapWatchFileChanges(
+		expect(MapWatchFileChanges(
 			{
 				changes: [
 					{
@@ -178,9 +174,7 @@ describe("Wind upstream helper reuse", () => {
 			},
 
 			"file",
-		);
-
-		expect(Mapped.map((Change) => Change.resource.path)).toEqual([
+		).map((Change) => Change.resource.path)).toEqual([
 			URI.file("C:\\work\\src\\index.js").path,
 
 			URI.file("C:\\work\\fileA.txt").path,
