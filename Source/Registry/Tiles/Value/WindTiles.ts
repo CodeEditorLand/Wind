@@ -212,7 +212,7 @@ const Value: readonly Tile[] = [
 
 	{
 		Evidence:
-			"SwallowMap.ts: SwallowMap evaluates generated DispatchGraph swallow policy rows, default None",
+			"SwallowMap.ts: SwallowMap evaluates generated SurfaceDescriptor SwallowPolicy rows, default None",
 
 		ID: "WindBridge/Shim/SwallowMap",
 

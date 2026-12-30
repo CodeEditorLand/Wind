@@ -364,8 +364,8 @@ each call to the right backend and carries events back to the UI.
     `ShimLevelOf(WindRoute)`, else `None`: `IsEnabled` is `Level !== "None"`,
     `IsProxy` is `Proxy`, `IsReplace` covers `Replace`/`Own`/`Preempt`, `IsOwn`
     covers `Own`/`Preempt`, and `IsPreempt` is `Preempt`. `SwallowMap` evaluates
-    the generated `Source/Transport/Generated/DispatchGraph.ts`
-    `Swallow/<pattern>` policy rows (first match wins; a pattern starting with
+    the generated `Source/Transport/Generated/SurfaceDescriptor.ts`
+    `SwallowPolicy` rows (first match wins; a pattern starting with
     `^` or containing `.*` is a regex, otherwise a prefix) and defaults to
     `PASSTHROUGH`/`None`. `RedirectBus` routes a swallowed event to the first
     matching handler. `IPCInterceptor` wraps `MountainIPCInvoke` when enabled
@@ -648,7 +648,7 @@ Wind/
 │   ├── Shim/                       # AsyncProxy.ts, EventInterceptor.ts, Gate.ts, IPCInterceptor.ts,
 │   │                               # NetworkProxy.ts, QuickInputRedirect.ts, RedirectBus.ts, ServiceRedirects.ts,
 │   │                               # SwallowMap.ts, Type.ts
-│   ├── Transport/                  # Codec.ts, MountainDispatch.ts, Generated/DispatchGraph.ts
+│   ├── Transport/                  # Codec.ts, MountainDispatch.ts, Generated/SurfaceDescriptor.ts
 │   ├── Types/
 │   │   ├── Error/                  # ConfigurationNotReadyError.ts, SandboxNotReadyError.ts, IPCChannelError.ts
 │   │   ├── Interface/              # ISandboxConfiguration.ts, SandboxGlobals.ts, SandboxContext.ts,

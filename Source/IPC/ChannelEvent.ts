@@ -6,7 +6,7 @@
  * ## Contract
  *
  * - `ChannelEventBridge` maps a channel name to its event methods, each holding a `sky://` wire name and an optional `Map(Payload, Argument?) -> unknown`.
- * - The channel → event → wire rows come from `Generated/ChannelEvent.ts` (`ChannelEventRows`), derived by `Maintain Codegen Sync` from `SkyEvent.rs`, `Channel.rs`, the Route aliases/predicates and the Mountain `sky://` emit sites; every emitted event, including `extensions.onDidInstallExtensions`/`onInstallExtension`/`onUninstallExtension`, `file.fileChange`, `localPty.onDidChangeProperty` and `storage.onDidChangeStorage`, is generated from the authored semantic bindings in `CodegenSync::Sync::Registry::ChannelEvent::Bindings` (no hand-maintained rows here). Every generated wire is validated at module load against the generated dispatch graph (`Transport/Generated/DispatchGraph.ts`): a wire with no `SkyEvent/` dispatch row fails instead of subscribing to nothing.
+ * - The channel → event → wire rows come from `Generated/ChannelEvent.ts` (`ChannelEventRows`), derived by `Maintain Codegen Sync` from `SkyEvent.rs`, `Channel.rs`, the Route aliases/predicates and the Mountain `sky://` emit sites; every emitted event, including `extensions.onDidInstallExtensions`/`onInstallExtension`/`onUninstallExtension`, `file.fileChange`, `localPty.onDidChangeProperty` and `storage.onDidChangeStorage`, is generated from the authored semantic bindings in `CodegenSync::Sync::Registry::ChannelEvent::Bindings` (no hand-maintained rows here). Every generated wire is validated at module load against the generated SurfaceDescriptor projection (`Transport/Generated/SurfaceDescriptor.ts`, `Family = SkyEvent`, `Shape = SkyEvent`, `Member` = wire): a wire with no SkyEvent descriptor row fails instead of subscribing to nothing.
  * - Only payload reshapers are authored here (`Reshapers`): `localPty` maps Mountain payloads to VS Code shapes: `onProcessData` maps `{ id, data }` to `{ id, event: data ?? "" }`, `onProcessExit` maps `{ id, code }` to `{ id, event: code ?? 0 }`, `onProcessReady` maps `{ id, pid, cwd? }` to `{ id, event: { cwd: cwd ?? "", pid: pid ?? 0, windowsPty: undefined } }`, and `onDidChangeProperty` maps `{ id, property, value }` to `{ id, property: { type, value } }`.
  * - `localFilesystem.fileChange`/`file.fileChange` maps `sky://vfs/fileChange` to VS Code's `IFileChange[]`: `{ kind, path }` becomes `[{ resource: { scheme: "file", path }, type }]` (`change`/`updated`=0, `create`/`created`/`added`=1, `delete`/`deleted`=2), and a payload that already carries a `changes` array is passed through.
  * - When `listen(event, argument)` supplies a watcher filter (a sessionId, a handle, or `{ handle }`/`{ sessionId }`), file-change payloads are filtered: a payload `sessionId` must equal the token, a payload `handle` must equal the token or start with `<token>:`; payloads without either field pass through. Mountain's session-scoped `file:watch` handles are `<sessionId>:<requestId>`.
@@ -29,7 +29,7 @@ import {
 
 import { ProductDataFolderName } from "@codeeditorland/common/Generated/ProductIdentity/Constants.js";
 
-import { DispatchGraph } from "../Transport/Generated/DispatchGraph.js";
+import { SurfaceDescriptorRows } from "../Transport/Generated/SurfaceDescriptor.js";
 
 import { ChannelEventRows } from "./Generated/ChannelEvent.js";
 
@@ -534,9 +534,9 @@ const AddRow = (Channel: string, Event: string, Wire: string): void => {
 // The dispatch graph is the one generated route table: every channel-event
 // wire must resolve to a SkyEvent row before the bridge is built.
 const SkyEventWires = new Set(
-	DispatchGraph.filter((Row) => Row.Key.startsWith("SkyEvent/")).map(
-		(Row) => Row.Method,
-	),
+	SurfaceDescriptorRows.filter(
+		(Row) => Row.Family === "SkyEvent" && Row.Shape === "SkyEvent",
+	).map((Row) => Row.Member),
 );
 
 for (const Events of Object.values(ChannelEventRows)) {
