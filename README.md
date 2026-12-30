@@ -44,7 +44,7 @@
 **Plane: Product** \ **Owner:** [`Wind`][Wind] 🍃 \ **Standard:**
 `Wind-Bridge` - consumes observed/classified `RouteState` rows and generated
 contracts; never reads `Research/Keys`, driver crates or `Research/` artifacts;
-boundary audited by `Maintain::Boundary` (`MaintainBoundary` / `ElementBoundary`
+boundary audited by `Boundary` (`MaintainBoundary` / `ElementBoundary`
 gates) and the local gates `Test/Boundary.test.ts`, `Test/Tiles.test.ts`,
 `Test/Bridge.test.ts`, `Test/MainProcessService.test.ts`,
 `Test/Preload.test.ts`, `Test/Install.test.ts`, `Test/FileSystem.test.ts`,
