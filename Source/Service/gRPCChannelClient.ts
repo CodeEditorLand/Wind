@@ -23,6 +23,10 @@
  *   `__LAND_GRPC_TOKEN__`, `__LAND_GRPC_SHELL__`, `__LAND_GRPC_CA__`), the
  *   `__LAND_HOST__` fields, then the process environment (`LAND_MOUNTAIN_GRPC`,
  *   `VINE_AUTH_TOKEN`, `LAND_MOUNTAIN_GRPC_CA`) and the loopback default.
+ *   The `__LAND_GRPC_*` globals are frozen renderer wire identifiers
+ *   (`__LAND_*` SCREAMING_SNAKE_CASE preserved verbatim; `GRPC` is uppercase by
+ *   convention like `MOUNTAIN_GRPC_*`); rename only with a coordinated
+ *   producer/consumer compatibility migration.
  * - `Call(Method, Params?, Options?)` sends `RendererService.Call` under a
  *   string `CorrelationID` mapped to a per-connection `u64 RequestIdentifier`
  *   (`IdentifierOf`/`CorrelationOf` expose the bijection); a cancellation from

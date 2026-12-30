@@ -302,8 +302,10 @@ caller that is already cancelled sends nothing.
   `__LAND_GRPC_CA__`), `__LAND_HOST__` fields, `process.env`
   (`LAND_MOUNTAIN_GRPC`, `VINE_AUTH_TOKEN`, `LAND_MOUNTAIN_GRPC_CA`) and the
   loopback default. The token travels in the `x-vine-auth-token` metadata
-  header. `NativeH2` bounds the `OpenStream` outbound queue (pre-connect and
-  connected-stream backpressure) by the Transport Policy
+  header. The `__LAND_GRPC_*` globals are frozen `__LAND_*` SCREAMING_SNAKE_CASE
+  renderer wire names (`GRPC` uppercase by convention), preserved verbatim
+  across Mountain/Sky/Wind. `NativeH2` bounds the `OpenStream` outbound queue
+  (pre-connect and connected-stream backpressure) by the Transport Policy
   `gRPC_SINK_CAPACITY`; overflow refuses `Call`/`Notify` with a typed
   `gRPCError` (`ResourceExhausted`), `Cancel` stays best-effort, and a
   connected stream whose `write()` returns `false` resumes FIFO on `drain`.

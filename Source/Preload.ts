@@ -19,6 +19,8 @@
  * - `ipcRenderer.on` and `once` return the internal subscription record; `once` also passes the whole event when the payload is falsy.
  */
 
+import { ReplaceEnvironment } from "@codeeditorland/common/Generated/EnvironmentRegistry/Reader.js";
+
 import { invoke as tauriInvoke } from "@tauri-apps/api/core";
 
 import { emit, listen } from "@tauri-apps/api/event";
@@ -250,13 +252,16 @@ const webFrame = {
 // values the browser can observe on its own (platform from `navigator`,
 // chrome from the user agent); nothing is a hardcoded constant.
 
+/** Environment record exposed on the process shim; seeded empty until Mountain's configuration resolves. */
+const ProcessEnvironment: Record<string, string | undefined> = {};
+
 /** Process surface seeded from browser-observable values until the host configuration resolves. */
 const process = {
 	arch: "unknown",
 
 	cwd: () => "/",
 
-	env: {} as Record<string, string | undefined>,
+	env: ProcessEnvironment,
 
 	getProcessMemoryInfo: async () => {
 		try {
@@ -314,7 +319,7 @@ const process = {
 
 	platform: DetectPlatform(),
 
-	shellEnv: async () => process.env,
+	shellEnv: async () => ProcessEnvironment,
 
 	versions: {
 		chrome: navigator.userAgent.match(/Chrome\/(\d+)/)?.[1] || "unknown",
@@ -346,7 +351,10 @@ const AdoptConfiguration = (Config: any): void => {
 	}
 
 	if (Config.userEnv && typeof Config.userEnv === "object") {
-		process.env = Config.userEnv as Record<string, string | undefined>;
+		ReplaceEnvironment(
+			ProcessEnvironment,
+			Config.userEnv as Record<string, string | undefined>,
+		);
 	}
 
 	if (Config.versions && typeof Config.versions === "object") {

@@ -244,8 +244,11 @@ over `Tauri` IPC binary framing:
   `__LAND_GRPC_CA__`), `__LAND_HOST__` fields, `process.env`
   (`LAND_MOUNTAIN_GRPC`, `VINE_AUTH_TOKEN`, `LAND_MOUNTAIN_GRPC_CA`) and the
   loopback default. The token travels in the `x-vine-auth-token` metadata
-  header. `NativeH2` supports cleartext HTTP/2 and TLS; without `CaPath`, only
-  loopback endpoints (`127.*`, `localhost`, `::1`) accept a self-signed
+  header. The `__LAND_GRPC_*` globals are frozen `__LAND_*` SCREAMING_SNAKE_CASE
+  renderer wire names (`GRPC` uppercase by convention), preserved verbatim
+  across Mountain/Sky/Wind. `NativeH2` supports cleartext HTTP/2 and TLS;
+  without `CaPath`, only loopback endpoints (`127.*`, `localhost`, `::1`)
+  accept a self-signed
   certificate, and a non-loopback `https://` endpoint without `CaPath` is
   refused before connect.
 - `Call(Method, Params?, Options?)` sends `RendererService.Call` under a string

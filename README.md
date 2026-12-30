@@ -312,8 +312,11 @@ each call to the right backend and carries events back to the UI.
     `__LAND_GRPC_SHELL__`, `__LAND_GRPC_CA__`), `__LAND_HOST__` fields,
     `process.env` (`LAND_MOUNTAIN_GRPC`, `VINE_AUTH_TOKEN`,
     `LAND_MOUNTAIN_GRPC_CA`) and the loopback default; the token travels in the
-    `x-vine-auth-token` metadata header. Limits: `ConnectWeb` is binary gRPC-Web
-    only; bidirectional `OpenStream` falls back to unary `Call` plus `Watch`;
+    `x-vine-auth-token` metadata header. The `__LAND_GRPC_*` globals are frozen
+    `__LAND_*` SCREAMING_SNAKE_CASE renderer wire names (`GRPC` uppercase by
+    convention), preserved verbatim across Mountain/Sky/Wind. Limits:
+    `ConnectWeb` is binary gRPC-Web only; bidirectional `OpenStream` falls back
+    to unary `Call` plus `Watch`;
     `NativeH2` refuses a non-loopback `https://` endpoint without `CaPath`;
     `NativeH2` bounds its `OpenStream` outbound queue (pre-connect and
     connected-stream backpressure) by `gRPC_SINK_CAPACITY`, refusing overflow
