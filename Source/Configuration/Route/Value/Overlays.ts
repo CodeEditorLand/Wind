@@ -15,7 +15,7 @@ const Value: Readonly<Record<string, MappingRow>> = {
 		ProductFlavor: "IFTNMMMMMM",
 
 		Tiers: {
-			Auth: "Node",
+			Auth: "Mountain",
 
 			Debug: "Mountain",
 
@@ -55,7 +55,9 @@ const Value: Readonly<Record<string, MappingRow>> = {
 		ProductFlavor: "INTNNNNNNN",
 
 		Tiers: {
-			Auth: "Node",
+			// Auth is served natively by Mountain (Authentication::Trait); Cocoon
+			// has no auth route, so keep Auth on Mountain (matches `.env.Land.NodeFirst`).
+			Auth: "Mountain",
 
 			Debug: "Node",
 
@@ -115,8 +117,9 @@ const Value: Readonly<Record<string, MappingRow>> = {
 		ProductFlavor: "IWTAMMMMMM",
 
 		// Every routable subsystem stays on Mountain: no Node/Cocoon fallback
-		// (matches `.env.Land.RustOnly`; `Tasks`/`Auth` default to `Node` in
-		// the generated Tier table, so they must be listed explicitly).
+		// (matches `.env.Land.RustOnly`; `Tasks` defaults to `Node` in the
+		// generated Tier table, so it must be listed explicitly; `Auth` defaults
+		// to `Mountain`).
 		Tiers: {
 			Auth: "Mountain",
 
