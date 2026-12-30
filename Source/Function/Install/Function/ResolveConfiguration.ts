@@ -11,10 +11,12 @@
  * - `ResolveConfiguration() -> Promise<ISandboxConfiguration>` fetches `/product.json` via `LoadProductJSON`, reads `_VSCODE_FILE_ROOT` (default `"/Static/Application/"`), strips its origin for `appRoot`, and polls up to 5 s for a Tauri invoke function.
  * - When invoke is available, calls `MountainIPCInvoke` with `Channel.NativeHostGetEnvironmentPaths` and `params: []` for the typed `LandEnvironmentDescriptor` (`schema`, `userDataDir`, `logsPath`, `homeDir`, `tmpDir`, `builtinExtensionsPath`, `extensionsPath`, `devLog`) projected through the generated `EnvironmentDescriptor` module; it also queries `Channel.WindowGetZoom` for the initial `zoomLevel` (falling back to `0`).
  * - Every default-profile resource (`settingsResource`, `location`, `mcpResource`, `extensionsResource`, `cacheHome`, ...) and `profiles.home` is derived from the resolved descriptor paths through `EnvironmentProfilesOf` (generated from the Common `EnvironmentDescriptor::Schema` + `Common::Profile::Layout`), never from hard-coded `/User/...` placeholders; `extensionsResource` is rooted at the effective extensions path (CLI `--extensions-dir` > `Lodge` > default).
- * - When invoke is available, calls the `MountainGetWorkbenchConfiguration` Tauri command and adopts the host process facts it reports: `platform`, `arch`, `execPath`, `VSCODE_CWD` (falling back to `appRoot`) as `cwd`, string entries of `versions`, and `userEnv` merged over the constructed defaults.
+ * - When invoke is available, calls the `MountainGetWorkbenchConfiguration` Tauri command and adopts the host process facts it reports: `platform`, `arch`, `execPath`, `VSCODE_CWD` (falling back to `appRoot`) as `cwd`, string entries of `versions`, `accessibilitySupport` (boolean, from Mountain's OS screen-reader probe / `LAND_ACCESSIBILITY_SUPPORT` override), and `userEnv` merged over the constructed defaults.
+ * - `accessibilitySupport` is the platform accessibility signal the stock workbench `AccessibilityService` reads through `NativeWorkbenchEnvironmentService.window.accessibilitySupport` (Electron's `app.accessibilitySupportEnabled` equivalent). It is `true` only when the host payload carries the boolean `true`; when Mountain reports `false`, omits the field or the command fails, the sandbox configuration reports `false` and the stock workbench still honours `editor.accessibilitySupport: on`.
  * - When Mountain does not report `platform`/`arch` (command failed, timed out, or answered without them), derives them from the webview's `navigator.platform`/`navigator.userAgent` (`MacIntel` -> `darwin`, `Win32` -> `win32`, `Linux x86_64` -> `linux`) instead of leaving them absent; VS Code's `platform.js` reads `window.vscode.process.platform` and would otherwise treat a Mac build as non-macOS (Ctrl instead of Cmd shortcuts).
  * - Adopts the host `nls.language`/`nls.messages` reported by `MountainGetWorkbenchConfiguration` when present; otherwise resolves `nls.language` through the shared Common runtime locale resolver (`@codeeditorland/common/Target/Function/ResolveLanguage.js`) from `HostProcess.userEnv` (`VSCODE_NLS_CONFIG`/`VSLANG`/`LC_ALL`/`LANG`) or `navigator.language`, defaulting to `en`, using the same normalization as Mountain's `EnvironmentProvider::ResolveLanguage`.
  * - Resolves `product.urlProtocol` from the host `userEnv` `ProductURLProtocol` override when present, else `product.json`'s `urlProtocol`, validated as an RFC 3986 scheme with the generated `ProductURLProtocol` identity as the fallback.
+ * - `product.defaultChatAgent` is owned by `/product.json` (spread through `Product`): a declared value passes through unchanged, while a product that declares none receives `UndeclaredDefaultChatAgent` — a structural placeholder with empty `chatExtensionId`/`chatExtensionOutputId`/`extensionId` so upstream `DefaultAccountService` boots (`toDefaultAccountConfig` reads `defaultChatAgent` unguarded) while upstream's own `!defaultChatAgent.chatExtensionId` guards treat no chat extension as configured. Wind never fabricates a 'vscode' agent or model; Land ships no chat model backend, and Mountain seeds `chat.disableAIFeatures: true` in User/settings.json as the typed disable/hide owner so the workbench keeps chat setup, entitlements and the chat view hidden unless an installed extension contributes a chat participant with its own language-model provider.
  * - Reads `?folder=` and `?workspace=` from `window.location.search`, strips trailing slashes from folders (keeping `"/"`), normalises a Windows drive path to a `file:` URI path, and emits `workspace` in Tauri as either a single-folder `{id, uri}` or, when `?workspace=` names a `.code-workspace` file (a `file:` URI or native path), a multi-root `{id, configPath}`; a browser receives `folderUri` only, so the two never coexist.
  * - Opt-in workbench smoke-test driver: when the host `userEnv` carries a truthy `Smoke` or `VSCODE_SMOKE_TEST_DRIVER` (case-insensitive key match for Windows hosts), the build-time `import.meta.env.Smoke` define is truthy, the URL query carries a truthy `Smoke`, or `localStorage.Smoke` is `"1"`/`"true"`, the resolved configuration carries top-level `"enable-smoke-test-driver": true` for `NativeWorkbenchEnvironmentService`. When none is set the key is omitted, so default product behavior is unchanged.
  * - Opt-in `--disable-extensions` translation: when the host `userEnv` carries a truthy `DisableExtensions` (case-insensitive key match for Windows hosts), the resolved configuration carries top-level `"disable-extensions": true` for `NativeWorkbenchEnvironmentService`, which makes the workbench disable every non-builtin extension for this launch. When unset the key is omitted.
@@ -111,6 +113,87 @@ type LandProduct = {
 	serverApplicationName: string;
 
 	embedderIdentifier?: string;
+};
+
+/**
+ * Structural `defaultChatAgent` placeholder for a product that declares none.
+ * Upstream `DefaultAccountService` reads `productService.defaultChatAgent`
+ * unguarded at workbench boot (`toDefaultAccountConfig`), so the object stays
+ * structurally present, but its extension ids are empty: upstream's own
+ * `!defaultChatAgent.chatExtensionId` guards treat no chat extension as
+ * configured and the Mountain-seeded `chat.disableAIFeatures` setting disables
+ * and hides built-in AI features. No extension, agent or model is fabricated.
+ */
+const UndeclaredDefaultChatAgent = {
+	chatExtensionId: "",
+
+	chatExtensionOutputId: "",
+
+	chatQuotaExceededContext: "",
+
+	chatRefreshTokenCommand: "",
+
+	completionsAdvancedSetting: "",
+
+	completionsEnablementSetting: "",
+
+	completionsMenuCommand: "",
+
+	completionsQuotaExceededContext: "",
+
+	completionsRefreshTokenCommand: "",
+
+	documentationUrl: "",
+
+	entitlementSignupLimitedUrl: "",
+
+	entitlementUrl: "",
+
+	extensionId: "",
+
+	generateCommitMessageCommand: "",
+
+	manageOverageUrl: "",
+
+	managePlanUrl: "",
+
+	manageSettingsUrl: "",
+
+	mcpRegistryDataUrl: "",
+
+	nextEditSuggestionsSetting: "",
+
+	privacyStatementUrl: "",
+
+	provider: {
+		apple: { id: "apple", name: "Apple" },
+
+		default: { id: "default", name: "Default" },
+
+		enterprise: { id: "enterprise", name: "Enterprise" },
+
+		google: { id: "google", name: "Google" },
+	},
+
+	providerScopes: [["read"], ["write"]],
+
+	providerUriSetting: "ai.provider.uri",
+
+	publicCodeMatchesUrl: "",
+
+	resolveMergeConflictsCommand: "",
+
+	signUpUrl: "",
+
+	skusDocumentationUrl: "",
+
+	termsStatementUrl: "",
+
+	tokenEntitlementUrl: "",
+
+	upgradePlanUrl: "",
+
+	walkthroughCommand: "",
 };
 
 /** Resolves the product URI scheme from the host override or product.json. */
@@ -444,6 +527,8 @@ export default async (
 
 		versions?: Record<string, string>;
 
+		accessibilitySupport?: boolean;
+
 		userEnv?: Record<string, string>;
 
 		nls?: { language: string; messages: string[] };
@@ -504,6 +589,11 @@ export default async (
 
 					if (Object.keys(UserEnv).length > 0)
 						HostProcess.userEnv = UserEnv;
+				}
+
+				if (typeof Raw["accessibilitySupport"] === "boolean") {
+					HostProcess.accessibilitySupport =
+						Raw["accessibilitySupport"];
 				}
 
 				if (Raw["nls"] && typeof Raw["nls"] === "object") {
@@ -797,7 +887,7 @@ export default async (
 	);
 
 	return {
-		accessibilitySupport: false,
+		accessibilitySupport: HostProcess.accessibilitySupport === true,
 
 		appRoot: AppRoot,
 
@@ -933,7 +1023,10 @@ export default async (
 		product: {
 			// The full `/product.json` document (see LoadProductJSON); the
 			// explicit fields below are the identity/defaults the workbench
-			// reads unguarded.
+			// reads unguarded. `defaultChatAgent` is owned by the product
+			// document: a declared value passes through, otherwise the
+			// structural placeholder keeps upstream `DefaultAccountService`
+			// booting with no chat extension claimed.
 			...Product,
 
 			applicationName: Product.applicationName,
@@ -944,78 +1037,11 @@ export default async (
 
 			date: FormatUTCMillis(SystemClock.WallMillis()),
 
-			defaultChatAgent: {
-				chatExtensionId: "vscode",
-
-				chatExtensionOutputId: "vscode",
-
-				chatQuotaExceededContext: "",
-
-				chatRefreshTokenCommand: "",
-
-				completionsAdvancedSetting: "",
-
-				completionsEnablementSetting: "",
-
-				completionsMenuCommand: "",
-
-				completionsQuotaExceededContext: "",
-
-				completionsRefreshTokenCommand: "",
-
-				documentationUrl: "https://code.visualstudio.com/docs",
-
-				entitlementSignupLimitedUrl:
-					"https://code.visualstudio.com/docs",
-
-				entitlementUrl: "https://code.visualstudio.com/docs",
-
-				extensionId: "vscode",
-
-				generateCommitMessageCommand: "",
-
-				manageOverageUrl: "https://code.visualstudio.com/docs",
-
-				managePlanUrl: "https://code.visualstudio.com/docs",
-
-				manageSettingsUrl: "https://code.visualstudio.com/docs",
-
-				mcpRegistryDataUrl: "https://code.visualstudio.com/docs",
-
-				nextEditSuggestionsSetting: "",
-
-				privacyStatementUrl: "https://privacy.microsoft.com",
-
-				provider: {
-					apple: { id: "apple", name: "Apple" },
-
-					default: { id: "default", name: "Default" },
-
-					enterprise: { id: "enterprise", name: "Enterprise" },
-
-					google: { id: "google", name: "Google" },
-				},
-
-				providerScopes: [["read"], ["write"]],
-
-				providerUriSetting: "ai.provider.uri",
-
-				publicCodeMatchesUrl: "https://code.visualstudio.com/docs",
-
-				resolveMergeConflictsCommand: "",
-
-				signUpUrl: "https://code.visualstudio.com/docs",
-
-				skusDocumentationUrl: "https://code.visualstudio.com/docs",
-
-				termsStatementUrl: "https://code.visualstudio.com/terms",
-
-				tokenEntitlementUrl: "https://code.visualstudio.com/docs",
-
-				upgradePlanUrl: "https://code.visualstudio.com/docs",
-
-				walkthroughCommand: "",
-			},
+			defaultChatAgent:
+				typeof Product.defaultChatAgent === "object" &&
+				Product.defaultChatAgent !== null
+					? Product.defaultChatAgent
+					: UndeclaredDefaultChatAgent,
 
 			extensionProperties: {},
 
