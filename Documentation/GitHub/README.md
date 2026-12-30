@@ -203,7 +203,7 @@ the transport codec, the bridge tile registry and the export dialect.
   [`Mountain`][Mountain] ⛰️'s dev-log file sink, release builds ship with zero
   telemetry, and span timestamps are Unix-epoch nanoseconds.
 
-Boundary is audited by `Maintain::Boundary` (`MaintainBoundary` /
+Boundary is audited by `Boundary` (`MaintainBoundary` /
 `ElementBoundary` gates) and by `Test/Boundary.test.ts`, `Test/Tiles.test.ts`.
 
 ---
