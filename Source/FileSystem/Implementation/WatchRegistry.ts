@@ -11,18 +11,18 @@
  *   - `{ handle, kind, path }` events map `create`/`change`/`delete` to types 1/0/2 and build the resource relative to the registered watch root (root scheme/authority preserved, path replaced by the event path); paths outside the root, nested paths for a non-recursive watch, and excluded globs are dropped. A `rename`/`moved` event carrying an old path (`oldPath`/`from`/`fromPath`/`previousPath`/`oldUri`/`sourcePath`) emits delete (2) for the old path and create (1) for the new path, dropping whichever side is outside the root; a rename without an old path emits only create (1).
  *   - When the registry is empty (legacy hosts or registrations predating metadata), `{ handle, kind, path }` events fall back to the previous behavior: `file` scheme only, paths converted with `FileURIOfPath`; batch changes are filtered by `scheme` only.
  * - Containment is computed on normalized URI paths (`/` separators, trailing slash removed except filesystem roots) and is case-insensitive for Windows drive/UNC roots. Excludes are VS Code-style globs matched through upstream `vs/base/common/glob` `parse` against the path relative to the watch root.
- * - `Registry` is a `CreateSessionScope<string, WatchRegistration>`: watch handle metadata is extension-host session state. `ResetWatchRegistry()` clears the scope (advancing its generation) and the pure bounded glob parse cache, and `AcquireExtensionHostPort` calls it on every new extension-host port so a watch registration from a dead host cannot correlate or suppress the next session's file-change events.
+ * - Watch handle metadata is extension-host session state stored in the shared `ExtensionHostSessions` scope (`Function/MessagePort/ExtensionHostSession.ts`), the same single generation fence as the port relay state: `AcquireExtensionHostPort` clears that scope on every new extension-host port, so watch registrations from a dead host cannot correlate or suppress the next session's file-change events. `ResetWatchRegistry()` clears only the current session's watch registrations and the pure bounded glob parse cache (used by tests and host teardown).
  *
  * ## Limits
  *
- * - Handle metadata is in-memory and per Wind module instance; it is not persisted or sent to Mountain. Events arriving before the asynchronous `file:watch` registration resolves see an empty registry and use the legacy fallback. A new extension-host port acquire resets the registry, so callers re-record their handles when the host reattaches.
+ * - Handle metadata is in-memory and per Wind module instance; it is not persisted or sent to Mountain. Events arriving before the asynchronous `file:watch` registration resolves see an empty registry and use the legacy fallback. A new extension-host port acquire resets the shared extension-host session (port relay state and watch registrations together), so callers re-record their handles when the host reattaches.
  * - Glob matching is upstream VS Code's `glob.parse`: it supports `**`, `*`, `?`, brace alternation and character classes. Exclude patterns are normalised to `/` separators and a leading `./` is stripped before parsing.
  * - Duplicate suppression across events is the subscriber's job (`Workbench/Implementation/WorkbenchIntegrationImplementation.ts` coalesces identical `resource`/`type` changes within 100 ms); this module only deduplicates identical entries inside one `{ changes }` batch or rename result.
  */
 
 import { IsURISchemeSyntax } from "@codeeditorland/common/Generated/URISchemeRegistry/Constants.js";
 
-import { CreateSessionScope } from "@codeeditorland/common/Target/Function/SessionScope.js";
+import { EnsureExtensionHostSession } from "../../Function/MessagePort/ExtensionHostSession.js";
 
 import {
 	parse as ParseGlob,
@@ -75,7 +75,8 @@ export interface WatchFileChange {
 // Registry State
 // ============================================================================
 
-const Registry = CreateSessionScope<string, WatchRegistration>();
+const WatchRegistrations = (): Map<string, WatchRegistration> =>
+	EnsureExtensionHostSession().WatchRegistrations;
 
 const GlobCache = new Map<string, ParsedPattern>();
 
@@ -135,7 +136,7 @@ export const RecordWatchHandle = (
 		rootPath: RootPath,
 	};
 
-	Registry.Insert(Key, Registration);
+	WatchRegistrations().set(Key, Registration);
 
 	return Registration;
 };
@@ -152,15 +153,17 @@ export const ForgetWatchHandle = (
 	if (RegistrationOrHandle === undefined) return false;
 
 	if (typeof RegistrationOrHandle === "object") {
-		if (Registry.Get(RegistrationOrHandle.handle) !== RegistrationOrHandle)
+		const Current = WatchRegistrations();
+
+		if (Current.get(RegistrationOrHandle.handle) !== RegistrationOrHandle)
 			return false;
 
-		return Registry.Remove(RegistrationOrHandle.handle) !== undefined;
+		return Current.delete(RegistrationOrHandle.handle);
 	}
 
 	const Key = NormalizeWatchHandle(RegistrationOrHandle);
 
-	return Key !== undefined ? Registry.Remove(Key) !== undefined : false;
+	return Key !== undefined ? WatchRegistrations().delete(Key) : false;
 };
 
 /** Look up the watch registration for a raw or normalized handle. */
@@ -169,19 +172,19 @@ export const LookupWatchHandle = (
 ): WatchRegistration | undefined => {
 	const Key = NormalizeWatchHandle(Handle);
 
-	return Key !== undefined ? Registry.Get(Key) : undefined;
+	return Key !== undefined ? WatchRegistrations().get(Key) : undefined;
 };
 
 /** Whether any watch handle metadata is currently registered. */
-export const HasWatchMetadata = (): boolean => !Registry.IsEmpty();
+export const HasWatchMetadata = (): boolean => WatchRegistrations().size > 0;
 
 /** Snapshot of all current watch registrations. */
 export const ListWatchHandles = (): readonly WatchRegistration[] =>
-	Registry.Entries().map(([, Registration]) => Registration);
+	Array.from(WatchRegistrations().values());
 
-/** Clear all registrations and cached globs (host teardown and every new extension-host port acquire). */
+/** Clear the current session's watch registrations and cached globs (host teardown and tests; a new extension-host port clears the whole shared session). */
 export const ResetWatchRegistry = (): void => {
-	Registry.Clear();
+	WatchRegistrations().clear();
 
 	GlobCache.clear();
 };
@@ -502,10 +505,12 @@ export const MapWatchFileChanges = (
 
 	const Handle = NormalizeWatchHandle(Obj["handle"]);
 
-	const Registration =
-		Handle !== undefined ? Registry.Get(Handle) : undefined;
+	const CurrentRegistrations = WatchRegistrations();
 
-	const HasMetadata = !Registry.IsEmpty();
+	const Registration =
+		Handle !== undefined ? CurrentRegistrations.get(Handle) : undefined;
+
+	const HasMetadata = CurrentRegistrations.size > 0;
 
 	const Mapped: WatchFileChange[] = [];
 
