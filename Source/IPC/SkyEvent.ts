@@ -106,6 +106,8 @@ export default ({
 	TerminalReplay: "sky://terminal/replay",
 	TerminalResize: "sky://terminal/resize",
 	TerminalShow: "sky://terminal/show",
+	TestEmitFailureDiagnostics: "sky://test/emit-failure-diagnostics",
+	TestEmitSuccessDiagnostics: "sky://test/emit-success-diagnostics",
 	TestPayload: "sky://test/payload",
 	TestRegistered: "sky://test/registered",
 	TestRunStarted: "sky://test/run-started",
