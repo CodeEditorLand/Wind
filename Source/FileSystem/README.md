@@ -43,8 +43,8 @@ Native File System
 
 The service invokes these [Mountain][Mountain] ⛰️ IPC commands. Channel names
 come from `Element/Common/Configuration/Source/Workbench/IPC/Channel.rs`,
-mirrored by `Element/Wind/Source/IPC/Channel.Table.ts` (re-exported by `Channel.ts`). [Mountain][Mountain] ⛰️
-handles them under
+mirrored by `Element/Wind/Source/IPC/Channel.Table.ts` (re-exported by
+`Channel.ts`). [Mountain][Mountain] ⛰️ handles them under
 `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Native/FileSystem/`.
 
 | Command                 | Description                          | Parameters                                                            |

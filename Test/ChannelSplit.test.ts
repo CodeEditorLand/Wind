@@ -17,7 +17,9 @@
  */
 
 import fs from "node:fs";
+
 import path from "node:path";
+
 import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
@@ -60,7 +62,9 @@ function StaticClosure(Entry: string): Set<string> {
 
 			const Next = [
 				Base.replace(/\.js$/, ".ts"),
+
 				Base + ".ts",
+
 				Base,
 			].find((Each) => fs.existsSync(Each));
 
@@ -115,9 +119,13 @@ describe("generated Channel split", () => {
 
 		for (const Name of [
 			"ChannelRoutePrefixes",
+
 			"WindowGetZoom",
+
 			"WindowSetZoom",
+
 			"CocoonExtensionHostMessage",
+
 			"CocoonExtensionHostReply",
 		] as const) {
 			expect(Main[Name], Name).toBe(
@@ -134,7 +142,11 @@ describe("generated Channel split", () => {
 				["Function", "MessagePort", "AcquireExtensionHostPort.ts"],
 				["CocoonExtensionHostMessage", "CocoonExtensionHostReply"],
 			],
-			["ChannelRoute.ts", ["IPC", "ChannelRoute.ts"], ["ChannelRoutePrefixes"]],
+			[
+				"ChannelRoute.ts",
+				["IPC", "ChannelRoute.ts"],
+				["ChannelRoutePrefixes"],
+			],
 		] as const;
 
 		for (const [Name, Parts, Names] of Consumers) {
@@ -157,13 +169,17 @@ describe("generated Channel split", () => {
 
 		const Compact = path.join(
 			Root,
+
 			"Source",
+
 			"IPC",
+
 			"Channel.Constants.ts",
 		);
 
 		for (const Entry of [
 			path.join(Root, "Source", "Preload.ts"),
+
 			path.join(Root, "Source", "IPC", "ChannelRoute.ts"),
 		]) {
 			const Closure = StaticClosure(Entry);

@@ -33,6 +33,8 @@ export default (Message: string): CoverageUnavailableReport | null => {
 
 		GapTotal,
 
+		GeneratedGap: Groups["GeneratedGap"] ?? "",
+
 		Method: Groups["Method"] ?? "",
 
 		Priority: Groups["Priority"] ?? "",
@@ -42,7 +44,5 @@ export default (Message: string): CoverageUnavailableReport | null => {
 		Requested: Groups["Requested"] ?? "",
 
 		Route: Groups["Route"] ?? "",
-
-		GeneratedGap: Groups["GeneratedGap"] ?? "",
 	};
 };

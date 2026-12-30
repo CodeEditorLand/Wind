@@ -234,7 +234,7 @@ export default (Options: TauriChannelOptions = {}): TauriChannelProtocol => {
 	const Seal = (): void => {
 		if (PendingFrames.length === 0) return;
 
-		Batches.push({ Frames: PendingFrames, Bytes: PendingBytes });
+		Batches.push({ Bytes: PendingBytes, Frames: PendingFrames });
 
 		PendingFrames = [];
 

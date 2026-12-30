@@ -182,6 +182,7 @@ describe("Wind R5 TauriChannel renderer", () => {
 		const Invoke = vi.fn(
 			async (
 				_Command: string,
+
 				_Args?: Record<string, unknown>,
 			): Promise<unknown> => ({ batch: "AAAAAgcIAAAAAQk=" }),
 		);
@@ -196,11 +197,7 @@ describe("Wind R5 TauriChannel renderer", () => {
 
 		Protocol.onMessage((Message) => Received.push(Message.buffer));
 
-		for (const Frame of [
-			[1, 2],
-			[3],
-			[4, 5, 6],
-		]) {
+		for (const Frame of [[1, 2], [3], [4, 5, 6]]) {
 			Protocol.send({
 				buffer: Uint8Array.from(Frame),
 
@@ -235,6 +232,7 @@ describe("Wind R5 TauriChannel renderer", () => {
 		const Invoke = vi.fn(
 			async (
 				_Command: string,
+
 				_Args?: Record<string, unknown>,
 			): Promise<unknown> => ({}),
 		);
@@ -286,6 +284,7 @@ describe("Wind R5 TauriChannel renderer", () => {
 		const OversizedInvoke = vi.fn(
 			async (
 				_Command: string,
+
 				_Args?: Record<string, unknown>,
 			): Promise<unknown> => ({}),
 		);
@@ -319,11 +318,7 @@ describe("Wind R5 TauriChannel renderer", () => {
 			Listen,
 		});
 
-		for (
-			let Index = 0;
-			Index < TAURI_OUTBOUND_QUEUE_CAPACITY;
-			Index += 1
-		) {
+		for (let Index = 0; Index < TAURI_OUTBOUND_QUEUE_CAPACITY; Index += 1) {
 			Protocol.send({
 				buffer: Uint8Array.of(Index & 0xff),
 
@@ -372,11 +367,7 @@ describe("Wind R5 TauriChannel renderer", () => {
 			Listen,
 		});
 
-		for (
-			let Index = 0;
-			Index < TAURI_OUTBOUND_QUEUE_CAPACITY;
-			Index += 1
-		) {
+		for (let Index = 0; Index < TAURI_OUTBOUND_QUEUE_CAPACITY; Index += 1) {
 			ByteBound.send({ buffer: Uint8Array.of(1), byteLength: 1 });
 
 			await Promise.resolve();
@@ -420,17 +411,16 @@ describe("Wind R5 TauriChannel renderer", () => {
 			DecodeFrameBatch(
 				EncodeFrameBatch([
 					Uint8Array.from([1, 2, 3]),
+
 					Uint8Array.from([4]),
 				]),
 			)?.map((Frame) => Array.from(Frame)),
-		).toEqual([
-			[1, 2, 3],
-			[4],
-		]);
+		).toEqual([[1, 2, 3], [4]]);
 
 		const Invoke = vi.fn(
 			async (
 				_Command: string,
+
 				_Args?: Record<string, unknown>,
 			): Promise<unknown> => ({ batch: "%%% not base64 %%%" }),
 		);

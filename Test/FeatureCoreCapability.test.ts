@@ -31,9 +31,13 @@ const Here = path.dirname(fileURLToPath(import.meta.url));
 
 const ServiceDirectory = path.resolve(
 	Here,
+
 	"..",
+
 	"Source",
+
 	"Service",
+
 	"TauriMainProcessService",
 );
 
@@ -44,7 +48,9 @@ describe("TauriMainProcessService capability imports", () => {
 	it("loads the compact capability module instead of the full runtime tables", () => {
 		for (const Module of [
 			"Tier/_TierWebSocket.ts",
+
 			"Tier/_TierIPC.ts",
+
 			"Service/TauriChannel.ts",
 		]) {
 			const Source = Read(...Module.split("/"));

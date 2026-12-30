@@ -34,10 +34,7 @@ import { DetectPlatform } from "./Function/Install/Function/Platform.js";
 
 import AcquireExtensionHostPort from "./Function/MessagePort/AcquireExtensionHostPort.js";
 
-import {
-	WindowGetZoom,
-	WindowSetZoom,
-} from "./IPC/Channel.Constants.js";
+import { WindowGetZoom, WindowSetZoom } from "./IPC/Channel.Constants.js";
 
 // ============================================================================
 // Atom: Subscription registry
@@ -353,6 +350,7 @@ const AdoptConfiguration = (Config: any): void => {
 	if (Config.userEnv && typeof Config.userEnv === "object") {
 		ReplaceEnvironment(
 			ProcessEnvironment,
+
 			Config.userEnv as Record<string, string | undefined>,
 		);
 	}

@@ -1,8 +1,6 @@
 /** Build the RendererService client over the selected transport strategy. */
 
-import {
-	gRPC_MAX_PENDING_REQUESTS,
-} from "@codeeditorland/common/Generated/TransportPolicy/Constants.js";
+import { gRPC_MAX_PENDING_REQUESTS } from "@codeeditorland/common/Generated/TransportPolicy/Constants.js";
 
 import {
 	DecodeEnvelope,

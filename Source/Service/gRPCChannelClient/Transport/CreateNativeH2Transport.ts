@@ -29,9 +29,7 @@
 
 import type * as HTTP2 from "node:http2";
 
-import {
-	gRPC_SINK_CAPACITY,
-} from "@codeeditorland/common/Generated/TransportPolicy/Constants.js";
+import { gRPC_SINK_CAPACITY } from "@codeeditorland/common/Generated/TransportPolicy/Constants.js";
 
 import {
 	DecodegRPCMessage,
@@ -103,7 +101,8 @@ export default (
 
 		if (Session && !Session.closed && !Session.destroyed) return Session;
 
-		const NodeHTTP2 = TransportOptions.HTTP2 ?? (await import("node:http2"));
+		const NodeHTTP2 =
+			TransportOptions.HTTP2 ?? (await import("node:http2"));
 
 		const EndpointURL = new URL(Endpoint);
 
@@ -699,11 +698,7 @@ export default (
 			Write: (Message: Uint8Array) => {
 				if (Closed) return;
 
-				if (
-					Request &&
-					!Backpressured &&
-					OutboundQueue.length === 0
-				) {
+				if (Request && !Backpressured && OutboundQueue.length === 0) {
 					if (Request.writableNeedDrain) {
 						Backpressured = true;
 					} else {

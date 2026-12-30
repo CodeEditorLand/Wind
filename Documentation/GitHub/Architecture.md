@@ -41,14 +41,14 @@ onto `Tauri`:
 
 ## Overview 📋
 
-| Attribute         | Value                                                                                                                                                                                                                                                                                                         |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Language          | `TypeScript`                                                                                                                                                                                                                                                                                                  |
-| Host              | `Tauri` v2 (`@tauri-apps/api` `invoke`, `emit`, `listen`); browser and `Node` hosts for `ServerWS`, `WebSocketDirect` and `VinegRPCWeb`                                                                                                                                                                       |
-| Wire              | `MountainIPCInvoke`, `MountainIPCReceiveMessage`, `MountainChannelFrame`, `Vine.RendererService`, `ServerWS`, [`Mist`][Mist] 🌫️ WebSocket, `sky://` Tauri events                                                                                                                                              |
-| Dependencies      | `@codeeditorland/rest`, `@tauri-apps/api`, `typescript`                                                                                                                                                                                                                                                       |
-| Consumed by       | [`Sky`][Sky] 🌌 via `@codeeditorland/wind`; [`Mountain`][Mountain] ⛰️ serves the routed channel prefixes and the `cocoon:request` relay                                                                                                                                                                       |
-| Route manifest    | `Source/Configuration/Route.ts`, `Source/Configuration/RouteCatalog.ts` (`R1`-`R43`)                                                                                                                                                                                                                          |
+| Attribute         | Value                                                                                                                                                                                                                                                                                                                                                                           |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Language          | `TypeScript`                                                                                                                                                                                                                                                                                                                                                                    |
+| Host              | `Tauri` v2 (`@tauri-apps/api` `invoke`, `emit`, `listen`); browser and `Node` hosts for `ServerWS`, `WebSocketDirect` and `VinegRPCWeb`                                                                                                                                                                                                                                         |
+| Wire              | `MountainIPCInvoke`, `MountainIPCReceiveMessage`, `MountainChannelFrame`, `Vine.RendererService`, `ServerWS`, [`Mist`][Mist] 🌫️ WebSocket, `sky://` Tauri events                                                                                                                                                                                                                |
+| Dependencies      | `@codeeditorland/rest`, `@tauri-apps/api`, `typescript`                                                                                                                                                                                                                                                                                                                         |
+| Consumed by       | [`Sky`][Sky] 🌌 via `@codeeditorland/wind`; [`Mountain`][Mountain] ⛰️ serves the routed channel prefixes and the `cocoon:request` relay                                                                                                                                                                                                                                         |
+| Route manifest    | `Source/Configuration/Route.ts`, `Source/Configuration/RouteCatalog.ts` (`R1`-`R43`)                                                                                                                                                                                                                                                                                            |
 | Generated mirrors | `Source/IPC/Channel.ts`, `Source/IPC/Channel.Constants.ts`, `Source/IPC/Channel.Table.ts`, `Source/IPC/ChannelRouteMap.ts`, `Source/IPC/ChannelStubMap.ts`, `Source/IPC/SkyEvent.ts`, `Source/IPC/Generated/ChannelEvent.ts`, `Source/Configuration/Defines.ts`, `Source/Utility/Tier.ts`, `Source/Service/Generated/IPCStat.ts`, `Source/Transport/Generated/DispatchGraph.ts` |
 
 ---
@@ -286,9 +286,9 @@ caller that is already cancelled sends nothing.
   imports the vanilla `IPCClient` and `VSBuffer` from [`Rest`][Rest] ⛱️ and
   speaks the R5 `MountainChannelFrame` command/event. The first frame is the
   serialized client `ctx`, followed by `ChannelClient` request frames and
-  `ChannelServer` response/event frames; no Wind-private framing. Frames sent
-  in one turn coalesce into one `{ batch: string }` invoke (base64 of
-  big-endian length-prefixed concatenated frames; a single frame keeps
+  `ChannelServer` response/event frames; no Wind-private framing. Frames sent in
+  one turn coalesce into one `{ batch: string }` invoke (base64 of big-endian
+  length-prefixed concatenated frames; a single frame keeps
   `{ frame: number[] }`), a batch reply carries every produced reply frame in
   order, and pending frames / in-flight invokes are bounded by Transport Policy
   limits with explicit `TauriChannel backpressure:` refusal.
@@ -307,11 +307,11 @@ caller that is already cancelled sends nothing.
   across Mountain/Sky/Wind. `NativeH2` bounds the `OpenStream` outbound queue
   (pre-connect and connected-stream backpressure) by the Transport Policy
   `gRPC_SINK_CAPACITY`; overflow refuses `Call`/`Notify` with a typed
-  `gRPCError` (`ResourceExhausted`), `Cancel` stays best-effort, and a
-  connected stream whose `write()` returns `false` resumes FIFO on `drain`.
-  The transport is the single gRPC framing owner for `OpenStream`.
-  `ConnectWeb` speaks gRPC-Web unary and server-streaming `Watch`;
-  bidirectional `OpenStream` falls back to unary `Call` plus `Watch`.
+  `gRPCError` (`ResourceExhausted`), `Cancel` stays best-effort, and a connected
+  stream whose `write()` returns `false` resumes FIFO on `drain`. The transport
+  is the single gRPC framing owner for `OpenStream`. `ConnectWeb` speaks
+  gRPC-Web unary and server-streaming `Watch`; bidirectional `OpenStream` falls
+  back to unary `Call` plus `Watch`.
 - `ServerWebSocketClient` (`Source/Service/ServerWebSocketClient.ts`) wraps the
   vanilla `Protocol` and `IPCClient` over a binary WebSocket; the 13-byte
   `ProtocolMessage` header and VQL payloads stay vanilla.
@@ -342,10 +342,9 @@ re-exported by `Source/IPC/Channel.ts` (the `TypeScript` mirror of
 [`Common`][Common] 🧑🏻‍🏭's channel registry); the compact
 `Source/IPC/Channel.Constants.ts` projection carries startup route prefixes and
 channels; aliases and predicate prefixes come from the generated
-`Source/IPC/ChannelRouteMap.ts`,
-which also carries `ChannelRouteTier` (the route prefix → tier capability table
-projected from [`Common`][Common] 🧑🏻‍🏭's `Route::Tier`). No route is authored in
-[Wind][Wind] 🍃.
+`Source/IPC/ChannelRouteMap.ts`, which also carries `ChannelRouteTier` (the
+route prefix → tier capability table projected from [`Common`][Common] 🧑🏻‍🏭's
+`Route::Tier`). No route is authored in [Wind][Wind] 🍃.
 
 - `ResolveRoute` returns `ChannelRouteAlias[ChannelName]` when present, else
   `ChannelName` when it is in the generated route prefixes or predicate

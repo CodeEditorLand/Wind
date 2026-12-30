@@ -278,8 +278,8 @@ window.vscode;
 
 **Solutions**:
 
-1. Verify the build output `Target/Preload.js` exists (Rest Compile stage 2
-   from `Source/Preload.ts`)
+1. Verify the build output `Target/Preload.js` exists (Rest Compile stage 2 from
+   `Source/Preload.ts`)
 2. Check Tauri configuration `preload` path is correct
 3. Enable devtools to see preload errors
 4. Check console for "[Wind Preload] Initializing [Wind][Wind] 🍃

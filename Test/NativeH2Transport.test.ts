@@ -38,9 +38,7 @@ import { EventEmitter } from "node:events";
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import {
-	gRPC_SINK_CAPACITY,
-} from "@codeeditorland/common/Generated/TransportPolicy/Constants.js";
+import { gRPC_SINK_CAPACITY } from "@codeeditorland/common/Generated/TransportPolicy/Constants.js";
 
 import {
 	CreateNativeH2Transport,
@@ -177,8 +175,11 @@ const OpenSession = async (): Promise<{
 
 		Transport: CreateNativeH2Transport(
 			"http://127.0.0.1:50051",
+
 			undefined,
+
 			undefined,
+
 			{ HTTP2: FakeHTTP2() },
 		),
 	});
@@ -267,7 +268,9 @@ describe("Wind NativeH2 bidi stream queue and backpressure", () => {
 
 		expect(Fake.Streams[0]!.Writes.map(DecodeNotificationMethod)).toEqual([
 			"first",
+
 			"second",
+
 			"third",
 		]);
 
@@ -336,7 +339,9 @@ describe("Wind NativeH2 bidi stream queue and backpressure", () => {
 
 		expect(Stream.Writes.map(DecodeNotificationMethod)).toEqual([
 			"one",
+
 			"two",
+
 			"three",
 		]);
 
@@ -450,8 +455,11 @@ describe("Wind NativeH2 bidi stream queue and backpressure", () => {
 	it("CreateNativeH2Transport OpenStream defers End until queued frames flush", async () => {
 		const Transport = CreateNativeH2Transport(
 			"http://127.0.0.1:50051",
+
 			undefined,
+
 			undefined,
+
 			{ HTTP2: FakeHTTP2() },
 		);
 
@@ -490,8 +498,11 @@ describe("Wind NativeH2 bidi stream queue and backpressure", () => {
 	it("CreateNativeH2Transport OpenStream defers End across a drain", async () => {
 		const Transport = CreateNativeH2Transport(
 			"http://127.0.0.1:50051",
+
 			undefined,
+
 			undefined,
+
 			{ HTTP2: FakeHTTP2() },
 		);
 
@@ -532,6 +543,7 @@ describe("Wind NativeH2 bidi stream queue and backpressure", () => {
 
 		expect(Connected.Writes.map(DecodeNotificationMethod)).toEqual([
 			"one",
+
 			"two",
 		]);
 

@@ -37,18 +37,22 @@ export default <T extends object>(Value: T): T => {
 
 		State.Tracked.add(Value);
 
-		ScheduleTimeout(SystemClock, () => {
-			try {
-				if (State.Registered && State.Registered.has(Value)) return;
+		ScheduleTimeout(
+			SystemClock,
+			() => {
+				try {
+					if (State.Registered && State.Registered.has(Value)) return;
 
-				Warn(
-					`[DisposableLeakTracker] Potentially leaked disposable (${
-						(Value as { constructor?: { name?: string } })
-							.constructor?.name ?? "Object"
-					}) allocated at:\n${Stack}`,
-				);
-			} catch {}
-		}, ReportDelay);
+					Warn(
+						`[DisposableLeakTracker] Potentially leaked disposable (${
+							(Value as { constructor?: { name?: string } })
+								.constructor?.name ?? "Object"
+						}) allocated at:\n${Stack}`,
+					);
+				} catch {}
+			},
+			ReportDelay,
+		);
 	} catch {}
 
 	return Value;

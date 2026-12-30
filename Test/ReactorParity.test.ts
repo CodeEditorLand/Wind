@@ -317,6 +317,8 @@ describe("Wind reactor parity", () => {
 
 			GapTotal: 7,
 
+			GeneratedGap: "none",
+
 			Method: "file:move",
 
 			Priority: "Normal",
@@ -326,8 +328,6 @@ describe("Wind reactor parity", () => {
 			Requested: "Native",
 
 			Route: "Unavailable",
-
-			GeneratedGap: "none",
 		});
 
 		expect(ParseCoverageUnavailable("ordinary failure")).toBeNull();
