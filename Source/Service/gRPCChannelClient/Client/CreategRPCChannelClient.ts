@@ -68,7 +68,7 @@ import RendererOpenStreamPath from "../Path/RendererOpenStreamPath.js";
 
 import RendererWatchPath from "../Path/RendererWatchPath.js";
 
-import _gRPCTrace from "../Support/_gRPCTrace.js";
+import TraceMark from "../../../Function/TraceMark.js";
 
 import DecodeJSON from "../Support/DecodeJSON.js";
 
@@ -192,12 +192,12 @@ export default (Options: gRPCChannelClientOptions = {}): gRPCChannelClient => {
 			);
 
 			if (Reply.Status !== gRPCStatus.Ok) {
-				_gRPCTrace(
+				TraceMark("grpc-client", 
 					`cancel-status:${Reply.Status}:${Reason}:${RequestIdentifier}`,
 				);
 			}
 		} catch (Failure) {
-			_gRPCTrace(`cancel-error:${String(Failure)}`);
+			TraceMark("grpc-client", `cancel-error:${String(Failure)}`);
 		}
 	};
 
@@ -337,7 +337,7 @@ export default (Options: gRPCChannelClientOptions = {}): gRPCChannelClient => {
 				try {
 					Envelope = DecodeEnvelope(Message);
 				} catch (Failure) {
-					_gRPCTrace(`watch-decode:${String(Failure)}`);
+					TraceMark("grpc-client", `watch-decode:${String(Failure)}`);
 
 					return;
 				}
@@ -360,14 +360,14 @@ export default (Options: gRPCChannelClientOptions = {}): gRPCChannelClient => {
 						Payload: DecodeJSONValue(Notification.Parameter),
 					});
 				} catch (Failure) {
-					_gRPCTrace(`watch-notification:${String(Failure)}`);
+					TraceMark("grpc-client", `watch-notification:${String(Failure)}`);
 				}
 			},
 		);
 
 		Stream.OnEnd((Status, Message) => {
 			if (Status !== gRPCStatus.Ok) {
-				_gRPCTrace(`watch-end:${Status}:${Message}`);
+				TraceMark("grpc-client", `watch-end:${Status}:${Message}`);
 			}
 		});
 
@@ -564,7 +564,7 @@ export default (Options: gRPCChannelClientOptions = {}): gRPCChannelClient => {
 					),
 				);
 			} catch (Failure) {
-				_gRPCTrace(`stream-cancel-write:${String(Failure)}`);
+				TraceMark("grpc-client", `stream-cancel-write:${String(Failure)}`);
 			}
 		};
 
@@ -670,7 +670,7 @@ export default (Options: gRPCChannelClientOptions = {}): gRPCChannelClient => {
 
 							WriteCancel(RequestIdentifier);
 
-							_gRPCTrace(
+							TraceMark("grpc-client", 
 								`stream-cancel:${Reason}:${RequestIdentifier}`,
 							);
 						},

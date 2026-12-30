@@ -2,7 +2,7 @@
 
 import { EncodeBoundaryJSON } from "@codeeditorland/common/Target/Function/Boundary.js";
 
-import Encoder from "./Encoder.js";
+import Encoder from "../../../Transport/Codec/Support/Encoder.js";
 
 export default (Value: unknown): Uint8Array => {
 	return Encoder.encode(

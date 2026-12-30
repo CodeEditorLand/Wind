@@ -9,13 +9,13 @@ import type ServerWebSocketClient from "../Type/ServerWebSocketClient.js";
 
 import type ServerWebSocketOptions from "../Type/ServerWebSocketOptions.js";
 
-import type VSBufferLike from "../Type/VSBufferLike.js";
+import type VSBufferLike from "../../../Types/Type/VSBufferLike.js";
 
 import type WebSocketConstructor from "../Type/WebSocketConstructor.js";
 
 import CreateWebSocketSocketAdapter from "./CreateWebSocketSocketAdapter.js";
 
-import Trace from "./Trace.js";
+import Trace from "../../../Function/TraceMark.js";
 
 export default async (
 	URL: string,

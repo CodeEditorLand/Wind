@@ -6,7 +6,7 @@ export type { default as ChannelListen } from "./Type/ChannelListen.js";
 
 export type { default as TauriChannelOptions } from "./Type/TauriChannelOptions.js";
 
-export type { default as VSBufferLike } from "./Type/VSBufferLike.js";
+export type { default as VSBufferLike } from "../../../Types/Type/VSBufferLike.js";
 
 export type { default as TauriChannelProtocol } from "./Type/TauriChannelProtocol.js";
 

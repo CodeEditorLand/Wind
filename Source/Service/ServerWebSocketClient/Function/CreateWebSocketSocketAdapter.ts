@@ -3,7 +3,7 @@
  * expects (binary frames, `onData`/`onClose`, `drain`).
  */
 
-import type VSBufferLike from "../Type/VSBufferLike.js";
+import type VSBufferLike from "../../../Types/Type/VSBufferLike.js";
 
 import type WebSocketLike from "../Type/WebSocketLike.js";
 
@@ -11,7 +11,7 @@ import type WebSocketSocketAdapter from "../Type/WebSocketSocketAdapter.js";
 
 import ToBytes from "./ToBytes.js";
 
-import Trace from "./Trace.js";
+import Trace from "../../../Function/TraceMark.js";
 
 export default (
 	Socket: WebSocketLike,

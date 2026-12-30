@@ -4,7 +4,7 @@ import type ChannelInvoke from "./ChannelInvoke.js";
 
 import type ChannelListen from "./ChannelListen.js";
 
-import type VSBufferLike from "./VSBufferLike.js";
+import type VSBufferLike from "../../../Types/Type/VSBufferLike.js";
 
 export default interface Interface {
 	readonly Invoke?: ChannelInvoke | undefined;

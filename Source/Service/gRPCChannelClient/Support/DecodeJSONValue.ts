@@ -5,7 +5,7 @@ import {
 	FailBoundary,
 } from "@codeeditorland/common/Target/Function/Boundary.js";
 
-import Decoder from "./Decoder.js";
+import Decoder from "../../../Transport/Codec/Support/Decoder.js";
 
 export default (Bytes: Uint8Array): unknown => {
 	const Text = Decoder.decode(Bytes).trim();

@@ -7,7 +7,7 @@
  *
  * - `Install() -> Promise<void>`: returns resolved when `window` is undefined or `polyfillInstalled` is set; otherwise single-flights `Run()`, sets `polyfillInstalled = true` on success, clears `Pending` on failure so a later caller retries, and never rejects.
  * - `Run()` resolves configuration via `ResolveConfiguration()`, installs `InstallDisposableLeakTracker()` when `IsLeakTrackingEnabled()`, assigns `window.preloadGlobals` and `window.vscode` (getter/setter `ipcRenderer` falling back to `window.__IPC_RENDERER__`, `process`, `context`, `webFrame`, `webUtils`, `ipcMessagePort.acquire`), then sets `window.__WIND_PRELOAD_READY__ = true`. `ipcMessagePort.acquire` is the real Cocoon-backed extension-host relay, not a handshake-only stub.
- * - On error `Run()` marks `land:install:error`, calls `Fallback()` (which completes any partially installed `window.vscode` with safe `context`/`webFrame`/`webUtils`/`ipcMessagePort` defaults so the workbench never sees `context.resolveConfiguration` undefined), and rethrows so `Install` clears its barrier for a later retry; `_Trace(Message)` records `performance.mark("land:install:<Message>")` in debug builds only (production bundles fold `__DEV__` to false and drop the mark) and swallows mark failures.
+ * - On error `Run()` marks `land:install:error`, calls `Fallback()` (which completes any partially installed `window.vscode` with safe `context`/`webFrame`/`webUtils`/`ipcMessagePort` defaults so the workbench never sees `context.resolveConfiguration` undefined), and rethrows so `Install` clears its barrier for a later retry; `TraceMark("install", Message)` records `performance.mark("land:install:<Message>")` in debug builds only (production bundles fold `__DEV__` to false and drop the mark) and swallows mark failures.
  *
  * ## Limits
  *
@@ -32,16 +32,8 @@ import { GetPathForFile, InstallPathForFileListener } from "./PathForFile.js";
 
 import ResolveConfiguration from "./ResolveConfiguration.js";
 
-/** Records a `land:install:<Message>` performance mark, ignoring failures. */
-declare const __DEV__: boolean | undefined;
+import TraceMark from "../../TraceMark.js";
 
-const _Trace = (Message: string): void => {
-	if (!(typeof __DEV__ !== "undefined" && __DEV__)) return;
-
-	try {
-		performance.mark(`land:install:${Message}`);
-	} catch {}
-};
 
 /** Resolve the bridge-installed host invoke, or the Tauri invoke outside the host seam. */
 const ResolveInvoke = ():
@@ -105,7 +97,7 @@ const InvokeWindowZoom = (
 /** Resolves configuration, attaches the globals, and falls back on failure before rethrowing. */
 async function Run(): Promise<void> {
 	try {
-		_Trace("start");
+		TraceMark("install", "start");
 
 		// Dev-only leak tracking: flag-gated install, a strict no-op in
 		// production (the flag is baked to false and this branch is dead).
@@ -225,11 +217,9 @@ async function Run(): Promise<void> {
 
 		(window as any).__WIND_PRELOAD_READY__ = true;
 
-		_Trace("done");
+		TraceMark("install", "done");
 	} catch (error: unknown) {
-		try {
-			performance.mark(`land:install:error`);
-		} catch {}
+		TraceMark("install", "error");
 
 		Fallback();
 

@@ -1,6 +1,6 @@
 /** Structural `ISocket` shape expected by vanilla `ipc.net.js` `Protocol`. */
 
-import type VSBufferLike from "./VSBufferLike.js";
+import type VSBufferLike from "../../../Types/Type/VSBufferLike.js";
 
 export default interface Interface {
 	write(Buffer: VSBufferLike): boolean;

@@ -1,6 +1,6 @@
 /** Category router for ServerWebSocketClient/Type. */
 
-export type { default as VSBufferLike } from "./Type/VSBufferLike.js";
+export type { default as VSBufferLike } from "../../../Types/Type/VSBufferLike.js";
 
 export type { default as WebSocketSocketAdapter } from "./Type/WebSocketSocketAdapter.js";
 

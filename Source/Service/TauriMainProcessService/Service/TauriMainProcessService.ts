@@ -10,7 +10,7 @@ import type { MountainDispatch } from "../../../Transport/MountainDispatch.js";
 
 import TauriMountainDispatch from "../Dispatch/TauriMountainDispatch.js";
 
-import _Trace from "../Trace/_Trace.js";
+import _Trace from "../../../Function/TraceMark.js";
 
 import type IChannel from "../Type/IChannel.js";
 

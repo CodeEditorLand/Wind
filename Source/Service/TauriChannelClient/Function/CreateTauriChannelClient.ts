@@ -11,7 +11,7 @@ import type TauriChannelHandle from "../Type/TauriChannelHandle.js";
 
 import type TauriChannelOptions from "../Type/TauriChannelOptions.js";
 
-import type VSBufferLike from "../Type/VSBufferLike.js";
+import type VSBufferLike from "../../../Types/Type/VSBufferLike.js";
 
 import CreateTauriChannelProtocol from "./CreateTauriChannelProtocol.js";
 

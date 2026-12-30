@@ -21,7 +21,7 @@ import _ScheduleReconnect from "../Timer/_ScheduleReconnect.js";
 
 import _ExtractID from "../Trace/_ExtractID.js";
 
-import _Trace from "../Trace/_Trace.js";
+import _Trace from "../../../Function/TraceMark.js";
 
 import _WarnMalformedReply from "../Trace/_WarnMalformedReply.js";
 

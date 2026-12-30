@@ -48,7 +48,7 @@ import type TauriChannelOptions from "../Type/TauriChannelOptions.js";
 
 import type TauriChannelProtocol from "../Type/TauriChannelProtocol.js";
 
-import type VSBufferLike from "../Type/VSBufferLike.js";
+import type VSBufferLike from "../../../Types/Type/VSBufferLike.js";
 
 import ChannelFrameCommand from "../Value/ChannelFrameCommand.js";
 
@@ -60,7 +60,7 @@ import EncodeFrameBatch from "./EncodeFrameBatch.js";
 
 import ToBytes from "./ToBytes.js";
 
-import Trace from "./Trace.js";
+import Trace from "../../../Function/TraceMark.js";
 
 interface SealedBatch {
 	readonly Frames: Uint8Array[];

@@ -67,6 +67,8 @@ import type { ISandboxConfiguration } from "./CreateProcess.js";
 
 import MergeUserEnvironment from "./MergeUserEnvironment.js";
 
+import TraceMark from "../../TraceMark.js";
+
 import { DetectArch, DetectPlatform } from "./Platform.js";
 
 declare const __DEV__: boolean | undefined;
@@ -79,13 +81,9 @@ const DegradedDescriptor = CreateDegradedEnvironmentDescriptor(
 /** POSIX-shaped degraded user-data root derived from the generated product identity. */
 const FallbackUserDataDir = DegradedDescriptor.userDataDir;
 
-/** Records a `land:config:<Tag>` performance mark, ignoring failures; extra arguments are ignored. */
+/** Records a `land:config:<Tag>` performance mark through the shared Wind `TraceMark`; extra arguments are ignored. */
 const DevLog = (Tag: string, ..._Args: unknown[]): void => {
-	if (!(typeof __DEV__ !== "undefined" && __DEV__)) return;
-
-	try {
-		performance.mark(`land:config:${Tag}`);
-	} catch {}
+	TraceMark("config", Tag);
 };
 
 /**

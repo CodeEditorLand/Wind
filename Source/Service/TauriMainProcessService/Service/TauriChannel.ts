@@ -56,7 +56,7 @@ import _DevLogForward from "../Trace/_DevLogForward.js";
 
 import _TimedTrace from "../Trace/_TimedTrace.js";
 
-import _Trace from "../Trace/_Trace.js";
+import _Trace from "../../../Function/TraceMark.js";
 
 import WarnFailure from "../Trace/WarnFailure.js";
 
