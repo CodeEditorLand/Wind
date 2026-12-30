@@ -10,7 +10,7 @@
  * - Drops the renderer's duplicate `Acknowledged` frames (RPC message type 5). Cocoon's own `RPCProtocol` endpoint on the ext-host socket acknowledges every ext-host request in `_receiveRequest` before invoking the handler, so the renderer's acknowledgement (emitted only because `AttachExtHost` relays every ext-host frame to the renderer too) is a second, redundant ack. The ext host's `_onDidReceiveAcknowledge` is idempotent; dropping it removes roughly a third of the forwarded traffic.
  * - Prioritizes every renderer request/notification (`rpcProtocol` message types 1-4) and cancel (6) ahead of reply frames (7-12). Renderer document/editor deltas (`$acceptDocumentsAndEditorsDelta`, `$acceptModelChanged`, ...) and activation/configuration requests travel here; if they queue behind the renderer's replies to ext-host main-thread requests (which Cocoon answers itself) provider requests overtake them and the ext host logs `Unable to retrieve document from URI`. Priority is bounded: at most `MaxPriorityBurst` request frames are sent before one normal reply frame whenever replies are waiting, so the reply lane (needed for renderer-owned shapes such as `MainThreadDebugServiceShape`) always progresses under continuous request traffic. Arrival order is kept inside each lane; replies are matched by request id and may safely be reordered after later renderer requests.
  * - Relays `cocoon:extensionHostReply` Tauri events back into `port1` as bytes, so renderer-to-Cocoon requests and replies complete. Replies that arrive before `Initialized` is posted are queued and delivered after it, in order, so the renderer's handshake listener never sees an RPC frame as an unexpected handshake message.
- * - Session-scoped: every acquire clears the previous port session in one `CreateSessionScope<number, PortSession>` (queued replies, priority/normal forward queues, priority burst, forward-busy flag, handshake flag and active port) and advances its generation. Every port callback (`onmessage`, the Ready timeout, the in-flight `MountainIPCInvoke` settlement) carries its acquire's generation and does nothing once a newer acquire has replaced it, so a frame or settlement from a dead extension-host session can never reach or stall the next port. A new acquire also calls `ResetWatchRegistry()` so watch handle metadata recorded for the dead extension host cannot outlive it.
+ * - Session-scoped: every acquire clears the one shared extension-host session scope (`ExtensionHostSessions` in `ExtensionHostSession.ts`: queued replies, priority/normal forward queues, priority burst, forward-busy flag, handshake flag, active port and watch-handle registrations) in one operation and advances its generation. Every port callback (`onmessage`, the Ready timeout, the in-flight `MountainIPCInvoke` settlement) carries its acquire's generation and does nothing once a newer acquire has replaced it, so a frame or settlement from a dead extension-host session can never reach or stall the next port, and watch handle metadata cannot outlive the port session it belongs to.
  *
  * ## Limits
  *
@@ -27,64 +27,28 @@ import {
 
 import { Origin } from "@codeeditorland/common/Target/Function/Origin.js";
 
-import { CreateSessionScope } from "@codeeditorland/common/Target/Function/SessionScope.js";
-
 import { listen } from "@tauri-apps/api/event";
 
-import { ResetWatchRegistry } from "../../FileSystem/Implementation/WatchRegistry.js";
+import {
+	CurrentExtensionHostSessionKey,
+	ExtensionHostSessions,
+	ResetExtensionHostSession,
+	type ForwardFrame,
+	type PortSession,
+} from "./ExtensionHostSession.js";
 
 import {
 	CocoonExtensionHostMessage,
 	CocoonExtensionHostReply,
 } from "../../IPC/Channel.Constants.js";
 
-type ForwardFrame = {
-	Data: Uint8Array;
-
-	ResponseChannel: string;
-};
-
-/** State owned by one extension-host port acquire; discarded when a new port replaces it. */
-type PortSession = {
-	/** Renderer port currently relayed for this session. */
-	ActivePort: MessagePort | undefined;
-
-	/** Whether the renderer's init-data frame completed the local handshake. */
-	HandshakeComplete: boolean;
-
-	/** Early `cocoon:extensionHostReply` frames held until `Initialized` is posted. */
-	QueuedReplies: Uint8Array[];
-
-	/** Renderer requests/notifications and cancels: ext-host state and activation depend on these. */
-	PriorityForwards: ForwardFrame[];
-
-	/** Renderer replies (7-12) and any unrecognized frame, in arrival order. */
-	PendingForwards: ForwardFrame[];
-
-	/** Consecutive request frames sent since the last normal reply frame. */
-	PriorityBurst: number;
-
-	/** Whether one `MountainIPCInvoke` forward is in flight for this session. */
-	ForwardBusy: boolean;
-};
-
-/**
- * One-slot session scope for the current extension-host port. `Clear` advances
- * the generation on every acquire; callbacks captured with an older generation
- * no longer resolve a session.
- */
-const PortSessions = CreateSessionScope<number, PortSession>();
-
-/** Key of the single live port session in `PortSessions`. */
-const CurrentSessionKey = 0;
-
 const CurrentSession = (): PortSession | undefined =>
-	PortSessions.Get(CurrentSessionKey);
+	ExtensionHostSessions.Get(CurrentExtensionHostSessionKey)?.Port;
 
 /** Resolves the current session only while `Generation` is still current. */
 const SessionFor = (Generation: number): PortSession | undefined =>
-	PortSessions.Generation() === Generation
-		? PortSessions.Get(CurrentSessionKey)
+	ExtensionHostSessions.Generation() === Generation
+		? ExtensionHostSessions.Get(CurrentExtensionHostSessionKey)?.Port
 		: undefined;
 
 /**
@@ -308,15 +272,13 @@ export default function AcquireExtensionHostPort(
 		return;
 	}
 
-	// A new port is a new extension-host session. Clear the previous session's
-	// queues, burst, busy flag and handshake, advance the generation fence so
-	// its pending callbacks and in-flight settlement become stale, and drop the
-	// watch handle metadata recorded for the dead host.
-	PortSessions.Clear();
+	// A new port is a new extension-host session. Clearing the one shared scope
+	// drops the previous session's queues, burst, busy flag, handshake and watch
+	// handle metadata and advances the generation fence so its pending callbacks
+	// and in-flight settlement become stale.
+	ResetExtensionHostSession();
 
-	ResetWatchRegistry();
-
-	const Generation = PortSessions.Generation();
+	const Generation = ExtensionHostSessions.Generation();
 
 	const Session: PortSession = {
 		ActivePort: undefined,
@@ -334,12 +296,12 @@ export default function AcquireExtensionHostPort(
 		QueuedReplies: [],
 	};
 
-	PortSessions.InsertAtGeneration(
+	ExtensionHostSessions.InsertAtGeneration(
 		Generation,
 
-		CurrentSessionKey,
+		CurrentExtensionHostSessionKey,
 
-		Session,
+		{ Port: Session, WatchRegistrations: new Map() },
 	);
 
 	const { port1, port2 } = new MessageChannel();
