@@ -1,15 +1,15 @@
 /** Send one RPC and resolve with the peer's reply, or reject on timeout or send failure. */
 
 import {
-	Carrier,
-	ResolveCarrier,
-} from "@codeeditorland/common/Generated/TransportPolicy/Policy.js";
-
-import {
 	WEB_SOCKET_ID_FIELD,
 	WEB_SOCKET_METHOD_FIELD,
 	WEB_SOCKET_PARAMETERS_FIELD,
 } from "@codeeditorland/common/Generated/TransportPolicy/Constants.js";
+
+import {
+	Carrier,
+	ResolveCarrier,
+} from "@codeeditorland/common/Generated/TransportPolicy/Policy.js";
 
 import { EncodeBoundaryJSON } from "@codeeditorland/common/Target/Function/Boundary.js";
 

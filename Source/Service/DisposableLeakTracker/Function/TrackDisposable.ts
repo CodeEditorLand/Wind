@@ -39,6 +39,7 @@ export default <T extends object>(Value: T): T => {
 
 		ScheduleTimeout(
 			SystemClock,
+
 			() => {
 				try {
 					if (State.Registered && State.Registered.has(Value)) return;
@@ -51,6 +52,7 @@ export default <T extends object>(Value: T): T => {
 					);
 				} catch {}
 			},
+
 			ReportDelay,
 		);
 	} catch {}
