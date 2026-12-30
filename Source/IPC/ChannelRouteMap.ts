@@ -8,7 +8,8 @@ export const ChannelRouteAlias: Readonly<Record<string, string>> = {
 	localFileSystem: "file",
 	localFilesystem: "file",
 	localGit: "git",
-	watcher: "file"
+	watcher: "file",
+	webContentExtractor: "sharedWebContentExtractor"
 };
 
 export const RoutePredicatePrefixes: readonly string[] = ["extensionHostStarter", "localPty"];

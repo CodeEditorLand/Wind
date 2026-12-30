@@ -68,7 +68,6 @@ export const ChannelRoutePrefixes: readonly string[] = [
 	"profileStorageListener",
 	"progress",
 	"quickInput",
-	"remoteTunnel",
 	"scm",
 	"search",
 	"sharedWebContentExtractor",

@@ -308,7 +308,7 @@ describe("Wind Route manifest consumption", () => {
 
 		expect(TierOf(Default, "Tasks")).toBe("Node");
 
-		expect(TierOf(Default, "Auth")).toBe("Node");
+		expect(TierOf(Default, "Auth")).toBe("Mountain");
 
 		expect(TierOf(Default, "WebSocket")).toBe("Disabled");
 

@@ -121,7 +121,7 @@ const Tier = {
 	Storage: Pick<TierStorageValue>("Storage", "Mountain", typeof import.meta.env === "object" ? import.meta.env.TierStorage : undefined),
 	Model: Pick<TierModelValue>("Model", "Mountain", typeof import.meta.env === "object" ? import.meta.env.TierModel : undefined),
 	Tasks: Pick<TierTasksValue>("Tasks", "Node", typeof import.meta.env === "object" ? import.meta.env.TierTasks : undefined),
-	Auth: Pick<TierAuthValue>("Auth", "Node", typeof import.meta.env === "object" ? import.meta.env.TierAuth : undefined),
+	Auth: Pick<TierAuthValue>("Auth", "Mountain", typeof import.meta.env === "object" ? import.meta.env.TierAuth : undefined),
 	Encryption: Pick<TierEncryptionValue>("Encryption", "Mountain", typeof import.meta.env === "object" ? import.meta.env.TierEncryption : undefined),
 	ExtensionHost: Pick<TierExtensionHostValue>("ExtensionHost", "Process", typeof import.meta.env === "object" ? import.meta.env.TierExtensionHost : undefined),
 	WebSocket: Pick<TierWebSocketValue>("WebSocket", "Disabled", typeof import.meta.env === "object" ? import.meta.env.TierWebSocket : undefined)

@@ -551,7 +551,7 @@ the provider for the browser workbench:
 | `TierModel`            | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                           |
 | `TierEncryption`       | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                           |
 | `TierTasks`            | `Node`                    | [`Mountain`][Mountain] ⛰️, `Node`, `WebSocket`           |
-| `TierAuth`             | `Node`                    | [`Mountain`][Mountain] ⛰️, `Node`, `WebSocket`           |
+| `TierAuth`             | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain] ⛰️, `Node`, `WebSocket`           |
 | `TierWebSocket`        | `Disabled`                | `Disabled`, [`Mountain`][Mountain] ⛰️, [`Mist`][Mist] 🌫️ |
 | `TierExtensionHost`    | `Process`                 | `Process`, `Disabled`                                    |
 | `TierShim`             | `None`                    | `None`, `Proxy`, `Replace`, `Own`, `Preempt`             |
@@ -569,8 +569,8 @@ default. `Route.Tiers` is consumed through `TierOf(Route, Name)`;
 ```bash
 TierIPC=Mountain        # Mountain (default) | NodeDeferred | Node
 TierTerminal=Node
-TierTasks=Node          # Tasks and Auth default to Node
-TierAuth=Node
+TierTasks=Node          # Tasks defaults to Node
+TierAuth=Mountain        # Auth defaults to Mountain (native Authentication::Trait)
 TierWebSocket=Disabled  # Disabled (default) | Mountain | Mist
 TierExtensionHost=Process
 TierShim=None           # None (default) | Proxy | Replace | Own | Preempt

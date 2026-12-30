@@ -41,6 +41,19 @@
  *   collapses the default `PATH` entry (one `Path` key, never both spellings),
  *   and the degraded Windows fallback `PATH` includes the Windows PowerShell
  *   directory so `powershell` still resolves without a host environment.
+ * - `Host accessibilitySupport is adopted for the stock workbench`: the
+ *   boolean `accessibilitySupport` reported by `MountainGetWorkbenchConfiguration`
+ *   (Mountain's OS screen-reader probe / `LAND_ACCESSIBILITY_SUPPORT` override)
+ *   becomes the sandbox configuration `accessibilitySupport` the stock
+ *   `AccessibilityService` reads through `window.accessibilitySupport`; an
+ *   absent, `false` or non-boolean value reports `false`.
+ * - `product.defaultChatAgent stays owned by product.json`: a product document
+ *   without `defaultChatAgent` resolves with the structural placeholder whose
+ *   `chatExtensionId`/`chatExtensionOutputId`/`extensionId` are empty (Wind
+ *   never fabricates a 'vscode' agent or model; upstream `DefaultAccountService`
+ *   still boots and its `!defaultChatAgent.chatExtensionId` guards treat no
+ *   chat extension as configured), while a declared `defaultChatAgent` passes
+ *   through unchanged.
  * - `MUST` fail on any violation; no silent skip.
  *
  * ## Limits
@@ -226,6 +239,8 @@ describe("Wind ResolveConfiguration", () => {
 		expect(Config.product.nameShort).toBe("Fiddee");
 
 		expect(Config.product.commit).toBe("abc123");
+
+		expect(Config.product.defaultChatAgent).toBeUndefined();
 
 		expect(Config.workspace).toBeDefined();
 
@@ -762,5 +777,86 @@ describe("Wind ResolveConfiguration", () => {
 		);
 
 		expect(Config.userEnv.Path).toBeUndefined();
+	});
+
+	it("adopts the host accessibilitySupport signal for the stock workbench", async () => {
+		globalThis.fetch = vi.fn(async () => ({
+			ok: false,
+
+			status: 404,
+		})) as unknown as typeof fetch;
+
+		const LoadWith = async (
+			Host: Record<string, unknown>,
+		): Promise<any> => {
+			(globalThis as any).window = {
+				__TAURI__: {
+					core: {
+						invoke: vi.fn(async (Command: string) =>
+							Command === "MountainGetWorkbenchConfiguration"
+								? Host
+								: {},
+						),
+					},
+				},
+				location: { href: "http://localhost/", search: "" },
+			};
+
+			return (await Load())() satisfies any;
+		};
+
+		expect(
+			(await LoadWith({ accessibilitySupport: true }))
+				.accessibilitySupport,
+		).toBe(true);
+
+		expect(
+			(await LoadWith({ accessibilitySupport: false }))
+				.accessibilitySupport,
+		).toBe(false);
+
+		expect((await LoadWith({})).accessibilitySupport).toBe(false);
+
+		expect(
+			(await LoadWith({ accessibilitySupport: "yes" }))
+				.accessibilitySupport,
+		).toBe(false);
+	});
+
+	it("keeps product.defaultChatAgent owned by product.json", async () => {
+		const LoadWithProduct = async (
+			ProductDocument: Record<string, unknown>,
+		): Promise<any> => {
+			globalThis.fetch = vi.fn(async () => ({
+				json: async () => ProductDocument,
+				ok: true,
+				status: 200,
+			})) as unknown as typeof fetch;
+			(globalThis as any).window = {
+				__TAURI__: {
+					core: { invoke: vi.fn(async () => ({})) },
+				},
+				location: { href: "http://localhost/", search: "" },
+			};
+			return (await Load())() satisfies any;
+		};
+		const Declared = {
+			chatExtensionId: "example.chat",
+			extensionId: "example.chat",
+		};
+		const Placeholder = (await LoadWithProduct({})).product
+			.defaultChatAgent;
+		expect(Placeholder.chatExtensionId).toBe("");
+		expect(Placeholder.chatExtensionOutputId).toBe("");
+		expect(Placeholder.extensionId).toBe("");
+		expect(Placeholder.provider.default).toEqual({
+			id: "default",
+			name: "Default",
+		});
+		expect(Placeholder.providerScopes).toEqual([["read"], ["write"]]);
+		expect(
+			(await LoadWithProduct({ defaultChatAgent: Declared })).product
+				.defaultChatAgent,
+		).toEqual(Declared);
 	});
 });

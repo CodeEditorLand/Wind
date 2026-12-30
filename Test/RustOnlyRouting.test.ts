@@ -11,19 +11,21 @@
  *   `OutputChannel`, `NativeHost`, `TreeView`, `Storage`, `Model`, `Tasks`,
  *   `Auth`, `Encryption`, `WebSocket`) the `Overlays.RustOnly.Tiers` delta and
  *   the `ResolveRoute({ Flavor: "RustOnly" })` tiers equal the file's value;
- *   `Tasks` and `Auth` are `Mountain` (the generated Tier table defaults them
- *   to `Node`, which would route them to Cocoon).
+ *   `Tasks` is `Mountain` (the generated Tier table defaults it to `Node`,
+ *   which would route it to Cocoon); `Auth` defaults to `Mountain` and is
+ *   served natively by Mountain's `Authentication::Trait`.
  * - `RustOnly route dispatches tasks and auth to MountainIPCInvoke, never
  *   cocoon:request`: with the environment selecting `Flavor=RustOnly`, `tasks`
  *   and `auth` (and `search`) calls reach Mountain's `tasks:*`/`auth:*`/
  *   `search:*` methods; no `cocoon:request` is sent.
  * - `NodeFirst overlay routes application channels through Cocoon while
- *   nativeHost stays on Mountain`: `Flavor=NodeFirst` sends `search:search`
- *   through `cocoon:request` and `nativeHost:getEnvironmentPaths` straight to
- *   Mountain; `Overlays.NodeFirst.Tiers` matches `.env.Land.NodeFirst`.
+ *   nativeHost and auth stay on Mountain`: `Flavor=NodeFirst` sends
+ *   `search:search` through `cocoon:request`, `nativeHost:getEnvironmentPaths`
+ *   and `auth:getSessions` straight to Mountain; `Overlays.NodeFirst.Tiers`
+ *   matches `.env.Land.NodeFirst`.
  * - `Full overlay carries its Mist WebSocket and per-subsystem deltas`:
  *   `Overlays.Full.Tiers` matches `.env.Land.Full` (`WebSocket: "Mist"`,
- *   `IPC: "NodeDeferred"`, `Tasks`/`Auth: "Node"`).
+ *   `IPC: "NodeDeferred"`, `Tasks: "Node"`, `Auth: "Mountain"`).
  * - `MUST` fail on any violation; no silent skip.
  *
  * ## Limits
@@ -271,10 +273,18 @@ describe("Wind flavor overlay tier routing", () => {
 			Service.getChannel("nativeHost").call("getEnvironmentPaths"),
 		).resolves.toBe("mountain-result");
 
+		// Auth stays on Mountain in NodeFirst: Mountain serves `auth:*`
+		// natively through Authentication::Trait and Cocoon has no auth route.
+		await expect(
+			Service.getChannel("auth").call("getSessions", []),
+		).resolves.toBe("mountain-result");
+
 		expect(Methods()).toEqual([
 			"cocoon:request",
 
 			"nativeHost:getEnvironmentPaths",
+
+			"auth:getSessions",
 		]);
 	});
 
@@ -295,7 +305,7 @@ describe("Wind flavor overlay tier routing", () => {
 
 		expect(Env["Tasks"]).toBe("Node");
 
-		expect(Env["Auth"]).toBe("Node");
+		expect(Env["Auth"]).toBe("Mountain");
 
 		expect(ResolveRoute({ Flavor: "Full" }).Tiers["WebSocket"]).toBe(
 			"Mist",
