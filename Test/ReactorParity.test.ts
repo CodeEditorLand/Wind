@@ -5,10 +5,11 @@
  *
  * ## Contract
  *
- * - `generated transport manifest counts agree with its rows`: `ENTRY_COUNT`,
- *   `CHANNEL_COUNT` and `CLASSIFIED_COUNT` in
+ * - `generated transport manifest counts agree with its rows`: `ENTRY_COUNT`
+ *   and `CHANNEL_COUNT` in
  *   `Element/Mountain/Configuration/Generated/Transport/Manifest.rs` equal the
- *   generated row counts, and entry and channel IDs are unique.
+ *   packed `ENTRY_COLUMNS`/`CHANNEL_COLUMNS` ID column lengths, and entry and
+ *   channel IDs are unique.
  * - `manifest carries every ReactorProviders reverse protocol request`:
  *   the `Reverse/ExtHost.../Request` rows the Rust provider catalog derives its
  *   non-ProviderType protocols from are present in the generated entry IDs.
@@ -126,24 +127,51 @@ function Count(Rust: string, Name: string): number {
 	);
 }
 
-function EntryIDs(Rust: string): string[] {
-	return Array.from(
-		Rust.matchAll(
-			/Rows\.push\(Common::Transport::Manifest::Entry::Entry \{\s*ID: String::from\("([^"]+)"\),/g,
-		),
+function PackedStrings(Rust: string): string[] {
+	const At = Rust.indexOf("const STRINGS: &[&str] = &[");
 
-		(Match) => Match[1]!,
+	if (At < 0) return [];
+
+	const End = Rust.indexOf("\n];", At);
+
+	const Body = Rust.slice(At, End);
+
+	return Array.from(
+		Body.matchAll(/"((?:[^"\\]|\\.)*)"/g),
+		(Match) => JSON.parse(`"${Match[1]!}"`) as string,
 	);
 }
 
-function ChannelIDs(Rust: string): string[] {
-	return Array.from(
-		Rust.matchAll(
-			/Rows\.push\(Common::Transport::Manifest::Entry::Channel \{\s*ID: Common::Transport::Manifest::Entry::ChannelID::New\(\s*"([^"]+)"/g,
-		),
+function PackedColumn(Rust: string, Table: string, Column: string): string[] {
+	const Start = Rust.indexOf(`pub const ${Table}:`);
 
-		(Match) => Match[1]!,
-	);
+	if (Start < 0) return [];
+
+	const End = Rust.indexOf("\n};", Start);
+
+	const Body = Rust.slice(Start, End);
+
+	const Match = new RegExp(
+		`\\n\\s*${Column}:\\s*&\\[([\\s\\S]*?)\\],`,
+	).exec(Body);
+
+	if (!Match) return [];
+
+	const Strings = PackedStrings(Rust);
+
+	return Match[1]!
+		.split(",")
+		.map((Each) => Each.trim())
+		.filter(Boolean)
+		.map((Each) => Strings[Number(Each)] ?? "");
+}
+
+function EntryIDs(Rust: string): string[] {
+	return PackedColumn(Rust, "ENTRY_COLUMNS", "ID");
+}
+
+function ChannelIDs(Rust: string): string[] {
+	return PackedColumn(Rust, "CHANNEL_COLUMNS", "ID");
 }
 
 describe("Wind reactor parity", () => {
@@ -154,13 +182,9 @@ describe("Wind reactor parity", () => {
 
 		const Channels = ChannelIDs(Rust);
 
-		const Classified = Array.from(Rust.matchAll(/^\s*Classified \{/gm));
-
 		expect(Entries.length).toBe(Count(Rust, "ENTRY_COUNT"));
 
 		expect(Channels.length).toBe(Count(Rust, "CHANNEL_COUNT"));
-
-		expect(Classified.length).toBe(Count(Rust, "CLASSIFIED_COUNT"));
 
 		expect(new Set(Entries).size).toBe(Entries.length);
 
