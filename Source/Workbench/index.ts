@@ -36,7 +36,7 @@ export type {
 	ProviderRegistrationResult,
 	WorkbenchDiagnostics,
 	WorkbenchInitState,
-	WorkbenchIntegrationConfig,
+	WorkbenchIntegrationConfiguration,
 	WorkbenchIntegrationError,
 	WorkbenchState,
 	WorkspaceContext,

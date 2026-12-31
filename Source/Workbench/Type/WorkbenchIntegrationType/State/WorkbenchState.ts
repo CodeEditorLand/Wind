@@ -2,7 +2,7 @@
  * Current workbench initialization state
  */
 
-enum Enum {
+enum StateWorkbenchState {
 	/** Workbench not yet initialized */
 	NotInitialized = "NotInitialized",
 
@@ -28,4 +28,4 @@ enum Enum {
 	Failed = "Failed",
 }
 
-export default Enum;
+export default StateWorkbenchState;

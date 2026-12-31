@@ -1,5 +1,5 @@
 /** Where to route a swallowed event */
 
-type Type = "Wind" | "Cocoon" | "Mountain" | "Sky" | "None";
+type TypeRedirectTarget = "Wind" | "Cocoon" | "Mountain" | "Sky" | "None";
 
-export type { Type as default };
+export type { TypeRedirectTarget as default };

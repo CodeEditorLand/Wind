@@ -2,7 +2,7 @@
  * Error codes for workbench integration operations
  */
 
-enum Enum {
+enum ErrorWorkbenchIntegrationErrorCode {
 	/** Workbench did not initialize within timeout */
 	InitTimeout = "InitTimeout",
 
@@ -28,4 +28,4 @@ enum Enum {
 	Unknown = "Unknown",
 }
 
-export default Enum;
+export default ErrorWorkbenchIntegrationErrorCode;

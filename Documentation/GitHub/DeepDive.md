@@ -30,7 +30,7 @@ shim and the Route manifest and catalog (`Source/Configuration/Route.ts`,
 | **VS Code Names the Channels**             | Channel ids come from the generated `Source/IPC/Channel.Table.ts` registry re-exported by `Source/IPC/Channel.ts` (the `TypeScript` mirror of [`Common`][Common] 🧑🏻‍🏭's channel registry); the compact `Source/IPC/Channel.Constants.ts` projection carries startup route prefixes and channels; aliases and predicate prefixes come from the generated `Source/IPC/ChannelRouteMap.ts`. Route prefix → tier capability comes from `ChannelRouteTier` in the same generated file. No route is authored in [Wind][Wind] 🍃.                                 | `Source/IPC/Channel.ts`, `Source/IPC/Channel.Constants.ts`, `Source/IPC/Channel.Table.ts`, `Source/IPC/ChannelRoute.ts`, `Source/IPC/ChannelRouteMap.ts` |
 | **Route Selects the Wire**                 | `SelectTransport(Route)` chooses the renderer: `TauriMainProcessService` for `TauriIPC` or `TauriChannel` with `Workbench=Sky` or for `TauriEvents`, `TauriChannelClient` for vanilla workbench routes, `gRPCChannelClient` for `VinegRPC` / `VinegRPCWeb`, `ServerWebSocketClient` for `ServerWS`, and no [Wind][Wind] 🍃 channel bridge for `WebSocketDirect` / `ElectronIPC` / `None`. Every [Mountain][Mountain] ⛰️ request crosses one `MountainDispatch` seam: Tauri `MountainIPCInvoke` by default or `Vine.RendererService` for the gRPC routes. | `Source/Configuration/Route/Plan/SelectTransport.ts`, `Source/Transport/MountainDispatch.ts`, `Source/Service/TauriMainProcessService.ts`                |
 | **Tier Is Data**                           | `TierIPC` and the per-subsystem `Tier*` values resolve from the generated `Source/Utility/Tier.ts` defaults, `globalThis.__LandTiers` and the `Tier*` keys of the resolved environment. An explicit environment key wins over the injected map, which wins over the generated default. A prefix with no mapping falls back to `TierIPC`.                                                                                                                                                                                                                 | `Source/Utility/Tier.ts`, `Source/Configuration/Route/Resolve/TiersOf.ts`, `Source/Service/TauriMainProcessService/Tier/_ResolveTierForRoute.ts`         |
-| **No Silent Drops**                        | Unroutable commands reject with `IPCChannelError`; stub channels warn once; failed [Cocoon][Cocoon] 🦋 fallbacks reject with the real error; a cancelled call rejects with `CancelledError`. Nothing returns `undefined` to stand in for a failure that was swallowed.                                                                                                                                                                                                                                                                                   | `Source/IPC/ChannelStub.ts`, `Source/Service/Correlation.ts`, `Source/Service/TauriMainProcessService/Service/TauriChannel.ts`                           |
+| **No Silent Drops**                        | Unroutable commands reject with `IPCChannelError`; failed [Cocoon][Cocoon] 🦋 fallbacks reject with the real error; an unhandled channel rejects with `PromiseError` 202 `__IPC_ERROR__`; a cancelled call rejects with `CancelledError`. Nothing returns `undefined` to stand in for a failure that was swallowed.                                                                                                                                                                                                                                                                                   | `Source/IPC/ChannelRoute.ts`, `Source/Service/Correlation.ts`, `Source/Service/TauriMainProcessService/Service/TauriChannel.ts`                           |
 | **[Wind][Wind] 🍃 Owns the Route Catalog** | `Source/Configuration/Route.ts` and `Source/Configuration/RouteCatalog.ts` are the single Route/Variant reader and the `R1`-`R43` catalog. [Wind][Wind] tracks no generated surface tree; [`Sky`][Sky] 🌌 resolves its workbench surface locally.                                                                                                                                                                                                                                                                                                        | `Source/Configuration/Route.ts`, `Source/Configuration/RouteCatalog.ts`                                                                                  |
 | **Shim Is Off by Default**                 | `TierShim` defaults to `None`; `IPCInterceptor` is a passthrough and the shim modules are dead-code-eliminated when it is.                                                                                                                                                                                                                                                                                                                                                                                                                               | `Source/Shim/`                                                                                                                                           |
 | **Zero `console.*` in Services**           | Service modules trace with `performance.mark()` / `performance.measure()` and the buffered `RenderDevLog` sink, never `console.log`. The generated tier reader prints one `[LandFix:Tier]` line.                                                                                                                                                                                                                                                                                                                                                         | `Source/Service/TauriMainProcessService/Service/TauriChannel.ts`, `Source/Service/TauriMainProcessService/Trace/_DevLogForward.ts`                       |
@@ -103,9 +103,8 @@ await new Promise<void>((Resolve) => {
 `ElectronIPCMainProcessService`. It caches one `TauriChannel` per requested
 channel name and resolves its wire prefix with `ResolveRoute`.
 
-- `channel.call()` answers a stub-listed command from `StubChannels` (warn-once,
-  no invoke); the `logger` channel is fire-and-forget. Otherwise it dispatches
-  by the resolved tier:
+- `channel.call()` short-circuits the fire-and-forget `logger` channel and
+  dispatches by the resolved tier (there is no stub table):
     - `Node` sends the call to [`Cocoon`][Cocoon] 🦋 through
       [`Mountain`][Mountain] ⛰️'s `cocoon:request` relay.
     - `WebSocket` sends it to [`Mist`][Mist] 🌫️ when `TierWebSocket` is not
@@ -393,9 +392,12 @@ workbench surface locally. [Wind][Wind] 🍃's route reader is
   `LandWorkbench`, `LandExtensionHost`, `LandTransport`, `LandCompile`,
   `LandVariant`, `LandProfile`, `LandFlavor`, plus `LandHosts`, `LandOffline`,
   `LandWindows` and `LandWorkspace`) when present; otherwise it maps the build
-  environment through `ShellVariants`, `Profiles`, `Overlays` and
-  `RoutePresets`. `ProfileRoutes` maps every non-debug-mountain build profile to
-  its route id.
+  environment through the generated `ShellVariants`, `Profiles`, `Overlays` and
+  `RoutePresets` (emitted by `Maintain.Codegen.Route` from
+  `Common::Domain::Route::{Profiles,Overlays,Routes}` + `RouteShell::Table`:
+  48 profiles, 48 profile routes, 17 overlays, 10 shell variants; no legacy hand
+  mirrors). `ProfileRoutes` maps every non-debug-mountain build profile to its
+  route id.
 - `ValidateRoute` enforces the route invariants and `ResolveRoute` throws
   `Route.Refused: ...` on any violation. `DigestOf` computes a stable FNV-1a
   32-bit hex digest of the canonical record. `ShimLevelOf(Route)` resolves the
@@ -413,7 +415,7 @@ workbench surface locally. [Wind][Wind] 🍃's route reader is
 - Generated mirrors [Wind][Wind] 🍃 tracks under `Source/` are checked by
   `Maintain Codegen <Operation> --Check`: `Source/IPC/Channel.ts`,
   `Source/IPC/Channel.Constants.ts`, `Source/IPC/Channel.Table.ts`,
-  `Source/IPC/ChannelRouteMap.ts`, `Source/IPC/ChannelStubMap.ts`,
+  `Source/IPC/ChannelRouteMap.ts`,
   `Source/IPC/SkyEvent.ts`, `Source/IPC/Generated/ChannelEvent.ts`,
   `Source/Configuration/Defines.ts`, `Source/Utility/Tier.ts`,
   `Source/Service/Generated/IPCStat.ts` and
@@ -678,10 +680,8 @@ globalThis.__LandTiers = { TierIPC: "NodeDeferred", TierTerminal: "Node" };
    [Route/Tier.rs](https://github.com/CodeEditorLand/Common/tree/Current/Configuration/Source/Workbench/IPC/Channel/Route/Tier.rs)
    and projected into `Source/IPC/ChannelRouteMap.ts`;
    [`Mountain`][Mountain] ⛰️'s dispatcher gates on the same rows.
-4. Add a stub row only when the channel is intentionally unimplemented; rows are
-   authored in [`Common`][Common] 🧑🏻‍🏭's
-   [ChannelStub/Table.rs](https://github.com/CodeEditorLand/Common/tree/Current/Configuration/Source/Workbench/IPC/ChannelStub/Table.rs)
-   and hydrated by `Source/IPC/ChannelStub.ts`.
+4. There is no stub table: unhandled channels reject with `PromiseError` `202`
+   `__IPC_ERROR__`; add a real handler or route instead of a stub row.
 
 ### Testing
 

@@ -11,11 +11,6 @@
  * - `ResolveRoute resolves the no-op prefixes`: `meteredConnection`,
  *   `browserView` and `keyboardLayout` resolve to themselves (and the
  *   `browserViewGroup` alias resolves to `browserView`).
- * - `stub table does not shadow the Mountain no-op commands`: `StubChannels`
- *   has no local answer for `meteredConnection:SetIsBrowserConnectionMetered`,
- *   `browserView:updateWindowConfiguration` or
- *   `keyboardLayout:setWaylandKeymapDefault`, so each reaches Mountain's honest
- *   `Ok(Value::Null)` handler instead of a fake local value.
  * - `no-op calls forward to Mountain and preserve the null result`: each
  *   command invokes `MountainIPCInvoke` with its wire method name and the
  *   `null` answer is returned as `null` (not treated as a miss).
@@ -34,8 +29,6 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import Channel from "../Source/IPC/Channel.js";
 
 import ResolveRoute from "../Source/IPC/ChannelRoute.js";
-
-import StubChannels from "../Source/IPC/ChannelStub.js";
 
 import { TauriMainProcessService } from "../Source/Service/TauriMainProcessService.js";
 
@@ -90,36 +83,6 @@ describe("NoopChannels", () => {
 		expect(ResolveRoute("browserViewGroup")).toBe("browserView");
 
 		expect(ResolveRoute("keyboardLayout")).toBe("keyboardLayout");
-	});
-
-	it("stub table does not shadow the Mountain no-op commands", () => {
-		const Shadowed = (
-			ChannelName: string,
-
-			Command: string,
-		): boolean =>
-			StubChannels[ChannelName] !== undefined &&
-			Object.prototype.hasOwnProperty.call(
-				StubChannels[ChannelName],
-
-				Command,
-			);
-
-		expect(
-			Shadowed(
-				"meteredConnection",
-
-				"SetIsBrowserConnectionMetered",
-			),
-		).toBe(false);
-
-		expect(Shadowed("browserView", "updateWindowConfiguration")).toBe(
-			false,
-		);
-
-		expect(Shadowed("keyboardLayout", "setWaylandKeymapDefault")).toBe(
-			false,
-		);
 	});
 
 	it("no-op calls forward to Mountain and preserve the null result", async () => {

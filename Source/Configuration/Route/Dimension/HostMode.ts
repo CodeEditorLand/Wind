@@ -1,5 +1,5 @@
 /** Single/multi extension-host mode (R16/R37). */
 
-type Type = "Single" | "Multi";
+type DimensionHostMode = "Single" | "Multi";
 
-export type { Type as default };
+export type { DimensionHostMode as default };

@@ -49,6 +49,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+	Profiles,
 	ProfileRoutes,
 	RendererPlan,
 	ResolveRoute,
@@ -500,6 +501,12 @@ describe("Wind R1-R43 route families", () => {
 				Workbench: "Sky",
 			},
 		];
+
+		expect(Object.keys(ProfileRoutes).length, "canonical profile route count").toBe(48);
+
+		expect(Object.keys(ProfileRoutes).sort(), "ProfileRoutes keys").toEqual(
+			Object.keys(Profiles).sort(),
+		);
 
 		for (const Case of Cases) {
 			expect(ProfileRoutes[Case.Profile], Case.Profile).toBe(Case.Route);

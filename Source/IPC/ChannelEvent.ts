@@ -535,8 +535,8 @@ const AddRow = (Channel: string, Event: string, Wire: string): void => {
 // wire must resolve to a SkyEvent row before the bridge is built.
 const SkyEventWires = new Set(
 	SurfaceDescriptorRows.filter(
-		(Row) => Row.Family === "SkyEvent" && Row.Shape === "SkyEvent",
-	).map((Row) => Row.Member),
+		(Row) => Row.Body.Family === "SkyEvent" && Row.Body.Shape === "SkyEvent",
+	).map((Row) => Row.Body.Member),
 );
 
 for (const Events of Object.values(ChannelEventRows)) {

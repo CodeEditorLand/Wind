@@ -16,7 +16,7 @@ import {
 	CancelledError,
 	RequestWithCorrelation,
 	type Cancellation,
-	type InvokeFn,
+	type InvokeFunction,
 } from "../../Correlation.js";
 
 import _ResolveInvoke from "../Tier/_ResolveInvoke.js";
@@ -26,7 +26,7 @@ import _DevLogForward from "../Trace/_DevLogForward.js";
 export default class Class implements MountainDispatch {
 	constructor(
 		private readonly ResolveInvokeFn: () =>
-			InvokeFn | undefined = _ResolveInvoke,
+			InvokeFunction | undefined = _ResolveInvoke,
 	) {}
 
 	/** True when the host exposes a Tauri invoke. */
@@ -76,7 +76,7 @@ export default class Class implements MountainDispatch {
 
 		try {
 			return await RequestWithCorrelation<T>(
-				invoke as InvokeFn,
+				invoke as InvokeFunction,
 
 				Method,
 

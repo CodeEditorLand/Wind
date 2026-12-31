@@ -23,7 +23,7 @@ import type {
 	ProviderRegistrationResult,
 	WorkbenchDiagnostics,
 	WorkbenchInitState,
-	WorkbenchIntegrationConfig,
+	WorkbenchIntegrationConfiguration,
 	WorkspaceContext,
 } from "../Type/WorkbenchIntegrationType.js";
 
@@ -45,7 +45,7 @@ export default interface Interface {
 	 * @returns Promise that resolves when integration is initialized
 	 * @throws WorkbenchIntegrationError
 	 */
-	readonly initialize: (config: WorkbenchIntegrationConfig) => Promise<void>;
+	readonly initialize: (config: WorkbenchIntegrationConfiguration) => Promise<void>;
 
 	/**
 	 * Get current workbench initialization state.

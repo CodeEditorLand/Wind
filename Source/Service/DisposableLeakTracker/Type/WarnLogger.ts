@@ -1,5 +1,5 @@
 /** Shape of the only logger the tracker ever needs. */
 
-type Type = (Message: string) => void;
+type TypeWarnLogger = (Message: string) => void;
 
-export type { Type as default };
+export type { TypeWarnLogger as default };

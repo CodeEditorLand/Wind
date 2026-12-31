@@ -49,7 +49,7 @@ onto `Tauri`:
 | Dependencies      | `@codeeditorland/rest`, `@tauri-apps/api`, `typescript`                                                                                                                                                                                                                                                                                                                         |
 | Consumed by       | [`Sky`][Sky] 🌌 via `@codeeditorland/wind`; [`Mountain`][Mountain] ⛰️ serves the routed channel prefixes and the `cocoon:request` relay                                                                                                                                                                                                                                         |
 | Route manifest    | `Source/Configuration/Route.ts`, `Source/Configuration/RouteCatalog.ts` (`R1`-`R43`)                                                                                                                                                                                                                                                                                            |
-| Generated mirrors | `Source/IPC/Channel.ts`, `Source/IPC/Channel.Constants.ts`, `Source/IPC/Channel.Table.ts`, `Source/IPC/ChannelRouteMap.ts`, `Source/IPC/ChannelStubMap.ts`, `Source/IPC/SkyEvent.ts`, `Source/IPC/Generated/ChannelEvent.ts`, `Source/Configuration/Defines.ts`, `Source/Utility/Tier.ts`, `Source/Service/Generated/IPCStat.ts`, `Source/Transport/Generated/DispatchGraph.ts` |
+| Generated mirrors | `Source/IPC/Channel.ts`, `Source/IPC/Channel.Constants.ts`, `Source/IPC/Channel.Table.ts`, `Source/IPC/ChannelRouteMap.ts`, `Source/IPC/SkyEvent.ts`, `Source/IPC/Generated/ChannelEvent.ts`, `Source/Configuration/Defines.ts`, `Source/Utility/Tier.ts`, `Source/Service/Generated/IPCStat.ts`, `Source/Transport/Generated/DispatchGraph.ts` |
 
 ---
 
@@ -67,7 +67,6 @@ graph TB
         SERVERWS["ServerWebSocketClient - ServerWS"]
         ROUTE["ChannelRoute - ResolveRoute"]
         TIER["Tier - Mountain / Node / NodeDeferred / WebSocket"]
-        STUB["ChannelStub - StubChannels"]
         EVENT["ChannelEventBridge - sky:// events"]
         SHIM["Shim - SwallowMap / RedirectBus / Interceptors"]
         DISPATCH["MountainDispatch - Tauri invoke or gRPC"]
@@ -160,8 +159,6 @@ graph TB
 | `Source/IPC/Channel.Table.ts`                                              | Generated lazy full channel row table (re-exported by `Channel.ts`)                                                                                              |
 | `Source/IPC/ChannelRoute.ts`                                               | `ResolveRoute` channel id → wire prefix                                                                                                                          |
 | `Source/IPC/ChannelRouteMap.ts`                                            | Generated aliases, predicate prefixes and `ChannelRouteTier`                                                                                                     |
-| `Source/IPC/ChannelStub.ts`                                                | `StubChannels` hydration and warn-once table                                                                                                                     |
-| `Source/IPC/ChannelStubMap.ts`                                             | Generated stub rows (`StubRows` is empty)                                                                                                                        |
 | `Source/IPC/ChannelEvent.ts`                                               | Channel event → `sky://` wire plus payload `Map`                                                                                                                 |
 | `Source/IPC/SkyEvent.ts`                                                   | Generated `sky://` event names                                                                                                                                   |
 | `Source/IPC/Generated/ChannelEvent.ts`                                     | Generated channel-event bridge rows                                                                                                                              |
@@ -233,11 +230,10 @@ the extension-host handshake (`startExtensionHostMessagePortResult`) and sets
 `TauriMainProcessService` is a drop-in replacement for `VS Code`'s
 `ElectronIPCMainProcessService`. It caches one `TauriChannel` per requested
 channel name, resolves its wire prefix with `ResolveRoute`, and dispatches every
-call through the stub table, the resolved tier and the `MountainDispatch` seam:
+call through the resolved tier and the `MountainDispatch` seam:
 
-- `channel.call()` answers a stub-listed command from `StubChannels` (warn-once,
-  no invoke); the `logger` channel is fire-and-forget. Otherwise it resolves the
-  route prefix's tier: `Node` sends the call to [`Cocoon`][Cocoon] 🦋 through
+- `channel.call()` short-circuits the fire-and-forget `logger` channel and
+  resolves the route prefix's tier: `Node` sends the call to [`Cocoon`][Cocoon] 🦋 through
   [`Mountain`][Mountain] ⛰️'s `cocoon:request` relay; `WebSocket` sends it to
   [`Mist`][Mist] 🌫️ when `TierWebSocket` is not `Disabled` and [Mist][Mist] 🌫️
   is available, otherwise to [`Mountain`][Mountain] ⛰️; `NodeDeferred` tries
@@ -349,10 +345,9 @@ route prefix → tier capability table projected from [`Common`][Common] 🧑�
 - `ResolveRoute` returns `ChannelRouteAlias[ChannelName]` when present, else
   `ChannelName` when it is in the generated route prefixes or predicate
   prefixes, else `null`; the caller treats `null` as a miss.
-- `StubChannels` hydrates `Source/IPC/ChannelStubMap.ts` and answers a
-  stub-listed command locally with warn-once. The current `StubRows` table is
-  empty, so every command falls through to route/tier dispatch or an explicit
-  `IPCChannelError`.
+- There is no stub table: every command falls through to route/tier dispatch;
+  an unhandled channel rejects with `PromiseError` carrying the `202`
+  `__IPC_ERROR__` sentinel.
 - `TierIPC` accepts [`Mountain`][Mountain] ⛰️ (default), `NodeDeferred` and
   `Node`. Per-subsystem overrides exist for `Terminal`, `SCM`, `Debug`,
   `LanguageFeatures`, `Search`, `OutputChannel`, `NativeHost`, `TreeView`,
@@ -395,9 +390,12 @@ catalog).
   `LandShell`, `LandWorkbench`, `LandExtensionHost`, `LandTransport`,
   `LandCompile`, `LandVariant`, `LandProfile`, `LandFlavor`, plus `LandHosts`,
   `LandOffline`, `LandWindows` and `LandWorkspace`) when present, otherwise maps
-  the build environment through `ShellVariants`, `Profiles`, `Overlays` and
-  `RoutePresets`. `ProfileRoutes` maps every non-debug-mountain build profile to
-  its route id.
+  the build environment through the generated `ShellVariants`, `Profiles`,
+  `Overlays` and `RoutePresets` (emitted by `Maintain.Codegen.Route` from
+  `Common::Domain::Route::{Profiles,Overlays,Routes}` + `RouteShell::Table`:
+  48 profiles, 48 profile routes, 17 overlays, 10 shell variants; no legacy hand
+  mirrors). `ProfileRoutes` maps every non-debug-mountain build profile to its
+  route id.
 - `ValidateRoute` enforces the route invariants and `ResolveRoute` throws
   `Route.Refused: ...` on any violation. `DigestOf` computes a stable FNV-1a
   32-bit hex digest of the canonical record. `ShimLevelOf(Route)` resolves the
@@ -412,7 +410,7 @@ catalog).
 - Generated mirrors [Wind][Wind] 🍃 tracks under `Source/` are checked by
   `Maintain Codegen <Operation> --Check`: `Source/IPC/Channel.ts`,
   `Source/IPC/Channel.Constants.ts`, `Source/IPC/Channel.Table.ts`,
-  `Source/IPC/ChannelRouteMap.ts`, `Source/IPC/ChannelStubMap.ts`,
+  `Source/IPC/ChannelRouteMap.ts`,
   `Source/IPC/SkyEvent.ts`, `Source/IPC/Generated/ChannelEvent.ts`,
   `Source/Configuration/Defines.ts`, `Source/Utility/Tier.ts`,
   `Source/Service/Generated/IPCStat.ts` and

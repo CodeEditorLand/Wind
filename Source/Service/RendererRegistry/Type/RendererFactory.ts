@@ -4,7 +4,7 @@ import type RendererScope from "./RendererScope.js";
 
 import type RendererService from "./RendererService.js";
 
-type Type = (
+type TypeRendererFactory = (
 	Key: string,
 
 	Kind: RendererScope,
@@ -12,4 +12,4 @@ type Type = (
 	ID: number | string,
 ) => RendererService;
 
-export type { Type as default };
+export type { TypeRendererFactory as default };

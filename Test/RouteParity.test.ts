@@ -7,14 +7,14 @@
  * ## Contract
  *
  * - `profiles cover Common Domain/Route and land-config`: every profile row
- *   in the Common-owned `Domain/Route/Profiles.rs` (39, re-exported by
+ *   in the Common-owned `Domain/Route/Profiles.rs` (48, re-exported by
  *   Mountain's `Route::Table`) and every profile in
  *   `Land/.vscode/land-config.json` (9) exists in Wind's `Profiles`; every
  *   Common profile's preset target exists in Common `PRESETS` and Wind's
  *   `RoutePresets`; Wind's extras (`release-server`, `release-sidecar`,
  *   `release-minimal`) are preserved, never discarded.
  * - `overlays cover Common Domain/Route and the overlay files`: every overlay
- *   row in Common's `Domain/Route/Overlays.rs` (13, re-exported by Mountain)
+ *   row in Common's `Domain/Route/Overlays.rs` (17, re-exported by Mountain)
  *   and every `.env.Land.*` file in `Land` (excluding `.Sample`) exists in
  *   Wind's `Overlays`; every overlay that implies a preset (`Some(preset)`)
  *   resolves to a Wind `RoutePresets` entry; Wind's `Production.*` sibling
@@ -62,9 +62,11 @@ import { describe, expect, it } from "vitest";
 import {
 	Overlays,
 	Profiles,
+	ProfileRoutes,
 	ResolveRoute,
 	RoutePresets,
 	SelectTransport,
+	ShellVariants,
 	ValidateRoute,
 } from "../Source/Configuration/Route.js";
 
@@ -197,7 +199,14 @@ describe("Wind Route parity", () => {
 			).matchAll(/^		"([^"]+)": \{/gm),
 		).map((Match) => Match[1]!);
 
-		expect(CommonProfiles.length, "Common PROFILES").toBe(39);
+		expect(CommonProfiles.length, "Common PROFILES").toBe(48);
+
+		expect(Object.keys(Profiles).length, "Wind Profiles").toBe(CommonProfiles.length);
+
+		expect(
+			Object.keys(ProfileRoutes).length,
+			"Wind ProfileRoutes",
+		).toBe(CommonProfiles.length);
 
 		expect(CommonPresets.length, "Common PRESETS").toBe(23);
 
@@ -209,6 +218,11 @@ describe("Wind Route parity", () => {
 
 		for (const [Name, Preset] of CommonProfiles) {
 			expect(Profiles[Name!], `profile ${Name}`).toBeDefined();
+
+			expect(
+				ProfileRoutes[Name!],
+				`profile route ${Name}`,
+			).toBeDefined();
 
 			expect(
 				PresetNames.has(Preset!),
@@ -253,7 +267,11 @@ describe("Wind Route parity", () => {
 			)
 			.map((Name) => Name.replace(/^\.env\.Land\./, ""));
 
-		expect(CommonOverlays.length, "Common OVERLAYS").toBe(13);
+		expect(CommonOverlays.length, "Common OVERLAYS").toBe(17);
+
+		expect(Object.keys(Overlays).length, "Wind Overlays").toBe(
+			CommonOverlays.length,
+		);
 
 		for (const [Name, Preset] of CommonOverlays) {
 			expect(Overlays[Name!], `overlay ${Name}`).toBeDefined();
@@ -289,6 +307,7 @@ describe("Wind Route parity", () => {
 	});
 
 	it("the 23 Common preset shapes match Wind RoutePresets", () => {
+		expect(Object.keys(ShellVariants).length, "canonical shell variants").toBe(10);
 		const CommonPresets = Table(
 			fs.readFileSync(CommonRouteTable("Presets"), "utf8"),
 

@@ -2,9 +2,9 @@
 
 import type Route from "./Route.js";
 
-type Type = Pick<
+type ContractRouteShape = Pick<
 	Route,
 	"Shell" | "Workbench" | "ExtensionHost" | "Transport" | "Compile"
 >;
 
-export type { Type as default };
+export type { ContractRouteShape as default };

@@ -1,5 +1,5 @@
 /** Scope kind for a renderer instance. */
 
-type Type = "Window" | "Host";
+type TypeRendererScope = "Window" | "Host";
 
-export type { Type as default };
+export type { TypeRendererScope as default };

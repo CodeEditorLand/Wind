@@ -7,8 +7,8 @@ import {
 } from "@codeeditorland/common/Generated/TransportPolicy/Constants.js";
 
 import {
-	Carrier,
-	ResolveCarrier,
+	TransportCarrier,
+	ResolveTransportCarrier,
 } from "@codeeditorland/common/Generated/TransportPolicy/Policy.js";
 
 import { EncodeBoundaryJSON } from "@codeeditorland/common/Target/Function/Boundary.js";
@@ -31,7 +31,7 @@ import _ResolveTimeoutMs from "../Timer/_ResolveTimeoutMs.js";
 import IsAvailable from "./IsAvailable.js";
 
 /** Concurrent pending calls the WebSocket carrier accepts before refusing. */
-const MaxPending = ResolveCarrier(Carrier.WebSocket).Capacity;
+const MaxPending = ResolveTransportCarrier(TransportCarrier.WebSocket).Capacity;
 
 export default (
 	method: string,

@@ -22,6 +22,14 @@
 
 import { IsURISchemeSyntax } from "@codeeditorland/common/Generated/URISchemeRegistry/Constants.js";
 
+import { CreateContainer } from "@codeeditorland/common/Target/Function/Container.js";
+
+import type {
+	Container,
+	Kind,
+	NoFacets,
+} from "@codeeditorland/common/Target/Function/Container.js";
+
 import { EnsureExtensionHostSession } from "../../Function/MessagePort/ExtensionHostSession.js";
 
 import {
@@ -44,8 +52,8 @@ export interface WatchRegistrationOptions {
 	readonly excludes?: readonly string[];
 }
 
-/** One live Mountain watcher handle correlated with its watch root. */
-export interface WatchRegistration {
+/** Typed body of one live Mountain watcher handle Container row. */
+export interface WatchRegistrationBody {
 	/** Normalized Mountain handle (`string` form). */
 	readonly handle: string;
 
@@ -62,14 +70,56 @@ export interface WatchRegistration {
 	readonly excludes: readonly string[];
 }
 
-/** One workbench `IFileChange` (`FileChangeType`: 0 updated, 1 added, 2 deleted). */
-export interface WatchFileChange {
+export interface WatchRegistrationKind extends Kind {
+	readonly Body: WatchRegistrationBody;
+
+	readonly Name: "WatchRegistration";
+
+	readonly Facets: NoFacets;
+}
+
+/** One live Mountain watcher handle correlated with its watch root. */
+export type WatchRegistration = Container<WatchRegistrationKind>;
+
+const CreateWatchRegistration = (
+	Body: WatchRegistrationBody,
+): WatchRegistration =>
+	CreateContainer<WatchRegistrationKind>(
+		`WatchRegistration:${Body.handle}`,
+
+		Body,
+	);
+
+/** Typed body of one workbench file-change Container row. */
+export interface WatchFileChangeBody {
 	/** Resource URI of the changed file or directory. */
 	readonly resource: URI;
 
 	/** VS Code `FileChangeType` value. */
 	readonly type: number;
 }
+
+export interface WatchFileChangeKind extends Kind {
+	readonly Body: WatchFileChangeBody;
+
+	readonly Name: "WatchFileChange";
+
+	readonly Facets: NoFacets;
+}
+
+/** One workbench `IFileChange` (`FileChangeType`: 0 updated, 1 added, 2 deleted). */
+export type WatchFileChange = Container<WatchFileChangeKind>;
+
+const CreateWatchFileChange = (
+	resource: URI,
+
+	type: number,
+): WatchFileChange =>
+	CreateContainer<WatchFileChangeKind>(
+		`WatchFileChange:${type}:${resource.toString()}`,
+
+		{ resource, type },
+	);
 
 // ============================================================================
 // Registry State
@@ -121,7 +171,7 @@ export const RecordWatchHandle = (
 		return undefined;
 	}
 
-	const Registration: WatchRegistration = {
+	const Registration: WatchRegistration = CreateWatchRegistration({
 		excludes: [...(Options?.excludes ?? [])].filter(
 			(Pattern): Pattern is string =>
 				typeof Pattern === "string" && Pattern.length > 0,
@@ -134,7 +184,7 @@ export const RecordWatchHandle = (
 		root: Root,
 
 		rootPath: RootPath,
-	};
+	});
 
 	WatchRegistrations().set(Key, Registration);
 
@@ -155,10 +205,10 @@ export const ForgetWatchHandle = (
 	if (typeof RegistrationOrHandle === "object") {
 		const Current = WatchRegistrations();
 
-		if (Current.get(RegistrationOrHandle.handle) !== RegistrationOrHandle)
+		if (Current.get(RegistrationOrHandle.Body.handle) !== RegistrationOrHandle)
 			return false;
 
-		return Current.delete(RegistrationOrHandle.handle);
+		return Current.delete(RegistrationOrHandle.Body.handle);
 	}
 
 	const Key = NormalizeWatchHandle(RegistrationOrHandle);
@@ -356,30 +406,30 @@ const MapPathToResource = (
 	const EventURI = FileURIOfPath(
 		IsAbsolutePath(Path)
 			? Path
-			: JoinFSPath(Registration.root.fsPath, Path),
+			: JoinFSPath(Registration.Body.root.fsPath, Path),
 	);
 
 	if (EventURI === undefined) return undefined;
 
 	const ResourcePath = NormalizeURIPath(EventURI.path);
 
-	const RootPath = Registration.rootPath;
+	const RootPath = Registration.Body.rootPath;
 
-	const IgnoreCase = IgnoreCaseForRoot(Registration.root);
+	const IgnoreCase = IgnoreCaseForRoot(Registration.Body.root);
 
 	if (!PathHasPrefix(ResourcePath, RootPath, IgnoreCase)) return undefined;
 
 	const Relative = RelativeToRoot(ResourcePath, RootPath);
 
-	if (!Registration.recursive && Relative.includes("/")) return undefined;
+	if (!Registration.Body.recursive && Relative.includes("/")) return undefined;
 
-	if (IsExcluded(Relative, Registration.excludes, IgnoreCase)) {
+	if (IsExcluded(Relative, Registration.Body.excludes, IgnoreCase)) {
 		return undefined;
 	}
 
 	try {
 		// Keep the watched root's scheme/authority; only the path changes.
-		return Registration.root.with({ path: ResourcePath });
+		return Registration.Body.root.with({ path: ResourcePath });
 	} catch {
 		return EventURI;
 	}
@@ -390,7 +440,7 @@ const ResourceWithinRegistration = (
 
 	Registration: WatchRegistration,
 ): boolean => {
-	const Root = Registration.root;
+	const Root = Registration.Body.root;
 
 	if (Resource.scheme !== Root.scheme) return false;
 
@@ -400,7 +450,7 @@ const ResourceWithinRegistration = (
 
 	const ResourcePath = NormalizeURIPath(Resource.path);
 
-	const RootPath = Registration.rootPath;
+	const RootPath = Registration.Body.rootPath;
 
 	const IgnoreCase = IgnoreCaseForRoot(Root);
 
@@ -408,9 +458,9 @@ const ResourceWithinRegistration = (
 
 	const Relative = RelativeToRoot(ResourcePath, RootPath);
 
-	if (!Registration.recursive && Relative.includes("/")) return false;
+	if (!Registration.Body.recursive && Relative.includes("/")) return false;
 
-	if (IsExcluded(Relative, Registration.excludes, IgnoreCase)) {
+	if (IsExcluded(Relative, Registration.Body.excludes, IgnoreCase)) {
 		return false;
 	}
 
@@ -477,7 +527,7 @@ const DedupeChanges = (
 	const Unique: WatchFileChange[] = [];
 
 	for (const Change of Changes) {
-		const Key = `${Change.type}|${Change.resource.toString()}`;
+		const Key = `${Change.Body.type}|${Change.Body.resource.toString()}`;
 
 		if (Seen.has(Key)) continue;
 
@@ -552,7 +602,7 @@ export const MapWatchFileChanges = (
 
 			Seen.add(Key);
 
-			Mapped.push({ resource: Resource, type: Raw.type });
+			Mapped.push(CreateWatchFileChange(Resource, Raw.type));
 		}
 
 		return Mapped;
@@ -617,7 +667,7 @@ export const MapWatchFileChanges = (
 			const OldResource = MapPath(OldPath);
 
 			if (OldResource !== undefined) {
-				Mapped.push({ resource: OldResource, type: 2 });
+				Mapped.push(CreateWatchFileChange(OldResource, 2));
 			}
 		}
 
@@ -625,7 +675,7 @@ export const MapWatchFileChanges = (
 			const NewResource = MapPath(NewPath);
 
 			if (NewResource !== undefined) {
-				Mapped.push({ resource: NewResource, type: 1 });
+				Mapped.push(CreateWatchFileChange(NewResource, 1));
 			}
 		}
 
@@ -643,7 +693,7 @@ export const MapWatchFileChanges = (
 	const Resource = MapPath(Path);
 
 	if (Resource !== undefined) {
-		Mapped.push({ resource: Resource, type: Type });
+		Mapped.push(CreateWatchFileChange(Resource, Type));
 	}
 
 	return Mapped;

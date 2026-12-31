@@ -2,7 +2,7 @@
  * Error codes for file system operations
  */
 
-enum Enum {
+enum ErrorFileSystemErrorCode {
 	/** File not found */
 	FileNotFound = "FileNotFound",
 
@@ -22,4 +22,4 @@ enum Enum {
 	Unknown = "Unknown",
 }
 
-export default Enum;
+export default ErrorFileSystemErrorCode;

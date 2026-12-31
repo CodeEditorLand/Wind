@@ -2,10 +2,10 @@
 
 import type WebSocketLike from "./WebSocketLike.js";
 
-type Type = new (
+type TypeWebSocketConstructor = new (
 	URL: string,
 
 	Protocols?: string | string[],
 ) => WebSocketLike;
 
-export type { Type as default };
+export type { TypeWebSocketConstructor as default };

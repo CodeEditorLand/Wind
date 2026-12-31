@@ -1,6 +1,6 @@
 /** Compile dimension: which Rest flavour/compile output the route needs. */
 
-type Type =
+type DimensionCompileValue =
 	| "Server"
 	| "Static"
 	| "ExtensionHost"
@@ -8,4 +8,4 @@ type Type =
 	| "IPC"
 	| "Desktop";
 
-export type { Type as default };
+export type { DimensionCompileValue as default };

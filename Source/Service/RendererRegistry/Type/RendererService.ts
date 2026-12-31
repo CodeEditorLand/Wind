@@ -4,6 +4,6 @@ import type { gRPCChannelClient } from "../../gRPCChannelClient.js";
 
 import { TauriMainProcessService } from "../../TauriMainProcessService.js";
 
-type Type = TauriMainProcessService | gRPCChannelClient;
+type TypeRendererService = TauriMainProcessService | gRPCChannelClient;
 
-export type { Type as default };
+export type { TypeRendererService as default };

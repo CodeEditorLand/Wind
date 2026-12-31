@@ -33,6 +33,7 @@ import {
 	CurrentExtensionHostSessionKey,
 	ExtensionHostSessions,
 	ResetExtensionHostSession,
+	CreateForwardFrame,
 	type ForwardFrame,
 	type PortSession,
 } from "./ExtensionHostSession.js";
@@ -108,6 +109,8 @@ const PumpForwards = (Generation: number): void => {
 
 	if (!Next) return;
 
+	const NextFrame = Next.Body;
+
 	const Host = window as any;
 
 	const Invoke =
@@ -135,9 +138,9 @@ const PumpForwards = (Generation: number): void => {
 
 				params: [
 					{
-						data: Array.from(Next.Data),
+						data: Array.from(NextFrame.Data),
 
-						responseChannel: Next.ResponseChannel,
+						responseChannel: NextFrame.ResponseChannel,
 					},
 				],
 			}),
@@ -175,22 +178,22 @@ const Forward = (
 	// preserves the renderer's RPC frame order end to end: a document/editor
 	// delta or tab-model snapshot is written to the ext host before the next
 	// frame (e.g. the language-feature request that reads it) is relayed.
-	const Frame: ForwardFrame = {
+	const Frame: ForwardFrame = CreateForwardFrame({
 		Data: Uint8Array.from(Data),
 
 		ResponseChannel,
-	};
+	});
 
 	// The renderer's acknowledgement duplicates the one Cocoon's RPCProtocol
 	// already sent to the ext host for the same request. Drop it before it
 	// consumes a relay slot.
-	if ((Frame.Data[0] ?? 0) === AcknowledgedMessageType) return;
+	if ((Frame.Body.Data[0] ?? 0) === AcknowledgedMessageType) return;
 
 	// Renderer requests/notifications (document/editor deltas, activation,
 	// configuration) must not wait behind the renderer's replies to ext-host
 	// main-thread requests (Cocoon answers those itself), which dominate the
 	// traffic. NextForward caps the burst so replies can never starve.
-	(IsRequestFrame(Frame.Data)
+	(IsRequestFrame(Frame.Body.Data)
 		? Session.PriorityForwards
 		: Session.PendingForwards
 	).push(Frame);

@@ -514,13 +514,13 @@ describe("Wind file system provider", () => {
 
 		const Registration = LookupWatchHandle("7");
 
-		expect(Registration?.root.scheme).toBe("file");
+		expect(Registration?.Body.root.scheme).toBe("file");
 
-		expect(Registration?.root.path).toBe("/a/b");
+		expect(Registration?.Body.root.path).toBe("/a/b");
 
-		expect(Registration?.recursive).toBe(false);
+		expect(Registration?.Body.recursive).toBe(false);
 
-		expect(Registration?.excludes).toEqual(["**/node_modules/**"]);
+		expect(Registration?.Body.excludes).toEqual(["**/node_modules/**"]);
 
 		Watcher.dispose();
 

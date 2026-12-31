@@ -167,21 +167,6 @@ const Value: readonly Tile[] = [
 
 	{
 		Evidence:
-			"ChannelStub.ts: StubChannels answers unimplemented channels with warn-once",
-
-		ID: "WindBridge/Stub/StubChannels",
-
-		Kind: "Native",
-
-		Method: "StubChannels",
-
-		Path: "Source/IPC/ChannelStub.ts",
-
-		Surface: "WindBridge/Stub",
-	},
-
-	{
-		Evidence:
 			"Correlation.ts: RequestWithCorrelation mints correlationID and emits Cancel envelope on abort",
 
 		ID: "WindBridge/Correlation/RequestWithCorrelation",

@@ -27,10 +27,6 @@
  * - `SkyEvent mirror carries the tree-view drop-file request wire`:
  *   `SkyEvent.TreeViewResolveDropFileData` is
  *   `sky://tree-view/resolveDropFileData`.
- * - `StubChannels is empty after the burn-down and HydrateStub still hydrates a
- *   row`: no stub rows remain (`StubChannels` has no keys, `policy`/`sign`
- *   undefined) while `HydrateStub` still turns a synthetic row into values,
- *   `undefined` sentinels and settled promises.
  * - `NextCorrelationID mints monotonic salted ids`: `wind-<salt>-<n>` shape and
  *   strictly increasing counters.
  * - `RequestWithCorrelation sends correlationID beside method and params`:
@@ -58,10 +54,6 @@ import { describe, expect, it } from "vitest";
 import ChannelEventBridge from "../Source/IPC/ChannelEvent.js";
 
 import ResolveRoute from "../Source/IPC/ChannelRoute.js";
-
-import StubChannels from "../Source/IPC/ChannelStub.js";
-
-import { HydrateStub } from "../Source/IPC/ChannelStubMap.js";
 
 import SkyEvent from "../Source/IPC/SkyEvent.js";
 
@@ -331,38 +323,6 @@ describe("Wind bridge surfaces", () => {
 		} finally {
 			delete (globalThis as any).preloadGlobals;
 		}
-	});
-
-	it("StubChannels is empty after the burn-down and HydrateStub still hydrates a row", async () => {
-		expect(Object.keys(StubChannels)).toEqual([]);
-
-		expect(StubChannels["policy"]).toBeUndefined();
-
-		expect(StubChannels["sign"]).toBeUndefined();
-
-		expect(StubChannels["no-such-channel"]).toBeUndefined();
-
-		const Rows = HydrateStub([
-			{
-				Channel: "synthetic",
-
-				Methods: {
-					empty: { __Stub: "Undefined" },
-
-					ping: "pong",
-
-					settled: { Value: 7, __Stub: "Resolved" },
-				},
-			},
-		]);
-
-		expect(Rows["synthetic"]?.["ping"]).toBe("pong");
-
-		expect(Rows["synthetic"]?.["empty"]).toBeUndefined();
-
-		expect(await (Rows["synthetic"]?.["settled"] as Promise<unknown>)).toBe(
-			7,
-		);
 	});
 
 	it("NextCorrelationID mints monotonic salted ids", () => {

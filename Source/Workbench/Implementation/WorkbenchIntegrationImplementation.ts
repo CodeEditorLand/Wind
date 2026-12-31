@@ -35,7 +35,7 @@ import FileSystemProvider from "../../FileSystem/Implementation/FileSystemProvid
 
 import {
 	MapWatchFileChanges,
-	type WatchFileChange,
+	type WatchFileChangeBody,
 } from "../../FileSystem/Implementation/WatchRegistry.js";
 
 import type {
@@ -56,7 +56,7 @@ import {
 	type ProviderRegistrationResult,
 	type WorkbenchDiagnostics,
 	type WorkbenchInitState,
-	type WorkbenchIntegrationConfig,
+	type WorkbenchIntegrationConfiguration,
 	type WorkspaceContext,
 } from "../Type/WorkbenchIntegrationType.js";
 
@@ -391,8 +391,12 @@ const takeRegisteredProvider = (
 	return undefined;
 };
 
-/** One workbench `IFileChange` emitted by the Mountain-backed provider. */
-type WorkbenchFileChange = WatchFileChange;
+/** One upstream workbench `IFileChange` boundary row emitted by the Mountain-backed provider (external wire shape preserved verbatim). */
+type WorkbenchFileChange = {
+	readonly resource: WatchFileChangeBody["resource"];
+
+	readonly type: number;
+};
 
 /**
  * Subscribe to Mountain's `sky://vfs/fileChange` stream for `Scheme`.
@@ -428,7 +432,7 @@ const SubscribeFileChanges = (
 			const Fresh: WorkbenchFileChange[] = [];
 
 			for (const Change of Changes) {
-				const Key = `${Change.type}|${Change.resource.toString()}`;
+				const Key = `${Change.Body.type}|${Change.Body.resource.toString()}`;
 
 				const Last = Recent.get(Key);
 
@@ -442,7 +446,11 @@ const SubscribeFileChanges = (
 
 				Recent.set(Key, Now);
 
-				Fresh.push(Change);
+				Fresh.push({
+					resource: Change.Body.resource,
+
+					type: Change.Body.type,
+				});
 			}
 
 			if (Recent.size > 512) {
@@ -1067,7 +1075,7 @@ const buildWorkbenchIntegrationService = (): WorkbenchIntegrationService => {
 		};
 
 	const initialize: WorkbenchIntegrationService["initialize"] = async (
-		config: WorkbenchIntegrationConfig,
+		config: WorkbenchIntegrationConfiguration,
 	) => {
 		updateState(WorkbenchState.NotInitialized);
 

@@ -1,6 +1,6 @@
 /** Extension-host dimension: where the extension host runs. */
 
-type Type =
+type DimensionExtensionHostValue =
 	| "ServerNode"
 	| "CocoonNode"
 	| "CocoonInProcess"
@@ -9,4 +9,4 @@ type Type =
 	| "ExtensionHostWorker"
 	| "None";
 
-export type { Type as default };
+export type { DimensionExtensionHostValue as default };

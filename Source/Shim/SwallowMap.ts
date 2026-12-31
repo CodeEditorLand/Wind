@@ -26,24 +26,24 @@ const GeneratedRules = (): SwallowRule[] => {
 	const Rules: SwallowRule[] = [];
 
 	for (const Row of SurfaceDescriptorRows) {
-		if (Row.Family !== "SwallowPolicy") continue;
+		if (Row.Body.Family !== "SwallowPolicy") continue;
 
-		if (Row.Shape !== "Swallow") continue;
+		if (Row.Body.Shape !== "Swallow") continue;
 
-		if (Row.Guard === "PASSTHROUGH") continue;
+		if (Row.Body.Guard === "PASSTHROUGH") continue;
 
-		const [Action, Redirect] = Row.Guard.split(":");
+		const [Action, Redirect] = Row.Body.Guard.split(":");
 
 		if (Action === "SWALLOW") {
 			Rules.push({
 				action: "SWALLOW",
-				pattern: Row.Member,
+				pattern: Row.Body.Member,
 				redirectTo: Redirect as SwallowRule["redirectTo"],
 			});
 		} else if (Action === "DISCARD") {
 			Rules.push({
 				action: "DISCARD",
-				pattern: Row.Member,
+				pattern: Row.Body.Member,
 				redirectTo: "None",
 			});
 		}

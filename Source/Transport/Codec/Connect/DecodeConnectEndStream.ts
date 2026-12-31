@@ -34,11 +34,11 @@ export default (Bytes: Uint8Array): ConnectEndStream => {
 
 	if (!Decoded.Accept) {
 		return FailBoundary(
-			Decoded.Diagnostic.Path,
+			Decoded.Diagnostic.Body.Path,
 
-			Decoded.Diagnostic.Message,
+			Decoded.Diagnostic.Body.Message,
 
-			Decoded.Diagnostic.Code,
+			Decoded.Diagnostic.Body.Code,
 		);
 	}
 

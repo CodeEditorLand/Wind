@@ -39,6 +39,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
+	Profiles,
 	ProfileRoutes,
 	RendererPlan,
 	ResolveRoute,
@@ -111,6 +112,32 @@ const Siblings = [
 	["production-sidecar", "R3"],
 
 	["release-sidecar", "R3"],
+
+	["debug-grove", "R6"],
+
+	["debug-grove-web", "R18"],
+
+	["debug-server-node", "R33"],
+
+	["production-grove", "R6"],
+
+	["production-grove-web", "R18"],
+
+	["production-server-node", "R33"],
+
+	["debug-sky", "R25"],
+
+	["production-sky", "R25"],
+
+	["debug-vine-grpc", "R3"],
+
+	["debug-vine-grpc-web", "R3"],
+
+	["oxc-bundle", "R14"],
+
+	["swc-bundle", "R14"],
+
+	["production-bundled", "R14"],
 ] as const;
 
 function ResolveProfile(Profile: string, Extra: Record<string, string> = {}) {
@@ -125,6 +152,12 @@ function ResolveProfile(Profile: string, Extra: Record<string, string> = {}) {
 
 describe("Wind non-debug-mountain profile variants", () => {
 	it("ProfileRoutes covers the nine named profiles and their siblings", () => {
+		expect(Object.keys(ProfileRoutes).length, "canonical profile route count").toBe(48);
+
+		expect(Object.keys(ProfileRoutes).sort(), "ProfileRoutes keys").toEqual(
+			Object.keys(Profiles).sort(),
+		);
+
 		for (const [Profile, Route] of [...Profiles, ...Siblings]) {
 			expect(ProfileRoutes[Profile], Profile).toBe(Route);
 

@@ -4,7 +4,7 @@
  * from the channel clients that pass a token.
  */
 
-type Type = {
+type TypeCancellationTokenLike = {
 	readonly isCancellationRequested?: boolean;
 
 	onCancellationRequested?: (
@@ -12,4 +12,4 @@ type Type = {
 	) => { dispose(): void } | undefined;
 };
 
-export type { Type as default };
+export type { TypeCancellationTokenLike as default };

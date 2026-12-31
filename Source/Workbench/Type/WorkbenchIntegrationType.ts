@@ -8,7 +8,7 @@
  * ## Contract
  *
  * - `WorkbenchState` enumerates the integration stages from `NotInitialized` through `IntegrationComplete` or `Failed`.
- * - `WorkbenchIntegrationConfig`, `ProviderRegistrationResult`, `WorkspaceContext`, `WorkbenchDiagnostics` and `WorkbenchInitState` describe the integration inputs and results.
+ * - `WorkbenchIntegrationConfiguration`, `ProviderRegistrationResult`, `WorkspaceContext`, `WorkbenchDiagnostics` and `WorkbenchInitState` describe the integration inputs and results.
  * - `WorkbenchIntegrationError` carries a `code` from `WorkbenchIntegrationErrorCode`.
  *
  * ## Limits

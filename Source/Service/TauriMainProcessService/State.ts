@@ -1,4 +1,4 @@
-/** Module state for the dev-log buffer and stub warnings. */
+/** Module state for the dev-log buffer. */
 
 import {
 	SystemClock,
@@ -18,7 +18,6 @@ const Value = {
 
 	DevLogSinkFailures: 0,
 
-	WarnedStubChannels: new Set<string>(),
 };
 
 export default Value;

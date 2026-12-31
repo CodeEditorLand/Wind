@@ -1,6 +1,6 @@
 /** Renderer transport dimension. */
 
-type Type =
+type DimensionTransportValue =
 	| "ServerWS"
 	| "TauriIPC"
 	| "TauriChannel"
@@ -11,4 +11,4 @@ type Type =
 	| "ElectronIPC"
 	| "None";
 
-export type { Type as default };
+export type { DimensionTransportValue as default };

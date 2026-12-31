@@ -63,6 +63,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import {
 	Overlays,
 	Profiles,
+	ProfileRoutes,
 	ResolveRoute,
 	RoutePresets,
 	SelectTransport,
@@ -103,39 +104,68 @@ describe("Wind Route manifest consumption", () => {
 		const Expected = [
 			"bundler-preparation",
 			"debug",
+			"debug-bundled-all",
+			"debug-browser-bundled",
 			"debug-electron",
 			"debug-electron-bundled",
-			"debug-browser-bundled",
+			"debug-mountain",
 			"debug-sessions-bundled",
 			"debug-workbench-bundled",
-			"debug-bundled-all",
-			"debug-mountain",
-			"debug-server",
-			"debug-static",
-			"debug-sidecar",
-			"debug-bundled",
-			"debug-ipc",
-			"debug-remote",
-			"debug-worker",
-			"debug-headless",
-			"debug-embedded",
 			"production",
 			"release",
-			"production-server",
-			"production-sidecar",
+			"web-browser",
+			"oxc-bundle",
+			"swc-bundle",
+			"debug-bundled",
+			"debug-embedded",
+			"debug-headless",
+			"debug-ipc",
+			"debug-minimal",
+			"debug-remote",
+			"debug-server",
+			"debug-sidecar",
+			"debug-sky",
+			"debug-static",
+			"debug-vine-grpc",
+			"debug-vine-grpc-web",
+			"debug-worker",
+			"production-bundled",
 			"production-embedded",
+			"production-headless",
 			"production-ipc",
 			"production-minimal",
-			"release-server",
-			"release-sidecar",
+			"production-remote",
+			"production-server",
+			"production-sidecar",
+			"production-sky",
+			"production-worker",
 			"release-embedded",
 			"release-ipc",
+			"debug-grove",
+			"debug-grove-web",
+			"debug-server-node",
+			"production-grove",
+			"production-grove-web",
+			"production-server-node",
 			"release-minimal",
-			"web-browser",
+			"release-server",
+			"release-sidecar",
 		];
+
+			expect(Expected.length, "canonical profile count").toBe(48);
+
+		expect(Object.keys(Profiles).sort(), "Profiles keys").toEqual(
+			Expected.slice().sort(),
+		);
+
+		expect(Object.keys(ProfileRoutes).sort(), "ProfileRoutes keys").toEqual(
+			Expected.slice().sort(),
+		);
 
 		for (const Profile of Expected) {
 			expect(Profiles[Profile], Profile).toBeDefined();
+
+			expect(ProfileRoutes[Profile], Profile).toBeDefined();
 		}
 
 		for (const [Profile, Row] of Object.entries(Profiles)) {
@@ -217,6 +247,8 @@ describe("Wind Route manifest consumption", () => {
 		]) {
 			expect(Overlays[Name], Name).toBeDefined();
 		}
+
+		expect(Object.keys(Overlays).length, "canonical overlay count").toBe(17);
 
 		expect(Overlays["RustOnly"]?.ProductFlavor).toBe("IWTAMMMMMM");
 

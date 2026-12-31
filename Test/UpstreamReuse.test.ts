@@ -130,13 +130,13 @@ describe("Wind upstream helper reuse", () => {
 
 		expect(Mapped).toHaveLength(1);
 
-		expect(Mapped[0]?.resource.toString()).toBe(
+		expect(Mapped[0]?.Body.resource.toString()).toBe(
 			URI.file("C:\\work\\#hash.txt").toString(),
 		);
 
-		expect(Mapped[0]?.resource.fragment).toBe("");
+		expect(Mapped[0]?.Body.resource.fragment).toBe("");
 
-		expect(Mapped[0]?.resource.path.endsWith("/#hash.txt")).toBe(true);
+		expect(Mapped[0]?.Body.resource.path.endsWith("/#hash.txt")).toBe(true);
 	});
 
 	it("MatchesWatchExcludesThroughUpstreamGlob", () => {
@@ -178,7 +178,7 @@ describe("Wind upstream helper reuse", () => {
 				},
 
 				"file",
-			).map((Change) => Change.resource.path),
+			).map((Change) => Change.Body.resource.path),
 		).toEqual([
 			URI.file("C:\\work\\src\\index.js").path,
 

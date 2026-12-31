@@ -1,5 +1,5 @@
 /** What to do with an intercepted event */
 
-type Type = "SWALLOW" | "PASSTHROUGH" | "MIXED" | "DISCARD";
+type TypeSwallowAction = "SWALLOW" | "PASSTHROUGH" | "MIXED" | "DISCARD";
 
-export type { Type as default };
+export type { TypeSwallowAction as default };

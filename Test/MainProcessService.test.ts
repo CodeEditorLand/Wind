@@ -51,10 +51,6 @@ const Listeners: {
 	unlisten: ReturnType<typeof vi.fn>;
 }[] = [];
 
-vi.mock("../Source/IPC/ChannelStub.js", () => ({
-	default: { teststub: { ping: "pong" } },
-}));
-
 vi.mock("@tauri-apps/api/event", () => ({
 	listen: vi.fn(
 		async (

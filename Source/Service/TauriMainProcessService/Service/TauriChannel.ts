@@ -1,5 +1,5 @@
 /**
- * `IChannel` implementation dispatching one workbench channel through the tier and stub tables.
+ * `IChannel` implementation dispatching one workbench channel through the tier tables.
  *
  * ## Contract
  *
@@ -17,8 +17,6 @@ import { CapabilityDefault } from "@codeeditorland/common/Generated/FeatureCore/
 import ResolveRestModuleBase from "../../../Function/Rest/ResolveRestModuleBase.js";
 
 import ChannelEventBridge from "../../../IPC/ChannelEvent.js";
-
-import StubChannels from "../../../IPC/ChannelStub.js";
 
 import { CoverageUnavailableOf } from "../../../IPC/CoverageUnavailable.js";
 
@@ -59,8 +57,6 @@ import _TimedTrace from "../Trace/_TimedTrace.js";
 import _Trace from "../../../Function/TraceMark.js";
 
 import WarnFailure from "../Trace/WarnFailure.js";
-
-import WarnStub from "../Trace/WarnStub.js";
 
 import type IChannel from "../Type/IChannel.js";
 
@@ -110,30 +106,6 @@ export default class Class implements IChannel {
 			// dropped here for the same IPC-saturation reason as the
 			// success-case `tauri-invoke` forward above.
 			return undefined as T;
-		}
-
-		const Stubs = StubChannels[this.ChannelName];
-
-		// A stub entry only answers for the commands it names explicitly.
-		// Commands absent from the stub object fall through to
-		// route-prefix dispatch (or the `miss` forward below), so a
-		// partially-stubbed channel like `process` still reaches
-		// Mountain's real handlers for its non-stubbed methods.
-		// Stub resolution precedes BOTH the per-route tier dispatch and
-		// the Node-tier cocoon:request fallback below - a stub-listed
-		// command is answered locally and never reaches Cocoon,
-		// regardless of TierIPC.
-		if (
-			Stubs !== undefined &&
-			Object.prototype.hasOwnProperty.call(Stubs, Command)
-		) {
-			_Trace("ipc", `stub:${this.ChannelName}.${Command}`);
-
-			WarnStub(this.ChannelName, Command);
-
-			const StubValue = Stubs[Command];
-
-			return (StubValue !== undefined ? StubValue : undefined) as T;
 		}
 
 		if (!_DispatchAvailable(this.Dispatch)) {
@@ -315,13 +287,12 @@ export default class Class implements IChannel {
 				// Rethrow so callers expecting concrete shapes (arrays,
 				// tuples) see a rejected promise instead of `undefined`
 				// seeping into `.map`/`.forEach`. The workbench's channel
-				// clients handle rejection; known undefined-intolerant
-				// callers are covered by StubChannels above.
+				// clients handle rejection.
 				throw CoverageError ?? RawError;
 			}
 		}
 
-		// NodeDeferred: no Mountain route, no stub, but Cocoon may have a
+		// NodeDeferred: no Mountain route, but Cocoon may have a
 		// handler. Forward through the cocoon:request bridge so the Node.js
 		// extension host can service it; a failed fallback rejects explicitly.
 		// Also honours per-subsystem tiers so e.g. `tasks` / `auth` channels

@@ -17,8 +17,7 @@
  *   mirrors carry exactly the wires declared by `Common`'s `Channel.rs` and
  *   `SkyEvent.rs`.
  * - `ChannelRouteMap mirrors Common Route tables`: alias, predicate, tier and
- *   swallow rows equal `Common/.../Channel/Route/*.rs` (the same agreement
- *   Rust's `RouteMirrorAgrees` asserts from the other side).
+ *   swallow rows equal `Common/.../Channel/Route/*.rs`.
  * - `ReactorCommands descriptor wires are error-classified`: every one of the
  *   twelve descriptor wires (`file:cloneFile`, `file:copy`, `file:delete`,
  *   `file:exists`, `file:mkdir`, `file:move`, `file:readFile`, `file:readdir`,

@@ -4,7 +4,7 @@ import type { Clock } from "@codeeditorland/common/Target/Function/Clock.js";
 
 import type CancellationTokenLike from "./CancellationTokenLike.js";
 
-type Type = {
+type TypeCancellationType = {
 	readonly Signal?: AbortSignal;
 
 	readonly Token?: CancellationTokenLike;
@@ -15,4 +15,4 @@ type Type = {
 	readonly Clock?: Clock;
 };
 
-export type { Type as default };
+export type { TypeCancellationType as default };

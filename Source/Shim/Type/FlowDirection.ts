@@ -1,5 +1,5 @@
 /** Direction of data flow relative to the shim */
 
-type Type = "Inbound" | "Outbound";
+type TypeFlowDirection = "Inbound" | "Outbound";
 
-export type { Type as default };
+export type { TypeFlowDirection as default };

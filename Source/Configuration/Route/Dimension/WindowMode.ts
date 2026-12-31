@@ -1,5 +1,5 @@
 /** Single/multi window mode (R35). */
 
-type Type = "Single" | "Multi";
+type DimensionWindowMode = "Single" | "Multi";
 
-export type { Type as default };
+export type { DimensionWindowMode as default };

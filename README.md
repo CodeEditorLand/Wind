@@ -147,12 +147,11 @@ each call to the right backend and carries events back to the UI.
 - **Refuse rather than guess.** A channel with no declared wire prefix is a miss
   (`ResolveRoute` returns `null`) and the call rejects with `IPCChannelError`
   naming the channel and method; an unavailable Tauri invoke, a failed
-  [Cocoon][Cocoon] 🦋 fallback and an unrouted command reject the same way.
-  `StubChannels` answers only stub-listed commands locally and warns once per
-  channel name; `StubRows` is empty, so every channel is served by a
-  [`Mountain`][Mountain] ⛰️ handler or an explicit error. A cancelled call is
-  rejected with `CancelledError` instead of resolving with whatever the backend
-  later returns.
+  [Cocoon][Cocoon] 🦋 fallback and an unrouted command reject the same way. There
+  is no stub table: every channel routes to [`Mountain`][Mountain] ⛰️ or
+  [`Cocoon`][Cocoon] 🦋, and an unhandled channel rejects with a `PromiseError`
+  carrying the `202` `__IPC_ERROR__` sentinel. A cancelled call is rejected with
+  `CancelledError` instead of resolving with whatever the backend later returns.
 - **Keep the wire data-driven.** Channel ids, wire prefixes, route aliases,
   route-prefix tiers, event bridges and tier capability rows are generated from
   `Element/Common`'s `Channel` and `SkyEvent` registries and projected into
@@ -203,8 +202,7 @@ each call to the right backend and carries events back to the UI.
     `VS Code`'s `ElectronIPCMainProcessService`. It caches one `TauriChannel`
     per requested channel name, resolves its wire prefix with `ResolveRoute`,
     and handles `channel.call()` and `channel.listen()`. `channel.call()`
-    short-circuits the fire-and-forget `logger` channel, answers a stub-listed
-    command from `StubChannels` (warn-once, no invoke), then dispatches by the
+    short-circuits the fire-and-forget `logger` channel, then dispatches by the
     resolved tier: `Node` to [`Cocoon`][Cocoon] 🦋 through `cocoon:request`,
     `WebSocket` to [`Mist`][Mist] 🌫️ when `TierWebSocket` is not `Disabled` and
     [Mist][Mist] 🌫️ is available, `NodeDeferred` to [`Mountain`][Mountain] ⛰️
@@ -245,15 +243,13 @@ each call to the right backend and carries events back to the UI.
     route (`Disabled` when `ExtensionHost=None`, `Process` otherwise) unless set
     explicitly. Unknown prefixes fall back to `TierIPC`.
 
-- **Channel Routing and Stubs.**
+- **Channel Routing and Refusal Sentinel.**
 
-    `Source/IPC/ChannelStub.ts` hydrates `Source/IPC/ChannelStubMap.ts` and
-    answers a stub-listed command locally with warn-once bookkeeping. The
-    current `StubRows` table is empty, so every IPC channel is served by a
-    [`Mountain`][Mountain] ⛰️ handler or an explicit error. An intentional stub
-    row is authored in
-    `Element/Common/Configuration/Source/Workbench/IPC/ChannelStub/Table.rs` and
-    hydrated by `Source/IPC/ChannelStub.ts`, warning once per channel name.
+    There is no stub table or warn-once bookkeeping: `ChannelStub.ts`,
+    `ChannelStubMap.ts` and `WarnStub.ts` were deleted. Every IPC channel is
+    served by a [`Mountain`][Mountain] ⛰️ handler or [`Cocoon`][Cocoon] 🦋
+    fallback; an unhandled channel rejects with a `PromiseError` carrying the
+    `202` `__IPC_ERROR__` sentinel.
 
 - **Channel Events.**
 
@@ -495,7 +491,6 @@ graph TB
         SERVERWS["ServerWebSocketClient - ServerWS"]
         ROUTE["ChannelRoute - ResolveRoute"]
         TIER["Tier - Mountain / Node / NodeDeferred / WebSocket"]
-        STUB["ChannelStub - StubChannels"]
         EVENT["ChannelEventBridge - sky:// events"]
         SHIM["Shim - SwallowMap / RedirectBus / Interceptors"]
         DISPATCH["MountainDispatch - Tauri invoke or gRPC"]
@@ -587,7 +582,7 @@ graph TB
 | [Mountain][Mountain] ⛰️ Dispatch | `Source/Transport/MountainDispatch.ts`                                                                                                                   | `MountainDispatch` request seam.                                                                                                                                                                                                                                                                                                                                                                               |
 | IPC Stat                         | `Source/Service/Generated/IPCStat.ts`                                                                                                                    | Generated `FileStat` and `LocalFileSystemChannel`; owned by [Maintain][Maintain] 💪🏻 `CodegenContract::Contract` (`Element/Wind/Source/Service/Generated/` consumer mirror, gitignored) and gated by `Maintain Codegen --Check Contract` / [Maintain][Maintain] Gate `CodegenCheck`.                                                                                                                                    |
 | Channel Registry                 | `Source/IPC/Channel.ts`, `Source/IPC/Channel.Constants.ts`, `Source/IPC/Channel.Table.ts`, `Source/IPC/ChannelRoute.ts`, `Source/IPC/ChannelRouteMap.ts` | Channel ids, route resolution, generated alias, predicate and tier tables; the compact startup projection and lazy full table are re-exported by the barrel.                                                                                                                                                                                                                                                   |
-| Channel Stubs                    | `Source/IPC/ChannelStub.ts`, `Source/IPC/ChannelStubMap.ts`                                                                                              | `StubChannels` short-circuit table with warn-once bookkeeping; `StubRows` is empty.                                                                                                                                                                                                                                                                                                                            |
+| Channel Refusal                  | `Source/IPC/Channel.ts`, `Source/IPC/ChannelRoute.ts`                                                                                                    | No stub table: every channel routes to [`Mountain`][Mountain] ⛰️/[`Cocoon`][Cocoon] 🦋; an unhandled channel rejects with `PromiseError` `202` `__IPC_ERROR__`.                                                                                                                                                                                                                                                   |
 | Channel Events                   | `Source/IPC/ChannelEvent.ts`, `Source/IPC/SkyEvent.ts`, `Source/IPC/Generated/ChannelEvent.ts`                                                           | Channel event → `sky://` name plus optional payload `Map`; shared with [`Rest`][Rest] ⛱️'s `IPCRenderer` polyfill.                                                                                                                                                                                                                                                                                             |
 | File System                      | `Source/FileSystem/Error/`, `Source/FileSystem/Implementation/`, `Source/FileSystem/Interface/`, `Source/FileSystem/Type/`                               | `FileSystemProvider`, `MountainCommands`, `URI`, `FileStat`, `FileSystemProviderError`.                                                                                                                                                                                                                                                                                                                        |
 | Workbench                        | `Source/Workbench/`                                                                                                                                      | `WorkbenchIntegrationService` interface, implementation and types.                                                                                                                                                                                                                                                                                                                                             |
@@ -630,7 +625,7 @@ Wind/
 │   │   └── README.md
 │   ├── Function/Install/Function/  # Install.ts, ResolveConfiguration.ts, CreateProcess.ts, Fallback.ts, PathForFile.ts
 │   ├── IPC/                        # Channel.ts, Channel.Constants.ts, Channel.Table.ts, ChannelEvent.ts, ChannelRoute.ts, ChannelRouteMap.ts,
-│   │                               # ChannelStub.ts, ChannelStubMap.ts, SkyEvent.ts, FileSystemError.ts
+│   │                               # SkyEvent.ts, FileSystemError.ts
 │   │                               # Generated/ChannelEvent.ts
 │   ├── Registry/                   # Tiles.ts and Tiles/
 │   ├── Service/
@@ -876,10 +871,10 @@ await new Promise<void>((Resolve) => {
   `invoke` rejects with `Wind preload fallback: no IPC bridge available`.
 - **No channel reaches an undeclared command.** `ResolveRoute` returns `null`
   when no prefix in the generated `Channel` registry owns the id, and
-  `TauriChannel` throws `IPCChannelError` when no route, stub or dispatch is
-  available. `StubChannels` answers only stub-listed commands with a warn-once;
-  `StubRows` is empty, so every channel is served by a [`Mountain`][Mountain] ⛰️
-  handler or an explicit error.
+  `TauriChannel` throws `IPCChannelError` when no route or dispatch is
+  available. Every channel is served by a [`Mountain`][Mountain] ⛰️ handler or
+  [`Cocoon`][Cocoon] 🦋 fallback; an unhandled channel rejects with a
+  `PromiseError` carrying the `202` `__IPC_ERROR__` sentinel.
 - **The correlation id never enters `params`.** It is a sibling of `method` and
   `params`, so a handler that reads the positional argument array never sees it.
   The cancel envelope is a separate `MountainIPCReceiveMessage` command scoped

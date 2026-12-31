@@ -1,5 +1,5 @@
 /** Single/multi workspace mode (R36). */
 
-type Type = "Single" | "Multi";
+type DimensionWorkspaceMode = "Single" | "Multi";
 
-export type { Type as default };
+export type { DimensionWorkspaceMode as default };

@@ -236,7 +236,7 @@ window.vscode;
 2. **Main Process Service** (`Source/Service/TauriMainProcessService.ts`)
     - `IMainProcessService` / `IChannel` over `MountainIPCInvoke`
     - `ChannelEventBridge` mapping onto `sky://` Tauri events
-    - Tier routing and `StubChannels` for known-unimplemented channels
+    - Tier routing and the refusal sentinel (`PromiseError` 202 `__IPC_ERROR__`) for unhandled channels; no stub table
 
 3. **Build Configuration** (`Source/prepublishOnly.sh`)
     - `Rest Compile` stages for `Configuration/` and `Target/`

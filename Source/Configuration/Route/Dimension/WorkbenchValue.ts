@@ -1,6 +1,6 @@
 /** Workbench dimension: how the UI is obtained. */
 
-type Type =
+type DimensionWorkbenchValue =
 	| "Server"
 	| "Static"
 	| "Bundled"
@@ -10,4 +10,4 @@ type Type =
 	| "Embedded"
 	| "None";
 
-export type { Type as default };
+export type { DimensionWorkbenchValue as default };

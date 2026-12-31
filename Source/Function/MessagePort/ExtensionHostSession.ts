@@ -17,14 +17,41 @@
 
 import { CreateSessionScope } from "@codeeditorland/common/Target/Function/SessionScope.js";
 
+import { CreateContainer } from "@codeeditorland/common/Target/Function/Container.js";
+
+import type {
+	Container,
+	Kind,
+	NoFacets,
+} from "@codeeditorland/common/Target/Function/Container.js";
+
 import type { WatchRegistration } from "../../FileSystem/Implementation/WatchRegistry.js";
 
-/** One renderer RPC frame queued for forwarding to Cocoon. */
-export type ForwardFrame = {
-	Data: Uint8Array;
+/** Typed body of one queued renderer RPC frame Container row. */
+export interface ForwardFrameBody {
+	readonly Data: Uint8Array;
 
-	ResponseChannel: string;
-};
+	readonly ResponseChannel: string;
+}
+
+export interface ForwardFrameKind extends Kind {
+	readonly Body: ForwardFrameBody;
+
+	readonly Name: "ForwardFrame";
+
+	readonly Facets: NoFacets;
+}
+
+/** One renderer RPC frame queued for forwarding to Cocoon. */
+export type ForwardFrame = Container<ForwardFrameKind>;
+
+/** Build one queued renderer RPC frame Container row. */
+export const CreateForwardFrame = (Body: ForwardFrameBody): ForwardFrame =>
+	CreateContainer<ForwardFrameKind>(
+		`ForwardFrame:${Body.ResponseChannel}:${Body.Data.byteLength}`,
+
+		Body,
+	);
 
 /** State owned by one extension-host port acquire; discarded when a new port replaces it. */
 export type PortSession = {
