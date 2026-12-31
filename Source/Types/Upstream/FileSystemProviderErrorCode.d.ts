@@ -3,6 +3,12 @@
  * runtime module consumed by Wind. Rest compiles the upstream JavaScript
  * without emitting declarations for this module, so Wind declares only the
  * error-token surface it imports.
+ *
+ * Provenance: minimal declaration shim mirroring the pinned upstream source
+ * (`Dependency/Microsoft/Dependency/Editor/src/vs/platform/files/common/files.ts`
+ * enum values `EntryExists`, `EntryNotFound`, ...). Not a Land fact table:
+ * version-agnostic derivation from upstream facts is tracked by the task-50
+ * follow-up.
  */
 
 export declare enum FileSystemProviderErrorCode {

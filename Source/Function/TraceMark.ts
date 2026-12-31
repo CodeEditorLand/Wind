@@ -1,11 +1,3 @@
-/** Record one `land:<Tag>:<Message>` performance mark in debug builds, ignoring hosts without `performance`. */
+/** Compatibility re-export: the shared `Common` `TraceMark` owns the debug-only `land:<Tag>:<Message>` performance mark. */
 
-export default (Tag: string, Message: string): void => {
-	if (!(typeof __DEV__ !== "undefined" && __DEV__)) return;
-
-	try {
-		performance.mark(`land:${Tag}:${Message}`);
-	} catch {}
-};
-
-declare const __DEV__: boolean | undefined;
+export { default } from "@codeeditorland/common/Target/Function/TraceMark.js";

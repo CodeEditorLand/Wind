@@ -5,10 +5,6 @@
  *
  * ## Contract
  *
- * - `installNetworkProxy is a no-op`: with `Gate.IsEnabled` mocked true,
- *   `installNetworkProxy()` leaves `fetch` and `XMLHttpRequest.prototype`
- *   untouched - telemetry blocking is owned by Rest's telemetry codemod and
- *   `vscode-file://` by Rest's `FileProtocol` polyfill.
  * - `installAsyncProxy batches zero-delay timeouts`: two `setTimeout(fn, 0)`
  *   calls return synthetic handles and run in one flush after the current
  *   stack; `clearTimeout` on a queued synthetic handle cancels it.
@@ -56,21 +52,16 @@ class FakeXHR {
 }
 
 async function LoadEnabled(): Promise<{
-	NetworkProxy: typeof import("../Source/Shim/NetworkProxy.js").default;
-
 	AsyncProxy: typeof import("../Source/Shim/AsyncProxy.js").default;
 }> {
 	vi.resetModules();
 
 	vi.doMock("../Source/Shim/Gate.js", () => ({ IsEnabled: true }));
 
-	const { default: NetworkProxy } =
-		await import("../Source/Shim/NetworkProxy.js");
-
 	const { default: AsyncProxy } =
 		await import("../Source/Shim/AsyncProxy.js");
 
-	return { AsyncProxy, NetworkProxy };
+	return { AsyncProxy };
 }
 
 beforeEach(() => {
@@ -98,30 +89,6 @@ afterEach(() => {
 });
 
 describe("Wind shim interceptors", () => {
-	it("installNetworkProxy is a no-op", async () => {
-		const OriginalFetch = vi.fn(
-			async () => new Response("orig", { status: 200 }),
-		);
-
-		globalThis.fetch = OriginalFetch as unknown as typeof fetch;
-
-		const { NetworkProxy } = await LoadEnabled();
-
-		NetworkProxy();
-
-		expect(globalThis.fetch).toBe(OriginalFetch);
-
-		const Xhr = new FakeXHR();
-
-		(Xhr as any).open("GET", "https://example.com/data");
-
-		(Xhr as any).send();
-
-		expect(Xhr.originalOpen).toHaveBeenCalled();
-
-		expect(Xhr.originalSend).toHaveBeenCalled();
-	});
-
 	it("installAsyncProxy batches zero-delay timeouts", async () => {
 		const { AsyncProxy } = await LoadEnabled();
 

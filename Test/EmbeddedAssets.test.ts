@@ -13,7 +13,8 @@
  * ## Limits
  *
  * - `vscode-file://` fetch serving (Rest `Rewrite/Polyfill/FileProtocol.ts`)
- *   is not exercised here; Wind's `Shim/NetworkProxy.ts` is a no-op.
+ *   is not exercised here; Wind keeps no network shim (Rest owns telemetry
+ *   endpoint blocking and the file-protocol polyfill).
  */
 
 import { describe, expect, it } from "vitest";

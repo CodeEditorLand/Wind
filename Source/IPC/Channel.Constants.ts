@@ -102,6 +102,8 @@ export const ChannelRoutePrefixes: readonly string[] = [
 	"workspaces",
 ];
 
+export const ChannelRouteMountainOwned: readonly string[] = ["dialog", "nativeDialog", "nativeHost", "window"];
+
 export const WindowGetZoom = "window:getZoom";
 
 export const WindowSetZoom = "window:setZoom";

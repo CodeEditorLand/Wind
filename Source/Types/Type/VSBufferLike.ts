@@ -1,7 +1,3 @@
-/** Structural `VSBuffer` shape from Rest's compiled `buffer.js`; one shared type for every Wind transport client. */
+/** Compatibility re-export: the shared `Common` `VSBufferLike` type owns the structural `VSBuffer` shape. */
 
-export default interface Interface {
-	readonly buffer: Uint8Array;
-
-	readonly byteLength: number;
-}
+export type { default } from "@codeeditorland/common/Target/Function/VSBufferLike.js";
