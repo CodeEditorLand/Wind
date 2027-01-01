@@ -134,8 +134,6 @@ const Siblings = [
 
 	["oxc-bundle", "R14"],
 
-	["swc-bundle", "R14"],
-
 	["production-bundled", "R14"],
 ] as const;
 
@@ -155,7 +153,7 @@ describe("Wind non-debug-mountain profile variants", () => {
 			Object.keys(ProfileRoutes).length,
 
 			"canonical profile route count",
-		).toBe(48);
+		).toBe(47);
 
 		expect(Object.keys(ProfileRoutes).sort(), "ProfileRoutes keys").toEqual(
 			Object.keys(Profiles).sort(),

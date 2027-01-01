@@ -115,7 +115,6 @@ describe("Wind Route manifest consumption", () => {
 			"release",
 			"web-browser",
 			"oxc-bundle",
-			"swc-bundle",
 			"debug-bundled",
 			"debug-embedded",
 			"debug-headless",
@@ -152,7 +151,7 @@ describe("Wind Route manifest consumption", () => {
 			"release-sidecar",
 		];
 
-		expect(Expected.length, "canonical profile count").toBe(48);
+		expect(Expected.length, "canonical profile count").toBe(47);
 
 		expect(Object.keys(Profiles).sort(), "Profiles keys").toEqual(
 			Expected.slice().sort(),
