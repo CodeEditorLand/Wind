@@ -1,9 +1,7 @@
 /** Encode `Vine.GenericResponse` in one write pass (the optional error arm is written when supplied). */
 
 import Writer from "../../Support/Writer.js";
-
 import type GenericResponse from "../Type/GenericResponse.js";
-
 import EncodeRPCError from "./EncodeRPCError.js";
 
 export default (Response: GenericResponse): Uint8Array => {

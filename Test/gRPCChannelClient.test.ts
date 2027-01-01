@@ -48,9 +48,7 @@
 import { describe, expect, it, vi } from "vitest";
 
 import { CoverageUnavailableError } from "../Source/IPC/CoverageUnavailable.js";
-
 import { CancelledError } from "../Source/Service/Correlation.js";
-
 import {
 	CreategRPCChannelClient,
 	CreategRPCMountainDispatch,
@@ -64,9 +62,7 @@ import {
 	ResolvegRPCStrategy,
 	type gRPCTransport,
 } from "../Source/Service/gRPCChannelClient.js";
-
 import { TauriMainProcessService } from "../Source/Service/TauriMainProcessService.js";
-
 import {
 	DecodeCancelOperation,
 	DecodeEnvelope,

@@ -832,28 +832,38 @@ describe("Wind ResolveConfiguration", () => {
 				ok: true,
 				status: 200,
 			})) as unknown as typeof fetch;
+
 			(globalThis as any).window = {
 				__TAURI__: {
 					core: { invoke: vi.fn(async () => ({})) },
 				},
 				location: { href: "http://localhost/", search: "" },
 			};
+
 			return (await Load())() satisfies any;
 		};
+
 		const Declared = {
 			chatExtensionId: "example.chat",
 			extensionId: "example.chat",
 		};
+
 		const Placeholder = (await LoadWithProduct({})).product
 			.defaultChatAgent;
+
 		expect(Placeholder.chatExtensionId).toBe("");
+
 		expect(Placeholder.chatExtensionOutputId).toBe("");
+
 		expect(Placeholder.extensionId).toBe("");
+
 		expect(Placeholder.provider.default).toEqual({
 			id: "default",
 			name: "Default",
 		});
+
 		expect(Placeholder.providerScopes).toEqual([["read"], ["write"]]);
+
 		expect(
 			(await LoadWithProduct({ defaultChatAgent: Declared })).product
 				.defaultChatAgent,

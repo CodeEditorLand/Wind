@@ -62,8 +62,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
 	Overlays,
-	Profiles,
 	ProfileRoutes,
+	Profiles,
 	ResolveRoute,
 	RoutePresets,
 	SelectTransport,
@@ -152,7 +152,7 @@ describe("Wind Route manifest consumption", () => {
 			"release-sidecar",
 		];
 
-			expect(Expected.length, "canonical profile count").toBe(48);
+		expect(Expected.length, "canonical profile count").toBe(48);
 
 		expect(Object.keys(Profiles).sort(), "Profiles keys").toEqual(
 			Expected.slice().sort(),
@@ -248,7 +248,9 @@ describe("Wind Route manifest consumption", () => {
 			expect(Overlays[Name], Name).toBeDefined();
 		}
 
-		expect(Object.keys(Overlays).length, "canonical overlay count").toBe(17);
+		expect(Object.keys(Overlays).length, "canonical overlay count").toBe(
+			17,
+		);
 
 		expect(Overlays["RustOnly"]?.Body.ProductFlavor).toBe("IWTAMMMMMM");
 

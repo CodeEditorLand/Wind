@@ -34,11 +34,17 @@ describe("Wind derived upstream declaration shims", () => {
 	it("covers every consumed upstream module", () => {
 		expect([...DerivedDeclarationModules]).toEqual([
 			"nls",
+
 			"base/common/charCode",
+
 			"base/common/marshallingIds",
+
 			"base/common/path",
+
 			"base/common/platform",
+
 			"base/common/process",
+
 			"base/common/uri",
 		]);
 
@@ -64,7 +70,9 @@ describe("Wind derived upstream declaration shims", () => {
 	});
 
 	it("classifies equal, breaking and additive version changes", () => {
-		expect(CompareDeclarationVersions("1.118.0", "1.118.0", [])).toBe("Supported");
+		expect(CompareDeclarationVersions("1.118.0", "1.118.0", [])).toBe(
+			"Supported",
+		);
 
 		expect(
 			CompareDeclarationVersions("1.117.0", "1.118.0", [
@@ -75,8 +83,11 @@ describe("Wind derived upstream declaration shims", () => {
 		expect(
 			CompareDeclarationVersions(
 				"1.117.0",
+
 				"1.118.0",
+
 				[{ Change: "Removed", Key: "base/common/glob" }],
+
 				true,
 			),
 		).toBe("Fallback");
@@ -102,4 +113,3 @@ describe("Wind derived upstream declaration shims", () => {
 		);
 	});
 });
-

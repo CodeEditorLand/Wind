@@ -3,7 +3,6 @@
  */
 
 import type InputBoxOptionsLike from "../Interface/InputBoxOptionsLike.js";
-
 import QuickInput from "../Value/QuickInput.js";
 
 export default async (Options: unknown): Promise<unknown> => {

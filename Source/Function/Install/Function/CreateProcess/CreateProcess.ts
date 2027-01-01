@@ -8,15 +8,10 @@
  */
 
 import MergeUserEnvironment from "../MergeUserEnvironment.js";
-
 import { DetectArch, DetectPlatform } from "../Platform.js";
-
 import type ISandboxConfiguration from "./ISandboxConfiguration.js";
-
 import type ISandboxNodeProcess from "./ISandboxNodeProcess.js";
-
 import MemoryNumber from "./MemoryNumber.js";
-
 import ResolveInvoke from "./ResolveInvoke.js";
 
 export default (Configuration: ISandboxConfiguration): ISandboxNodeProcess => {

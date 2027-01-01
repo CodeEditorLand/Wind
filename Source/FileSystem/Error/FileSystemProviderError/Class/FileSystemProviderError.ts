@@ -13,7 +13,6 @@ import {
 } from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/platform/files/common/files.js";
 
 import { FileSystemErrorCode } from "../../../Type/FileSystemType.js";
-
 import VSCodeErrorCodeToken from "../Value/VSCodeErrorCodeToken.js";
 
 export default class Class extends Error {

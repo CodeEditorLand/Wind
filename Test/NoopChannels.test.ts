@@ -27,9 +27,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import Channel from "../Source/IPC/Channel.js";
-
 import ResolveRoute from "../Source/IPC/ChannelRoute.js";
-
 import { TauriMainProcessService } from "../Source/Service/TauriMainProcessService.js";
 
 const Calls: {

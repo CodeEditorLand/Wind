@@ -17,19 +17,14 @@
  */
 
 import fs from "node:fs";
-
 import path from "node:path";
-
 import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
-import Channel from "../Source/IPC/Channel.js";
-
-import * as ChannelModule from "../Source/IPC/Channel.js";
-
 import * as ChannelConstants from "../Source/IPC/Channel.Constants.js";
-
+import Channel from "../Source/IPC/Channel.js";
+import * as ChannelModule from "../Source/IPC/Channel.js";
 import ChannelTable from "../Source/IPC/Channel.Table.js";
 
 const Here = path.dirname(fileURLToPath(import.meta.url));

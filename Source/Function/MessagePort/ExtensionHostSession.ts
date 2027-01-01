@@ -15,15 +15,13 @@
  * - In-memory only; a session state is discarded on reset and never persisted.
  */
 
-import { CreateSessionScope } from "@codeeditorland/common/Target/Function/SessionScope.js";
-
-import { CreateContainer } from "@codeeditorland/common/Target/Function/Container.js";
-
-import type {
-	Container,
-	Kind,
-	NoFacets,
+import {
+	CreateContainer,
+	type Container,
+	type Kind,
+	type NoFacets,
 } from "@codeeditorland/common/Target/Function/Container.js";
+import { CreateSessionScope } from "@codeeditorland/common/Target/Function/SessionScope.js";
 
 import type { WatchRegistration } from "../../FileSystem/Implementation/WatchRegistry.js";
 

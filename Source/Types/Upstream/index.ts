@@ -13,7 +13,11 @@
  * - Barrel only; definitions live in the leaf modules.
  */
 
-export { DeclarationPathOf, DerivedDeclarationModules, VersionToken } from "./DeclaredModules.js";
+export {
+	DeclarationPathOf,
+	DerivedDeclarationModules,
+	VersionToken,
+} from "./DeclaredModules.js";
 
 export {
 	CompareDeclarationVersions,
@@ -38,4 +42,3 @@ export {
 	UpstreamDeclarationRows,
 	UpstreamDeclarationSets,
 } from "./Generated/DeclarationModules.js";
-

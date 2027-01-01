@@ -40,7 +40,6 @@ import {
 	type LandEnvironmentDescriptor,
 	type ProjectedEnvironmentDescriptor,
 } from "@codeeditorland/common/Generated/EnvironmentDescriptor.js";
-
 import {
 	ProductApplicationName,
 	ProductCommit,
@@ -51,27 +50,21 @@ import {
 	ProductURLProtocol,
 	ProductVersion,
 } from "@codeeditorland/common/Generated/ProductIdentity/Constants.js";
-
 import {
 	FormatUTCMillis,
 	Sleep,
 	SystemClock,
 	type Clock,
 } from "@codeeditorland/common/Target/Function/Clock.js";
-
 import {
 	NormalizeLanguage,
 	ResolveLanguage as ResolveLanguageFromEnvironment,
 } from "@codeeditorland/common/Target/Function/ResolveLanguage.js";
 
 import Channel from "../../../IPC/Channel.js";
-
-import type { ISandboxConfiguration } from "./CreateProcess.js";
-
-import MergeUserEnvironment from "./MergeUserEnvironment.js";
-
 import TraceMark from "../../TraceMark.js";
-
+import type { ISandboxConfiguration } from "./CreateProcess.js";
+import MergeUserEnvironment from "./MergeUserEnvironment.js";
 import { DetectArch, DetectPlatform } from "./Platform.js";
 
 declare const __DEV__: boolean | undefined;
@@ -607,15 +600,20 @@ export default async (
 				}
 
 				if (Array.isArray(Raw["disable-extension"])) {
-					const Entries = (Raw["disable-extension"] as unknown[]).filter(
+					const Entries = (
+						Raw["disable-extension"] as unknown[]
+					).filter(
 						(Each): Each is string => typeof Each === "string",
 					);
 
-					if (Entries.length > 0) HostProcess.disableExtension = Entries;
+					if (Entries.length > 0)
+						HostProcess.disableExtension = Entries;
 				}
 
 				if (Array.isArray(Raw["enable-proposed-api"])) {
-					const Entries = (Raw["enable-proposed-api"] as unknown[]).filter(
+					const Entries = (
+						Raw["enable-proposed-api"] as unknown[]
+					).filter(
 						(Each): Each is string => typeof Each === "string",
 					);
 
@@ -626,7 +624,9 @@ export default async (
 				if (Array.isArray(Raw["extensionDevelopmentPath"])) {
 					const Entries = (
 						Raw["extensionDevelopmentPath"] as unknown[]
-					).filter((Each): Each is string => typeof Each === "string");
+					).filter(
+						(Each): Each is string => typeof Each === "string",
+					);
 
 					if (Entries.length > 0)
 						HostProcess.extensionDevelopmentPath = Entries;
@@ -635,7 +635,9 @@ export default async (
 				if (Array.isArray(Raw["extensionDevelopmentKind"])) {
 					const Entries = (
 						Raw["extensionDevelopmentKind"] as unknown[]
-					).filter((Each): Each is string => typeof Each === "string");
+					).filter(
+						(Each): Each is string => typeof Each === "string",
+					);
 
 					if (Entries.length > 0)
 						HostProcess.extensionDevelopmentKind = Entries;
@@ -950,7 +952,8 @@ export default async (
 
 	const ExtensionTestsPathValue = HostProcess.extensionTestsPath;
 
-	const ExtensionDevelopmentKindList = HostProcess.extensionDevelopmentKind ?? [];
+	const ExtensionDevelopmentKindList =
+		HostProcess.extensionDevelopmentKind ?? [];
 
 	const ExtensionEnvironmentValue = HostProcess.extensionEnvironment;
 

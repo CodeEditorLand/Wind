@@ -1,9 +1,7 @@
 /** Encode `Vine.RPCError` in one write pass. */
 
 import EncodeText from "../../Support/EncodeText.js";
-
 import Writer from "../../Support/Writer.js";
-
 import type RPCError from "../Type/RPCError.js";
 
 export default (Error: RPCError): Uint8Array => {

@@ -59,19 +59,17 @@
  *   protocol level (`onMessage` via the pushed event), not through `listen`.
  */
 
-import { describe, expect, it, vi } from "vitest";
-
 import {
 	TAURI_COALESCE_MAX_BYTES,
 	TAURI_COALESCE_MAX_ITEMS,
 	TAURI_OUTBOUND_QUEUE_CAPACITY,
 } from "@codeeditorland/common/Generated/TransportPolicy/Constants.js";
+import { describe, expect, it, vi } from "vitest";
 
 import {
 	ResolveRoute,
 	SelectTransport,
 } from "../Source/Configuration/Route.js";
-
 import {
 	ChannelFrameCommand,
 	ChannelFrameEvent,

@@ -1,7 +1,6 @@
 /** Encode `Vine.Envelope` with exactly one payload arm (the first supplied) in one write pass. */
 
 import Writer from "../../Support/Writer.js";
-
 import type Envelope from "../Type/Envelope.js";
 
 export default (Message: Envelope): Uint8Array => {

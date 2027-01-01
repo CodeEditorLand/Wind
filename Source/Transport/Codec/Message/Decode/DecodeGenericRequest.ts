@@ -1,9 +1,7 @@
 /** Decode `Vine.GenericRequest`. */
 
 import DecodeText from "../../Support/DecodeText.js";
-
 import WalkFields from "../../Support/WalkFields.js";
-
 import type GenericRequest from "../Type/GenericRequest.js";
 
 export default (Bytes: Uint8Array): GenericRequest => {

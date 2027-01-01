@@ -18,11 +18,9 @@
  */
 
 import { DigestFNV1a32 } from "@codeeditorland/common/Target/Function/Digest.js";
-
 import { describe, expect, it } from "vitest";
 
 import DigestOf from "../Source/Configuration/Route/Resolve/DigestOf.js";
-
 import NextgRPCConnectionID from "../Source/Service/gRPCChannelClient/Endpoint/NextgRPCConnectionID.js";
 
 describe("Wind shared identity and digest", () => {

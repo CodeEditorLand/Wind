@@ -22,7 +22,6 @@ import {
 	LENGTH_PREFIX_HEADER_BYTES,
 	TAURI_COALESCE_MAX_ITEMS,
 } from "@codeeditorland/common/Generated/TransportPolicy/Constants.js";
-
 import DecodeBase64 from "@codeeditorland/common/Target/Function/DecodeBase64.js";
 
 export default (Text: unknown): Uint8Array[] | null => {

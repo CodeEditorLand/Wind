@@ -18,14 +18,11 @@
  */
 
 import fs from "node:fs";
-
 import path from "node:path";
-
 import { fileURLToPath } from "node:url";
 
-import { describe, expect, it } from "vitest";
-
 import { CapabilityDefault } from "@codeeditorland/common/Generated/FeatureCore/Capability.js";
+import { describe, expect, it } from "vitest";
 
 const Here = path.dirname(fileURLToPath(import.meta.url));
 

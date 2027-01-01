@@ -3,11 +3,8 @@
 import { EncodeBoundaryJSON } from "@codeeditorland/common/Target/Function/Boundary.js";
 
 import Frame from "../Frame/Frame.js";
-
 import gRPCFrameFlag from "../Status/gRPCFrameFlag.js";
-
 import EncodeText from "../Support/EncodeText.js";
-
 import type ConnectStreamError from "./ConnectStreamError.js";
 
 export default (Error?: ConnectStreamError): Uint8Array => {

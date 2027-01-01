@@ -3,7 +3,6 @@
  */
 
 import type ProcessEnvironment from "../ProcessEnvironment.js";
-
 import type ProcessMemoryInfo from "./ProcessMemoryInfo.js";
 
 export default interface Interface {

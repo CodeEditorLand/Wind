@@ -1,7 +1,6 @@
 /** Per-window / per-host renderer registry. */
 
 import type { RendererPlanType, Route } from "../../../Configuration/Route.js";
-
 import type RendererService from "./RendererService.js";
 
 export default interface Interface {

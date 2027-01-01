@@ -4,18 +4,12 @@
  */
 
 import ResolveRestModuleBase from "../../../Function/Rest/ResolveRestModuleBase.js";
-
-import type ServerWebSocketClient from "../Type/ServerWebSocketClient.js";
-
-import type ServerWebSocketOptions from "../Type/ServerWebSocketOptions.js";
-
-import type VSBufferLike from "../../../Types/Type/VSBufferLike.js";
-
-import type WebSocketConstructor from "../Type/WebSocketConstructor.js";
-
-import CreateWebSocketSocketAdapter from "./CreateWebSocketSocketAdapter.js";
-
 import Trace from "../../../Function/TraceMark.js";
+import type VSBufferLike from "../../../Types/Type/VSBufferLike.js";
+import type ServerWebSocketClient from "../Type/ServerWebSocketClient.js";
+import type ServerWebSocketOptions from "../Type/ServerWebSocketOptions.js";
+import type WebSocketConstructor from "../Type/WebSocketConstructor.js";
+import CreateWebSocketSocketAdapter from "./CreateWebSocketSocketAdapter.js";
 
 export default async (
 	URL: string,

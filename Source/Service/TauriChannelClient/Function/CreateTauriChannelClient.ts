@@ -4,15 +4,10 @@
  */
 
 import ResolveRestModuleBase from "../../../Function/Rest/ResolveRestModuleBase.js";
-
-import type TauriChannelClient from "../Type/TauriChannelClient.js";
-
-import type TauriChannelHandle from "../Type/TauriChannelHandle.js";
-
-import type TauriChannelOptions from "../Type/TauriChannelOptions.js";
-
 import type VSBufferLike from "../../../Types/Type/VSBufferLike.js";
-
+import type TauriChannelClient from "../Type/TauriChannelClient.js";
+import type TauriChannelHandle from "../Type/TauriChannelHandle.js";
+import type TauriChannelOptions from "../Type/TauriChannelOptions.js";
 import CreateTauriChannelProtocol from "./CreateTauriChannelProtocol.js";
 
 export default async (

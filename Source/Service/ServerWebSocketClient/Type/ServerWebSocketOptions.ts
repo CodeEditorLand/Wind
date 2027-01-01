@@ -1,7 +1,6 @@
 /** Options for the ServerWS client. */
 
 import type VSBufferLike from "../../../Types/Type/VSBufferLike.js";
-
 import type WebSocketConstructor from "./WebSocketConstructor.js";
 
 export default interface Interface {

@@ -49,15 +49,14 @@
 import { describe, expect, it } from "vitest";
 
 import {
-	Profiles,
 	ProfileRoutes,
+	Profiles,
 	RendererPlan,
 	ResolveRoute,
 	RoutePresets,
 	TierOf,
 	ValidateRoute,
 } from "../Source/Configuration/Route.js";
-
 import { RouteCatalog } from "../Source/Configuration/RouteCatalog.js";
 
 const IDs = Array.from({ length: 43 }, (_, Index) => `R${Index + 1}`);
@@ -502,7 +501,10 @@ describe("Wind R1-R43 route families", () => {
 			},
 		];
 
-		expect(Object.keys(ProfileRoutes).length, "canonical profile route count").toBe(48);
+		expect(
+			Object.keys(ProfileRoutes).length,
+			"canonical profile route count",
+		).toBe(48);
 
 		expect(Object.keys(ProfileRoutes).sort(), "ProfileRoutes keys").toEqual(
 			Object.keys(Profiles).sort(),
@@ -511,6 +513,7 @@ describe("Wind R1-R43 route families", () => {
 		for (const Case of Cases) {
 			expect(
 				ProfileRoutes[Case.Profile]?.Body.RouteID,
+
 				Case.Profile,
 			).toBe(Case.Route);
 

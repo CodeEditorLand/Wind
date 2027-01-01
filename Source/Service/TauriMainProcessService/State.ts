@@ -17,7 +17,6 @@ const Value = {
 	DevLogFlushTimer: null as Timer | null,
 
 	DevLogSinkFailures: 0,
-
 };
 
 export default Value;

@@ -23,11 +23,11 @@
 
 import { invoke as TauriInvoke } from "@tauri-apps/api/core";
 
+import {
+	ServiceRedirectRows,
+	type ServiceRedirectRow,
+} from "./Generated/ServiceRedirects.js";
 import RedirectBus from "./RedirectBus.js";
-
-import { ServiceRedirectRows } from "./Generated/ServiceRedirects.js";
-
-import type { ServiceRedirectRow } from "./Generated/ServiceRedirects.js";
 
 /** Invoke one Mountain IPC method, folding any failure into `undefined`. */
 const InvokeMountain = async (
@@ -68,7 +68,10 @@ const InvokeTauri = async (
 };
 
 /** Unwrap a single object argument for a `UnwrapSingleObject` row; every other shape passes the array. */
-const UnwrapArgument = (Row: ServiceRedirectRow, Params: unknown[]): unknown => {
+const UnwrapArgument = (
+	Row: ServiceRedirectRow,
+	Params: unknown[],
+): unknown => {
 	if (
 		Row.Argument !== "UnwrapSingleObject" ||
 		Params.length !== 1 ||

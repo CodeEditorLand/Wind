@@ -3,9 +3,7 @@
  */
 
 import type QuickPickOptionsLike from "../Interface/QuickPickOptionsLike.js";
-
 import NormalizeItem from "../Value/NormalizeItem.js";
-
 import QuickInput from "../Value/QuickInput.js";
 
 export default async (

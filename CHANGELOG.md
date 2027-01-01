@@ -1,7 +1,7 @@
-# Changelog - [Wind][Wind] 🍃
+# Changelog - [`Wind`][Wind] 🍃
 
-[Wind][Wind] 🍃 is our UI service layer - the Effect-TS-driven re-implementation
-of VS Code's workbench services that bridges the renderer to
+[`Wind`][Wind] 🍃 is our UI service layer - the Effect-TS-driven
+re-implementation of VS Code's workbench services that bridges the renderer to
 [Mountain][Mountain] ⛰️ through Tauri IPC. This file records what we built in
 our voice, version by version. Format adapted from
 [Keep a Changelog](https://keepachangelog.com/).
@@ -90,7 +90,7 @@ restructures; module count stable.
 
 ## [v1.2] - Full-Stack Integration (Application Layer)
 
-We grew [Wind][Wind] 🍃 from a UI shell into a 100+ module Effect-TS service
+We grew [`Wind`][Wind] 🍃 from a UI shell into a 100+ module Effect-TS service
 layer following our Define / Implement / Problem pattern.
 
 ### Added

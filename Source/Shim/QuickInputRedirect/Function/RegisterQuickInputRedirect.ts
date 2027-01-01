@@ -1,9 +1,7 @@
 /** Registers the `quickInput:*` RedirectBus handlers; idempotent per pattern. */
 
 import RedirectBus from "../../RedirectBus.js";
-
 import ShowInputBox from "./ShowInputBox.js";
-
 import ShowQuickPick from "./ShowQuickPick.js";
 
 export default (): void => {

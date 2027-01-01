@@ -21,7 +21,6 @@ import {
 	DeclarationSetOf,
 	UpstreamDeclarationSets,
 } from "./Generated/DeclarationModules.js";
-
 import type {
 	UpstreamCompatibilityDecision,
 	UpstreamDeclarationSet,
@@ -30,14 +29,18 @@ import type {
 /** One typed compatibility change row (`Fact::Upstream::Compatibility`). */
 export interface CompatibilityChange {
 	readonly Change: "Added" | "Changed" | "Removed" | "Renamed" | "Unchanged";
+
 	readonly Key: string;
 }
 
 /** Decision for one requested old version against the active version. */
 export function CompareDeclarationVersions(
 	Old: string,
+
 	New: string,
+
 	Changes: readonly CompatibilityChange[],
+
 	Fallback: boolean = false,
 ): UpstreamCompatibilityDecision {
 	if (Old === New) return "Supported";
@@ -54,6 +57,7 @@ export function CompareDeclarationVersions(
 /** Pure selection of the declaration set for one requested version. */
 export function SelectDeclarationSet(
 	Version: string,
+
 	Sets: readonly UpstreamDeclarationSet[] = UpstreamDeclarationSets,
 ): UpstreamDeclarationSet {
 	const Requested = Version.trim();
@@ -66,7 +70,7 @@ export function SelectDeclarationSet(
 }
 
 function Unsupported(Version: string): UpstreamDeclarationSet {
-	return { Version, UpstreamDigest: "", Rows: [], Decision: "Unsupported" };
+	return { Decision: "Unsupported", Rows: [], UpstreamDigest: "", Version };
 }
 
 /** Resolve the derived declaration set for one version. */
@@ -82,4 +86,3 @@ export function DeclarationSetCovers(Version: string): boolean {
 }
 
 export default ResolveDeclarationSet;
-

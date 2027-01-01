@@ -17,11 +17,17 @@
 /** The closed set of upstream VS Code modules Wind's declaration boundary consumes. */
 export const DerivedDeclarationModules: readonly string[] = [
 	"nls",
+
 	"base/common/charCode",
+
 	"base/common/marshallingIds",
+
 	"base/common/path",
+
 	"base/common/platform",
+
 	"base/common/process",
+
 	"base/common/uri",
 ];
 
@@ -37,4 +43,3 @@ export const VersionToken = (Version: string): string => {
 /** Generated declaration path for one module at one upstream version. */
 export const DeclarationPathOf = (Module: string, Version: string): string =>
 	`Source/Types/Upstream/Generated/${VersionToken(Version)}/${Module}.d.ts`;
-

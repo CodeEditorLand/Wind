@@ -1,7 +1,6 @@
 /** The request boundary from Wind's channel bridge to Mountain. */
 
 import type MountainDispatchOptions from "./MountainDispatchOptions.js";
-
 import type MountainDispatchSubscription from "./MountainDispatchSubscription.js";
 
 export default interface Interface {

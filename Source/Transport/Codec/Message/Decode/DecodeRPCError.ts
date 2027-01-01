@@ -1,9 +1,7 @@
 /** Decode `Vine.RPCError`. */
 
 import DecodeText from "../../Support/DecodeText.js";
-
 import WalkFields from "../../Support/WalkFields.js";
-
 import type RPCError from "../Type/RPCError.js";
 
 export default (Bytes: Uint8Array): RPCError => {

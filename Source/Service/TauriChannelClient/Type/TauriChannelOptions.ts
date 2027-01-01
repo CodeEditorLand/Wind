@@ -1,10 +1,8 @@
 /** Options for the renderer protocol/client. */
 
-import type ChannelInvoke from "./ChannelInvoke.js";
-
-import type ChannelListen from "./ChannelListen.js";
-
 import type VSBufferLike from "../../../Types/Type/VSBufferLike.js";
+import type ChannelInvoke from "./ChannelInvoke.js";
+import type ChannelListen from "./ChannelListen.js";
 
 export default interface Interface {
 	readonly Invoke?: ChannelInvoke | undefined;

@@ -5,9 +5,7 @@
  */
 
 import { WindRoute, type Route } from "../../../Configuration/Route.js";
-
 import type ServiceWorkerContainerLike from "../Type/ServiceWorkerContainerLike.js";
-
 import IsOffline from "./IsOffline.js";
 
 export default async (

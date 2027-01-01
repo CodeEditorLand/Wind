@@ -1,8 +1,7 @@
 /** Returns every malformed or duplicate tile ID or empty path (must be empty). */
 
-import type Tile from "../Type/Tile.js";
-
 import { WindTiles } from "../Generated/WindTiles.js";
+import type Tile from "../Type/Tile.js";
 
 export default (): string[] => {
 	const Errors: string[] = [];

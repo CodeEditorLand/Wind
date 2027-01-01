@@ -1,7 +1,6 @@
 /** Decode `Vine.CancelOperationRequest`. */
 
 import WalkFields from "../../Support/WalkFields.js";
-
 import type CancelOperationRequest from "../Type/CancelOperationRequest.js";
 
 export default (Bytes: Uint8Array): CancelOperationRequest => {

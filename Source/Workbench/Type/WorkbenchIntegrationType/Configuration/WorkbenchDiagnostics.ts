@@ -3,9 +3,7 @@
  */
 
 import type WorkbenchInitState from "../State/WorkbenchInitState.js";
-
 import type ProviderRegistrationResult from "./ProviderRegistrationResult.js";
-
 import type WorkspaceContext from "./WorkspaceContext.js";
 
 export default interface Interface {

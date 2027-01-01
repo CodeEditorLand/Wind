@@ -70,20 +70,14 @@ import {
 	toFileSystemProviderError,
 	UnknownFileSystemError,
 } from "../Source/FileSystem/Error/FileSystemProviderError.js";
-
 import FileSystemProvider from "../Source/FileSystem/Implementation/FileSystemProviderImplementation.js";
-
 import MountainCommands from "../Source/FileSystem/Implementation/MountainCommands.js";
-
 import {
 	LookupWatchHandle,
 	ResetWatchRegistry,
 } from "../Source/FileSystem/Implementation/WatchRegistry.js";
-
 import { FileSystemErrorCode } from "../Source/FileSystem/Type/FileSystemType.js";
-
 import FileType from "../Source/FileSystem/Type/FileType.js";
-
 import Channel from "../Source/IPC/Channel.js";
 
 const Invoke = vi.fn(

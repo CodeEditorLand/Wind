@@ -41,34 +41,26 @@
  */
 
 import fs from "node:fs";
-
 import path from "node:path";
-
 import { fileURLToPath } from "node:url";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { ValidateRoute } from "../Source/Configuration/Route.js";
-
 import Channel from "../Source/IPC/Channel.js";
-
 import {
 	ChannelRouteAlias,
 	ChannelRouteSwallow,
 	ChannelRouteTier,
 	RoutePredicatePrefixes,
 } from "../Source/IPC/ChannelRouteMap.js";
-
 import {
 	CoverageUnavailableError,
 	CoverageUnavailableOf,
 	ParseCoverageUnavailable,
 } from "../Source/IPC/CoverageUnavailable.js";
-
 import SkyEvent from "../Source/IPC/SkyEvent.js";
-
 import { TauriMainProcessService } from "../Source/Service/TauriMainProcessService.js";
-
 import FileSystemThrowCommands from "../Source/Service/TauriMainProcessService/Channel/FileSystemThrowCommands.js";
 
 const Here = path.dirname(fileURLToPath(import.meta.url));
@@ -137,6 +129,7 @@ function PackedStrings(Rust: string): string[] {
 
 	return Array.from(
 		Body.matchAll(/"((?:[^"\\]|\\.)*)"/g),
+
 		(Match) => JSON.parse(`"${Match[1]!}"`) as string,
 	);
 }
@@ -150,9 +143,9 @@ function PackedColumn(Rust: string, Table: string, Column: string): string[] {
 
 	const Body = Rust.slice(Start, End);
 
-	const Match = new RegExp(
-		`\\n\\s*${Column}:\\s*&\\[([\\s\\S]*?)\\],`,
-	).exec(Body);
+	const Match = new RegExp(`\\n\\s*${Column}:\\s*&\\[([\\s\\S]*?)\\],`).exec(
+		Body,
+	);
 
 	if (!Match) return [];
 

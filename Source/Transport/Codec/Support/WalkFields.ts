@@ -1,7 +1,6 @@
 /** Walk every field of a message, enforcing the wire types this codec supports. */
 
 import DecodeVarint from "../Varint/DecodeVarint.js";
-
 import type FieldVisitor from "./FieldVisitor.js";
 
 export default (Bytes: Uint8Array, Visitor: FieldVisitor): void => {

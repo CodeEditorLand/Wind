@@ -39,9 +39,7 @@
 import { describe, expect, it, vi } from "vitest";
 
 import { ResolveRoute, WindRoute } from "../Source/Configuration/Route.js";
-
 import { CreateRendererRegistry } from "../Source/Service/RendererRegistry.js";
-
 import { TauriMainProcessService } from "../Source/Service/TauriMainProcessService.js";
 
 describe("Wind renderer registry", () => {
@@ -159,9 +157,13 @@ describe("Wind renderer registry", () => {
 	it("a route without a Wind renderer transport refuses window/host renderers", () => {
 		for (const [ID, Renderer] of [
 			["R1", "ServerWS"],
+
 			["R7", "ElectronIPC"],
+
 			["R8", "None"],
+
 			["R23", "WebSocketDirect"],
+
 			["R40", "WebSocketDirect"],
 		] as const) {
 			const Registry = CreateRendererRegistry(

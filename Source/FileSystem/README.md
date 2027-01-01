@@ -177,7 +177,7 @@ FileSystem/
 
 ## Integration with VSCode Browser Workbench
 
-[Wind][Wind] 🍃's `WorkbenchIntegrationImplementation` wraps
+[`Wind`][Wind] 🍃's `WorkbenchIntegrationImplementation` wraps
 `FileSystemProvider.provider` in a string-URI adapter. It exposes the wrapper as
 `window.__MOUNTAIN_FS_PROVIDER__` and stores the scheme in
 `window.__MOUNTAIN_FS_SCHEME__`.
@@ -200,7 +200,7 @@ window.__MOUNTAIN_FS_SCHEME__ = "file";
 ```
 
 The browser workbench exposes no provider registration or service collection, so
-[Wind][Wind] 🍃 publishes the wrapper through these window globals. The
+[`Wind`][Wind] 🍃 publishes the wrapper through these window globals. The
 workbench then uses the provider for file operations.
 
 ## Future Enhancements

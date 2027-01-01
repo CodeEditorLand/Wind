@@ -36,17 +36,15 @@
 
 import { EventEmitter } from "node:events";
 
+import { gRPC_SINK_CAPACITY } from "@codeeditorland/common/Generated/TransportPolicy/Constants.js";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { gRPC_SINK_CAPACITY } from "@codeeditorland/common/Generated/TransportPolicy/Constants.js";
-
 import {
-	CreateNativeH2Transport,
 	CreategRPCChannelClient,
+	CreateNativeH2Transport,
 	type gRPCChannelClient,
 	type gRPCStreamSession,
 } from "../Source/Service/gRPCChannelClient.js";
-
 import {
 	DecodeEnvelope,
 	DecodeGenericNotification,

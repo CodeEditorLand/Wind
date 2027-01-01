@@ -3,7 +3,7 @@
 ## Overview
 
 This guide explains how to run the native VSCode workbench inside Tauri through
-the [Wind][Wind] 🍃 element.
+the [`Wind`][Wind] 🍃 element.
 
 ## Architecture
 
@@ -46,7 +46,7 @@ Element/Wind/
 
 ## Build Steps
 
-### 1. Build [Wind][Wind] 🍃 Preload Script
+### 1. Build [`Wind`][Wind] 🍃 Preload Script
 
 ```bash
 cd Element/Wind
@@ -57,7 +57,7 @@ pnpm run prepublishOnly
 `prepublishOnly.sh` (with its `Run.sh` dev-loop wrapper) drives `Rest Compile`
 and produces the preload bundle consumed by `Tauri`.
 
-### 2. Build [Sky][Sky] 🌌 (Frontend)
+### 2. Build [`Sky`][Sky] 🌌 (Frontend)
 
 ```bash
 cd Element/Sky
@@ -65,7 +65,7 @@ pnpm install
 pnpm run prepublishOnly
 ```
 
-This builds the `Variant` shell that consumes [Wind][Wind] 🍃's `Target/`
+This builds the `Variant` shell that consumes [`Wind`][Wind] 🍃's `Target/`
 output.
 
 ### 3. Build [Mountain][Mountain] ⛰️ (Tauri Backend)
@@ -236,7 +236,8 @@ window.vscode;
 2. **Main Process Service** (`Source/Service/TauriMainProcessService.ts`)
     - `IMainProcessService` / `IChannel` over `MountainIPCInvoke`
     - `ChannelEventBridge` mapping onto `sky://` Tauri events
-    - Tier routing and the refusal sentinel (`PromiseError` 202 `__IPC_ERROR__`) for unhandled channels; no stub table
+    - Tier routing and the refusal sentinel (`PromiseError` 202 `__IPC_ERROR__`)
+      for unhandled channels; no stub table
 
 3. **Build Configuration** (`Source/prepublishOnly.sh`)
     - `Rest Compile` stages for `Configuration/` and `Target/`
@@ -252,7 +253,7 @@ window.vscode;
 
 1. **Complete Service Layer Integration**
     - Connect remaining channel routes to [Mountain][Mountain] ⛰️ handlers
-    - Mirror [Wind][Wind] 🍃's route → tier map in [Mountain][Mountain] ⛰️'s
+    - Mirror [`Wind`][Wind] 🍃's route → tier map in [Mountain][Mountain] ⛰️'s
       `WindServiceHandlers`
 
 2. **Implement Rust Backend Commands**
@@ -282,7 +283,7 @@ window.vscode;
    `Source/Preload.ts`)
 2. Check Tauri configuration `preload` path is correct
 3. Enable devtools to see preload errors
-4. Check console for "[Wind Preload] Initializing [Wind][Wind] 🍃
+4. Check console for "[Wind Preload] Initializing [`Wind`][Wind] 🍃
    environment..."
 
 ### Issue: Configuration not loading
@@ -309,7 +310,7 @@ window.vscode;
 
 ## Next Steps
 
-1. **Build [Wind][Wind] 🍃**:
+1. **Build [`Wind`][Wind] 🍃**:
 
     ```bash
     cd Element/Wind
@@ -326,7 +327,7 @@ window.vscode;
 4. **Implement Backend Commands**: Add the required Rust commands in
    [Mountain][Mountain] ⛰️
 
-5. **Connect Routes**: Mirror [Wind][Wind] 🍃's route → tier map in
+5. **Connect Routes**: Mirror [`Wind`][Wind] 🍃's route → tier map in
    [Mountain][Mountain] ⛰️'s `WindServiceHandlers`
 
 ## Resources

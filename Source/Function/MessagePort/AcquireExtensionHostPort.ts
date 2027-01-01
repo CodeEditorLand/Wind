@@ -24,24 +24,21 @@ import {
 	SystemClock,
 	type Clock,
 } from "@codeeditorland/common/Target/Function/Clock.js";
-
 import { Origin } from "@codeeditorland/common/Target/Function/Origin.js";
-
 import { listen } from "@tauri-apps/api/event";
-
-import {
-	CurrentExtensionHostSessionKey,
-	ExtensionHostSessions,
-	ResetExtensionHostSession,
-	CreateForwardFrame,
-	type ForwardFrame,
-	type PortSession,
-} from "./ExtensionHostSession.js";
 
 import {
 	CocoonExtensionHostMessage,
 	CocoonExtensionHostReply,
 } from "../../IPC/Channel.Constants.js";
+import {
+	CreateForwardFrame,
+	CurrentExtensionHostSessionKey,
+	ExtensionHostSessions,
+	ResetExtensionHostSession,
+	type ForwardFrame,
+	type PortSession,
+} from "./ExtensionHostSession.js";
 
 const CurrentSession = (): PortSession | undefined =>
 	ExtensionHostSessions.Get(CurrentExtensionHostSessionKey)?.Port;

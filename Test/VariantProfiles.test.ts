@@ -39,15 +39,14 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
-	Profiles,
 	ProfileRoutes,
+	Profiles,
 	RendererPlan,
 	ResolveRoute,
 	SelectTransport,
 	TierOf,
 	ValidateRoute,
 } from "../Source/Configuration/Route.js";
-
 import { CreateRendererRegistry } from "../Source/Service/RendererRegistry.js";
 
 const OriginalEnv = { ...process.env };
@@ -152,7 +151,10 @@ function ResolveProfile(Profile: string, Extra: Record<string, string> = {}) {
 
 describe("Wind non-debug-mountain profile variants", () => {
 	it("ProfileRoutes covers the nine named profiles and their siblings", () => {
-		expect(Object.keys(ProfileRoutes).length, "canonical profile route count").toBe(48);
+		expect(
+			Object.keys(ProfileRoutes).length,
+			"canonical profile route count",
+		).toBe(48);
 
 		expect(Object.keys(ProfileRoutes).sort(), "ProfileRoutes keys").toEqual(
 			Object.keys(Profiles).sort(),

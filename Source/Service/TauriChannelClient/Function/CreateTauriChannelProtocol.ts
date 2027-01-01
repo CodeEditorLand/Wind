@@ -42,25 +42,16 @@ import {
 	TAURI_OUTBOUND_QUEUE_CAPACITY,
 } from "@codeeditorland/common/Generated/TransportPolicy/Constants.js";
 
-import type ChannelInvoke from "../Type/ChannelInvoke.js";
-
-import type TauriChannelOptions from "../Type/TauriChannelOptions.js";
-
-import type TauriChannelProtocol from "../Type/TauriChannelProtocol.js";
-
-import type VSBufferLike from "../../../Types/Type/VSBufferLike.js";
-
-import ChannelFrameCommand from "../Value/ChannelFrameCommand.js";
-
-import ChannelFrameEvent from "../Value/ChannelFrameEvent.js";
-
-import DecodeFrameBatch from "./DecodeFrameBatch.js";
-
-import EncodeFrameBatch from "./EncodeFrameBatch.js";
-
-import ToBytes from "./ToBytes.js";
-
 import Trace from "../../../Function/TraceMark.js";
+import type VSBufferLike from "../../../Types/Type/VSBufferLike.js";
+import type ChannelInvoke from "../Type/ChannelInvoke.js";
+import type TauriChannelOptions from "../Type/TauriChannelOptions.js";
+import type TauriChannelProtocol from "../Type/TauriChannelProtocol.js";
+import ChannelFrameCommand from "../Value/ChannelFrameCommand.js";
+import ChannelFrameEvent from "../Value/ChannelFrameEvent.js";
+import DecodeFrameBatch from "./DecodeFrameBatch.js";
+import EncodeFrameBatch from "./EncodeFrameBatch.js";
+import ToBytes from "./ToBytes.js";
 
 interface SealedBatch {
 	readonly Frames: Uint8Array[];

@@ -22,7 +22,6 @@ import {
 	CreateDegradedEnvironmentDescriptor,
 	EnvironmentProfilesOf,
 } from "@codeeditorland/common/Generated/EnvironmentDescriptor.js";
-
 import {
 	ProductApplicationName,
 	ProductCommit,
@@ -33,14 +32,12 @@ import {
 	ProductURLProtocol,
 	ProductVersion,
 } from "@codeeditorland/common/Generated/ProductIdentity/Constants.js";
-
 import {
 	FormatUTCMillis,
 	SystemClock,
 } from "@codeeditorland/common/Target/Function/Clock.js";
 
 import type { ISandboxConfiguration } from "./CreateProcess.js";
-
 import { DetectArch, DetectPlatform } from "./Platform.js";
 
 /** Fresh degraded configuration safe to hand to the workbench entry. */

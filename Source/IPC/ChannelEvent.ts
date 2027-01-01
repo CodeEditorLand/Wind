@@ -26,11 +26,9 @@ import {
 	DefaultProfileExtensionsURIOf,
 	type LandEnvironmentDescriptor,
 } from "@codeeditorland/common/Generated/EnvironmentDescriptor.js";
-
 import { ProductDataFolderName } from "@codeeditorland/common/Generated/ProductIdentity/Constants.js";
 
 import { SurfaceDescriptorRows } from "../Transport/Generated/SurfaceDescriptor.js";
-
 import { ChannelEventRows } from "./Generated/ChannelEvent.js";
 
 /** One channel event and the Tauri event wire that feeds it. */
@@ -535,7 +533,8 @@ const AddRow = (Channel: string, Event: string, Wire: string): void => {
 // wire must resolve to a SkyEvent row before the bridge is built.
 const SkyEventWires = new Set(
 	SurfaceDescriptorRows.filter(
-		(Row) => Row.Body.Family === "SkyEvent" && Row.Body.Shape === "SkyEvent",
+		(Row) =>
+			Row.Body.Family === "SkyEvent" && Row.Body.Shape === "SkyEvent",
 	).map((Row) => Row.Body.Member),
 );
 

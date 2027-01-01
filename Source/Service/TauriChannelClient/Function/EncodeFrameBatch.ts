@@ -16,7 +16,6 @@
  */
 
 import { LENGTH_PREFIX_HEADER_BYTES } from "@codeeditorland/common/Generated/TransportPolicy/Constants.js";
-
 import EncodeBytesBase64 from "@codeeditorland/common/Target/Function/EncodeBytesBase64.js";
 
 export default (Frames: readonly Uint8Array[]): string => {

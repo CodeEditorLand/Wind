@@ -21,22 +21,18 @@
  */
 
 import { IsURISchemeSyntax } from "@codeeditorland/common/Generated/URISchemeRegistry/Constants.js";
-
-import { CreateContainer } from "@codeeditorland/common/Target/Function/Container.js";
-
-import type {
-	Container,
-	Kind,
-	NoFacets,
+import {
+	CreateContainer,
+	type Container,
+	type Kind,
+	type NoFacets,
 } from "@codeeditorland/common/Target/Function/Container.js";
-
-import { EnsureExtensionHostSession } from "../../Function/MessagePort/ExtensionHostSession.js";
-
 import {
 	parse as ParseGlob,
 	type ParsedPattern,
 } from "@codeeditorland/rest/Target/Microsoft/VSCode/out/vs/base/common/glob.js";
 
+import { EnsureExtensionHostSession } from "../../Function/MessagePort/ExtensionHostSession.js";
 import URI from "../Type/URI.js";
 
 // ============================================================================
@@ -205,7 +201,10 @@ export const ForgetWatchHandle = (
 	if (typeof RegistrationOrHandle === "object") {
 		const Current = WatchRegistrations();
 
-		if (Current.get(RegistrationOrHandle.Body.handle) !== RegistrationOrHandle)
+		if (
+			Current.get(RegistrationOrHandle.Body.handle) !==
+			RegistrationOrHandle
+		)
 			return false;
 
 		return Current.delete(RegistrationOrHandle.Body.handle);
@@ -421,7 +420,8 @@ const MapPathToResource = (
 
 	const Relative = RelativeToRoot(ResourcePath, RootPath);
 
-	if (!Registration.Body.recursive && Relative.includes("/")) return undefined;
+	if (!Registration.Body.recursive && Relative.includes("/"))
+		return undefined;
 
 	if (IsExcluded(Relative, Registration.Body.excludes, IgnoreCase)) {
 		return undefined;

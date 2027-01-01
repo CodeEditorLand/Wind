@@ -3,7 +3,6 @@
 import { ScheduleTimeout } from "@codeeditorland/common/Target/Function/Clock.js";
 
 import State from "../State.js";
-
 import _DevLogFlush from "./_DevLogFlush.js";
 
 declare const __DEV__: boolean | undefined;

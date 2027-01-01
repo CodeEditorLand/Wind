@@ -18,7 +18,6 @@
  */
 
 import type { IDisposable } from "../../FileSystem/Type/FileSystemType.js";
-
 import type {
 	ProviderRegistrationResult,
 	WorkbenchDiagnostics,
@@ -45,7 +44,9 @@ export default interface Interface {
 	 * @returns Promise that resolves when integration is initialized
 	 * @throws WorkbenchIntegrationError
 	 */
-	readonly initialize: (config: WorkbenchIntegrationConfiguration) => Promise<void>;
+	readonly initialize: (
+		config: WorkbenchIntegrationConfiguration,
+	) => Promise<void>;
 
 	/**
 	 * Get current workbench initialization state.

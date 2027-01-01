@@ -10,7 +10,6 @@
  */
 
 import type Route from "../Contract/Route.js";
-
 import ResolveRoute from "../Resolve/ResolveRoute.js";
 
 declare const __LAND_ROUTE__: Route | undefined;

@@ -1,15 +1,10 @@
 /** The single resolved route record Wind consumes. */
 
 import type CompileValue from "../Dimension/CompileValue.js";
-
 import type ExtensionHostValue from "../Dimension/ExtensionHostValue.js";
-
 import type ShellValue from "../Dimension/ShellValue.js";
-
 import type TransportValue from "../Dimension/TransportValue.js";
-
 import type WorkbenchValue from "../Dimension/WorkbenchValue.js";
-
 import type RouteAxes from "./RouteAxes.js";
 
 export default interface Interface {

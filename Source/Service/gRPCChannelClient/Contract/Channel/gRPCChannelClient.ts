@@ -1,17 +1,11 @@
 /** Wind `IMainProcessService` over `Vine.RendererService`. */
 
 import type gRPCTransportStrategy from "../Transport/gRPCTransportStrategy.js";
-
 import type gRPCCallOptions from "./gRPCCallOptions.js";
-
 import type gRPCChannel from "./gRPCChannel.js";
-
 import type gRPCStreamHandlers from "./gRPCStreamHandlers.js";
-
 import type gRPCStreamSession from "./gRPCStreamSession.js";
-
 import type gRPCSubscription from "./gRPCSubscription.js";
-
 import type gRPCWatchEvent from "./gRPCWatchEvent.js";
 
 export default interface Interface {

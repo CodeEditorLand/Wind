@@ -59,24 +59,21 @@
  */
 
 import fs from "node:fs";
-
 import path from "node:path";
-
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
 import {
 	Overlays,
-	Profiles,
 	ProfileRoutes,
+	Profiles,
 	ResolveRoute,
 	RoutePresets,
 	SelectTransport,
 	ShellVariants,
 	ValidateRoute,
 } from "../Source/Configuration/Route.js";
-
 import { RouteCatalog } from "../Source/Configuration/RouteCatalog.js";
 
 const Here = path.dirname(fileURLToPath(import.meta.url));
@@ -364,10 +361,13 @@ describe("Wind Route parity", () => {
 
 		expect(CommonProfiles.length, "Common PROFILES").toBe(48);
 
-		expect(Object.keys(Profiles).length, "Wind Profiles").toBe(CommonProfiles.length);
+		expect(Object.keys(Profiles).length, "Wind Profiles").toBe(
+			CommonProfiles.length,
+		);
 
 		expect(
 			Object.keys(ProfileRoutes).length,
+
 			"Wind ProfileRoutes",
 		).toBe(CommonProfiles.length);
 
@@ -384,6 +384,7 @@ describe("Wind Route parity", () => {
 
 			expect(
 				ProfileRoutes[Name!],
+
 				`profile route ${Name}`,
 			).toBeDefined();
 
@@ -439,7 +440,9 @@ describe("Wind Route parity", () => {
 
 			expect(Wind, `overlay ${Row.Name}`).toBeDefined();
 
-			expect(Wind?.Flavor, `overlay ${Row.Name} Flavor`).toEqual(Row.Flavor);
+			expect(Wind?.Flavor, `overlay ${Row.Name} Flavor`).toEqual(
+				Row.Flavor,
+			);
 
 			expect(
 				Wind?.ProductFlavor ?? "",
@@ -482,7 +485,11 @@ describe("Wind Route parity", () => {
 	});
 
 	it("the 23 Common preset shapes match Wind RoutePresets", () => {
-		expect(Object.keys(ShellVariants).length, "canonical shell variants").toBe(10);
+		expect(
+			Object.keys(ShellVariants).length,
+			"canonical shell variants",
+		).toBe(10);
+
 		const CommonPresets = Table(
 			fs.readFileSync(CommonRouteTable("Presets"), "utf8"),
 
@@ -861,9 +868,10 @@ describe("Wind Route parity", () => {
 		);
 
 		for (const ID of Object.keys(RouteCatalog)) {
-			expect(ShapeOf(BuiltCatalog.RouteCatalog[ID]!.Body.Shape), ID).toEqual(
-				ShapeOf(RouteCatalog[ID]!.Body.Shape),
-			);
+			expect(
+				ShapeOf(BuiltCatalog.RouteCatalog[ID]!.Body.Shape),
+				ID,
+			).toEqual(ShapeOf(RouteCatalog[ID]!.Body.Shape));
 		}
 	});
 });
