@@ -261,7 +261,7 @@ each call to the right backend and carries events back to the UI.
 
 - **Channel Registry and Service Redirects.**
 
-    `Source/IPC/Channel.Table.ts` mirrors the [Common][Common] 🧑🏻‍🏭 registry with
+    `Source/IPC/Channel.Table.ts` mirrors the [`Common`][Common] 🧑🏻‍🏭 registry with
     588 channel entries (584 colon wires and 4 non-colon wires) and is
     re-exported by the `Source/IPC/Channel.ts` barrel; the compact
     `Source/IPC/Channel.Constants.ts` module carries the route-prefix list and
