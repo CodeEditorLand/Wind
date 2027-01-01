@@ -84,7 +84,7 @@ export default (): void => {
 				});
 			}
 
-			// Do NOT attach to DOM — Land owns this event type
+			// Do NOT attach to DOM - Land owns this event type
 			return;
 		}
 

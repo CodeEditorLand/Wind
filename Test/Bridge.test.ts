@@ -19,10 +19,10 @@
  *   `{ changed: [], deleted: [key] }`, and `localPty.onDidChangeProperty` maps
  *   `{ id, property, value }` to `{ id, property: { type, value } }`;
  *   extension install/uninstall events carry the default profile's
- *   `extensions.json` `profileLocation` when Mountain echoes none — derived by
+ *   `extensions.json` `profileLocation` when Mountain echoes none - derived by
  *   the generated `DefaultProfileExtensionsURIOf` from the active
  *   `preloadGlobals.configuration` descriptor paths (else the generated
- *   degraded descriptor root, never a `/User/...` placeholder) — and
+ *   degraded descriptor root, never a `/User/...` placeholder) - and
  *   `onDidInstallExtensions` preserves Mountain's `local` envelope.
  * - `SkyEvent mirror carries the tree-view drop-file request wire`:
  *   `SkyEvent.TreeViewResolveDropFileData` is

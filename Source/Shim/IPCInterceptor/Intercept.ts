@@ -26,7 +26,7 @@ export default async (
 
 	originalInvoke: (method: string, params: unknown[]) => Promise<unknown>,
 ): Promise<unknown> => {
-	// Fast path: shim disabled — passthrough
+	// Fast path: shim disabled - passthrough
 	if (!IsEnabled) {
 		return originalInvoke(method, params);
 	}
@@ -77,7 +77,7 @@ export default async (
 			const landResult = await RedirectBus.route(method, params);
 
 			originalInvoke(method, params).catch(() => {
-				/* fire-and-forget — Land's result already returned */
+				/* fire-and-forget - Land's result already returned */
 			});
 
 			return landResult;

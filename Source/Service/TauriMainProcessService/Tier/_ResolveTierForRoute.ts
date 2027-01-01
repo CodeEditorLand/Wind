@@ -5,7 +5,7 @@
  *
  * - Mountain-owned native prefixes (`nativeHost`, `window`, `nativeDialog`, `dialog`) always resolve to `"Mountain"` (see `_IsMountainOwnedRoute`), even when `TierIPC`/`TierNativeHost`/the per-route tier says `"Node"` or `"NodeDeferred"`. Cocoon is headless and answers `null` for those native capabilities, so they must never enter the Node tier.
  * - Any other mapped prefix uses its per-route tier from `_RouteTier` (projected from the generated `ChannelRouteTier`); unmapped prefixes and `null` fall back to `_TierIPC`.
- * - When the bundler substituted `__LAND_ROUTE_DISPATCH__` (Sky's astro config, fed by the generated `Tier/Generated/RouteDispatch.ts` and the same projection the knowledge DCE machine records), the complete prefix → tier table — pins included — is a literal and is consulted first; the runtime pin check and `_RouteTier` projection are dead code and fold away. Without the define (tests, unbundled Node) the runtime path below is unchanged.
+ * - When the bundler substituted `__LAND_ROUTE_DISPATCH__` (Sky's astro config, fed by the generated `Tier/Generated/RouteDispatch.ts` and the same projection the knowledge DCE machine records), the complete prefix → tier table - pins included - is a literal and is consulted first; the runtime pin check and `_RouteTier` projection are dead code and fold away. Without the define (tests, unbundled Node) the runtime path below is unchanged.
  *
  * ## Limits
  *
