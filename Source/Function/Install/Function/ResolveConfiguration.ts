@@ -20,6 +20,8 @@
  * - Reads `?folder=` and `?workspace=` from `window.location.search`, strips trailing slashes from folders (keeping `"/"`), normalises a Windows drive path to a `file:` URI path, and emits `workspace` in Tauri as either a single-folder `{id, uri}` or, when `?workspace=` names a `.code-workspace` file (a `file:` URI or native path), a multi-root `{id, configPath}`; a browser receives `folderUri` only, so the two never coexist.
  * - Opt-in workbench smoke-test driver: when the host `userEnv` carries a truthy `Smoke` or `VSCODE_SMOKE_TEST_DRIVER` (case-insensitive key match for Windows hosts), the build-time `import.meta.env.Smoke` define is truthy, the URL query carries a truthy `Smoke`, or `localStorage.Smoke` is `"1"`/`"true"`, the resolved configuration carries top-level `"enable-smoke-test-driver": true` for `NativeWorkbenchEnvironmentService`. When none is set the key is omitted, so default product behavior is unchanged.
  * - Opt-in `--disable-extensions` translation: when the host `userEnv` carries a truthy `DisableExtensions` (case-insensitive key match for Windows hosts), the resolved configuration carries top-level `"disable-extensions": true` for `NativeWorkbenchEnvironmentService`, which makes the workbench disable every non-builtin extension for this launch. When unset the key is omitted.
+ * - Per-extension launch flags: when the host `userEnv` carries a non-empty `DisableExtension` or `EnableProposedAPI` (comma-separated extension ids projected by Mountain from the CLI `--DisableExtension` / `--EnableProposedAPI` launch flags), the resolved configuration carries top-level `"disable-extension": string[]` / `"enable-proposed-api": string[]`, which `NativeWorkbenchEnvironmentService` reads as the `disableExtensions` list and `extensionEnabledProposedApi` grants for this launch. Both keys are omitted when unset.
+ * - Per-extension launch grants: when `MountainGetWorkbenchConfiguration` reports non-empty `disable-extension` / `enable-proposed-api` string arrays (projected from Mountain's CLI `--DisableExtension` / `--EnableProposedAPI` launch flags), the resolved configuration carries the same top-level arrays, which `NativeWorkbenchEnvironmentService` reads as the `disableExtensions` list and `extensionEnabledProposedApi` grants for this launch. Both keys are omitted when unset.
  * - Returns an object cast to `ISandboxConfiguration & Record<string, unknown>` including the extra fields read by `DesktopMain` (`workspace`, `product`, `profiles`, `userEnv`, etc.).
  *
  * ## Limits
@@ -529,6 +531,10 @@ export default async (
 
 		userEnv?: Record<string, string>;
 
+		disableExtension?: string[];
+
+		enableProposedApi?: string[];
+
 		nls?: { language: string; messages: string[] };
 	} = {};
 
@@ -587,6 +593,23 @@ export default async (
 
 					if (Object.keys(UserEnv).length > 0)
 						HostProcess.userEnv = UserEnv;
+				}
+
+				if (Array.isArray(Raw["disable-extension"])) {
+					const Entries = (Raw["disable-extension"] as unknown[]).filter(
+						(Each): Each is string => typeof Each === "string",
+					);
+
+					if (Entries.length > 0) HostProcess.disableExtension = Entries;
+				}
+
+				if (Array.isArray(Raw["enable-proposed-api"])) {
+					const Entries = (Raw["enable-proposed-api"] as unknown[]).filter(
+						(Each): Each is string => typeof Each === "string",
+					);
+
+					if (Entries.length > 0)
+						HostProcess.enableProposedApi = Entries;
 				}
 
 				if (typeof Raw["accessibilitySupport"] === "boolean") {
@@ -855,6 +878,15 @@ export default async (
 		ReadEnvironmentValue(HostProcess.userEnv, "DisableExtensions"),
 	);
 
+	// Per-extension launch grants: the workbench configuration payload carries
+	// `disable-extension` / `enable-proposed-api` string arrays from Mountain's
+	// CLI `--DisableExtension` / `--EnableProposedAPI` flags; the native
+	// workbench environment service reads the window-configuration keys below
+	// as argv for this launch only (never persisted).
+	const DisableExtensionList = HostProcess.disableExtension ?? [];
+
+	const EnableProposedAPIList = HostProcess.enableProposedApi ?? [];
+
 	const IsWindowsHost =
 		(HostProcess.platform ?? DetectPlatform()) === "win32";
 
@@ -928,6 +960,16 @@ export default async (
 		// reads this window-configuration key as argv and disables every
 		// non-builtin extension for this launch. Omitted unless requested.
 		...(DisableExtensions ? { "disable-extensions": true } : {}),
+
+		// `--DisableExtension` / `--EnableProposedAPI` launch grants, omitted
+		// unless requested so the default product configuration is unchanged.
+		...(DisableExtensionList.length > 0
+			? { "disable-extension": DisableExtensionList }
+			: {}),
+
+		...(EnableProposedAPIList.length > 0
+			? { "enable-proposed-api": EnableProposedAPIList }
+			: {}),
 
 		filesToDiff: undefined,
 
