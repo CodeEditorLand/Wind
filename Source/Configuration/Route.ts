@@ -17,8 +17,11 @@
  *   `LandVariant`, `LandProfile`, `LandFlavor` when present; otherwise it maps
  *   the legacy build environment (`Variant`, `TierExtensionHost`,
  *   `ProductFlavor`, `Tier*`) through `ShellVariants`, `Profiles` and `Overlays`.
- *   Every existing profile, overlay and Sky shell variant is preserved as a
- *   mapping; none is deleted.
+ *   `Profiles`, `ProfileRoutes`, `RoutePresets`, `Overlays` and `ShellVariants`
+ *   are generated projections owned by `Common::Domain::Route` and
+ *   `Common::Domain::RouteShell` (Maintain Codegen Route); Wind authors no route
+ *   table. Every existing profile, overlay and Sky shell variant is preserved
+ *   as a mapping; none is deleted.
  * - `Tiers` comes from the generated `Utility/Tier.ts` defaults merged with any
  *   `Tier*` keys in `Env`; `TierOf(Route, Name)` returns one tier value. No
  *   Wind module reads `Tier*` from the environment directly. The
