@@ -195,7 +195,7 @@ describe("Wind flavor overlay tier routing", () => {
 			).toBeDefined();
 
 			expect(
-				Overlays["RustOnly"]?.Tiers?.[Capability],
+				Overlays["RustOnly"]?.Body.Tiers?.[Capability],
 
 				`Overlays.RustOnly.Tiers.${Capability}`,
 			).toBe(Env[Capability]);
@@ -209,9 +209,9 @@ describe("Wind flavor overlay tier routing", () => {
 
 		expect(Env["WebSocket"]).toBe("Disabled");
 
-		expect(Overlays["RustOnly"]?.Tiers?.["Tasks"]).toBe("Mountain");
+		expect(Overlays["RustOnly"]?.Body.Tiers?.["Tasks"]).toBe("Mountain");
 
-		expect(Overlays["RustOnly"]?.Tiers?.["Auth"]).toBe("Mountain");
+		expect(Overlays["RustOnly"]?.Body.Tiers?.["Auth"]).toBe("Mountain");
 	});
 
 	it("RustOnly route dispatches tasks and auth to MountainIPCInvoke, never cocoon:request", async () => {
@@ -249,7 +249,7 @@ describe("Wind flavor overlay tier routing", () => {
 
 		for (const Capability of RoutingTiers) {
 			expect(
-				Overlays["NodeFirst"]?.Tiers?.[Capability],
+				Overlays["NodeFirst"]?.Body.Tiers?.[Capability],
 
 				`Overlays.NodeFirst.Tiers.${Capability}`,
 			).toBe(Env[Capability]);
@@ -293,7 +293,7 @@ describe("Wind flavor overlay tier routing", () => {
 
 		for (const Capability of RoutingTiers) {
 			expect(
-				Overlays["Full"]?.Tiers?.[Capability],
+				Overlays["Full"]?.Body.Tiers?.[Capability],
 
 				`Overlays.Full.Tiers.${Capability}`,
 			).toBe(Env[Capability]);

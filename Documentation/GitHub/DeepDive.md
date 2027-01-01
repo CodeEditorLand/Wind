@@ -447,7 +447,10 @@ is `Level !== "None"`, `IsProxy` is `Proxy`, `IsReplace` covers
   parameter-aware rules for tests.
 - `RedirectBus` registers handlers and routes a swallowed event to the first
   matching pattern; a handler that throws is logged and rethrown.
-- `ServiceRedirects` forwards swallowed `configuration:*`, `keybinding:*`,
+- `ServiceRedirects` registers the generated
+  `Source/Shim/Generated/ServiceRedirects.ts` rows (projected from
+  `Common::Domain::WindBridge::Redirects`) and forwards swallowed
+  `configuration:*`, `keybinding:*`,
   `notification:*`, `product:*`, `extensionGallery:*` and `extensionsGallery:*`
   families to [`Mountain`][Mountain] ⛰️; dialogs map to
   `UserInterface.ShowOpenDialog` / `UserInterface.ShowSaveDialog`;
@@ -523,11 +526,13 @@ the provider for the browser workbench:
   `RendererPlan(Route).Offline`, and registers the worker at scope `/` when the
   route is offline and `navigator.serviceWorker.register` exists. It does not
   write the service-worker script or unregister old caches.
-- `Source/Registry/Tiles.ts` holds `WindTiles`, the bridge tile rows: `Kind`
-  (`Native`, `Relay`, `Discard`, `Upstream`), `ID`
-  (`WindBridge/<Module>/<Method>`), `Surface`, `Path` and `Evidence`; `Known`,
-  `Handle`, `Evidence_Of`, `Evidence_Errors` and `Path_Errors` expose the
-  registry. `Test/Tiles.test.ts` proves ids are unique and every `Path` exists.
+- `Source/Registry/Tiles.ts` exposes `WindTiles`, the bridge tile rows
+  projected from the common `WindBridge` schema rows
+  (`Source/Registry/Tiles/Generated/WindTiles.ts`): `Kind` (`Native`, `Relay`,
+  `Discard`, `Upstream`), `ID` (`WindBridge/<Module>/<Method>`), `Surface`,
+  `Method`, `Path` and `Evidence`; `Known`, `Handle`, `Evidence_Of`,
+  `Evidence_Errors` and `Path_Errors` expose the registry. `Test/Tiles.test.ts`
+  proves ids are unique and every `Path` exists.
 - `Source/Export.ts` exposes `DIALECT` and `EXPORTS`, the custom export dialect
   and payload contracts scanned from source by [`Exchange`][Exchange] 🔁; it is
   not a runtime registry.

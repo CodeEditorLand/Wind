@@ -159,7 +159,7 @@ describe("Wind non-debug-mountain profile variants", () => {
 		);
 
 		for (const [Profile, Route] of [...NamedProfiles, ...Siblings]) {
-			expect(ProfileRoutes[Profile], Profile).toBe(Route);
+			expect(ProfileRoutes[Profile]?.Body.RouteID, Profile).toBe(Route);
 
 			const Resolved = ResolveProfile(Profile);
 

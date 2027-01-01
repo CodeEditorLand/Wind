@@ -9,7 +9,10 @@
  *   handlers exist for `configuration:`, `keybinding:`, `notification:`,
  *   `product:`, `extensionGallery:`, `extensionsGallery:`, the dialog methods,
  *   `$setStatusBarMessage`, `$disposeStatusBarMessage`, `statusbar:`, `theme:`
- *   and `workbenchTheme:`.
+ *   and `workbenchTheme:`; every generated `ServiceRedirectRows` pattern is
+ *   registered.
+ * - `generated rows preserve the dialog and statusbar mappings`: the 4 dialog
+ *   rows and 8 statusbar exact rows are retained in the generated projection.
  * - `product and gallery families forward to MountainIPCInvoke`: the
  *   intercepted method and parameter array reach `MountainIPCInvoke`
  *   unchanged.
@@ -32,6 +35,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import RedirectBus from "../Source/Shim/RedirectBus.js";
 
 import RegisterServiceRedirects from "../Source/Shim/ServiceRedirects.js";
+
+import { ServiceRedirectRows } from "../Source/Shim/Generated/ServiceRedirects.js";
 
 const Invoke = vi.hoisted(() =>
 	vi.fn(
@@ -80,6 +85,8 @@ const Patterns = [
 afterEach(() => {
 	for (const Pattern of Patterns) RedirectBus.unregister(Pattern);
 
+	for (const Row of ServiceRedirectRows) RedirectBus.unregister(Row.Pattern);
+
 	Invoke.mockClear();
 });
 
@@ -91,11 +98,36 @@ describe("Wind service redirects", () => {
 			expect(RedirectBus.hasHandler(Pattern), Pattern).toBe(true);
 		}
 
+		for (const Row of ServiceRedirectRows) {
+			expect(RedirectBus.hasHandler(Row.Pattern), Row.Pattern).toBe(true);
+		}
+
 		expect(RedirectBus.hasHandler("product:get")).toBe(true);
 
 		expect(RedirectBus.hasHandler("extensionGallery:install")).toBe(true);
 
 		expect(RedirectBus.hasHandler("extensionsGallery:install")).toBe(true);
+	});
+
+	it("generated rows preserve the dialog and statusbar mappings", () => {
+		const Dialog = ServiceRedirectRows.filter(
+			(Row) =>
+				Row.Pattern.startsWith("dialog:") ||
+				Row.Pattern === "showOpenDialog" ||
+				Row.Pattern === "showSaveDialog",
+		);
+
+		const StatusBar = ServiceRedirectRows.filter(
+			(Row) =>
+				Row.Pattern.startsWith("statusbar:") &&
+				Row.Pattern !== "statusbar:",
+		);
+
+		expect(Dialog.length).toBe(4);
+
+		expect(StatusBar.length).toBe(8);
+
+		expect(ServiceRedirectRows.length).toBe(23);
 	});
 
 	it("product and gallery families forward to MountainIPCInvoke unchanged", async () => {

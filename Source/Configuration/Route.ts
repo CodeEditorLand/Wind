@@ -19,17 +19,20 @@
  *   `ProductFlavor`, `Tier*`) through `ShellVariants`, `Profiles` and `Overlays`.
  *   `Profiles`, `ProfileRoutes`, `RoutePresets`, `Overlays` and `ShellVariants`
  *   are generated projections owned by `Common::Domain::Route` and
- *   `Common::Domain::RouteShell` (Maintain Codegen Route); Wind authors no route
- *   table. Every existing profile, overlay and Sky shell variant is preserved
- *   as a mapping; none is deleted.
+ *   `Common::Domain::RouteShell` (Maintain Codegen Route): canonical
+ *   `Container<RouteRowKind>` rows (NoticeID + Body + typed slots) mapped by
+ *   flat wire-key codec maps whose consumers read `Row.Body`. Wind authors no
+ *   route table. Every existing profile, overlay and Sky shell variant is
+ *   preserved as a mapping; none is deleted.
  * - `Tiers` comes from the generated `Utility/Tier.ts` defaults merged with any
  *   `Tier*` keys in `Env`; `TierOf(Route, Name)` returns one tier value. No
  *   Wind module reads `Tier*` from the environment directly. The
  *   `ExtensionHost` tier follows the resolved route when not set explicitly:
  *   `Disabled` for `ExtensionHost=None`, `Process` otherwise.
- * - `ProfileRoutes` maps every non-debug-mountain build profile to its route id
- *   (`R2`/`R4`/`R5`/`R7`/`R10`/`R12`/`R30`/`R31`/`R33`); `ResolveRoute` uses
- *   it for `Name` when a profile is selected without `LandRoute`.
+ * - `ProfileRoutes` maps every non-debug-mountain build profile row to its
+ *   `Body.RouteID` (`R2`/`R4`/`R5`/`R7`/`R10`/`R12`/`R30`/`R31`/`R33`);
+ *   `ResolveRoute` uses it for `Name` when a profile is selected without
+ *   `LandRoute`.
  * - `ValidateRoute(Route)` returns errors naming the offending field:
  *   `Workbench=Server` needs `ExtensionHost=ServerNode`, `Transport=ServerWS`
  *   and `Compile` including `Server`; `Transport=ServerWS` needs

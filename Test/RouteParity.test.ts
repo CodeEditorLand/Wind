@@ -22,14 +22,15 @@
  *   `Production.*` sibling overlays are preserved.
  * - `the 23 Common preset shapes match Wind RoutePresets`: for each `PRESETS`
  *   row in Common's `Domain/Route/Presets.rs` (23, re-exported by Mountain),
- *   `RoutePresets[name]` has the identical
+ *   `RoutePresets[name]?.Body` has the identical
  *   `Shell`/`Workbench`/`ExtensionHost`/`Transport`/`Compile`, resolves
  *   through `ResolveRoute` and passes `ValidateRoute`; Wind's extras
  *   `Legacy` and `Offline` are preserved.
  * - `the 43 Common route rows match Wind RouteCatalog`: every numbered
  *   `Descriptor` row in Common's `Domain/Route/Routes.rs` (45 rows: `R1`-`R43`
- *   plus the two `R24` variants) matches Wind's generated `RouteCatalog`
- *   `Shape`, `Axes` and `Status`; the two variant rows are not catalog entries.
+ *   plus the two `R24` variants) matches Wind's generated `RouteCatalog` rows'
+ *   `Body.Shape`, `Body.Axes` and `Body.Status`; the two variant rows are not
+ *   catalog entries.
  * - `transport vocabulary and validation mirror Mountain Route`: reads
  *   Mountain `Route/Dimension/Transport/As_Str.rs` and
  *   `Route/Resolution/Validate.rs` for the transport spellings Wind mirrors
@@ -41,7 +42,7 @@
  * - `built Target/Configuration Route.js and RouteCatalog.js match the source`:
  *   the tables Sky binds to (`@codeeditorland/wind/Target/Configuration/...`)
  *   export the same `Profiles`/`Overlays`/`RoutePresets` keys and the same 43
- *   `RouteCatalog` shapes as the source modules.
+ *   `RouteCatalog` row `Body.Shape` values as the source modules.
  * - `MUST` fail on any violation; no silent skip.
  *
  * ## Limits
@@ -434,7 +435,7 @@ describe("Wind Route parity", () => {
 		);
 
 		for (const Row of CommonOverlays) {
-			const Wind = Overlays[Row.Name];
+			const Wind = Overlays[Row.Name]?.Body;
 
 			expect(Wind, `overlay ${Row.Name}`).toBeDefined();
 
@@ -503,7 +504,7 @@ describe("Wind Route parity", () => {
 
 			Compile,
 		] of CommonPresets) {
-			const Preset = RoutePresets[Name!];
+			const Preset = RoutePresets[Name!]?.Body;
 
 			expect(Preset, `preset ${Name}`).toBeDefined();
 
@@ -530,7 +531,7 @@ describe("Wind Route parity", () => {
 			expect(RoutePresets[Extra], `extra preset ${Extra}`).toBeDefined();
 		}
 
-		expect(RoutePresets["Offline"]?.Axes?.Offline).toBe(true);
+		expect(RoutePresets["Offline"]?.Body.Axes?.Offline).toBe(true);
 	});
 
 	it("the 43 Common route rows match Wind RouteCatalog", () => {
@@ -549,7 +550,7 @@ describe("Wind Route parity", () => {
 		);
 
 		for (const Row of Numbered) {
-			const Entry = RouteCatalog[Row.ID]!;
+			const Entry = RouteCatalog[Row.ID]!.Body;
 
 			expect(ShapeOf(Entry.Shape), Row.ID).toEqual(ShapeOf(Row));
 
@@ -674,7 +675,7 @@ describe("Wind Route parity", () => {
 			"Workbench=Server requires Transport=ServerWS (got TauriIPC)",
 		]);
 
-		expect(ValidateRoute(RouteCatalog["R17"]!.Shape), "R17").toEqual([
+		expect(ValidateRoute(RouteCatalog["R17"]!.Body.Shape), "R17").toEqual([
 			"Workbench=Server requires Transport=ServerWS (got TauriIPC)",
 		]);
 
@@ -860,8 +861,8 @@ describe("Wind Route parity", () => {
 		);
 
 		for (const ID of Object.keys(RouteCatalog)) {
-			expect(ShapeOf(BuiltCatalog.RouteCatalog[ID]!.Shape), ID).toEqual(
-				ShapeOf(RouteCatalog[ID]!.Shape),
+			expect(ShapeOf(BuiltCatalog.RouteCatalog[ID]!.Body.Shape), ID).toEqual(
+				ShapeOf(RouteCatalog[ID]!.Body.Shape),
 			);
 		}
 	});

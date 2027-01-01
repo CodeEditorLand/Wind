@@ -86,14 +86,17 @@ map, and [DeepDive.md](./DeepDive.md) for component-level detail.
   from `__INCREMENT__`.
 - **Shim.** `SwallowMap` evaluates the generated
   `Source/Transport/Generated/DispatchGraph.ts` `Swallow/<pattern>` policy rows;
-  `RedirectBus` routes swallowed events; `ServiceRedirects` and
+  `RedirectBus` routes swallowed events; `ServiceRedirects` (generated
+  `Common::Domain::WindBridge::Redirects` rows) and
   `QuickInputRedirect` answer the swallowed families; `IPCInterceptor`,
   `EventInterceptor`, `AsyncProxy` and `Gate` perform the interception;
   `NetworkProxy` is an inert module because [`Rest`][Rest] ⛱️ owns the telemetry
   endpoint rewrite and the `vscode-file://` polyfill. `TierShim` defaults to
   `None`.
-- **Registry and export.** `Source/Registry/Tiles.ts` holds the bridge tile rows
-  (`Native`, `Relay`, `Discard`, `Upstream`) and the `Known` / `Handle` /
+- **Registry and export.** `Source/Registry/Tiles.ts` holds the generated bridge
+  tile rows (`Native`, `Relay`, `Discard`, `Upstream`) projected from the
+  common `WindBridge` schema into `Source/Registry/Tiles/Generated/WindTiles.ts`
+  and the `Known` / `Handle` /
   `Evidence_Of` / `Evidence_Errors` / `Path_Errors` registry. `Source/Export.ts`
   exposes the export dialect and payload contracts scanned from source by
   [`Exchange`][Exchange] 🔁.
@@ -148,7 +151,7 @@ map, and [DeepDive.md](./DeepDive.md) for component-level detail.
 | `Source/Workbench/`                                                        | `WorkbenchIntegrationService` interface, implementation and types                                                                                                |
 | `Source/Transport/Codec.ts`                                                | Proto3 wire codec and gRPC framing                                                                                                                               |
 | `Source/Transport/MountainDispatch.ts`                                     | `MountainDispatch` request seam                                                                                                                                  |
-| `Source/Registry/Tiles.ts`                                                 | Bridge tile rows and registry                                                                                                                                    |
+| `Source/Registry/Tiles.ts`                                                 | Generated bridge tile rows and registry                                                                                                                          |
 | `Source/Export.ts`                                                         | Export dialect and payload contracts                                                                                                                             |
 | `Source/Types/`                                                            | Sandbox interfaces, IPC message types, tagged errors                                                                                                             |
 | `Source/Utility/Tier.ts`                                                   | Generated tier defaults and reader                                                                                                                               |

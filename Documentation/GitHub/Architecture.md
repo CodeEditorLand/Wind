@@ -174,7 +174,7 @@ graph TB
 | `Source/Workbench/`                                                        | `WorkbenchIntegrationService` interface, implementation and types                                                                                                |
 | `Source/Transport/Codec.ts`                                                | Proto3 wire codec and gRPC framing                                                                                                                               |
 | `Source/Transport/MountainDispatch.ts`                                     | `MountainDispatch` request seam                                                                                                                                  |
-| `Source/Registry/Tiles.ts`                                                 | Bridge tile rows and registry                                                                                                                                    |
+| `Source/Registry/Tiles.ts`                                                 | Generated bridge tile rows and registry                                                                                                                          |
 | `Source/Export.ts`                                                         | Export dialect and payload contracts                                                                                                                             |
 | `Source/Types/`                                                            | Sandbox interfaces, IPC message types, tagged errors                                                                                                             |
 | `Source/Utility/Tier.ts`                                                   | Generated tier defaults and reader                                                                                                                               |
@@ -440,7 +440,9 @@ is `Level !== "None"`, `IsProxy` is `Proxy`, `IsReplace` covers
   (first match wins; a pattern starting with `^` or containing `.*` is a regex,
   otherwise a prefix) and defaults to `PASSTHROUGH`/`None`.
 - `RedirectBus` registers handlers and routes a swallowed event to the first
-  matching pattern. `ServiceRedirects` forwards swallowed `configuration:*`,
+  matching pattern. `ServiceRedirects` registers the generated
+  `Source/Shim/Generated/ServiceRedirects.ts` rows (projected from
+  `Common::Domain::WindBridge::Redirects`) and forwards swallowed `configuration:*`,
   `keybinding:*`, `notification:*`, `product:*`, `extensionGallery:*` and
   `extensionsGallery:*` families to [`Mountain`][Mountain] ⛰️; dialogs map to
   `UserInterface.ShowOpenDialog` / `UserInterface.ShowSaveDialog`;

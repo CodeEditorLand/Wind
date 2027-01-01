@@ -83,7 +83,7 @@ describe("Wind R1-R43 route families", () => {
 		const Seen = new Set<string>();
 
 		for (const ID of IDs) {
-			const Entry = RouteCatalog[ID]!;
+			const Entry = RouteCatalog[ID]!.Body;
 
 			expect(Entry.ID, ID).toBe(ID);
 
@@ -118,7 +118,7 @@ describe("Wind R1-R43 route families", () => {
 
 	it("every catalogued route resolves through the single Route manifest", () => {
 		for (const ID of IDs) {
-			const Entry = RouteCatalog[ID]!;
+			const Entry = RouteCatalog[ID]!.Body;
 
 			if (ID === "R17") {
 				expect(() => RouteOf(ID), ID).toThrow(
@@ -509,7 +509,10 @@ describe("Wind R1-R43 route families", () => {
 		);
 
 		for (const Case of Cases) {
-			expect(ProfileRoutes[Case.Profile], Case.Profile).toBe(Case.Route);
+			expect(
+				ProfileRoutes[Case.Profile]?.Body.RouteID,
+				Case.Profile,
+			).toBe(Case.Route);
 
 			const Route = ResolveRoute({
 				LandProfile: Case.Profile,

@@ -69,12 +69,12 @@ export default (
 	const Profile = Env["LandProfile"] ?? Env["Profile"];
 
 	const Preset = Env["LandRoute"]
-		? (RoutePresets[Env["LandRoute"]!] ??
-			RouteCatalog[Env["LandRoute"]!]?.Shape)
+		? (RoutePresets[Env["LandRoute"]!]?.Body ??
+			RouteCatalog[Env["LandRoute"]!]?.Body.Shape)
 		: undefined;
 
 	const CatalogEntry = Env["LandRoute"]
-		? RouteCatalog[Env["LandRoute"]!]
+		? RouteCatalog[Env["LandRoute"]!]?.Body
 		: undefined;
 
 	if (Env["LandRoute"] && !Preset) {
@@ -83,7 +83,7 @@ export default (
 		);
 	}
 
-	const NamedVariant = ShellVariants[Variant];
+	const NamedVariant = ShellVariants[Variant]?.Body;
 
 	// A legacy `Variant` value that is not a shell name may be a flavor
 	// expression (`RustOnly+NodeFirst`): keep the default shell and record the
@@ -102,12 +102,12 @@ export default (
 		? {
 				...(Preset ?? {}),
 
-				...(Profile ? (Profiles[Profile] ?? {}) : {}),
+				...(Profile ? (Profiles[Profile]?.Body ?? {}) : {}),
 			}
 		: {
-				...(NamedVariant ?? ShellVariants[DefaultVariant]!),
+				...(NamedVariant ?? ShellVariants[DefaultVariant]!.Body),
 
-				...(Profile ? (Profiles[Profile] ?? {}) : {}),
+				...(Profile ? (Profiles[Profile]?.Body ?? {}) : {}),
 			};
 
 	const Flavor = (
@@ -125,7 +125,7 @@ export default (
 		Env["ProductFlavor"] ?? Base.ProductFlavor ?? DefaultProductFlavor;
 
 	for (const Name of Flavor) {
-		const Overlay = Overlays[Name];
+		const Overlay = Overlays[Name]?.Body;
 
 		if (!Overlay) continue;
 
@@ -171,7 +171,8 @@ export default (
 
 	const OverlayTier =
 		Flavor.some(
-			(Each) => Overlays[Each]?.Tiers?.["ExtensionHost"] !== undefined,
+			(Each) =>
+				Overlays[Each]?.Body.Tiers?.["ExtensionHost"] !== undefined,
 		) === true;
 
 	if (
@@ -218,7 +219,7 @@ export default (
 
 	const Name =
 		Env["LandRoute"] ??
-		(Profile ? ProfileRoutes[Profile] : undefined) ??
+		(Profile ? ProfileRoutes[Profile]?.Body.RouteID : undefined) ??
 		Base.Name ??
 		(Transport === "TauriEvents"
 			? "Legacy"

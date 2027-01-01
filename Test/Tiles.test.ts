@@ -14,9 +14,11 @@
  *   `Evidence_Errors()` and `Path_Errors()` are empty.
  * - `every Wind bridge surface has exactly one classification row`: the
  *   distinct `Surface` values equal the documented Wind bridge modules
- *   (`Preload`, `MainProcessService`, `Channel`, `Route`, `Tier`, `Stub`,
+ *   (`Preload`, `MainProcessService`, `Channel`, `Route`, `Tier`,
  *   `Correlation`, `Mist`, `Shim`, `FileSystem`, `Install`, `Workbench`,
- *   `Diagnostics`), and each surface is classified.
+ *   `Diagnostics`), and each surface is classified. The surface list has 12
+ *   modules and 19 tile rows; the retired `WindBridge/Stub` surface has no
+ *   row because the stub tables were deleted (no stub functionality exists).
  * - `relay surfaces name their transport`: every `Relay` row's evidence names
  *   `MountainIPCInvoke`, `cocoon:request`, `Mist` or `sky://`.
  * - `discard rows carry a reason`: every `Discard` row's evidence contains
@@ -25,8 +27,8 @@
  *
  * ## Limits
  *
- * - Gates Wind's authored tile rows only; route catalog coverage is gated by
- *   `Test/RouteFamilies.test.ts`.
+ * - Gates the generated tile rows and their registry API only; route catalog
+ *   coverage is gated by `Test/RouteFamilies.test.ts`.
  */
 
 import fs from "node:fs";
@@ -70,8 +72,6 @@ const Surfaces = [
 	"WindBridge/Route",
 
 	"WindBridge/Shim",
-
-	"WindBridge/Stub",
 
 	"WindBridge/Tier",
 

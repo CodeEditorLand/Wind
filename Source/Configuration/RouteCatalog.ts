@@ -6,9 +6,11 @@
  * ## Contract
  *
  * - `RouteCatalog` is the generated projection of `Common::Domain::Route::Routes`
- *   rendered by Maintain Codegen Route; edit the Common owner, never the
- *   generated table. It maps every numbered route id `R1`..`R43` to one
- *   `CatalogEntry`: `ID`, `Title`, `Shape` (the
+ *   rendered by Maintain Codegen Route as canonical `Container<RouteRowKind>`
+ *   rows (`NoticeID` + `Body` + typed slots, `RouteCatalogRows`); edit the
+ *   Common owner, never the generated table. The flat wire-key codec map
+ *   indexes every numbered route id `R1`..`R43` to its row, whose `Body` is
+ *   one `CatalogEntry`: `ID`, `Title`, `Shape` (the
  *   `Shell`/`Workbench`/`ExtensionHost`/`Transport`/`Compile` dimensions),
  *   optional `Axes` (`Windows`/`Workspace`/`Hosts` single/multi, `Offline`),
  *   `Status` (`wired` | `renderer` | `declared` | `legacy` | `deprecated`) and
@@ -17,8 +19,9 @@
  *   shape is constrained by a route invariant carries the constraint in
  *   `Notes` (e.g. R17 keeps the invalid TauriIPC server shape and is refused by
  *   `ValidateRoute`).
- * - `ResolveRoute({ LandRoute: "R30" })` resolves the catalog shape through
- *   the single Route manifest; `CatalogEntry` shapes pass `ValidateRoute`.
+ * - `ResolveRoute({ LandRoute: "R30" })` resolves the catalog `Body.Shape`
+ *   through the single Route manifest; `CatalogEntry` shapes pass
+ *   `ValidateRoute`.
  * - `MUST` keep ids unique and `R1`..`R43` complete; `Test/RouteFamilies.test.ts`
  *   proves it.
  *

@@ -269,7 +269,9 @@ each call to the right backend and carries events back to the UI.
     consume without evaluating the full table; `Source/IPC/SkyEvent.ts` mirrors
     all 182 `sky://` events in
     `Element/Common/Configuration/Source/Workbench/IPC/SkyEvent.rs`.
-    `Source/Shim/ServiceRedirects.ts` forwards swallowed `configuration:*`,
+    `Source/Shim/ServiceRedirects.ts` registers the generated
+    `Source/Shim/Generated/ServiceRedirects.ts` rows (projected from
+    `Common::Domain::WindBridge::Redirects`) and forwards swallowed `configuration:*`,
     `keybinding:*`, `notification:*`, `product:*`, `extensionGallery:*` and
     `extensionsGallery:*` families to [`Mountain`][Mountain] ⛰️; dialogs map to
     `UserInterface.ShowOpenDialog` / `UserInterface.ShowSaveDialog`;
@@ -407,8 +409,11 @@ each call to the right backend and carries events back to the UI.
 
 - **Bridge Registry and Export Dialect.**
 
-    `Source/Registry/Tiles.ts` holds the bridge tile rows (`Native`, `Relay`,
-    `Discard`, `Upstream`) and the `Known` / `Handle` / `Evidence_Of` /
+    `Source/Registry/Tiles.ts` holds the generated bridge tile rows (`Native`,
+    `Relay`, `Discard`, `Upstream`) projected from the common
+    `Common::Domain::WindBridge::Tiles` schema rows by Maintain Codegen
+    WindBridge into `Source/Registry/Tiles/Generated/WindTiles.ts`, plus the
+    `Known` / `Handle` / `Evidence_Of` /
     `Evidence_Errors` / `Path_Errors` registry. `Source/Export.ts` exposes the
     export dialect and payload contracts scanned from source by
     [`Exchange`][Exchange] 🔁.
@@ -587,7 +592,7 @@ graph TB
 | File System                      | `Source/FileSystem/Error/`, `Source/FileSystem/Implementation/`, `Source/FileSystem/Interface/`, `Source/FileSystem/Type/`                               | `FileSystemProvider`, `MountainCommands`, `URI`, `FileStat`, `FileSystemProviderError`.                                                                                                                                                                                                                                                                                                                        |
 | Workbench                        | `Source/Workbench/`                                                                                                                                      | `WorkbenchIntegrationService` interface, implementation and types.                                                                                                                                                                                                                                                                                                                                             |
 | Shim                             | `Source/Shim/`                                                                                                                                           | `AsyncProxy`, `EventInterceptor`, `Gate`, `IPCInterceptor`, `NetworkProxy`, `QuickInputRedirect`, `RedirectBus`, `ServiceRedirects`, `SwallowMap`, `Type`.                                                                                                                                                                                                                                                     |
-| Registry                         | `Source/Registry/Tiles.ts`                                                                                                                               | Bridge tile rows (`Native`, `Relay`, `Discard`, `Upstream`) and the `Known` / `Handle` / `Evidence_Of` / `Evidence_Errors` / `Path_Errors` registry.                                                                                                                                                                                                                                                           |
+| Registry                         | `Source/Registry/Tiles.ts`                                                                                                                               | Generated bridge tile rows (`Native`, `Relay`, `Discard`, `Upstream`) projected from the common `WindBridge` schema, and the `Known` / `Handle` / `Evidence_Of` / `Evidence_Errors` / `Path_Errors` registry.                                                                                                                                                                                                   |
 | Export                           | `Source/Export.ts`                                                                                                                                       | Export dialect and payload contracts scanned from source by [`Exchange`][Exchange] 🔁.                                                                                                                                                                                                                                                                                                                         |
 | Tier                             | `Source/Utility/Tier.ts`                                                                                                                                 | Generated tier defaults and reader.                                                                                                                                                                                                                                                                                                                                                                            |
 | Types                            | `Source/Types/`                                                                                                                                          | `IPCMessage`, `IPCRendererEvent`; sandbox interfaces (`ISandboxConfiguration`, `SandboxGlobals`, `SandboxContext`, `SandboxNodeProcess`, `IPCMessagePort`, `IPCRenderer`, `ProcessEnvironment`, `WebFrame`, `WebUtils`); `ConfigurationNotReadyError`, `SandboxNotReadyError`, `IPCChannelError`.                                                                                                              |

@@ -175,7 +175,7 @@ describe("Wind Route manifest consumption", () => {
 			});
 
 			expect(Route.Compile, Profile).toEqual(
-				expect.arrayContaining([...(Row.Compile ?? [])]),
+				expect.arrayContaining([...(Row.Body.Compile ?? [])]),
 			);
 
 			expect(ValidateRoute(Route), Profile).toEqual([]);
@@ -250,21 +250,21 @@ describe("Wind Route manifest consumption", () => {
 
 		expect(Object.keys(Overlays).length, "canonical overlay count").toBe(17);
 
-		expect(Overlays["RustOnly"]?.ProductFlavor).toBe("IWTAMMMMMM");
+		expect(Overlays["RustOnly"]?.Body.ProductFlavor).toBe("IWTAMMMMMM");
 
-		expect(Overlays["NodeFirst"]?.ProductFlavor).toBe("INTNNNNNNN");
+		expect(Overlays["NodeFirst"]?.Body.ProductFlavor).toBe("INTNNNNNNN");
 
-		expect(Overlays["NodeFirst"]?.Tiers?.["IPC"]).toBe("Node");
+		expect(Overlays["NodeFirst"]?.Body.Tiers?.["IPC"]).toBe("Node");
 
-		expect(Overlays["Full"]?.ProductFlavor).toBe("IFTNMMMMMM");
+		expect(Overlays["Full"]?.Body.ProductFlavor).toBe("IFTNMMMMMM");
 
-		expect(Overlays["Full"]?.Tiers?.["IPC"]).toBe("NodeDeferred");
+		expect(Overlays["Full"]?.Body.Tiers?.["IPC"]).toBe("NodeDeferred");
 
-		expect(Overlays["Shim"]?.ProductFlavor).toBe("IWTNMMMMMMS");
+		expect(Overlays["Shim"]?.Body.ProductFlavor).toBe("IWTNMMMMMMS");
 
-		expect(Overlays["Shim"]?.Tiers?.["Shim"]).toBe("Proxy");
+		expect(Overlays["Shim"]?.Body.Tiers?.["Shim"]).toBe("Proxy");
 
-		expect(Overlays["Bundled"]?.Tiers?.["Shim"]).toBe("None");
+		expect(Overlays["Bundled"]?.Body.Tiers?.["Shim"]).toBe("None");
 
 		expect(Object.keys(RoutePresets).sort()).toEqual([
 			"Bundled",
@@ -666,7 +666,7 @@ describe("Wind Route manifest consumption", () => {
 	it("ShimLevelOf prefers the build-time define", () => {
 		expect(ShimLevelOf(Legacy({ TierShim: "Proxy" }))).toBe("None");
 
-		expect(Overlays["Shim"]?.Tiers?.["Shim"]).toBe("Proxy");
+		expect(Overlays["Shim"]?.Body.Tiers?.["Shim"]).toBe("Proxy");
 	});
 
 	it("TauriMainProcessService retires the legacy sky:// bridge on a vanilla route", async () => {

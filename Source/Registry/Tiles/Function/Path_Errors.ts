@@ -2,7 +2,7 @@
 
 import type Tile from "../Type/Tile.js";
 
-import WindTiles from "../Value/WindTiles.js";
+import { WindTiles } from "../Generated/WindTiles.js";
 
 export default (): string[] => {
 	const Errors: string[] = [];

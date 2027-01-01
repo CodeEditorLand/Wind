@@ -538,7 +538,13 @@ export default async (
 
 		extensionDevelopmentPath?: string[];
 
+		extensionDevelopmentKind?: string[];
+
 		extensionTestsPath?: string;
+
+		extensionEnvironment?: string;
+
+		debugId?: string;
 
 		nls?: { language: string; messages: string[] };
 	} = {};
@@ -626,11 +632,35 @@ export default async (
 						HostProcess.extensionDevelopmentPath = Entries;
 				}
 
+				if (Array.isArray(Raw["extensionDevelopmentKind"])) {
+					const Entries = (
+						Raw["extensionDevelopmentKind"] as unknown[]
+					).filter((Each): Each is string => typeof Each === "string");
+
+					if (Entries.length > 0)
+						HostProcess.extensionDevelopmentKind = Entries;
+				}
+
 				if (
 					typeof Raw["extensionTestsPath"] === "string" &&
 					Raw["extensionTestsPath"].length > 0
 				) {
 					HostProcess.extensionTestsPath = Raw["extensionTestsPath"];
+				}
+
+				if (
+					typeof Raw["extensionEnvironment"] === "string" &&
+					Raw["extensionEnvironment"].length > 0
+				) {
+					HostProcess.extensionEnvironment =
+						Raw["extensionEnvironment"];
+				}
+
+				if (
+					typeof Raw["debugId"] === "string" &&
+					Raw["debugId"].length > 0
+				) {
+					HostProcess.debugId = Raw["debugId"];
 				}
 
 				if (typeof Raw["accessibilitySupport"] === "boolean") {
@@ -909,15 +939,22 @@ export default async (
 	const EnableProposedAPIList = HostProcess.enableProposedApi ?? [];
 
 	// Extension development/test launch args: the host reports
-	// `--extensionDevelopmentPath` as a one-element array (upstream
-	// `NativeParsedArgs.extensionDevelopmentPath` is `string[]`) and
-	// `--ExtensionTestsPath` as a string. The native workbench environment
-	// service reads them as argv, so the stock workbench marks the window as
-	// extension development and launches the extension test runner.
+	// `--extensionDevelopmentPath` as a `string[]` (one entry per repeatable
+	// occurrence), `--extensionDevelopmentKind` as `string[]`, `--ExtensionTestsPath`
+	// as a string, `--extensionEnvironment` as the JSON string and `--debugId` as a
+	// string. The native workbench environment service reads them as argv, so the
+	// stock workbench marks the window as extension development and launches the
+	// extension test runner.
 	const ExtensionDevelopmentPathList =
 		HostProcess.extensionDevelopmentPath ?? [];
 
 	const ExtensionTestsPathValue = HostProcess.extensionTestsPath;
+
+	const ExtensionDevelopmentKindList = HostProcess.extensionDevelopmentKind ?? [];
+
+	const ExtensionEnvironmentValue = HostProcess.extensionEnvironment;
+
+	const DebugIdValue = HostProcess.debugId;
 
 	const IsWindowsHost =
 		(HostProcess.platform ?? DetectPlatform()) === "win32";
@@ -1007,9 +1044,19 @@ export default async (
 			? { extensionDevelopmentPath: ExtensionDevelopmentPathList }
 			: {}),
 
+		...(ExtensionDevelopmentKindList.length > 0
+			? { extensionDevelopmentKind: ExtensionDevelopmentKindList }
+			: {}),
+
 		...(ExtensionTestsPathValue
 			? { extensionTestsPath: ExtensionTestsPathValue }
 			: {}),
+
+		...(ExtensionEnvironmentValue
+			? { extensionEnvironment: ExtensionEnvironmentValue }
+			: {}),
+
+		...(DebugIdValue ? { debugId: DebugIdValue } : {}),
 
 		filesToDiff: undefined,
 
