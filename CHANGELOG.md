@@ -12,7 +12,7 @@ We finalised the substrate that lets the workbench talk to
 [Mountain][Mountain] ⛰️ through our Tauri IPC instead of Electron's. By the end
 of this cycle we had 24 channel routes wired, 5 streaming subscriptions, and a
 clean preload + bootstrap that brings the editor up against a live
-[Cocoon][Cocoon] 🦋.
+[`Cocoon`][Cocoon] 🦋.
 
 ### Added
 
