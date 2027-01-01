@@ -17,6 +17,12 @@
  *   single on every axis.
  * - `a headless route refuses window/host renderers`: R33 `ForWindow`/`ForHost`
  *   throw `RendererRegistry: headless route has no renderer` and create nothing.
+ * - `a route without a Wind renderer transport refuses window/host renderers`:
+ *   routes whose renderer wire is not Wind's (`Plan.MainProcessService ===
+ *   "None"`: R1 `ServerWS`, R23/R40 `WebSocketDirect`, R7 `ElectronIPC`, R8
+ *   `None`) throw `RendererRegistry: route <id> has no Wind renderer transport
+ *   (renderer <name>)` and create nothing, instead of constructing a fake
+ *   `TauriMainProcessService`.
  * - `Create is called once per key`: a custom factory receives the scope key,
  *   kind and id once per key.
  * - `a VinegRPC route creates the gRPC RendererService client`: the default
@@ -148,6 +154,30 @@ describe("Wind renderer registry", () => {
 		);
 
 		expect(Registry.Size()).toBe(0);
+	});
+
+	it("a route without a Wind renderer transport refuses window/host renderers", () => {
+		for (const [ID, Renderer] of [
+			["R1", "ServerWS"],
+			["R7", "ElectronIPC"],
+			["R8", "None"],
+			["R23", "WebSocketDirect"],
+			["R40", "WebSocketDirect"],
+		] as const) {
+			const Registry = CreateRendererRegistry(
+				ResolveRoute({ LandRoute: ID }),
+			);
+
+			const Message = `RendererRegistry: route ${ID} has no Wind renderer transport (renderer ${Renderer})`;
+
+			expect(Registry.Plan.Headless, ID).toBe(false);
+
+			expect(() => Registry.ForWindow(1), ID).toThrow(Message);
+
+			expect(() => Registry.ForHost("cocoon"), ID).toThrow(Message);
+
+			expect(Registry.Size(), ID).toBe(0);
+		}
 	});
 
 	it("Create is called once per key", () => {
