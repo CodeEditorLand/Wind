@@ -6,7 +6,7 @@
  * ## Contract
  *
  * - `SwallowMap.decide(method, params?)` returns the action and redirect target of the first matching rule in insertion order, or `{ action: "PASSTHROUGH", redirectTo: "None" }` when none match; a rule's optional `condition` receives `method` and `params` (default `[]`).
- * - `SwallowMap.load(rules)` replaces the ruleset; `loadDefaults()` loads the generated `SwallowPolicy` rows of `Transport/Generated/SurfaceDescriptor.ts` (`Shape = Swallow`, `Member` = pattern, `Guard` = `SWALLOW:<Owner>` / `DISCARD:<Owner>`), which cover the built-in status bar, SCM, search, terminal, output, file system, notification, dialog, quick input, keybinding, theme, configuration, telemetry, gallery and product families.
+ * - `SwallowMap.load(rules)` replaces the ruleset; `loadDefaults()` loads the generated canonical `SurfaceDescriptor` `SwallowPolicy` Notice rows of `Transport/Generated/SurfaceDescriptor.ts` (`Shape = Swallow`, `Member` = pattern, `Guard` = `SWALLOW:<Owner>` / `DISCARD:<Owner>`), which cover the built-in status bar, SCM, search, terminal, output, file system, notification, dialog, quick input, keybinding, theme, configuration, telemetry, gallery and product families.
  * - `shouldSwallow` is true for `SWALLOW` and `DISCARD`; `redirectTarget` returns the rule's target for `SWALLOW` and `MIXED` and `"None"` otherwise.
  * - A pattern starting with `^` or containing `.*` is compiled as a `RegExp`; any other pattern is a prefix match.
  *
@@ -14,7 +14,7 @@
  *
  * - A throwing `condition` propagates out of `decide`; conditions are trusted. The generated ruleset carries no conditions, so parameter-aware conditions only apply to rules loaded through `load`.
  * - An invalid regular expression skips that rule silently.
- * - `loadDefaults()` trusts the generated SurfaceDescriptor policy rows to carry every built-in family; a missing provider row means that family passes through.
+ * - `loadDefaults()` trusts the generated SurfaceDescriptor Notice rows to carry every built-in family; a missing provider row means that family passes through.
  */
 
 import { SurfaceDescriptorRows } from "../Transport/Generated/SurfaceDescriptor.js";
