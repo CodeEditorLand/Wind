@@ -14,17 +14,22 @@
  *   `RoutePresets`; Wind's extras (`release-server`, `release-sidecar`,
  *   `release-minimal`) are preserved, never discarded.
  * - `overlays cover Common Domain/Route and the overlay files`: every overlay
- *   row in Common's `Domain/Route/Overlays.rs` (17, re-exported by Mountain)
- *   and every `.env.Land.*` file in `Land` (excluding `.Sample`) exists in
- *   Wind's `Overlays`; every overlay that implies a preset (`Some(preset)`)
- *   resolves to a Wind `RoutePresets` entry; Wind's `Production.*` sibling
- *   overlays are preserved.
+ *   row in Common's `Domain/Route/Overlays.rs` (17 typed `Overlay` rows with
+ *   `Flavor`/`ProductFlavor`/`Tiers` deltas) and every `.env.Land.*` file in
+ *   `Land` (excluding `.Sample`) exists in Wind's `Overlays` with the identical
+ *   `Flavor`/`ProductFlavor`/`Tiers` delta; every overlay that implies a preset
+ *   (`Some(preset)`) resolves to a Wind `RoutePresets` entry; Wind's
+ *   `Production.*` sibling overlays are preserved.
  * - `the 23 Common preset shapes match Wind RoutePresets`: for each `PRESETS`
  *   row in Common's `Domain/Route/Presets.rs` (23, re-exported by Mountain),
  *   `RoutePresets[name]` has the identical
  *   `Shell`/`Workbench`/`ExtensionHost`/`Transport`/`Compile`, resolves
  *   through `ResolveRoute` and passes `ValidateRoute`; Wind's extras
  *   `Legacy` and `Offline` are preserved.
+ * - `the 43 Common route rows match Wind RouteCatalog`: every numbered
+ *   `Descriptor` row in Common's `Domain/Route/Routes.rs` (45 rows: `R1`-`R43`
+ *   plus the two `R24` variants) matches Wind's generated `RouteCatalog`
+ *   `Shape`, `Axes` and `Status`; the two variant rows are not catalog entries.
  * - `transport vocabulary and validation mirror Mountain Route`: reads
  *   Mountain `Route/Dimension/Transport/As_Str.rs` and
  *   `Route/Resolution/Validate.rs` for the transport spellings Wind mirrors
@@ -42,13 +47,14 @@
  * ## Limits
  *
  * - Reads the repository tree and the built `Target/Configuration` modules; it
- *   does not regenerate any route table.
+ *   does not regenerate any route table (Maintain Codegen Route renders Wind's
+ *   `RoutePresets`/`RouteCatalog`/`Profiles`/`ProfileRoutes`/`Overlays` from
+ *   `Common::Domain::Route`).
  * - Does not read the retired generated `Route.rs` table
  *   combination grid or the deleted `Water/Target/Routes.json` ledger;
- *   `Common::Domain::Route` presets/profiles/overlays and Mountain
+ *   `Common::Domain::Route` routes/presets/profiles/overlays and Mountain
  *   `Route/Resolution/Validate.rs` are the route owners, and the `R1`-`R43`
- *   catalog stays Wind's own `RouteCatalog` (gated by
- *   `Test/RouteFamilies.test.ts`).
+ *   catalog is Wind's generated `RouteCatalog` projection.
  */
 
 import fs from "node:fs";
@@ -146,6 +152,162 @@ function Table(Source: string, Name: string): string[][] {
 
 	return Entries.map((Entry) =>
 		Array.from(Entry.matchAll(/"([^"]*)"/g)).map((Match) => Match[1]!),
+	);
+}
+
+type CommonOverlay = {
+	readonly Name: string;
+
+	readonly Preset: string | undefined;
+
+	readonly Flavor: readonly string[];
+
+	readonly ProductFlavor: string;
+
+	readonly Tiers: Readonly<Record<string, string>>;
+};
+
+function OverlayRows(Source: string): CommonOverlay[] {
+	const At = Source.indexOf("pub const Const");
+
+	expect(At, "table Const").toBeGreaterThanOrEqual(0);
+
+	const Start = Source.indexOf("= [", At) + 3;
+
+	let Depth = 1;
+
+	let End = Start + 1;
+
+	while (End < Source.length && Depth > 0) {
+		if (Source[End] === "[") Depth += 1;
+
+		if (Source[End] === "]") Depth -= 1;
+
+		End += 1;
+	}
+
+	const Body = Source.slice(Start, End - 1);
+
+	return Array.from(Body.matchAll(/Overlay\s*\{([\s\S]*?)\}\s*,/g)).map(
+		(Match) => {
+			const Row = Match[1]!;
+
+			const Text = (Name: string) =>
+				Row.match(new RegExp(`${Name}:\\s*"([^"]*)"`))?.[1] ?? "";
+
+			const List = (Name: string) =>
+				Row.match(new RegExp(`${Name}:\\s*&\\[([^\\]]*)\\]`))?.[1] ??
+				"";
+
+			const Tiers: Record<string, string> = {};
+
+			for (const Pair of List("Tiers").matchAll(
+				/\(\s*"([^"]*)"\s*,\s*"([^"]*)"\s*\)/g,
+			)) {
+				Tiers[Pair[1]!] = Pair[2]!;
+			}
+
+			return {
+				Flavor: Array.from(List("Flavor").matchAll(/"([^"]*)"/g)).map(
+					(Each) => Each[1]!,
+				),
+
+				Name: Text("Name"),
+
+				Preset: Row.match(/Preset:\s*Some\("([^"]*)"\)/)?.[1],
+
+				ProductFlavor: Text("ProductFlavor"),
+
+				Tiers,
+			};
+		},
+	);
+}
+
+type CommonRoute = {
+	readonly ID: string;
+
+	readonly Shell: string;
+
+	readonly Workbench: string;
+
+	readonly ExtensionHost: string;
+
+	readonly Transport: string;
+
+	readonly Compile: readonly string[];
+
+	readonly Axes: Readonly<Record<string, string | boolean>>;
+
+	readonly Status: string;
+};
+
+function RouteRows(Source: string): CommonRoute[] {
+	const At = Source.indexOf("pub const Const");
+
+	expect(At, "table Const").toBeGreaterThanOrEqual(0);
+
+	const Start = Source.indexOf("= [", At) + 3;
+
+	let Depth = 1;
+
+	let End = Start + 1;
+
+	while (End < Source.length && Depth > 0) {
+		if (Source[End] === "[") Depth += 1;
+
+		if (Source[End] === "]") Depth -= 1;
+
+		End += 1;
+	}
+
+	const Body = Source.slice(Start, End - 1);
+
+	return Array.from(Body.matchAll(/Descriptor\s*\{([\s\S]*?)\n\t\},/g)).map(
+		(Match) => {
+			const Row = Match[1]!;
+
+			const Text = (Name: string) =>
+				Row.match(new RegExp(`${Name}:\\s*"([^"]*)"`))?.[1] ?? "";
+
+			const Compile = Row.match(/Compile:\s*&\[([^\]]*)\]/)?.[1] ?? "";
+
+			const Axes: Record<string, string | boolean> = {};
+
+			const AxesBody = Row.match(/Axes:\s*(?:Axes\s*)?\{([^}]*)\}/)?.[1];
+
+			if (AxesBody) {
+				for (const Key of ["Hosts", "Windows", "Workspace"]) {
+					const Value = AxesBody.match(
+						new RegExp(`${Key}:\\s*"([^"]*)"`),
+					)?.[1];
+
+					if (Value) Axes[Key] = Value;
+				}
+
+				if (/Offline:\s*true/.test(AxesBody)) Axes["Offline"] = true;
+			}
+
+			return {
+				Axes,
+
+				Compile: Array.from(Compile.matchAll(/"([^"]*)"/g)).map(
+					(Each) => Each[1]!,
+				),
+
+				ExtensionHost: Text("ExtensionHost"),
+
+				ID: Text("ID"),
+
+				Shell: Text("Shell"),
+
+				Status: Text("Status"),
+
+				Transport: Text("Transport"),
+
+				Workbench: Text("Workbench"),
+			};
+		},
 	);
 }
 
@@ -253,10 +415,8 @@ describe("Wind Route parity", () => {
 	});
 
 	it("overlays cover Common Domain/Route and the overlay files", () => {
-		const CommonOverlays = Table(
+		const CommonOverlays = OverlayRows(
 			fs.readFileSync(CommonRouteTable("Overlays"), "utf8"),
-
-			"Const",
 		);
 
 		const DiskNames = fs
@@ -273,14 +433,28 @@ describe("Wind Route parity", () => {
 			CommonOverlays.length,
 		);
 
-		for (const [Name, Preset] of CommonOverlays) {
-			expect(Overlays[Name!], `overlay ${Name}`).toBeDefined();
+		for (const Row of CommonOverlays) {
+			const Wind = Overlays[Row.Name];
 
-			if (Preset !== undefined) {
+			expect(Wind, `overlay ${Row.Name}`).toBeDefined();
+
+			expect(Wind?.Flavor, `overlay ${Row.Name} Flavor`).toEqual(Row.Flavor);
+
+			expect(
+				Wind?.ProductFlavor ?? "",
+
+				`overlay ${Row.Name} ProductFlavor`,
+			).toBe(Row.ProductFlavor);
+
+			expect(Wind?.Tiers ?? {}, `overlay ${Row.Name} Tiers`).toEqual(
+				Row.Tiers,
+			);
+
+			if (Row.Preset !== undefined) {
 				expect(
-					RoutePresets[Preset],
+					RoutePresets[Row.Preset],
 
-					`overlay ${Name} preset ${Preset}`,
+					`overlay ${Row.Name} preset ${Row.Preset}`,
 				).toBeDefined();
 			}
 		}
@@ -357,6 +531,32 @@ describe("Wind Route parity", () => {
 		}
 
 		expect(RoutePresets["Offline"]?.Axes?.Offline).toBe(true);
+	});
+
+	it("the 43 Common route rows match Wind RouteCatalog", () => {
+		const CommonRoutes = RouteRows(
+			fs.readFileSync(CommonRouteTable("Routes"), "utf8"),
+		);
+
+		expect(CommonRoutes.length, "Common ROUTES").toBe(45);
+
+		const Numbered = CommonRoutes.filter((Row) => !Row.ID.includes("-"));
+
+		expect(Numbered.length, "Common numbered routes").toBe(43);
+
+		expect(Object.keys(RouteCatalog).sort(), "catalog ids").toEqual(
+			Numbered.map((Row) => Row.ID).sort(),
+		);
+
+		for (const Row of Numbered) {
+			const Entry = RouteCatalog[Row.ID]!;
+
+			expect(ShapeOf(Entry.Shape), Row.ID).toEqual(ShapeOf(Row));
+
+			expect(Entry.Axes ?? {}, `${Row.ID} axes`).toEqual(Row.Axes);
+
+			expect(Entry.Status, `${Row.ID} status`).toBe(Row.Status);
+		}
 	});
 
 	it("transport vocabulary and validation mirror Mountain Route", () => {

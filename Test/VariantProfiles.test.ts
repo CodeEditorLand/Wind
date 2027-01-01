@@ -64,7 +64,7 @@ afterEach(() => {
 	vi.resetModules();
 });
 
-const Profiles = [
+const NamedProfiles = [
 	["debug-server", "R2"],
 
 	["debug-static", "R4"],
@@ -158,7 +158,7 @@ describe("Wind non-debug-mountain profile variants", () => {
 			Object.keys(Profiles).sort(),
 		);
 
-		for (const [Profile, Route] of [...Profiles, ...Siblings]) {
+		for (const [Profile, Route] of [...NamedProfiles, ...Siblings]) {
 			expect(ProfileRoutes[Profile], Profile).toBe(Route);
 
 			const Resolved = ResolveProfile(Profile);
@@ -306,7 +306,7 @@ describe("Wind non-debug-mountain profile variants", () => {
 	});
 
 	it("profile tiers follow the route when not overridden", () => {
-		for (const [Profile, Route] of Profiles) {
+		for (const [Profile, Route] of NamedProfiles) {
 			const Resolved = ResolveProfile(Profile);
 
 			const NoExtensionHost = Route === "R4" || Route === "R31";
