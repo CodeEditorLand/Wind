@@ -19,7 +19,7 @@ export default interface Interface {
 
 	password?: boolean;
 
-	/** `InputBox::Struct` serializes the flag as `isPassword`. */
+	/** `InputBox::DTOInputBoxRowType` serializes the flag as `isPassword`. */
 	isPassword?: boolean;
 
 	/** Selection range of the prefilled value (`[start, end]`). */

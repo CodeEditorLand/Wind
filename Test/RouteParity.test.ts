@@ -596,23 +596,23 @@ describe("Wind Route parity", () => {
 		}
 
 		for (const Field of [
-			"Workbench::Enum::Enum::Server",
+			"Workbench::Enum::DimensionWorkbench::Server",
 
-			"Workbench::Enum::Enum::RemoteWeb",
+			"Workbench::Enum::DimensionWorkbench::RemoteWeb",
 
-			"Workbench::Enum::Enum::None",
+			"Workbench::Enum::DimensionWorkbench::None",
 
-			"Shell::Enum::Enum::Electron",
+			"Shell::Enum::DimensionShell::Electron",
 
-			"Transport::Enum::Enum::ServerWS",
+			"Transport::Enum::DimensionTransportEnum::ServerWS",
 
-			"Transport::Enum::Enum::TauriEvents",
+			"Transport::Enum::DimensionTransportEnum::TauriEvents",
 
-			"Transport::Enum::Enum::VinegRPCWeb",
+			"Transport::Enum::DimensionTransportEnum::VinegRPCWeb",
 
-			"Transport::Enum::Enum::WebSocketDirect",
+			"Transport::Enum::DimensionTransportEnum::WebSocketDirect",
 
-			"Transport::Enum::Enum::ElectronIPC",
+			"Transport::Enum::DimensionTransportEnum::ElectronIPC",
 		]) {
 			expect(Validate, Field).toContain(Field);
 		}

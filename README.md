@@ -797,7 +797,7 @@ build-time `__LandTier_Shim__` define, then `Route.Tiers["Shim"]`, then `None`.
 TierIPC=Mountain        # Mountain (default) | NodeDeferred | Node
 TierTerminal=Node
 TierTasks=Node          # Tasks defaults to Node
-TierAuth=Mountain        # Auth defaults to Mountain (native Authentication::Trait)
+TierAuth=Mountain        # Auth defaults to Mountain (native Authentication::ContractAuthentication)
 TierWebSocket=Disabled  # Disabled (default) | Mountain | Mist
 TierExtensionHost=Process
 TierShim=None           # None (default) | Proxy | Replace | Own | Preempt

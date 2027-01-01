@@ -13,7 +13,7 @@
  *   the `ResolveRoute({ Flavor: "RustOnly" })` tiers equal the file's value;
  *   `Tasks` is `Mountain` (the generated Tier table defaults it to `Node`,
  *   which would route it to Cocoon); `Auth` defaults to `Mountain` and is
- *   served natively by Mountain's `Authentication::Trait`.
+ *   served natively by Mountain's `Authentication::ContractAuthentication`.
  * - `RustOnly route dispatches tasks and auth to MountainIPCInvoke, never
  *   cocoon:request`: with the environment selecting `Flavor=RustOnly`, `tasks`
  *   and `auth` (and `search`) calls reach Mountain's `tasks:*`/`auth:*`/
@@ -274,7 +274,7 @@ describe("Wind flavor overlay tier routing", () => {
 		).resolves.toBe("mountain-result");
 
 		// Auth stays on Mountain in NodeFirst: Mountain serves `auth:*`
-		// natively through Authentication::Trait and Cocoon has no auth route.
+		// natively through Authentication::ContractAuthentication and Cocoon has no auth route.
 		await expect(
 			Service.getChannel("auth").call("getSessions", []),
 		).resolves.toBe("mountain-result");
