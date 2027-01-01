@@ -2,14 +2,14 @@
 
 [`Wind`][Wind] 🍃 is our UI service layer - the Effect-TS-driven
 re-implementation of VS Code's workbench services that bridges the renderer to
-[Mountain][Mountain] ⛰️ through Tauri IPC. This file records what we built in
+[`Mountain`][Mountain] ⛰️ through Tauri IPC. This file records what we built in
 our voice, version by version. Format adapted from
 [Keep a Changelog](https://keepachangelog.com/).
 
 ## [v2.1] - Full Workbench Lift, Tauri IPC Bridge
 
 We finalised the substrate that lets the workbench talk to
-[Mountain][Mountain] ⛰️ through our Tauri IPC instead of Electron's. By the end
+[`Mountain`][Mountain] ⛰️ through our Tauri IPC instead of Electron's. By the end
 of this cycle we had 24 channel routes wired, 5 streaming subscriptions, and a
 clean preload + bootstrap that brings the editor up against a live
 [`Cocoon`][Cocoon] 🦋.
@@ -37,13 +37,13 @@ clean preload + bootstrap that brings the editor up against a live
       bootstrap doesn't crash on a missing handler.
 - **MessageChannel for extension-host IPC** in `Preload.ts` (~+58 lines): init
   data → Initialized byte (`[1]`) → Ready byte (`[2]`) after 50 ms.
-- **Extension-host protocol message forwarding to [Mountain][Mountain] ⛰️**
+- **Extension-host protocol message forwarding to [`Mountain`][Mountain] ⛰️**
   (~+85 lines).
 - **`ResolveConfiguration`**: ~+111 lines covering `INativeWindowConfiguration`,
   profiles, `colorScheme`, `accessibilitySupport`; ~+94 lines for
-  [Mountain][Mountain] ⛰️ path resolution via RPC.
+  [`Mountain`][Mountain] ⛰️ path resolution via RPC.
 - **`Source/Function/DevLog.ts`** (~72 lines) - fire-and-forget dev logging with
-  short-mode formatting, mirrored to [Mountain][Mountain] ⛰️ so renderer-side
+  short-mode formatting, mirrored to [`Mountain`][Mountain] ⛰️ so renderer-side
   logs land in the same trace stream.
 
 ### Changed

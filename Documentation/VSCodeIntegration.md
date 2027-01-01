@@ -68,7 +68,7 @@ pnpm run prepublishOnly
 This builds the `Variant` shell that consumes [`Wind`][Wind] 🍃's `Target/`
 output.
 
-### 3. Build [Mountain][Mountain] ⛰️ (Tauri Backend)
+### 3. Build [`Mountain`][Mountain] ⛰️ (Tauri Backend)
 
 ```bash
 cd Element/Mountain
@@ -124,7 +124,7 @@ The configuration includes VSCode-specific CSP directives:
 }
 ```
 
-## Required [Mountain][Mountain] ⛰️ Backend Commands
+## Required [`Mountain`][Mountain] ⛰️ Backend Commands
 
 The following Tauri commands must be implemented in the Rust backend:
 
@@ -252,8 +252,8 @@ window.vscode;
 ###&#x2001;⚠️ DEPRECATED
 
 1. **Complete Service Layer Integration**
-    - Connect remaining channel routes to [Mountain][Mountain] ⛰️ handlers
-    - Mirror [`Wind`][Wind] 🍃's route → tier map in [Mountain][Mountain] ⛰️'s
+    - Connect remaining channel routes to [`Mountain`][Mountain] ⛰️ handlers
+    - Mirror [`Wind`][Wind] 🍃's route → tier map in [`Mountain`][Mountain] ⛰️'s
       `WindServiceHandlers`
 
 2. **Implement Rust Backend Commands**
@@ -293,7 +293,7 @@ window.vscode;
 **Solutions**:
 
 1. Implement `mountain_get_workbench_configuration` in Rust
-2. Check console for [Mountain][Mountain] ⛰️ connection errors
+2. Check console for [`Mountain`][Mountain] ⛰️ connection errors
 3. Verify IPC communication is working
 4. Check network requests in devtools
 
@@ -325,10 +325,10 @@ window.vscode;
 3. **Test Tauri Integration**: Run `Maintain Build` and check console logs
 
 4. **Implement Backend Commands**: Add the required Rust commands in
-   [Mountain][Mountain] ⛰️
+   [`Mountain`][Mountain] ⛰️
 
 5. **Connect Routes**: Mirror [`Wind`][Wind] 🍃's route → tier map in
-   [Mountain][Mountain] ⛰️'s `WindServiceHandlers`
+   [`Mountain`][Mountain] ⛰️'s `WindServiceHandlers`
 
 ## Resources
 

@@ -76,7 +76,7 @@ map, and [DeepDive.md][DeepDive.md] for component-level detail.
   loopback endpoint, token, optional TLS) with a bounded `OpenStream` outbound
   queue and HTTP/2 drain backpressure.
 - `ServerWebSocketClient` speaks `ServerWS` over the vanilla IPC net wire.
-  `MistWebSocketTransport` speaks WebSocket RPC to [Mist][Mist] 🌫️ with a 5 s
+  `MistWebSocketTransport` speaks WebSocket RPC to [`Mist`][Mist] 🌫️ with a 5 s
   default / 15 s ceiling deadline, 100 ms to 5 s backoff and a 30 s dead
   threshold.
 - **Workbench services.** `Source/FileSystem/` implements the Mountain-backed
@@ -131,7 +131,7 @@ map, and [DeepDive.md][DeepDive.md] for component-level detail.
 | `Source/Service/TauriChannelClient.ts`                                     | R5 `MountainChannelFrame` binary IPC renderer                                                                                                                    |
 | `Source/Service/gRPCChannelClient.ts`                                      | `Vine.RendererService` gRPC renderer (`NativeH2` / `ConnectWeb`)                                                                                                 |
 | `Source/Service/ServerWebSocketClient.ts`                                  | `ServerWS` renderer over the vanilla IPC net wire                                                                                                                |
-| `Source/Service/MistWebSocketTransport.ts`                                 | [Mist][Mist] 🌫️ WebSocket RPC transport                                                                                                                          |
+| `Source/Service/MistWebSocketTransport.ts`                                 | [`Mist`][Mist] 🌫️ WebSocket RPC transport                                                                                                                          |
 | `Source/Service/Correlation.ts`                                            | `correlationID` minting, cancel envelope, `CancelledError`                                                                                                       |
 | `Source/Service/RendererRegistry.ts`                                       | Per-window and per-host renderer instances                                                                                                                       |
 | `Source/Service/OfflineCache.ts`                                           | `__INCREMENT__` cache naming and service-worker registration                                                                                                     |
@@ -191,7 +191,7 @@ the transport codec, the bridge tile registry and the export dialect.
   vanilla `IPCClient` and `VSBuffer` for the R5 renderer.
 - **The extension host.** [`Cocoon`][Cocoon] 🦋 hosts the vanilla `VS Code`
   extension host; [`Wind`][Wind] 🍃 reaches it through
-  [`Mountain`][Mountain] ⛰️'s `cocoon:request` relay or the [Mist][Mist] 🌫️
+  [`Mountain`][Mountain] ⛰️'s `cocoon:request` relay or the [`Mist`][Mist] 🌫️
   WebSocket.
 - **The native backend and gRPC server.** [`Mountain`][Mountain] ⛰️ answers
   `MountainIPCInvoke` / `MountainChannelFrame` and hosts the [`Vine`][Vine] 🌿

@@ -5,9 +5,9 @@ Mountain-backed file system provider for VSCode browser workbench.
 ## Overview
 
 This service enables the VSCode browser workbench to access the file system
-through [Mountain][Mountain] ⛰️'s Tauri IPC handlers. It implements a
+through [`Mountain`][Mountain] ⛰️'s Tauri IPC handlers. It implements a
 VSCode-like `IFileSystemProvider` interface that communicates with
-[Mountain][Mountain] ⛰️'s file system operations.
+[`Mountain`][Mountain] ⛰️'s file system operations.
 
 ## Architecture
 
@@ -34,17 +34,17 @@ Native File System
 - **Error Handling**: Comprehensive error types for different failure modes
 - **File Watching**: The provider registers `file:watch` and disposes it through
   `file:unwatch`; `FileSystemProvider.watch(uri, options)` exposes the same
-  disposable on the service interface; [Mountain][Mountain] ⛰️ emits changes as
+  disposable on the service interface; [`Mountain`][Mountain] ⛰️ emits changes as
   `sky://vfs/fileChange`
 - **Plain Async API**: File operations return plain `Promise`s and throw typed
   `FileSystemProviderError` subclasses
 
-## [Mountain][Mountain] ⛰️ IPC Commands
+## [`Mountain`][Mountain] ⛰️ IPC Commands
 
-The service invokes these [Mountain][Mountain] ⛰️ IPC commands. Channel names
+The service invokes these [`Mountain`][Mountain] ⛰️ IPC commands. Channel names
 come from `Element/Common/Configuration/Source/Workbench/IPC/Channel.rs`,
 mirrored by `Element/Wind/Source/IPC/Channel.Table.ts` (re-exported by
-`Channel.ts`). [Mountain][Mountain] ⛰️ handles them under
+`Channel.ts`). [`Mountain`][Mountain] ⛰️ handles them under
 `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Native/FileSystem/`.
 
 | Command                 | Description                          | Parameters                                                            |
@@ -211,7 +211,7 @@ workbench then uses the provider for file operations.
 
 ## Verification Checklist
 
-- [x] Read files from [Mountain][Mountain] ⛰️ via Tauri IPC
+- [x] Read files from [`Mountain`][Mountain] ⛰️ via Tauri IPC
 - [x] List directory contents
 - [x] Handle errors gracefully
 - [x] Convert URIs to paths correctly
