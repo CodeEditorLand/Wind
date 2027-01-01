@@ -22,6 +22,7 @@
  * - Opt-in `--disable-extensions` translation: when the host `userEnv` carries a truthy `DisableExtensions` (case-insensitive key match for Windows hosts), the resolved configuration carries top-level `"disable-extensions": true` for `NativeWorkbenchEnvironmentService`, which makes the workbench disable every non-builtin extension for this launch. When unset the key is omitted.
  * - Per-extension launch flags: when the host `userEnv` carries a non-empty `DisableExtension` or `EnableProposedAPI` (comma-separated extension ids projected by Mountain from the CLI `--DisableExtension` / `--EnableProposedAPI` launch flags), the resolved configuration carries top-level `"disable-extension": string[]` / `"enable-proposed-api": string[]`, which `NativeWorkbenchEnvironmentService` reads as the `disableExtensions` list and `extensionEnabledProposedApi` grants for this launch. Both keys are omitted when unset.
  * - Per-extension launch grants: when `MountainGetWorkbenchConfiguration` reports non-empty `disable-extension` / `enable-proposed-api` string arrays (projected from Mountain's CLI `--DisableExtension` / `--EnableProposedAPI` launch flags), the resolved configuration carries the same top-level arrays, which `NativeWorkbenchEnvironmentService` reads as the `disableExtensions` list and `extensionEnabledProposedApi` grants for this launch. Both keys are omitted when unset.
+ * - Extension development and test launch args: when `MountainGetWorkbenchConfiguration` reports `extensionDevelopmentPath` (string array) or `extensionTestsPath` (string) from Mountain's CLI `--extensionDevelopmentPath` / `--ExtensionTestsPath` flags, the resolved configuration carries the same top-level keys, which `AbstractNativeEnvironmentService` reads as argv (`args.extensionDevelopmentPath` / `args.extensionTestsPath` -> `isExtensionDevelopment`, `extensionDevelopmentLocationURI`, `extensionTestsLocationURI`). That is what makes the stock workbench run the extension test runner (`_handleExtensionTests` -> `$extensionTestsExecute`) and exit through `nativeHost:exit` with the runner's exit code. Both keys are omitted when unset.
  * - Returns an object cast to `ISandboxConfiguration & Record<string, unknown>` including the extra fields read by `DesktopMain` (`workspace`, `product`, `profiles`, `userEnv`, etc.).
  *
  * ## Limits
@@ -535,6 +536,10 @@ export default async (
 
 		enableProposedApi?: string[];
 
+		extensionDevelopmentPath?: string[];
+
+		extensionTestsPath?: string;
+
 		nls?: { language: string; messages: string[] };
 	} = {};
 
@@ -610,6 +615,22 @@ export default async (
 
 					if (Entries.length > 0)
 						HostProcess.enableProposedApi = Entries;
+				}
+
+				if (Array.isArray(Raw["extensionDevelopmentPath"])) {
+					const Entries = (
+						Raw["extensionDevelopmentPath"] as unknown[]
+					).filter((Each): Each is string => typeof Each === "string");
+
+					if (Entries.length > 0)
+						HostProcess.extensionDevelopmentPath = Entries;
+				}
+
+				if (
+					typeof Raw["extensionTestsPath"] === "string" &&
+					Raw["extensionTestsPath"].length > 0
+				) {
+					HostProcess.extensionTestsPath = Raw["extensionTestsPath"];
 				}
 
 				if (typeof Raw["accessibilitySupport"] === "boolean") {
@@ -887,6 +908,17 @@ export default async (
 
 	const EnableProposedAPIList = HostProcess.enableProposedApi ?? [];
 
+	// Extension development/test launch args: the host reports
+	// `--extensionDevelopmentPath` as a one-element array (upstream
+	// `NativeParsedArgs.extensionDevelopmentPath` is `string[]`) and
+	// `--ExtensionTestsPath` as a string. The native workbench environment
+	// service reads them as argv, so the stock workbench marks the window as
+	// extension development and launches the extension test runner.
+	const ExtensionDevelopmentPathList =
+		HostProcess.extensionDevelopmentPath ?? [];
+
+	const ExtensionTestsPathValue = HostProcess.extensionTestsPath;
+
 	const IsWindowsHost =
 		(HostProcess.platform ?? DetectPlatform()) === "win32";
 
@@ -969,6 +1001,14 @@ export default async (
 
 		...(EnableProposedAPIList.length > 0
 			? { "enable-proposed-api": EnableProposedAPIList }
+			: {}),
+
+		...(ExtensionDevelopmentPathList.length > 0
+			? { extensionDevelopmentPath: ExtensionDevelopmentPathList }
+			: {}),
+
+		...(ExtensionTestsPathValue
+			? { extensionTestsPath: ExtensionTestsPathValue }
 			: {}),
 
 		filesToDiff: undefined,
