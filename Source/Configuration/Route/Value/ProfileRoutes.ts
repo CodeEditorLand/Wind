@@ -42,7 +42,6 @@ export const ProfileRouteRows: readonly RouteRow[] = [
 	CreateRouteRow("ProfileRoute:release", { Profile: "release", RouteID: "R3" }, { Context: { Profile: "release", Scope: "ProfileRoute", Session: "", Variant: "", Window: "" }, Origin: RouteOrigin }),
 	CreateRouteRow("ProfileRoute:web-browser", { Profile: "web-browser", RouteID: "R1" }, { Context: { Profile: "web-browser", Scope: "ProfileRoute", Session: "", Variant: "", Window: "" }, Origin: RouteOrigin }),
 	CreateRouteRow("ProfileRoute:oxc-bundle", { Profile: "oxc-bundle", RouteID: "R14" }, { Context: { Profile: "oxc-bundle", Scope: "ProfileRoute", Session: "", Variant: "", Window: "" }, Origin: RouteOrigin }),
-	CreateRouteRow("ProfileRoute:swc-bundle", { Profile: "swc-bundle", RouteID: "R14" }, { Context: { Profile: "swc-bundle", Scope: "ProfileRoute", Session: "", Variant: "", Window: "" }, Origin: RouteOrigin }),
 	CreateRouteRow("ProfileRoute:debug-bundled", { Profile: "debug-bundled", RouteID: "R14" }, { Context: { Profile: "debug-bundled", Scope: "ProfileRoute", Session: "", Variant: "", Window: "" }, Origin: RouteOrigin }),
 	CreateRouteRow("ProfileRoute:debug-embedded", { Profile: "debug-embedded", RouteID: "R30" }, { Context: { Profile: "debug-embedded", Scope: "ProfileRoute", Session: "", Variant: "", Window: "" }, Origin: RouteOrigin }),
 	CreateRouteRow("ProfileRoute:debug-headless", { Profile: "debug-headless", RouteID: "R33" }, { Context: { Profile: "debug-headless", Scope: "ProfileRoute", Session: "", Variant: "", Window: "" }, Origin: RouteOrigin }),
