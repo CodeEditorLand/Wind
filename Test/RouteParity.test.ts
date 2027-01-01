@@ -487,6 +487,7 @@ describe("Wind Route parity", () => {
 	it("the 23 Common preset shapes match Wind RoutePresets", () => {
 		expect(
 			Object.keys(ShellVariants).length,
+
 			"canonical shell variants",
 		).toBe(10);
 
@@ -870,6 +871,7 @@ describe("Wind Route parity", () => {
 		for (const ID of Object.keys(RouteCatalog)) {
 			expect(
 				ShapeOf(BuiltCatalog.RouteCatalog[ID]!.Body.Shape),
+
 				ID,
 			).toEqual(ShapeOf(RouteCatalog[ID]!.Body.Shape));
 		}

@@ -70,6 +70,7 @@ const InvokeTauri = async (
 /** Unwrap a single object argument for a `UnwrapSingleObject` row; every other shape passes the array. */
 const UnwrapArgument = (
 	Row: ServiceRedirectRow,
+
 	Params: unknown[],
 ): unknown => {
 	if (

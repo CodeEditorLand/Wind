@@ -34,8 +34,8 @@ Native File System
 - **Error Handling**: Comprehensive error types for different failure modes
 - **File Watching**: The provider registers `file:watch` and disposes it through
   `file:unwatch`; `FileSystemProvider.watch(uri, options)` exposes the same
-  disposable on the service interface; [`Mountain`][Mountain] ⛰️ emits changes as
-  `sky://vfs/fileChange`
+  disposable on the service interface; [`Mountain`][Mountain] ⛰️ emits changes
+  as `sky://vfs/fileChange`
 - **Plain Async API**: File operations return plain `Promise`s and throw typed
   `FileSystemProviderError` subclasses
 

@@ -153,6 +153,7 @@ describe("Wind non-debug-mountain profile variants", () => {
 	it("ProfileRoutes covers the nine named profiles and their siblings", () => {
 		expect(
 			Object.keys(ProfileRoutes).length,
+
 			"canonical profile route count",
 		).toBe(48);
 

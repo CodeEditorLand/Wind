@@ -125,7 +125,7 @@ graph TB
 | `Preload` → [`Mountain`][Mountain] ⛰️ | Tauri `invoke("MountainIPCInvoke")`                      | Channel calls, configuration fetch                          |
 | [`Mountain`][Mountain] ⛰️ → Workbench | Tauri `emit("sky://...")` + `ChannelEventBridge`         | Configuration, extensions, debug and decoration events      |
 | Service → [`Cocoon`][Cocoon] 🦋       | `cocoon:request` relay (`Node` / `NodeDeferred` tiers)   | Extension-host namespaces and workspace state               |
-| Service → [`Mist`][Mist] 🌫️           | `MistWebSocketTransport` WebSocket                       | `WebSocket` tier calls to the [`Mist`][Mist] peer             |
+| Service → [`Mist`][Mist] 🌫️           | `MistWebSocketTransport` WebSocket                       | `WebSocket` tier calls to the [`Mist`][Mist] peer           |
 | Service → [`Vine`][Vine] 🌿           | `gRPCChannelClient` (`Vine.RendererService`)             | `VinegRPC` and `VinegRPCWeb` renderer routes                |
 | Workbench → [`Mountain`][Mountain] ⛰️ | `TauriChannelClient` (`MountainChannelFrame`)            | R5 vanilla workbench IPC binary framing                     |
 | Workbench → `Node` server             | `ServerWebSocketClient` (`ServerWS`)                     | `ServerWS` routes where the vanilla workbench owns the wire |
@@ -150,7 +150,7 @@ graph TB
 | `Source/Service/TauriChannelClient.ts`                                     | R5 `MountainChannelFrame` binary IPC renderer                                                                                                                    |
 | `Source/Service/gRPCChannelClient.ts`                                      | `Vine.RendererService` gRPC renderer (`NativeH2` / `ConnectWeb`)                                                                                                 |
 | `Source/Service/ServerWebSocketClient.ts`                                  | `ServerWS` renderer over the vanilla IPC net wire                                                                                                                |
-| `Source/Service/MistWebSocketTransport.ts`                                 | [`Mist`][Mist] 🌫️ WebSocket RPC transport                                                                                                                          |
+| `Source/Service/MistWebSocketTransport.ts`                                 | [`Mist`][Mist] 🌫️ WebSocket RPC transport                                                                                                                        |
 | `Source/Service/Correlation.ts`                                            | `correlationID` minting, cancel envelope, `CancelledError`                                                                                                       |
 | `Source/Service/RendererRegistry.ts`                                       | Per-window and per-host renderer instances                                                                                                                       |
 | `Source/Service/OfflineCache.ts`                                           | `__INCREMENT__` cache naming and service-worker registration                                                                                                     |
@@ -278,12 +278,12 @@ caller that is already cancelled sends nothing.
 
 ### Transport Clients 🚦
 
-| Client                    | Selection                                                                    | Wire                                                                                |
-| ------------------------- | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| `TauriMainProcessService` | `TauriIPC` or `TauriChannel` with `Workbench=Sky`, or `TauriEvents`          | `MountainIPCInvoke`, `MountainIPCReceiveMessage`, `sky://` events                   |
-| `TauriChannelClient`      | Vanilla workbench routes (`TauriIPC` or `TauriChannel`, `Workbench != Sky`)  | `MountainChannelFrame` binary framing; vanilla `IPCClient` / `ChannelClient` frames |
-| `gRPCChannelClient`       | `VinegRPC` or `VinegRPCWeb`                                                  | `Vine.RendererService` `/Call`, `/Notify`, `/Cancel`, `/OpenStream`, `/Watch`       |
-| `ServerWebSocketClient`   | `ServerWS` routes                                                            | Vanilla IPC net wire over WebSocket to the Node server                              |
+| Client                    | Selection                                                                      | Wire                                                                                |
+| ------------------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
+| `TauriMainProcessService` | `TauriIPC` or `TauriChannel` with `Workbench=Sky`, or `TauriEvents`            | `MountainIPCInvoke`, `MountainIPCReceiveMessage`, `sky://` events                   |
+| `TauriChannelClient`      | Vanilla workbench routes (`TauriIPC` or `TauriChannel`, `Workbench != Sky`)    | `MountainChannelFrame` binary framing; vanilla `IPCClient` / `ChannelClient` frames |
+| `gRPCChannelClient`       | `VinegRPC` or `VinegRPCWeb`                                                    | `Vine.RendererService` `/Call`, `/Notify`, `/Cancel`, `/OpenStream`, `/Watch`       |
+| `ServerWebSocketClient`   | `ServerWS` routes                                                              | Vanilla IPC net wire over WebSocket to the Node server                              |
 | `MistWebSocketTransport`  | `WebSocket` tier (`TierWebSocket` not `Disabled`, [`Mist`][Mist] 🌫️ available) | `ws://127.0.0.1:<port>/?secret=<secret>` JSON RPC                                   |
 
 - `TauriChannelClient` (`Source/Service/TauriChannelClient.ts`) dynamically

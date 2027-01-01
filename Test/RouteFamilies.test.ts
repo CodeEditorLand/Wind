@@ -503,6 +503,7 @@ describe("Wind R1-R43 route families", () => {
 
 		expect(
 			Object.keys(ProfileRoutes).length,
+
 			"canonical profile route count",
 		).toBe(48);
 

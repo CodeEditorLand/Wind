@@ -334,6 +334,7 @@ export default (Options: gRPCChannelClientOptions = {}): gRPCChannelClient => {
 				} catch (Failure) {
 					TraceMark(
 						"grpc-client",
+
 						`watch-notification:${String(Failure)}`,
 					);
 				}
@@ -541,6 +542,7 @@ export default (Options: gRPCChannelClientOptions = {}): gRPCChannelClient => {
 			} catch (Failure) {
 				TraceMark(
 					"grpc-client",
+
 					`stream-cancel-write:${String(Failure)}`,
 				);
 			}
