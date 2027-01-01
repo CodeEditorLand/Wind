@@ -1,6 +1,10 @@
 /**
  * Default route-aware factory: gRPC routes create a `gRPCChannelClient`; Tauri
- * routes create a `TauriMainProcessService`.
+ * routes create a `TauriMainProcessService`. A route whose
+ * `MainProcessServiceFactory` is `null` (the vanilla workbench owns
+ * `ServerWS`, `WebSocketDirect` or `ElectronIPC`, or the route has no
+ * renderer) has no Wind renderer transport and is refused instead of creating
+ * a fake Tauri service.
  */
 
 import {
@@ -23,6 +27,12 @@ export default (Route: Route = WindRoute): RendererFactory => {
 	return (_Key, _Kind, ID) => {
 		if (Selected === "gRPCChannelClient") {
 			return CreategRPCChannelClient();
+		}
+
+		if (Selected === null) {
+			throw new Error(
+				`RendererRegistry: route ${Route.Route} has no Wind renderer transport (renderer ${SelectTransport(Route).Renderer})`,
+			);
 		}
 
 		return new TauriMainProcessService(

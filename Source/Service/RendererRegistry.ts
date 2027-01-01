@@ -17,6 +17,11 @@
  *   `Windows`/`Workspace`/`Hosts` axes. A headless route (`Plan.Headless`, R33/
  *   R34) has no window renderer: `ForWindow`/`ForHost` throw
  *   `RendererRegistry: headless route has no renderer` instead of creating one.
+ *   A route whose renderer transport is not Wind's (`Plan.MainProcessService ===
+ *   "None"`: `ServerWS`, `WebSocketDirect`, `ElectronIPC`, `None`; the
+ *   vanilla workbench owns its own wire) throws
+ *   `RendererRegistry: route <id> has no Wind renderer transport (renderer
+ *   <name>)` instead of creating a fake Tauri service.
  * - `Create(Key, Kind, ID)` defaults to the route selection through
  *   `SelectTransport(Route)` + `MainProcessServiceFactory`: a `VinegRPC` /
  *   `VinegRPCWeb` route creates one `gRPCChannelClient` per scope key (its

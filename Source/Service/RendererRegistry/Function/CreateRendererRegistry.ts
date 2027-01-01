@@ -43,6 +43,12 @@ export default (
 			throw new Error("RendererRegistry: headless route has no renderer");
 		}
 
+		if (Plan.MainProcessService === "None") {
+			throw new Error(
+				`RendererRegistry: route ${Route.Route} has no Wind renderer transport (renderer ${Plan.Renderer})`,
+			);
+		}
+
 		const Existing = Instances.get(Key);
 
 		if (Existing !== undefined) return Existing;
