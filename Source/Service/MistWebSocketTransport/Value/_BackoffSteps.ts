@@ -1,5 +1,13 @@
-/** Reconnect delays in milliseconds, indexed by attempt count. */
+/**
+ * Reconnect delays in milliseconds, indexed by attempt count.
+ *
+ * Projected from the shared Common transport-policy Mist reconnect base/cap
+ * schedule; the transport's 30 s dead threshold remains explicit in
+ * `_DeadAfterMs`.
+ */
 
-const Value = [100, 200, 400, 1_000, 2_000, 5_000] as const;
+import { MIST_RECONNECT_BACKOFF_STEPS_MILLISECONDS } from "@codeeditorland/common/Generated/TransportPolicy/Constants.js";
+
+const Value = MIST_RECONNECT_BACKOFF_STEPS_MILLISECONDS;
 
 export default Value;

@@ -9,7 +9,7 @@
  * - `IsAvailable()` is true only when the socket is open and the transport has not been declared dead.
  * - `invoke(method, params, TimeoutMs?)` sends `{ id, method, params }` and rejects with `MistTimeoutError` when the reply misses the deadline; the deadline defaults to `DEFAULT_TIMEOUT_MS` (5000 ms), is clamped to `MAX_TIMEOUT_MS` (15000 ms), and an invalid value logs a warning and falls back to the default.
  * - `notify(method, params)` sends `{ id: null, method, params }` and ignores send errors.
- * - A closed socket drains pending calls with an error and reconnects after `_BackoffSteps` delays (100 ms to 5000 ms); after 30 s of failed attempts the transport is marked dead and pending calls are drained.
+ * - A closed socket drains pending calls with an error and reconnects after `_BackoffSteps` delays (the shared Common Mist base/cap schedule, 100 ms to 5000 ms); after 30 s of failed attempts the transport is marked dead and pending calls are drained.
  *
  * ## Limits
  *

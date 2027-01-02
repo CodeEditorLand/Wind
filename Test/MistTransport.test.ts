@@ -16,6 +16,8 @@
  *   `MistWS: not connected` when unavailable.
  * - `notify sends a null-id notification` and is a no-op when unavailable.
  * - `ResetTransport reconnects to the configured target`.
+ * - `_BackoffSteps` composes the generated Common Mist base/cap schedule
+ *   (`[100, 200, 400, 1000, 2000, 5000]`) and `_DeadAfterMs` remains 30 s.
  * - `MUST` fail on any violation; no silent skip.
  *
  * ## Limits
@@ -235,5 +237,25 @@ describe("Mist WebSocket transport", () => {
 		expect(FakeSocket.Instances[1]?.url).toBe(
 			"ws://127.0.0.1:9000/?secret=s3cret",
 		);
+	});
+
+	it("uses the shared Common Mist base/cap reconnect schedule", async () => {
+		const Steps = (
+			await import(
+				"../Source/Service/MistWebSocketTransport/Value/_BackoffSteps.js"
+			)
+		).default;
+
+		const DeadAfterMs = (
+			await import(
+				"../Source/Service/MistWebSocketTransport/Value/_DeadAfterMs.js"
+			)
+		).default;
+
+		expect([...Steps]).toEqual([
+			100, 200, 400, 1_000, 2_000, 5_000,
+		]);
+
+		expect(DeadAfterMs).toBe(30_000);
 	});
 });
