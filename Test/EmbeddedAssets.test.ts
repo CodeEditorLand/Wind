@@ -5,7 +5,7 @@
  *
  * ## Contract
  *
- * - `embedded family routes select the embedded plan`: R30/R31/R39/R43 are
+ * - `embedded family routes select the embedded plan`: R30/R31/R39/R44 are
  *   `RendererPlan(Route).Embedded === true` with `Bridge: "TauriChannelClient"`;
  *   R40 (offline) and R1 (server) are not embedded.
  * - `MUST` fail on any violation; no silent skip.
@@ -23,7 +23,7 @@ import { RendererPlan, ResolveRoute } from "../Source/Configuration/Route.js";
 
 describe("Wind embedded assets", () => {
 	it("embedded family routes select the embedded plan", () => {
-		for (const ID of ["R30", "R31", "R39"]) {
+		for (const ID of ["R30", "R31", "R39", "R44"]) {
 			const Plan = RendererPlan(ResolveRoute({ LandRoute: ID }));
 
 			expect(Plan.Embedded, ID).toBe(true);

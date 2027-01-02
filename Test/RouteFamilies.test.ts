@@ -15,8 +15,8 @@
  * - `remote family selects ServerWS and no Wind renderer` (R12/R20/R28/R38):
  *   `Renderer: "ServerWS"`, `Bridge: "ServerWS"`, `MainProcessService: "None"`,
  *   `Remote: true`, `Headless: false`.
- * - `embedded and minimal family selects the R5 TauriChannelClient` (R30/R31/
- *   R39/R43): `Renderer: "TauriChannel"`, `Bridge: "TauriChannelClient"`,
+ * - `embedded and minimal family selects the TauriChannelClient` (R30/R31/
+ *   R39/R44): `Renderer: "TauriChannel"`, `Bridge: "TauriChannelClient"`,
  *   `Embedded: true`.
  * - `headless family has no window` (R33/R34): `Headless: true`,
  *   `Renderer: "ServerWS"`, `Bridge: "ServerWS"`, `MainProcessService: "None"`.
@@ -166,8 +166,8 @@ describe("Wind R1-R50 route families", () => {
 		}
 	});
 
-	it("embedded and minimal family selects the R5 TauriChannelClient", () => {
-		for (const ID of ["R30", "R31", "R39"]) {
+	it("embedded and minimal family selects the TauriChannelClient", () => {
+		for (const ID of ["R30", "R31", "R39", "R44"]) {
 			const Plan = RendererPlan(RouteOf(ID));
 
 			expect(Plan.Renderer, ID).toBe("TauriChannel");

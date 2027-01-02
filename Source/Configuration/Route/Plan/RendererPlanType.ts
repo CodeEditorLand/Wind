@@ -28,7 +28,7 @@ export default interface Interface {
 	/** `true` when the route has no window/renderer (Shell Node: R33/R34 headless). */
 	readonly Headless: boolean;
 
-	/** `true` for embedded bundled workbench routes (R30/R31/R39/R43: Tauri + Bundled). */
+	/** `true` for embedded bundled workbench routes (R30/R31/R39/R44: Tauri + Bundled/Embedded). */
 	readonly Embedded: boolean;
 
 	/** `true` for remote workbench routes (R12/R20/R28/R38: Workbench RemoteWeb). */
