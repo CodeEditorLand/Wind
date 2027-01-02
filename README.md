@@ -45,12 +45,12 @@
 `Wind-Bridge` - consumes observed/classified `RouteState` rows and generated
 contracts; never reads `Research/Keys`, driver crates or `Research/` artifacts;
 boundary audited by `Boundary` (`MaintainBoundary` / `ElementBoundary` gates)
-and the local gates `Test/Boundary.test.ts`, `Test/Tiles.test.ts`,
+and the local gates `Test/Tiles.test.ts`,
 `Test/Bridge.test.ts`, `Test/MainProcessService.test.ts`,
 `Test/Preload.test.ts`, `Test/Install.test.ts`, `Test/FileSystem.test.ts`,
 `Test/Workbench.test.ts`, `Test/MistTransport.test.ts`, `Test/Shim.test.ts`,
 `Test/ShimInterceptors.test.ts`, `Test/Types.test.ts`, `Test/Tier.test.ts`,
-`Test/ResolveConfiguration.test.ts`, `Test/Consumers.test.ts`,
+`Test/ResolveConfiguration.test.ts`,
 `Test/Defines.test.ts`, `Test/Route.test.ts`, `Test/RouteTier.test.ts`,
 `Test/RouteFamilies.test.ts`, `Test/RouteParity.test.ts`,
 `Test/VariantProfiles.test.ts`, `Test/TauriChannelClient.test.ts`,
@@ -755,9 +755,8 @@ tsconfig to `tsconfig.check.json`, so the dev-only tracker is live under test
 and dead in the production bundle. `Test/RouteFamilies.test.ts` proves the
 `R1`-`R50` catalog is unique and complete; `Test/RouteParity.test.ts` checks
 Wind's profiles/overlays/presets against the Common `Domain/Route` tables and
-the Mountain `Route/Resolution/Validate.rs` vocabulary; `Test/Boundary.test.ts`
-and `Test/Tiles.test.ts` gate the product-plane boundary and bridge tile
-registry.
+the Mountain `Route/Resolution/Validate.rs` vocabulary; `Test/Tiles.test.ts`
+gates the bridge tile registry.
 
 ### Tier Configuration 📟
 
