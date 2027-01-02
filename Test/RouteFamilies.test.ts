@@ -1,11 +1,11 @@
 /**
- * # Wind/Test/RouteFamilies.test.ts: R1-R43 route catalog and family renderer plans gate.
+ * # Wind/Test/RouteFamilies.test.ts: R1-R50 route catalog and family renderer plans gate.
  *
  * @module Test/RouteFamilies
  *
  * ## Contract
  *
- * - `RouteCatalog preserves every route R1-R43`: ids `R1`..`R43` are all
+ * - `RouteCatalog preserves every route R1-R50`: ids `R1`..`R50` are all
  *   present and unique, each entry has a `Title`, `Status` and `Notes` naming
  *   the Mountain/Rest contract, and each entry's shape validates
  *   (`ValidateRoute` empty with its axes).
@@ -29,7 +29,7 @@
  * - `family presets resolve and validate`: `Embedded`, `Minimal`, `Headless`,
  *   `Worker`, `Offline` presets resolve valid routes.
  * - `non-debug-mountain profiles carry their route surface and tier behavior`:
- *   `debug-server` R2, `debug-static` R4, `debug-ipc` R5, `debug-embedded` R30,
+ *   `debug-server` R2, `debug-static` R4, `debug-ipc` R44, `debug-embedded` R30,
  *   `debug-minimal` R31, `debug-headless` R33, `debug-worker` R10,
  *   `debug-remote` R12 and `debug-electron` R7 resolve their route `Name`,
  *   surface/renderer plan and `ExtensionHost` tier; explicit `LandRoute` and
@@ -59,7 +59,7 @@ import {
 } from "../Source/Configuration/Route.js";
 import { RouteCatalog } from "../Source/Configuration/RouteCatalog.js";
 
-const IDs = Array.from({ length: 43 }, (_, Index) => `R${Index + 1}`);
+const IDs = Array.from({ length: 50 }, (_, Index) => `R${Index + 1}`);
 
 const DefaultAxes = {
 	Hosts: "Single",
@@ -75,8 +75,8 @@ function RouteOf(ID: string) {
 	return ResolveRoute({ LandRoute: ID });
 }
 
-describe("Wind R1-R43 route families", () => {
-	it("RouteCatalog preserves every route R1-R43", () => {
+describe("Wind R1-R50 route families", () => {
+	it("RouteCatalog preserves every route R1-R50", () => {
 		expect(Object.keys(RouteCatalog).sort()).toEqual(IDs.slice().sort());
 
 		const Seen = new Set<string>();
@@ -411,7 +411,7 @@ describe("Wind R1-R43 route families", () => {
 				Profile: "debug-ipc",
 				Remote: false,
 				Renderer: "TauriChannel",
-				Route: "R5",
+				Route: "R44",
 				Shell: "Tauri",
 				Workbench: "Bundled",
 			},
@@ -505,7 +505,7 @@ describe("Wind R1-R43 route families", () => {
 			Object.keys(ProfileRoutes).length,
 
 			"canonical profile route count",
-		).toBe(48);
+		).toBe(47);
 
 		expect(Object.keys(ProfileRoutes).sort(), "ProfileRoutes keys").toEqual(
 			Object.keys(Profiles).sort(),

@@ -1,5 +1,5 @@
 /**
- * # Wind/Source/Configuration/RouteCatalog.ts: the R1-R43 route catalog (Wind's mapping of every route).
+ * # Wind/Source/Configuration/RouteCatalog.ts: the R1-R50 route catalog (Wind's mapping of every route).
  *
  * @module Configuration/RouteCatalog
  *
@@ -9,7 +9,7 @@
  *   rendered by Maintain Codegen Route as canonical `Container<RouteRowKind>`
  *   rows (`NoticeID` + `Body` + typed slots, `RouteCatalogRows`); edit the
  *   Common owner, never the generated table. The flat wire-key codec map
- *   indexes every numbered route id `R1`..`R43` to its row, whose `Body` is
+ *   indexes every numbered route id `R1`..`R50` to its row, whose `Body` is
  *   one `CatalogEntry`: `ID`, `Title`, `Shape` (the
  *   `Shell`/`Workbench`/`ExtensionHost`/`Transport`/`Compile` dimensions),
  *   optional `Axes` (`Windows`/`Workspace`/`Hosts` single/multi, `Offline`),
@@ -22,7 +22,7 @@
  * - `ResolveRoute({ LandRoute: "R30" })` resolves the catalog `Body.Shape`
  *   through the single Route manifest; `CatalogEntry` shapes pass
  *   `ValidateRoute`.
- * - `MUST` keep ids unique and `R1`..`R43` complete; `Test/RouteFamilies.test.ts`
+ * - `MUST` keep ids unique and `R1`..`R50` complete; `Test/RouteFamilies.test.ts`
  *   proves it.
  *
  * ## Limits

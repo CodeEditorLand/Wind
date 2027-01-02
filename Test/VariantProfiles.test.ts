@@ -6,14 +6,15 @@
  * ## Contract
  *
  * - `ProfileRoutes covers the nine named profiles and their siblings`: the
- *   Server R2, Static R4, IPC R5, Electron R7, Worker R10, Remote R12,
+ *   Server R2, Static R4, IPC R44, Electron R7, Worker R10, Remote R12,
  *   Embedded R30, Minimal R31 and Headless R33 profiles plus the
- *   production/release siblings map to their Maintain route ids, and
- *   every mapped profile resolves with that `Name` and `ValidateRoute` empty.
+ *   production/release siblings (`ServerNode` R1, `Sky` R45, `VinegRPC` R47,
+ *   `VinegRPCWeb` R48) map to their Common route ids, and every mapped profile
+ *   resolves with that `Name` and `ValidateRoute` empty.
  * - `profile surfaces select their renderer family`: each profile's
  *   `SelectTransport`/`RendererPlan` reports the route family bridge
  *   (`ServerWS` for R2/R12/R33, `ElectronIPC` for R7, `TauriChannelClient` for
- *   R4/R5/R10/R30/R31), `LegacyEvents: false`, and the expected
+ *   R4/R10/R30/R31/R44), `LegacyEvents: false`, and the expected
  *   `Headless`/`Embedded`/`Remote` flags; a headless profile refuses a window
  *   renderer through `CreateRendererRegistry`.
  * - `profile tiers follow the route when not overridden`: the `ExtensionHost`
@@ -68,7 +69,7 @@ const NamedProfiles = [
 
 	["debug-static", "R4"],
 
-	["debug-ipc", "R5"],
+	["debug-ipc", "R44"],
 
 	["debug-electron", "R7"],
 
@@ -88,9 +89,9 @@ const Siblings = [
 
 	["release-server", "R2"],
 
-	["production-ipc", "R5"],
+	["production-ipc", "R44"],
 
-	["release-ipc", "R5"],
+	["release-ipc", "R44"],
 
 	["debug-electron-bundled", "R7"],
 
@@ -116,21 +117,21 @@ const Siblings = [
 
 	["debug-grove-web", "R18"],
 
-	["debug-server-node", "R33"],
+	["debug-server-node", "R1"],
 
 	["production-grove", "R6"],
 
 	["production-grove-web", "R18"],
 
-	["production-server-node", "R33"],
+	["production-server-node", "R1"],
 
-	["debug-sky", "R25"],
+	["debug-sky", "R45"],
 
-	["production-sky", "R25"],
+	["production-sky", "R45"],
 
-	["debug-vine-grpc", "R3"],
+	["debug-vine-grpc", "R47"],
 
-	["debug-vine-grpc-web", "R3"],
+	["debug-vine-grpc-web", "R48"],
 
 	["oxc-bundle", "R14"],
 

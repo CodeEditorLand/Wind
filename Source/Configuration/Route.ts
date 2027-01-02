@@ -29,10 +29,10 @@
  *   Wind module reads `Tier*` from the environment directly. The
  *   `ExtensionHost` tier follows the resolved route when not set explicitly:
  *   `Disabled` for `ExtensionHost=None`, `Process` otherwise.
- * - `ProfileRoutes` maps every non-debug-mountain build profile row to its
- *   `Body.RouteID` (`R2`/`R4`/`R5`/`R7`/`R10`/`R12`/`R30`/`R31`/`R33`);
- *   `ResolveRoute` uses it for `Name` when a profile is selected without
- *   `LandRoute`.
+ * - `ProfileRoutes` maps every build profile row to its `Body.RouteID` resolved
+ *   from `Common::Domain::Route::Routes::Representative_Of` for the profile's
+ *   preset; `ResolveRoute` uses it for `Name` when a profile is selected
+ *   without `LandRoute`.
  * - `ValidateRoute(Route)` returns errors naming the offending field:
  *   `Workbench=Server` needs `ExtensionHost=ServerNode`, `Transport=ServerWS`
  *   and `Compile` including `Server`; `Transport=ServerWS` needs

@@ -7,7 +7,7 @@
  * ## Contract
  *
  * - `profiles cover Common Domain/Route and land-config`: every profile row
- *   in the Common-owned `Domain/Route/Profiles.rs` (48, re-exported by
+ *   in the Common-owned `Domain/Route/Profiles.rs` (47, re-exported by
  *   Mountain's `Route::Table`) and every profile in
  *   `Land/.vscode/land-config.json` (9) exists in Wind's `Profiles`; every
  *   Common profile's preset target exists in Common `PRESETS` and Wind's
@@ -26,8 +26,8 @@
  *   `Shell`/`Workbench`/`ExtensionHost`/`Transport`/`Compile`, resolves
  *   through `ResolveRoute` and passes `ValidateRoute`; Wind's extras
  *   `Legacy` and `Offline` are preserved.
- * - `the 43 Common route rows match Wind RouteCatalog`: every numbered
- *   `Descriptor` row in Common's `Domain/Route/Routes.rs` (45 rows: `R1`-`R43`
+ * - `the 50 Common route rows match Wind RouteCatalog`: every numbered
+ *   `Descriptor` row in Common's `Domain/Route/Routes.rs` (52 rows: `R1`-`R50`
  *   plus the two `R24` variants) matches Wind's generated `RouteCatalog` rows'
  *   `Body.Shape`, `Body.Axes` and `Body.Status`; the two variant rows are not
  *   catalog entries.
@@ -41,7 +41,7 @@
  *   the mirrored rules (including R17's refused server shape).
  * - `built Target/Configuration Route.js and RouteCatalog.js match the source`:
  *   the tables Sky binds to (`@codeeditorland/wind/Target/Configuration/...`)
- *   export the same `Profiles`/`Overlays`/`RoutePresets` keys and the same 43
+ *   export the same `Profiles`/`Overlays`/`RoutePresets` keys and the same 50
  *   `RouteCatalog` row `Body.Shape` values as the source modules.
  * - `MUST` fail on any violation; no silent skip.
  *
@@ -54,7 +54,7 @@
  * - Does not read the retired generated `Route.rs` table
  *   combination grid or the deleted `Water/Target/Routes.json` ledger;
  *   `Common::Domain::Route` routes/presets/profiles/overlays and Mountain
- *   `Route/Resolution/Validate.rs` are the route owners, and the `R1`-`R43`
+ *   `Route/Resolution/Validate.rs` are the route owners, and the `R1`-`R50`
  *   catalog is Wind's generated `RouteCatalog` projection.
  */
 
@@ -359,7 +359,7 @@ describe("Wind Route parity", () => {
 			).matchAll(/^		"([^"]+)": \{/gm),
 		).map((Match) => Match[1]!);
 
-		expect(CommonProfiles.length, "Common PROFILES").toBe(48);
+		expect(CommonProfiles.length, "Common PROFILES").toBe(47);
 
 		expect(Object.keys(Profiles).length, "Wind Profiles").toBe(
 			CommonProfiles.length,
@@ -542,16 +542,16 @@ describe("Wind Route parity", () => {
 		expect(RoutePresets["Offline"]?.Body.Axes?.Offline).toBe(true);
 	});
 
-	it("the 43 Common route rows match Wind RouteCatalog", () => {
+	it("the 50 Common route rows match Wind RouteCatalog", () => {
 		const CommonRoutes = RouteRows(
 			fs.readFileSync(CommonRouteTable("Routes"), "utf8"),
 		);
 
-		expect(CommonRoutes.length, "Common ROUTES").toBe(45);
+		expect(CommonRoutes.length, "Common ROUTES").toBe(52);
 
 		const Numbered = CommonRoutes.filter((Row) => !Row.ID.includes("-"));
 
-		expect(Numbered.length, "Common numbered routes").toBe(43);
+		expect(Numbered.length, "Common numbered routes").toBe(50);
 
 		expect(Object.keys(RouteCatalog).sort(), "catalog ids").toEqual(
 			Numbered.map((Row) => Row.ID).sort(),
