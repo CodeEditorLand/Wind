@@ -32,7 +32,7 @@ map, and [DeepDive.md][DeepDive.md] for component-level detail.
 | Wire           | `MountainIPCInvoke`, `MountainIPCReceiveMessage`, `MountainChannelFrame`, `Vine.RendererService`, `ServerWS`, [`Mist`][Mist] 🌫️ WebSocket, `sky://` Tauri events |
 | Dependencies   | `@codeeditorland/common`, `@codeeditorland/rest`, `@tauri-apps/api`, `typescript`                                                                                |
 | Consumed by    | [`Sky`][Sky] 🌌 via `@codeeditorland/wind`; [`Mountain`][Mountain] ⛰️ serves the routed channel prefixes and the `cocoon:request` relay                          |
-| Route manifest | `Source/Configuration/Route.ts`, `Source/Configuration/RouteCatalog.ts` (`R1`-`R43`)                                                                             |
+| Route manifest | `Source/Configuration/Route.ts`, `Source/Configuration/RouteCatalog.ts` (`R1`-`R50`)                                                                             |
 | Build scripts  | `Source/prepublishOnly.sh`, `Source/Run.sh`; `Maintain Build --Variant <name>` and `Maintain Build --Profile <name>`                                             |
 
 ---
@@ -53,7 +53,7 @@ map, and [DeepDive.md][DeepDive.md] for component-level detail.
 - **Route selection.** `ResolveRoute` reads the flat `Land*` manifest fields or
   maps the build environment into one `Route` record (`Shell`, `Workbench`,
   `ExtensionHost`, `Transport`, `Compile`, `Axes`, `Tiers`, `Digest`).
-- `Source/Configuration/RouteCatalog.ts` maps `R1`-`R43`. `SelectTransport` and
+- `Source/Configuration/RouteCatalog.ts` maps `R1`-`R50`. `SelectTransport` and
   `RendererPlan` select `TauriMainProcessService`, `TauriChannelClient`,
   `gRPCChannelClient`, `ServerWebSocketClient` or a non-Wind renderer. They also
   expose the `Headless`, `Embedded`, `Remote`, `Offline`, `Windows`, `Workspace`
@@ -146,7 +146,7 @@ map, and [DeepDive.md][DeepDive.md] for component-level detail.
 | `Source/IPC/Generated/ChannelEvent.ts`                                     | Generated channel-event bridge rows                                                                                                                              |
 | `Source/IPC/FileSystemError.ts`                                            | File-system error classification into `FileSystemProviderError` tokens                                                                                           |
 | `Source/Configuration/Route.ts`                                            | Single Route/Variant manifest reader and `Route` record                                                                                                          |
-| `Source/Configuration/RouteCatalog.ts`                                     | `R1`-`R43` route catalog                                                                                                                                         |
+| `Source/Configuration/RouteCatalog.ts`                                     | `R1`-`R50` route catalog                                                                                                                                         |
 | `Source/Configuration/Route/Plan/SelectTransport.ts`                       | Renderer transport selection per route                                                                                                                           |
 | `Source/Configuration/Route/Resolve/ResolveRoute.ts`                       | Manifest/environment → `Route` record                                                                                                                            |
 | `Source/Configuration/Route/Validate/ValidateRoute.ts`                     | Route invariants                                                                                                                                                 |
@@ -176,7 +176,7 @@ map, and [DeepDive.md][DeepDive.md] for component-level detail.
 
 **[`Wind`][Wind] 🍃 owns** the renderer-side `Electron` → `Tauri` surface:
 `window.vscode`, the `IMainProcessService` / `IChannel` bridge, the Route
-manifest and `R1`-`R43` catalog, the renderer transports
+manifest and `R1`-`R50` catalog, the renderer transports
 (`TauriMainProcessService`, `TauriChannelClient`, `gRPCChannelClient`,
 `ServerWebSocketClient`, `MistWebSocketTransport`), channel routing, tier
 selection, stubs, correlation and cancellation, the shim layer, the file-system
@@ -211,7 +211,7 @@ the transport codec, the bridge tile registry and the export dialect.
   Unix-epoch nanoseconds.
 
 Boundary is audited by `Boundary` (`MaintainBoundary` / `ElementBoundary` gates)
-and by `Test/Boundary.test.ts`, `Test/Tiles.test.ts`.
+and by `Test/Tiles.test.ts`.
 
 ---
 

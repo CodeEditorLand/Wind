@@ -22,7 +22,7 @@ onto `Tauri`:
   the `WebSocket` tier.
 - It reads the single Route/Variant manifest through
   `Source/Configuration/Route.ts` and `Source/Configuration/RouteCatalog.ts`
-  (`R1`-`R43`).
+  (`R1`-`R50`).
 
 ---
 
@@ -49,7 +49,7 @@ onto `Tauri`:
 | Wire              | `MountainIPCInvoke`, `MountainIPCReceiveMessage`, `MountainChannelFrame`, `Vine.RendererService`, `ServerWS`, [`Mist`][Mist] 🌫️ WebSocket, `sky://` Tauri events                                                                                                                                                                                    |
 | Dependencies      | `@codeeditorland/common`, `@codeeditorland/rest`, `@tauri-apps/api`, `typescript`                                                                                                                                                                                                                                                                   |
 | Consumed by       | [`Sky`][Sky] 🌌 via `@codeeditorland/wind`; [`Mountain`][Mountain] ⛰️ serves the routed channel prefixes and the `cocoon:request` relay                                                                                                                                                                                                             |
-| Route manifest    | `Source/Configuration/Route.ts`, `Source/Configuration/RouteCatalog.ts` (`R1`-`R43`)                                                                                                                                                                                                                                                                |
+| Route manifest    | `Source/Configuration/Route.ts`, `Source/Configuration/RouteCatalog.ts` (`R1`-`R50`)                                                                                                                                                                                                                                                                |
 | Generated mirrors | `Source/IPC/Channel.ts`, `Source/IPC/Channel.Constants.ts`, `Source/IPC/Channel.Table.ts`, `Source/IPC/ChannelRouteMap.ts`, `Source/IPC/SkyEvent.ts`, `Source/IPC/Generated/ChannelEvent.ts`, `Source/Configuration/Defines.ts`, `Source/Utility/Tier.ts`, `Source/Service/Generated/IPCStat.ts`, `Source/Transport/Generated/SurfaceDescriptor.ts` |
 
 ---
@@ -165,7 +165,7 @@ graph TB
 | `Source/IPC/Generated/ChannelEvent.ts`                                     | Generated channel-event bridge rows                                                                                                                              |
 | `Source/IPC/FileSystemError.ts`                                            | File-system error classification into `FileSystemProviderError` tokens                                                                                           |
 | `Source/Configuration/Route.ts`                                            | Single Route/Variant manifest reader and `Route` record                                                                                                          |
-| `Source/Configuration/RouteCatalog.ts`                                     | `R1`-`R43` route catalog                                                                                                                                         |
+| `Source/Configuration/RouteCatalog.ts`                                     | `R1`-`R50` route catalog                                                                                                                                         |
 | `Source/Configuration/Route/Plan/SelectTransport.ts`                       | Renderer transport selection per route                                                                                                                           |
 | `Source/Configuration/Route/Resolve/ResolveRoute.ts`                       | Manifest/environment → `Route` record                                                                                                                            |
 | `Source/Configuration/Route/Validate/ValidateRoute.ts`                     | Route invariants                                                                                                                                                 |
@@ -397,7 +397,7 @@ route prefix → tier capability table projected from [`Common`][Common] 🧑�
 workbench surface locally. [`Wind`][Wind] 🍃's route reader is
 `Source/Configuration/Route.ts` (the single `Route` record and `ResolveRoute`)
 plus `Source/Configuration/RouteCatalog.ts` and
-`Source/Configuration/RouteCatalog/Value/RouteCatalog.ts` (the `R1`-`R43`
+`Source/Configuration/RouteCatalog/Value/RouteCatalog.ts` (the `R1`-`R50`
 catalog).
 
 - `Route` carries `Name`, `Variant`, `Shell`, `Workbench`, `ExtensionHost`,
@@ -408,8 +408,8 @@ catalog).
   `LandOffline`, `LandWindows` and `LandWorkspace`) when present, otherwise maps
   the build environment through the generated `ShellVariants`, `Profiles`,
   `Overlays` and `RoutePresets` (emitted by `Maintain.Codegen.Route` from
-  `Common::Domain::Route::{Profiles,Overlays,Routes}` + `RouteShell::Table`: 48
-  profiles, 48 profile routes, 17 overlays, 10 shell variants; no legacy hand
+  `Common::Domain::Route::{Profiles,Overlays,Routes}` + `RouteShell::Table`: 47
+  profiles, 47 profile routes, 17 overlays, 10 shell variants; no legacy hand
   mirrors). `ProfileRoutes` maps every non-debug-mountain build profile to its
   route id.
 - `ValidateRoute` enforces the route invariants and `ResolveRoute` throws
@@ -417,7 +417,7 @@ catalog).
   32-bit hex digest of the canonical record. `ShimLevelOf(Route)` resolves the
   build-time `__LandTier_Shim__` define, then `Route.Tiers["Shim"]`, then
   `None`.
-- `RouteCatalog` maps every route id `R1`..`R43` to one `CatalogEntry` (`ID`,
+- `RouteCatalog` maps every route id `R1`..`R50` to one `CatalogEntry` (`ID`,
   `Title`, `Shape`, optional `Axes`, `Status`, `Notes`). `Status` (a
   `CatalogStatus` value) describes [`Wind`][Wind] 🍃's renderer readiness, not
   [`Mountain`][Mountain] ⛰️'s route branch. `ResolveRoute({ LandRoute: "R30" })`
