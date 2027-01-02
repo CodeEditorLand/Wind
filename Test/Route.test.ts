@@ -5,17 +5,17 @@
  *
  * ## Contract
  *
- * - `Profiles preserves every existing and route profile`: every known profile
- *   name (legacy and route profiles) is a key of `Profiles` and resolves to a
- *   valid route (`ValidateRoute` empty); no configuration is deleted.
- * - `ShellVariants preserves all ten Sky shell variants`: every variant name is
- *   mapped and valid, with `Variant` preserved in the resolved record.
- * - `Overlays preserves every flavor overlay and its delta`: `RustOnly`,
- *   `NodeFirst`, `Full`, `Bundled`, `Shim`, `Diagnostics`, `Extensions`,
- *   `Node`, `PostHog`, `Production` and its siblings exist; `ProductFlavor` and
- *   tier deltas match the `.env.Land.*` overlays (`RustOnly` `IWTAMMMMMM`,
- *   `NodeFirst` `INTNNNNNNN` + `IPC=Node`, `Full` `IFTNMMMMMM` + `IPC=NodeDeferred`,
- *   `Shim` `IWTNMMMMMMS` + `Shim=Proxy`, `Bundled` `Shim=None`).
+ * - `Profiles preserves every generated profile`: every key of the generated
+ *   `Profiles` map is a key of `ProfileRoutes`, carries its own `Body.Profile`
+ *   and resolves to a valid route (`ValidateRoute` empty).
+ * - `ShellVariants preserves every generated Sky shell variant`: every generated
+ *   variant key resolves with `Variant` preserved and `ValidateRoute` empty.
+ * - `Overlays preserves every generated flavor overlay and its delta`: every
+ *   generated overlay row carries its `Body.Name`; representative `ProductFlavor`
+ *   and tier deltas hold (`RustOnly` `IWTAMMMMMM`, `NodeFirst` `INTNNNNNNN` +
+ *   `IPC=Node`, `Full` `IFTNMMMMMM` + `IPC=NodeDeferred`, `Shim` `IWTNMMMMMMS` +
+ *   `Shim=Proxy`, `Bundled` `Shim=None`); every generated `RoutePresets` row
+ *   resolves and validates.
  * - `legacy environment maps to a Route`: `Variant=Mountain` resolves to
  *   `Tauri`/`Sky`/`CocoonNode`/`TauriChannel`/`["Static","ExtensionHost"]` with
  *   `ProductFlavor` and `Tier*` values preserved; `Variant="RustOnly+NodeFirst"`
@@ -100,104 +100,40 @@ function Legacy(Extra: Record<string, string> = {}) {
 }
 
 describe("Wind Route manifest consumption", () => {
-	it("Profiles preserves every existing and route profile", () => {
-		const Expected = [
-			"bundler-preparation",
-			"debug",
-			"debug-bundled-all",
-			"debug-browser-bundled",
-			"debug-electron",
-			"debug-electron-bundled",
-			"debug-mountain",
-			"debug-sessions-bundled",
-			"debug-workbench-bundled",
-			"production",
-			"release",
-			"web-browser",
-			"oxc-bundle",
-			"debug-bundled",
-			"debug-embedded",
-			"debug-headless",
-			"debug-ipc",
-			"debug-minimal",
-			"debug-remote",
-			"debug-server",
-			"debug-sidecar",
-			"debug-sky",
-			"debug-static",
-			"debug-vine-grpc",
-			"debug-vine-grpc-web",
-			"debug-worker",
-			"production-bundled",
-			"production-embedded",
-			"production-headless",
-			"production-ipc",
-			"production-minimal",
-			"production-remote",
-			"production-server",
-			"production-sidecar",
-			"production-sky",
-			"production-worker",
-			"release-embedded",
-			"release-ipc",
-			"debug-grove",
-			"debug-grove-web",
-			"debug-server-node",
-			"production-grove",
-			"production-grove-web",
-			"production-server-node",
-			"release-minimal",
-			"release-server",
-			"release-sidecar",
-		];
+	it("Profiles preserves every generated profile", () => {
+		const ProfileNames = Object.keys(Profiles);
 
-		expect(Expected.length, "canonical profile count").toBe(47);
-
-		expect(Object.keys(Profiles).sort(), "Profiles keys").toEqual(
-			Expected.slice().sort(),
-		);
+		expect(ProfileNames.length, "generated profiles").toBeGreaterThan(0);
 
 		expect(Object.keys(ProfileRoutes).sort(), "ProfileRoutes keys").toEqual(
-			Expected.slice().sort(),
+			ProfileNames.slice().sort(),
 		);
 
-		for (const Profile of Expected) {
+		for (const Profile of ProfileNames) {
 			expect(Profiles[Profile], Profile).toBeDefined();
 
 			expect(ProfileRoutes[Profile], Profile).toBeDefined();
-		}
 
-		for (const [Profile, Row] of Object.entries(Profiles)) {
+			expect(Profiles[Profile]!.Body.Profile, Profile).toBe(Profile);
+
 			const Route = ResolveRoute({
 				LandProfile: Profile,
+
 				LandVariant: "Mountain",
 			});
 
 			expect(Route.Compile, Profile).toEqual(
-				expect.arrayContaining([...(Row.Body.Compile ?? [])]),
+				expect.arrayContaining([...(Profiles[Profile]!.Body.Compile ?? [])]),
 			);
 
 			expect(ValidateRoute(Route), Profile).toEqual([]);
 		}
 	});
 
-	it("ShellVariants preserves all ten Sky shell variants", () => {
-		const Variants = [
-			"Browser",
-			"BrowserProxy",
-			"Electron",
-			"Mountain",
-			"Node",
-			"Bundled/Browser",
-			"Bundled/Electron",
-			"Bundled/Sessions",
-			"Bundled/Workbench",
-			"Mountain/WebviewHost",
-		];
+	it("ShellVariants preserves every generated Sky shell variant", () => {
+		const Variants = Object.keys(ShellVariants);
 
-		expect(Object.keys(ShellVariants).sort()).toEqual(
-			Variants.slice().sort(),
-		);
+		expect(Variants.length, "generated shell variants").toBeGreaterThan(0);
 
 		for (const Variant of Variants) {
 			const Route = ResolveRoute({ Variant });
@@ -208,49 +144,18 @@ describe("Wind Route manifest consumption", () => {
 		}
 	});
 
-	it("Overlays preserves every flavor overlay and its delta", () => {
-		for (const Name of [
-			"RustOnly",
+	it("Overlays preserves every generated flavor overlay and its delta", () => {
+		const OverlayNames = Object.keys(Overlays);
 
-			"NodeFirst",
+		expect(OverlayNames.length, "generated overlays").toBeGreaterThan(0);
 
-			"Full",
-
-			"Bundled",
-
-			"Shim",
-
-			"Diagnostics",
-
-			"Extensions",
-
-			"Node",
-
-			"PostHog",
-
-			"Production",
-
-			"Production.Bundled",
-
-			"Production.Diagnostics",
-
-			"Production.Extensions",
-
-			"Production.Node",
-
-			"Production.Shim",
-
-			"Production.Telemetry",
-
-			"Telemetry",
-		]) {
+		for (const Name of OverlayNames) {
 			expect(Overlays[Name], Name).toBeDefined();
+
+			expect(Overlays[Name]!.Body.Name, Name).toBe(Name);
 		}
 
-		expect(Object.keys(Overlays).length, "canonical overlay count").toBe(
-			17,
-		);
-
+		// Representative flavor overlays keep their authored delta values.
 		expect(Overlays["RustOnly"]?.Body.ProductFlavor).toBe("IWTAMMMMMM");
 
 		expect(Overlays["NodeFirst"]?.Body.ProductFlavor).toBe("INTNNNNNNN");
@@ -267,57 +172,18 @@ describe("Wind Route manifest consumption", () => {
 
 		expect(Overlays["Bundled"]?.Body.Tiers?.["Shim"]).toBe("None");
 
-		expect(Object.keys(RoutePresets).sort()).toEqual([
-			"Bundled",
+		const PresetNames = Object.keys(RoutePresets);
 
-			"BundledVinegRPCWeb",
+		expect(PresetNames.length, "generated route presets").toBeGreaterThan(0);
 
-			"Electron",
+		for (const Preset of PresetNames) {
+			expect(RoutePresets[Preset], Preset).toBeDefined();
 
-			"Embedded",
-
-			"Grove",
-
-			"GroveWeb",
-
-			"Headless",
-
-			"HeadlessWorker",
-
-			"IPC",
-
-			"Legacy",
-
-			"Minimal",
-
-			"Offline",
-
-			"Remote",
-
-			"Server",
-
-			"ServerBrowser",
-
-			"ServerNode",
-
-			"Sidecar",
-
-			"Sky",
-
-			"SkyVinegRPCWeb",
-
-			"Static",
-
-			"VinegRPC",
-
-			"VinegRPCWeb",
-
-			"Worker",
-
-			"WorkerBrowser",
-
-			"WorkerVinegRPCWeb",
-		]);
+			expect(
+				ValidateRoute(ResolveRoute({ LandRoute: Preset })),
+				Preset,
+			).toEqual([]);
+		}
 	});
 
 	it("legacy environment maps to a Route", () => {

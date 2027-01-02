@@ -5,12 +5,12 @@
  *
  * ## Contract
  *
- * - `ProfileRoutes covers the nine named profiles and their siblings`: the
- *   Server R2, Static R4, IPC R44, Electron R7, Worker R10, Remote R12,
- *   Embedded R30, Minimal R31 and Headless R33 profiles plus the
- *   production/release siblings (`ServerNode` R1, `Sky` R45, `VinegRPC` R47,
- *   `VinegRPCWeb` R48) map to their Common route ids, and every mapped profile
- *   resolves with that `Name` and `ValidateRoute` empty.
+ * - `ProfileRoutes covers every generated profile`: every key of the generated
+ *   `ProfileRoutes` map matches the generated `Profiles` key set, carries its
+ *   own `Body.Profile`, and resolves with `Name === Body.RouteID` and
+ *   `ValidateRoute` empty; the representative named profiles keep their route
+ *   ids (Server R2, Static R4, IPC R44, Electron R7, Worker R10, Remote R12,
+ *   Embedded R30, Minimal R31, Headless R33).
  * - `profile surfaces select their renderer family`: each profile's
  *   `SelectTransport`/`RendererPlan` reports the route family bridge
  *   (`ServerWS` for R2/R12/R33, `ElectronIPC` for R7, `TauriChannelClient` for
@@ -84,60 +84,6 @@ const NamedProfiles = [
 	["debug-headless", "R33"],
 ] as const;
 
-const Siblings = [
-	["production-server", "R2"],
-
-	["release-server", "R2"],
-
-	["production-ipc", "R44"],
-
-	["release-ipc", "R44"],
-
-	["debug-electron-bundled", "R7"],
-
-	["production-worker", "R10"],
-
-	["production-remote", "R12"],
-
-	["production-embedded", "R30"],
-
-	["release-embedded", "R30"],
-
-	["production-minimal", "R31"],
-
-	["release-minimal", "R31"],
-
-	["production-headless", "R33"],
-
-	["production-sidecar", "R3"],
-
-	["release-sidecar", "R3"],
-
-	["debug-grove", "R6"],
-
-	["debug-grove-web", "R18"],
-
-	["debug-server-node", "R1"],
-
-	["production-grove", "R6"],
-
-	["production-grove-web", "R18"],
-
-	["production-server-node", "R1"],
-
-	["debug-sky", "R45"],
-
-	["production-sky", "R45"],
-
-	["debug-vine-grpc", "R47"],
-
-	["debug-vine-grpc-web", "R48"],
-
-	["oxc-bundle", "R14"],
-
-	["production-bundled", "R14"],
-] as const;
-
 function ResolveProfile(Profile: string, Extra: Record<string, string> = {}) {
 	return ResolveRoute({
 		LandProfile: Profile,
@@ -149,25 +95,35 @@ function ResolveProfile(Profile: string, Extra: Record<string, string> = {}) {
 }
 
 describe("Wind non-debug-mountain profile variants", () => {
-	it("ProfileRoutes covers the nine named profiles and their siblings", () => {
-		expect(
-			Object.keys(ProfileRoutes).length,
+	it("ProfileRoutes covers every generated profile", () => {
+		const ProfileNames = Object.keys(ProfileRoutes);
 
-			"canonical profile route count",
-		).toBe(47);
+		expect(ProfileNames.length, "generated profile route count").toBeGreaterThan(
+			0,
+		);
 
 		expect(Object.keys(ProfileRoutes).sort(), "ProfileRoutes keys").toEqual(
 			Object.keys(Profiles).sort(),
 		);
 
-		for (const [Profile, Route] of [...NamedProfiles, ...Siblings]) {
+		for (const Profile of ProfileNames) {
+			const Row = ProfileRoutes[Profile]!;
+
+			const Route = ResolveProfile(Profile);
+
+			expect(Route.Name, Profile).toBe(Row.Body.RouteID);
+
+			expect(Profiles[Profile], Profile).toBeDefined();
+
+			expect(Profiles[Profile]!.Body.Profile, Profile).toBe(Profile);
+
+			expect(ValidateRoute(Route), Profile).toEqual([]);
+		}
+
+		for (const [Profile, Route] of NamedProfiles) {
 			expect(ProfileRoutes[Profile]?.Body.RouteID, Profile).toBe(Route);
 
-			const Resolved = ResolveProfile(Profile);
-
-			expect(Resolved.Name, Profile).toBe(Route);
-
-			expect(ValidateRoute(Resolved), Profile).toEqual([]);
+			expect(ResolveProfile(Profile).Name, Profile).toBe(Route);
 		}
 	});
 

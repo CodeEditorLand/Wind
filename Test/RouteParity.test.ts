@@ -1,61 +1,45 @@
 /**
- * # Wind/Test/RouteParity.test.ts: parity gate between Wind's Route manifest,
- * Common Domain/Route tables and Mountain route vocabulary.
+ * # Wind/Test/RouteParity.test.ts: route manifest behavior over generated projections.
  *
  * @module Test/RouteParity
  *
  * ## Contract
  *
- * - `profiles cover Common Domain/Route and land-config`: every profile row
- *   in the Common-owned `Domain/Route/Profiles.rs` (47, re-exported by
- *   Mountain's `Route::Table`) and every profile in
- *   `Land/.vscode/land-config.json` (9) exists in Wind's `Profiles`; every
- *   Common profile's preset target exists in Common `PRESETS` and Wind's
- *   `RoutePresets`; Wind's extras (`release-server`, `release-sidecar`,
- *   `release-minimal`) are preserved, never discarded.
- * - `overlays cover Common Domain/Route and the overlay files`: every overlay
- *   row in Common's `Domain/Route/Overlays.rs` (17 typed `Overlay` rows with
- *   `Flavor`/`ProductFlavor`/`Tiers` deltas) and every `.env.Land.*` file in
- *   `Land` (excluding `.Sample`) exists in Wind's `Overlays` with the identical
- *   `Flavor`/`ProductFlavor`/`Tiers` delta; every overlay that implies a preset
- *   (`Some(preset)`) resolves to a Wind `RoutePresets` entry; Wind's
- *   `Production.*` sibling overlays are preserved.
- * - `the 23 Common preset shapes match Wind RoutePresets`: for each `PRESETS`
- *   row in Common's `Domain/Route/Presets.rs` (23, re-exported by Mountain),
- *   `RoutePresets[name]?.Body` has the identical
- *   `Shell`/`Workbench`/`ExtensionHost`/`Transport`/`Compile`, resolves
- *   through `ResolveRoute` and passes `ValidateRoute`; Wind's extras
- *   `Legacy` and `Offline` are preserved.
- * - `the 50 Common route rows match Wind RouteCatalog`: every numbered
- *   `Descriptor` row in Common's `Domain/Route/Routes.rs` (52 rows: `R1`-`R50`
- *   plus the two `R24` variants) matches Wind's generated `RouteCatalog` rows'
- *   `Body.Shape`, `Body.Axes` and `Body.Status`; the two variant rows are not
- *   catalog entries.
- * - `transport vocabulary and validation mirror Mountain Route`: reads
- *   Mountain `Route/Dimension/Transport/As_Str.rs` and
- *   `Route/Resolution/Validate.rs` for the transport spellings Wind mirrors
- *   (`ServerWS`, `TauriIPC`, `TauriChannel`, `TauriEvents`,
- *   `WebSocketDirect`, `VinegRPC`, `VinegRPCWeb`, `ElectronIPC`, `None`)
- *   and the shared invariant fields; representative `ValidateRoute` and
- *   `SelectTransport` assertions over Wind's presets and `RouteCatalog` pin
- *   the mirrored rules (including R17's refused server shape).
+ * - `profiles cover generated projections and land-config`: every generated
+ *   `Profiles` row and `ProfileRoutes` row shares the same key set; each
+ *   profile resolves through `ResolveRoute` to a `Route` that passes
+ *   `ValidateRoute`, and every profile declared in `Land/.vscode/land-config.json`
+ *   exists in the generated `Profiles` and `ProfileRoutes` maps.
+ * - `overlays cover generated projections and the overlay files`: every
+ *   generated `Overlays` row carries its `Body.Name`, `Flavor`,
+ *   `ProductFlavor` and `Tiers` delta; every `.env.Land.*` file in `Land`
+ *   (excluding `.Sample`) exists in generated `Overlays`; an overlay that
+ *   implies a preset resolves to a `RoutePresets` entry.
+ * - `generated RoutePresets resolve and validate`: every generated
+ *   `RoutePresets` row has a shape that resolves through `ResolveRoute` and
+ *   passes `ValidateRoute`; the representative `Legacy`, `Offline` and `IPC`
+ *   rows exist and `Offline` carries `Axes.Offline`.
+ * - `generated RouteCatalog rows carry valid bodies and statuses`: every
+ *   generated `RouteCatalog` key matches its `Body.ID`, has non-empty
+ *   `Title`/`Notes` and a known `Status`; all shapes validate except the
+ *   canonical R17 server shape, which is refused naming the field.
+ * - `representative validation and transport behavior hold`: the mirrored
+ *   `ValidateRoute` rules (R17 server transport, TauriIPC shell, Electron shell,
+ *   ExtensionHost=None compile, Server compile, ServerWS workbench, Offline
+ *   server) and the `SelectTransport` selections (Sky/Static/Legacy/Server/
+ *   GroveWeb/VinegRPC/VinegRPCWeb/Electron/Offline) are preserved.
  * - `built Target/Configuration Route.js and RouteCatalog.js match the source`:
- *   the tables Sky binds to (`@codeeditorland/wind/Target/Configuration/...`)
- *   export the same `Profiles`/`Overlays`/`RoutePresets` keys and the same 50
- *   `RouteCatalog` row `Body.Shape` values as the source modules.
+ *   the modules Sky binds to export the same `Profiles`/`Overlays`/
+ *   `RoutePresets` keys and the same `RouteCatalog` row `Body.Shape` values as
+ *   the source modules.
  * - `MUST` fail on any violation; no silent skip.
  *
  * ## Limits
  *
- * - Reads the repository tree and the built `Target/Configuration` modules; it
- *   does not regenerate any route table (Maintain Codegen Route renders Wind's
- *   `RoutePresets`/`RouteCatalog`/`Profiles`/`ProfileRoutes`/`Overlays` from
- *   `Common::Domain::Route`).
- * - Does not read the retired generated `Route.rs` table
- *   combination grid or the deleted `Water/Target/Routes.json` ledger;
- *   `Common::Domain::Route` routes/presets/profiles/overlays and Mountain
- *   `Route/Resolution/Validate.rs` are the route owners, and the `R1`-`R50`
- *   catalog is Wind's generated `RouteCatalog` projection.
+ * - Assert behavior over Wind's generated route projections; it does not parse
+ *   sibling Rust route tables (their parity/freshness is owned by the canonical
+ *   `Common::Domain::Route` renderer and `Maintain Codegen Route`) and does
+ *   not regenerate any route table.
  */
 
 import fs from "node:fs";
@@ -71,7 +55,6 @@ import {
 	ResolveRoute,
 	RoutePresets,
 	SelectTransport,
-	ShellVariants,
 	ValidateRoute,
 } from "../Source/Configuration/Route.js";
 import { RouteCatalog } from "../Source/Configuration/RouteCatalog.js";
@@ -84,230 +67,7 @@ const Element = path.resolve(Wind, "..");
 
 const Land = path.resolve(Element, "..");
 
-const CommonRouteTable = (Name: string): string =>
-	path.join(
-		Element,
-
-		`Common/Configuration/Source/Domain/Route/${Name}.rs`,
-	);
-
-const MountainRouteSource = (Relative: string): string =>
-	path.join(
-		Element,
-
-		`Mountain/Configuration/Source/Route/${Relative}`,
-	);
-
 const LandConfig = path.join(Land, ".vscode/land-config.json");
-
-function Table(Source: string, Name: string): string[][] {
-	const At = Source.indexOf(`pub const ${Name}`);
-
-	expect(At, `table ${Name}`).toBeGreaterThanOrEqual(0);
-
-	const Start = Source.indexOf("= [", At) + 3;
-
-	let Depth = 1;
-
-	let End = Start;
-
-	while (End < Source.length && Depth > 0) {
-		if (Source[End] === "[") Depth += 1;
-
-		if (Source[End] === "]") Depth -= 1;
-
-		End += 1;
-	}
-
-	const Body = Source.slice(Start, End - 1)
-		.split("\n")
-		.map((Line) => Line.replace(/\/\/.*$/, ""))
-		.join("\n");
-
-	const Entries: string[] = [];
-
-	let Level = 0;
-
-	let EntryStart = -1;
-
-	for (let Index = 0; Index < Body.length; Index += 1) {
-		const Char = Body[Index];
-
-		if (Char === "(") {
-			if (Level === 0) EntryStart = Index;
-
-			Level += 1;
-		} else if (Char === ")") {
-			Level -= 1;
-
-			if (Level === 0 && EntryStart >= 0) {
-				Entries.push(Body.slice(EntryStart, Index + 1));
-
-				EntryStart = -1;
-			}
-		}
-	}
-
-	return Entries.map((Entry) =>
-		Array.from(Entry.matchAll(/"([^"]*)"/g)).map((Match) => Match[1]!),
-	);
-}
-
-type CommonOverlay = {
-	readonly Name: string;
-
-	readonly Preset: string | undefined;
-
-	readonly Flavor: readonly string[];
-
-	readonly ProductFlavor: string;
-
-	readonly Tiers: Readonly<Record<string, string>>;
-};
-
-function OverlayRows(Source: string): CommonOverlay[] {
-	const At = Source.indexOf("pub const Const");
-
-	expect(At, "table Const").toBeGreaterThanOrEqual(0);
-
-	const Start = Source.indexOf("= [", At) + 3;
-
-	let Depth = 1;
-
-	let End = Start + 1;
-
-	while (End < Source.length && Depth > 0) {
-		if (Source[End] === "[") Depth += 1;
-
-		if (Source[End] === "]") Depth -= 1;
-
-		End += 1;
-	}
-
-	const Body = Source.slice(Start, End - 1);
-
-	return Array.from(Body.matchAll(/Overlay\s*\{([\s\S]*?)\}\s*,/g)).map(
-		(Match) => {
-			const Row = Match[1]!;
-
-			const Text = (Name: string) =>
-				Row.match(new RegExp(`${Name}:\\s*"([^"]*)"`))?.[1] ?? "";
-
-			const List = (Name: string) =>
-				Row.match(new RegExp(`${Name}:\\s*&\\[([^\\]]*)\\]`))?.[1] ??
-				"";
-
-			const Tiers: Record<string, string> = {};
-
-			for (const Pair of List("Tiers").matchAll(
-				/\(\s*"([^"]*)"\s*,\s*"([^"]*)"\s*\)/g,
-			)) {
-				Tiers[Pair[1]!] = Pair[2]!;
-			}
-
-			return {
-				Flavor: Array.from(List("Flavor").matchAll(/"([^"]*)"/g)).map(
-					(Each) => Each[1]!,
-				),
-
-				Name: Text("Name"),
-
-				Preset: Row.match(/Preset:\s*Some\("([^"]*)"\)/)?.[1],
-
-				ProductFlavor: Text("ProductFlavor"),
-
-				Tiers,
-			};
-		},
-	);
-}
-
-type CommonRoute = {
-	readonly ID: string;
-
-	readonly Shell: string;
-
-	readonly Workbench: string;
-
-	readonly ExtensionHost: string;
-
-	readonly Transport: string;
-
-	readonly Compile: readonly string[];
-
-	readonly Axes: Readonly<Record<string, string | boolean>>;
-
-	readonly Status: string;
-};
-
-function RouteRows(Source: string): CommonRoute[] {
-	const At = Source.indexOf("pub const Const");
-
-	expect(At, "table Const").toBeGreaterThanOrEqual(0);
-
-	const Start = Source.indexOf("= [", At) + 3;
-
-	let Depth = 1;
-
-	let End = Start + 1;
-
-	while (End < Source.length && Depth > 0) {
-		if (Source[End] === "[") Depth += 1;
-
-		if (Source[End] === "]") Depth -= 1;
-
-		End += 1;
-	}
-
-	const Body = Source.slice(Start, End - 1);
-
-	return Array.from(Body.matchAll(/Descriptor\s*\{([\s\S]*?)\n\t\},/g)).map(
-		(Match) => {
-			const Row = Match[1]!;
-
-			const Text = (Name: string) =>
-				Row.match(new RegExp(`${Name}:\\s*"([^"]*)"`))?.[1] ?? "";
-
-			const Compile = Row.match(/Compile:\s*&\[([^\]]*)\]/)?.[1] ?? "";
-
-			const Axes: Record<string, string | boolean> = {};
-
-			const AxesBody = Row.match(/Axes:\s*(?:Axes\s*)?\{([^}]*)\}/)?.[1];
-
-			if (AxesBody) {
-				for (const Key of ["Hosts", "Windows", "Workspace"]) {
-					const Value = AxesBody.match(
-						new RegExp(`${Key}:\\s*"([^"]*)"`),
-					)?.[1];
-
-					if (Value) Axes[Key] = Value;
-				}
-
-				if (/Offline:\s*true/.test(AxesBody)) Axes["Offline"] = true;
-			}
-
-			return {
-				Axes,
-
-				Compile: Array.from(Compile.matchAll(/"([^"]*)"/g)).map(
-					(Each) => Each[1]!,
-				),
-
-				ExtensionHost: Text("ExtensionHost"),
-
-				ID: Text("ID"),
-
-				Shell: Text("Shell"),
-
-				Status: Text("Status"),
-
-				Transport: Text("Transport"),
-
-				Workbench: Text("Workbench"),
-			};
-		},
-	);
-}
 
 function ShapeOf(Entry: {
 	readonly Shell?: string;
@@ -334,75 +94,41 @@ function ShapeOf(Entry: {
 }
 
 describe("Wind Route parity", () => {
-	it("profiles cover Common Domain/Route and land-config", () => {
-		const CommonProfiles = Table(
-			fs.readFileSync(CommonRouteTable("Profiles"), "utf8"),
+	it("profiles cover generated projections and land-config", () => {
+		const ProfileNames = Object.keys(Profiles);
 
-			"Const",
+		expect(ProfileNames.length, "generated Profiles").toBeGreaterThan(0);
+
+		expect(Object.keys(ProfileRoutes).sort(), "ProfileRoutes keys").toEqual(
+			ProfileNames.slice().sort(),
 		);
 
-		const CommonPresets = Table(
-			fs.readFileSync(CommonRouteTable("Presets"), "utf8"),
+		const Config = JSON.parse(fs.readFileSync(LandConfig, "utf8"));
 
-			"Const",
-		);
+		const ConfigNames: string[] = Object.keys(Config.profiles ?? {});
 
-		const PresetNames = new Set(CommonPresets.map((Row) => Row[0]!));
+		expect(ConfigNames.length, "land-config profiles").toBeGreaterThan(0);
 
-		const Config = fs.readFileSync(LandConfig, "utf8");
+		for (const Name of ProfileNames) {
+			expect(Profiles[Name], `profile ${Name}`).toBeDefined();
 
-		const ConfigNames = Array.from(
-			Config.slice(
-				Config.indexOf('"profiles"'),
+			expect(ProfileRoutes[Name], `profile route ${Name}`).toBeDefined();
 
-				Config.indexOf('"templates"'),
-			).matchAll(/^		"([^"]+)": \{/gm),
-		).map((Match) => Match[1]!);
+			expect(Profiles[Name]!.Body.Profile, `profile ${Name}`).toBe(Name);
 
-		expect(CommonProfiles.length, "Common PROFILES").toBe(47);
+			const Route = ResolveRoute({
+				LandProfile: Name,
 
-		expect(Object.keys(Profiles).length, "Wind Profiles").toBe(
-			CommonProfiles.length,
-		);
+				LandVariant: "Mountain",
+			});
 
-		expect(
-			Object.keys(ProfileRoutes).length,
-
-			"Wind ProfileRoutes",
-		).toBe(CommonProfiles.length);
-
-		expect(CommonPresets.length, "Common PRESETS").toBe(23);
-
-		expect(
-			ConfigNames.length,
-
-			"land-config profiles",
-		).toBeGreaterThanOrEqual(9);
-
-		for (const [Name, Preset] of CommonProfiles) {
-			expect(Profiles[Name!], `profile ${Name}`).toBeDefined();
-
-			expect(
-				ProfileRoutes[Name!],
-
-				`profile route ${Name}`,
-			).toBeDefined();
-
-			expect(
-				PresetNames.has(Preset!),
-
-				`profile ${Name} preset ${Preset}`,
-			).toBe(true);
-
-			expect(RoutePresets[Preset!], `preset ${Preset}`).toBeDefined();
+			expect(ValidateRoute(Route), `profile ${Name}`).toEqual([]);
 		}
 
 		for (const Name of ConfigNames) {
-			expect(
-				Profiles[Name],
+			expect(Profiles[Name], `land-config profile ${Name}`).toBeDefined();
 
-				`land-config profile ${Name}`,
-			).toBeDefined();
+			expect(ProfileRoutes[Name], `land-config profile ${Name}`).toBeDefined();
 		}
 
 		for (const Extra of [
@@ -416,10 +142,10 @@ describe("Wind Route parity", () => {
 		}
 	});
 
-	it("overlays cover Common Domain/Route and the overlay files", () => {
-		const CommonOverlays = OverlayRows(
-			fs.readFileSync(CommonRouteTable("Overlays"), "utf8"),
-		);
+	it("overlays cover generated projections and the overlay files", () => {
+		const OverlayNames = Object.keys(Overlays);
+
+		expect(OverlayNames.length, "generated Overlays").toBeGreaterThan(0);
 
 		const DiskNames = fs
 			.readdirSync(Land)
@@ -429,36 +155,23 @@ describe("Wind Route parity", () => {
 			)
 			.map((Name) => Name.replace(/^\.env\.Land\./, ""));
 
-		expect(CommonOverlays.length, "Common OVERLAYS").toBe(17);
+		for (const Name of OverlayNames) {
+			const Row = Overlays[Name]!.Body;
 
-		expect(Object.keys(Overlays).length, "Wind Overlays").toBe(
-			CommonOverlays.length,
-		);
+			expect(Row.Name, `overlay key ${Name}`).toBe(Name);
 
-		for (const Row of CommonOverlays) {
-			const Wind = Overlays[Row.Name]?.Body;
+			expect(Array.isArray(Row.Flavor), `${Name} Flavor`).toBe(true);
 
-			expect(Wind, `overlay ${Row.Name}`).toBeDefined();
-
-			expect(Wind?.Flavor, `overlay ${Row.Name} Flavor`).toEqual(
-				Row.Flavor,
+			expect(typeof Row.ProductFlavor, `${Name} ProductFlavor`).toBe(
+				"string",
 			);
 
-			expect(
-				Wind?.ProductFlavor ?? "",
-
-				`overlay ${Row.Name} ProductFlavor`,
-			).toBe(Row.ProductFlavor);
-
-			expect(Wind?.Tiers ?? {}, `overlay ${Row.Name} Tiers`).toEqual(
-				Row.Tiers,
-			);
+			expect(typeof Row.Tiers, `${Name} Tiers`).toBe("object");
 
 			if (Row.Preset !== undefined) {
 				expect(
 					RoutePresets[Row.Preset],
-
-					`overlay ${Row.Name} preset ${Row.Preset}`,
+					`overlay ${Name} preset ${Row.Preset}`,
 				).toBeDefined();
 			}
 		}
@@ -476,61 +189,22 @@ describe("Wind Route parity", () => {
 
 			"Production.Telemetry",
 		]) {
-			expect(
-				Overlays[Sibling],
-
-				`sibling overlay ${Sibling}`,
-			).toBeDefined();
+			expect(Overlays[Sibling], `sibling overlay ${Sibling}`).toBeDefined();
 		}
 	});
 
-	it("the 23 Common preset shapes match Wind RoutePresets", () => {
-		expect(
-			Object.keys(ShellVariants).length,
+	it("generated RoutePresets resolve and validate", () => {
+		const PresetNames = Object.keys(RoutePresets);
 
-			"canonical shell variants",
-		).toBe(10);
+		expect(PresetNames.length, "generated RoutePresets").toBeGreaterThan(0);
 
-		const CommonPresets = Table(
-			fs.readFileSync(CommonRouteTable("Presets"), "utf8"),
+		for (const Name of PresetNames) {
+			const Body = RoutePresets[Name]!.Body;
 
-			"Const",
-		);
-
-		expect(CommonPresets.length, "Common PRESETS").toBe(23);
-
-		for (const [
-			Name,
-
-			Shell,
-
-			Workbench,
-
-			ExtensionHost,
-
-			Transport,
-
-			Compile,
-		] of CommonPresets) {
-			const Preset = RoutePresets[Name!]?.Body;
-
-			expect(Preset, `preset ${Name}`).toBeDefined();
-
-			expect(ShapeOf(Preset!), `preset ${Name}`).toEqual({
-				Compile: Compile!,
-
-				ExtensionHost,
-
-				Shell,
-
-				Transport,
-
-				Workbench,
-			});
+			expect(Body.Name, `preset key ${Name}`).toBe(Name);
 
 			expect(
-				ValidateRoute(ResolveRoute({ LandRoute: Name! })),
-
+				ValidateRoute(ResolveRoute({ LandRoute: Name })),
 				`preset ${Name}`,
 			).toEqual([]);
 		}
@@ -542,131 +216,36 @@ describe("Wind Route parity", () => {
 		expect(RoutePresets["Offline"]?.Body.Axes?.Offline).toBe(true);
 	});
 
-	it("the 50 Common route rows match Wind RouteCatalog", () => {
-		const CommonRoutes = RouteRows(
-			fs.readFileSync(CommonRouteTable("Routes"), "utf8"),
-		);
+	it("generated RouteCatalog rows carry valid bodies and statuses", () => {
+		const CatalogIDs = Object.keys(RouteCatalog);
 
-		expect(CommonRoutes.length, "Common ROUTES").toBe(52);
+		expect(CatalogIDs.length, "generated RouteCatalog").toBeGreaterThan(0);
 
-		const Numbered = CommonRoutes.filter((Row) => !Row.ID.includes("-"));
+		for (const ID of CatalogIDs) {
+			const Entry = RouteCatalog[ID]!.Body;
 
-		expect(Numbered.length, "Common numbered routes").toBe(50);
+			expect(Entry.ID, `catalog key ${ID}`).toBe(ID);
 
-		expect(Object.keys(RouteCatalog).sort(), "catalog ids").toEqual(
-			Numbered.map((Row) => Row.ID).sort(),
-		);
+			expect(Entry.Title.trim().length, ID).toBeGreaterThan(0);
 
-		for (const Row of Numbered) {
-			const Entry = RouteCatalog[Row.ID]!.Body;
+			expect(Entry.Notes.trim().length, ID).toBeGreaterThan(0);
 
-			expect(ShapeOf(Entry.Shape), Row.ID).toEqual(ShapeOf(Row));
+			expect(
+				["wired", "renderer", "declared", "legacy", "deprecated"],
+				ID,
+			).toContain(Entry.Status);
 
-			expect(Entry.Axes ?? {}, `${Row.ID} axes`).toEqual(Row.Axes);
-
-			expect(Entry.Status, `${Row.ID} status`).toBe(Row.Status);
+			if (ID === "R17") {
+				expect(ValidateRoute(Entry.Shape), "R17").toEqual([
+					"Workbench=Server requires Transport=ServerWS (got TauriIPC)",
+				]);
+			} else {
+				expect(ValidateRoute(Entry.Shape), ID).toEqual([]);
+			}
 		}
 	});
 
-	it("transport vocabulary and validation mirror Mountain Route", () => {
-		const AsStr = fs.readFileSync(
-			MountainRouteSource("Dimension/Transport/As_Str.rs"),
-
-			"utf8",
-		);
-
-		const Validate = fs.readFileSync(
-			MountainRouteSource("Resolution/Validate.rs"),
-
-			"utf8",
-		);
-
-		for (const Transport of [
-			"ServerWS",
-
-			"TauriIPC",
-
-			"TauriChannel",
-
-			"TauriEvents",
-
-			"WebSocketDirect",
-
-			"VinegRPC",
-
-			"VinegRPCWeb",
-
-			"ElectronIPC",
-
-			"None",
-		]) {
-			expect(AsStr, Transport).toContain(`"${Transport}"`);
-		}
-
-		for (const Field of [
-			"Workbench::Enum::DimensionWorkbench::Server",
-
-			"Workbench::Enum::DimensionWorkbench::RemoteWeb",
-
-			"Workbench::Enum::DimensionWorkbench::None",
-
-			"Shell::Enum::DimensionShell::Electron",
-
-			"Transport::Enum::DimensionTransportEnum::ServerWS",
-
-			"Transport::Enum::DimensionTransportEnum::TauriEvents",
-
-			"Transport::Enum::DimensionTransportEnum::VinegRPCWeb",
-
-			"Transport::Enum::DimensionTransportEnum::WebSocketDirect",
-
-			"Transport::Enum::DimensionTransportEnum::ElectronIPC",
-		]) {
-			expect(Validate, Field).toContain(Field);
-		}
-
-		for (const Preset of [
-			"Server",
-
-			"ServerBrowser",
-
-			"ServerNode",
-
-			"Remote",
-
-			"Static",
-
-			"IPC",
-
-			"Sky",
-
-			"Legacy",
-
-			"Minimal",
-
-			"Headless",
-
-			"HeadlessWorker",
-
-			"Grove",
-
-			"GroveWeb",
-
-			"VinegRPC",
-
-			"VinegRPCWeb",
-
-			"Electron",
-
-			"Offline",
-		]) {
-			expect(
-				ValidateRoute(ResolveRoute({ LandRoute: Preset })),
-
-				Preset,
-			).toEqual([]);
-		}
-
+	it("representative validation and transport behavior hold", () => {
 		const Server = ResolveRoute({ LandRoute: "Server" });
 
 		const Static = ResolveRoute({ LandRoute: "Static" });

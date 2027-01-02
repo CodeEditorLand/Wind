@@ -752,10 +752,10 @@ pnpm run type-check
 `vitest.config.ts` bakes `__DEV__=true`, `__TRACK_DISPOSABLES__=true` and
 `__INCREMENT__="test"`, includes `Test/**/*.test.ts` and pins the transform
 tsconfig to `tsconfig.check.json`, so the dev-only tracker is live under test
-and dead in the production bundle. `Test/RouteFamilies.test.ts` proves the
-`R1`-`R50` catalog is unique and complete; `Test/RouteParity.test.ts` checks
-Wind's profiles/overlays/presets against the Common `Domain/Route` tables and
-the Mountain `Route/Resolution/Validate.rs` vocabulary; `Test/Tiles.test.ts`
+and dead in the production bundle. `Test/RouteFamilies.test.ts` exercises the
+generated `RouteCatalog` route families; `Test/RouteParity.test.ts` asserts
+Wind's profiles/overlays/presets/catalog behavior over the generated
+projections and the built `Target/Configuration` parity; `Test/Tiles.test.ts`
 gates the bridge tile registry.
 
 ### Tier Configuration 📟
